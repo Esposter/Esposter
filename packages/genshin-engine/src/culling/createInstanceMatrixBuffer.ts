@@ -11,7 +11,6 @@ export const writeInstanceMatrices = (attribute: StorageBufferAttribute, matrice
   for (const [index, matrix] of matrices.entries()) elements.set(matrix.elements, index * CULLING_MATRIX_ELEMENT_COUNT);
   attribute.needsUpdate = true;
 };
-
 // The matrices of a set of instances in one storage buffer, each one's elements in column order and the instances one
 // After another, so the matrix read takes each column from four consecutive vec4s. Written again by
 // `writeInstanceMatrices` when the instances move

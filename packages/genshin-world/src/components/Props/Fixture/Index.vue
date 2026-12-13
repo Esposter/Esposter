@@ -30,7 +30,7 @@ const cameraRotation = computed(() => computeCameraRotation(cameraPose));
 // The parity page provides the scene context and reads what a scene renders with through it. The box has no post pass,
 // So it hands up what its canvas renders with on the canvas's ready event, as a post chain does
 const sceneContext = inject(SceneContextKey, null);
-const sceneCanvas = useTemplateRef<InstanceType<typeof SceneCanvas>>("sceneCanvas");
+const sceneCanvas = useTemplateRef("sceneCanvas");
 const onReady = () => {
   const context = sceneCanvas.value?.context;
   if (sceneContext && context?.camera.value)

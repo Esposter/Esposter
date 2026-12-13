@@ -216,6 +216,11 @@ describe("worldLandmarksScene", () => {
     expect(fallBefore).toBeLessThan(dropHeight);
     expect(castDown()).toBeCloseTo(fallBefore - 5, 0);
 
+    getGroundHeight.value = (x) => (x === arrival.position.x ? -3 : 0);
+    await nextTick();
+
+    expect(castDown()).toBeCloseTo(fallBefore + 3, 0);
+
     await screen.unmount();
   });
 });

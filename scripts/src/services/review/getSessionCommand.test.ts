@@ -57,6 +57,8 @@ describe(getSessionCommand, () => {
 
     vi.stubEnv("REVIEW_PROVIDER", "a");
 
-    expect(() => getSessionCommand(ReviewSessionRole.Reviewer)).toThrow("REVIEW_PROVIDER");
+    expect(() => getSessionCommand(ReviewSessionRole.Reviewer)).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: REVIEW_PROVIDER, expected claude or codex]`,
+    );
   });
 });

@@ -1,3 +1,4 @@
+import type { Matrix4 } from "three";
 import type { StorageBufferAttribute } from "three/webgpu";
 
 import PlantsScene from "#src/components/World/Plants/Index.vue";
@@ -5,14 +6,15 @@ import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createWindriseSurfaces } from "#src/services/windrise/createWindriseSurfaces.fixture";
 import { takeOne } from "@esposter/shared";
 import { createLightUniforms } from "genshin-engine";
-import { BoxGeometry, DataTexture, Group, Matrix4, Vector3 } from "three";
+import { BoxGeometry, DataTexture, Group, Vector3 } from "three";
 import { describe, expect, test, vi } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
+import { ScenePerspectiveCamera } from "vue-threejs-headless";
 
 // Each buffer the plants create is kept as it is made, so a test reads the matrices the component writes into it
 const { createdBuffers } = vi.hoisted(() => ({ createdBuffers: new Array<StorageBufferAttribute>() }));
 
-vi.mock("genshin-engine", async (importOriginal) => {
+vi.mock(import("genshin-engine"), async (importOriginal) => {
   const actual = await importOriginal<typeof import("genshin-engine")>();
 
   return {
@@ -64,6 +66,7 @@ describe("worldPlantsScene", () => {
       get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
     };
     const { screen } = await mountScene(
+      h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
       h(
         defineComponent({
           setup: () => () =>
@@ -86,6 +89,9 @@ describe("worldPlantsScene", () => {
 
     getGroundHeight.value = () => 1;
     await nextTick();
+    await new Promise((resolve) => {
+      requestAnimationFrame(resolve);
+    });
 
     expect(attribute.array[13]).toBe(1);
 

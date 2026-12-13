@@ -1,10 +1,12 @@
 import { ReviewSessionRole } from "#src/models/review/ReviewSessionRole";
+import { SessionCredential } from "#src/models/review/SessionCredential";
 import { CLAUDE_CODE_PACKAGE, REVIEWER_TOOLS } from "#src/services/review/constants";
 import { getSessionEnvironment } from "#src/services/review/getSessionEnvironment";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
-// The Claude arguments a role's session gets. A reviewer is print mode with only its read-only tools allowed, which denies
-// Every other tool, and the fixer and the settler skip their prompts since they edit and commit in their own checkout.
+// The Claude arguments a role's session gets. A reviewer is print mode with only its read-only tools allowed,
+// Which denies every other tool, and the fixer and the settler skip their prompts since they edit and commit
+// In their own checkout.
 const ReviewSessionRoleArgumentsMap: Record<ReviewSessionRole, string[]> = {
   [ReviewSessionRole.Fixer]: ["--dangerously-skip-permissions"],
   [ReviewSessionRole.Reviewer]: ["--allowedTools", ...REVIEWER_TOOLS],
@@ -27,10 +29,10 @@ export const getSessionCommand = (role: ReviewSessionRole): { args: string[]; en
         "--sandbox",
         "read-only",
         ...(model ? ["--model", model] : []),
-        ...(effort ? ["-c", "model_reasoning_effort=" + JSON.stringify(effort)] : []),
+        ...(effort ? ["-c", `model_reasoning_effort=${JSON.stringify(effort)}`] : []),
         "-",
       ],
-      env: getSessionEnvironment("CODEX_API_KEY"),
+      env: getSessionEnvironment(SessionCredential.CodexApiKey),
     };
   if (provider !== "claude")
     throw new InvalidOperationError(Operation.Read, "REVIEW_PROVIDER", "expected claude or codex");
@@ -46,6 +48,6 @@ export const getSessionCommand = (role: ReviewSessionRole): { args: string[]; en
       ...(effort ? ["--effort", effort] : []),
       ...ReviewSessionRoleArgumentsMap[role],
     ],
-    env: getSessionEnvironment("CLAUDE_CODE_OAUTH_TOKEN"),
+    env: getSessionEnvironment(SessionCredential.ClaudeCodeOAuthToken),
   };
 };

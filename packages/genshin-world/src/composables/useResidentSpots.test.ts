@@ -11,6 +11,7 @@ import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
 import { PerspectiveCamera, Vector3 } from "three";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
+const getFlatGroundHeight = (): number => 0;
 const { camera, onBeforeRender } = vi.hoisted(() => {
   const view: { value?: Camera | undefined } = { value: undefined };
   return { camera: view, onBeforeRender: vi.fn<(callback: () => void) => void>() };
@@ -91,7 +92,7 @@ describe(useResidentSpots, () => {
     const regionDataMap = new Map([[regionData.id, regionData]]);
     const gameClock: GameClock = { minutes: DAY_START_MINUTES, minutesPerSecond: 0 };
     // The day spot is in view on the ground there is at first, so its change to night waits
-    let getGroundHeight: (x: number, z: number) => number = () => 0;
+    let getGroundHeight: (x: number, z: number) => number = getFlatGroundHeight;
     const { residentSpots } = useResidentSpots(regionDataMap, gameClock, new Vector3(), () => getGroundHeight);
     renderFrame(onBeforeRender);
     gameClock.minutes = DAY_END_MINUTES;

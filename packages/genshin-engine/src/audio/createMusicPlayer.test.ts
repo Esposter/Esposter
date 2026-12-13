@@ -2,7 +2,7 @@ import { createMusicPlayer } from "#src/audio/createMusicPlayer";
 import { scheduleMusicNote } from "#src/audio/scheduleMusicNote";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-vi.mock("#src/audio/scheduleMusicNote", () => ({ scheduleMusicNote: vi.fn() }));
+vi.mock(import("#src/audio/scheduleMusicNote"), () => ({ scheduleMusicNote: vi.fn<typeof scheduleMusicNote>() }));
 
 describe(createMusicPlayer, () => {
   afterEach(() => {
@@ -50,7 +50,7 @@ describe(createMusicPlayer, () => {
     vi.stubGlobal(
       "GainNode",
       class {
-        gain = { setValueAtTime: vi.fn() };
+        gain = { setValueAtTime: vi.fn<AudioParam["setValueAtTime"]>() };
         connect() {
           return this;
         }

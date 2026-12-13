@@ -50,7 +50,7 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
   onMounted(async () => {
     const context = new AudioContext();
     let isClosed = false;
-    let player: MusicPlayer | undefined;
+    const player: { current?: MusicPlayer } = {};
     const musicBus = new GainNode(context, { gain: getStoredChannelGain(VolumeSetting.Music) });
     musicBus.connect(context.destination);
     const doorSound = createSoundEffectBuffer(context, sounds.door);
@@ -98,7 +98,7 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
         );
     close = async () => {
       isClosed = true;
-      player?.stop();
+      player.current?.stop();
       // The door's layer and sound outlast the hand-off to the loading screen, so the context closes once they have
       // Ended
       await Promise.all([formingEnded, doorEnded]);
@@ -108,8 +108,8 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
       console.error(error);
     });
     if (isClosed) return;
-    player = createMusicPlayer(context, music, recordingBufferMap, musicBus);
-    player.start();
+    player.current = createMusicPlayer(context, music, recordingBufferMap, musicBus);
+    player.current.start();
   });
   watch(
     () => toValue(doorFormingLeftMs),

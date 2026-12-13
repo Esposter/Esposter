@@ -5,22 +5,22 @@ import { join } from "node:path";
 // Each is named as the parity page names it (its fixture's screen)
 export const SCENE_SCREENS: readonly string[] = ["LoginScreen", "PropsFixture", "WorldScreen"];
 // The scenes the bench times: the page's bench reads the scene context a screen's scene hands up once it has drawn,
-// which every scene here does
+// Which every scene here does
 export const SCENE_BENCH_SCREENS: readonly string[] = ["LoginScreen", "PropsFixture", "WorldScreen"];
 // A scene is drawn at the window's full size, the one a screen is judged at
 export const SCENE_WIDTH = 1920;
 export const SCENE_HEIGHT = 1080;
-// The captures stay outside the repository, in the parity folder: the baseline is written once from a build and every
-// compare shoots the current build into the second folder, beside it
+// The captures stay outside the repository, in the parity folder: the baseline is written once from a build, and each
+// Compare shoots the current build into the second folder, beside it
 const SCENE_CAPTURES_DIRECTORY: string = join(PARITY_DIRECTORY, "scene-captures");
 export const SCENE_BASELINE_DIRECTORY: string = join(SCENE_CAPTURES_DIRECTORY, "baseline");
 export const SCENE_CURRENT_DIRECTORY: string = join(SCENE_CAPTURES_DIRECTORY, "current");
-// The largest mean difference, in percent of full scale, a scene may show against its own baseline and still pass. The
-// login and the props are drawn to the same bytes each run, so they hold to none. The world's frame clock is held
-// through the load (`isFrameClockHeld`) and each load step waits for its frame, and five runs of that tree read 0.0477
-// to 0.0955 percent against their baseline (`openspec/changes/genshin-parity-capture-noise/design.md`, "Five pinned
-// runs"). 0.1 is the smallest round bound above the largest run, so it is not raised for a run that passes it, nor
-// lowered below what the runs read
+// The largest mean difference, in percent of full scale, a scene may show against its own baseline and still pass.
+// The login and the props are drawn to the same bytes each run, so they hold to none. The world's frame clock is held
+// Through the load (`isFrameClockHeld`) and each load step waits for its frame, and five runs of that tree read 0.0477
+// To 0.0955 percent against their baseline (`openspec/changes/genshin-parity-capture-noise/design.md`, "Five pinned
+// Runs"). 0.1 is the smallest round bound above the largest run, so it is not raised for a run that passes it, nor
+// Lowered below what the runs read
 export const SCENE_MAX_MEAN_DIFFERENCE_PERCENT: Readonly<Record<string, number>> = {
   LoginScreen: 0,
   PropsFixture: 0,

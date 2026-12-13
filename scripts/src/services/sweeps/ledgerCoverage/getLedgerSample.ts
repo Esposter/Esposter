@@ -7,7 +7,7 @@ import { normalizeLedgerUnit } from "#src/services/sweeps/ledgerCoverage/normali
 import { getOrCreate } from "@esposter/shared";
 
 // Rank each unit once across all questions. Each question takes its own prefix before shared reads are merged,
-// so a narrow question cannot spend a wider one's sample on the units they share.
+// So a narrow question cannot spend a wider one's sample on the units they share.
 export const getLedgerSample = (
   statuses: readonly LedgerCoverage[],
   seed: string,
@@ -21,12 +21,16 @@ export const getLedgerSample = (
         .filter(({ state }) => state === UnitState.Open)
         .map(({ unit }) => ({ rank: getOrCreate(ranks, unit, () => getSeededRank(seed, unit)), unit })),
     }))
-    .toSorted((first, second) => first.units.length - second.units.length || first.ledger.localeCompare(second.ledger));
+    .toSorted(
+      (firstQuestion, secondQuestion) =>
+        firstQuestion.units.length - secondQuestion.units.length ||
+        firstQuestion.ledger.localeCompare(secondQuestion.ledger),
+    );
 
   const samples = new Map<string, string[]>();
   for (const { ledger, units } of questions) {
-    units.sort((first, second) => first.rank.localeCompare(second.rank));
-    for (const { unit } of units.slice(0, sampleSize)) getOrCreate(samples, unit, () => []).push(ledger);
+    const sortedUnits = units.toSorted((firstUnit, secondUnit) => firstUnit.rank.localeCompare(secondUnit.rank));
+    for (const { unit } of sortedUnits.slice(0, sampleSize)) getOrCreate(samples, unit, () => []).push(ledger);
   }
   return Array.from(samples, ([unit, ledgers]) => ({ ledgers, unit: normalizeLedgerUnit(unit) }));
 };

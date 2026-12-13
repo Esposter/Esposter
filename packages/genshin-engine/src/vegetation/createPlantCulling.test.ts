@@ -10,7 +10,7 @@ describe(createPlantCulling, () => {
   test("reuses the indirect draw only while its view, placements and renderer stay the same", () => {
     expect.hasAssertions();
 
-    const compute = vi.fn();
+    const compute = vi.fn<Renderer["compute"]>();
     const renderer = { compute } as unknown as Renderer;
     const attribute = createInstanceMatrixBuffer([new Matrix4()]);
     const clipFromModel = uniform(new Matrix4());
@@ -26,6 +26,7 @@ describe(createPlantCulling, () => {
 
     pass.cull(renderer);
     pass.cull(renderer);
+
     expect(compute).toHaveBeenCalledTimes(2);
 
     eye.value.x = 1;
@@ -38,6 +39,7 @@ describe(createPlantCulling, () => {
     pass.cull({ compute } as unknown as Renderer);
 
     expect(compute).toHaveBeenCalledTimes(10);
+
     pass.dispose();
     attribute.dispose();
   });

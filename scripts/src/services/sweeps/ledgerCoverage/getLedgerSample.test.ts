@@ -20,8 +20,8 @@ describe(getLedgerSample, () => {
       together
         .filter(({ ledgers }) => ledgers.includes("wide"))
         .map(({ unit }) => unit)
-        .sort(),
-    ).toStrictEqual(alone.map(({ unit }) => unit).sort());
+        .toSorted(),
+    ).toStrictEqual(alone.map(({ unit }) => unit).toSorted());
   });
 
   test("draws thirty cells for each question holding thirty, rarest question first", () => {

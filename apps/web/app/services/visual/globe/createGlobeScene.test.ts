@@ -4,7 +4,7 @@ import type { WebGLRenderer } from "three";
 import { createGlobeScene } from "#src/services/visual/globe/createGlobeScene";
 import { describe, expect, test, vi } from "vitest";
 
-// happy-dom has no WebGL context to draw with, so the renderer is a stand-in that records the calls the globe makes
+// Happy-dom has no WebGL context to draw with, so the renderer is a stand-in that records the calls the globe makes
 const { renderer } = vi.hoisted(() => ({
   renderer: {
     dispose: vi.fn<() => void>(),
@@ -18,9 +18,10 @@ const { renderer } = vi.hoisted(() => ({
 
 vi.mock(import("three"), async (importOriginal) => ({
   ...(await importOriginal()),
-  WebGLRenderer: vi.fn(function () {
+  // A function rather than an arrow, since the globe constructs it with `new`
+  WebGLRenderer: function (this: unknown) {
     return renderer;
-  }) as unknown as typeof WebGLRenderer,
+  } as unknown as typeof WebGLRenderer,
 }));
 
 describe(createGlobeScene, () => {

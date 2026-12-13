@@ -6,6 +6,7 @@ import type { Impostor, InstanceCulling, LightUniforms, PlantCullingOptions, Too
 import type { BufferGeometry, DataTexture } from "three";
 import type { Node, Renderer, StorageBufferAttribute, UniformNode } from "three/webgpu";
 
+import { useWriteOnChange } from "#src/composables/useWriteOnChange";
 import { TreeSpecies } from "#src/models/world/TreeSpecies";
 import { checkIsTreePrefab } from "#src/services/windrise/checkIsTreePrefab";
 import { OAK_BARK_PART, OAK_LEAF_PART, PLANT_DOME_SCALE, PLANT_DRAW_DISTANCE } from "#src/services/windrise/constants";
@@ -24,7 +25,6 @@ import {
 } from "genshin-engine";
 import { Group, Matrix4, Mesh, PlaneGeometry, SphereGeometry, Vector3 } from "three";
 import { uniform } from "three/tsl";
-import { watch } from "vue";
 import { SceneObject, useSceneContext, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 // Each kind of plant is one culling pass and one draw of all its places, the pass keeping the places in view. Its
@@ -151,13 +151,10 @@ const bakeOakImpostor = (webGPURenderer: Renderer): void => {
 };
 // Each kind's places are written again when the ground is given anew, as a region's laid ground arrives or leaves, and
 // Not each frame, since the places stand still until the ground under them changes
-watch(
-  () => getGroundHeight,
-  (groundHeight) => {
-    for (const { attribute, factor, prefabs } of batches)
-      writeInstanceMatrices(attribute, placeMatrices(prefabs, factor, groundHeight));
-  },
-);
+useWriteOnChange([() => getGroundHeight], () => {
+  for (const { attribute, factor, prefabs } of batches)
+    writeInstanceMatrices(attribute, placeMatrices(prefabs, factor, getGroundHeight));
+});
 // All batches share the camera transform. The cull reuses its survivors until its inputs move.
 const clipFromWorld = new Matrix4();
 useSceneFrame(({ camera: activeCamera }) => {
