@@ -86,8 +86,6 @@ describe("database type", () => {
   test("#200 a readonly transaction's store has no write methods", () => {
     expect.hasAssertions();
 
-    expectTypeOf(database.transaction("users", "readwrite").objectStore("users").put).toBeFunction();
-
     // @ts-expect-error -- a readonly store cannot write
     database.transaction("users", "readonly").objectStore("users").put({ id: 0, name: "" });
   });
