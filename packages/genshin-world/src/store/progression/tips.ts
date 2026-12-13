@@ -13,11 +13,10 @@ import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
-// The tips the world has shown, each once by its id, and the tips it has triggered and not yet shown.
-// Both are kept with the save. The save collects them as they change
-// The tips the world shows: each tip a world event triggers and the save has not shown is shown in turn, the next only
-// Once the one on screen is closed. A tip is kept in the save once it is shown, so it is shown once per save. A tip
-// Still waiting in the queue is kept in the save too, so a reload shows it on the next event, as the save left it.
+// The tips the world has shown, each once by its id, and the tips a world event has triggered and not yet shown.
+// Queued tips are shown in turn: the next only once the one on screen is closed.
+// Both are kept with the save, so a shown tip is shown once per save.
+// A queued one is shown on the next event after a reload.
 // The tip tables are read once, at the first event that can trigger a tip, since no tip is shown before one fires
 export const useWorldTipsStore = defineStore("world/tips", () => {
   const worldSaveStore = useWorldSaveStore();
