@@ -21,7 +21,7 @@ A root cut into group composables moves its calls and also the dependency list e
 one options object that restates, with types, every value the moved calls took from above, and returns every name the
 root and the template read below. When a group's options list is long, the cut moves the root's weight into an option
 interface and a return list, and the package grows. Measured on the Genshin session root (`packages/genshin-world/src/components/World/Session/Index.vue`,
-several hundred script lines of calls to sixty composables), five cuts by feature each took some tens of lines out of the root and put over a hundred
+several hundred script lines of calls to composables), five cuts by feature each took some tens of lines out of the root and put over a hundred
 net lines into the package, with tens of options each: hundreds of net lines added to take fewer than a hundred out. They were not taken.
 
 So a cut is made in this order, and each step is judged by the lines it leaves behind:

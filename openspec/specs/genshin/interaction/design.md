@@ -78,7 +78,7 @@ Provisional and unmeasured: the pill's right end (the column's 318 units, since 
 | `packages/genshin-world/src/store/session/interaction.ts`                      | What F does on the selected row: the first entry of its kind that matches, each owner registers its own |
 | `packages/genshin-world/src/models/interaction/Interactable.ts`                | A thing the character can act on: its prompt and its place                                              |
 | `packages/genshin-world/src/models/world/WorldDrop.ts`                         | A drop lying on the ground: its item, count, id and point                                               |
-| `packages/genshin-world/src/components/World/Session/Index.vue`                | Feeds the residents and shrines to the interactables, and the owners of each kind their entries         |
+| `packages/genshin-world/src/components/World/Session/Index.vue`                | Feeds the residents and shrines to the interactables, each owner registers its own entries              |
 | `packages/genshin-world/src/components/World/Interactables/Index.vue`          | The drops' and the residents' stand-ins                                                                 |
 | `packages/genshin-world/src/components/Interaction/PromptList/Index.vue`       | The window's rows, drawn in the HUD 138 units right of the centre                                       |
 | `packages/genshin-world/src/components/Hud/Screen/Index.vue`                   | The `interactionPrompts` prop the list is drawn from, beside the centre                                 |

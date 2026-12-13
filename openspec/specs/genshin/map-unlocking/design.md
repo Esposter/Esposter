@@ -67,6 +67,7 @@ flowchart TD
 
 ## Open
 
+- [ ] **A first unlock is saved at once and paid once the rewards table is read, so a session that stops in between keeps the unlock and never pays it** — needs a design: keeping the unlock out of the save until it is paid would raise its quest and achievement events again at the next resonance (`packages/genshin-world/src/store/world/map.ts`).
 - [ ] **No text id for the game's resonating prompt is in the text dump under a known key** — no source yet: the bare "Resonate" is key "1484006732" (`{data-root}/genshin-dump-backup-6.6/TextMap/TextMap_MediumEN.json` line 183398) or "3088685462" (line 380339), and no record on disk links the statue's gadget to either; the statue's gadget record would settle it.
 - [ ] **A party that falls is jumped to the unlocked landmark nearest its body** — no source yet: the game's revive rule for a fallen party is not read from its text or a recording.
 - [ ] **A domain entrance is a landmark that resonating unlocks the same way** — no source yet: no game text on disk says a domain entrance resonates like a statue, and the wiki's Domain page (`{cache-root}/genshin-wiki/Page_Domain.json` wikitext line 20) names no resonating; a recording of a domain entrance's first use would settle it.
