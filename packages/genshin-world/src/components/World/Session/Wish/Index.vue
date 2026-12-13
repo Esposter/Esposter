@@ -10,7 +10,8 @@ import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 // The wish counters are the wish store's, the roster the party's, and the bag and the wallet the session's. The wish
-// Schedule and the trials are read as the screen opens, and the Stella Fortuna each character holds is the constellations'
+// Schedule and the trials are read as the screen opens, and the
+// Stella Fortuna each character holds is the constellations'
 const worldWishStore = useWorldWishStore();
 const { characterCopyCountMap, wishHistory, wishPityMap } = storeToRefs(worldWishStore);
 const worldPartyStore = useWorldPartyStore();

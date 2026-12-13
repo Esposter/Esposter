@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-// @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the flag once a released test-utils mounts a native Vapor root (task 7.4)
+// @TODO: https://github.com/vuejs/test-utils/pull/3065 — drop the flag once a released test-utils mounts a native
+// Vapor root (task 7.4)
 import type { SceneClock } from "#src/models/SceneClock";
 import type { SceneContext } from "#src/models/SceneContext";
 import type { SceneFrameCallback } from "#src/models/SceneFrameCallback";
