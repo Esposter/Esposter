@@ -24,6 +24,8 @@ The web Worker resolves a package the way wrangler's own bundler does, by the `w
 
 Under `nuxt dev` the app runs in Nitro's Miniflare runner, which binds the development environment's D1, buckets and rate limiters from `apps/web/configuration/wrangler.ts` but drops the bindings to the realtime Worker's objects, since they name another script, and Nitro passes no Miniflare options through to bind them again ([nitrojs/nitro#4621](https://github.com/nitrojs/nitro/issues/4621), our case in [its comment](https://github.com/nitrojs/nitro/issues/4621#issuecomment-6907847372)). Pages render and read their data locally, and live sockets, presence and calls work only in a deployed environment. Cloudflare's own tools reach another Worker's objects locally through the dev registry, which a Nitro option passing Miniflare's options through would make available here.
 
+The Workers share one compatibility date, the one `apps/web/configuration/compatibilityDate.ts` exports, and each Worker's `wrangler.jsonc` carries it. No wrangler file sets `nodejs_compat`: that date implies it, so every `node:` module the server imports resolves without the flag. Only the development server sets `legacy_module_registry` (`apps/web/configuration/nitro.ts`, in development alone), because Nitro's dev runner asks for the latest compatibility date, where workerd defaults to the new module registry and the runner's loader fails on it.
+
 ## Where each kind of data lives
 
 | Data                                                                                   | Holder                                      | Why there                                                                                                                   |
