@@ -175,7 +175,7 @@ Five runs of the untouched tree against a baseline written by the same harness: 
 
 #### Desktop compare
 
-`genshin:parity scenes compare` on the desktop GPU is the latest read, at `d19a64f30f`, against the baselines and the 0.1 WorldScreen bound: LoginScreen and PropsFixture read 0.0000 percent, and WorldScreen reads 0.0954 percent against its bound. This is one run, so WorldScreen's run-to-run spread is not yet pinned (task 1.6).
+`genshin:parity scenes compare` on the desktop GPU is the latest read, at `3761e64282`, against the baselines and the 0.1 WorldScreen bound: LoginScreen and PropsFixture read 0.0000 percent, and WorldScreen reads 0.0955 percent (15.57 percent of pixels) against its bound. The read before it, at `d19a64f30f`, read 0.0954. Each is one run, so WorldScreen's run-to-run spread is not yet pinned (task 1.6).
 
 #### Five pinned runs
 
