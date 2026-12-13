@@ -27,6 +27,7 @@ import WorldSessionCharacter from "#src/components/World/Session/Character/Index
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
 import WorldSessionCrafting from "#src/components/World/Session/Crafting/Index.vue";
 import WorldSessionDomain from "#src/components/World/Session/Domain/Index.vue";
+import WorldSessionDomainClaim from "#src/components/World/Session/DomainClaim/Index.vue";
 import WorldSessionExpedition from "#src/components/World/Session/Expedition/Index.vue";
 import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
 import WorldSessionGameOver from "#src/components/World/Session/GameOver/Index.vue";
@@ -740,9 +741,8 @@ const {
   trounceBlossoms,
 } = useWorldTrounceBlossoms({ emitGrant: () => emit("grant"), enemyKindMap: enemyTables.enemyKindMap, savedState });
 const worldDomainsStore = useWorldDomainsStore();
-const { chooseDomainTreeClaim, closeDomainTreeClaim, start: startDomains, stop: stopDomains } = worldDomainsStore;
-const { domainArena, domainCamps, domainClaimOffers, isDomainTreeRaised, unlockedDomainEntrances } =
-  storeToRefs(worldDomainsStore);
+const { start: startDomains, stop: stopDomains } = worldDomainsStore;
+const { domainArena, domainCamps, isDomainTreeRaised, unlockedDomainEntrances } = storeToRefs(worldDomainsStore);
 startDomains(savedState);
 onUnmounted(stopDomains);
 // The enemies in the world are the ley line outcrops' fighting camps, the domain challenge's camp and the taken
@@ -1014,13 +1014,7 @@ useWorldSaveSync({
           @choose="chooseTrounceBlossomClaim(getWorldNow(), worldLevel, kitContext.random)"
           @close="closeTrounceBlossomClaim()"
         />
-        <OfferChoice
-          v-if="domainClaimOffers"
-          :game-text
-          :offers="domainClaimOffers"
-          @choose="(offer) => chooseDomainTreeClaim(offer, getWorldNow())"
-          @close="closeDomainTreeClaim()"
-        />
+        <WorldSessionDomainClaim />
         <p v-if="bagFullHint" class="bag-full-hint">{{ bagFullHint }}</p>
       </template>
     </HudScreen>
