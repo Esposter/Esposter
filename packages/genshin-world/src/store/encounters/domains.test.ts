@@ -1,31 +1,43 @@
+import type { ArtifactRarityData } from "#src/models/artifact/ArtifactRarityData";
 import type { DomainChallengeLevel } from "#src/models/domains/DomainChallengeLevel";
 import type { DomainChallengeLevelMap } from "#src/models/domains/DomainChallengeLevelMap";
 import type { DomainSchedule } from "#src/models/domains/DomainSchedule";
 import type { Enemy } from "#src/models/enemy/Enemy";
+import type { ReliquaryPieceData } from "#src/models/reliquary/ReliquaryPieceData";
+import type { ReliquaryPieceEntry } from "#src/models/reliquary/ReliquaryPieceEntry";
+import type { ReliquarySetData } from "#src/models/reliquary/ReliquarySetData";
+import type { WorldStaticTables } from "#src/models/world/WorldStaticTables";
 import type { readWeeklyBossDomains } from "#src/services/domains/readWeeklyBossDomains";
 import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 
+import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
+import { Attribute } from "#src/models/character/Attribute";
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { DomainLevelState } from "#src/models/domains/DomainLevelState";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { EnemyState } from "#src/models/enemy/EnemyState";
+import { Currency } from "#src/models/inventory/Currency";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { STORMTERROR_FINALE_ATTACK } from "#src/services/bosses/constants";
 import { createTestBoss } from "#src/services/bosses/createTestBoss.test";
+import { ARTIFACT_SLOT_ORDER } from "#src/services/character/constants";
 import { readGameDataEntry } from "#src/services/data/readGameDataEntry";
 import { computeDomainScenePose } from "#src/services/domains/computeDomainScenePose";
+import { getDroppedItemDefinition } from "#src/services/inventory/getDroppedItemDefinition";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { createWorldClock } from "#src/services/time/createWorldClock.test";
 import { startTestWorldCombat } from "#src/store/encounters/combat.fixture";
 import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
+import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldMapStore } from "#src/store/world/map";
-import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { MILLISECONDS_PER_SECOND, takeOne } from "@esposter/shared";
+import { ItemCategory } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
@@ -67,14 +79,17 @@ describe(useWorldDomainsStore, () => {
     waves: [[{ count: 1, enemyKindId: EnemyKindId.StormterrorDvalin, name: "name" }]],
   };
 
-  const createDomains = (clock = createWorldClock(Temporal.Instant.fromEpochMilliseconds(0))) => {
+  const createDomains = (
+    clock = createWorldClock(Temporal.Instant.fromEpochMilliseconds(0)),
+    tables: Partial<WorldStaticTables> = {},
+  ) => {
     // The challenge levels the tests enter, made up with the one enemy each fight needs: the weekly boss's at rank 40,
     // And the Domain of Forgery's at rank 15 that the day tests open
     const domainChallengeLevels: DomainChallengeLevelMap = {
       "2": { "15": stormterrorLevel },
       "1006": { "40": stormterrorLevel },
     };
-    startTestWorldCombat({ session: { getWorldNow: clock.getWorldNow, worldNow: clock.worldNow } });
+    startTestWorldCombat({ session: { getWorldNow: clock.getWorldNow, worldNow: clock.worldNow, ...tables } });
     const worldSessionStore = useWorldSessionStore();
     const { events } = worldSessionStore;
     startTestAdventureRank(40);
@@ -121,6 +136,61 @@ describe(useWorldDomainsStore, () => {
     domains.openDomain(forgeryEntrance);
     await flushReads();
     return domains;
+  };
+  // A made-up set with one piece of each slot at the rarity, and the stat tables a piece rolls its affixes from. Its
+  // Tree draws one artifact on each claim, which the bag holds no room for once the one room of its tab is taken
+  const SET_ID = 10_030;
+  const RARITY = 5;
+  const TREE_CLAIM_RESIN = 20;
+  const names = { TEST_PIECE: "Test Piece", TEST_SET: "Test Set" };
+  const pieces: ReliquaryPieceData[] = ARTIFACT_SLOT_ORDER.flatMap((slot, slotIndex) =>
+    [3, 4].map((startingMinorCount, countIndex) => ({
+      itemId: 100_000 + slotIndex * 2 + countIndex,
+      nameTextId: "TEST_PIECE",
+      rank: 10,
+      rarity: RARITY,
+      slot,
+      startingMinorCount,
+    })),
+  );
+  const reliquaryPieceEntryMap = new Map<number, ReliquaryPieceEntry>(
+    pieces.map((piece) => [piece.itemId, { ...piece, setId: SET_ID }]),
+  );
+  const rarityData: ArtifactRarityData = {
+    affixLevels: [],
+    baseExperience: 1,
+    levelExperiences: [100],
+    maxLevel: 0,
+    minorAffixGroups: [
+      { attribute: Attribute.Attack, values: [10] },
+      { attribute: Attribute.Defense, values: [20] },
+      { attribute: Attribute.ElementalMastery, values: [30] },
+      { attribute: Attribute.EnergyRecharge, values: [40] },
+      { attribute: Attribute.CriticalRate, values: [50] },
+    ],
+    rarity: RARITY,
+  };
+  const treeTables: Partial<WorldStaticTables> = {
+    artifactMainAffixPools: [
+      { attributes: [Attribute.CriticalRate], slot: ArtifactSlot.CircletOfLogos },
+      { attributes: [Attribute.Health], slot: ArtifactSlot.FlowerOfLife },
+      { attributes: [Attribute.PhysicalDamageBonus], slot: ArtifactSlot.GobletOfEonothem },
+      { attributes: [Attribute.Attack], slot: ArtifactSlot.PlumeOfDeath },
+      { attributes: [Attribute.ElementalMastery], slot: ArtifactSlot.SandsOfEon },
+    ],
+    artifactRarityDataMap: new Map([[RARITY, rarityData]]),
+    itemRooms: { [ItemCategory.Artifact]: 1 },
+    nameText: names,
+    reliquaryPieceEntryMap,
+    reliquarySets: [{ id: SET_ID, nameTextId: "TEST_SET", needCounts: [2, 4], pieces } satisfies ReliquarySetData],
+  };
+  // The Domain of Forgery above with a tree that draws one artifact of the set on each claim, and no chance of a second
+  const treeSchedule: DomainSchedule = {
+    ...forgerySchedule,
+    artifactSetIds: [SET_ID],
+    levels: [
+      { ...takeOne(forgerySchedule.levels, 0), treeArtifacts: [{ chance: 0, guaranteedCount: 1, rarity: RARITY }] },
+    ],
   };
 
   test("starts with the saved cleared domains and collects them into the save", () => {
@@ -265,5 +335,57 @@ describe(useWorldDomainsStore, () => {
     domains.enterDomain(1);
 
     expect(domains.domainArena).toBeDefined();
+  });
+
+  test("a tree claim the bag has no room for an artifact of is refused, keeping the resin and the tree", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(readGameDataEntry).mockResolvedValue(treeSchedule);
+    const clock = createWorldClock(monday);
+    const { domains } = createDomains(clock, treeTables);
+    domains.openDomain(forgeryEntrance);
+    await flushReads();
+    domains.enterDomain(1);
+    domains.isDomainTreeRaised = true;
+    const worldFriendshipStore = useWorldFriendshipStore();
+    worldFriendshipStore.friendshipLevels = [{ exp: 0, level: 1 }];
+    const worldSessionStore = useWorldSessionStore();
+    const { inventory, wallet } = storeToRefs(worldSessionStore);
+    worldSessionStore.setWallet({ ...wallet.value, [Currency.OriginalResin]: TREE_CLAIM_RESIN });
+    // The one room of the artifact tab, taken by a piece the bag holds
+    const heldPiece = takeOne(pieces, 0);
+    worldSessionStore.setInventory({
+      items: [
+        {
+          artifact: {
+            experience: 0,
+            isLocked: false,
+            itemId: heldPiece.itemId,
+            level: 0,
+            mainAffix: Attribute.Health,
+            minorAffixes: [],
+            rarity: RARITY,
+            setId: SET_ID,
+            slot: heldPiece.slot,
+          },
+          definition: getDroppedItemDefinition(heldPiece.itemId, names, new Map(), new Map(), reliquaryPieceEntryMap),
+          id: 0,
+          quantity: 1,
+        },
+      ],
+      nextId: 1,
+      quickSwapItemIds: [],
+    });
+    const heldInventory = inventory.value;
+    const heldWallet = wallet.value;
+
+    domains.chooseDomainTreeClaim(
+      { claimCount: 1, condensedResinCount: 0, resin: TREE_CLAIM_RESIN },
+      clock.worldNow.value,
+    );
+
+    expect(wallet.value).toStrictEqual(heldWallet);
+    expect(inventory.value).toStrictEqual(heldInventory);
+    expect(domains.isDomainTreeRaised).toBe(true);
   });
 });

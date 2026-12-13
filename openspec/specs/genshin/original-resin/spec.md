@@ -223,6 +223,15 @@ Choosing a claim SHALL spend its Original Resin and grant its rewards into the b
 - **THEN** its Original Resin is spent
 - **AND** its rewards go into the bag and the wallet
 
+#### Scenario: A tree claim the bag has no room for is refused
+
+- **GIVEN** a cleared domain's Petrified Tree is raised
+- **AND** the bag has no room for an artifact the claim draws
+- **WHEN** the player chooses a claim of the tree
+- **THEN** the claim is refused
+- **AND** its Original Resin is kept
+- **AND** the tree stays raised
+
 ### Requirement: Fragile Resin restores sixty Original Resin
 
 Using Fragile Resin from the bag SHALL restore sixty Original Resin and remove one Fragile Resin from the bag.

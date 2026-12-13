@@ -1,5 +1,6 @@
 import type { Kit } from "#src/models/kit/Kit";
 import type { WorldSessionContext } from "#src/models/world/WorldSessionContext";
+import type { WorldStaticTables } from "#src/models/world/WorldStaticTables";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -25,7 +26,7 @@ export const startTestWorldCombat = ({
   unlockedLandmarkIds = new Set<string>(),
   ...roster
 }: {
-  session?: Partial<WorldSessionContext>;
+  session?: Partial<WorldSessionContext & WorldStaticTables>;
   startingCharacterIdKitMap?: ReadonlyMap<number, Kit>;
   unlockedLandmarkIds?: ReadonlySet<string>;
 } & Partial<Parameters<ReturnType<typeof useWorldPartyStore>["start"]>[0]> = {}) => {
