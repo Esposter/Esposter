@@ -7,17 +7,18 @@ import SceneBoxGeometryHost from "#src/components/SceneBoxGeometryHost.test.vue"
 import { createFakeRenderer } from "#src/services/createFakeRenderer.test";
 import { flushPromises, mount } from "@vue/test-utils";
 import { BoxGeometry, BufferGeometry, Mesh } from "three/webgpu";
-import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
 
 describe("sceneBoxGeometry", () => {
-  test("a box that unmounts leaves its mesh an empty geometry, which is disposed with the piece", async () => {
+  test("a box that unmounts gives its mesh back the geometry it held before, and disposes its own box", async () => {
     expect.hasAssertions();
 
     const renderer = createFakeRenderer();
+    const handed = new BufferGeometry();
     const wrapper = mount(SceneBoxGeometryHost, {
       experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 0.1 },
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, geometry: handed, show: true, width: 0.1 },
     });
     await flushPromises();
 
@@ -26,43 +27,46 @@ describe("sceneBoxGeometry", () => {
     const [scene] = call;
     const mesh = scene.getObjectByProperty("type", "Mesh");
     assert.instanceOf(mesh, Mesh);
-    const disposed = vi.spyOn(BufferGeometry.prototype, "dispose");
-    onTestFinished(() => {
-      disposed.mockRestore();
-    });
+    const box = mesh.geometry;
+    assert.instanceOf(box, BoxGeometry);
+    const disposed = vi.spyOn(box, "dispose");
+    const handedDisposed = vi.spyOn(handed, "dispose");
 
     await wrapper.setProps({ show: false });
     await nextTick();
 
-    assert.notInstanceOf(mesh.geometry, BoxGeometry);
-
-    expect(disposed.mock.contexts).toContain(mesh.geometry);
-  });
-
-  test("a box that unmounts disposes its geometry and empties its mesh, which no longer draws it", async () => {
-    expect.hasAssertions();
-
-    const renderer = createFakeRenderer();
-    const wrapper = mount(SceneBoxGeometryHost, {
-      experimentalVapor: true,
-      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 0.1 },
-    });
-    await flushPromises();
-
-    const [call] = renderer.render.mock.calls;
-    assert.exists(call);
-    const [scene] = call;
-    const mesh = scene.getObjectByProperty("type", "Mesh");
-    assert.instanceOf(mesh, Mesh);
-    const geometry = mesh.geometry;
-    assert.instanceOf(geometry, BoxGeometry);
-    const disposed = vi.spyOn(geometry, "dispose");
-
-    await wrapper.setProps({ show: false });
-    await nextTick();
+    expect(mesh.geometry).toBe(handed);
 
     expect(disposed).toHaveBeenCalledExactlyOnceWith();
-    expect(mesh.geometry).not.toBe(geometry);
+    expect(handedDisposed).not.toHaveBeenCalled();
+  });
+
+  test("a box that unmounts leaves alone a geometry the parent handed in while it was mounted", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneBoxGeometryHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, show: true, width: 0.1 },
+    });
+    await flushPromises();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    const handed = new BufferGeometry();
+    await wrapper.setProps({ geometry: handed });
+    await nextTick();
+
+    expect(mesh.geometry).toBe(handed);
+
+    await wrapper.setProps({ show: false });
+    await nextTick();
+
+    expect(mesh.geometry).toBe(handed);
   });
 
   test("a box piece rebuilds its geometry when its size changes, and releases the one it replaces", async () => {

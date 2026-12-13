@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { WebGPURenderer } from "three/webgpu";
+import type { BufferGeometry, WebGPURenderer } from "three/webgpu";
 
 import SceneBoxGeometry from "#src/components/SceneBoxGeometry.vue";
 import SceneCanvas from "#src/components/SceneCanvas.vue";
@@ -9,6 +9,7 @@ import { SceneRenderMode } from "#src/models/SceneRenderMode";
 
 interface Props {
   createRenderer: (canvas: HTMLCanvasElement) => WebGPURenderer;
+  geometry?: BufferGeometry | undefined;
   show?: boolean | undefined;
   width: number;
 }
@@ -20,7 +21,7 @@ const renderMode = SceneRenderMode.Manual;
 <template>
   <SceneCanvas :create-renderer :render-mode>
     <ScenePerspectiveCamera />
-    <SceneMesh>
+    <SceneMesh :geometry>
       <SceneBoxGeometry v-if="show" :width />
     </SceneMesh>
   </SceneCanvas>
