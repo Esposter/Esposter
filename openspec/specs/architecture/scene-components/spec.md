@@ -86,14 +86,14 @@ The genshin-engine package SHALL depend on no Vue and no TresJS package.
 
 ### Requirement: A Converted Scene Keeps Its Captures And Frame Time
 
-A scene converted to scene pieces SHALL keep its parity captures unchanged and SHALL NOT raise its frame time. Its bundle is recorded in the bundle size record and is not a gate.
+A scene converted to scene pieces SHALL keep each parity capture within the bound its screen is held to, and SHALL NOT raise its frame time. Its bundle is recorded in the bundle size record and is not a gate.
 
-#### Scenario: a converted scene's parity captures are unchanged
+#### Scenario: a converted scene's parity captures hold to their bounds
 
 - **GIVEN** a scene converted to scene pieces
 - **WHEN** its parity captures are compared with its baselines
 - **THEN** the `LoginScreen` and `PropsFixture` captures match their baselines in every colour channel
-- **AND** the `WorldScreen` capture's mean difference from its baseline is no more than 0.1 percent of full scale
+- **AND** the `WorldScreen` capture's mean difference over every colour channel is no more than 0.1 percent of full scale
 
 #### Scenario: a converted scene's frame time is not worse
 
@@ -107,9 +107,9 @@ A scene converted to scene pieces SHALL keep its parity captures unchanged and S
 - **WHEN** the build's size record is read
 - **THEN** the bundle is recorded in the bundle size record, and no gate reads it
 
-#### Scenario: a pilot that misses a gate stops the conversion
+#### Scenario: a converted scene that misses a gate stops the conversion
 
-- **GIVEN** a pilot scene that fails one of its two gates
+- **GIVEN** a converted scene that fails one of its two gates
 - **WHEN** the gate's result is read
 - **THEN** the conversion of the remaining scenes does not start and the cause is recorded in this capability's design
 
@@ -206,5 +206,5 @@ The scene layer SHALL be designed from the upstream audit of TresJS, SHALL expos
 #### Scenario: the layer is judged on parity, frame time and no TresJS import left, not on bytes
 
 - **GIVEN** every scene converted to scene pieces
-- **WHEN** the three done-gate measures are read against the TresJS build of the same scenes
-- **THEN** every converted scene's parity captures are unchanged, the median frame time is lower in aggregate and not higher on any converted scene, and no file imports a TresJS package
+- **WHEN** the three measures are read against the TresJS build of the same scenes
+- **THEN** every converted scene's parity captures hold to their bounds, the median frame time is lower in aggregate and not higher on any converted scene, and no file imports a TresJS package
