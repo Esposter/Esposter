@@ -27,6 +27,7 @@ flowchart LR
 - **The globe's code loads when the reader nears it.** The globe is the last section of the page and three.js is most of its weight, so the globe's section holds a box of the globe's size and mounts the globe, as a lazy component, once the box is within a screen of the viewport. The data is a few kilobytes and stays in the chunk; the saving is the renderer a reader who never scrolls that far never downloads. Rejected: Nuxt's `hydrate-on-visible`, which hydrates server-rendered markup, and the globe renders nothing on the server; and the `ClientOnly` wrapper alone, which still fetched the chunk on arrival.
 - **The arcs share one ring geometry.** Every landing ring is the same shape, so one geometry serves them all and only the material, scale and opacity differ.
 - **The globe stands still when it cannot move.** Under reduced motion the arcs are drawn whole and the loop draws one frame; off screen the loop stops.
+- **The WebGL context is released on unmount.** The teardown disposes every geometry and material the scene made, then the renderer, then calls `forceContextLoss()`, so the GPU context is freed when the globe leaves the page rather than when the renderer is garbage-collected (`apps/web/app/services/visual/globe/createGlobeScene.ts`, reached from `apps/web/app/composables/visual/useGlobeScene.ts`'s scope disposal).
 
 ## Key files
 
