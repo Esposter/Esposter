@@ -1,6 +1,5 @@
 // @vitest-environment happy-dom
 import type { SceneRegistry } from "#src/internal/models/SceneRegistry";
-import type { SceneSize } from "#src/models/SceneSize";
 import type { WebGPURenderer } from "three/webgpu";
 
 import { createSceneLoop } from "#src/internal/services/createSceneLoop";
@@ -17,13 +16,22 @@ const createRegistry = (camera: PerspectiveCamera): SceneRegistry => ({
   frames: [],
   framesDrawn: new Set(),
 });
+// A manual loop over a fake renderer, on a box with no area that its resizes set
+const createLoop = (registry: SceneRegistry, options: { onReady?: () => void } = {}) =>
+  createSceneLoop(
+    createFakeRenderer() as unknown as WebGPURenderer,
+    new Scene(),
+    registry,
+    { height: 0, pixelRatio: 1, width: 0 },
+    { onError: vi.fn<(error: unknown) => void>(), ...options },
+    SceneRenderMode.Manual,
+  );
 
 describe(createSceneLoop, () => {
   // Upstream: tres #607. A callback that unmounts a later piece must not leave that piece's callback to run this frame
   test("a frame callback an earlier callback removed this frame does not run", () => {
     expect.hasAssertions();
 
-    const renderer = createFakeRenderer();
     const registry = createRegistry(new PerspectiveCamera());
     const later = vi.fn<() => void>();
     const laterEntry = { callback: later, priority: 1 };
@@ -36,15 +44,7 @@ describe(createSceneLoop, () => {
       },
       laterEntry,
     ];
-    const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
-    const loop = createSceneLoop(
-      renderer as unknown as WebGPURenderer,
-      new Scene(),
-      registry,
-      size,
-      { onError: vi.fn<(error: unknown) => void>() },
-      SceneRenderMode.Manual,
-    );
+    const loop = createLoop(registry);
 
     loop.resize({ height: 1, width: 1 });
     loop.advance();
@@ -57,18 +57,9 @@ describe(createSceneLoop, () => {
   test("a manual canvas that gains area by a resize signals ready with no frame after it", async () => {
     expect.hasAssertions();
 
-    const renderer = createFakeRenderer();
     const registry = createRegistry(new PerspectiveCamera());
     const onReady = vi.fn<() => void>();
-    const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
-    const loop = createSceneLoop(
-      renderer as unknown as WebGPURenderer,
-      new Scene(),
-      registry,
-      size,
-      { onError: vi.fn<(error: unknown) => void>(), onReady },
-      SceneRenderMode.Manual,
-    );
+    const loop = createLoop(registry, { onReady });
 
     await loop.begin();
 
@@ -86,7 +77,6 @@ describe(createSceneLoop, () => {
   test("the first frame after the canvas had no area carries no delta", () => {
     expect.hasAssertions();
 
-    const renderer = createFakeRenderer();
     const registry = createRegistry(new PerspectiveCamera());
     const deltas: number[] = [];
     registry.frames.push({
@@ -95,15 +85,7 @@ describe(createSceneLoop, () => {
       },
       priority: 0,
     });
-    const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
-    const loop = createSceneLoop(
-      renderer as unknown as WebGPURenderer,
-      new Scene(),
-      registry,
-      size,
-      { onError: vi.fn<(error: unknown) => void>() },
-      SceneRenderMode.Manual,
-    );
+    const loop = createLoop(registry);
     const now = vi.spyOn(performance, "now");
 
     loop.resize({ height: 1, width: 1 });
