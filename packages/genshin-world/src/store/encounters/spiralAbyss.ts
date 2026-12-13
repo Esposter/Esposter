@@ -108,7 +108,7 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
     return camp ? [camp] : [];
   });
   // The entrance opened: its tables are read the first time it opens and held after, and the period covering the
-  // Instant it Opened gives the entry its blessing and the floors it offers. A read that fails is logged, and the next
+  // Instant it opened gives the entry its blessing and the floors it offers. A read that fails is logged, and the next
   // Open reads again. An open while the read is on its way starts no second read, and the read's period is the one its
   // First open gave
   let isReadingAbyssTables = false;
@@ -184,8 +184,8 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
     startAbyssChamber(pending.floor, pending.chamber, towerBuffId);
   };
   // A chamber over, cleared or failed. A clear is settled into its cycle's progress with its first-time rewards paid,
-  // And carries The party into the next chamber. A clear whose rewards the bag cannot take, or whose rewards have not
-  // Read, is not recorded, And the console names it. Either way the arena and the Benediction's lines end
+  // And carries the party into the next chamber. A clear whose rewards the bag cannot take, or whose rewards have not
+  // Read, is not recorded, and the console names it. Either way the arena and the Benediction's lines end
   const endAbyssChamber = (arena: AbyssArena) => {
     const period = abyssChamberPeriod.value;
     abyssArena.value = undefined;

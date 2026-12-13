@@ -34,7 +34,6 @@ vi.mock(import("#src/services/resident/readStandingTalks"));
 vi.mock(import("#src/services/resident/StandingTalkTextLoaderMap"));
 
 // The options the talks read, as fixtures of the world. A test overrides only the option it is about
-
 const talkOptions = (
   overrides: Partial<Parameters<typeof useWorldTalks>[0]> = {},
 ): Parameters<typeof useWorldTalks>[0] => ({

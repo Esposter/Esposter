@@ -39,7 +39,7 @@ import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
 
 // The talks a resident begins and the talk the world runs, held by id: the quests in progress hold theirs, the quests
-// Not Yet started the talks offering them, and the residents their standing talks, read with their words as the world
+// Not yet started the talks offering them, and the residents their standing talks, read with their words as the world
 // Starts. A quest's talk wins a shared id
 export const useWorldTalks = ({
   claimKatheryneBonus,
@@ -96,7 +96,7 @@ export const useWorldTalks = ({
   const gcgLevels = shallowRef<GcgLevels>();
   const gcgDuelRule = shallowRef<typeof findGcgTalkDuelGameId>();
   // The standing talks, their words and the card game's levels are read once the world is ready: a resident's row and
-  // A talk need them only once the player is in the world, so the first frame does not wait on them
+  // A talk needs them only once the player is in the world, so the first frame does not wait on them
   worldSessionStore.onWorldReady(() => {
     getSynchronizedFunction(() =>
       runInSession(
@@ -155,7 +155,7 @@ export const useWorldTalks = ({
   // Every talk's words, the quests' and the standing talks', which name a standing talk's offers by their quest's title
   const talkTextMap = computed(() => ({ ...questTextMap.value, ...standingTalkTextMap.value }));
   // The quest talks the talk running offers on its first line: a standing talk offers each one open to the characters
-  // It Is begun on, and a quest's talk offers none
+  // It is begun on, and a quest's talk offers none
   const talkOffers = computed(() =>
     talk.value && standingTalks.value.includes(talk.value)
       ? getTalkOffers(questsOpen.value, questProgressMap.value, talk.value.npcIds)

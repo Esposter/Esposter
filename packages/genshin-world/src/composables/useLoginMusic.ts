@@ -41,7 +41,7 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
   // Browser's autoplay Policy may start the context suspended, and then the music waits for the first pointer or key
   // Press anywhere on the Window, and starts there from its beginning. The music starts once its recordings are
   // Decoded, skipping only those that fail, unless the screen has gone by then. Each channel passes
-  // The gain its stored volume sets, As the Settings Screen keeps it
+  // The gain its stored volume sets, as the Settings Screen keeps it
   let close: (() => Promise<void>) | undefined;
   let playDoorForming: ((leftMs: number) => void) | undefined;
   let formingEnded: Promise<void> | undefined;
