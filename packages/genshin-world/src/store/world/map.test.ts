@@ -208,6 +208,7 @@ describe(useWorldMapStore, () => {
   const createWorldMap = (
     savedUnlockedLandmarkIds: ReadonlySet<string> = new Set<string>(),
     savedRequestClaimedAts: readonly Temporal.Instant[] = [],
+    characterBody = CHARACTER_BODY,
   ) => {
     const placedDoings = shallowRef<PlacedDoing[]>([]);
     const recordedDoingIds = shallowRef<ReadonlySet<string>>(new Set<string>());
@@ -228,7 +229,7 @@ describe(useWorldMapStore, () => {
       reputation: startingReputation,
       requestClaimedAts: savedRequestClaimedAts,
     });
-    worldMapStore.start(REGION_DATA_BASE_URL, savedUnlockedLandmarkIds, CHARACTER_BODY);
+    worldMapStore.start(REGION_DATA_BASE_URL, savedUnlockedLandmarkIds, characterBody);
     useWorldExploration({ placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
     const { jumpLandmarks, jumpPose, lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } =
       storeToRefs(worldMapStore);
@@ -493,14 +494,31 @@ describe(useWorldMapStore, () => {
     expect(unlockedLandmarks.value).toStrictEqual([waypoint]);
   });
 
-  test("a team revived with a waypoint unlocked is jumped to the nearest one", async () => {
+  test("a team revived with two waypoints unlocked is jumped to the one nearer its character, not the first", async () => {
     expect.hasAssertions();
 
-    const { events, jumpPose } = createWorldMap(new Set([waypoint.id]));
+    // The first waypoint is nearer the origin, and the second nearer the character, so a jump from the origin picks the
+    // First, and one from the character's own place picks the second
+    const westWaypoint: WaypointLandmark = {
+      ...waypoint,
+      arrival: { ...waypoint.arrival, position: { x: -100, z: 0 } },
+      id: `${REGION_ID}-waypoint-west`,
+      position: { x: -100, z: 0 },
+    };
+    const eastWaypoint: WaypointLandmark = {
+      ...waypoint,
+      arrival: { ...waypoint.arrival, position: { x: 300, z: 0 } },
+      id: `${REGION_ID}-waypoint-east`,
+      position: { x: 300, z: 0 },
+    };
+    vi.mocked(readRegionLandmarks).mockResolvedValue({ landmarks: [westWaypoint, eastWaypoint] });
+    const { events, jumpPose } = createWorldMap(new Set([eastWaypoint.id, westWaypoint.id]), [], {
+      position: { x: 350, z: 0 },
+    });
     await flushReads();
     events.emit("partyRevived");
 
-    expect(jumpPose.value).toStrictEqual(computeJumpPose(waypoint));
+    expect(jumpPose.value).toStrictEqual(computeJumpPose(eastWaypoint));
   });
 
   test("a team revived with no waypoint unlocked is not jumped", async () => {
