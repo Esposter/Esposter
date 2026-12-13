@@ -10,7 +10,7 @@ import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
-// The world's seeded random source, which each forged item's talent draws from, is the combat's kit's
+// The world's seeded random source, which each forged item's talent draws from, is the combat kit's random
 const worldCombatStore = useWorldCombatStore();
 const { kitContext } = worldCombatStore;
 const worldForgeStore = useWorldForgeStore();

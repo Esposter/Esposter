@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { getCharacterName } = defineProps<Props>();
-// The world's seeded random source, which each craft's talent draws from, is the combat's kit's
+// The world's seeded random source, which each craft's talent draws from, is the combat kit's random
 const worldCombatStore = useWorldCombatStore();
 const { kitContext } = worldCombatStore;
 // The bench's progress and its counts are the crafting store's, the party's crafters are the party's, and the rank, the

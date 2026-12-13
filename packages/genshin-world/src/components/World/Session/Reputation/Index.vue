@@ -7,7 +7,7 @@ import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
-// The world's seeded random source, which a bounty taken draws its target from, is the combat's kit's
+// The world's seeded random source, which a bounty taken draws its target from, is the combat kit's random
 const worldCombatStore = useWorldCombatStore();
 const { kitContext } = worldCombatStore;
 const worldReputationStore = useWorldReputationStore();

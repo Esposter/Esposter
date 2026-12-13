@@ -10,7 +10,7 @@ import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
-// The world's seeded random source, which the dish's quality and the talent's roll draw from, is the combat's kit's
+// The world's seeded random source, which the dish's quality and the talent's roll draw from, is the kit's random
 const worldCombatStore = useWorldCombatStore();
 const { kitContext } = worldCombatStore;
 // The stove's cooking screen and the processing bench's screen, opened over the world. The recipes, the progress
