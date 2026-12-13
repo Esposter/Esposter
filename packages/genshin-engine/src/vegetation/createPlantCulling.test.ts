@@ -1,6 +1,7 @@
 import type { Renderer } from "three/webgpu";
 
-import { createInstanceMatrixBuffer, writeInstanceMatrices } from "#src/culling/createInstanceMatrixBuffer";
+import { createInstanceMatrixBuffer } from "#src/culling/createInstanceMatrixBuffer";
+import { writeInstanceMatrices } from "#src/culling/writeInstanceMatrices";
 import { createPlantCulling } from "#src/vegetation/createPlantCulling";
 import { Matrix4, Vector3 } from "three";
 import { uniform } from "three/tsl";
