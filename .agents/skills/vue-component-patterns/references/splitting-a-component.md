@@ -20,9 +20,9 @@ The goal is a root `Index.vue` that reads as a bill of materials: its `<script s
 A root cut into group composables moves its calls and also the dependency list each call read: the new composable takes
 one options object that restates, with types, every value the moved calls took from above, and returns every name the
 root and the template read below. When a group's options list is long, the cut moves the root's weight into an option
-interface and a return list, and the package grows. Measured on the Genshin session root (`packages/genshin-world/src/components/World/Session/Index.vue`,
-several hundred script lines of calls to composables), five cuts by feature each took some tens of lines out of the root and put over a hundred
-net lines into the package, with tens of options each: hundreds of net lines added to take fewer than a hundred out. They were not taken.
+interface and a return list, and the package grows. On the Genshin session root (`packages/genshin-world/src/components/World/Session/Index.vue`,
+several hundred script lines of calls to composables), a cut by feature takes some tens of lines out of the root and puts over a hundred
+net lines into the package, with tens of options each, so such cuts are not taken.
 
 So a cut is made in this order, and each step is judged by the lines it leaves behind:
 
@@ -33,8 +33,8 @@ So a cut is made in this order, and each step is judged by the lines it leaves b
 2. **Read what another feature produces from that feature's store.** A feature whose results two or more other calls
    took in as options is a store those calls read (`src/store/<feature>.ts`, one way, started by the root before the save
    watches it), judged by its slice's count over the production code. A feature that one call reads, or whose count is
-   positive, stays a composable with its own options (the `genshin-world-feature-stores` change, which took the root's
-   option keys from 388 to 182 and its calls from 48 to 36, and records each refusal with its numbers).
+   positive, stays a composable with its own options (the `openspec/changes/archive/2026-11-03-genshin-world-feature-stores` change took the root's
+   option keys and calls down, and records each refusal with its numbers).
 3. **Cut a group only when it has fewer inputs than statements.** A group with a short options list (a handful of values)
    and a name that says one feature is a composable; a group whose list runs to twenty values is the root's wiring under
    another name. The root that stays long because of its arguments is the integration root the form allows, and it is
@@ -43,11 +43,11 @@ So a cut is made in this order, and each step is judged by the lines it leaves b
 
 ## A layer that forwards is not a cut
 
-A child that holds no state and no logic, takes its values as props and hands each to a component the root could mount itself, is a restated interface and not a boundary. Its script (the props interface, the destructure, the emits) is the cost, and on the Genshin session root it was longer than the child's own template in every case. The five overlay layers (HUD, workshop, screens, statue, challenge) were cut that way, each between 11 and 60 props, and inlining them took about 540 lines out of the package and put about 150 into the root, with the typecheck and lint unchanged. A child earns its place by owning something the root does not: state, a composable, a style, or a piece of logic that moves with it. A layer that owns none of those goes back into the root, and the length of the root is the integration root the form allows (`normal-form.md`), not a reason for the layer.
+A child that holds no state and no logic, takes its values as props and hands each to a component the root could mount itself, is a restated interface and not a boundary. Its script (the props interface, the destructure, the emits) is the cost, and on the Genshin session root it was longer than the child's own template in every case. The overlay layers of the Genshin session root (HUD, workshop, screens, statue, challenge) are cut that way, each with a few dozen props at most, and inlining them takes hundreds of lines out of the package and adds under two hundred to the root, with the typecheck and lint unchanged. A child earns its place by owning something the root does not: state, a composable, a style, or a piece of logic that moves with it. A layer that owns none of those goes back into the root, and the length of the root is the integration root the form allows (`normal-form.md`), not a reason for the layer.
 
 ## A cut never bends to the checker
 
-A cut is decided by role, in the order above, and by nothing the typecheck tolerates. A layer is never split, merged, renamed or thinned so that a tool passes it, and a rule that counts something the checker happens to limit is not written. When the right cut makes the checker fail, the checker is what is wrong: the gap is drafted as an upstream report (the `todos` skill, `references/upstream-reports.md`), and the code keeps the working shape under an `@TODO` that the fix deletes. The measure holds the other way too. A cut the checker rejects is still judged on what it adds and removes, so a failing build is no reason to want the cut back. The session root's menu layer shows both: a forwarding child for it failed the checker, which then lost a component's earliest events from its event map once the component declared more than sixteen (a defect since fixed upstream), and measured on the real file it also adds more lines than it removes, which alone keeps it out. The same measure applies to every limit: a cut is not made to get under a file-length target, an event count or a prop count, and a limit that a cut would have to bend the code to meet is the limit to change. The layer stays in the root, and `openspec/rejected/genshin/session-menu-layer/design.md` holds the measurements and the recorded child.
+A cut is decided by role, in the order above, and by nothing the typecheck tolerates. A layer is never split, merged, renamed or thinned so that a tool passes it, and a rule that counts something the checker happens to limit is not written. When the right cut makes the checker fail, the checker is what is wrong: the gap is drafted as an upstream report (the `todos` skill, `references/upstream-reports.md`), and the code keeps the working shape under an `@TODO` that the fix deletes. The measure holds the other way too. A cut the checker rejects is still judged on what it adds and removes, so a failing build is no reason to want the cut back. The session root's menu layer shows both: a forwarding child for it failed the checker, which then lost a component's earliest events from its event map once the component declared more than sixteen, and measured on the real file it also adds more lines than it removes, which alone keeps it out. The same measure applies to every limit: a cut is not made to get under a file-length target, an event count or a prop count, and a limit that a cut would have to bend the code to meet is the limit to change. The layer stays in the root, and `openspec/rejected/genshin/session-menu-layer/design.md` holds the measurements and the recorded child.
 
 ## Where the pieces live
 
@@ -58,7 +58,3 @@ A cut is decided by role, in the order above, and by nothing the typecheck toler
 ## Behaviour does not change
 
 A Genshin screen is compared pixel by pixel against reference images, so the rendered DOM, classes, inline styles and attributes are identical after the cut. A child's root is the element it replaces, with no wrapper added, and a `<style scoped>` rule that reaches into a moved part moves with it, unchanged. A defect seen on the way is reported and left. The typecheck of the package is the check that a cut kept its names and types, and runs from the main checkout, since a worktree has no built `dist`.
-
-## Dating the ledger
-
-A row of the `vue-components` ledger lists several directories, so a pass dates it only once every file in it that is past the target has been judged: cut where a role separates, or left whole because its structure is simple, with the reason in the commit body. The commit that completes the row carries the `Ledger: vue-components | <unit>` trailer, never a cut that finished one file of several.

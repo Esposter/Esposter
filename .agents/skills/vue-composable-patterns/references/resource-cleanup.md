@@ -32,4 +32,4 @@ A component of the compile mode that renders without a virtual DOM has no instan
 - **Tear down through a captured scope.** Capture `getCurrentScope()` before the await, then run the later work in `scope.run(...)`, where a watch, a listener or an `onScopeDispose` belongs to the owner and stops with it. A watch made that way needs no manual `stop` and no unmount hook.
 - **A composable that needs the parent's attributes reads them through the attributes API**, never off the instance.
 
-The audit that made these rules found every instance read in the app was one of these two purposes, so no other replacement exists to reach for.
+Every instance read in the app serves one of these two purposes, so no other replacement exists to reach for.
