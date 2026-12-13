@@ -8,3 +8,7 @@ The package takes a registry from its consumer: each block type's props schema a
 
 - [RFC 6902 — JSON Patch](https://www.rfc-editor.org/rfc/rfc6902.html) — the operations a command returns.
 - [Puck — Data](https://puckeditor.com/docs/api-reference/data) — the tree's shape and the allow lists a slot carries.
+
+## Open
+
+- [ ] **The package's index re-exports every source file** — no source yet for a per-export review. `src/index.ts` re-exports each model, service and composable, so every export is public surface whether a consumer reads it or not. Done when the index holds only the exports a consumer reads.

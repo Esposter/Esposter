@@ -105,3 +105,7 @@ A session holds one document and one history, so a store that edits one document
 ## Sources
 
 - The `pinia` skill's rules that a store cannot be generic as a whole, that a generic member is a method, and that a store function is never forwarded through a wrapper, which decide where a shared shape can live.
+
+## Open
+
+- [ ] **`vue-survey-engine-headless`'s index re-exports every source file** — no source yet for a per-export review: `packages/vue-survey-engine-headless/src/index.ts` re-exports all of its source files, so every export is public surface. Done when the index holds only the exports a consumer reads.

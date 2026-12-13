@@ -9,8 +9,12 @@
 - **Lifecycle hook composables** — `onCreate`, `onUpdate`, `onNextTick`, and `onShutdown` register handlers against the injected scene key, mirroring Phaser's scene lifecycle inside Vue components. A handler a component registers from its setup ends with that component, except `onShutdown`: a shutdown is the scene's own teardown, so it still runs after the component has unmounted.
 - **Pinia stores** — `usePhaserStore` (game instance, scene switching, parallel scenes), `useCameraStore` (fades), `useInputStore` (input gating), and `useTextStore` (default text style). Phaser objects held in stores are wrapped in `markRaw` so Vue never proxies engine internals.
 
-The library is mature — there is no active roadmap. Ideas for new components or composables were evaluated and settled in [rejected](../../rejected/vue-phaserjs/) (one page per idea); most Phaser primitives that don't map to a Vue component hierarchy are intentionally left as imperative calls on the object received from `@complete`. The remaining unwrapped game-object types are [deferred](../../rejected/vue-phaserjs/remaining-gameobject-components/design.md) until a scene needs one.
+The library is mature — there is no active roadmap, and its open items are listed at the foot of this page. Ideas for new components or composables were evaluated and settled in [rejected](../../rejected/vue-phaserjs/) (one page per idea); most Phaser primitives that don't map to a Vue component hierarchy are intentionally left as imperative calls on the object received from `@complete`. The remaining unwrapped game-object types are [deferred](../../rejected/vue-phaserjs/remaining-gameobject-components/design.md) until a scene needs one.
 
 The pointer helpers a scene uses beside its components — the click outside behind `@clickoutside`, a slider thumb and a four-way virtual joystick — are [input](input/design.md).
 
 Every component is exercised against a real headless Phaser game rather than a mock — [testing](testing/design.md) covers how, and what that buys.
+
+## Open
+
+- [ ] **The scene shell's teardown is hand-written** — no source yet for a replacement. `Scene.vue` and `Game.vue` tear down in `onUnmounted`, the one removing the scene's shutdown listener and the other destroying the game, rather than through a scope as the scene pieces of `vue-threejs-headless` do. Done when a change of its own reviews the shell's teardown.
