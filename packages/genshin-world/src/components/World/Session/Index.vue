@@ -25,8 +25,6 @@ import MenuScreen from "#src/components/Menu/Screen/Index.vue";
 import MenuSettings from "#src/components/Menu/Settings/Index.vue";
 import MenuTime from "#src/components/Menu/Time/Index.vue";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
-import SpiralAbyssBenediction from "#src/components/SpiralAbyss/Benediction/Index.vue";
-import SpiralAbyssEntryScreen from "#src/components/SpiralAbyss/Entry/Index.vue";
 import WorldEffects from "#src/components/World/Effects/Index.vue";
 import WorldEnemyNameTags from "#src/components/World/EnemyNameTags/Index.vue";
 import WorldMail from "#src/components/World/Mail/Index.vue";
@@ -41,6 +39,7 @@ import WorldSessionReputation from "#src/components/World/Session/Reputation/Ind
 import WorldSessionShopBargains from "#src/components/World/Session/Shop/Bargains/Index.vue";
 import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
 import WorldSessionShortcutWheel from "#src/components/World/Session/ShortcutWheel/Index.vue";
+import WorldSessionSpiralAbyss from "#src/components/World/Session/SpiralAbyss/Index.vue";
 import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
 import WorldSessionWish from "#src/components/World/Session/Wish/Index.vue";
 import TipPopup from "#src/components/World/Tip/Index.vue";
@@ -565,24 +564,11 @@ const { travelerBonusLines, travelerElement } = storeToRefs(worldRestorativePowe
 const { start: startRestorativePower, stop: stopRestorativePower } = worldRestorativePowerStore;
 startRestorativePower(savedState.unlockedLandmarkIds);
 onUnmounted(stopRestorativePower);
-// The Spiral Abyss on the world: its entry, its chambers in the arena beside the entrance, and the bonus lines a
-// Chamber's Benediction gives the whole party, which the combat reads
+// The Spiral Abyss's camps, which the enemies fight, and its progress, which the save holds, and its start and stop
+// As the session runs
 const worldSpiralAbyssStore = useWorldSpiralAbyssStore();
-const {
-  abyssBlessing,
-  abyssCamps,
-  abyssChoiceChamberIndex,
-  abyssChoiceFloorIndex,
-  abyssChoices,
-  abyssFloorsOffered,
-  abyssProgressMap,
-} = storeToRefs(worldSpiralAbyssStore);
-const {
-  chooseAbyssBenediction,
-  enterAbyssChamber,
-  start: startSpiralAbyss,
-  stop: stopSpiralAbyss,
-} = worldSpiralAbyssStore;
+const { abyssCamps, abyssProgressMap } = storeToRefs(worldSpiralAbyssStore);
+const { start: startSpiralAbyss, stop: stopSpiralAbyss } = worldSpiralAbyssStore;
 // The constellations each character holds and the name of its own Stella Fortuna, which the character screen and the
 // Wish read
 const worldConstellationsStore = useWorldConstellationsStore();
@@ -1340,27 +1326,7 @@ useWorldSaveSync({
         closeScreen();
       "
     />
-    <SpiralAbyssEntryScreen
-      v-if="screenKind === ScreenKind.SpiralAbyss"
-      :blessing="abyssBlessing"
-      :floors="abyssFloorsOffered"
-      :game-text
-      :name-text
-      @choose="(floorId, chamberId) => {
-        enterAbyssChamber(floorId, chamberId);
-        closeScreen();
-      }"
-      @close="closeScreen()"
-    />
-    <SpiralAbyssBenediction
-      v-if="abyssChoices"
-      :chamber="abyssChoiceChamberIndex"
-      :choices="abyssChoices"
-      :floor="abyssChoiceFloorIndex"
-      :game-text
-      :name-text
-      @choose="(towerBuffId) => chooseAbyssBenediction(towerBuffId)"
-    />
+    <WorldSessionSpiralAbyss />
     <WorldSessionCooking />
     <WorldSessionCrafting :get-character-name />
     <WorldSessionForge />
