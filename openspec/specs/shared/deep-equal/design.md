@@ -168,7 +168,6 @@ A pull request carries the verdict of the issue it fixes, or its own verdict whe
 ## Notes
 
 - A caller that relied on two different Sets being equal would see them unequal. None of the callers does.
-- Cyclic structures are not detected: a comparison of one overflows the stack, as the upstream's does (#37 above).
 
 ## Key files
 

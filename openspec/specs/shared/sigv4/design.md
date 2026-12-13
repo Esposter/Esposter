@@ -24,7 +24,7 @@ The surface is the slice R2 uses:
 - **The payload is unsigned** unless the request names its hash in `X-Amz-Content-Sha256`, so a body is sent without being read and hashed first.
 - **A presigned URL's query is sent exactly as it was signed.** `URL` would write a space as `+` and leave `*` bare, so the signer writes the canonical query back into the URL.
 - **The signing time is an input**, defaulting to the clock, so a caller that knows the server's clock runs ahead can sign at its time.
-- **Retries live in the fetch, not the signer.** A 5xx or a 429 is sent again after a wait drawn at random below a ceiling that doubles each time, ten times by default. A streamed body is sent once, since the first attempt spends it.
+- **Retries live in the fetch, not the signer.** A 5xx or a 429 is sent again after a wait drawn at random below a ceiling that doubles each time, for as many retries as `packages/shared/src/internal/services/sigv4/constants.ts` declares. A streamed body is sent once, since the first attempt spends it.
 
 ### Deliberate differences from aws4fetch
 

@@ -155,7 +155,7 @@ The quest tracker SHALL show the quest that V navigates to, with its step and ho
 - **GIVEN** a quest is in progress
 - **WHEN** the player presses V in the world or presses the tracker (V is "Quest Navigation" on the wiki's Controls page, `{cache-root}/genshin-wiki/Page_Controls.json`, wikitext line 109)
 - **THEN** the tracker's quest is navigated to
-- **AND** a beam rises over its first objective once the character is 50 metres or more from it (`onBeforeRender` in `packages/genshin-world/src/components/Quest/Beam/Index.vue`, which sets it from `QUEST_BEAM_MIN_DISTANCE`; the wiki's Quest page gives the same distance, `{cache-root}/genshin-wiki/Page_Quest.json`, wikitext line 33)
+- **AND** a beam rises over its first objective once the character is 50 metres or more from it (the wiki's Quest page gives the same distance, `{cache-root}/genshin-wiki/Page_Quest.json`, wikitext line 33)
 
 #### Scenario: With no quest loaded the tracker stays empty
 

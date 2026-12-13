@@ -73,7 +73,7 @@ Every white of the opening SHALL be a shade a step under full white.
 
 - **GIVEN** the opening is on screen
 - **WHEN** its white backgrounds are drawn
-- **THEN** each is the game's near-white rather than full white (background 253)
+- **THEN** each is the game's near-white rather than full white (the value `GAME_WHITE` declares)
 
 ### Requirement: All logos share one canvas
 

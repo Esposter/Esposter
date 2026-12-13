@@ -76,5 +76,3 @@ The cloud layer SHALL draw no settings for an hour until that hour's solve beats
 
 - **WHEN** an hour has no solved layer settings
 - **THEN** the layer is drawn with none
-
-## Open

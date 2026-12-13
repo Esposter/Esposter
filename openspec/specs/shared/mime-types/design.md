@@ -20,7 +20,7 @@ flowchart TD
   extensionMap --> caller
 ```
 
-- **The dataset is read on first use**, not at import. A bundle that reaches none of the three functions never carries the dataset JSON, and `@esposter/shared` stays `sideEffects: false`.
+- **The dataset is read on first use**, not at import. A bundle that reaches none of the three functions never carries the dataset JSON, and `@esposter/shared` keeps the `sideEffects` flag its manifest sets.
 - **One media type per extension.** Several types can list one extension (`mp4` is claimed by `application/mp4` and `video/mp4`). `getMimeScore` ranks them the way `mime-score` does, and the higher score keeps the extension. A tie goes to the type the dataset lists later, which is the order `mime-types` uses; the dataset the catalog pins has no tie at the top.
 - **`extension` returns the first extension a type lists**, the order the dataset keeps.
 - **No `node:path`.** `lookup` reads a path's last segment itself, with the separators of both posix and Windows paths, so the function runs in a browser.
@@ -33,7 +33,7 @@ Every `jshttp/mime-types` issue, with its verdict. The four verdicts and what ea
 | :------------------------------------------------------ | :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [#165](https://github.com/jshttp/mime-types/issues/165) | In scope — defect  | Duplicate of #138; "resolves the extension .mp4 to video/mp4" in `lookup.test.ts`, and "prefers video/mp4 over application/mp4" in `getMimeScore.test.ts`                                                         |
 | [#162](https://github.com/jshttp/mime-types/issues/162) | Out of scope       | A backport into the v2 line, which this rewrite does not continue; `mime-db` is already the dataset here                                                                                                          |
-| [#159](https://github.com/jshttp/mime-types/issues/159) | In scope — defect  | Fixed by construction: `@esposter/shared` is `sideEffects: false`, and the dataset is read on first use, so an unused import is dropped by the bundler                                                            |
+| [#159](https://github.com/jshttp/mime-types/issues/159) | In scope — defect  | Fixed by construction: `@esposter/shared`'s manifest carries the `sideEffects` flag, and the dataset is read on first use, so an unused import is dropped by the bundler                                          |
 | [#157](https://github.com/jshttp/mime-types/issues/157) | In scope — defect  | Fixed by construction: the lookup reads a path's last segment itself, so no `node:path` import reaches a browser bundle                                                                                           |
 | [#156](https://github.com/jshttp/mime-types/issues/156) | In scope — defect  | The charset claim for `application/json` is the dataset's own, pinned by the `application/json` case in `contentType.test.ts`; the examples on this page quote only tested results                                |
 | [#153](https://github.com/jshttp/mime-types/issues/153) | In scope — defect  | Duplicate of #138; "resolves the extension mp4 to video/mp4" in `lookup.test.ts`                                                                                                                                  |

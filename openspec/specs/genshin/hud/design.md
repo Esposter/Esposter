@@ -89,6 +89,7 @@ flowchart TD
 | `packages/genshin-world/src/components/Hud/Glyph/Index.vue`                | A button's glyph drawn from its layers                                          |
 | `packages/genshin-world/src/models/hud/GlyphLayer.ts`                      | One tone of a glyph: its path and its share of white                            |
 | `packages/genshin-world/src/components/Hud/Screen/Index.fixture.ts`        | The HUD's parity fixture: the frame's party, member and tracked quest           |
+| `packages/genshin-world/src/components/Quest/Beam/Index.vue`               | The beam over a navigated objective, shown from `QUEST_BEAM_MIN_DISTANCE` off   |
 | `packages/genshin-world/src/models/hud/HudMember.ts`                       | The field member's figures the health and skill buttons read                    |
 | `packages/genshin-world/src/components/Hud/Stick/Index.vue`                | The touch layout's stick, appearing where a thumb lands on the left half        |
 | `packages/genshin-world/src/components/Hud/Touch/Index.vue`                | The touch layout's look drag on the right half, under the pieces                |
@@ -129,7 +130,7 @@ flowchart TD
 
 The open checks for the controls and shortcuts, the party's cooldown, the buttons' icons, the Paimon button and the stamina meter are recorded with their requirements in [the spec](spec.md).
 
-- [ ] **"TeamBtn_MP" is held by no other block** — no source yet: only the `04803507` layout folder was searched, and `ui-find` reads only the blocks already indexed, so `pnpm -C scripts genshin:assets ui-find "^TeamBtn_MP$" --block <block>` must run over each of the 1,985 `.blk` files under `{data-root}/genshin-parity/game/GenshinImpact_Data/StreamingAssets/AssetBundles/blocks`.
+- [ ] **"TeamBtn_MP" is held by no other block** — no source yet: only the `04803507` layout folder was searched, and `ui-find` reads only the blocks already indexed, so `pnpm -C scripts genshin:assets ui-find "^TeamBtn_MP$" --block <block>` must run over each `.blk` file under `{data-root}/genshin-parity/game/GenshinImpact_Data/StreamingAssets/AssetBundles/blocks`.
 - [ ] **Paimon's button is in the HUD's tree** — no source yet: no object under `InLevelMainPage.json` is named for it, and `packages/genshin-world/src/models/hud/HudInterfaceRectName.ts` has no Paimon path; `pnpm -C scripts genshin:assets ui-tree 04803507 InLevelMainPage` prints the tree's pieces to find the one that draws it.
 - [ ] **`SPBar` is anchored at the screen's middle** — no source yet: `{data-root}/genshin-parity/extracted/windrise/layout/04803507/GameObject/cab-d941eb770c630e0cf69edeb2ec596929/SPBarV2.json` holds no anchor fields, and its RectTransform was not matched here.
 - [ ] **The party rows sit 71.25 units above the container's middle on the keys' layout, and the party bar ends 173 units from the right edge on mobile** — no source yet: the RectTransforms of `TeamBtnContainer` and the party bar were not matched here, so the 173 is fitted to `hud-world-pickup`'s pixels.
