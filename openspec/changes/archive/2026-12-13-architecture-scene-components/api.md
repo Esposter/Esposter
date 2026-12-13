@@ -1,6 +1,6 @@
 # Scene API: vue-threejs-headless
 
-Task 2.2 of [the change](tasks.md). It designs the package from the [upstream audit](../../specs/vue-threejs-headless/upstream/design.md) and the phase 0 probes in [the design](design.md). No export is a TresJS name, and none re-exports or adapts one.
+Task 2.2 of [the change](tasks.md). It designs the package from the [upstream audit](../../../specs/vue-threejs-headless/upstream/design.md) and the phase 0 probes in [the design](design.md). No export is a TresJS name, and none re-exports or adapts one.
 
 The signatures below are the package as built. [The design's review section](design.md#design-review) records why they differ from the first sketch.
 
@@ -94,7 +94,7 @@ A manual canvas draws its owed frame on ready and on the first frame after a swi
 
 `inject` cannot see a provide made in the same component, so a component cannot call a piece composable in its own setup. A piece is a child, rendered in the slot of the component above it, and a slot's children inherit the provides of the component that renders the slot. That is how the template hierarchy is the scene hierarchy: `SceneCanvas` provides the context and the scene root, `SceneGroup` provides its group, and `SceneMesh` provides its mesh. A piece composable called in the host's own setup finds no provider and throws `SceneParentMissingError`, so the rule is enforced rather than documented.
 
-The rejected alternatives, an explicit `context` option and a `parent` option, are in the [scene pieces page](../../specs/vue-threejs-headless/scene-pieces/design.md), which owns that record.
+The rejected alternatives, an explicit `context` option and a `parent` option, are in the [scene pieces page](../../../specs/vue-threejs-headless/scene-pieces/design.md), which owns that record.
 
 ## The audit rules, and what each construction does
 
@@ -116,7 +116,7 @@ The rejected alternatives, an explicit `context` option and a `parent` option, a
 | 14 PERF    |      5 | No pointer pass in the package; frame time measured by the done gate                                                                                                                                       |
 | 15 HMR     |      3 | A template edit keeps each piece's object; a script edit re-creates it and disposes the old one once                                                                                                       |
 
-The issue numbers each rule answers are the audit's own rules section, the [upstream page](../../specs/vue-threejs-headless/upstream/design.md#rules-the-audit-gives-the-package-for-task-22), and each `MUST` row's test or reason is recorded there too. This page owns the construction column only.
+The issue numbers each rule answers are the audit's own rules section, the [upstream page](../../../specs/vue-threejs-headless/upstream/design.md#rules-the-audit-gives-the-package-for-task-22), and each `MUST` row's test or reason is recorded there too. This page owns the construction column only.
 
 ## The five canvas hosts, restructured
 
