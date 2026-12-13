@@ -240,8 +240,9 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
       matches: () => true,
       order: InteractionDispatchOrder.ActivateLandmark,
       run: ({ id }) => {
-        activateLandmark(id);
-        resonateStatue(id);
+        activateLandmark(id, () => {
+          resonateStatue(id);
+        });
       },
     });
     ({ characterBody, getMapCamera } = saved);

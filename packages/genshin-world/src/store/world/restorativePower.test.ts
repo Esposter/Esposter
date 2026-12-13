@@ -31,7 +31,8 @@ describe(useWorldRestorativePowerStore, () => {
     expect(resonatedRegionIds.value).toStrictEqual([RegionId.Mondstadt]);
 
     stop();
-    activateLandmark(LandmarkIdStatuePointId.WindriseStatueOfTheSeven);
+    // Another landmark's unlock changes the set a listener left behind would count the statue from again
+    activateLandmark("a");
     await nextTick();
 
     expect(resonatedRegionIds.value).toStrictEqual([]);

@@ -118,6 +118,7 @@ A Teleport Waypoint's first unlock SHALL pay the Primogems and Adventure EXP its
 - **GIVEN** a Teleport Waypoint has never been unlocked and the reward rows are still being read
 - **WHEN** the player unlocks it and the session stops before they arrive
 - **THEN** the waypoint is still locked and nothing is paid
+- **AND** a statue pressed the same way has not resonated its region
 
 ### Requirement: A hidden waypoint stays hidden until its step
 

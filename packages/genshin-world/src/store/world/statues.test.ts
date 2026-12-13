@@ -1,5 +1,6 @@
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
 import type { StatueLevel } from "#src/models/statue/StatueLevel";
+import type { TransPointReward } from "#src/models/transPoint/TransPointReward";
 
 import { OculusKind } from "#src/models/oculus/OculusKind";
 import { RegionId } from "#src/models/shared/RegionId";
@@ -7,10 +8,14 @@ import { flushReads } from "#src/services/shared/flushReads.test";
 import { OCULUS_REGION_ID, OCULUS_TOUCH_RADIUS } from "#src/services/statue/constants";
 import { readStatueLevels } from "#src/services/statue/readStatueLevels";
 import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
+import { readOpenWorldTransPointRewards } from "#src/services/transPoint/readOpenWorldTransPointRewards";
+import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { takeOne } from "@esposter/shared";
+import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
 
@@ -23,6 +28,7 @@ const PLACES: OculusPlace[] = [
 
 vi.mock(import("#src/services/statue/readOculusPlaces"), () => ({ readOculusPlaces: () => Promise.resolve(PLACES) }));
 vi.mock(import("#src/services/statue/readStatueLevels"));
+vi.mock(import("#src/services/transPoint/readOpenWorldTransPointRewards"));
 
 describe(useWorldStatuesStore, () => {
   const FAR_X = -100;
@@ -94,6 +100,36 @@ describe(useWorldStatuesStore, () => {
     await flushReads();
 
     expect(regionStatueProgressMap.value.size).toBe(0);
+  });
+
+  test("a locked statue pressed is neither unlocked nor resonated until its rewards are read", async () => {
+    expect.hasAssertions();
+
+    const rewardsRead = Promise.withResolvers<TransPointReward[]>();
+    vi.mocked(readOpenWorldTransPointRewards).mockReturnValueOnce(rewardsRead.promise);
+    vi.mocked(readStatueLevels).mockResolvedValueOnce([]);
+    const worldStatuesStore = await start();
+    const worldMapStore = useWorldMapStore();
+    const { dispatchInteraction } = useWorldInteractionStore();
+    const statueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
+    assert.exists(statueLandmarkId);
+
+    dispatchInteraction({
+      id: statueLandmarkId,
+      kind: InteractionKind.Activate,
+      name: "",
+      position: { x: 0, y: 0, z: 0 },
+    });
+    await flushReads();
+
+    expect(worldMapStore.unlockedLandmarkIds.has(statueLandmarkId)).toBe(false);
+    expect(worldStatuesStore.regionStatueProgressMap.size).toBe(0);
+
+    rewardsRead.resolve([]);
+    await flushReads();
+
+    expect(worldMapStore.unlockedLandmarkIds.has(statueLandmarkId)).toBe(true);
+    expect(worldStatuesStore.regionStatueProgressMap.size).toBe(1);
   });
 
   test("an Oculus whose region's levels arrive after its session has stopped is not found", async () => {

@@ -155,7 +155,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
   };
   // A landmark's unlock, the reward its transport point pays and what the world is told of it, in one step: the save
   // Never holds an unlock whose reward is unpaid. An unlocked landmark is left as it is, as it has no prompt
-  const unlockLandmark = (landmarkId: string, rewards: readonly TransPointReward[]) => {
+  const unlockLandmark = (landmarkId: string, rewards: readonly TransPointReward[], onUnlock?: () => void) => {
     if (unlockedLandmarkIds.value.has(landmarkId)) return;
     unlockedLandmarkIds.value = new Set([...unlockedLandmarkIds.value, landmarkId]);
     const transPointId = computeLandmarkPointId(landmarkId);
@@ -177,17 +177,19 @@ export const useWorldMapStore = defineStore("world/map", () => {
       events.emit("achievementEvents", [
         { kind: AchievementEventKind.TransPointUnlocked, quantity: 1, targetId: String(pointId) },
       ]);
+    onUnlock?.();
   };
   // A landmark the player activates is unlocked at once when its reward is at hand, and once the rewards are read
   // Otherwise, so a session that stops first leaves it to be activated again. A domain entrance has no transport
-  // Point, so pays nothing and waits for no read. The quest step that names a waypoint by its point finishes on this
-  const activateLandmark = (landmarkId: string) => {
-    if (computeLandmarkPointId(landmarkId) === undefined) unlockLandmark(landmarkId, []);
-    else if (transPointRewards.value) unlockLandmark(landmarkId, transPointRewards.value);
+  // Point, so pays nothing and waits for no read. The quest step that names a waypoint by its point finishes on this.
+  // What else an unlock brings is given to run with it, so none of it is saved for a landmark still locked
+  const activateLandmark = (landmarkId: string, onUnlock?: () => void) => {
+    if (computeLandmarkPointId(landmarkId) === undefined) unlockLandmark(landmarkId, [], onUnlock);
+    else if (transPointRewards.value) unlockLandmark(landmarkId, transPointRewards.value, onUnlock);
     else
       getSynchronizedFunction(() =>
         readTransPointRewards((rewards) => {
-          unlockLandmark(landmarkId, rewards);
+          unlockLandmark(landmarkId, rewards, onUnlock);
         }),
       )();
   };
