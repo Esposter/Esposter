@@ -1,7 +1,6 @@
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { SheerCold } from "#src/models/sheerCold/SheerCold";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
@@ -24,7 +23,6 @@ import { flushReads } from "#src/services/shared/flushReads.test";
 import { SHEER_COLD_DAMAGE_INTERVAL_SECONDS, SHEER_COLD_MAXIMUM } from "#src/services/sheerCold/constants";
 import { getSheerColdDamage } from "#src/services/sheerCold/getSheerColdDamage";
 import { stepSheerCold } from "#src/services/sheerCold/stepSheerCold";
-import { readStatueLevels } from "#src/services/statue/readStatueLevels";
 import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { enemyTables, startTestWorldCombat, statTables, TRAVELER_KIT } from "#src/store/encounters/combat.fixture";
 import { useWorldScreenStore } from "#src/store/session/screen";
@@ -89,10 +87,6 @@ describe(useWorldCombatStore, () => {
     const { worldCombatStore } = startTestWorldCombat();
     const { kitContext } = worldCombatStore;
     const worldStatuesStore = useWorldStatuesStore();
-    // A region's levels are fetched on their first read, and a machine with no cached copy downloads them, which the
-    // Flush below does not wait for. The read is held first, as the login's preload holds it, so the start's read
-    // Resolves from that held copy within the flush
-    await readStatueLevels(GAME_DATA_LOCAL_BASE_URL, "statueLevels/mondstadt");
     worldStatuesStore.start({
       characterBody: { position: { x: 0, z: 0 } },
       foundOculusIds: new Set(),
