@@ -1,5 +1,6 @@
 import type { MapSubareaLabel } from "#src/models/map/MapSubareaLabel";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
+import type { TransPointReward } from "#src/models/transPoint/TransPointReward";
 import type { TransPointUnlock } from "#src/models/transPoint/TransPointUnlock";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
@@ -26,7 +27,7 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
+import { getSynchronizedFunction, noop } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -40,7 +41,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
   const worldTablesStore = useWorldTablesStore();
   const worldQuestsStore = useWorldQuestsStore();
   const worldAdventureRankStore = useWorldAdventureRankStore();
-  const { events, runInSession, setWallet } = worldSessionStore;
+  const { events, onWorldReady, runInSession, setWallet } = worldSessionStore;
   // Every landmark a jump lands at across the whole catalogue rather than the regions in reach, since the map shows the
   // Whole continent: each region's landmarks file is read once, and a region that fails is logged and left off. The
   // List is complete once every region has settled, read or failed, so isJumpLandmarksLoaded is the point a landmark
@@ -61,6 +62,17 @@ export const useWorldMapStore = defineStore("world/map", () => {
       worldQuestsStore.questStepTargets.reached,
     ),
   );
+  // The Primogems and Adventure EXP each transport point pays, read once the world is ready, so an activation pays in
+  // The step that unlocks
+  const transPointRewards = shallowRef<TransPointReward[]>();
+  const readTransPointRewards = (onRead: (rewards: TransPointReward[]) => void) =>
+    runInSession(
+      () => readOpenWorldTransPointRewards(worldTablesStore.gameDataBaseUrl),
+      (rewards) => {
+        transPointRewards.value = rewards;
+        onRead(rewards);
+      },
+    );
   const unlockedLandmarkIds = shallowRef<ReadonlySet<string>>(new Set());
   const unlockedLandmarks = computed(() =>
     computeUnlockedJumpLandmarks(
@@ -127,45 +139,37 @@ export const useWorldMapStore = defineStore("world/map", () => {
         },
       ),
     )();
+    onWorldReady(() => {
+      getSynchronizedFunction(() => readTransPointRewards(noop))();
+    });
   };
   const stop = () => {
     jumpLandmarks.value = [];
     unsettledRegionCount.value = undefined;
     subareaLabels.value = [];
     transPointUnlocks.value = [];
+    transPointRewards.value = undefined;
     unlockedLandmarkIds.value = new Set();
     jumpPose.value = undefined;
     mapZoom.value = MAP_REFERENCE_ZOOM_METRES;
   };
-  // The Primogems and Adventure EXP a statue or a waypoint pays on its first unlock, from the open world's transport
-  // Points by its scene point. A domain entrance has no point, so pays nothing
-  const payFirstUnlockReward = getSynchronizedFunction(async (landmarkId: string) => {
-    const pointId = computeLandmarkPointId(landmarkId);
-    if (pointId === undefined) return;
-    await runInSession(
-      () => readOpenWorldTransPointRewards(worldTablesStore.gameDataBaseUrl),
-      (rewards) => {
-        const reward = rewards.find((transPointReward) => transPointReward.pointId === pointId);
-        if (!reward) return;
-        setWallet({
-          ...worldSessionStore.wallet,
-          [Currency.Primogem]: worldSessionStore.wallet[Currency.Primogem] + reward.primogems,
-        });
-        worldAdventureRankStore.gainWorldAdventureExp(reward.adventureExp);
-      },
-    );
-  });
-  // A landmark the player activates is unlocked, its first unlock paid, and the world told it was interacted with, by
-  // Its id and by its scene point, which the quest step that names a waypoint by its point finishes on
-  const activateLandmark = (landmarkId: string) => {
-    const isFirstUnlock = !unlockedLandmarkIds.value.has(landmarkId);
+  // A landmark's unlock, the reward its transport point pays and what the world is told of it, in one step: the save
+  // Never holds an unlock whose reward is unpaid. An unlocked landmark is left as it is, as it has no prompt
+  const unlockLandmark = (landmarkId: string, rewards: readonly TransPointReward[]) => {
+    if (unlockedLandmarkIds.value.has(landmarkId)) return;
     unlockedLandmarkIds.value = new Set([...unlockedLandmarkIds.value, landmarkId]);
-    if (isFirstUnlock) payFirstUnlockReward(landmarkId);
-    const landmark = jumpLandmarks.value.find(({ id }) => id === landmarkId);
-    if (isFirstUnlock && landmark?.kind === LandmarkKind.DomainEntrance)
-      events.emit("domainEntryUnlocked", landmark.entryId);
-    events.emit("questEvent", { kind: QuestObjectiveKind.Interact, targetId: landmarkId });
     const transPointId = computeLandmarkPointId(landmarkId);
+    const reward = rewards.find((transPointReward) => transPointReward.pointId === transPointId);
+    if (reward) {
+      setWallet({
+        ...worldSessionStore.wallet,
+        [Currency.Primogem]: worldSessionStore.wallet[Currency.Primogem] + reward.primogems,
+      });
+      worldAdventureRankStore.gainWorldAdventureExp(reward.adventureExp);
+    }
+    const landmark = jumpLandmarks.value.find(({ id }) => id === landmarkId);
+    if (landmark?.kind === LandmarkKind.DomainEntrance) events.emit("domainEntryUnlocked", landmark.entryId);
+    events.emit("questEvent", { kind: QuestObjectiveKind.Interact, targetId: landmarkId });
     if (transPointId !== undefined)
       events.emit("questEvent", { kind: QuestObjectiveKind.Interact, targetId: String(transPointId) });
     const pointId = LandmarkIdStatuePointIdMap[landmarkId];
@@ -173,6 +177,19 @@ export const useWorldMapStore = defineStore("world/map", () => {
       events.emit("achievementEvents", [
         { kind: AchievementEventKind.TransPointUnlocked, quantity: 1, targetId: String(pointId) },
       ]);
+  };
+  // A landmark the player activates is unlocked at once when its reward is at hand, and once the rewards are read
+  // Otherwise, so a session that stops first leaves it to be activated again. A domain entrance has no transport
+  // Point, so pays nothing and waits for no read. The quest step that names a waypoint by its point finishes on this
+  const activateLandmark = (landmarkId: string) => {
+    if (computeLandmarkPointId(landmarkId) === undefined) unlockLandmark(landmarkId, []);
+    else if (transPointRewards.value) unlockLandmark(landmarkId, transPointRewards.value);
+    else
+      getSynchronizedFunction(() =>
+        readTransPointRewards((rewards) => {
+          unlockLandmark(landmarkId, rewards);
+        }),
+      )();
   };
   // The zoom the open map is at, in metres across its width, which the map's slider and wheel change and the world
   // Keeps from one opening of the map to the next

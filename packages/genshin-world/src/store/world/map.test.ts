@@ -237,6 +237,8 @@ describe(useWorldMapStore, () => {
       requestClaimedAts: savedRequestClaimedAts,
     });
     worldMapStore.start(REGION_DATA_BASE_URL, savedUnlockedLandmarkIds, characterBody);
+    // A landmark is activated from its prompt, which the player reaches only once the world's first frame is drawn
+    worldSessionStore.markWorldReady();
     useWorldExploration({ placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
     const { jumpLandmarks, jumpPose, lockedJumpLandmarks, unlockedLandmarkIds, unlockedLandmarks } =
       storeToRefs(worldMapStore);
@@ -700,21 +702,52 @@ describe(useWorldMapStore, () => {
     expect(jumpLandmarks.value).toHaveLength(loadedLandmarkCount);
   });
 
-  test("a first unlock whose reward arrives after its session has stopped pays nothing", async () => {
+  test("a session that stops before the rewards table lands neither unlocks the waypoint nor pays it", async () => {
     expect.hasAssertions();
 
     const rewardsRead = Promise.withResolvers<TransPointReward[]>();
-    vi.mocked(readOpenWorldTransPointRewards).mockReturnValueOnce(rewardsRead.promise);
-    const { activateLandmark, gainWorldAdventureExp, wallet } = createWorldMap();
+    vi.mocked(readOpenWorldTransPointRewards).mockReturnValue(rewardsRead.promise);
+    const { activateLandmark, gainWorldAdventureExp, unlockedLandmarkIds, wallet } = createWorldMap();
     await flushReads();
     const worldSessionStore = useWorldSessionStore();
 
     activateLandmark(waypoint.id);
+
+    // What the save holds while the reward is still being read
+    expect(unlockedLandmarkIds.value).toStrictEqual(new Set<string>());
+
     worldSessionStore.stop();
     rewardsRead.resolve([transPointReward]);
     await flushReads();
 
+    expect(unlockedLandmarkIds.value).toStrictEqual(new Set<string>());
     expect(wallet.value).toStrictEqual(EMPTY_WALLET);
     expect(gainWorldAdventureExp).not.toHaveBeenCalled();
+  });
+
+  test("a waypoint activated twice before the rewards table lands is unlocked, paid and told of once", async () => {
+    expect.hasAssertions();
+
+    const rewardsRead = Promise.withResolvers<TransPointReward[]>();
+    vi.mocked(readOpenWorldTransPointRewards).mockReturnValue(rewardsRead.promise);
+    const { activateLandmark, events, gainWorldAdventureExp, unlockedLandmarkIds, wallet } = createWorldMap();
+    const questEvents: QuestEvent[] = [];
+    events.on("questEvent", (questEvent) => {
+      questEvents.push(questEvent);
+    });
+    await flushReads();
+
+    activateLandmark(waypoint.id);
+    activateLandmark(waypoint.id);
+    rewardsRead.resolve([transPointReward]);
+    await flushReads();
+
+    expect(unlockedLandmarkIds.value).toStrictEqual(new Set([waypoint.id]));
+    expect(wallet.value).toStrictEqual({ ...EMPTY_WALLET, [Currency.Primogem]: TRANS_POINT_PRIMOGEMS });
+    expect(gainWorldAdventureExp).toHaveBeenCalledExactlyOnceWith(TRANS_POINT_ADVENTURE_EXP);
+    expect(questEvents).toStrictEqual([
+      { kind: QuestObjectiveKind.Interact, targetId: waypoint.id },
+      { kind: QuestObjectiveKind.Interact, targetId: String(TRANS_POINT_ID) },
+    ]);
   });
 });

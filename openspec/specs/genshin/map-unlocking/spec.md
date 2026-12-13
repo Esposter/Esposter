@@ -94,7 +94,7 @@ A Teleport Waypoint or a domain entrance SHALL unlock when the player interacts 
 
 ### Requirement: A waypoint's first unlock pays its point's reward once
 
-A Teleport Waypoint's first unlock SHALL pay the Primogems and Adventure EXP its transport point's reward row holds, and no later unlock SHALL pay them again.
+A Teleport Waypoint's first unlock SHALL pay the Primogems and Adventure EXP its transport point's reward row holds, and no later unlock SHALL pay them again. The unlock and its reward SHALL be saved together or not at all.
 
 #### Scenario: The first unlock pays the waypoint's reward
 
@@ -112,6 +112,12 @@ A Teleport Waypoint's first unlock SHALL pay the Primogems and Adventure EXP its
 - **GIVEN** a waypoint has already been unlocked once
 - **WHEN** the waypoint is reached again
 - **THEN** no Adventure EXP or Primogems are paid
+
+#### Scenario: A session that stops before the rewards are read saves neither
+
+- **GIVEN** a Teleport Waypoint has never been unlocked and the reward rows are still being read
+- **WHEN** the player unlocks it and the session stops before they arrive
+- **THEN** the waypoint is still locked and nothing is paid
 
 ### Requirement: A hidden waypoint stays hidden until its step
 

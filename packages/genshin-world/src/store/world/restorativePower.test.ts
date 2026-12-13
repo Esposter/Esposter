@@ -1,5 +1,7 @@
+import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkIdStatuePointId } from "#src/models/statue/LandmarkIdStatuePointId";
+import { flushReads } from "#src/services/shared/flushReads.test";
 import {
   AUTO_RECOVER_THRESHOLD_DEFAULT_PERCENT,
   AUTO_RECOVER_THRESHOLD_MAXIMUM_PERCENT,
@@ -15,7 +17,7 @@ describe(useWorldRestorativePowerStore, () => {
   test("a landmark unlocked while the session runs resonates its region, and one unlocked after it stops does not", async () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
+    startTestWorldSession({ gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL });
     const worldRestorativePowerStore = useWorldRestorativePowerStore();
     const { resonatedRegionIds } = storeToRefs(worldRestorativePowerStore);
     const { start, stop } = worldRestorativePowerStore;
@@ -23,7 +25,8 @@ describe(useWorldRestorativePowerStore, () => {
     const { activateLandmark } = worldMapStore;
     start(new Set());
     activateLandmark(LandmarkIdStatuePointId.WindriseStatueOfTheSeven);
-    await nextTick();
+    // The statue is unlocked once the rewards it pays are read
+    await flushReads();
 
     expect(resonatedRegionIds.value).toStrictEqual([RegionId.Mondstadt]);
 
