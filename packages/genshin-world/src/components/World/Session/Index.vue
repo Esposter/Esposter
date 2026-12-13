@@ -39,8 +39,8 @@ import WorldSessionShop from "#src/components/World/Session/Shop/Index.vue";
 import WorldSessionShortcutWheel from "#src/components/World/Session/ShortcutWheel/Index.vue";
 import WorldSessionSpiralAbyss from "#src/components/World/Session/SpiralAbyss/Index.vue";
 import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
+import WorldSessionTip from "#src/components/World/Session/Tip/Index.vue";
 import WorldSessionWish from "#src/components/World/Session/Wish/Index.vue";
-import TipPopup from "#src/components/World/Tip/Index.vue";
 import { useMenuNavigation } from "#src/composables/useMenuNavigation";
 import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
 import { useWorldBagUse } from "#src/composables/useWorldBagUse";
@@ -68,7 +68,6 @@ import { useWorldScreenBehaviour } from "#src/composables/useWorldScreenBehaviou
 import { useWorldShrines } from "#src/composables/useWorldShrines";
 import { useWorldTalks } from "#src/composables/useWorldTalks";
 import { useWorldTeleportPlacement } from "#src/composables/useWorldTeleportPlacement";
-import { useWorldTips } from "#src/composables/useWorldTips";
 import { useWorldTrounceBlossoms } from "#src/composables/useWorldTrounceBlossoms";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
@@ -407,8 +406,6 @@ const worldTipsStore = useWorldTipsStore();
 const { start: startTips, stop: stopTips } = worldTipsStore;
 startTips(savedState);
 onUnmounted(stopTips);
-// The tips the world shows, each once per save, in the order the quests that trigger them finish
-const { closeTip, showingTip, tipText } = useWorldTips();
 // The carried quests, read as the world starts with their words in the reader's language, and how far each has come
 const worldQuestsStore = useWorldQuestsStore();
 const {
@@ -1000,13 +997,7 @@ useWorldSaveSync({
       @press="(id) => pressInteractable(id)"
     >
       <template #prompts>
-        <TipPopup
-          v-if="showingTip"
-          :game-text
-          :subtitle="tipText[showingTip.subtitleTextId] || ''"
-          :title="tipText[showingTip.titleTextId] || ''"
-          @close="closeTip()"
-        />
+        <WorldSessionTip />
         <OfferChoice
           v-if="claimPrompt"
           :is-restorable="claimPrompt.canRestore ? true : undefined"

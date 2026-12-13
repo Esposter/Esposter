@@ -4,7 +4,6 @@ import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { Tip, TipTrigger } from "#src/models/tip/Tip";
 import type { TipTables } from "#src/models/world/WorldTables";
 
-import { useWorldTips } from "#src/composables/useWorldTips";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
 import { useWorldTipsStore } from "#src/store/progression/tips";
@@ -39,11 +38,12 @@ const createWorldTips = (tips: Tip[], shown: ReadonlySet<number> = new Set(), qu
   const { events } = startTestWorldSession({ loadTipTables: () => Promise.resolve({ tips, tipText: {} }) });
   const worldTipsStore = useWorldTipsStore();
   worldTipsStore.start({ queuedTipIds: queued, shownTipIds: shown });
-  const { queuedTipIds, shownTipIds } = storeToRefs(worldTipsStore);
-  return { events, queuedTipIds, shownTipIds, ...useWorldTips() };
+  const { closeTip } = worldTipsStore;
+  const { queuedTipIds, showingTip, shownTipIds, tipText } = storeToRefs(worldTipsStore);
+  return { closeTip, events, queuedTipIds, showingTip, shownTipIds, tipText };
 };
 
-describe(useWorldTips, () => {
+describe(useWorldTipsStore, () => {
   const QUEST_ID = "1";
   const ITEM_ID = 101;
   const PROGRESS: QuestProgress = { objectiveCounts: [], stepIndex: 0 };
@@ -229,8 +229,7 @@ describe(useWorldTips, () => {
     const { events } = startTestWorldSession({ loadTipTables });
     const worldTipsStore = useWorldTipsStore();
     worldTipsStore.start({ queuedTipIds: [], shownTipIds: new Set() });
-    const { shownTipIds } = storeToRefs(worldTipsStore);
-    const { showingTip } = useWorldTips();
+    const { showingTip, shownTipIds } = storeToRefs(worldTipsStore);
 
     events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
     await waitForSynchronizedFunctions();
@@ -252,8 +251,7 @@ describe(useWorldTips, () => {
     const worldSessionStore = startTestWorldSession({ loadTipTables: () => promise });
     const worldTipsStore = useWorldTipsStore();
     worldTipsStore.start({ queuedTipIds: [], shownTipIds: new Set() });
-    const { queuedTipIds } = storeToRefs(worldTipsStore);
-    const { showingTip } = useWorldTips();
+    const { queuedTipIds, showingTip } = storeToRefs(worldTipsStore);
 
     worldSessionStore.events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
     worldSessionStore.stop();
