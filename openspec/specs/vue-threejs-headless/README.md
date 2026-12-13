@@ -18,4 +18,4 @@ Each in-scope defect has a regression test in the package's suite, named by its 
 
 - The TresJS repository, `Tresjs/tres` and `Tresjs/cientos`, whose issues and pull requests the audit reads.
 - three.js's `WebGPURenderer` through `three/webgpu`, for its `init`, `setAnimationLoop`, `setSize` and `dispose`.
-- Vue's `provide`, `inject` and `effectScope`, which the attach composable runs on. Its Vapor behaviour is the phase 0 probe's, on the Vue 3.6 release candidate.
+- Vue's `provide`, `inject` and `effectScope`, which the attach composable runs on. Its Vapor behaviour is what the package's tests check, mounted with `experimentalVapor`, on the Vue 3.6 release candidate the workspace pins.
