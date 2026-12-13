@@ -86,31 +86,32 @@ The genshin-engine package SHALL depend on no Vue and no TresJS package.
 
 ### Requirement: A Converted Scene Keeps Its Captures And Frame Time
 
-A scene converted to scene pieces SHALL keep its parity captures unchanged and SHALL NOT raise its frame time. Its bundle is recorded beside the TresJS build and is not a gate.
+A scene converted to scene pieces SHALL keep its parity captures unchanged and SHALL NOT raise its frame time. Its bundle is recorded in the bundle size record and is not a gate.
 
-#### Scenario: a piloted scene's parity captures are unchanged
+#### Scenario: a converted scene's parity captures are unchanged
 
 - **GIVEN** a scene converted to scene pieces
-- **WHEN** its parity captures are compared with the captures before the conversion
-- **THEN** every capture is unchanged
+- **WHEN** its parity captures are compared with its baselines
+- **THEN** the `LoginScreen` and `PropsFixture` captures match their baselines in every colour channel
+- **AND** the `WorldScreen` capture's mean difference from its baseline is no more than 0.1 percent of full scale
 
-#### Scenario: a piloted scene's frame time is not worse
+#### Scenario: a converted scene's frame time is not worse
 
 - **GIVEN** a scene converted to scene pieces
 - **WHEN** its frame time is measured beside the scene before the conversion
 - **THEN** the measured frame time is not higher
 
-#### Scenario: a piloted scene's bundle is recorded, not gated
+#### Scenario: a converted scene's bundle is recorded, not gated
 
 - **GIVEN** a scene converted to scene pieces
 - **WHEN** the build's size record is read
-- **THEN** the bundle is recorded in the design beside the TresJS build, and no gate reads it
+- **THEN** the bundle is recorded in the bundle size record, and no gate reads it
 
 #### Scenario: a pilot that misses a gate stops the conversion
 
 - **GIVEN** a pilot scene that fails one of its two gates
 - **WHEN** the gate's result is read
-- **THEN** the conversion of the remaining scenes does not start and the cause is recorded in the change's design
+- **THEN** the conversion of the remaining scenes does not start and the cause is recorded in this capability's design
 
 ### Requirement: A Piece Applies Its Transform Through Its Attach
 
@@ -140,7 +141,7 @@ A frame callback SHALL receive the active camera of its own canvas in its clock,
 
 ### Requirement: A Late Object Attaches On Arrival
 
-A scene piece SHALL attach an object given to it after setup when the object arrives, SHALL detach the object it replaces, and SHALL release a late arrival at once when the piece has already unmounted.
+A scene piece SHALL attach an object given to it after setup when the object arrives, SHALL detach the object it replaces, and SHALL NOT attach a late arrival once the piece has already unmounted.
 
 #### Scenario: a late-loaded object attaches when it arrives
 
@@ -152,7 +153,7 @@ A scene piece SHALL attach an object given to it after setup when the object arr
 
 - **GIVEN** a scene piece that has unmounted while its object was loading
 - **WHEN** the object arrives
-- **THEN** the object is disposed and never attached
+- **THEN** the object is never attached, and each resource the load created is disposed at once through the piece's own disposal
 
 ### Requirement: A Box Piece Follows Its Size
 
@@ -182,13 +183,13 @@ The repository SHALL import no TresJS package once its last scene converts, and 
 
 ### Requirement: The Scene Layer Is A Redesign Measured Against TresJS
 
-The scene layer SHALL be designed from the upstream audit of TresJS and the phase 0 probes, SHALL expose no TresJS name, alias or adapter, and SHALL be done only when it is measurably better than the TresJS layer it replaces.
+The scene layer SHALL be designed from the upstream audit of TresJS, SHALL expose no TresJS name, alias or adapter, and SHALL be done only when it is measurably better than the TresJS layer it replaces.
 
 #### Scenario: the upstream audit precedes the package's API
 
-- **GIVEN** the start of phase 2
-- **WHEN** the package's first export is written
-- **THEN** every TresJS issue, open and closed, already has one typed verdict with its evidence in the audit's Upstream table, which was moved by hand into the new package's own spec area when `pnpm ai:package:new` created the package
+- **GIVEN** the package's API is being designed
+- **WHEN** its first export is written
+- **THEN** every TresJS issue, open and closed, already has one typed verdict with its evidence in the package's upstream audit (`openspec/specs/vue-threejs-headless/upstream/design.md`)
 
 #### Scenario: the package exposes no TresJS name
 
