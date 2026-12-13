@@ -15,6 +15,6 @@ export interface SceneContext {
   scene: Scene;
   sky?: SkyUniforms | undefined;
   // The white balance the frame passes through before the tone curve, which a light solved off a reference is taken
-  // Back through
-  whiteBalance: UniformNode<"mat3", Matrix3>;
+  // Back through. Absent where the frame passes through none, as a scene with no post chain draws its frame
+  whiteBalance?: UniformNode<"mat3", Matrix3> | undefined;
 }

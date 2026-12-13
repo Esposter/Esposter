@@ -16,10 +16,12 @@ gate (`openspec/changes/archive/2026-12-13-architecture-scene-components/design.
 ## The two builds
 
 - **TresJS** is the `Props/Fixture/Index.vue` before the conversion (`TresCanvas` with `createTresRenderer`), with one
-  bench-only line that is never committed: a publish of the renderer and scene into the scene context, so the page's
-  bench can read them.
+  bench-only line that was never committed: a publish of the renderer and scene into the scene context, so the page's
+  bench could read them.
 - **Package** is the committed fixture (`<SceneCanvas>` with the package's default renderer, the clear alpha and the ACES
-  Filmic tone mapping as props), with the same bench-only publish of its canvas's renderer and scene.
+  Filmic tone mapping as props). It publishes its canvas's renderer, scene and camera into the scene context on the
+  canvas's ready event, through `SceneContextKey` as the post chains do. The record's bench-only line published the
+  renderer and scene; the committed publish also hands the camera, which the frame bench does not read.
 
 ## Paired, idle (the gate)
 

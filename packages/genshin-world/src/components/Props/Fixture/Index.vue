@@ -3,8 +3,9 @@ import type { WorldCameraPose } from "#src/models/world/WorldCameraPose";
 
 import { computeCameraRotation } from "#src/services/scene/computeCameraRotation";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
+import { SceneContextKey } from "#src/services/scene/SceneContextKey";
 import { ACESFilmicToneMapping } from "three";
-import { computed } from "vue";
+import { computed, inject, useTemplateRef } from "vue";
 import {
   SceneAmbientLight,
   SceneBoxGeometry,
@@ -23,10 +24,30 @@ interface Props {
 const { cameraPose } = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
 const cameraRotation = computed(() => computeCameraRotation(cameraPose));
+// The parity page provides the scene context and reads what a scene renders with through it. The box has no post pass,
+// So it hands up what its canvas renders with on the canvas's ready event, as a post chain does
+const sceneContext = inject(SceneContextKey, null);
+const sceneCanvas = useTemplateRef<InstanceType<typeof SceneCanvas>>("sceneCanvas");
+const onReady = () => {
+  const context = sceneCanvas.value?.context;
+  if (sceneContext && context?.camera.value)
+    sceneContext.value = {
+      camera: context.camera.value,
+      occlusionRadius: 0,
+      renderer: context.renderer,
+      scene: context.scene,
+    };
+  emit("ready");
+};
 </script>
 
 <template>
-  <SceneCanvas :create-renderer="createSceneRenderer" :tone-mapping="ACESFilmicToneMapping" @ready="emit('ready')">
+  <SceneCanvas
+    ref="sceneCanvas"
+    :create-renderer="createSceneRenderer"
+    :tone-mapping="ACESFilmicToneMapping"
+    @ready="onReady"
+  >
     <ScenePerspectiveCamera
       :far="2000"
       :fov="cameraPose.fov"

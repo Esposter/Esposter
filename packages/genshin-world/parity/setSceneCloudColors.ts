@@ -11,7 +11,8 @@ export const setSceneCloudColors = (
   context: SceneContext | undefined,
   { lit, shade }: { lit?: [number, number, number]; shade?: [number, number, number] },
 ): void => {
-  if (!context?.sky) throw new InvalidOperationError(Operation.Read, "scene", "no sky handed on, or not rendered yet");
+  if (!context?.sky || !context.whiteBalance)
+    throw new InvalidOperationError(Operation.Read, "scene", "no sky or white balance handed on, or not rendered yet");
   const inverseWhiteBalance = new Matrix3().copy(context.whiteBalance.value).invert();
   const { cloudLitBackColor, cloudLitColor, cloudShadeBackColor, cloudShadeColor } = context.sky;
   for (const [{ value }, shown] of [
