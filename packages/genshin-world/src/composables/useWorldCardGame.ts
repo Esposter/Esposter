@@ -22,12 +22,14 @@ export const useWorldCardGame = ({ getResidents, savedCardGameExp, savedRewarded
     if (!won || !weekGame) return;
     getSynchronizedFunction(() =>
       runInSession(
-        async () => {
-          const [{ grantGcgGameReward }, { toGcgWeekGameRewards }] = await Promise.all([
+        () =>
+          Promise.all([
             import("#src/services/gcg/grantGcgGameReward"),
             import("#src/services/gcg/toGcgWeekGameRewards"),
-          ]);
-          return grantGcgGameReward(
+          ]),
+        ([{ grantGcgGameReward }, { toGcgWeekGameRewards }]) => {
+          // Computed and written in one step, so a reward paid beside this one is read before it is written over
+          const granted = grantGcgGameReward(
             {
               cardGameExp: cardGameExp.value,
               inventory: inventory.value,
@@ -40,15 +42,10 @@ export const useWorldCardGame = ({ getResidents, savedCardGameExp, savedRewarded
             worldTablesStore.materialDataMap,
             worldTablesStore.itemRooms,
           );
-        },
-        (granted) => {
           cardGameExp.value = granted.cardGameExp;
           cardGameRewardedGameIds.value = granted.rewardedGameIds;
           setInventory(granted.inventory);
           setWallet(granted.wallet);
-        },
-        (error) => {
-          console.error(error);
         },
       ),
     )();
