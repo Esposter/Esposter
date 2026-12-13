@@ -8,7 +8,6 @@ import type { WorldTables } from "#src/models/world/WorldTables";
 import type { SceneContext } from "vue-threejs-headless";
 
 import DialogueTalk from "#src/components/Dialogue/Talk/Index.vue";
-import ExpeditionLoader from "#src/components/Expedition/Loader/Index.vue";
 import FishingScreen from "#src/components/Fishing/Screen/Index.vue";
 import HandbookScreen from "#src/components/Handbook/Screen/Index.vue";
 import HudNavigation from "#src/components/Hud/Navigation/Index.vue";
@@ -30,6 +29,7 @@ import WorldSessionCharacter from "#src/components/World/Session/Character/Index
 import WorldSessionCooking from "#src/components/World/Session/Cooking/Index.vue";
 import WorldSessionCrafting from "#src/components/World/Session/Crafting/Index.vue";
 import WorldSessionDomain from "#src/components/World/Session/Domain/Index.vue";
+import WorldSessionExpedition from "#src/components/World/Session/Expedition/Index.vue";
 import WorldSessionForge from "#src/components/World/Session/Forge/Index.vue";
 import WorldSessionGameOver from "#src/components/World/Session/GameOver/Index.vue";
 import WorldSessionParty from "#src/components/World/Session/Party/Index.vue";
@@ -54,7 +54,6 @@ import { useWorldDevHandles } from "#src/composables/useWorldDevHandles";
 import { useWorldDishes } from "#src/composables/useWorldDishes";
 import { useWorldDoings } from "#src/composables/useWorldDoings";
 import { useWorldElementalSight } from "#src/composables/useWorldElementalSight";
-import { useWorldExpeditionRoster } from "#src/composables/useWorldExpeditionRoster";
 import { useWorldExploration } from "#src/composables/useWorldExploration";
 import { useWorldGadgets } from "#src/composables/useWorldGadgets";
 import { useWorldHomeRealm } from "#src/composables/useWorldHomeRealm";
@@ -442,7 +441,7 @@ onUnmounted(stopFishing);
 // The Adventure EXP the session holds live, and the rank and the World Level the camps spawn at from it and the main
 // Quests
 const worldAdventureRankStore = useWorldAdventureRankStore();
-const { adventureExpProgress, completedMainQuestIds, isWorldLevelAdjustable, rank, worldLevel, worldLevelAdjustment } =
+const { adventureExpProgress, isWorldLevelAdjustable, rank, worldLevel, worldLevelAdjustment } =
   storeToRefs(worldAdventureRankStore);
 const { start: startAdventureRank, stop: stopAdventureRank, toggleWorldLevel } = worldAdventureRankStore;
 startAdventureRank({
@@ -544,8 +543,7 @@ const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen }
   settledSeelieIds,
 });
 // The Oculi not found, those near the camera and the one the body touches, with the levels the statues have reached
-const { nearOculusPlaces, regionStatueProgressMap, staminaMaximum, unfoundOculusPlaces } =
-  storeToRefs(worldStatuesStore);
+const { nearOculusPlaces, staminaMaximum, unfoundOculusPlaces } = storeToRefs(worldStatuesStore);
 // The offerings the loaded regions stand in the world, each offered to from its point, whose levels are read from the
 // Game's table as it is offered to, and whose rewards the bag has no room for drop at the offering
 const offeringLandmarks = computed(() =>
@@ -694,9 +692,8 @@ const { explorationAreas } = useWorldExploration({
   recordedDoingIds,
   savedUnlockedLandmarkIds: savedState.unlockedLandmarkIds,
 });
-// A character's name in the reader's language, read from the game's text by its data's name
-const getCharacterName = (characterId: number) =>
-  nameText[statTables.characterDataMap.get(characterId)?.nameTextId ?? ""] || "";
+// A character's name in the reader's language, read from the game's text by the tables store
+const { getCharacterName } = worldTablesStore;
 // The world's developer commands, which read and change the state the stores hold, and join the registry while it is
 // Mounted; the scene's clock and weather are read through the Windrise scene
 useWorldDevHandles({
@@ -707,14 +704,10 @@ useWorldDevHandles({
   getWeather: () => windrise.value?.areaWeather,
   inputTarget: window,
 });
-// The expeditions out from the Adventurers' Guild, held by their store, and the roster the expedition picker lists
+// The expeditions out from the Adventurers' Guild, held by their store, which the session stops as it unmounts
 const worldExpeditionStore = useWorldExpeditionStore();
-const { expeditions } = storeToRefs(worldExpeditionStore);
 const { stop: stopExpeditions } = worldExpeditionStore;
 onUnmounted(stopExpeditions);
-const { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters } = useWorldExpeditionRoster({
-  getCharacterName,
-});
 // The regions the world has loaded, which each region's outcrops are read for as it is entered
 const loadedRegionIds = computed(() => [...(windrise.value?.regionDataMap.keys() ?? [])]);
 // The ley line outcrops the world draws: a touch starts a blossom's fight, a camp's last enemy reveals it, and F claims
@@ -1235,28 +1228,7 @@ useWorldSaveSync({
     />
     <FishingScreen v-if="screenKind === ScreenKind.Fishing" :game-text :view="castView" />
     <WorldSessionShop />
-    <ExpeditionLoader
-      v-if="screenKind === ScreenKind.Expedition"
-      v-model:expeditions="expeditions"
-      :adventure-rank="rank"
-      :characters="expeditionCharacters"
-      :character-passive-group-id-map
-      :completed-quest-ids="completedMainQuestIds"
-      :down-character-ids
-      :game-data-base-url
-      :game-text
-      :inventory
-      :item-rooms
-      :material-data-map
-      :name-text
-      :now="worldNow"
-      :random="kitContext.random"
-      :region-statue-progress-map
-      :wallet
-      @close="closeScreen()"
-      @update:inventory="(nextInventory) => setInventory(nextInventory)"
-      @update:wallet="(nextWallet) => setWallet(nextWallet)"
-    />
+    <WorldSessionExpedition />
     <WorldSessionStatue :get-max-health="getStatueMaxHealth" :get-name="getCharacterName" />
     <WorldSessionDomain />
     <WorldSessionSpiralAbyss />

@@ -43,6 +43,9 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
   const timeTrialPlaces = computed(() => getTables().timeTrialPlaces);
   const wildlifePlaces = computed(() => getTables().wildlifePlaces);
   const windriseData = computed(() => getTables().windriseData);
+  // A character's name in the reader's language, read from the game's text by its data's name
+  const getCharacterName = (characterId: number): string =>
+    nameText.value[statTables.value.characterDataMap.get(characterId)?.nameTextId ?? ""] || "";
   const setTables = (nextTables: WorldStaticTables) => {
     tables.value = nextTables;
   };
@@ -62,6 +65,7 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
     frostbearingTreePlaces,
     gameDataBaseUrl,
     gameText,
+    getCharacterName,
     getTables,
     hudInterfaceRects,
     itemRooms,
