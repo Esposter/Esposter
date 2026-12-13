@@ -10,5 +10,6 @@ export const holdFrameClock = (worldStartMs: number): void => {
   window.parityStepFrameClock = (ms: number) => {
     heldNow += ms;
   };
-  Temporal.Now.instant = () => Temporal.Instant.fromEpochMilliseconds(worldStartMs + heldNow);
+  // A display frame is a fraction of a millisecond off whole, which an Instant's milliseconds refuse
+  Temporal.Now.instant = () => Temporal.Instant.fromEpochMilliseconds(worldStartMs + Math.floor(heldNow));
 };

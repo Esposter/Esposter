@@ -1,4 +1,4 @@
-import { PARITY_WORLD_START_MS } from "#src/services/genshinParity/shared/constants";
+import { PARITY_FRAME_MS, PARITY_WORLD_START_MS } from "#src/services/genshinParity/shared/constants";
 import { holdFrameClock } from "#src/services/genshinParity/shared/holdFrameClock";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -42,5 +42,19 @@ describe("holdFrameClock", () => {
 
     expect(performance.now()).toBe(32);
     expect(Temporal.Now.instant().epochMilliseconds).toBe(PARITY_WORLD_START_MS + 32);
+  });
+
+  test("the world clock reads whole milliseconds after a step of one display frame", () => {
+    expect.hasAssertions();
+
+    vi.stubGlobal("performance", { now: () => 0 });
+    vi.stubGlobal("window", {});
+    // The page's own Instant, which refuses a fraction of a millisecond
+    vi.stubGlobal("Temporal", { Instant: Temporal.Instant, Now: {} });
+
+    holdFrameClock(PARITY_WORLD_START_MS);
+    window.parityStepFrameClock(PARITY_FRAME_MS);
+
+    expect(Temporal.Now.instant().epochMilliseconds).toBe(PARITY_WORLD_START_MS + Math.floor(PARITY_FRAME_MS));
   });
 });
