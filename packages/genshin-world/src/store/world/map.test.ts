@@ -120,6 +120,11 @@ describe(useWorldMapStore, () => {
   const TRANS_POINT_ID = 9;
   const TRANS_POINT_ADVENTURE_EXP = 20;
   const TRANS_POINT_PRIMOGEMS = 3;
+  const transPointReward: TransPointReward = {
+    adventureExp: TRANS_POINT_ADVENTURE_EXP,
+    pointId: TRANS_POINT_ID,
+    primogems: TRANS_POINT_PRIMOGEMS,
+  };
   // A statue standing within the pointer's reach of the origin, where the character is
   const statue: StatueLandmark = {
     areaId: AREA_ID,
@@ -586,9 +591,7 @@ describe(useWorldMapStore, () => {
   test("the first unlock pays the waypoint's reward", async () => {
     expect.hasAssertions();
 
-    vi.mocked(readOpenWorldTransPointRewards).mockResolvedValue([
-      { adventureExp: TRANS_POINT_ADVENTURE_EXP, pointId: TRANS_POINT_ID, primogems: TRANS_POINT_PRIMOGEMS },
-    ]);
+    vi.mocked(readOpenWorldTransPointRewards).mockResolvedValue([transPointReward]);
     const { activateLandmark, gainWorldAdventureExp, wallet } = createWorldMap();
     await flushReads();
 
@@ -602,9 +605,7 @@ describe(useWorldMapStore, () => {
   test("a later unlock pays nothing again", async () => {
     expect.hasAssertions();
 
-    vi.mocked(readOpenWorldTransPointRewards).mockResolvedValue([
-      { adventureExp: TRANS_POINT_ADVENTURE_EXP, pointId: TRANS_POINT_ID, primogems: TRANS_POINT_PRIMOGEMS },
-    ]);
+    vi.mocked(readOpenWorldTransPointRewards).mockResolvedValue([transPointReward]);
     const { activateLandmark, gainWorldAdventureExp, wallet } = createWorldMap(new Set([waypoint.id]));
     await flushReads();
 
@@ -699,7 +700,7 @@ describe(useWorldMapStore, () => {
     expect(jumpLandmarks.value).toHaveLength(loadedLandmarkCount);
   });
 
-  test("a first unlock whose reward arrives after its session has stopped pays nothing into the next session", async () => {
+  test("a first unlock whose reward arrives after its session has stopped pays nothing", async () => {
     expect.hasAssertions();
 
     const rewardsRead = Promise.withResolvers<TransPointReward[]>();
@@ -710,9 +711,7 @@ describe(useWorldMapStore, () => {
 
     activateLandmark(waypoint.id);
     worldSessionStore.stop();
-    rewardsRead.resolve([
-      { adventureExp: TRANS_POINT_ADVENTURE_EXP, pointId: TRANS_POINT_ID, primogems: TRANS_POINT_PRIMOGEMS },
-    ]);
+    rewardsRead.resolve([transPointReward]);
     await flushReads();
 
     expect(wallet.value).toStrictEqual(EMPTY_WALLET);

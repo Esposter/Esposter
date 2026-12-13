@@ -313,7 +313,7 @@ describe(useWorldCommissionsStore, () => {
     expect(wholeLongTermEncounterPoints.value).toBe(0);
   });
 
-  test("a day dealt by a read that settles after its session has stopped is not dealt into the next session", async () => {
+  test("a day dealt by a read that settles after its session has stopped is not dealt", async () => {
     expect.hasAssertions();
 
     const slicesRead = Promise.withResolvers<CommissionSlice[]>();

@@ -2,16 +2,11 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 
 import { Currency } from "#src/models/inventory/Currency";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
-import { getServerNow } from "#src/services/time/getServerNow";
 import { useWorldSessionStore } from "#src/store/session/session";
-import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { QualityTier } from "genshin-engine";
 import { createPinia, setActivePinia } from "pinia";
 import { describe, expect, test, vi } from "vitest";
-import { shallowRef } from "vue";
-
-const getWorldNow = () => getServerNow(0);
 
 describe(useWorldSessionStore, () => {
   test("reads the context it started with", () => {
@@ -124,10 +119,7 @@ describe(useWorldSessionStore, () => {
     const stale = worldSessionStore.runInSession(() => staleRead.promise, onStale);
 
     worldSessionStore.stop();
-    worldSessionStore.start(
-      { getWorldNow, qualityTier: QualityTier.High, worldNow: shallowRef(getWorldNow()) },
-      { inventory: structuredClone(EMPTY_INVENTORY), wallet: { ...EMPTY_WALLET } },
-    );
+    restartTestWorldSession();
     const fresh = worldSessionStore.runInSession(() => freshRead.promise, onFresh);
     staleRead.resolve(1);
     freshRead.resolve(2);

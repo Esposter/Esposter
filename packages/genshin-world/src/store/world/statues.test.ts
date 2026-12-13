@@ -10,8 +10,9 @@ import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatue
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldStatuesStore } from "#src/store/world/statues";
+import { takeOne } from "@esposter/shared";
 import { storeToRefs } from "pinia";
-import { describe, expect, test, vi } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 
 const FOUND_OCULUS_ID = "a";
 const UNFOUND_OCULUS_ID = "b";
@@ -74,7 +75,7 @@ describe(useWorldStatuesStore, () => {
     expect(worldStatuesStore.findTouchedOculus()).toBeUndefined();
   });
 
-  test("a resonance whose levels arrive after its session has stopped starts no region in the next session", async () => {
+  test("a resonance whose levels arrive after its session has stopped starts no region", async () => {
     expect.hasAssertions();
 
     const levelsRead = Promise.withResolvers<StatueLevel[]>();
@@ -83,7 +84,9 @@ describe(useWorldStatuesStore, () => {
     const { regionStatueProgressMap } = storeToRefs(worldStatuesStore);
     const worldSessionStore = useWorldSessionStore();
     const { stop } = worldStatuesStore;
-    worldStatuesStore.resonateStatue(RegionIdStatueLandmarkIdMap[RegionId.Mondstadt] ?? "");
+    const statueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
+    assert.exists(statueLandmarkId);
+    worldStatuesStore.resonateStatue(statueLandmarkId);
 
     worldSessionStore.stop();
     stop();
@@ -93,7 +96,7 @@ describe(useWorldStatuesStore, () => {
     expect(regionStatueProgressMap.value.size).toBe(0);
   });
 
-  test("an Oculus whose region's levels arrive after its session has stopped is not found in the next session", async () => {
+  test("an Oculus whose region's levels arrive after its session has stopped is not found", async () => {
     expect.hasAssertions();
 
     const levelsRead = Promise.withResolvers<StatueLevel[]>();
@@ -102,7 +105,7 @@ describe(useWorldStatuesStore, () => {
     const { foundOculusIds } = storeToRefs(worldStatuesStore);
     const worldSessionStore = useWorldSessionStore();
     const { stop } = worldStatuesStore;
-    worldStatuesStore.collectOculus(OCULUS_REGION_ID, { id: UNFOUND_OCULUS_ID, position: { x: 1, z: 0 } });
+    worldStatuesStore.collectOculus(OCULUS_REGION_ID, takeOne(PLACES, 1));
 
     worldSessionStore.stop();
     stop();

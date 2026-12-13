@@ -7,8 +7,7 @@ import type { TipTables } from "#src/models/world/WorldTables";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
 import { useWorldTipsStore } from "#src/store/progression/tips";
-import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { useWorldTablesStore } from "#src/store/session/tables";
+import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -245,7 +244,7 @@ describe(useWorldTipsStore, () => {
     expect(shownTipIds.value.has(1)).toBe(true);
   });
 
-  test("an event whose tip tables arrive after its session has stopped queues no tip into the next session", async () => {
+  test("an event whose tip tables arrive after its session has stopped queues no tip", async () => {
     expect.hasAssertions();
 
     const { promise, resolve } = Promise.withResolvers<TipTables>();
@@ -276,9 +275,7 @@ describe(useWorldTipsStore, () => {
     await waitForSynchronizedFunctions();
     worldSessionStore.stop();
     worldTipsStore.stop();
-    const worldTablesStore = useWorldTablesStore();
-    const { getTables, setTables } = worldTablesStore;
-    setTables({ ...getTables(), loadTipTables: () => Promise.resolve({ tips: [tip(2)], tipText: {} }) });
+    restartTestWorldSession({ loadTipTables: () => Promise.resolve({ tips: [tip(2)], tipText: {} }) });
     worldTipsStore.start({ queuedTipIds: [], shownTipIds: new Set() });
     const { showingTip } = storeToRefs(worldTipsStore);
 
