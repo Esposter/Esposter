@@ -2,8 +2,10 @@
 import type { Reaction } from "#src/models/combat/Reaction";
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { OreHit } from "#src/models/gathering/OreHit";
+import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitBody } from "#src/models/kit/KitBody";
 import type { KitContext } from "#src/models/kit/KitContext";
+import type { KitEffect } from "#src/models/kit/KitEffect";
 import type { KitHit } from "#src/models/kit/KitHit";
 import type { PartyHealthChange } from "#src/models/party/PartyHealthChange";
 import type { PuzzleHit } from "#src/models/puzzle/PuzzleHit";
@@ -35,6 +37,7 @@ import { drownParty } from "#src/services/party/drownParty";
 import { getActiveCharacterId } from "#src/services/party/getActiveCharacterId";
 import { getImpetuousWindsLocomotion } from "#src/services/party/getImpetuousWindsLocomotion";
 import { getMovementSpeedLocomotion } from "#src/services/party/getMovementSpeedLocomotion";
+import { getPartyMember } from "#src/services/party/getPartyMember";
 import { stepPartyCooldowns } from "#src/services/party/stepPartyCooldowns";
 import { stepPartyElementalStates } from "#src/services/party/stepPartyElementalStates";
 import { stepPartyFall } from "#src/services/party/stepPartyFall";
@@ -119,6 +122,41 @@ const ground = createGroundQuery(getGroundHeight, waterLevel);
 const checkIsImpetuousWinds = (): boolean =>
   kitContext.characterIdCombatantMap.get(getActiveCharacterId(party))?.elementalResonances.includes(Element.Anemo) ??
   false;
+// The locomotion the body steps by, at the character on the field's Movement SPD, under Impetuous Winds when it has that
+// Resonance. It is worked out again only when the character, its share of HP, which its passives are handed, the team's
+// Effects or the body's locomotion is a different one: a write that adds or drops an effect assigns a new list, and the
+// Combatant map is rebuilt when the party's combat changes
+interface StepLocomotionCache {
+  activeCombatant: Combatant | undefined;
+  effects: KitEffect[];
+  healthShare: number;
+  locomotion: Locomotion;
+  stepLocomotion: Locomotion;
+}
+let stepLocomotionCache: StepLocomotionCache | undefined;
+const getStepLocomotion = (): Locomotion => {
+  const activeCombatant = kitContext.characterIdCombatantMap.get(getActiveCharacterId(party));
+  const { effects } = kitContext.kitEffectState;
+  const healthShare = getPartyMember(party, getActiveCharacterId(party)).healthShare;
+  if (
+    stepLocomotionCache &&
+    stepLocomotionCache.activeCombatant === activeCombatant &&
+    stepLocomotionCache.effects === effects &&
+    stepLocomotionCache.healthShare === healthShare &&
+    stepLocomotionCache.locomotion === locomotion
+  )
+    return stepLocomotionCache.stepLocomotion;
+  const movementSpeed = activeCombatant
+    ? getBuffedCombatant(activeCombatant, effects, party, kitContext.characterIdCombatantMap).attributes
+        .attributeTotalMap[Attribute.MovementSpeed]
+    : 0;
+  const stepLocomotion = getMovementSpeedLocomotion(
+    checkIsImpetuousWinds() ? getImpetuousWindsLocomotion(locomotion) : locomotion,
+    movementSpeed,
+  );
+  stepLocomotionCache = { activeCombatant, effects, healthShare, locomotion, stepLocomotion };
+  return stepLocomotion;
+};
 const characterController = createCharacterController({
   ground,
   landmarkCollider,
@@ -162,20 +200,10 @@ const fixedStepLoop = createFixedStepLoop(FIXED_STEP_SECONDS, () => {
   const isBurstPressed =
     heldPresses.has(InputAction.ElementalBurst) || (burstSwitchIndex !== -1 && burstSwitchIndex === party.activeIndex);
   const isSkillPressed = heldPresses.has(InputAction.ElementalSkill);
-  const activeCombatant = kitContext.characterIdCombatantMap.get(getActiveCharacterId(party));
-  const movementSpeed = activeCombatant
-    ? getBuffedCombatant(activeCombatant, kitContext.kitEffectState.effects, party, kitContext.characterIdCombatantMap)
-        .attributes.attributeTotalMap[Attribute.MovementSpeed]
-    : 0;
-  // Impetuous Winds raises the speeds the controller moves the body by, read from the character on the field before the
-  // Controller steps
   characterController.step(
     kitState.action || isMoveHeld ? stillInput : inputState,
     followCamera?.yaw ?? 0,
-    getMovementSpeedLocomotion(
-      checkIsImpetuousWinds() ? getImpetuousWindsLocomotion(locomotion) : locomotion,
-      movementSpeed,
-    ),
+    getStepLocomotion(),
     FIXED_STEP_SECONDS,
   );
   stepPartyCooldowns(party, FIXED_STEP_SECONDS);

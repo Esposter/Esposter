@@ -160,7 +160,7 @@ useSceneFrame(({ camera: activeCamera }) => {
     if (!checkIsNear(key)) ringDrawnKeysMap.get(getTerrainTileLevel(key))?.push(key);
   }
   for (const [level, ring] of ringMap) ring.draw(ringDrawnKeysMap.get(level) ?? []);
-  shown.keys.set(draws.keys.subarray(0, draws.count));
+  for (let drawIndex = 0; drawIndex < draws.count; drawIndex++) shown.keys[drawIndex] = takeOne(draws.keys, drawIndex);
   shown.count = draws.count;
   settle();
 });

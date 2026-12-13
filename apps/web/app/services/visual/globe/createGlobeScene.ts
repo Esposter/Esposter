@@ -242,6 +242,7 @@ export const createGlobeScene = (canvas: HTMLCanvasElement, initialWidth: number
     sphere.geometry.dispose();
     sphere.material.dispose();
     renderer.dispose();
+    renderer.forceContextLoss();
   };
 
   return { controls, dispose, draw, render, setQualityTier, setSize };

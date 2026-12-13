@@ -113,7 +113,9 @@ const fromWeatherState: WeatherState = {
   wetness: 0,
 };
 const weatherState: WeatherState = { ...fromWeatherState };
-blendWeatherState(fromWeatherState, getChillWeatherSettings(weather, chillLevel), 1, weatherState);
+// The settings the weather blends towards, which are resolved again only when the weather or the chill level changes
+let targetSettings = getChillWeatherSettings(weather, chillLevel);
+blendWeatherState(fromWeatherState, targetSettings, 1, weatherState);
 let transitionSeconds = WEATHER_TRANSITION_SECONDS;
 // Long past any strike, so the world loads dark
 let strikeSeconds = Infinity;
@@ -128,7 +130,8 @@ useWriteOnChange(
 );
 watch(
   () => getChillWeatherSettings(weather, chillLevel),
-  () => {
+  (settings) => {
+    targetSettings = settings;
     Object.assign(fromWeatherState, weatherState);
     transitionSeconds = 0;
   },
@@ -143,7 +146,7 @@ useSceneFrame(({ camera, delta }) => {
   if (transitionSeconds < WEATHER_TRANSITION_SECONDS) {
     transitionSeconds = Math.min(transitionSeconds + delta, WEATHER_TRANSITION_SECONDS);
     const amount = MathUtils.smoothstep(transitionSeconds, 0, WEATHER_TRANSITION_SECONDS);
-    blendWeatherState(fromWeatherState, getChillWeatherSettings(weather, chillLevel), amount, weatherState);
+    blendWeatherState(fromWeatherState, targetSettings, amount, weatherState);
     applyWeatherState(weatherState, weatherTargets, baseCloudCoverage, baseFogDensity);
   }
   if (weatherState.fogColorAmount > 0)
