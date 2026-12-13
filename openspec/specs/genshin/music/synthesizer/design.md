@@ -4,6 +4,8 @@ The synthesizer is `genshin-engine`'s audio module `packages/genshin-engine/src/
 
 ## Notes and noise
 
+The live player prepares waveforms and noise buffers for instruments due in the first scheduling window before it reads the playlist start time. This keeps the opening attacks together even when the context clock advances during setup. Later windows reuse those buffers and prepare new instruments on demand.
+
 - **Each note is an oscillator over the instrument's harmonics.** A note's partials are sounded at the instrument's measured overtone amplitudes, through one gain following the instrument's attack, decay and release envelope `packages/genshin-engine/src/audio/scheduleMusicNote.ts`.
 - **The noise is a looped buffer built in the spectrum.** `computeNoiseSamples` builds the buffer over the engine's `transformFourier` `packages/genshin-engine/src/audio/computeNoiseSamples.ts`, with every band in the one transform: each band is flat between its half octaves at the level the instrument gives it. So no band leaks into another, and the loop has no seam.
 - **The envelope's end is worked out, not held.** The envelope's value at the note's end is computed and scheduled, rather than held with `cancelAndHoldAtTime`, which Firefox lacks `packages/genshin-engine/src/audio/scheduleMusicNote.ts`.

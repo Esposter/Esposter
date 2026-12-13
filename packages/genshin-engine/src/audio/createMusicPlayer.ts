@@ -26,6 +26,17 @@ export const createMusicPlayer = (
 ): MusicPlayer => {
   const output = new GainNode(context);
   const instrumentSoundMap = new Map<Instrument, { noiseBuffer?: AudioBuffer | undefined; wave: PeriodicWave }>();
+  const getSound = (instrument: Instrument) => {
+    let sound = instrumentSoundMap.get(instrument);
+    if (!sound) {
+      sound = {
+        noiseBuffer: createNoiseBuffer(context, instrument.noiseBands),
+        wave: createInstrumentWave(context, instrument.harmonics),
+      };
+      instrumentSoundMap.set(instrument, sound);
+    }
+    return sound;
+  };
   let origin = 0;
   let scheduledUntil = 0;
   // The gain of each segment still being scheduled, by its start in the playlist
@@ -49,14 +60,7 @@ export const createMusicPlayer = (
       }
       nextStartSegmentOutputMap.set(scheduledSegment.start, segmentOutput);
       for (const { note, time, voice } of collectMusicNotes(scheduledSegment, scheduledUntil, until)) {
-        let sound = instrumentSoundMap.get(voice.instrument);
-        if (!sound) {
-          sound = {
-            noiseBuffer: createNoiseBuffer(context, voice.instrument.noiseBands),
-            wave: createInstrumentWave(context, voice.instrument.harmonics),
-          };
-          instrumentSoundMap.set(voice.instrument, sound);
-        }
+        const sound = getSound(voice.instrument);
         scheduleMusicNote(context, segmentOutput, sound.wave, sound.noiseBuffer, voice.instrument, note, origin + time);
         scheduleMusicRecording(context, segmentOutput, recordingBufferMap, voice.instrument, note, origin + time);
       }
@@ -66,6 +70,11 @@ export const createMusicPlayer = (
   };
   return {
     start: () => {
+      // Building the opening waves and noise buffers can take longer than a note's attack on a running context.
+      // Prepare only instruments due in the first window before choosing the playlist's origin.
+      for (const { segment, start } of collectMusicSegments(music, 0, MUSIC_LOOKAHEAD_SECONDS))
+        for (const { instrument, notes } of segment.voices)
+          if (notes.some((note) => start + note.start < MUSIC_LOOKAHEAD_SECONDS)) getSound(instrument);
       output.connect(destination);
       origin = context.currentTime;
       startSegmentOutputMap = new Map();
