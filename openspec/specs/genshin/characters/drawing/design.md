@@ -55,7 +55,7 @@ For example, this synthetic joint moves one unit and returns in two seconds.
 ```
 
 - A movement clip takes its name from `LocomotionState`. Idle, walk, run, sprint, climb, swim, fall and glide cycle. Other movement clips hold their last frame. The simulation supplies the elapsed time.
-- A started action takes priority for its duration. The player's time is the fraction of the action elapsed, including a skipped charge. A numbered `NormalAttack1`, `NormalAttack2` and so on overrides `NormalAttack`. The other slots are `ChargedAttack`, `ElementalSkill`, `ElementalBurst`, `Jump` and `Dash`. The airborne `Plunge` is a movement state. On landing `LowPlunge` and `HighPlunge` take precedence over `PlungeLanding`.
+- A started action takes priority for its duration. The player's time is the fraction of the action elapsed, including a skipped charge. A clip named `NormalAttack` followed by a hit's number in the string overrides `NormalAttack` for that hit. The other slots are `ChargedAttack`, `ElementalSkill`, `ElementalBurst`, `Jump` and `Dash`. The airborne `Plunge` is a movement state. On landing `LowPlunge` and `HighPlunge` take precedence over `PlungeLanding`.
 - Absent or unreadable motion leaves the procedural path available. An unbound track is skipped. Clips with no bound tracks do not claim the pose. The mixer blends successive clips and releases its bindings on a model swap or unmount. This contract assumes a matching rig and supplies no character animation data.
 
 ## Notes

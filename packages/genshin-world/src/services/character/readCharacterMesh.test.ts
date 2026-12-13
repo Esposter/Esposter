@@ -3,7 +3,7 @@ import type { PmxModel } from "genshin-engine";
 import type { BufferGeometry, SkinnedMesh } from "three";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { CHARACTER_MODEL_PATH, TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { CHARACTER_MODEL_PATH, CHARACTER_MOTION_PATH, TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { getCharacterPmxUnitMetres } from "#src/services/character/getCharacterPmxUnitMetres";
 import { readCharacterMesh } from "#src/services/character/readCharacterMesh";
 import { noop } from "@esposter/shared";
@@ -103,8 +103,8 @@ describe(readCharacterMesh, () => {
   });
 
   test.each([
-    ["multiplied", PmxSphereMode.Multiply, [CHARACTER_MODEL_PATH, "a", "b"]],
-    ["read through the second UV set", PmxSphereMode.AdditionalUv, [CHARACTER_MODEL_PATH, "a"]],
+    ["multiplied", PmxSphereMode.Multiply, [CHARACTER_MODEL_PATH, CHARACTER_MOTION_PATH, "a", "b"]],
+    ["read through the second UV set", PmxSphereMode.AdditionalUv, [CHARACTER_MODEL_PATH, CHARACTER_MOTION_PATH, "a"]],
   ] as const)("reads a sphere texture only where its mode is drawn: %s", async (_name, sphereMode, expectedPaths) => {
     expect.hasAssertions();
 
