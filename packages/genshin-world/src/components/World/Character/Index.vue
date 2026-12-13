@@ -136,9 +136,10 @@ interface StepLocomotionCache {
 }
 let stepLocomotionCache: StepLocomotionCache | undefined;
 const getStepLocomotion = (): Locomotion => {
-  const activeCombatant = kitContext.characterIdCombatantMap.get(getActiveCharacterId(party));
+  const activeCharacterId = getActiveCharacterId(party);
+  const activeCombatant = kitContext.characterIdCombatantMap.get(activeCharacterId);
   const { effects } = kitContext.kitEffectState;
-  const healthShare = getPartyMember(party, getActiveCharacterId(party)).healthShare;
+  const healthShare = getPartyMember(party, activeCharacterId).healthShare;
   if (
     stepLocomotionCache &&
     stepLocomotionCache.activeCombatant === activeCombatant &&
