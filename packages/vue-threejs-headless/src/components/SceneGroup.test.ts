@@ -77,6 +77,28 @@ describe("sceneGroup", () => {
     expect(mesh.parent?.userData).toStrictEqual({ family: "sky" });
   });
 
+  test("a group falls back to the user data it is made with when the user data it is given is withdrawn", async () => {
+    expect.hasAssertions();
+
+    const renderer = createFakeRenderer();
+    const wrapper = mount(SceneGroupHost, {
+      experimentalVapor: true,
+      props: { createRenderer: () => renderer as unknown as WebGPURenderer, userData: { family: "ground" }, width: 1 },
+    });
+    await flushPromises();
+
+    await wrapper.setProps({ userData: undefined });
+    await nextTick();
+
+    const [call] = renderer.render.mock.calls;
+    assert.exists(call);
+    const [scene] = call;
+    const mesh = scene.getObjectByProperty("type", "Mesh");
+    assert.instanceOf(mesh, Mesh);
+
+    expect(mesh.parent?.userData).toStrictEqual({});
+  });
+
   test("a group and the mesh under it are drawn when no isVisible prop is given", async () => {
     expect.hasAssertions();
 
