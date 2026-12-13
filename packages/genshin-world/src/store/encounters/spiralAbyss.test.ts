@@ -138,7 +138,7 @@ describe(useWorldSpiralAbyssStore, () => {
     const { openAbyssEntrance, start, stop } = worldSpiralAbyssStore;
     const periodsRead = Promise.withResolvers<AbyssPeriod[]>();
     vi.mocked(readAbyssPeriods).mockReturnValueOnce(periodsRead.promise);
-    start({ areaId: AREA_ID, savedProgressMap: new Map() });
+    start(new Map());
     openAbyssEntrance();
     worldSessionStore.stop();
     stop();
@@ -149,7 +149,7 @@ describe(useWorldSpiralAbyssStore, () => {
       { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, getWorldNow: () => NOW },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET } },
     );
-    start({ areaId: AREA_ID, savedProgressMap: new Map() });
+    start(new Map());
     openAbyssEntrance();
     await flushReads();
 

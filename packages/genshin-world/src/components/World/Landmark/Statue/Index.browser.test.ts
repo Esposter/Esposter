@@ -91,6 +91,7 @@ describe("worldLandmarkStatueScene", () => {
     await screen.unmount();
 
     expect(scene.children).toHaveLength(0);
+
     for (const geometryDisposal of geometryDisposals) expect(geometryDisposal).toHaveBeenCalledExactlyOnceWith();
   });
 });

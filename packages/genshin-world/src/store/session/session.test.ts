@@ -2,7 +2,6 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 
 import { Currency } from "#src/models/inventory/Currency";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
-import { flushReads } from "#src/services/shared/flushReads.test";
 import { getServerNow } from "#src/services/time/getServerNow";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
@@ -11,6 +10,8 @@ import { QualityTier } from "genshin-engine";
 import { createPinia, setActivePinia } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
+
+const getWorldNow = () => getServerNow(0);
 
 describe(useWorldSessionStore, () => {
   test("reads the context it started with", () => {
@@ -103,11 +104,11 @@ describe(useWorldSessionStore, () => {
     const worldSessionStore = startTestWorldSession();
     const pendingRead = Promise.withResolvers<number>();
     const onResult = vi.fn<(result: number) => void>();
-    worldSessionStore.runInSession(() => pendingRead.promise, onResult);
+    const read = worldSessionStore.runInSession(() => pendingRead.promise, onResult);
 
     worldSessionStore.stop();
     pendingRead.resolve(1);
-    await flushReads();
+    await read;
 
     expect(onResult).not.toHaveBeenCalled();
   });
@@ -115,23 +116,22 @@ describe(useWorldSessionStore, () => {
   test("drops a read issued before a restart and applies one issued after it", async () => {
     expect.hasAssertions();
 
-    const getWorldNow = () => getServerNow(0);
     const worldSessionStore = startTestWorldSession();
     const staleRead = Promise.withResolvers<number>();
     const freshRead = Promise.withResolvers<number>();
     const onStale = vi.fn<(result: number) => void>();
     const onFresh = vi.fn<(result: number) => void>();
-    worldSessionStore.runInSession(() => staleRead.promise, onStale);
+    const stale = worldSessionStore.runInSession(() => staleRead.promise, onStale);
 
     worldSessionStore.stop();
     worldSessionStore.start(
       { getWorldNow, qualityTier: QualityTier.High, worldNow: shallowRef(getWorldNow()) },
       { inventory: structuredClone(EMPTY_INVENTORY), wallet: { ...EMPTY_WALLET } },
     );
-    worldSessionStore.runInSession(() => freshRead.promise, onFresh);
+    const fresh = worldSessionStore.runInSession(() => freshRead.promise, onFresh);
     staleRead.resolve(1);
     freshRead.resolve(2);
-    await flushReads();
+    await Promise.all([stale, fresh]);
 
     expect(onStale).not.toHaveBeenCalled();
     expect(onFresh).toHaveBeenCalledExactlyOnceWith(2);
