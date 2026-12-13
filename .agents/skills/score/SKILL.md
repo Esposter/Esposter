@@ -15,6 +15,7 @@ Every score review updates all of these in the same commit:
 2. **`README.md`** — the `[badge-score]` shields URL (`score-<total>%2F100-<color>`). The number must equal SCORE.md's overall.
 3. **`apps/web/configuration/compatibilityDate.ts`** — the one compatibility date, bumped at the review. Nuxt and the app Worker's generated wrangler configuration both read it.
 4. **`apps/jobs/wrangler.jsonc` and `apps/realtime/wrangler.jsonc`** — their `compatibility_date` restates that date, since JSONC imports nothing.
+5. **`packages/unplugin-pwa-nuxt/test/fixture/nuxt.config.ts`** — its `compatibilityDate` restates that date too.
 
 ## Why the compatibility date moves with the review
 
@@ -24,7 +25,7 @@ The repository holds one compatibility date for Nuxt and the three Workers, sinc
 
 1. Re-audit each area against the code as it exists today — versions, workflows, and CSP/security posture all go stale. Volatile counts (test files, routers, stores) do not need re-auditing, because they are written as magnitudes rather than readings ("Writing style" on this page). Re-check one only when its _magnitude_ has plausibly moved.
 2. Bump the compatibility date to today, or to the date of the installed `workerd` (the date in its version, `1.YYYYMMDD.n`, taking the oldest when the lockfile holds two) if that is earlier, since a newer date makes local dev and Miniflare fall back. Typecheck and the suite are CI's (the `running-checks` skill), so a behaviour the new date changes surfaces there, and is a finding for the review.
-3. Rewrite `SCORE.md`: header line (date + compatibilityDate + overall), summary table, and the section bodies. Keep it terse — notes are one line each.
+3. Rewrite `SCORE.md`: header line (compatibilityDate + overall), summary table, and the section bodies. Keep it terse — notes are one line each.
 4. Update the README badge number and color.
 5. Commit them together so the badge never advertises a stale number.
 

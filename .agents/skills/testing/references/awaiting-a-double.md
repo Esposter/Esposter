@@ -41,7 +41,7 @@ await pendingRead;
 ## Awaiting a call's effect: the effect, never a flush
 
 A test reading what a tRPC call caused awaits the effect itself — the mocked function it calls resolving a
-promise, the ref it writes changing under a `watch` — never `flushPromises()` or a tick count. The transport
+promise, the ref it writes changing under a `watch` — never `flushPromises()` or a tick count. A test starts from a cold cache, so the read it makes first is the one that fills it: that read's effect is what it awaits. The transport
 decides how many turns a call takes: a batch dispatches a macrotask after the call, so a flush that outlasts an
 unbatched request can fall short of a batched one. A flush count encodes today's scheduling; the
 effect is what the test means. Where the effect is local to a component and nothing outside it can await it, the
