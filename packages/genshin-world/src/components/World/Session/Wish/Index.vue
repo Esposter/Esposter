@@ -5,7 +5,6 @@ import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldTrialsStore } from "#src/store/encounters/trials";
 import { useWorldConstellationsStore } from "#src/store/progression/constellations";
 import { useWorldPartyStore } from "#src/store/progression/party";
-import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
@@ -22,12 +21,10 @@ const { characterIdStellaFortunaNameTextIdMap } = storeToRefs(worldConstellation
 const worldTrialsStore = useWorldTrialsStore();
 const { trials } = storeToRefs(worldTrialsStore);
 const { openTrial } = worldTrialsStore;
-const { closeScreen, records } = useWorldScreenContext();
-const worldSessionStore = useWorldSessionStore();
+const { closeScreen, gameText, getWorldNow, inventory, itemRooms, nameText, records, setInventory, wallet, worldNow } =
+  useWorldScreenContext();
 const worldTablesStore = useWorldTablesStore();
-const { getWorldNow, setInventory } = worldSessionStore;
-const { gameText, itemRooms, nameText, statTables } = storeToRefs(worldTablesStore);
-const { inventory, wallet, worldNow } = storeToRefs(worldSessionStore);
+const { statTables } = storeToRefs(worldTablesStore);
 </script>
 
 <template>

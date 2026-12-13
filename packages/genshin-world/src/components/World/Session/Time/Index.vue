@@ -2,8 +2,7 @@
 import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
 
 import MenuTime from "#src/components/Menu/Time/Index.vue";
-import { useWorldScreenStore } from "#src/store/session/screen";
-import { useWorldTablesStore } from "#src/store/session/tables";
+import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { useWorldWeatherStore } from "#src/store/world/weather";
 import { storeToRefs } from "pinia";
 
@@ -19,10 +18,7 @@ const emit = defineEmits<{ confirm: [minutes: number] }>();
 // Whether the weather control restores the Inazuma storms, which the world starts with lifted
 const worldWeatherStore = useWorldWeatherStore();
 const { isStormRestored } = storeToRefs(worldWeatherStore);
-const worldScreenStore = useWorldScreenStore();
-const { closeScreen } = worldScreenStore;
-const worldTablesStore = useWorldTablesStore();
-const { gameText } = storeToRefs(worldTablesStore);
+const { closeScreen, gameText } = useWorldScreenContext();
 </script>
 
 <template>

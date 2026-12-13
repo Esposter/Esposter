@@ -2,12 +2,10 @@
 import CharacterScene from "#src/components/Character/Scene/Index.vue";
 import CharacterScreen from "#src/components/Character/Screen/Index.vue";
 import CharacterTerms from "#src/components/Character/Terms/Index.vue";
+import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldConstellationsStore } from "#src/store/progression/constellations";
 import { useWorldPartyStore } from "#src/store/progression/party";
-import { useWorldRecordsStore } from "#src/store/session/records";
-import { useWorldScreenStore } from "#src/store/session/screen";
-import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
 import { useWorldStatuesStore } from "#src/store/world/statues";
@@ -29,30 +27,15 @@ const worldConstellationsStore = useWorldConstellationsStore();
 const { characterIdConstellationsMap } = storeToRefs(worldConstellationsStore);
 const worldPartyStore = useWorldPartyStore();
 const { activeCharacterId, characters } = storeToRefs(worldPartyStore);
-const worldRecordsStore = useWorldRecordsStore();
-const { records } = storeToRefs(worldRecordsStore);
 const worldRestorativePowerStore = useWorldRestorativePowerStore();
 const { travelerBonusLines, travelerElement } = storeToRefs(worldRestorativePowerStore);
-const worldScreenStore = useWorldScreenStore();
-const { closeScreen } = worldScreenStore;
-const worldSessionStore = useWorldSessionStore();
-const { inventory, wallet } = storeToRefs(worldSessionStore);
-const { setInventory } = worldSessionStore;
+const { closeScreen, gameText, inventory, itemRooms, materialDataMap, nameText, records, setInventory, wallet } =
+  useWorldScreenContext();
 const worldStatuesStore = useWorldStatuesStore();
 const { staminaMaximum } = storeToRefs(worldStatuesStore);
 const worldTablesStore = useWorldTablesStore();
-const {
-  characterIdPackReaderMap,
-  characterTalentKits,
-  gameDataBaseUrl,
-  gameText,
-  itemRooms,
-  language,
-  materialDataMap,
-  nameText,
-  reliquarySets,
-  statTables,
-} = storeToRefs(worldTablesStore);
+const { characterIdPackReaderMap, characterTalentKits, gameDataBaseUrl, language, reliquarySets, statTables } =
+  storeToRefs(worldTablesStore);
 </script>
 
 <template>

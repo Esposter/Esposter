@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import HandbookScreen from "#src/components/Handbook/Screen/Index.vue";
 import { useWorldCommissionClaims } from "#src/composables/useWorldCommissionClaims";
+import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
 import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { useWorldCommissionsStore } from "#src/store/progression/commissions";
-import { useWorldScreenStore } from "#src/store/session/screen";
-import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
 
 const worldCommissionsStore = useWorldCommissionsStore();
@@ -28,10 +27,7 @@ const { claimCommission, convertLongTermPoint, isLongTermPointConvertible } = us
 const worldDomainsStore = useWorldDomainsStore();
 const { handbookDomains } = storeToRefs(worldDomainsStore);
 const { challengeWeeklyBoss, claimWeeklyBossFirstClearReward } = worldDomainsStore;
-const worldScreenStore = useWorldScreenStore();
-const { closeScreen } = worldScreenStore;
-const worldTablesStore = useWorldTablesStore();
-const { gameText, nameText } = storeToRefs(worldTablesStore);
+const { closeScreen, gameText, nameText } = useWorldScreenContext();
 </script>
 
 <template>
