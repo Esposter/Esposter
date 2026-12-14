@@ -5,6 +5,7 @@ import { MEMORY_FOLDER_NAME, MEMORY_NEXT } from "#src/services/setup/constants";
 import { createSetupEnvironment } from "#src/services/setup/createSetupEnvironment.test";
 import { readMemoryRow } from "#src/services/setup/readMemoryRow";
 import { CLAUDE_PROJECTS_DIRECTORY } from "#src/services/shared/constants";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { SITE_NAME } from "@esposter/shared";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
@@ -12,7 +13,7 @@ import { describe, expect, test } from "vitest";
 describe(readMemoryRow, () => {
   const MAIN_CHECKOUT_ROOT = `/Users/ada/${SITE_NAME}`;
   const MEMORY_DIRECTORY = join(CLAUDE_PROJECTS_DIRECTORY, `-Users-ada-${SITE_NAME}`, MEMORY_FOLDER_NAME);
-  const CONFIG_PROJECTS_DIRECTORY = join("/Users/ada/claude-config", "projects");
+  const CONFIG_PROJECTS_DIRECTORY = TEST_FILENAME;
   const createEnvironment = (overrides: Partial<SetupEnvironment> = {}): SetupEnvironment =>
     createSetupEnvironment({ run: () => ({ status: 0, stdout: `${MAIN_CHECKOUT_ROOT}/.git\n` }), ...overrides });
 

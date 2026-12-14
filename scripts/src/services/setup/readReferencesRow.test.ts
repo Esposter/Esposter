@@ -9,10 +9,11 @@ import { REFERENCES_RESTORE_ARGS, REFERENCES_RESTORE_COMMAND } from "#src/servic
 import { createSetupEnvironment } from "#src/services/setup/createSetupEnvironment.test";
 import { readReferencesRow } from "#src/services/setup/readReferencesRow";
 import { PNPM_ARGS, PNPM_FILE } from "#src/services/shared/constants";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test, vi } from "vitest";
 
 describe(readReferencesRow, () => {
-  const RECORD_PATH = "city-areas.json";
+  const RECORD_PATH = TEST_FILENAME;
   const STEP = "parity records";
   const NO_INSTALL = { install: false, verify: false };
   const INSTALL = { install: true, verify: false };
