@@ -4,6 +4,7 @@ import type { UiToggleGroupVariant } from "#src/models/ui/UiToggleGroupVariant";
 import type { VNodeProps } from "vue";
 
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
+import { getCheckedAttributes } from "#src/services/ui/getCheckedAttributes";
 import { Radio } from "@vuetify/v0";
 import { mergeProps } from "vue";
 
@@ -63,7 +64,13 @@ const id = useId();
       >
         <UiTooltip #default="{ activatorProps }" :is-disabled="!isIconOnly" :label="item.title">
           <button
-            :="isIconOnly ? mergeProps(itemAttrs, activatorProps, { 'aria-label': item.title }) : itemAttrs"
+            :="
+              mergeProps(
+                itemAttrs,
+                getCheckedAttributes(item.value === modelValue),
+                isIconOnly ? { ...activatorProps, 'aria-label': item.title } : {},
+              )
+            "
             type="button"
             :class="[{ 'px-0': isIconOnly }, variant ? 'ui-tab' : 'ui-button']"
             :data-variant="variant ?? UiButtonVariant.Quiet"

@@ -101,7 +101,10 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
       await findButton(component, "Add row").trigger("click");
       await flushPromises();
 
-      expect(component.findComponent(ResourceSurveyFieldMatrixDynamic).props("modelValue")).toStrictEqual([{}, {}]);
+      expect(component.findAll<HTMLInputElement>("tbody input").map(({ element }) => element.value)).toStrictEqual([
+        "",
+        "",
+      ]);
       expect(component.get('[aria-label="Remove row"]').attributes("disabled")).toBeUndefined();
       expect(findButton(component, "Add row").attributes("disabled")).toBe("");
     });
@@ -133,8 +136,8 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
       const { component } = mountMatrixDynamic(createNode(2, 0, 2), [{ [columnName]: "x" }, { [columnName]: value }]);
       await takeOne(component.findAll('[aria-label="Remove row"]'), 0).trigger("click");
 
-      expect(component.findComponent(ResourceSurveyFieldMatrixDynamic).props("modelValue")).toStrictEqual([
-        { [columnName]: value },
+      expect(component.findAll<HTMLInputElement>("tbody input").map(({ element }) => element.value)).toStrictEqual([
+        value,
       ]);
     });
 
@@ -258,8 +261,9 @@ describe("resourceSurveyFieldMatrixDynamic", () => {
     assert.exists(step);
     await step.trigger("click");
 
-    expect(component.findComponent(ResourceSurveyFieldMatrixDynamic).props("modelValue")).toStrictEqual([
-      { [columnName]: 1 },
+    expect(component.findAll('[role="radio"]').map((radio) => radio.attributes("aria-checked"))).toStrictEqual([
+      "true",
+      ...Array.from({ length: MATRIX_CELL_RATING_COUNT - 1 }, () => "false"),
     ]);
     expect(onUpdateModelValue).not.toHaveBeenCalled();
   });

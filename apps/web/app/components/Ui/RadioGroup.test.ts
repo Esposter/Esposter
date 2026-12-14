@@ -93,11 +93,11 @@ describe("uiRadioGroup", () => {
 
       const component = mountRadioGroup("a", true);
       await flushPromises();
-      const [, second] = component.findAll('[role="radio"]');
+      const [first, second] = component.findAll('[role="radio"]');
       await second?.trigger("click");
 
       expect(second?.attributes("aria-disabled")).toBe("true");
-      expect((component.findComponent(UiRadioGroup).props() as Record<string, unknown>).modelValue).toBe("a");
+      expect(first?.attributes("aria-checked")).toBe("true");
     });
 
     test("passes what a call site sets, such as an invalid mark, on the group's own element", async () => {

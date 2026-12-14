@@ -2,6 +2,7 @@
 import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 import type { VNodeProps } from "vue";
 
+import { getCheckedAttributes } from "#src/services/ui/getCheckedAttributes";
 import { Radio } from "@vuetify/v0";
 import { mergeProps } from "vue";
 
@@ -43,9 +44,19 @@ const id = useId();
         :value
         renderless
       >
-        <button :="itemAttrs" class="aria-disabled:cursor-default aria-disabled:op-disabled" type="button" ui-item>
+        <button
+          :="mergeProps(itemAttrs, getCheckedAttributes(value === modelValue))"
+          class="aria-disabled:cursor-default aria-disabled:op-disabled"
+          type="button"
+          ui-item
+        >
           <span class="field-mark" p-1 flex shrink-0 size-6 ui-field ui-pill>
-            <span class="mark" bg-accent :data-state="itemAttrs['data-state']" flex-1 />
+            <span
+              class="mark"
+              bg-accent
+              :data-state="getCheckedAttributes(value === modelValue)['data-state']"
+              flex-1
+            />
           </span>
           <span flex flex-1 flex-col min-w-0>
             {{ title }}

@@ -2,6 +2,7 @@
 import type { VNodeProps } from "vue";
 
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
+import { getCheckedAttributes } from "#src/services/ui/getCheckedAttributes";
 import { Radio } from "@vuetify/v0";
 import { mergeProps } from "vue";
 
@@ -61,7 +62,7 @@ const filledTo = computed(
         renderless
       >
         <button
-          :="stepAttrs"
+          :="mergeProps(stepAttrs, getCheckedAttributes(value === modelValue))"
           :data-variant="UiButtonVariant.Rating"
           ui-button
           px-0
