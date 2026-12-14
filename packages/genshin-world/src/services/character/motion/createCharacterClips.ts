@@ -47,7 +47,7 @@ export const createCharacterClips = (skeleton: Skeleton, record: CharacterMotion
     }
     if (tracks.length > 0) clips.push(new AnimationClip(name, duration, tracks));
   }
-  if (missing.size || ambiguous.size)
+  if (missing.size > 0 || ambiguous.size > 0)
     console.warn("Unbound motion tracks", { ambiguous: [...ambiguous], missing: [...missing] });
   return clips;
 };
