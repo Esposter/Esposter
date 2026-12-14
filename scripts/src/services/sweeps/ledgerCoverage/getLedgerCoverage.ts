@@ -4,6 +4,7 @@ import type { UnitCoverage } from "#src/models/sweeps/ledgerCoverage/UnitCoverag
 
 import { LedgerEventType } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
 import { UnitState } from "#src/models/sweeps/ledgerCoverage/UnitState";
+import { getLatestSample } from "#src/services/sweeps/ledgerCoverage/getLatestSample";
 import { getUnitPaths } from "#src/services/sweeps/ledgerCoverage/getUnitPaths";
 import { mergeSortedIndexes } from "#src/services/sweeps/ledgerCoverage/mergeSortedIndexes";
 import { normalizeLedgerUnit } from "#src/services/sweeps/ledgerCoverage/normalizeLedgerUnit";
@@ -31,7 +32,7 @@ export const getLedgerCoverage = (
   const ledgerEvents = events
     .filter((event) => event.ledger === ledger)
     .toSorted((firstEvent, secondEvent) => firstEvent.date.localeCompare(secondEvent.date));
-  const sample = ledgerEvents.findLast(({ type }) => type === LedgerEventType.Sampled);
+  const sample = getLatestSample(events, ledger);
   const isSampledClean = sample?.defects === 0;
   // Each unit reads the events that name it and the ones that name no unit, in the order the dates sort them, so the
   // Events are indexed once instead of every unit reading all of them

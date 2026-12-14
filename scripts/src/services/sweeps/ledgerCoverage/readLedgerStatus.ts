@@ -1,7 +1,7 @@
 import type { LedgerCoverage } from "#src/models/sweeps/ledgerCoverage/LedgerCoverage";
 import type { LedgerEvent } from "#src/models/sweeps/ledgerCoverage/LedgerEvent";
 
-import { LedgerEventType } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
+import { getLatestSample } from "#src/services/sweeps/ledgerCoverage/getLatestSample";
 import { getLedgerCoverage } from "#src/services/sweeps/ledgerCoverage/getLedgerCoverage";
 import { LedgerForcedOpenMap } from "#src/services/sweeps/ledgerCoverage/LedgerForcedOpenMap";
 import { readChangedPathSets } from "#src/services/sweeps/ledgerCoverage/readChangedPathSets";
@@ -16,9 +16,7 @@ export const readLedgerStatus = (
   // The days a clean sample is the latest of its question, so one pass over the history serves every question
   const sampleDates = new Set(
     Object.keys(unitsByLedger).flatMap((ledger) => {
-      const sample = events.findLast(
-        ({ ledger: eventLedger, type }) => eventLedger === ledger && type === LedgerEventType.Sampled,
-      );
+      const sample = getLatestSample(events, ledger);
       return sample?.defects === 0 ? [sample.date] : [];
     }),
   );
