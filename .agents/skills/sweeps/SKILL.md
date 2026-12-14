@@ -7,7 +7,7 @@ description: Apply when running, resuming, ticking, adding or retiring a repo-wi
 
 A **sweep** carries one already-settled convention across a tree too large to finish in one commit. It decides nothing: the convention is owned by a skill or spec, and the sweep only applies it to code that predates it, changing no behaviour.
 
-Each sweep is a **question**, kept as a ledger: one row in `.agents/ledgers/README.md` naming its rules owner and `Scope`, and a file for its rules and notes. Its **cells** are the units of the one area list (`.agents/ledgers/areas/`) holding a file its scope names, so every question reads the same partition and one read of a unit serves each question holding it. An entity ledger, whose unit is not a set of files (a dependency, a skill, a spec folder), keeps rows of its own (`references/ledger-files.md`). Progress is the `Ledger:` and `Reopens:` trailers on the commits that swept and reopened each cell, which `pnpm ai:sweep:status` reads.
+Each sweep is a **question**, kept as a ledger: one row in `.agents/ledgers/README.md` naming its rules owner and `Scope`, and a file for its rules and notes. Its **cells** are the tracked files its scope names, read from the one file listing, so no list of units is kept by hand and one read of a file serves each question holding it. An entity ledger, whose unit is not a set of files (a dependency, a skill, a spec folder), keeps rows of its own (`references/ledger-files.md`). Progress is the `Ledger:` and `Reopens:` trailers on the commits that swept and reopened each cell, each naming paths, which `pnpm ai:sweep:status` reads.
 
 **A ledger is named after the skill that owns its rules**, where one skill does — `pinia`, `naming`, `trpc`, `testing`. A second name for the same subject makes the ledger and the skill read as two topics, and the index row is where the pairing is stated. A ledger several skills own takes the name of the question instead (`schemas`, `styling`).
 
@@ -20,12 +20,10 @@ Each sweep is a **question**, kept as a ledger: one row in `.agents/ledgers/READ
 - **Storing a unit's date in a ledger file.** The trailers hold it; a stored copy is a cache of `git log` that every sitting rewrites, parallel sessions conflict over, and a skipped rewrite leaves stale (`references/ledger-files.md`).
 - **A test reading the trailers.** CI checks out one commit deep, so there `git log` holds no trailer and every unit would read as open; the derived rows are held to the tree (`scripts/src/workspace/ci/precheck.test.ts`), and the status runs locally, over full history.
 - **Running a find recipe from the status, keyed by a rule id.** It needs a registry of every rule with a runnable query beside the skills that state the rules, a second copy of them. The sitting that changes a rule already holds its recipe, and one `Reopens: <ledger> | <unit>` per hit gives the same reopen (`references/standing-resume.md`).
-- **Deriving the area list's units from its directories.** A unit is sized to what one pass can read, and a directory is not that size, so the list is written by hand; only an entity ledger, whose units are the tree's own entries (`LedgerUnitsMap`), derives its rows (`references/ledger-files.md`).
-- **A partition per question.** One read serves every question holding the unit only while the questions share units, and a question's `Scope` already narrows what it judges inside one, so sizing units to each question buys nothing and costs the shared read.
+- **A hand-kept list of units, a partition of the tree into reading-sized areas.** Its entries cost most of every ledger edit and churned with every rename, and a unit sized in advance goes stale where a cluster cut when the sample is drawn cannot. A cell is a file; a sample cuts the open files into clusters when it draws (`references/windows-and-convergence.md`), and only an entity ledger, whose units are the tree's own entries (`LedgerUnitsMap`), derives rows of its own (`references/ledger-files.md`).
 - **Deriving a row's reopen from its pages' `Key files` dates.** A source carrying a commit newer than the page naming it reads like drift and is not: most commits to a file change nothing any page says, so the comparison flags the last tree-wide pass rather than prose gone wrong, and a ledger that is always open is read by nobody; a behaviour change declares its own reopen with the trailer (`references/ledger-files.md`).
 - **Moving a ledger's scope into its owning skill's `paths:` frontmatter.** Claude Code loads a skill with `paths:` only once a matching file is touched, so it changes when every skill loads, and a scope is a question's domain, not a loading trigger: `quality` reads the whole repository, and several ledgers have more than one owner.
 - **A sampled unit counted as swept.** A clean sample bounds how many defects the unread units hold; it does not read them, so a sampled unit carries no date and is owed again on a reopen or a change to its code (`references/windows-and-convergence.md`).
-- **Carrying a split row's date onto the children.** The parent was split because it could never have been read, so a carried trailer dating the children records the skim as coverage. A child is a new unit, open until a pass reads it (`references/ledger-files.md`).
 
 ## The find recipe — `references/find-recipes.md`
 
@@ -37,7 +35,7 @@ Behaviour-preserving only (a unit correcting toward the reference or spec is nam
 
 ## The ledger file — `references/ledger-files.md`
 
-A ledger holds only what exists nowhere else, never explanatory prose, and is keyed by the question it asks rather than by the files it reaches. **Writing, merging or retiring one**, deciding whether a mechanical pass earns a file at all or whether a new convention joins an existing question, and sizing an area unit to what one pass can read, is `references/ledger-files.md`.
+A ledger holds only what exists nowhere else, never explanatory prose, and is keyed by the question it asks rather than by the files it reaches. **Writing, merging or retiring one**, and deciding whether a mechanical pass earns a file at all or whether a new convention joins an existing question, is `references/ledger-files.md`.
 
 ## Every sweep is standing
 
@@ -72,10 +70,10 @@ The convention a pass carries is evidence rather than authority: a unit that wil
 - `references/one-pass.md` — when running a pass: the loop, the `Ledger:` trailer, a clean unit's trailer, and when the checks run.
 - `references/draining.md` — when an ordinary change edits a file inside an unswept unit.
 - `references/find-recipes.md` — when writing or fixing the scan a ledger points a pass at.
-- `references/ledger-files.md` — when writing, merging or retiring a ledger, or sizing or splitting an area unit.
+- `references/ledger-files.md` — when writing, merging or retiring a ledger, or keying a note.
 - `references/standing-resume.md` — when picking a sweep back up, or writing or widening a ledger's `Scope`.
 - `references/windows-and-convergence.md` — when planning a sitting, or a finding lands in another session's file.
 - `references/rule-gaps.md` — when the convention a pass carries is silent or produces something nobody would defend.
-- `references/sample-reader.md` — when judging a batch as a read-only reader in a sample sitting: the unit grammar, one question at a time, refuting first, and the output line.
+- `references/sample-reader.md` — when judging a batch as a read-only reader in a sample sitting: the cluster it is handed, one question at a time, refuting first, and the output line.
 - `references/sample-fixer.md` — when fixing a sample sitting's units: refuting first, the outcomes, the unread cells, and the trailers a fix carries.
 - `references/handing-to-an-enforcer.md` — when a pass writes the same finding a second time.

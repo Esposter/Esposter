@@ -1,6 +1,6 @@
 # Sample Reader
 
-Read when judging a batch as a read-only reader in a sample sitting: the unit grammar, one question at a time, refuting before reporting, and the output line. The loop a pass runs is `references/one-pass.md`; the sitting that hands the batch out is `references/windows-and-convergence.md`.
+Read when judging a batch as a read-only reader in a sample sitting: the cluster it is handed, one question at a time, refuting before reporting, and the output line. The loop a pass runs is `references/one-pass.md`; the sitting that hands the batch out is `references/windows-and-convergence.md`.
 
 A reader is one agent over one batch file, which `pnpm ai:sweep:batch` cut from the sample. The caller names the batch file and the output file. The output sits beside the batch as `<n>.jsonl` beside `<n>.txt`, which is how `pnpm ai:sweep:record` finds both.
 
@@ -16,13 +16,7 @@ Each line is one unit and the questions it is judged for: `<unit> :: <question>,
 
 ### Resolving the unit's files
 
-The unit is written in the area list's grammar, with repository-rooted paths:
-
-- `path`[, `path`…]: a file, or a directory's whole tracked tree;
-- `dir` — `a`, `b`: those entries of `dir`;
-- `dir` — the rest: the files under `dir` that no deeper unit names.
-
-Each file belongs to the deepest path naming it. List the unit's files with `git ls-files -- <paths>`, and for "the rest" drop the files other units in `.agents/ledgers/areas/*.md` name more deeply. A unit spelled as an openspec folder (`openspec/…/<folder>`) means that folder's own `design.md`, `proposal.md`, `spec.md` and `tasks.md` only, not its sub-folders.
+The unit is a cluster: repository-rooted file paths, comma separated, each a file the questions judge. Read those files, and no others. A unit spelled as an openspec folder (`openspec/…/<folder>`) means that folder's own `design.md`, `proposal.md`, `spec.md` and `tasks.md` only, not its sub-folders.
 
 Skip generated output, which no question judges: `CHANGELOG.md`, migration `.sql` and snapshot `.json` files, lockfiles, `dist`, generated data files, and binaries (images, fonts, audio). A skipped file is neither read nor counted in `files`. A unit whose files are all skipped is `clean` with `files` 0.
 

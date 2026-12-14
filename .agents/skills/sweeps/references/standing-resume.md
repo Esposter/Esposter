@@ -53,22 +53,16 @@ of files of real work gets deferred as several sittings.
 
 ## Scope is the convention's domain, not the union of its cells
 
-Declaring only what already has a unit makes the command agree with the area list by construction, which is the one
-thing it must not do — a tree the convention reaches that no unit names is the gap worth surfacing.
-
-**The scope alone does not surface it, though: the resume asks which files changed, and a tree nobody has touched
-since the date changes nothing.** So an unnamed tree that is also quiet stays invisible for exactly as long as it
-stays quiet, which is the case where nobody was going to look anyway. Reconciling is its own step, and it is
-cheap — list the scope's own directories and read the area list's bullets beside them:
+A scope narrower than the convention's domain hides the files outside it from every sample, and a file nobody has touched
+since the date changes nothing in a resume, so a tree the scope misses stays invisible for as long as it stays quiet.
+Read the scope's own directories beside the tree the convention reaches:
 
 ```bash
 find <scope directory> -maxdepth 1
 ```
 
-Anything no area unit names gets a bullet, open for every question — a directory no resume would ever have reported, because nothing
-in it changed. The coarsest form of that gap is held by a test: `scripts/src/workspace/agents/ledgerMembers.test.ts` fails on a
-workspace member no area unit names, since a package added after the list was written is the
-unnamed tree that arrives most often.
+A directory the scope leaves out is a tree the question never reads, so the scope is widened to it. A new workspace
+member or a new top-level directory is a file listing away from being a cell the day the scope names it.
 
 That is also why `Scope` lives on the index row and never inside the ledger file: a resume reads the index to
 find which files to run against, so a scope stored past that point cannot be reached without opening the thing it
@@ -85,7 +79,7 @@ A change to a rule runs that rule's find recipe and writes one `Reopens: <ledger
 
 ## A fully dated ledger is kept
 
-A `—` in the status is unswept, and **a fully dated ledger is kept, not deleted**: its units and its trailers answer "was this area swept, and when" in one `pnpm ai:sweep:status` read, which `git log` alone answers only by archaeology from someone who already knows what to look for. Those dates are also what the next convention change is scoped against. A unit that turns out too big is split in the area list (`references/ledger-files.md`).
+A `—` in the status is unswept, and **a fully dated ledger is kept, not deleted**: its cells and its trailers answer "was this tree swept, and when" in one `pnpm ai:sweep:status` read, which `git log` alone answers only by archaeology from someone who already knows what to look for. Those dates are also what the next convention change is scoped against.
 
 ## Every sweep is standing
 
