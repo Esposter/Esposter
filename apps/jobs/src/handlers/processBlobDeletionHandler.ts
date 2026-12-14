@@ -1,5 +1,5 @@
+import { deleteDecidedResourceAssetBlobs } from "#src/services/storage/deleteDecidedResourceAssetBlobs";
 import { deleteStorageBlobsAndBroadcast } from "#src/services/storage/deleteStorageBlobsAndBroadcast";
-import { dropBlobNamesReferenced } from "#src/services/storage/dropBlobNamesReferenced";
 import { dropBlobNamesWrittenAfter } from "#src/services/storage/dropBlobNamesWrittenAfter";
 import { getBucket } from "#src/services/storage/getBucket";
 import { listBlobNames } from "@esposter/db";
@@ -16,6 +16,14 @@ export const processBlobDeletionHandler = async (body: unknown): Promise<void> =
   // Written out verbatim on every delivery.
   console.log(`${QueueJob.ProcessBlobDeletion} processing bucket:`, data.storageBucket);
   const bucket = getBucket(data.storageBucket);
+  // A resource asset decided unreferenced may be named again before a delayed deletion lands, so one a row names is
+  // Kept. That check and the delete run under each resource's lease, which is what keeps a save from naming a blob
+  // Between them
+  if ("blobNames" in data && data.decidedAt && data.storageBucket === StorageBucket.ResourceAssets) {
+    const deletedBlobNames = await deleteDecidedResourceAssetBlobs(bucket, data.blobNames, data.decidedAt);
+    console.log(`${QueueJob.ProcessBlobDeletion} deleted ${deletedBlobNames.length} blobs from ${data.storageBucket}.`);
+    return;
+  }
   // A prefix message carries an unbounded set the publisher could not afford to enumerate on its request path,
   // So the walk happens here — where a retry costs nothing and the time budget is the worker's, not a user's.
   // Bounded by the publisher's own instant, so a retry deletes the set that existed when the deletion was
@@ -29,13 +37,8 @@ export const processBlobDeletionHandler = async (body: unknown): Promise<void> =
     console.log(
       `${QueueJob.ProcessBlobDeletion} kept ${data.blobNames.length - blobNames.length} blobs written after their deletion was decided.`,
     );
-  // A resource asset decided unreferenced may be named again before a delayed deletion lands, so one a row names is kept
-  const deletedBlobNames =
-    "blobNames" in data && data.decidedAt && data.storageBucket === StorageBucket.ResourceAssets
-      ? await dropBlobNamesReferenced(blobNames)
-      : blobNames;
   // The delete and the release of the bytes it frees are one operation, waved and retried together — see
   // `deleteStorageBlobs` and openspec/specs/resource/storage-quotas/design.md
-  await deleteStorageBlobsAndBroadcast(bucket, data.storageBucket, deletedBlobNames);
-  console.log(`${QueueJob.ProcessBlobDeletion} deleted ${deletedBlobNames.length} blobs from ${data.storageBucket}.`);
+  await deleteStorageBlobsAndBroadcast(bucket, data.storageBucket, blobNames);
+  console.log(`${QueueJob.ProcessBlobDeletion} deleted ${blobNames.length} blobs from ${data.storageBucket}.`);
 };

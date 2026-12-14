@@ -4,7 +4,8 @@ import { readStagedResourceContent } from "#server/services/resource/readStagedR
 import { getBucket } from "#server/services/storage/getBucket";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { MAX_RESOURCE_CONTENT_SIZE } from "#shared/services/resource/constants";
-import { BENCH_DOCUMENT_BYTE_COUNTS, createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
+import { BENCH_DOCUMENT_BYTE_COUNTS } from "#shared/services/resource/constants.bench";
+import { createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { getContentBlobName, writeJsonBlob } from "@esposter/db";
 import { StorageBucket } from "@esposter/db-schema";

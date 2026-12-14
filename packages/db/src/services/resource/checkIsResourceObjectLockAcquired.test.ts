@@ -1,28 +1,29 @@
-import type { Context } from "#server/trpc/context";
-import type { ResourceInResource } from "@esposter/db-schema";
+import type { Database, ResourceInResource } from "@esposter/db-schema";
 
-import { checkIsResourceObjectLockAcquired } from "#server/services/resource/snapshot/checkIsResourceObjectLockAcquired";
-import { releaseResourceObjectLock } from "#server/services/resource/snapshot/releaseResourceObjectLock";
-import { createMockContext } from "#server/trpc/createMockContext.test";
-import { getMockSession } from "#server/trpc/getMockSession.test";
-import { resourceObjectLocksInResource, resourcesInResource, ResourceType } from "@esposter/db-schema";
+import { createUser } from "#src/services/message/createUser.test";
+import { checkIsResourceObjectLockAcquired } from "#src/services/resource/checkIsResourceObjectLockAcquired";
+import { releaseResourceObjectLock } from "#src/services/resource/releaseResourceObjectLock";
+import { createMockDb } from "@esposter/db-mock";
+import { resourceObjectLocksInResource, resourcesInResource, ResourceType, usersInAuth } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { eq } from "drizzle-orm";
+import { v7 } from "uuid";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 
 describe(checkIsResourceObjectLockAcquired, () => {
   const firstHolder = "a";
   const secondHolder = "b";
-  let db: Context["db"];
+  const userId = v7();
+  let db: Database;
   let resource: ResourceInResource;
 
   beforeAll(async () => {
-    const mockContext = await createMockContext();
-    db = mockContext.db;
+    db = (await createMockDb()).db;
+    await db.insert(usersInAuth).values(createUser(userId, new Date(0), "name"));
     resource = takeOne(
       await db
         .insert(resourcesInResource)
-        .values({ name: "name", resourceType: ResourceType.Webpage, userId: getMockSession().user.id })
+        .values({ name: "name", resourceType: ResourceType.Webpage, userId })
         .returning(),
     );
   });

@@ -20,7 +20,6 @@ import { getSnapshotVersionWrites } from "#server/services/resource/snapshot/get
 import { prepareSnapshotVersion } from "#server/services/resource/snapshot/prepareSnapshotVersion";
 import { readSnapshotVersionContent } from "#server/services/resource/snapshot/readSnapshotVersionContent";
 import { releaseResourceAssets } from "#server/services/resource/snapshot/releaseResourceAssets";
-import { withResourceObjectLock } from "#server/services/resource/snapshot/withResourceObjectLock";
 import { writeResourceActivity } from "#server/services/resource/writeResourceActivity";
 import { getInvalidOperationError } from "#server/trpc/guards/getInvalidOperationError";
 import { getNotFoundError } from "#server/trpc/guards/getNotFoundError";
@@ -33,7 +32,7 @@ import { resourceIdInputSchema } from "#shared/models/db/resource/ResourceIdInpu
 import { ResourceOperationType } from "#shared/models/notification/ResourceOperationType";
 import { ResourceOperationTitleMap } from "#shared/services/notification/ResourceOperationTitleMap";
 import { getResourceContentSchema } from "#shared/services/resource/getResourceContentSchema";
-import { applyAssignedValue, applyCounterDelta, getLivePublicationWhere } from "@esposter/db";
+import { applyAssignedValue, applyCounterDelta, getLivePublicationWhere, withResourceObjectLock } from "@esposter/db";
 import {
   DatabaseEntityType,
   ResourceActivityType,

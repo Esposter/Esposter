@@ -3,7 +3,7 @@ import type { Context } from "#server/trpc/context";
 import type { TodoListResource } from "#shared/models/resource/todoList/TodoListResource";
 import type { ResourceInResource } from "@esposter/db-schema";
 
-import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
 import { readResourceContent } from "#server/services/resource/readResourceContent";
 import { readStorageBytesUsed } from "#server/services/resource/readStorageBytesUsed.test";
 import { saveResourceContent } from "#server/services/resource/saveResourceContent";

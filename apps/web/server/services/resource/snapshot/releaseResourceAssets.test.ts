@@ -34,7 +34,7 @@ import { afterEach, assert, beforeAll, beforeEach, describe, expect, test, vi } 
 // Spied on while still delivering to the queue, so a test can read the delay a deletion was published with
 vi.mock(import("#server/services/queue/publishBlobDeletion"), async (importOriginal) => {
   const actual = await importOriginal();
-  return { ...actual, publishBlobDeletion: vi.fn(actual.publishBlobDeletion) };
+  return { ...actual, publishBlobDeletion: vi.fn<typeof actual.publishBlobDeletion>(actual.publishBlobDeletion) };
 });
 
 const getFileIdContent = (...fileIds: string[]) => JSON.stringify({ elements: fileIds.map((fileId) => ({ fileId })) });
@@ -217,7 +217,7 @@ describe(releaseResourceAssets, () => {
   });
 
   // An upload that dedupes onto an object touches it, and the save that names it can land a moment later, so the
-  // deletion is held until the window has passed rather than dropped for good
+  // Deletion is held until the window has passed rather than dropped for good
   test("an unreferenced asset inside its grace window is deleted once the window has passed", async () => {
     expect.hasAssertions();
 

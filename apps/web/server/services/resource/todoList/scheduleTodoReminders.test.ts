@@ -1,4 +1,4 @@
-import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
 import { scheduleTodoReminders } from "#server/services/resource/todoList/scheduleTodoReminders";
 import { TodoListItem } from "#shared/models/resource/todoList/TodoListItem";
 import { v7 } from "uuid";

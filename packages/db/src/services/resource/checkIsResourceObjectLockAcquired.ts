@@ -1,7 +1,6 @@
-import type { Context } from "#server/trpc/context";
-import type { ResourceInResource } from "@esposter/db-schema";
+import type { Database, ResourceInResource } from "@esposter/db-schema";
 
-import { RESOURCE_OBJECT_LEASE_MS } from "#server/services/resource/constants";
+import { RESOURCE_OBJECT_LEASE_MS } from "#src/services/resource/constants";
 import { resourceObjectLocksInResource } from "@esposter/db-schema";
 import { lt } from "drizzle-orm";
 
@@ -10,7 +9,7 @@ import { lt } from "drizzle-orm";
 // Runs out. The release names the holder, so a request never releases a lease that expired and was taken over by
 // Another
 export const checkIsResourceObjectLockAcquired = async (
-  db: Context["db"],
+  db: Database,
   resourceId: ResourceInResource["id"],
   holder: string,
 ): Promise<boolean> => {

@@ -1,9 +1,8 @@
-import type { Context } from "#server/trpc/context";
-import type { ResourceInResource } from "@esposter/db-schema";
+import type { Database, ResourceInResource } from "@esposter/db-schema";
 
-import { RESOURCE_OBJECT_LOCK_RETRY_MS, RESOURCE_OBJECT_LOCK_WAIT_MS } from "#server/services/resource/constants";
-import { checkIsResourceObjectLockAcquired } from "#server/services/resource/snapshot/checkIsResourceObjectLockAcquired";
-import { releaseResourceObjectLock } from "#server/services/resource/snapshot/releaseResourceObjectLock";
+import { checkIsResourceObjectLockAcquired } from "#src/services/resource/checkIsResourceObjectLockAcquired";
+import { RESOURCE_OBJECT_LOCK_RETRY_MS, RESOURCE_OBJECT_LOCK_WAIT_MS } from "#src/services/resource/constants";
+import { releaseResourceObjectLock } from "#src/services/resource/releaseResourceObjectLock";
 import { DatabaseEntityType } from "@esposter/db-schema";
 import { getResultAsync, InvalidOperationError, noop, Operation, sleep } from "@esposter/shared";
 import { v7 } from "uuid";
@@ -12,7 +11,7 @@ import { v7 } from "uuid";
 // A save never queues behind a holder for longer than a user will wait. The lease is released whatever `run` does, and
 // A release that fails is left to expire rather than failing the write it guarded
 export const withResourceObjectLock = async <T>(
-  db: Context["db"],
+  db: Database,
   resourceId: ResourceInResource["id"],
   run: () => Promise<T>,
 ): Promise<T> => {

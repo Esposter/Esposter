@@ -16,14 +16,16 @@ import {
 import {
   getResourceFileBlobName,
   MAX_CONCURRENT_BLOB_DELETIONS,
-  ResourceType,
+  resourceObjectLocksInResource,
   resourcesInResource,
+  ResourceType,
   resourceWorkingAssetsInResource,
   StorageBucket,
   storageLedgerInStorage,
   usersInAuth,
 } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
+import { eq } from "drizzle-orm";
 import { v7 } from "uuid";
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
@@ -55,9 +57,13 @@ const createEvent = (blobNames: string[]) =>
 const createPrefixEvent = (prefix: string, createdBefore: Date) =>
   ({ createdBefore, prefix, storageBucket: StorageBucket.MessageAssets }) satisfies BlobDeletionQueueMessage;
 
-// The bucket the handler reads once, with only the delete under test: the handler's other reads are the mock's own
+// The bucket the handler reads once, with only the delete under test: the handler's other reads are the mock's own,
+// Heads included, which a failed wave takes to see what its delete removed
 const createDeletingBucket = (deleteNames: (names: string | string[]) => Promise<void>) =>
-  ({ delete: deleteNames }) as R2Bucket;
+  ({
+    delete: deleteNames,
+    head: (blobName: string) => getBucket(StorageBucket.MessageAssets).head(blobName),
+  }) as R2Bucket;
 
 describe(processBlobDeletionHandler, () => {
   const roomId = v7();
@@ -128,7 +134,7 @@ describe(processBlobDeletionHandler, () => {
   });
 
   // An undo can name a resource asset again through a row that does not touch its object, so a decided deletion keeps
-  // the one a row names and still deletes the one none names
+  // The one a row names and still deletes the one none names
   test("a named resource deletion keeps an asset a row names again and deletes one no row names", async () => {
     expect.hasAssertions();
 
@@ -151,6 +157,67 @@ describe(processBlobDeletionHandler, () => {
     } satisfies BlobDeletionQueueMessage);
 
     await expect(readBlobNames(StorageBucket.ResourceAssets)).resolves.toStrictEqual([referencedBlobName]);
+  });
+
+  // The decision and the delete run under the resource's lease, the one a save takes to reserve an asset, so no save
+  // Can name the blob between them. The lease is read at the moment the delete runs
+  test("a named resource deletion holds the resource's lease until its blobs are deleted", async () => {
+    expect.hasAssertions();
+
+    const resourceId = takeOne(
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name: "name", resourceType: ResourceType.Webpage, userId })
+        .returning(),
+    ).id;
+    const resourceBlobName = getResourceFileBlobName(resourceId, "a".repeat(64));
+    await seedBlob(StorageBucket.ResourceAssets, resourceBlobName);
+    const leaseHeldDuringDelete: boolean[] = [];
+    const bucket = getBucket(StorageBucket.ResourceAssets) as R2Bucket;
+    vi.mocked(getBucket).mockReturnValueOnce(
+      new Proxy(bucket, {
+        get: (target, property) => {
+          if (property === "delete")
+            return async (blobNamesToDelete: string[]) => {
+              const leases = await mockDb
+                .select({ holder: resourceObjectLocksInResource.holder })
+                .from(resourceObjectLocksInResource)
+                .where(eq(resourceObjectLocksInResource.resourceId, resourceId));
+              leaseHeldDuringDelete.push(leases.length > 0);
+              await target.delete(blobNamesToDelete);
+            };
+          const value: unknown = Reflect.get(target, property, target);
+          return typeof value === "function" ? value.bind(target) : value;
+        },
+      }),
+    );
+    await processBlobDeletionHandler({
+      blobNames: [resourceBlobName],
+      decidedAt: new Date(),
+      storageBucket: StorageBucket.ResourceAssets,
+    } satisfies BlobDeletionQueueMessage);
+
+    expect(leaseHeldDuringDelete).toStrictEqual([true]);
+    await expect(readBlobNames(StorageBucket.ResourceAssets)).resolves.toStrictEqual([]);
+  });
+
+  // A resource whose row is gone has no lease to take, since the lease references the row, and nothing can name its
+  // Blobs any more, so the deletion goes through without one rather than failing on the missing row
+  test("a named resource deletion for a resource whose row is gone deletes its blobs without a lease", async () => {
+    expect.hasAssertions();
+
+    const resourceBlobName = getResourceFileBlobName(v7(), "a".repeat(64));
+    await seedBlob(StorageBucket.ResourceAssets, resourceBlobName);
+
+    await expect(
+      processBlobDeletionHandler({
+        blobNames: [resourceBlobName],
+        decidedAt: new Date(),
+        storageBucket: StorageBucket.ResourceAssets,
+      } satisfies BlobDeletionQueueMessage),
+    ).resolves.toBeUndefined();
+
+    await expect(readBlobNames(StorageBucket.ResourceAssets)).resolves.toStrictEqual([]);
   });
 
   // A replayed deletion whose blob was written before its decision is the blob the decision judged, so it still goes

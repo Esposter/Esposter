@@ -6,8 +6,9 @@ import { getFileBlobNames } from "#src/services/storage/getFileBlobNames";
 import { createMockDb } from "@esposter/db-mock";
 import { setupMockBucket } from "@esposter/db-mock/vitest";
 import { FileEntity, StorageBucket, storageLedgerInStorage, usersInAuth } from "@esposter/db-schema";
+import { noop } from "@esposter/shared";
 import { v7 } from "uuid";
-import { afterAll, afterEach, beforeAll, describe, expect, test } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
 describe(cloneFiles, () => {
   let db: Database;
@@ -21,6 +22,7 @@ describe(cloneFiles, () => {
   });
 
   afterEach(async () => {
+    vi.restoreAllMocks();
     await db.delete(storageLedgerInStorage);
     await db.update(usersInAuth).set({ storageBytesUsed: 0 });
   });
@@ -85,5 +87,38 @@ describe(cloneFiles, () => {
 
     expect(objects).toStrictEqual([]);
     await expect(db.query.storageLedgerInStorage.findMany()).resolves.toStrictEqual([]);
+  });
+
+  // The caller is failing for the clone's own reason, which a cleanup that also fails must not replace
+  test("reports the copy's failure when its cleanup fails as well", async () => {
+    expect.hasAssertions();
+
+    vi.spyOn(console, "error").mockImplementation(noop);
+    const bucket = getBucket();
+    const sourcePrefix = v7();
+    const id = v7();
+    await bucket.put(getFileBlobNames(sourcePrefix, id, filename).blobName, "a");
+    // Every call reaches the bucket but the delete, which the cleanup needs
+    const failingDeleteBucket = new Proxy(bucket, {
+      get: (target, property) => {
+        if (property === "delete") return () => Promise.reject(new Error(" "));
+        const value: unknown = Reflect.get(target, property);
+        return typeof value === "function" ? value.bind(target) : value;
+      },
+    });
+
+    await expect(
+      cloneFiles(
+        db,
+        userId,
+        StorageBucket.MessageAssets,
+        failingDeleteBucket,
+        [new FileEntity({ filename, hasThumbnail: true, id })],
+        sourcePrefix,
+        v7(),
+      ),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Read, name: ${getFileBlobNames(sourcePrefix, id, filename).thumbnailBlobName}, is not in the bucket to copy]`,
+    );
   });
 });

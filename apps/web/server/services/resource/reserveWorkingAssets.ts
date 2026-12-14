@@ -3,7 +3,7 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import { epochMsSql } from "#server/services/db/epochMsSql";
 import { touchSnapshotAssets } from "#server/services/resource/snapshot/touchSnapshotAssets";
-import { withResourceObjectLock } from "#server/services/resource/snapshot/withResourceObjectLock";
+import { withResourceObjectLock } from "@esposter/db";
 import { resourceWorkingAssetsInResource } from "@esposter/db-schema";
 import { eq, sql } from "drizzle-orm";
 

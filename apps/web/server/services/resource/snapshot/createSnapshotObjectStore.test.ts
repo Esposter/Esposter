@@ -2,7 +2,7 @@ import type { R2Bucket } from "@cloudflare/workers-types";
 import type { ResourceInResource } from "@esposter/db-schema";
 
 import { createSnapshotObjectStore } from "#server/services/resource/snapshot/createSnapshotObjectStore";
-import { mockBuckets } from "#server/services/storage/getBucket.test";
+import { mockBuckets } from "#server/services/storage/mockBuckets.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { StorageBucket } from "@esposter/db-schema";
 import { v7 } from "uuid";

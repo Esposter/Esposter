@@ -3,7 +3,7 @@ import type { ResourceInResource, ResourceVersionInResource } from "@esposter/db
 
 import { createSnapshotKeyframeStore } from "#server/services/resource/snapshot/createSnapshotKeyframeStore";
 import { getNamedHashes } from "#server/services/resource/snapshot/getNamedHashes";
-import { withResourceObjectLock } from "#server/services/resource/snapshot/withResourceObjectLock";
+import { withResourceObjectLock } from "@esposter/db";
 import { resourceVersionsInResource } from "@esposter/db-schema";
 import { noop } from "@esposter/shared";
 import { eq } from "drizzle-orm";

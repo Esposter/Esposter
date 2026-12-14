@@ -5,7 +5,7 @@ import type { StorageCredentials } from "@esposter/db";
 
 import { generateReservedResourceAssetPresignedUrlEntities } from "#server/services/resource/generateReservedResourceAssetPresignedUrlEntities";
 import { readResourceFiles } from "#server/services/resource/readResourceFiles";
-import { mockBuckets } from "#server/services/storage/getBucket.test";
+import { mockBuckets } from "#server/services/storage/mockBuckets.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetUrl";

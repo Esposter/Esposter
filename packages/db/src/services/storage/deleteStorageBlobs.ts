@@ -5,6 +5,7 @@ import type { R2Bucket } from "@cloudflare/workers-types";
 import type { Database, StorageBucket, UserInAuth } from "@esposter/db-schema";
 
 import { deleteBlobs } from "#src/services/storage/deleteBlobs";
+import { findRemovedBlobNames } from "#src/services/storage/findRemovedBlobNames";
 import { releaseStorageLedgerEntries } from "#src/services/storage/releaseStorageLedgerEntries";
 import { MAX_CONCURRENT_BLOB_DELETIONS } from "@esposter/db-schema";
 import { chunk, getResultAsync, rethrowRejections } from "@esposter/shared";
@@ -15,8 +16,8 @@ import { chunk, getResultAsync, rethrowRejections } from "@esposter/shared";
 //
 // A prefix set has no ceiling, so the work goes out in bounded waves: one unchunked release past a few tens of
 // Thousands of names would bind one JSON array too large for a single D1 bound string. Each wave releases exactly the
-// Names it removed, not the set it was asked for, so a wave that throws leaves nothing stranded behind it: the names
-// It did remove are already out of the ledger, and the redelivered event re-resolves a smaller set. `onReleased` is
+// Names the bucket no longer holds once it has run, so a wave that throws gives back the blobs it removed before
+// Rethrowing, and the redelivered event re-resolves only what is left. `onReleased` is
 // Handed each wave's owners as the wave lands, for the same reason the release itself does not wait: a wave that gives
 // Bytes back and then throws would otherwise announce nothing, and the redelivery that follows re-resolves a smaller
 // Set, one that can be empty, leaving the meter stale with nothing left to fix it. Deduped across waves, so a
@@ -31,12 +32,13 @@ export const deleteStorageBlobs = async (
   const releasedUserIds = new Set<UserInAuth["id"]>();
   for (const blobNamesChunk of chunk(blobNames, MAX_CONCURRENT_BLOB_DELETIONS)) {
     const errors: Error[] = [];
-    // A wave that fails removed nothing it can vouch for, so only a wave that landed is released
+    /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- exception: the one primitive that deletes from a
+       charged bucket takes back the delete its handle withholds */
     const deletedBlobNames = await getResultAsync(() => deleteBlobs(bucket as R2Bucket, blobNamesChunk)).match(
       () => blobNamesChunk,
       (error) => {
         errors.push(error);
-        return [];
+        return findRemovedBlobNames(bucket, blobNamesChunk);
       },
     );
     // After the blobs are gone, so a release can never hand bytes back for a blob still stored

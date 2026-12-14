@@ -4,7 +4,7 @@ import type { WrittenVersion } from "keyframe-store";
 
 import { getSnapshotVersionWrites } from "#server/services/resource/snapshot/getSnapshotVersionWrites";
 import { prepareSnapshotVersion } from "#server/services/resource/snapshot/prepareSnapshotVersion";
-import { withResourceObjectLock } from "#server/services/resource/snapshot/withResourceObjectLock";
+import { withResourceObjectLock } from "@esposter/db";
 
 // The one way a version is taken, whichever channel it lands in: the content goes into the store against the channel's
 // Current anchor, and the row that makes it visible follows in one batch. The object is durable before the row exists,

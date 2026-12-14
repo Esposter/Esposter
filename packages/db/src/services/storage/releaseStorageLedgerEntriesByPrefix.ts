@@ -4,7 +4,7 @@ import { releaseStorageLedgerEntriesByWhere } from "#src/services/storage/releas
 import { storageLedgerInStorage } from "@esposter/db-schema";
 import { and, eq, sql } from "drizzle-orm";
 
-// The directory-wide release behind `purgeResource`, its only caller — the one teardown that never enumerates
+// The directory-wide release behind `deleteStorageDirectory`, its only caller — the one teardown that never enumerates
 // The names it removes, because it drops the whole `{id}/` directory and the `resources` row it deletes has no
 // Foreign key into the ledger. Every other release names its blobs: a prefix blob-deletion event settles
 // Through `deleteStorageBlobs`, which releases exactly the names each wave removed.

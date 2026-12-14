@@ -20,8 +20,9 @@ export const deleteCreatedResources = async (ctx: AuthedContext, ids: ResourceIn
     ids.map((id) =>
       getResultAsync(async () => {
         const bucket = getBucket(StorageBucket.ResourceAssets);
-        const userIds = await deleteStorageDirectory(ctx.db, bucket, StorageBucket.ResourceAssets, id);
-        await emitReleasedStorageUsage(ctx.db, userIds);
+        await deleteStorageDirectory(ctx.db, bucket, StorageBucket.ResourceAssets, id, (userIds) =>
+          emitReleasedStorageUsage(ctx.db, userIds),
+        );
       }).match(noop, async (error) => {
         console.error(error);
         // The row is deleted below, so nothing else would ever name this directory again: the queue retries its removal

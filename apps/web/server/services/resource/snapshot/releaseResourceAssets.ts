@@ -3,15 +3,13 @@ import type { ResourceInResource } from "@esposter/db-schema";
 
 import { publishBlobDeletion } from "#server/services/queue/publishBlobDeletion";
 import { readBlobUploadedAt } from "#server/services/resource/snapshot/readBlobUploadedAt";
-import { withResourceObjectLock } from "#server/services/resource/snapshot/withResourceObjectLock";
 import { getBucket } from "#server/services/storage/getBucket";
 import { ASSET_DECISION_CLOCK_MARGIN_MS, ASSET_GRACE_MS } from "#shared/services/resource/constants";
-import { readReferencedAssetHashes } from "@esposter/db";
+import { readReferencedAssetHashes, withResourceObjectLock } from "@esposter/db";
 import { getResourceFileBlobName, MAX_CONCURRENT_BLOB_COPIES, StorageBucket } from "@esposter/db-schema";
 import { noop, settleAll } from "@esposter/shared";
 
 const GRACE_DELAY_SECONDS = Temporal.Duration.from({ milliseconds: ASSET_GRACE_MS }).total("seconds");
-
 // The one release every path takes: an eviction, an unpublish, a file delete and a content write each name the asset
 // Hashes they may have just left unreferenced. A candidate is deleted only when no version row and no working-copy row
 // Of the resource names it. One still inside the grace window is deleted once that window has passed, so no later
@@ -52,9 +50,8 @@ export const releaseResourceAssets = async (
       decidedAt,
     ).match(noop, console.error);
     if (graceUploads.length === 0) return;
-
     // Decided at the newest upload among them, so the handler drops any blob written after it. Delayed past the window,
-    // so every blob here is outside it by the time the deletion is delivered
+    // So every blob here is outside it by the time the deletion is delivered
     const graceDecidedAt = new Date(Math.max(...graceUploads.map(({ uploadedAt }) => uploadedAt.getTime())));
     await publishBlobDeletion(
       StorageBucket.ResourceAssets,

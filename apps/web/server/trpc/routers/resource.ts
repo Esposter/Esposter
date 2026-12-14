@@ -45,7 +45,7 @@ import { updateResourceContent } from "#server/services/resource/updateResourceC
 import { updateResourceRow } from "#server/services/resource/updateResourceRow";
 import { withResourceRollback } from "#server/services/resource/withResourceRollback";
 import { writeResourceActivities } from "#server/services/resource/writeResourceActivities";
-import { emitStorageUsage } from "#server/services/storage/emitStorageUsage";
+import { emitReleasedStorageUsage } from "#server/services/storage/emitReleasedStorageUsage";
 import { getBucket } from "#server/services/storage/getBucket";
 import { getInvalidOperationError } from "#server/trpc/guards/getInvalidOperationError";
 import { requireEntity } from "#server/trpc/guards/requireEntity";
@@ -188,10 +188,9 @@ export const resourceRouter = router({
     .mutation<ResourceInResource>(async ({ ctx, input: { id } }) => {
       const bucket = getBucket(StorageBucket.ResourceAssets);
       // Purge is the only place a resource is destroyed, since delete is soft. Its trail and counters go with the row
-      await purgeResource(ctx.db, bucket, id);
-      // The other half of the counter: a purge is the one delete that gives bytes back from this process, so
-      // It is the one delete whose owner is here to be told. See openspec/specs/resource/storage-quotas/design.md
-      await emitStorageUsage(ctx.db, ctx.resource.userId);
+      // The other half of the counter: a purge is the one delete that gives bytes back from this process, so each
+      // Wave's owners are told here as it lands. See openspec/specs/resource/storage-quotas/design.md
+      await purgeResource(ctx.db, bucket, id, (userIds) => emitReleasedStorageUsage(ctx.db, userIds));
       await publishResourceOperation(ctx, {
         path: RoutePath.ResourceExplorerRecycleBin,
         title: ResourceOperationTitleMap[ResourceOperationType.Purged](ctx.resource.name),

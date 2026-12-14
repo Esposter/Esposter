@@ -4,7 +4,7 @@ import type { Database, FileEntity, StorageBucket, UserInAuth } from "@esposter/
 import { chargeAndCopyBlob } from "#src/services/storage/chargeAndCopyBlob";
 import { deleteStorageBlobs } from "#src/services/storage/deleteStorageBlobs";
 import { getFileBlobNames } from "#src/services/storage/getFileBlobNames";
-import { getResultAsync, InvalidOperationError, Operation, settleAll } from "@esposter/shared";
+import { getResultAsync, InvalidOperationError, noop, Operation, settleAll } from "@esposter/shared";
 import { v7 } from "uuid";
 
 // Returns each clone's minted id alongside the thumbnail state its blobs actually carry, so the caller
@@ -22,6 +22,12 @@ export const cloneFiles = async (
   if (files.length === 0) return [];
 
   const writtenBlobNames: string[] = [];
+  // A cleanup that fails is logged, so the caller is still told why the clone failed
+  const deleteWrittenBlobs = () =>
+    getResultAsync(() => deleteStorageBlobs(db, bucket, bucketName, writtenBlobNames, () => Promise.resolve())).match(
+      noop,
+      console.error,
+    );
   const copyChargedBlob = async (sourceBlobName: string, destinationBlobName: string) => {
     // One HEAD answers what the copy costs its new owner, and fails if the source is not there to copy
     const sourceObject = await bucket.head(sourceBlobName);
@@ -58,7 +64,7 @@ export const cloneFiles = async (
     // Land after it and strand the blob it wrote. The charges go with the blobs, so nothing stays counted for a
     // Blob that no longer exists
     async (error) => {
-      await deleteStorageBlobs(db, bucket, bucketName, writtenBlobNames, () => Promise.resolve());
+      await deleteWrittenBlobs();
       throw error;
     },
   );
