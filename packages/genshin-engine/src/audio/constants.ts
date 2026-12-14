@@ -8,7 +8,18 @@ export const RELEASE_TIME_CONSTANTS = 7;
 // And about a second and a half at 44.1 kHz, each note starting at its own place in it, and the octave bands its
 // Level is given in, from the lowest a mix's rumble reaches to the highest its air does
 export const MUSIC_NOISE_LENGTH: number = 2 ** 16;
-export const MUSIC_NOISE_BAND_CENTRES: number[] = [63, 125, 250, 500, 1000, 2000, 4000, 8000];
+// The one band whose noise phases are shared between voices, so its body is the same under every voice
+export const MUSIC_NOISE_SHARED_BAND_CENTRE = 125;
+export const MUSIC_NOISE_BAND_CENTRES: number[] = [
+  63,
+  MUSIC_NOISE_SHARED_BAND_CENTRE,
+  250,
+  500,
+  1000,
+  2000,
+  4000,
+  8000,
+];
 // The span in seconds each gain of a segment's expression stands for, given at its window's centre: long enough to
 // Hold several phrases' notes and short enough to follow a piece's sections as they swell and fall away
 export const MUSIC_EXPRESSION_WINDOW_SECONDS = 8;

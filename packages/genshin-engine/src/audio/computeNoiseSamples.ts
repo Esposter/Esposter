@@ -1,4 +1,4 @@
-import { MUSIC_NOISE_BAND_CENTRES, MUSIC_NOISE_LENGTH } from "#src/audio/constants";
+import { MUSIC_NOISE_BAND_CENTRES, MUSIC_NOISE_LENGTH, MUSIC_NOISE_SHARED_BAND_CENTRE } from "#src/audio/constants";
 import { transformFourier } from "#src/audio/transformFourier";
 import { takeOne } from "#src/services/shared/takeOne";
 
@@ -24,7 +24,7 @@ export const computeNoiseSamples = (noiseBands: readonly number[], sampleRate: n
     if (lowBin > highBin) continue;
     const amplitude = level / Math.sqrt(2 * (highBin - lowBin + 1));
     // Each band already occupies a different set of bins. Keep the 125 Hz body shared between voices.
-    const phaseBand = centre === 125 ? band : band + seed;
+    const phaseBand = centre === MUSIC_NOISE_SHARED_BAND_CENTRE ? band : band + seed;
     for (let bin = lowBin; bin <= highBin; bin++) {
       const hash = Math.sin(bin * 12.9898 + phaseBand * 78.233) * 43_758.5453;
       const phase = 2 * Math.PI * (hash - Math.floor(hash));
