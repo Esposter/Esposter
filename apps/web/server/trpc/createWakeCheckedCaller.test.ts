@@ -3,13 +3,16 @@ import type { Context } from "#server/trpc/context";
 import type { ColumnTopic } from "@esposter/db-schema";
 import type { AnyRouter } from "@trpc/server";
 
-import "#server/trpc/liveTopicWakeCheck.test";
+import { liveTopicWakeCheck } from "#server/trpc/liveTopicWakeCheck.test";
 import { wakeCheck } from "#server/trpc/wakeCheck.test";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";
 import { transformer } from "#shared/services/trpc/transformer";
 import { getWokenTopics, MockPublishedTopics } from "@esposter/db-mock";
 import { getResultAsync } from "@esposter/shared";
 import { describe } from "vitest";
+
+// Register once during collection, even when the suite builds several callers
+liveTopicWakeCheck();
 
 // What one call answered: its value or the error it threw, the topics header its response carried, and the publishes it
 // Made

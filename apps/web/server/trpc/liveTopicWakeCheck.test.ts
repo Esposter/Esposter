@@ -48,10 +48,9 @@ const writeWakeRecord = async () => {
   writeFileSync(join(directory, `${fileHash}.json`), JSON.stringify(record));
 };
 
-// Registered as the check loads, which is during the collection of a file whose caller reaches it, so a file that
-// Builds no caller never loads the check
-afterEach(verifyWakes);
-
-afterAll(writeWakeRecord);
+export const liveTopicWakeCheck = (): void => {
+  afterEach(verifyWakes);
+  afterAll(writeWakeRecord);
+};
 
 describe.todo("liveTopicWakeCheck");

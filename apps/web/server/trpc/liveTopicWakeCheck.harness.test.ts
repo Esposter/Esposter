@@ -1,4 +1,3 @@
-import "#server/trpc/liveTopicWakeCheck.test";
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createMockUser } from "#server/trpc/createMockUser.test";

@@ -51,7 +51,7 @@ vi.mock(import("#server/auth"), () => import("#server/auth.test"));
 vi.mock(import("#server/db/index"), () => import("#server/db/db.test"));
 // Every suite's caller runs through the live topic wake check, which asks each read again after a write and fails a
 // Read whose answer a write changed without a topic the write published waking it (`liveTopicWakeCheck.test.ts`). The
-// Check registers its own hooks as it loads, so only a file that builds a caller loads it and the schema it reads
+// Caller module registers the hooks as it loads, so only a file that builds a caller loads it and the schema it reads
 vi.mock(import("#server/trpc/index"), async () => ({
   createCallerFactory: (await import("#server/trpc/createCallerFactory.test")).createCallerFactory,
   middleware: (await import("#server/trpc/middleware.test")).middleware,
