@@ -4,18 +4,11 @@ import type { LedgerJudgedCell } from "#src/models/sweeps/ledgerCoverage/LedgerJ
 import { compareText, getOrCreate } from "@esposter/shared";
 
 // The units a fixer is handed, from the cells that were not clean: a unit's judgements are gathered together whatever
-// Their questions, and the units are ordered by the area they sit in, so a fixer file holds one area's neighbours
-export const getLedgerFixerUnits = (
-  cells: readonly LedgerJudgedCell[],
-  unitAreas: ReadonlyMap<string, string>,
-): LedgerFixerUnit[] => {
+// Their questions, and the units are ordered by path, so a fixer file holds neighbours
+export const getLedgerFixerUnits = (cells: readonly LedgerJudgedCell[]): LedgerFixerUnit[] => {
   const units = new Map<string, LedgerFixerUnit>();
   for (const { judgements, unit } of cells)
     getOrCreate(units, unit, () => ({ judgements: [], unit })).judgements.push(...judgements);
 
-  return [...units.values()].toSorted(
-    (firstUnit, secondUnit) =>
-      compareText(unitAreas.get(firstUnit.unit) ?? "", unitAreas.get(secondUnit.unit) ?? "") ||
-      compareText(firstUnit.unit, secondUnit.unit),
-  );
+  return [...units.values()].toSorted((firstUnit, secondUnit) => compareText(firstUnit.unit, secondUnit.unit));
 };

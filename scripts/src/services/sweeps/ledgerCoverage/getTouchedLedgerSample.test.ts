@@ -6,7 +6,7 @@ import { getTouchedLedgerSample } from "#src/services/sweeps/ledgerCoverage/getT
 import { describe, expect, test } from "vitest";
 
 describe(getTouchedLedgerSample, () => {
-  test("draws each open cell holding a changed path in every question it is open in, and no other", () => {
+  test("draws each cluster holding a changed file that is open, in every question it is open in, and no other", () => {
     expect.hasAssertions();
 
     const statuses: LedgerCoverage[] = [
@@ -20,8 +20,13 @@ describe(getTouchedLedgerSample, () => {
       },
       { ledger: "beta", units: [{ state: UnitState.Open, unit: "`a`" }] },
     ];
-    const samples = getTouchedLedgerSample(statuses, ["`a`", "`b`", "`c`"], ["a/x.ts", "c/y.ts"]);
+    const clusters = [
+      { files: ["a", "b"], unit: "`a`, `b`" },
+      { files: ["c"], unit: "`c`" },
+    ];
 
-    expect(samples).toStrictEqual([{ ledgers: ["alpha", "beta"], unit: "a" }]);
+    expect(getTouchedLedgerSample(statuses, clusters, ["a", "c"])).toStrictEqual([
+      { ledgers: ["alpha", "beta"], unit: "a, b" },
+    ]);
   });
 });

@@ -16,7 +16,6 @@ import { formatBatchFileName } from "#src/services/sweeps/ledgerCoverage/formatB
 import { getLedgerFixerBatches } from "#src/services/sweeps/ledgerCoverage/getLedgerFixerBatches";
 import { getLedgerJudgedCells } from "#src/services/sweeps/ledgerCoverage/getLedgerJudgedCells";
 import { readLedgerSampleDirectory } from "#src/services/sweeps/ledgerCoverage/readLedgerSampleDirectory";
-import { readLedgerUnitAreas } from "#src/services/sweeps/ledgerCoverage/readLedgerUnitAreas";
 import { runCommand } from "#src/services/timing/runCommand";
 import { defineCommand } from "citty";
 import { join } from "node:path";
@@ -67,11 +66,7 @@ await runCommand(
 
       if (args.fixer === undefined) return;
       const fixerDirectory = resolveInvocationPath(args.fixer);
-      const batches = getLedgerFixerBatches(
-        cells,
-        readLedgerUnitAreas(),
-        parseWholeCount(args.findings, "findings", 1),
-      );
+      const batches = getLedgerFixerBatches(cells, parseWholeCount(args.findings, "findings", 1));
       for (const [index, batch] of batches.entries())
         writeFileAtomically(
           join(fixerDirectory, formatBatchFileName(index, batches.length, FIXER_UNIT_FILE_EXTENSION)),

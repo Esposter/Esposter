@@ -4,7 +4,6 @@ import { LedgerEventTypes } from "#src/models/sweeps/ledgerCoverage/LedgerEventT
 import { runGit } from "#src/services/shared/runGit";
 import { expandLedgerEvents } from "#src/services/sweeps/ledgerCoverage/expandLedgerEvents";
 import { getLedgerEvents } from "#src/services/sweeps/ledgerCoverage/getLedgerEvents";
-import { readLedgerAreas } from "#src/services/sweeps/ledgerCoverage/readLedgerAreas";
 import { readLedgerEventExpansion } from "#src/services/sweeps/ledgerCoverage/readLedgerEventExpansion";
 
 // Oldest first, so a later trailer wins, and dated by author date, so a rebase moves neither.
@@ -26,7 +25,6 @@ export const readLedgerEvents = (revisionRange: string[] = []): LedgerEvent[] =>
         ...revisionRange,
         ...LedgerEventTypes.map((type) => `--grep=^${type}: `),
       ]),
-      readLedgerAreas(),
     ),
     readLedgerEventExpansion(),
   );

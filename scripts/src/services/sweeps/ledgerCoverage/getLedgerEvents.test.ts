@@ -1,28 +1,31 @@
 import { LedgerEventType } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
 import { FIELD_SEPARATOR, RECORD_SEPARATOR } from "#src/services/shared/constants";
 import { EPOCH_DATE } from "#src/services/shared/fixtureConstants.test";
-import { SWEPT_CELL_SEPARATOR, TRAILER_VALUE_SEPARATOR } from "#src/services/sweeps/ledgerCoverage/constants";
+import {
+  PATH_TRAILERS_FROM,
+  SWEPT_CELL_SEPARATOR,
+  TRAILER_VALUE_SEPARATOR,
+} from "#src/services/sweeps/ledgerCoverage/constants";
 import { DAY_AFTER_EPOCH_DATE } from "#src/services/sweeps/ledgerCoverage/constants.test";
 import { getLedgerEvents } from "#src/services/sweeps/ledgerCoverage/getLedgerEvents";
 import { describe, expect, test } from "vitest";
 
 describe(getLedgerEvents, () => {
   const date = EPOCH_DATE;
-  const areas: string[] = [];
   const getRecord = (body: string) => `${date}${FIELD_SEPARATOR}${body}${RECORD_SEPARATOR}`;
 
   test("reads a sweep trailer as the ledger, the unit and the commit date", () => {
     expect.hasAssertions();
 
-    expect(
-      getLedgerEvents(getRecord(`${LedgerEventType.Ledger}: a/b${TRAILER_VALUE_SEPARATOR}\`c\`\n`), areas),
-    ).toStrictEqual([{ date, ledger: "a/b", model: "", type: LedgerEventType.Ledger, unit: "c" }]);
+    expect(getLedgerEvents(getRecord(`${LedgerEventType.Ledger}: a/b${TRAILER_VALUE_SEPARATOR}\`c\`\n`))).toStrictEqual(
+      [{ date, ledger: "a/b", model: "", type: LedgerEventType.Ledger, unit: "c" }],
+    );
   });
 
   test("reads a reopen naming a whole ledger", () => {
     expect.hasAssertions();
 
-    expect(getLedgerEvents(getRecord(`${LedgerEventType.Reopens}: a\n`), areas)).toStrictEqual([
+    expect(getLedgerEvents(getRecord(`${LedgerEventType.Reopens}: a\n`))).toStrictEqual([
       { date, ledger: "a", model: "", type: LedgerEventType.Reopens, unit: undefined },
     ]);
   });
@@ -32,7 +35,7 @@ describe(getLedgerEvents, () => {
 
     const body = `${LedgerEventType.Ledger}: a${TRAILER_VALUE_SEPARATOR}\`b\`\n${LedgerEventType.Ledger}: a${TRAILER_VALUE_SEPARATOR}\`c\`\n`;
 
-    expect(getLedgerEvents(getRecord(body), areas)).toStrictEqual([
+    expect(getLedgerEvents(getRecord(body))).toStrictEqual([
       { date, ledger: "a", model: "", type: LedgerEventType.Ledger, unit: "b" },
       { date, ledger: "a", model: "", type: LedgerEventType.Ledger, unit: "c" },
     ]);
@@ -47,7 +50,7 @@ describe(getLedgerEvents, () => {
 Co-Authored-By: Claude ${model} (d) <e>
 `;
 
-    expect(getLedgerEvents(getRecord(body), areas)).toStrictEqual([
+    expect(getLedgerEvents(getRecord(body))).toStrictEqual([
       { date, ledger: "b", model, type: LedgerEventType.Ledger, unit: "c" },
     ]);
   });
@@ -56,9 +59,9 @@ Co-Authored-By: Claude ${model} (d) <e>
   test("skips a sweep trailer that names no unit", () => {
     expect.hasAssertions();
 
-    expect(
-      getLedgerEvents(getRecord(`${LedgerEventType.Ledger}: \`a\`\n${LedgerEventType.Ledger}:\n`), areas),
-    ).toStrictEqual([]);
+    expect(getLedgerEvents(getRecord(`${LedgerEventType.Ledger}: \`a\`\n${LedgerEventType.Ledger}:\n`))).toStrictEqual(
+      [],
+    );
   });
 
   // A pass no trailer recorded is carried by a later commit, which names the date and the model of the pass itself
@@ -70,7 +73,7 @@ Co-Authored-By: Claude ${model} (d) <e>
     const body = `${LedgerEventType.Ledger}: a${TRAILER_VALUE_SEPARATOR}b${TRAILER_VALUE_SEPARATOR}${carriedDate}${SWEPT_CELL_SEPARATOR}${model}
 `;
 
-    expect(getLedgerEvents(getRecord(body), areas)).toStrictEqual([
+    expect(getLedgerEvents(getRecord(body))).toStrictEqual([
       { date: carriedDate, ledger: "a", model, type: LedgerEventType.Ledger, unit: "b" },
     ]);
   });
@@ -81,16 +84,24 @@ Co-Authored-By: Claude ${model} (d) <e>
     const body = `${LedgerEventType.Ledger}: a${TRAILER_VALUE_SEPARATOR}b${TRAILER_VALUE_SEPARATOR}c
 `;
 
-    expect(getLedgerEvents(getRecord(body), areas)).toStrictEqual([]);
+    expect(getLedgerEvents(getRecord(body))).toStrictEqual([]);
   });
 
-  // A trailer naming an area of a question dates the question's cell, since an area is a grouping and not a ledger
-  test("reads a trailer naming a question's area as the question", () => {
+  test("marks the trailers of a commit from the first day of paths", () => {
     expect.hasAssertions();
 
     expect(
-      getLedgerEvents(getRecord(`${LedgerEventType.Ledger}: a/b${TRAILER_VALUE_SEPARATOR}\`c\`\n`), ["b"]),
-    ).toStrictEqual([{ area: "b", date, ledger: "a", model: "", type: LedgerEventType.Ledger, unit: "c" }]);
+      getLedgerEvents(`${PATH_TRAILERS_FROM}${FIELD_SEPARATOR}${LedgerEventType.Reopens}: a\n${RECORD_SEPARATOR}`),
+    ).toStrictEqual([
+      {
+        date: PATH_TRAILERS_FROM,
+        ledger: "a",
+        model: "",
+        namesPaths: true,
+        type: LedgerEventType.Reopens,
+        unit: undefined,
+      },
+    ]);
   });
 
   test("reads a sample as its ledger and the defects it found", () => {
@@ -99,7 +110,7 @@ Co-Authored-By: Claude ${model} (d) <e>
     const body = `${LedgerEventType.Sampled}: a${TRAILER_VALUE_SEPARATOR}30${SWEPT_CELL_SEPARATOR}0
 `;
 
-    expect(getLedgerEvents(getRecord(body), areas)).toStrictEqual([
+    expect(getLedgerEvents(getRecord(body))).toStrictEqual([
       { date, defects: 0, ledger: "a", model: "", type: LedgerEventType.Sampled },
     ]);
   });
@@ -111,7 +122,6 @@ Co-Authored-By: Claude ${model} (d) <e>
       getLedgerEvents(
         getRecord(`${LedgerEventType.Sampled}: a
 `),
-        areas,
       ),
     ).toStrictEqual([]);
   });

@@ -24,7 +24,7 @@ const readGenshinEvidenceUnits = (): string[] => {
     return units.some((other) => other.startsWith(`\`${folder}/`)) ? `\`${folder}/*\`` : unit;
   });
 };
-// The entity ledgers, whose units are not cells of the area list, each with the listing that derives them, in the unit
+// The entity ledgers, whose units are not files, each with the listing that derives them, in the unit
 // Cell's backticked form. A file such a ledger keeps holds only the units it has something to say about, a note or a
 // Verdict, and every one of them must be a unit the listing still derives.
 export const LedgerUnitsMap: Record<string, () => string[]> = {

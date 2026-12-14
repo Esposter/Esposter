@@ -55,7 +55,6 @@ describe(getLedgerCoverage, () => {
 
     const events = getLedgerEvents(
       `${earlier}${FIELD_SEPARATOR}${LedgerEventType.Ledger}: ${ledger}${TRAILER_VALUE_SEPARATOR}${trailerUnit}${RECORD_SEPARATOR}`,
-      [],
     );
 
     expect(getLedgerCoverage(ledger, [ledgerUnit], events)).toStrictEqual([
@@ -106,27 +105,6 @@ describe(getLedgerCoverage, () => {
     expect(getLedgerCoverage(ledger, [unit, otherUnit], events)).toStrictEqual([
       { date: earlier, model: "", state: UnitState.Swept, unit },
       { state: UnitState.Open, unit: otherUnit },
-    ]);
-  });
-
-  // A reopen naming only an area clears the units that area holds, and leaves another area's units dated
-  test("reopens only the units of the area a whole-area reopen names", () => {
-    expect.hasAssertions();
-
-    const otherUnit = "`e`";
-    const events = [
-      getEvent(LedgerEventType.Ledger, earlier, bareUnit),
-      getEvent(LedgerEventType.Ledger, earlier, "e"),
-      { ...getEvent(LedgerEventType.Reopens, later), area: "app-shell" },
-    ];
-
-    expect(
-      getLedgerCoverage(ledger, [unit, otherUnit], events, {
-        readUnitArea: (candidate) => (candidate === unit ? "app-shell" : "tooling"),
-      }),
-    ).toStrictEqual([
-      { state: UnitState.Open, unit },
-      { date: earlier, model: "", state: UnitState.Swept, unit: otherUnit },
     ]);
   });
 

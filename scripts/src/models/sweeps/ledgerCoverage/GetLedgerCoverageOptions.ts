@@ -5,6 +5,4 @@ export interface GetLedgerCoverageOptions {
   // The repository paths a commit has touched since the date, each with the folders above it, so a unit path is changed
   // When the set holds it. Read only once a clean sample needs them
   readChangedPaths?: ((since: string) => ReadonlySet<string>) | undefined;
-  // The area a unit sits in, which a whole-area reopen reads: a unit no area names reads as in none
-  readUnitArea?: ((unit: string) => string | undefined) | undefined;
 }

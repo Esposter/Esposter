@@ -13,12 +13,16 @@ import { join } from "node:path";
 
 // Where the file-based questions stand, as the clusters a sample draws from: the tracked files the questions judge cut
 // Into clusters now, and each question's open clusters. A file the working tree no longer holds weighs nothing
-export const readClusteredStatus = (): { clusters: FileCluster[]; coverages: LedgerCoverage[] } => {
+export const readClusteredStatus = (): {
+  clusters: FileCluster[];
+  coverages: LedgerCoverage[];
+  statuses: LedgerCoverage[];
+} => {
   const statuses = readLedgerStatus(readLedgerEvents(), readTrackedQuestionUnits());
   const files = new Set(statuses.flatMap(({ units }) => units.map(({ unit }) => normalizeLedgerUnit(unit))));
   const clusters = getFileClusters(
     [...files],
     (file) => statSync(join(REPOSITORY_ROOT, file), { throwIfNoEntry: false })?.size ?? 0,
   );
-  return { clusters, coverages: getClusterCoverages(statuses, clusters) };
+  return { clusters, coverages: getClusterCoverages(statuses, clusters), statuses };
 };

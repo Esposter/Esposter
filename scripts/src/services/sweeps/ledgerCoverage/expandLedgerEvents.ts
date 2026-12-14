@@ -17,6 +17,11 @@ export const expandLedgerEvents = (
 ): LedgerEvent[] => {
   const scopes = new Map<string, Set<string>>();
   return events.flatMap((event) => {
+    // A trailer naming `<question>/<area>` is from before the first day of paths, when a question's units were grouped
+    // Into areas, and covers nothing
+    if (!event.namesPaths && event.ledger.includes("/") && (event.ledger.split("/")[0] ?? "") in questionFiles)
+      return [];
+
     const files = questionFiles[event.ledger];
     if (files === undefined || event.type === LedgerEventType.Sampled || event.unit === undefined) return [event];
     // A trailer from before the first day of paths names a unit of the retired list and covers no file
@@ -25,6 +30,6 @@ export const expandLedgerEvents = (
     const scope = getOrCreate(scopes, event.ledger, () => new Set(files));
     const covered = new Set(event.unit.split(",").flatMap((path) => pathFilesMap.get(path.trim()) ?? []));
     const inScope = [...covered].filter((file) => scope.has(file));
-    return inScope.length === 0 ? [event] : inScope.map((file) => ({ ...event, area: undefined, unit: file }));
+    return inScope.length === 0 ? [event] : inScope.map((file) => ({ ...event, unit: file }));
   });
 };

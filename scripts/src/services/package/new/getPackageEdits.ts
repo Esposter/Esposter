@@ -7,7 +7,6 @@ import {
   APP_MODULES_FILE,
   GITHUB_REPOSITORY_URL,
   PACKAGES_DIRECTORY,
-  QUALITY_LEDGER_FILE,
   README_FILE,
 } from "#src/services/package/new/constants";
 import { getPackageName } from "#src/services/package/new/getPackageName";
@@ -37,8 +36,6 @@ export const getPackageEdits = (options: CreatePackageOptions): Map<string, (tex
           getPathKey,
         ),
     ],
-    // `ledgerMembers` holds the quality ledger to every member: a new unit is unswept until a sitting reads it
-    [QUALITY_LEDGER_FILE, (text) => insertAfterLastMatch(text, /^\| `packages\//u, `| \`${packagePath}\` | — | |`)],
     // `packageInventories` holds the root README to every member, paired with its repository link and its published
     // Mark
     [

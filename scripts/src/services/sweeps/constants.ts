@@ -45,5 +45,3 @@ const CAMEL_HUMP_REGEX = /(?<=[a-z\d])(?=[A-Z])/u;
  * runs into the word after it without a hump (`aHTMLFoo`), so its last capital is a boundary of its own.
  */
 export const NAME_SEGMENT_REGEX: RegExp = new RegExp(`${CAMEL_HUMP_REGEX.source}|(?<=[A-Z])(?=[A-Z][a-z])|[._$]+`, "u");
-// The one partition every file-based question reads its cells from, one file per area, read by `readPartitionUnits`
-export const LEDGER_AREA_DIRECTORY: string = `${LEDGER_DIRECTORY}/areas`;

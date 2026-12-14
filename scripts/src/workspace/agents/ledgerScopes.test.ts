@@ -1,5 +1,5 @@
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { LEDGER_AREA_DIRECTORY, LEDGER_DIRECTORY } from "#src/services/sweeps/constants";
+import { LEDGER_DIRECTORY } from "#src/services/sweeps/constants";
 import { LedgerUnitsMap } from "#src/services/sweeps/ledgerCoverage/LedgerUnitsMap";
 import { readLedgerIndex } from "#src/services/sweeps/ledgerCoverage/readLedgerIndex";
 import { checkHasGlobMatch } from "#src/workspace/source/checkHasGlobMatch.test";
@@ -27,14 +27,12 @@ const checkIsResolved = (pathspec: string): Promise<boolean> => {
 describe("ledgerScopes", () => {
   const MARKDOWN_EXTENSION_REGEX = /\.md$/u;
   const ledgerDirectory = join(REPOSITORY_ROOT, LEDGER_DIRECTORY);
-  // A ledger is one file, a folder of a question's area notes, or a derived ledger that keeps no file while it has
-  // Nothing to note, so all three are a name the index owes a row to — a folder's own README is its metadata, and the
-  // Area list is the partition every question reads, not a ledger of its own.
-  const areaDirectoryName = LEDGER_AREA_DIRECTORY.slice(LEDGER_DIRECTORY.length + 1);
+  // A ledger is one file, a folder of a question's notes, or a derived ledger that keeps no file while it has nothing
+  // To note, so all three are a name the index owes a row to — a folder's own README is its metadata.
   const ledgers = [
     ...new Set([
       ...readdirSync(ledgerDirectory, { withFileTypes: true })
-        .filter((entry) => entry.name !== "README.md" && entry.name !== areaDirectoryName)
+        .filter((entry) => entry.name !== "README.md")
         .map((entry) => (entry.isDirectory() ? entry.name : entry.name.replace(MARKDOWN_EXTENSION_REGEX, ""))),
       ...Object.keys(LedgerUnitsMap).map((ledger) => ledger.split("/")[0] ?? ledger),
     ]),

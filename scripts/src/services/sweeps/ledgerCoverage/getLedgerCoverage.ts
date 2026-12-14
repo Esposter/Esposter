@@ -16,18 +16,13 @@ import { getOrCreate } from "@esposter/shared";
  * one; a reopen clears it when it is not older than the sweep, so a sweep landing after a same-day reopen dates the
  * unit again. A unit no sweep dates is sampled while the ledger's latest sample found no defect and neither a reopen
  * nor a commit touching a path the unit names came after it; a unit naming no path cannot be told changed, so it stays
- * sampled. A reopen naming a whole area reopens only the units in that area; one naming a whole question reopens them
- * all.
+ * sampled. A reopen naming a whole question reopens them all.
  */
 export const getLedgerCoverage = (
   ledger: string,
   units: readonly string[],
   events: readonly LedgerEvent[],
-  {
-    checkIsForcedOpen = () => false,
-    readChangedPaths = () => new Set<string>(),
-    readUnitArea = () => undefined,
-  }: GetLedgerCoverageOptions = {},
+  { checkIsForcedOpen = () => false, readChangedPaths = () => new Set<string>() }: GetLedgerCoverageOptions = {},
 ): UnitCoverage[] => {
   const ledgerEvents = events
     .filter((event) => event.ledger === ledger)
@@ -53,9 +48,6 @@ export const getLedgerCoverage = (
     for (const index of mergeSortedIndexes(wideEventIndexes, unitEventIndexes.get(bareUnit) ?? [])) {
       const event = ledgerEvents[index];
       if (event === undefined) continue;
-      // A reopen naming only an area of the question reopens the units that area holds, and no other
-      if (event.unit === undefined && event.area !== undefined && readUnitArea(unit) !== event.area) continue;
-
       if (event.type === LedgerEventType.Reopens) {
         reopenDate = event.date;
         if (date === undefined || event.date >= date) date = undefined;

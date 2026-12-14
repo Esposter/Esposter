@@ -7,8 +7,6 @@ import {
   SWEPT_CELL_SEPARATOR,
   TRAILER_VALUE_SEPARATOR,
 } from "#src/services/sweeps/ledgerCoverage/constants";
-import { getLedgerArea } from "#src/services/sweeps/ledgerCoverage/getLedgerArea";
-import { getLedgerQuestion } from "#src/services/sweeps/ledgerCoverage/getLedgerQuestion";
 import { normalizeLedgerUnit } from "#src/services/sweeps/ledgerCoverage/normalizeLedgerUnit";
 
 const TRAILER_REGEX = new RegExp(String.raw`^(?<type>${LedgerEventTypes.join("|")}):(?<value>.*)$`, "gmu");
@@ -40,10 +38,9 @@ const getLedgerEvent = (type: LedgerEventType, value: string, date: string, mode
     : undefined;
 };
 // The events in the order the log lists them. Every trailer line of a record is read, since a trailer often sits in a
-// Paragraph of its own above the co-author lines, which `git interpret-trailers` does not read. A trailer naming an
-// Area of a question is read as that question's, so the question's cell it names is the one it dates, and keeps the
-// Area for a reopen that names no unit.
-export const getLedgerEvents = (log: string, areas: readonly string[]): LedgerEvent[] =>
+// Paragraph of its own above the co-author lines, which `git interpret-trailers` does not read. A trailer from the
+// First day of paths is marked, since its unit is a list of them.
+export const getLedgerEvents = (log: string): LedgerEvent[] =>
   getGitRecords(log).flatMap(([date = "", body = ""]) => {
     const model = CO_AUTHOR_MODEL_REGEX.exec(body)?.groups?.model ?? "";
     return Array.from(body.matchAll(TRAILER_REGEX), ({ groups }) => {
@@ -51,13 +48,5 @@ export const getLedgerEvents = (log: string, areas: readonly string[]): LedgerEv
       return type === undefined ? undefined : getLedgerEvent(type, groups?.value ?? "", date, model);
     })
       .filter((event) => event !== undefined)
-      .map((event) => {
-        const area = getLedgerArea(event.ledger, areas);
-        return {
-          ...event,
-          ...(area === undefined ? {} : { area }),
-          ledger: getLedgerQuestion(event.ledger, areas),
-          ...(event.date >= PATH_TRAILERS_FROM ? { namesPaths: true } : {}),
-        };
-      });
+      .map((event) => (date >= PATH_TRAILERS_FROM ? { ...event, namesPaths: true } : event));
   });

@@ -1,5 +1,3 @@
-import { LEDGER_DIRECTORY } from "#src/services/sweeps/constants";
-
 export const APPS_DIRECTORY = "apps";
 export const PACKAGES_DIRECTORY = "packages";
 // Lowercase words joined by single hyphens: the name is a directory and an npm name at once
@@ -7,7 +5,6 @@ export const PACKAGE_NAME_REGEX: RegExp = /^[a-z]+(?:-[a-z\d]+)*$/u;
 export const LERNA_FILE = "lerna.json";
 export const AGENTS_FILE = "AGENTS.md";
 export const README_FILE = "README.md";
-export const QUALITY_LEDGER_FILE: string = `${LEDGER_DIRECTORY}/quality/packages.md`;
 export const APP_MODULES_FILE = "apps/web/configuration/modules.ts";
 export const GITHUB_REPOSITORY_URL = "https://github.com/Esposter/Esposter";
 export const GITHUB_ISSUES_URL: string = `${GITHUB_REPOSITORY_URL}/issues`;

@@ -2,14 +2,11 @@ import type { LedgerEventType } from "#src/models/sweeps/ledgerCoverage/LedgerEv
 
 // One trailer on one commit
 export interface LedgerEvent {
-  // The area a `<question>/<area>` trailer names, which only a reopen without a unit reads: it reopens that area's
-  // Units
-  area?: string | undefined;
   // The commit's author date, which a rebase keeps, or the date a carried trailer names for a pass no trailer recorded
   date: string;
   // The defects a sample found, which only a `Sampled` trailer carries
   defects?: number | undefined;
-  // `typescript/messaging` for an area file, `bench` for a single-file ledger
+  // `bench` for a question, `docs/skills` for an entity ledger
   ledger: string;
   // The Claude model the commit's `Co-Authored-By` trailer names (`Opus 5.5`), the one a carried trailer names, or ""
   model: string;

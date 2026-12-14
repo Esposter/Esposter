@@ -1,11 +1,5 @@
 import { PackageKind } from "#src/models/package/PackageKind";
-import {
-  AGENTS_FILE,
-  APP_MODULES_FILE,
-  LERNA_FILE,
-  QUALITY_LEDGER_FILE,
-  README_FILE,
-} from "#src/services/package/new/constants";
+import { AGENTS_FILE, APP_MODULES_FILE, LERNA_FILE, README_FILE } from "#src/services/package/new/constants";
 import { createPackage } from "#src/services/package/new/createPackage";
 import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
@@ -31,7 +25,7 @@ const readRowCells = (root: string, path: string, packagePath: string): string[]
 // Each test generates into a copy of the real files the edits anchor to, so the anchors are the repository's own.
 // The checkout is never written, and the copies are removed when the test ends
 describe(createPackage, () => {
-  const FIXTURE_PATHS = [AGENTS_FILE, APP_MODULES_FILE, LERNA_FILE, QUALITY_LEDGER_FILE, README_FILE];
+  const FIXTURE_PATHS = [AGENTS_FILE, APP_MODULES_FILE, LERNA_FILE, README_FILE];
   const createFixtureRoot = (): string => {
     const root = mkdtempSync(join(tmpdir(), "package-new-"));
     onTestFinished(() => {
@@ -66,7 +60,6 @@ describe(createPackage, () => {
         "packages/demo-library/tsdown.config.ts",
         AGENTS_FILE,
         README_FILE,
-        QUALITY_LEDGER_FILE,
       ].toSorted(),
     );
     expect(manifest.version).toBe(version);

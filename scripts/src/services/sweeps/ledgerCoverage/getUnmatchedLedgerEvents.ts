@@ -2,9 +2,8 @@ import type { LedgerEvent } from "#src/models/sweeps/ledgerCoverage/LedgerEvent"
 
 import { normalizeLedgerUnit } from "#src/services/sweeps/ledgerCoverage/normalizeLedgerUnit";
 
-// The trailers naming a unit their ledger does not hold. A trailer naming a question's area is read as the question,
-// So it is unmatched when the question's cells lack its unit. A trailer naming no unit, a whole-ledger reopen or a
-// Sample, is never unmatched.
+// The trailers naming a unit their ledger does not hold. A trailer naming no unit, a whole-ledger reopen or a sample,
+// Is never unmatched.
 export const getUnmatchedLedgerEvents = (
   events: readonly LedgerEvent[],
   unitsByLedger: Readonly<Record<string, readonly string[]>>,

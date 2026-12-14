@@ -33,15 +33,11 @@ await runCommand(
       name: "ai:sweep:sample",
     },
     run: ({ args }) => {
-      const { clusters, coverages } = readClusteredStatus();
+      const { clusters, coverages, statuses } = readClusteredStatus();
       const ledgerSamples =
         args.touched === undefined
           ? getLedgerSample(coverages, args.seed, SAMPLE_SIZE)
-          : getTouchedLedgerSample(
-              coverages,
-              clusters.map(({ unit }) => unit),
-              readRangeChangedPaths(args.touched),
-            );
+          : getTouchedLedgerSample(statuses, clusters, readRangeChangedPaths(args.touched));
       for (const ledgerSample of ledgerSamples) console.info(formatLedgerSample(ledgerSample));
     },
   }),
