@@ -26,9 +26,9 @@ export const renderMusicSegment = (
   const output = new GainNode(context);
   scheduleMusicExpression(output.gain, segment?.expression ?? [], 0);
   output.connect(context.destination);
-  for (const { instrument, notes } of segment?.voices ?? []) {
-    const wave = createInstrumentWave(context, instrument.harmonics);
-    const noiseBuffer = createNoiseBuffer(context, instrument.noiseBands);
+  for (const [voiceIndex, { instrument, notes }] of (segment?.voices ?? []).entries()) {
+    const wave = createInstrumentWave(context, instrument);
+    const noiseBuffer = createNoiseBuffer(context, instrument.noiseBands, voiceIndex);
     for (const note of notes) {
       scheduleMusicNote(context, output, wave, noiseBuffer, instrument, note, note.start);
       scheduleMusicRecording(context, output, recordingBufferMap, instrument, note, note.start);

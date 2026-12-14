@@ -14,7 +14,7 @@ export const scheduleMusicNote = (
   wave: PeriodicWave,
   noiseBuffer: AudioBuffer | undefined,
   { attack, decay, level, release, sustain, tuning }: Instrument,
-  { duration, pitch, velocity }: MusicNote,
+  { duration, pitch, start, velocity }: MusicNote,
   time: number,
 ): void => {
   const peak = level * velocity;
@@ -41,6 +41,9 @@ export const scheduleMusicNote = (
   if (!noiseBuffer) return;
   const noiseSource = new AudioBufferSourceNode(context, { buffer: noiseBuffer, loop: true });
   noiseSource.connect(gain);
-  noiseSource.start(time, time % noiseBuffer.duration);
+  // Start on the first whole frame of the note. Derive the offset from segment time so a restart or a
+  // Different playlist origin cannot change the texture. Fractional reads filter the highest octave.
+  const { sampleRate, length } = noiseBuffer;
+  noiseSource.start(Math.ceil(time * sampleRate) / sampleRate, (Math.ceil(start * sampleRate) % length) / sampleRate);
   noiseSource.stop(end + release * RELEASE_TIME_CONSTANTS);
 };

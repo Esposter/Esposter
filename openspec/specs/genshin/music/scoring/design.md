@@ -13,11 +13,23 @@ The reference defines the scoring interval. Each audible frame after the render 
 
 ## What a score is worth
 
-Each score is read between two ends: the game's segment against itself shifted later, and against sound it does not hold.
+The controls below use the same `scoreMusicSegment` as `listen` at 22,050 Hz, run on the local playlist at `8cfe01fa52`. Each cell gives pitch agreement followed by mean absolute band error in dB. The comparison keeps the reference duration. A delay inserts silence for the nearest whole number of samples and trims the tail. The other segment starts at zero, with silence after it ends.
 
-- Pitch agreement falls to about a quarter once the game is two seconds or more off itself, and under a fifth for one piece against the other. A render that holds above four in five names nearly the right notes at nearly the right time, closer than the game a quarter second off itself.
-- The distance reads the other way. The game a quarter second off itself is a few decibels from itself, two seconds off well over twice that, and the other piece about twice the distance of the nearer end. A render that sits between the game a quarter second and two seconds off itself has the right notes, swelling where the game's do, in the wrong sound.
-- So pitch agreement is never quoted as how alike the music is. The distance, read against these ends, is.
+| Segment      | Itself       | 250 ms late  | 2 s late     | Other segment |
+| ------------ | ------------ | ------------ | ------------ | ------------- |
+| `435559168`  | 1.000 / 0.00 | 0.820 / 3.33 | 0.256 / 7.71 | 0.175 / 14.89 |
+| `1041996604` | 1.000 / 0.00 | 0.746 / 5.75 | 0.310 / 9.61 | 0.186 / 14.17 |
+
+Both renders beat a quarter-second delay on pitch agreement. Only the second beats that delay on band error. The two pieces have different sensitivity to timing, so each needs its own comparison. Pitch classes fold octaves together. Neither measure assesses the login mix, the silence between segments or the door.
+
+The login comparison uses `login/music` at digest prefix `060df2b9` against the decoded playlist. Segment `435559168` uses source `476352662` for 104 seconds. Segment `1041996604` uses the first 92.75 seconds of source `1045584607`. The first render uses synthesis alone. The second layers recordings over synthesis. The offline comparison excludes the live −5 and −16 dB segment gains and the intervening rest.
+
+| Segment      | Mean error before | Mean error after | Pitch before | Pitch after |
+| ------------ | ----------------- | ---------------- | ------------ | ----------- |
+| `435559168`  | 5.123 dB          | 5.046 dB         | 0.893251     | 0.893373    |
+| `1041996604` | 5.391 dB          | 5.305 dB         | 0.877032     | 0.877033    |
+
+The original player at `8cfe01fa52` and the revised player used the same notes and scorer. The largest gain is in the 63 Hz band. The first segment's 8 kHz bias moved from −0.1 to +1.2 dB even as its mean absolute error fell. These are in-sample measurements. They establish neither a listening preference nor improvements on other tracks.
 
 ## Rules the score holds
 
@@ -28,7 +40,7 @@ Each score is read between two ends: the game's segment against itself shifted l
 
 The parity commands read three further measures from the same frames.
 
-- **The noise read back** (`genshin:parity noise`) runs the noise solve over the notes we ship `scripts/src/services/genshinParity/commands/noiseCommand.ts`, twice: on the game's sound and on our render. The game's reading reproduces what ships, so where our reading parts from it, the solve and the player disagree about what a level means, and a band's bias there says nothing about the band until they agree. See [voices](../voices/design.md) for the solve.
+- **The noise read back** (`genshin:parity noise`) estimates noise from the reference and render using the published notes. The [instrument fit](../voices/design.md) precedes pruning. The reference estimate does not reproduce the stored values. For the first segment's first voice at 63 Hz the stored value is 0.0170, the reference estimate 0.0717 and the rendered estimate 0.0323. At 125 Hz these are 0.0240, 0.0000 and 0.0604. Comparing the render directly with stored levels cannot isolate a player defect.
 - **The attacks** (`genshin:parity attacks`) count how often each octave band's level jumps by the attack threshold from one frame to the next, in our render and in the game's (`computeAttackShares`) `scripts/src/services/genshinParity/commands/attacksCommand.ts`, `scripts/src/services/genshinParity/music/computeAttackShares.ts`. The listening score cannot hear this `scripts/src/services/genshinParity/music/scoreMusicSegment.ts`: a band's mean gap reads a note that dies too soon and the next one striking over it the same as two notes ringing. The attacks measure what the ear reports, scattered single notes rather than a smooth line.
 - **The decay** (`genshin:parity decay`) `scripts/src/services/genshinParity/commands/decayCommand.ts` reads each band's gap by how long before it the last note began, so a band ringing over the game's shows by a note's age.
 
@@ -51,9 +63,5 @@ The parity commands read three further measures from the same frames.
 
 ## Open
 
-- [ ] **Pitch agreement falls to about a quarter once the game is two seconds or more off itself, and under a fifth for one piece against the other** — no source yet: no self-shift run of the score is recorded; `scoreMusicSegment` (`scripts/src/services/genshinParity/music/scoreMusicSegment.ts`) run on the game's segment shifted two seconds would show the first half.
-- [ ] **A render holding above four in five names nearly the right notes at nearly the right time** — no source yet for the time half: the committed snapshot's pitch agreements of 0.893 and 0.877 (`scripts/src/services/genshinParity/shared/ParityMusicScores.snapshot.md`'s `Pitch agreement` column, its `LoginMusic` rows for segments `435559168` and `1041996604`) are above four in five, but closer than the game a quarter second off itself needs a shifted run.
-- [ ] **The game a quarter second off itself is a few decibels from itself, two seconds off well over twice that, and the other piece about twice the distance of the nearer end** — no source yet: no self-shift distance run is recorded; the distance `scoreMusicSegment` gives the game's segment shifted a quarter second and two seconds would show it.
 - [ ] **A band gain fitted to half a segment's frames leaves about as much distance as none** — no source yet: no half-frame fit run is recorded; `fitBandGain` (`scripts/src/services/genshinParity/music/fitBandGain.ts`) fitted on half a segment's frames and scored on the rest would show it.
 - [ ] **Solved in the score's own bands, the solve's distance came within a few tenths of a decibel of what `listen` measured** — no source yet: no solve-against-`listen` comparison is recorded; `pnpm -C scripts genshin:parity listen` printing the same render's distance beside the solve's would show it.
-- [ ] **The game's noise reading reproduces what ships** — no source yet: no noise read-back output is recorded; `pnpm -C scripts genshin:parity noise` must print each band's reading of the game beside what ships, the two agreeing.

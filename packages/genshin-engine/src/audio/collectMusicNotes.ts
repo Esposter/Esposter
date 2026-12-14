@@ -9,10 +9,10 @@ export const collectMusicNotes = (
   to: number,
 ): ScheduledMusicNote[] => {
   const due: ScheduledMusicNote[] = [];
-  for (const voice of segment.voices)
+  for (const [voiceIndex, voice] of segment.voices.entries())
     for (const note of voice.notes) {
       const time = start + note.start;
-      if (time >= from && time < to) due.push({ note, time, voice });
+      if (time >= from && time < to) due.push({ note, time, voice, voiceIndex });
     }
   return due;
 };

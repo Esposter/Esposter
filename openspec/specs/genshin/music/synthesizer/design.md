@@ -9,7 +9,8 @@ The live player prepares waveforms and noise buffers for instruments due in the 
 - **Each note is an oscillator over the instrument's harmonics.** A note's partials are sounded at the instrument's measured overtone amplitudes, through one gain following the instrument's attack, decay and release envelope `packages/genshin-engine/src/audio/scheduleMusicNote.ts`.
 - **The noise is a looped buffer built in the spectrum.** `computeNoiseSamples` builds the buffer over the engine's `transformFourier` `packages/genshin-engine/src/audio/computeNoiseSamples.ts`, with every band in the one transform: each band is flat between its half octaves at the level the instrument gives it. So no band leaks into another, and the loop has no seam.
 - **The envelope's end is worked out, not held.** The envelope's value at the note's end is computed and scheduled, rather than held with `cancelAndHoldAtTime`, which Firefox lacks `packages/genshin-engine/src/audio/scheduleMusicNote.ts`.
-- **Every note reads the noise from the loop's clock.** Each note's noise starts at the loop clock's current position, with one phase per band across every buffer `packages/genshin-engine/src/audio/scheduleMusicNote.ts`, which overfills the lowest band: a known defect, explained with the remedies that did not ship under [music](../README.md#not-yet).
+- **The instrument sets the phases.** Purely synthetic voices distribute harmonic phases over a cycle using the Schroeder formula. A voice fitted with a recording keeps the sine phases it had during layering, even if a file fails to load. Changing those phases under the recorded layer reduced the second segment's pitch agreement to 0.876.
+- **Noise follows the segment clock.** Each voice uses its index in the segment as a seed. Sharing the same instrument across two voices still gives each its own noise buffer. The 125 Hz band retains a common phase because separating it reduced first-segment pitch agreement from 0.89325 to 0.89304 in isolation. Notes within a voice share the loop. Both the start time and the offset land on sample frames to avoid the attenuation from interpolating the high bands. The offset comes from the note's time within the segment, so restarting the playlist later keeps the same noise.
 
 ## The player
 
@@ -21,13 +22,13 @@ The live player prepares waveforms and noise buffers for instruments due in the 
 
 The noise loop's seam and band levels are open in the [spec](spec.md).
 
-- [ ] **The shared noise phases overfill the lowest band** — no source yet for the cause: the committed snapshot's 63 Hz bias is 3.5 and 1.7 dB, ours louder (`scripts/src/services/genshinParity/shared/ParityMusicScores.snapshot.md`'s `63 Hz bias` column, its `LoginMusic` rows for segments `435559168` and `1041996604`), so the overfill is measured; `pnpm -C scripts genshin:parity listen` run with one phase per note would show whether the shared phases cause it.
 - [ ] **Firefox lacks `cancelAndHoldAtTime`** — no source yet: no browser compatibility record is cited, and the workspace holds no "@mdn/browser-compat-data" package; a Firefox run printing whether `cancelAndHoldAtTime` exists on the audio parameter type would settle it.
 
 ## Key files
 
 | File                                                           | Role                                                             |
 | :------------------------------------------------------------- | :--------------------------------------------------------------- |
+| `packages/genshin-engine/src/audio/createInstrumentWave.ts`    | Harmonic phase and amplitude for each instrument                 |
 | `packages/genshin-engine/src/audio/computeNoiseSamples.ts`     | An instrument's noise, its bands built in one spectrum           |
 | `packages/genshin-engine/src/audio/scheduleMusicNote.ts`       | One note's oscillator and envelope                               |
 | `packages/genshin-engine/src/audio/createMusicPlayer.ts`       | The live player                                                  |

@@ -9,22 +9,22 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 5cd6dcac4a
-- Node: v26.13.1
-- OS: darwin 27.0.0 (arm64)
-- CPU: Apple M1 × 8
-- RAM: 16.0 GiB
+- Commit: d918b66768
+- Node: v26.15.0
+- OS: win32 10.0.19045 (x64)
+- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
+- RAM: 31.9 GiB
 
 ## computeNoiseSamples > 1 bands
 
 | task   | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ------ | ------- | --------- | ------ | -------- | ------- |
-| lit    | 1.00×   | 39.2139   | ±3.74% | 43.5536  | 10      |
-| silent | 0.99×   | 39.6373   | ±5.45% | 46.9041  | 10      |
+| silent | 1.00×   | 50.4559   | ±4.36% | 52.7149  | 10      |
+| lit    | 0.98×   | 51.6529   | ±1.25% | 53.3086  | 10      |
 
 ## computeNoiseSamples > 8 bands
 
 | task   | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ------ | ------- | --------- | ------ | -------- | ------- |
-| silent | 1.00×   | 38.9072   | ±1.04% | 39.8478  | 10      |
-| lit    | 0.85×   | 45.5319   | ±9.29% | 56.8708  | 10      |
+| silent | 1.00×   | 54.7295   | ±5.37% | 62.6521  | 10      |
+| lit    | 0.97×   | 56.2033   | ±4.90% | 64.2367  | 10      |

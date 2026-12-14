@@ -6,4 +6,5 @@ export interface ScheduledMusicNote {
   note: MusicNote;
   time: number;
   voice: MusicVoice;
+  voiceIndex: number;
 }

@@ -15,14 +15,11 @@ import {
 import { computeSpectrogram } from "#src/services/recreation/signal/computeSpectrogram";
 import { defineCommand } from "citty";
 
-// The noise solve run twice over the notes we ship, once on the game's sound and once on our own render of them, beside
-// The noise each voice ships with. The game's reading reproduces what ships; ours reproduces it only where the solve
-// Reads back what the engine plays, so a band where the two part is the solve or the player misreading the other,
-// Whatever `listen` scores there
+// Both solves use the current playlist's notes. Pruning and layering happen after the instrument fit, so even
+// The reference reading can differ from the stored values.
 export const noiseCommand: SubCommandsDef[string] = defineCommand({
   meta: {
-    description:
-      "Read each voice's noise back from the game's login music and from our own render of it, beside the noise it ships with: where ours parts from what ships, the noise fit and the player disagree",
+    description: "Compare stored voice noise with estimates from the reference and the render using the current notes",
     name: "noise",
   },
   run: async () => {

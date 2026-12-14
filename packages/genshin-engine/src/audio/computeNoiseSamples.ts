@@ -8,7 +8,7 @@ import { takeOne } from "#src/services/shared/takeOne";
 // Inverse transform. A band of unit bins has the deviation of the square root of their count, mirrors included, so
 // Each is scaled in the spectrum and none is transformed alone. Built in the spectrum, no band leaks into another, the
 // Loop is seamless, and an offline render of the same notes is the same every time
-export const computeNoiseSamples = (noiseBands: readonly number[], sampleRate: number): Float32Array => {
+export const computeNoiseSamples = (noiseBands: readonly number[], sampleRate: number, seed = 0): Float32Array => {
   // A real signal's spectrum mirrors itself, conjugated; the inverse transform is the forward one of the conjugate
   const real = new Float64Array(MUSIC_NOISE_LENGTH);
   const imaginary = new Float64Array(MUSIC_NOISE_LENGTH);
@@ -23,8 +23,10 @@ export const computeNoiseSamples = (noiseBands: readonly number[], sampleRate: n
     );
     if (lowBin > highBin) continue;
     const amplitude = level / Math.sqrt(2 * (highBin - lowBin + 1));
+    // Each band already occupies a different set of bins. Keep the 125 Hz body shared between voices.
+    const phaseBand = centre === 125 ? band : band + seed;
     for (let bin = lowBin; bin <= highBin; bin++) {
-      const hash = Math.sin(bin * 12.9898 + band * 78.233) * 43_758.5453;
+      const hash = Math.sin(bin * 12.9898 + phaseBand * 78.233) * 43_758.5453;
       const phase = 2 * Math.PI * (hash - Math.floor(hash));
       const binReal = amplitude * Math.cos(phase);
       const binImaginary = amplitude * Math.sin(phase);

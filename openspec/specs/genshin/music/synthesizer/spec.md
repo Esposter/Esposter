@@ -32,14 +32,15 @@ A note's envelope SHALL be scheduled to its computed value at the note's end rat
 - **WHEN** a note ends in a browser that lacks holding the envelope
 - **THEN** the envelope ends at its computed level
 
-### Requirement: Noise starts from the loop clock
+### Requirement: Reproducible voice noise
 
-Each note's noise SHALL start from the loop clock's position, with one phase per band across every buffer.
+The player and offline renderer SHALL seed noise by voice position in the segment. Loop positions SHALL be whole sample frames relative to the segment start.
 
-#### Scenario: Notes sounding at once share one noise
+#### Scenario: Voices play the same instrument
 
-- **WHEN** two notes sound at the same time
-- **THEN** they play one noise in step, as the clock's position gives every note the same phase
+- **WHEN** two voices play the same instrument simultaneously
+- **THEN** their rumble and high-frequency noise use different phases
+- **AND** notes in one voice share the same loop clock
 
 ### Requirement: Player schedules ahead of the clock
 

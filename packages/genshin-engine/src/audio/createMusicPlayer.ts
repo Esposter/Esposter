@@ -25,15 +25,23 @@ export const createMusicPlayer = (
   destination: AudioNode = context.destination,
 ): MusicPlayer => {
   let output: GainNode | undefined;
-  const instrumentSoundMap = new Map<Instrument, { noiseBuffer?: AudioBuffer | undefined; wave: PeriodicWave }>();
-  const getSound = (instrument: Instrument) => {
-    let sound = instrumentSoundMap.get(instrument);
+  const instrumentSoundMap = new Map<
+    Instrument,
+    Map<number, { noiseBuffer: AudioBuffer | undefined; wave: PeriodicWave }>
+  >();
+  const getSound = (instrument: Instrument, voiceIndex: number) => {
+    let sounds = instrumentSoundMap.get(instrument);
+    if (!sounds) {
+      sounds = new Map();
+      instrumentSoundMap.set(instrument, sounds);
+    }
+    let sound = sounds.get(voiceIndex);
     if (!sound) {
       sound = {
-        noiseBuffer: createNoiseBuffer(context, instrument.noiseBands),
-        wave: createInstrumentWave(context, instrument.harmonics),
+        noiseBuffer: createNoiseBuffer(context, instrument.noiseBands, voiceIndex),
+        wave: createInstrumentWave(context, instrument),
       };
-      instrumentSoundMap.set(instrument, sound);
+      sounds.set(voiceIndex, sound);
     }
     return sound;
   };
@@ -69,8 +77,8 @@ export const createMusicPlayer = (
           .connect(output);
       }
       nextStartSegmentOutputMap.set(scheduledSegment.start, segmentOutput);
-      for (const { note, time, voice } of collectMusicNotes(scheduledSegment, scheduledUntil, until)) {
-        const sound = getSound(voice.instrument);
+      for (const { note, time, voice, voiceIndex } of collectMusicNotes(scheduledSegment, scheduledUntil, until)) {
+        const sound = getSound(voice.instrument, voiceIndex);
         scheduleMusicNote(context, segmentOutput, sound.wave, sound.noiseBuffer, voice.instrument, note, origin + time);
         scheduleMusicRecording(context, segmentOutput, recordingBufferMap, voice.instrument, note, origin + time);
       }
@@ -84,8 +92,8 @@ export const createMusicPlayer = (
       // Building the opening waves and noise buffers can take longer than a note's attack on a running context.
       // Prepare only instruments due in the first window before choosing the playlist's origin.
       for (const scheduledSegment of collectMusicSegments(music, 0, MUSIC_LOOKAHEAD_SECONDS))
-        for (const { voice } of collectMusicNotes(scheduledSegment, 0, MUSIC_LOOKAHEAD_SECONDS))
-          getSound(voice.instrument);
+        for (const { voice, voiceIndex } of collectMusicNotes(scheduledSegment, 0, MUSIC_LOOKAHEAD_SECONDS))
+          getSound(voice.instrument, voiceIndex);
       // Sources already scheduled on the previous output may still be ringing when playback starts again.
       output = new GainNode(context);
       output.connect(destination);

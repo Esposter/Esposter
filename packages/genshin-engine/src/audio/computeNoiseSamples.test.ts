@@ -1,4 +1,5 @@
 import { computeNoiseSamples } from "#src/audio/computeNoiseSamples";
+import { takeOne } from "#src/services/shared/takeOne";
 import { describe, expect, test } from "vitest";
 
 const getDeviation = (samples: Float32Array): number =>
@@ -6,6 +7,18 @@ const getDeviation = (samples: Float32Array): number =>
 
 describe(computeNoiseSamples, () => {
   const sampleRate = 44_100;
+
+  test("two voices keep their own rumble power without doubling the same waveform", () => {
+    expect.hasAssertions();
+
+    const first = computeNoiseSamples([1], sampleRate);
+    const second = computeNoiseSamples([1], sampleRate, 1);
+    const mix = first.map((sample, index) => sample + takeOne(second, index));
+
+    expect(getDeviation(second)).toBeCloseTo(1);
+    expect(getDeviation(mix)).toBeGreaterThan(1);
+    expect(getDeviation(mix)).toBeLessThan(1.8);
+  });
 
   test("sounds each band at the deviation its level gives, the powers of bands apart adding", () => {
     expect.hasAssertions();
