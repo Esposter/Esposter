@@ -2,11 +2,10 @@ import { UnitStates } from "#src/models/sweeps/ledgerCoverage/UnitState";
 import { formatUnitCoverage } from "#src/services/sweeps/ledgerCoverage/formatUnitCoverage";
 import { getFolderCoverageLines } from "#src/services/sweeps/ledgerCoverage/getFolderCoverageLines";
 import { getUnmatchedLedgerEvents } from "#src/services/sweeps/ledgerCoverage/getUnmatchedLedgerEvents";
+import { readFileQuestionIndex } from "#src/services/sweeps/ledgerCoverage/readFileQuestionIndex";
 import { readLedgerEvents } from "#src/services/sweeps/ledgerCoverage/readLedgerEvents";
 import { readLedgerStatus } from "#src/services/sweeps/ledgerCoverage/readLedgerStatus";
 import { readLedgerUnitsByLedger } from "#src/services/sweeps/ledgerCoverage/readLedgerUnitsByLedger";
-import { readQuestionFiles } from "#src/services/sweeps/ledgerCoverage/readQuestionFiles";
-import { readTrackedFiles } from "#src/services/sweeps/ledgerCoverage/readTrackedFiles";
 import { runCommand } from "#src/services/timing/runCommand";
 import { defineCommand } from "citty";
 
@@ -43,10 +42,9 @@ await runCommand(
       // An open count reads as a reading backlog, and it is not one. Printed first, so a truncated output still has it
       console.info("Open cells are read as a sample, never by hand: pnpm ai:sweep:sample (sweeps skill)");
       if (name) {
-        const fileQuestions = Object.keys(readQuestionFiles(readTrackedFiles()));
+        const fileQuestions = new Set(readFileQuestionIndex().map(({ ledger }) => ledger));
         for (const { ledger, units } of status)
-          if (fileQuestions.includes(ledger))
-            for (const line of getFolderCoverageLines(ledger, units)) console.info(line);
+          if (fileQuestions.has(ledger)) for (const line of getFolderCoverageLines(ledger, units)) console.info(line);
           else
             for (const unitCoverage of units)
               console.info(`${ledger} | ${unitCoverage.unit} | ${formatUnitCoverage(unitCoverage)}`);
