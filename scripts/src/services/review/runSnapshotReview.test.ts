@@ -31,6 +31,7 @@ describe(runSnapshotReview, () => {
   const snapshot = { headRefName: "ai/review/a/b", headRefOid: "b", isCrossRepository: false, number: 1 };
 
   beforeEach(() => {
+    vi.clearAllMocks();
     vi.mocked(runGit).mockReturnValue("a");
     vi.mocked(listReviewIssues).mockReturnValue([]);
     vi.mocked(runGh)
