@@ -157,7 +157,10 @@ describe(renderWebpageDocument, () => {
     ).toThrowErrorMatchingInlineSnapshot(`
       [ZodError: [
         {
-          "code": "custom",
+          "origin": "string",
+          "code": "invalid_format",
+          "format": "regex",
+          "pattern": "/^(?![\\\\s\\\\S]*(?:[<{}]|\\\\/\\\\*|\\\\*\\\\/))[\\\\s\\\\S]*$/u",
           "path": [
             "content",
             0,
@@ -167,7 +170,7 @@ describe(renderWebpageDocument, () => {
             "Default",
             "color"
           ],
-          "message": "Invalid input"
+          "message": "Invalid string: must match pattern /^(?![\\\\s\\\\S]*(?:[<{}]|\\\\/\\\\*|\\\\*\\\\/))[\\\\s\\\\S]*$/u"
         }
       ]]
     `);

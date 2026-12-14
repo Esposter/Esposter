@@ -26,10 +26,6 @@ const { focused: isFocusWithin } = useFocusWithin(container);
 const focus = () => {
   input.value?.focus();
 };
-const removeToken = (index: number) => {
-  tokens.value = tokens.value.toSpliced(index, 1);
-  focus();
-};
 const chips = computed(() => tokens.value.map((token, index) => ({ index, title: getTokenTitle(token) })));
 
 watch(isFocusWithin, (newIsFocusWithin) => {
@@ -70,7 +66,10 @@ watch(isFocusWithin, (newIsFocusWithin) => {
         v-for="{ index, title } of chips"
         :key="index"
         :remove-label="`Remove ${title}`"
-        @remove="removeToken(index)"
+        @remove="() => {
+          tokens = tokens.toSpliced(index, 1);
+          focus();
+        }"
       >
         {{ title }}
       </UiChip>
