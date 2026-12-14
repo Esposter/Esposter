@@ -13,8 +13,8 @@ import { defineCommand } from "citty";
 // Where every ledger's units stand, read from the commit trailers in this clone's full history, since no file stores
 // It. With no ledger, one line per ledger counting its units by state, then one summary line counting the trailers that
 // Name a unit no ledger holds, whose detail is listed under `--unmatched`; with one, a line per unit of each ledger it
-// Names, a line per unit of each ledger it names (a folder of ledgers naming every ledger in it), and a line per folder
-// With an open or sampled file for a question whose units are files.
+// Names (a folder of ledgers naming every ledger in it), and a line per folder with an open or sampled file for a
+// Question whose units are files.
 await runCommand(
   defineCommand({
     args: {
