@@ -39,7 +39,7 @@ export const createCharacterClipPlayer = (mesh: SkinnedMesh) => {
     ]),
   );
   const controls = (action: AnimationAction | undefined, bone: Bone): boolean =>
-    !!action && rotations.get(action.getClip())?.has(bone.uuid) === true;
+    Boolean(action) && rotations.get(action.getClip())?.has(bone.uuid) === true;
   // Resolve supplied cycle names once per mesh. An explicit state clip takes precedence.
   for (const state of CYCLING_STATES) {
     const name = selectTravelerLocomotionClip(state);
