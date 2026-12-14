@@ -5,6 +5,7 @@ import { getUnmatchedLedgerEvents } from "#src/services/sweeps/ledgerCoverage/ge
 import { readFileQuestionIndex } from "#src/services/sweeps/ledgerCoverage/readFileQuestionIndex";
 import { readLedgerState } from "#src/services/sweeps/ledgerCoverage/readLedgerState";
 import { readLedgerStatus } from "#src/services/sweeps/ledgerCoverage/readLedgerStatus";
+import { readLedgerUnitsByLedger } from "#src/services/sweeps/ledgerCoverage/readLedgerUnitsByLedger";
 import { runCommand } from "#src/services/timing/runCommand";
 import { defineCommand } from "citty";
 
@@ -32,7 +33,8 @@ await runCommand(
       name: "ai:sweep:status",
     },
     run: ({ args }) => {
-      const { events, unitsByLedger } = readLedgerState();
+      const { events, questionUnits } = readLedgerState();
+      const unitsByLedger = readLedgerUnitsByLedger(questionUnits);
       const name = args.ledger ?? "";
       const status = readLedgerStatus(events, unitsByLedger).filter(
         ({ ledger }) => !name || ledger === name || ledger.startsWith(`${name}/`),
