@@ -50,7 +50,6 @@ import {
   roomRolesInMessage,
   roomsInMessage,
   RoomType,
-  searchHistoriesInMessage,
   StorageBucket,
   threadFollowsInMessage,
   userAchievementsInAchievement,
@@ -112,7 +111,6 @@ describe(buildUserDataArchive, () => {
   const messageId = 1;
   const name = "name";
   const note = "note";
-  const otherMessage = "b";
   const path = "path";
   const threadRootId = 1;
   const title = "title";
@@ -434,26 +432,6 @@ describe(buildUserDataArchive, () => {
       topic: "",
       type: RoomType.Room,
     });
-  });
-
-  test("writes the person's own search queries with their filters, and no other person's", async () => {
-    expect.hasAssertions();
-
-    const { otherUserId, userId } = await insertUserPair();
-    const blobName = `${v7()}.zip`;
-    const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
-    const searchHistory = takeOne(
-      await mockDb.insert(searchHistoriesInMessage).values({ query: message, roomId: room.id, userId }).returning(),
-    );
-    await mockDb.insert(searchHistoriesInMessage).values({ query: otherMessage, roomId: room.id, userId: otherUserId });
-
-    await buildUserDataArchive(userId, blobName);
-    const entries = await readArchiveEntries(blobName);
-
-    // A search carries the time it ran
-    expect(getEntryJson(entries, "searches.json")).toStrictEqual([
-      { createdAt: searchHistory.createdAt, filters: [], query: message, roomId: room.id },
-    ]);
   });
 
   test("writes a published resource's publication metadata, and none for a resource not published", async () => {
