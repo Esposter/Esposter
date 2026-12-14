@@ -57,7 +57,7 @@ export const getLedgerEvents = (log: string, areas: readonly string[]): LedgerEv
           ...event,
           ...(area === undefined ? {} : { area }),
           ledger: getLedgerQuestion(event.ledger, areas),
-          ...(date >= PATH_TRAILERS_FROM ? { namesPaths: true } : {}),
+          ...(event.date >= PATH_TRAILERS_FROM ? { namesPaths: true } : {}),
         };
       });
   });
