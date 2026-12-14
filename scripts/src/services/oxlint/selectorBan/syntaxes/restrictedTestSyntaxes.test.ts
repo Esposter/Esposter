@@ -37,6 +37,10 @@ describe("restrictedTestSyntaxes", () => {
       createFixture("test", "timeoutOptionLiteral", 'test("a", { timeout: 60_000 }, () => {});', 1),
       createFixture("test", "timeoutNamedConstant", 'test("a", { timeout: SLOW_MS }, () => {});', 0),
       createFixture("test", "timeoutAbsent", 'test("a", () => {});', 0),
+      createFixture("vi", "clearAllMocksInAfterEach", "afterEach(() => { vi.clearAllMocks(); });", 1),
+      createFixture("vi", "clearAllMocksInBeforeEach", "beforeEach(() => { vi.clearAllMocks(); });", 1),
+      createFixture("vi", "clearAllMocksInTest", 'test("a", () => { vi.clearAllMocks(); });', 0),
+      createFixture("vi", "resetAllMocksInHook", "afterEach(() => { vi.resetAllMocks(); });", 0),
     ],
   });
 });

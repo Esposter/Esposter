@@ -49,6 +49,15 @@ export const RESTRICTED_TEST_SYNTAXES: SelectorBanList = {
         "Name a test's timeout as a constant — `const SLOW_MS = Temporal.Duration.from({ seconds: 60 }).total(\"milliseconds\")` — never a literal. See the testing skill's timeouts page.",
       selector: `${TEST_CALL}[arguments.2.type='Literal'], ${TEST_CALL} > ObjectExpression > Property[key.name='timeout'][value.type='Literal']`,
     },
+    {
+      // `clearMocks` is on by Vitest's own default, so every mock's history is cleared before each test, and a hook
+      // That clears it again restates the default. A test that clears between two of its own steps is not a hook and
+      // Keeps the call.
+      message:
+        "Delete this `vi.clearAllMocks()`: Vitest already clears mock history before every test (`clearMocks`'s default). Keep the call only inside a test that clears mid-test. See the testing skill, `references/mock-cleanup.md`.",
+      selector:
+        "CallExpression[callee.name=/^(beforeEach|afterEach|beforeAll|afterAll)$/] CallExpression[callee.object.name='vi'][callee.property.name='clearAllMocks']",
+    },
   ],
   files: ["**/*.test.ts", "**/test/setup.ts"],
 };
