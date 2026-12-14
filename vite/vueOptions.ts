@@ -352,8 +352,8 @@ export const VUE_OPTIONS: VueOptions = {
       "vue/v-slot-style": "error",
       "vue/valid-attribute-name": "error",
       "vue/valid-model-definition": "error",
-      // A renderless piece, a scene or phaser one that makes its objects in its script and draws nothing, is an empty
-      // Template by design, which this rule reads as an error since vize 0.905 turned it on
+      // A renderless piece, one that makes its scene objects in its script and draws nothing, keeps an empty template,
+      // Which this rule reads as an error. A component with no template block makes Vue warn in development
       "vue/valid-template-root": "off",
       "vue/valid-v-bind": "error",
       "vue/valid-v-cloak": "error",
