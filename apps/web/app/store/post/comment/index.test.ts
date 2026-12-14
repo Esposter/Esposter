@@ -3,7 +3,7 @@ import type { PostCountsRow } from "#shared/models/db/post/PostCountsRow";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { PostSortType } from "#shared/models/post/PostSortType";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { POST_DERIVED_TABLE } from "#src/services/derived/constants";
 import { createPost } from "#src/services/post/createPost.test";
 import { createRemovedPost } from "#src/services/post/createRemovedPost.test";

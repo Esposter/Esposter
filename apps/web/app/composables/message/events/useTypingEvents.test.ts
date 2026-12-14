@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { useTypingEvents } from "#src/composables/message/events/useTypingEvents";
 import { TYPING_WINDOW_MS } from "#src/services/message/constants";
-import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
+import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/getLastOpenRealtimeSocketCall.test";
 import { useDataStore } from "#src/store/message/data";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { setRouteId } from "#src/util/router/setRouteId.test";

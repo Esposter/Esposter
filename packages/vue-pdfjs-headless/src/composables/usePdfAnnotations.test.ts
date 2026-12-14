@@ -45,6 +45,7 @@ const reportEditor = (pdfDocument: PDFDocumentProxy, kind: null | PdfEditorMode)
 };
 
 describe("usePdfAnnotations", () => {
+  const RECT: [number, number, number, number] = [72, 300, 200, 320];
   const scopes: ReturnType<typeof effectScope>[] = [];
   const mountAnnotations = (
     pdfDocument: MaybeRefOrGetter<PDFDocumentProxy | undefined>,
@@ -222,7 +223,7 @@ describe("usePdfAnnotations", () => {
   test("#69 An XFDF round trip into a fresh copy of the document", () => {
     expect.hasAssertions();
 
-    const xfdf = writeXfdf([{ contents: "a", id: "note", pageNumber: 2, rect: [72, 300, 200, 320] }]);
+    const xfdf = writeXfdf([{ contents: "a", id: "note", pageNumber: 2, rect: RECT }]);
     const { state } = mountAnnotations(createDocument([[], []]));
 
     expect(state.importXfdf(xfdf)).toStrictEqual(ok(undefined));
@@ -251,13 +252,13 @@ describe("usePdfAnnotations", () => {
         annotationType: PdfEditorMode.FreeText,
         id: null,
         pageIndex: 1,
-        rect: [72, 300, 200, 320],
+        rect: RECT,
         value: "a",
       }),
     });
     const { state } = mountAnnotations(pdfDocument);
 
-    expect(state.exportXfdf()).toBe(writeXfdf([{ contents: "a", id: "0", pageNumber: 2, rect: [72, 300, 200, 320] }]));
+    expect(state.exportXfdf()).toBe(writeXfdf([{ contents: "a", id: "0", pageNumber: 2, rect: RECT }]));
   });
 
   test("importing a free text past the last page is refused", () => {
@@ -266,9 +267,9 @@ describe("usePdfAnnotations", () => {
     const pdfDocument = createDocument([[]]);
     const { state, viewer } = mountAnnotations(pdfDocument);
 
-    expect(
-      state.importXfdf(writeXfdf([{ contents: "a", id: "stray", pageNumber: 2, rect: [72, 300, 200, 320] }])),
-    ).toStrictEqual(err("The XFDF has a free text on page 2, and the document ends at page 1"));
+    expect(state.importXfdf(writeXfdf([{ contents: "a", id: "stray", pageNumber: 2, rect: RECT }]))).toStrictEqual(
+      err("The XFDF has a free text on page 2, and the document ends at page 1"),
+    );
     expect(pdfDocument.annotationStorage.size).toBe(0);
     expect(viewer.drawStoredEditors).not.toHaveBeenCalled();
   });
@@ -279,9 +280,9 @@ describe("usePdfAnnotations", () => {
     const pdfDocument = createDocument([[]]);
     const { state, viewer } = mountAnnotations(pdfDocument);
 
-    expect(
-      state.importXfdf(writeXfdf([{ contents: "", id: "blank", pageNumber: 1, rect: [72, 300, 200, 320] }])),
-    ).toStrictEqual(err("Free text 1 has no contents"));
+    expect(state.importXfdf(writeXfdf([{ contents: "", id: "blank", pageNumber: 1, rect: RECT }]))).toStrictEqual(
+      err("Free text 1 has no contents"),
+    );
     expect(pdfDocument.annotationStorage.size).toBe(0);
     expect(viewer.drawStoredEditors).not.toHaveBeenCalled();
   });
@@ -292,9 +293,9 @@ describe("usePdfAnnotations", () => {
     const pdfDocument = createDocument([[], []]);
     const { state, viewer } = mountAnnotations(pdfDocument);
 
-    expect(
-      state.importXfdf(writeXfdf([{ contents: "a", id: "note", pageNumber: 2, rect: [72, 300, 200, 320] }])),
-    ).toStrictEqual(ok(undefined));
+    expect(state.importXfdf(writeXfdf([{ contents: "a", id: "note", pageNumber: 2, rect: RECT }]))).toStrictEqual(
+      ok(undefined),
+    );
     // Stored as a clone, the renderer restores it onto its page as an editor, so the save holds it once, as that editor
     expect([...pdfDocument.annotationStorage]).toStrictEqual([
       [
@@ -308,7 +309,7 @@ describe("usePdfAnnotations", () => {
           isClone: true,
           isCopy: true,
           pageIndex: 1,
-          rect: [72, 300, 200, 320],
+          rect: RECT,
           rotation: 0,
           value: "a",
         },
@@ -325,9 +326,9 @@ describe("usePdfAnnotations", () => {
     pdfDocument.annotationStorage.setValue(`${PDF_EDITOR_KEY_PREFIX}0`, drawn);
     const { state } = mountAnnotations(pdfDocument);
 
-    expect(
-      state.importXfdf(writeXfdf([{ contents: "a", id: "0", pageNumber: 1, rect: [72, 300, 200, 320] }])),
-    ).toStrictEqual(ok(undefined));
+    expect(state.importXfdf(writeXfdf([{ contents: "a", id: "0", pageNumber: 1, rect: RECT }]))).toStrictEqual(
+      ok(undefined),
+    );
     expect([...pdfDocument.annotationStorage][0]).toStrictEqual([`${PDF_EDITOR_KEY_PREFIX}0`, drawn]);
     expect(pdfDocument.annotationStorage.size).toBe(2);
   });

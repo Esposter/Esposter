@@ -2,7 +2,8 @@ import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 import type { GameObjects } from "phaser";
 
 import { createVirtualJoystick } from "#src/services/input/createVirtualJoystick";
-import { getTestGame, removeTestScene } from "#src/test/fixtures/headlessGame.test";
+import { getTestGame } from "#src/test/fixtures/getTestGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
 import { setupSceneSuite } from "#src/test/fixtures/setupSceneSuite.test";
 import { Input } from "phaser";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";

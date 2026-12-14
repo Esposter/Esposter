@@ -5,7 +5,7 @@ import type { VueWrapper } from "@vue/test-utils";
 import { BuildingMap } from "#shared/assets/clicker/data/BuildingMap";
 import { BuildingId } from "#shared/models/clicker/data/building/BuildingId";
 import { useReadClicker } from "#src/composables/clicker/useReadClicker";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createClicker } from "#src/services/clicker/createClicker";
 import { toClickerSave } from "#src/services/clicker/save/toClickerSave";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";

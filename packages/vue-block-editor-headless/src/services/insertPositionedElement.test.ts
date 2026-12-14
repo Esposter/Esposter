@@ -6,9 +6,9 @@ import { PositionedElementType } from "#src/models/PositionedElementType";
 import { SketchLevel } from "#src/models/SketchLevel";
 import { StrokeWidth } from "#src/models/StrokeWidth";
 import { TextSize } from "#src/models/TextSize";
+import { applyPositionedEdit } from "#src/services/applyPositionedEdit.test";
 import { insertPositionedElement } from "#src/services/insertPositionedElement";
 import { POSITIONED_FREE_ARROW, POSITIONED_RECTANGLE } from "#src/services/positionedConstants.test";
-import { applyPositionedEdit } from "#src/services/positionedEdit.test";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 

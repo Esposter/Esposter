@@ -1,7 +1,9 @@
 import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 
 import { onShutdown } from "#src/hooks/onShutdown";
-import { getTestGame, removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { getTestGame } from "#src/test/fixtures/getTestGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { describe, expect, test, vi } from "vitest";
 
 describe(onShutdown, () => {

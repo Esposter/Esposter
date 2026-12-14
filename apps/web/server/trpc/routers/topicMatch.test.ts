@@ -96,6 +96,30 @@ const getRecordedWokenTopics = async (
   write: ReturnType<typeof recordStatements>,
 ) => getWokenTopics(await computeReadTopics(read.statements), await computeWriteTopics(write.statements));
 
+// A room and an open invite to it, which the invite's landing page reads
+const createInvitedRoom = async (context: Awaited<ReturnType<typeof createMockContext>>) => {
+  const room = await createCallerFactory(roomRouter)(context).createRoom({ name: "room" });
+  const { invite } = await createCallerFactory(inviteRouter)(context).createInvite({
+    expireAfterMinutes: 0,
+    maxUses: 0,
+    roomId: room.id,
+  });
+  return { invite, room };
+};
+// The invite's landing page, read as the given reader through the given database
+const readInviteAs = (
+  context: Awaited<ReturnType<typeof createMockContext>>,
+  database: Database,
+  reader: Awaited<ReturnType<typeof createMockAuthSession>>,
+  inviteId: string,
+) =>
+  createCallerFactory(inviteRouter)({
+    ...context,
+    db: database,
+    session: reader.session,
+    user: reader.user,
+  }).readInvite(inviteId);
+
 describe("topicMatch", () => {
   // A read's read set names every table its SQL reads. A table the walker misses is one the read never watches, and no
   // Test of a single read's rows would show it, so the five reads the golden read sets pin are checked against their
@@ -105,25 +129,14 @@ describe("topicMatch", () => {
 
     const context = await createMockContext();
     const reader = await createMockAuthSession(context.db);
-    const room = await createCallerFactory(roomRouter)(context).createRoom({ name: "room" });
-    const { invite } = await createCallerFactory(inviteRouter)(context).createInvite({
-      expireAfterMinutes: 0,
-      maxUses: 0,
-      roomId: room.id,
-    });
+    const { invite } = await createInvitedRoom(context);
     const schemaTableNames = getSchemaTables().map((table) => getTableName(table));
     const reads: ((database: Database) => Promise<unknown>)[] = [
       (database) => createCallerFactory(bookmarkRouter)({ ...context, db: database }).readBookmarks({}),
       (database) => createCallerFactory(postRouter)({ ...context, db: database }).readPosts(),
       (database) => createCallerFactory(roomRouter)({ ...context, db: database }).readRooms(),
       (database) => createCallerFactory(friendRouter)({ ...context, db: database }).searchUsers({ name: "User" }),
-      (database) =>
-        createCallerFactory(inviteRouter)({
-          ...context,
-          db: database,
-          session: reader.session,
-          user: reader.user,
-        }).readInvite(invite.id),
+      (database) => readInviteAs(context, database, reader, invite.id),
     ];
 
     const uncoveredTables = (
@@ -212,21 +225,11 @@ describe("topicMatch", () => {
     expect.hasAssertions();
 
     const context = await createMockContext();
-    const room = await createCallerFactory(roomRouter)(context).createRoom({ name: "room" });
-    const { invite } = await createCallerFactory(inviteRouter)(context).createInvite({
-      expireAfterMinutes: 0,
-      maxUses: 0,
-      roomId: room.id,
-    });
+    const { invite, room } = await createInvitedRoom(context);
     const reader = await createMockAuthSession(context.db);
     const joiner = await createMockAuthSession(context.db);
     const read = recordStatements(context.db);
-    await createCallerFactory(inviteRouter)({
-      ...context,
-      db: read.database,
-      session: reader.session,
-      user: reader.user,
-    }).readInvite(invite.id);
+    await readInviteAs(context, read.database, reader, invite.id);
     const write = recordStatements(context.db);
 
     await write.database

@@ -1,4 +1,5 @@
 import type { RecordedStatement } from "#src/models/realtime/RecordedStatement";
+import type { Database } from "@esposter/db-schema";
 
 import { computeReadTopics } from "#src/services/realtime/computeReadTopics";
 import { computeWriteTopics } from "#src/services/realtime/computeWriteTopics";
@@ -51,6 +52,21 @@ const getWoken = async (read: RecordedStatement[], write: RecordedStatement[]) =
 // The names of the topics a read watches, for a golden that records which topics a read names
 const getReadTopicNames = async (statements: RecordedStatement[]) =>
   (await computeReadTopics(statements)).map(({ topic }) => topic);
+
+// The members of the rooms a user is in, read as an `in` over a subquery of the same table
+const readRoomMembersOf = (database: Database, userId: string) =>
+  database
+    .select()
+    .from(usersToRoomsInMessage)
+    .where(
+      inArray(
+        usersToRoomsInMessage.roomId,
+        database
+          .select({ roomId: usersToRoomsInMessage.roomId })
+          .from(usersToRoomsInMessage)
+          .where(eq(usersToRoomsInMessage.userId, userId)),
+      ),
+    );
 
 const seedUserRoom = async () => {
   const { db } = await createMockDb();
@@ -226,18 +242,7 @@ describe(computeReadTopics, () => {
     const userId = v7();
     const { database, statements } = recordStatements(db);
 
-    await database
-      .select()
-      .from(usersToRoomsInMessage)
-      .where(
-        inArray(
-          usersToRoomsInMessage.roomId,
-          database
-            .select({ roomId: usersToRoomsInMessage.roomId })
-            .from(usersToRoomsInMessage)
-            .where(eq(usersToRoomsInMessage.userId, userId)),
-        ),
-      );
+    await readRoomMembersOf(database, userId);
 
     await expect(getReadTopicNames(statements)).resolves.toStrictEqual([
       `${getTableName(usersToRoomsInMessage)}:*`,
@@ -658,18 +663,7 @@ describe(computeReadTopics, () => {
     ]);
     const { database, statements } = recordStatements(db);
 
-    await database
-      .select()
-      .from(usersToRoomsInMessage)
-      .where(
-        inArray(
-          usersToRoomsInMessage.roomId,
-          database
-            .select({ roomId: usersToRoomsInMessage.roomId })
-            .from(usersToRoomsInMessage)
-            .where(eq(usersToRoomsInMessage.userId, userId)),
-        ),
-      );
+    await readRoomMembersOf(database, userId);
 
     await expect(getReadTopicNames(statements)).resolves.toStrictEqual(
       [
@@ -861,38 +855,37 @@ describe(computeReadTopics, () => {
   // Woken by it
   const tableName = getTableName(usersToRoomsInMessage);
 
-  test("an update to a column a table-wide read names wakes it, through the table's topic", async () => {
+  test.each([
+    {
+      expected: [`${tableName}:*`],
+      name: "an update to a column a table-wide read names wakes it, through the table's topic",
+      readRows: (database: Database) =>
+        database
+          .select({ roomId: usersToRoomsInMessage.roomId })
+          .from(usersToRoomsInMessage)
+          .where(eq(usersToRoomsInMessage.isHidden, false)),
+    },
+    // The read references only roomId, so an update to isHidden changes no column it reads, and wakes it
+    // Through no topic
+    {
+      expected: [],
+      name: "an update to a column a table-wide read does not reference wakes it through no topic",
+      readRows: (database: Database) =>
+        database.select({ roomId: usersToRoomsInMessage.roomId }).from(usersToRoomsInMessage),
+    },
+  ])("$name", async ({ expected, readRows }) => {
     expect.hasAssertions();
 
     const { db, roomId } = await seedUserRoom();
     const read = recordStatements(db);
-    await read.database
-      .select({ roomId: usersToRoomsInMessage.roomId })
-      .from(usersToRoomsInMessage)
-      .where(eq(usersToRoomsInMessage.isHidden, false));
+    await readRows(read.database);
     const write = recordStatements(db);
     await write.database
       .update(usersToRoomsInMessage)
       .set({ isHidden: true })
       .where(eq(usersToRoomsInMessage.roomId, roomId));
 
-    await expect(getWoken(read.statements, write.statements)).resolves.toStrictEqual([`${tableName}:*`]);
-  });
-
-  // The read references only roomId, so an update to isHidden changes no column it reads and wakes it through no topic
-  test("an update to a column a table-wide read does not reference wakes it through no topic", async () => {
-    expect.hasAssertions();
-
-    const { db, roomId } = await seedUserRoom();
-    const read = recordStatements(db);
-    await read.database.select({ roomId: usersToRoomsInMessage.roomId }).from(usersToRoomsInMessage);
-    const write = recordStatements(db);
-    await write.database
-      .update(usersToRoomsInMessage)
-      .set({ isHidden: true })
-      .where(eq(usersToRoomsInMessage.roomId, roomId));
-
-    await expect(getWoken(read.statements, write.statements)).resolves.toStrictEqual([]);
+    await expect(getWoken(read.statements, write.statements)).resolves.toStrictEqual(expected);
   });
 
   // A table-wide read names the columns its statement references of the table, and no other, on its table's topic
@@ -928,7 +921,7 @@ describe(computeReadTopics, () => {
       .set({ isHidden: true })
       .where(eq(usersToRoomsInMessage.roomId, roomId));
 
-    await expect(getWoken(read.statements, write.statements)).resolves.toContain(`${tableName}:*`);
+    await expect(getWoken(read.statements, write.statements)).resolves.toStrictEqual([`${tableName}:*`]);
   });
 
   // A category's deletion sets each member's category to null, which changes a column a member's scope does not name. A
@@ -965,6 +958,6 @@ describe(computeReadTopics, () => {
     const write = recordStatements(db);
     await write.database.insert(usersToRoomsInMessage).values({ roomId: otherRoomId, userId });
 
-    await expect(getWoken(read.statements, write.statements)).resolves.toContain(`${tableName}:*`);
+    await expect(getWoken(read.statements, write.statements)).resolves.toStrictEqual([`${tableName}:*`]);
   });
 });

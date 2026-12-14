@@ -1,4 +1,5 @@
-import type { BenchmarkTestCase, BenchmarkTestCaseTask } from "#src/models/BenchmarkTestCase";
+import type { BenchmarkTestCase } from "#src/models/BenchmarkTestCase";
+import type { BenchmarkTestCaseTask } from "#src/models/BenchmarkTestCaseTask";
 
 import { buildBenchmarkFileReport } from "#src/services/buildBenchmarkFileReport";
 import { BASELINE_TASK_NAME } from "#src/services/constants";

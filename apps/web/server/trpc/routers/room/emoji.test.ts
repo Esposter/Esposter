@@ -3,11 +3,11 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { BlobDeletionQueueMessage } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { roomObjectCalls } from "#server/composables/realtime/useRoomObject.test";
+import { roomObjectCalls } from "#server/composables/realtime/roomObjectCalls.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";
+import { getUncoveredWrites } from "#server/trpc/getUncoveredWrites.test";
 import { createCallerFactory } from "#server/trpc/index";
-import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { emojiRouter } from "#server/trpc/routers/room/emoji";
 import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import { MimeType } from "#shared/models/file/MimeType";

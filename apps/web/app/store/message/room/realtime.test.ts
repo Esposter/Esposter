@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import type { UserSettingsInMessage } from "@esposter/db-schema";
 
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createMeeting } from "#src/services/message/room/realtime/createMeeting.test";
 import { createParticipant } from "#src/services/message/room/realtime/createParticipant.test";
 import { spyOnMeetingInit } from "#src/services/message/room/realtime/spyOnMeetingInit.test";

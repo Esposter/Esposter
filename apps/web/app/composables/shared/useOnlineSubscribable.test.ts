@@ -2,7 +2,8 @@
 import type { VueWrapper } from "@vue/test-utils";
 import type { Promisable } from "type-fest";
 
-import { goOffline, goOnline } from "#src/composables/shared/network.test";
+import { goOffline } from "#src/composables/shared/goOffline.test";
+import { goOnline } from "#src/composables/shared/goOnline.test";
 import { getOnlineSubscribableContext } from "#src/services/shared/getOnlineSubscribableContext";
 import { noop } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

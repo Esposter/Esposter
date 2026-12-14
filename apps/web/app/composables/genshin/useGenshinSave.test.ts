@@ -4,7 +4,7 @@ import type { VueWrapper } from "@vue/test-utils";
 import type { GenshinSave } from "genshin-world/save";
 
 import { useGenshinSave } from "#src/composables/genshin/useGenshinSave";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
@@ -16,10 +16,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The autosave runs on the timer worker, which the test environment has no equivalent for, so its stand-in runs the
 // Same intervals on window's timers
-vi.mock(
-  import("#src/services/shared/getWorkerTimers"),
-  () => import("#src/services/shared/getWorkerTimersStandIn.test"),
-);
+vi.mock(import("#src/services/shared/getWorkerTimers"), async () => ({
+  getWorkerTimers: (await import("#src/services/shared/getWorkerTimersStandIn.test")).getWorkerTimersStandIn,
+}));
 
 describe(useGenshinSave, () => {
   const { trpcMsw } = setupMswTrpc();

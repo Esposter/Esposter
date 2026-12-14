@@ -1,5 +1,8 @@
 import { waitForNextTick } from "#src/services/shared/waitForNextTick";
-import { getTestGame, removeTestScene, startTestScene, stepScene } from "#src/test/fixtures/headlessGame.test";
+import { getTestGame } from "#src/test/fixtures/getTestGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
+import { stepScene } from "#src/test/fixtures/stepScene.test";
 import { afterEach, describe, expect, test } from "vitest";
 
 describe(waitForNextTick, () => {

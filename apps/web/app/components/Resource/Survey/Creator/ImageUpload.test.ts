@@ -2,8 +2,9 @@
 import type { SurveyDocument } from "vue-survey-engine-headless";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
+import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import ResourceSurveyCreatorImageUpload from "#src/components/Resource/Survey/Creator/ImageUpload.vue";
-import { chooseFile } from "#src/components/Ui/driveFields.test";
+import { chooseFile } from "#src/components/Ui/chooseFile.test";
 import { useSurveyFiles } from "#src/composables/survey/useSurveyFiles";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { flushPromises } from "@vue/test-utils";
@@ -60,7 +61,7 @@ describe("resourceSurveyCreatorImageUpload", () => {
     expect(getImageLink(surveyDocument.value, pointer)).toBe(url);
   });
 
-  test("removing the image clears the url the question holds", async () => {
+  test("removing the image asks first, and keeps the picture until the removal is confirmed", async () => {
     expect.hasAssertions();
 
     const surveyCreatorStore = useSurveyCreatorStore();
@@ -69,10 +70,12 @@ describe("resourceSurveyCreatorImageUpload", () => {
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
     const component = await mountSuspendedInHost(ResourceSurveyCreatorImageUpload, { props: { pointer } });
-    await component
-      .findAll("button")
-      .find((button) => button.text() === "Remove image")
-      ?.trigger("click");
+    await getButtonByText(component, "Remove image")?.trigger("click");
+    await flushPromises();
+
+    expect(getImageLink(surveyDocument.value, pointer)).toBe(url);
+
+    await getButtonByText(component, "Remove")?.trigger("click");
     await flushPromises();
 
     expect(getImageLink(surveyDocument.value, pointer)).toBe("");
@@ -92,10 +95,8 @@ describe("resourceSurveyCreatorImageUpload", () => {
 
     const component = await mountSuspendedInHost(ResourceSurveyCreatorImageUpload, { props: { pointer } });
     await chooseFile(component, new File(["a"], "a", { type: "image/png" }));
-    await component
-      .findAll("button")
-      .find((button) => button.text() === "Remove image")
-      ?.trigger("click");
+    await getButtonByText(component, "Remove image")?.trigger("click");
+    await getButtonByText(component, "Remove")?.trigger("click");
     await flushPromises();
     sweep(surveyDocument.value);
 

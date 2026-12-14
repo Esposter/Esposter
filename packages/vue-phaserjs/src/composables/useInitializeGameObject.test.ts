@@ -5,8 +5,9 @@ import Sprite from "#src/components/Sprite.vue";
 import { useInitializeGameObject } from "#src/composables/useInitializeGameObject";
 import { Lifecycle } from "#src/models/lifecycle/Lifecycle";
 import { pushListener } from "#src/services/hooks/pushListener";
-import { startTestScene, stepScene } from "#src/test/fixtures/headlessGame.test";
 import { setupGameObjectSuite } from "#src/test/fixtures/setupGameObjectSuite.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
+import { stepScene } from "#src/test/fixtures/stepScene.test";
 import { assert, describe, expect, test, vi } from "vitest";
 
 describe(useInitializeGameObject, () => {

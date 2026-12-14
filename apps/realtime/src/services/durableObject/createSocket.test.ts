@@ -1,5 +1,5 @@
 import { RESERVED_CLOSE_CODES } from "#src/services/durableObject/constants";
-import { getUtf8ByteLength, jsonDateParse } from "@esposter/shared";
+import { getUtf8ByteLength } from "@esposter/shared";
 import { describe, vi } from "vitest";
 
 // A socket the runtime accepted: the close and send calls the object makes are the ones a test reads, and its
@@ -31,9 +31,6 @@ export const createSocket = () => {
 };
 
 export type MockSocket = ReturnType<typeof createSocket>;
-
-// Each frame a socket was sent, read back as the object wrote it
-export const readFrames = (socket: MockSocket) => socket.send.mock.calls.map(([frame]) => jsonDateParse(frame));
 
 // The placeholder a helper-only test file needs, since the suites of the objects it stands in for read its sockets
 describe.todo("createSocket");

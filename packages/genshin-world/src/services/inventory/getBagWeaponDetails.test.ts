@@ -5,6 +5,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { DestroyRule } from "#src/models/inventory/DestroyRule";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { WEAPON_DEFINITION } from "#src/services/inventory/constants.test";
+import { createItemDefinition } from "#src/services/inventory/createItemDefinition.test";
 import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { ItemCategory } from "genshin-interface";
 import { ENGLISH_GAME_TEXT, fillGameTextValues, GameTextKey } from "genshin-text";
@@ -71,11 +72,7 @@ describe(getBagWeaponDetails, () => {
     expect.hasAssertions();
 
     const items: InventoryItem[] = [
-      {
-        definition: { category: ItemCategory.Material, id: 2, name: "", rank: 0, rarity: 0, stackLimit: 9 },
-        id: 0,
-        quantity: 3,
-      },
+      { definition: createItemDefinition(ItemCategory.Material, 2, 9), id: 0, quantity: 3 },
       {
         ascension: 0,
         definition: { ...WEAPON_DEFINITION, id: 3 },

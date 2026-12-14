@@ -1,10 +1,8 @@
-import type { Combatant } from "#src/models/kit/Combatant";
-
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { FIXED_STEP_SECONDS } from "#src/services/constants";
 import { NIGHTSOUL_POINTS_ID } from "#src/services/kit/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitState } from "#src/services/kit/createKitState";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { countKitResource } from "#src/services/kit/effects/countKitResource";
@@ -15,16 +13,6 @@ import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
-const createTravelerCombatant = (): Combatant => ({
-  ascension: 0,
-  attributes: computeCharacterAttributes([]),
-  characterId: TRAVELER_CHARACTER_ID,
-  constellationCount: 0,
-  elementalResonances: [],
-  kit: TRAVELER_KIT,
-  level: 90,
-});
-
 describe(drainKitSprintNightsoulPoints, () => {
   const POINTS = 10;
   const SPRINT_DRAIN = 3;
@@ -32,7 +20,7 @@ describe(drainKitSprintNightsoulPoints, () => {
   test("drains its amount on the step a sprint starts, and nothing on the steps after it", () => {
     expect.hasAssertions();
 
-    const context = createKitTestContext(createTravelerCombatant());
+    const context = createKitTestContext(createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: 90 }));
     enterKitNightsoulBlessing(context.kitEffectState, TRAVELER_CHARACTER_ID, {
       points: POINTS,
       secondsRemaining: Number.POSITIVE_INFINITY,
@@ -51,7 +39,7 @@ describe(drainKitSprintNightsoulPoints, () => {
   test("drains nothing on a sprint that starts outside a Nightsoul Blessing", () => {
     expect.hasAssertions();
 
-    const context = createKitTestContext(createTravelerCombatant());
+    const context = createKitTestContext(createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: 90 }));
     const kitState = { ...createKitState(), sprintSeconds: FIXED_STEP_SECONDS };
     drainKitSprintNightsoulPoints(context, kitState, FIXED_STEP_SECONDS, SPRINT_DRAIN);
 

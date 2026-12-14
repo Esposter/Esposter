@@ -4,6 +4,7 @@ import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 import { useWorldGadgets } from "#src/composables/useWorldGadgets";
 import { GadgetKind } from "#src/models/gadget/GadgetKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { QUICK_SWAP_HOLD_SECONDS } from "#src/services/gadget/constants";
 import { readGadgetRows } from "#src/services/gadget/readGadgetRows";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
@@ -75,8 +76,8 @@ describe(useWorldGadgets, () => {
     const { detectorTarget, stepQuickUse } = useWorldGadgets({
       characterBody: new Object3D(),
       getRegionChestPlaces: () => [],
-      getRegionIdAt: () => "mondstadt",
-      getRegionPuzzlePlaces: (regionId) => (regionId === "mondstadt" ? [seelie] : []),
+      getRegionIdAt: () => RegionId.Mondstadt,
+      getRegionPuzzlePlaces: (regionId) => (regionId === RegionId.Mondstadt ? [seelie] : []),
       inputState: createIdleInputState(),
       openedChestIds: shallowRef(new Set()),
       placeUsedGadget: () => {},

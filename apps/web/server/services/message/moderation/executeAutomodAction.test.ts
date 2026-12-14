@@ -1,6 +1,6 @@
 import type { Context } from "#server/trpc/context";
 
-import { roomObjectCalls } from "#server/composables/realtime/useRoomObject.test";
+import { roomObjectCalls } from "#server/composables/realtime/roomObjectCalls.test";
 import { executeAutomodAction } from "#server/services/message/moderation/executeAutomodAction";
 import { getRoomMembershipWhere } from "#server/services/room/getRoomMembershipWhere";
 import { createMockContext } from "#server/trpc/createMockContext.test";

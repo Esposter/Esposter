@@ -248,7 +248,7 @@ describe(useWorldTrounceBlossoms, () => {
       { ...EMPTY_WALLET, [Currency.OriginalResin]: BlossomClaimResinMap[BlossomKind.NormalBoss] },
     );
     const { wallet } = storeToRefs(worldSessionStore);
-    finishTestMainQuests(...[...ASCENSION_QUEST_IDS].map(Number));
+    finishTestMainQuests(...Array.from(ASCENSION_QUEST_IDS, Number));
     const worldAdventureRankStore = useWorldAdventureRankStore();
     vi.mocked(worldAdventureRankStore.gainWorldAdventureExp).mockRestore();
     worldAdventureRankStore.start({

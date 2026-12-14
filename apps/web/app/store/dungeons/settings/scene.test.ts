@@ -3,7 +3,7 @@ import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOp
 import { TextSpeedSetting } from "#shared/models/dungeons/data/settings/TextSpeedSetting";
 import { getInitialSettings } from "#shared/services/dungeons/data/settings/Settings";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
-import { saveDungeons } from "#src/store/dungeons/index.test";
+import { saveDungeons } from "#src/store/dungeons/saveDungeons.test";
 import { getRowPosition } from "#src/store/dungeons/settings/getRowPosition.test";
 import { useSettingsStore } from "#src/store/dungeons/settings/index";
 import { useSettingsSceneStore } from "#src/store/dungeons/settings/scene";
@@ -12,7 +12,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/useDungeonsStore.test"));
 
 describe(useSettingsSceneStore, () => {
   // The scene is only read for special inputs, which these tests never send

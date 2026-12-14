@@ -1,10 +1,9 @@
-import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitEvent } from "#src/models/kit/KitEvent";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { collectDelayedKitEnergy } from "#src/services/kit/effects/collectDelayedKitEnergy";
 import { KitEffectKind } from "#src/services/kit/KitEffectKind";
@@ -19,15 +18,7 @@ const createExpiry = (id: string): KitEvent => ({
 });
 
 describe(collectDelayedKitEnergy, () => {
-  const wielder: Combatant = {
-    ascension: 0,
-    attributes: computeCharacterAttributes([]),
-    characterId: TRAVELER_CHARACTER_ID,
-    constellationCount: 0,
-    elementalResonances: [],
-    kit: TRAVELER_KIT,
-    level: 1,
-  };
+  const wielder = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT);
   const DELAY_ID = "a";
 
   test("the delay running out gives its character the energy it held", () => {

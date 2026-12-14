@@ -4,7 +4,7 @@ import type { ObjectInvoker } from "@esposter/db";
 import type { RoomActor } from "@esposter/db-schema";
 
 import { RoomObject } from "#src/durableObjects/RoomObject";
-import { createSocket } from "#src/services/durableObject/createMockSocket.test";
+import { createSocket } from "#src/services/durableObject/createSocket.test";
 import { createOnlineStatus } from "#src/services/room/createOnlineStatus.test";
 import { getObjectStub } from "@esposter/db";
 import { createMockDb, createMockObjectState } from "@esposter/db-mock";

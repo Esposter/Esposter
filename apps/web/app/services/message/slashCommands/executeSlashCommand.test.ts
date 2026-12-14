@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { useReadRooms } from "#src/composables/message/room/useReadRooms";
 import { SlashCommandType } from "#src/models/message/slashCommands/SlashCommandType";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";

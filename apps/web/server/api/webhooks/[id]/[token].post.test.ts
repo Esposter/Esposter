@@ -7,7 +7,7 @@ import { getLiveRowWhere } from "@esposter/db-schema";
 import { generateSecretToken, hashSecretToken, takeOne } from "@esposter/shared";
 import { env } from "cloudflare:workers";
 import { v7 } from "uuid";
-import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
+import { beforeAll, describe, expect, test, vi } from "vitest";
 
 interface LookupQuery {
   where: { id: { eq: string }; isActive: { eq: boolean }; RAW: typeof getLiveRowWhere; tokenHash: { eq: string } };
@@ -62,14 +62,12 @@ describe("api/webhooks/[id]/[token]", () => {
   const roomId = v7();
   const userId = v7();
   const storedToken = generateSecretToken();
+  let storedWebhook: StoredWebhook;
 
-  beforeAll(() => {
+  beforeAll(async () => {
     // The webhook's own budget is within it for every test here, so the route reaches the lookup
     env.RATE_LIMITER_WEBHOOK = { limit: () => Promise.resolve({ success: true }) };
-  });
-
-  afterEach(() => {
-    vi.clearAllMocks();
+    storedWebhook = { id: webhookId, isActive: true, roomId, tokenHash: await hashSecretToken(storedToken), userId };
   });
 
   test("refuses a credential that differs from the issued one only in its last character, as a wrong credential", async () => {
@@ -78,7 +76,7 @@ describe("api/webhooks/[id]/[token]", () => {
     // A guess that matches every character but the last is the attack a byte-by-byte search makes, so it is refused as
     // Any other wrong credential, with the same 404 an unknown id gets
     const lastCharacter = storedToken.at(-1) === "A" ? "B" : "A";
-    storeWebhook({ id: webhookId, isActive: true, roomId, tokenHash: await hashSecretToken(storedToken), userId });
+    storeWebhook(storedWebhook);
     const event = createEvent(webhookId, `${storedToken.slice(0, -1)}${lastCharacter}`);
 
     await callWebhook(event);
@@ -90,7 +88,7 @@ describe("api/webhooks/[id]/[token]", () => {
   test("looks the webhook up by the hash of the credential presented, never by the credential", async () => {
     expect.hasAssertions();
 
-    storeWebhook({ id: webhookId, isActive: true, roomId, tokenHash: await hashSecretToken(storedToken), userId });
+    storeWebhook(storedWebhook);
 
     await callWebhook(createEvent(webhookId, storedToken));
 
@@ -100,7 +98,7 @@ describe("api/webhooks/[id]/[token]", () => {
         id: { eq: webhookId },
         isActive: { eq: true },
         RAW: getLiveRowWhere,
-        tokenHash: { eq: await hashSecretToken(storedToken) },
+        tokenHash: { eq: storedWebhook.tokenHash },
       },
     });
   });
@@ -108,7 +106,7 @@ describe("api/webhooks/[id]/[token]", () => {
   test("refuses a deactivated webhook presenting its own credential, as an unknown id", async () => {
     expect.hasAssertions();
 
-    storeWebhook({ id: webhookId, isActive: false, roomId, tokenHash: await hashSecretToken(storedToken), userId });
+    storeWebhook({ ...storedWebhook, isActive: false });
     const event = createEvent(webhookId, storedToken);
 
     await callWebhook(event);
@@ -120,7 +118,7 @@ describe("api/webhooks/[id]/[token]", () => {
   test("queues the payload with the room and its app user, never the credential", async () => {
     expect.hasAssertions();
 
-    storeWebhook({ id: webhookId, isActive: true, roomId, tokenHash: await hashSecretToken(storedToken), userId });
+    storeWebhook(storedWebhook);
     const event = createEvent(webhookId, storedToken);
 
     await callWebhook(event);

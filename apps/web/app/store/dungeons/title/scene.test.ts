@@ -4,15 +4,15 @@ import { SceneKey } from "#src/models/dungeons/keys/SceneKey";
 import { PlayerTitleMenuOption } from "#src/models/dungeons/scene/title/menu/PlayerTitleMenuOption";
 import { PlayerSpecialInput } from "#src/models/dungeons/UI/input/PlayerSpecialInput";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
+import { fadeSwitchToScene } from "#src/store/dungeons/fadeSwitchToScene.test";
 import { useDungeonsStore } from "#src/store/dungeons/index";
-import { fadeSwitchToScene } from "#src/store/dungeons/index.test";
 import { useTitleSceneStore } from "#src/store/dungeons/title/scene";
 import { NotFoundError } from "@esposter/shared";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/useDungeonsStore.test"));
 
 const getOptionPosition = (option: PlayerTitleMenuOption) => {
   const titleSceneStore = useTitleSceneStore();

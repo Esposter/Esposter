@@ -1,6 +1,7 @@
 import { NinesliceSetter } from "#src/models/setterMap/NinesliceSetter";
 import { NinesliceSetterMap } from "#src/services/setterMap/NinesliceSetterMap";
-import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
 describe("ninesliceSetterMap", () => {

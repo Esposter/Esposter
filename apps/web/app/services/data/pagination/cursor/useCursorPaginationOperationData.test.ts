@@ -3,10 +3,12 @@ import type { Page } from "@esposter/db-schema";
 
 import { BACKOFF_BASE_DELAY_MS } from "#shared/services/pagination/constants";
 import { createPendingQuery } from "#src/composables/data/pagination/createPendingQuery.test";
-import { goOffline, goOnline } from "#src/composables/shared/network.test";
+import { goOffline } from "#src/composables/shared/goOffline.test";
+import { goOnline } from "#src/composables/shared/goOnline.test";
 import { useCursorPaginationOperationData } from "#src/services/data/pagination/cursor/useCursorPaginationOperationData";
 import { readActiveTopicReads } from "#src/services/realtime/collectTopics";
-import { getLastOpenRealtimeSocketCall, sendRealtimeFrame } from "#src/services/realtime/openRealtimeSocket.test";
+import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/getLastOpenRealtimeSocketCall.test";
+import { sendRealtimeFrame } from "#src/services/realtime/sendRealtimeFrame.test";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { createEmptyPage, getTopic, TopicKind } from "@esposter/db-schema";
 import { waitForSynchronizedFunctions } from "@esposter/shared";

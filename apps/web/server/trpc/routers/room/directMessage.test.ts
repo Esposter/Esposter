@@ -4,15 +4,15 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { PublicUser } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { roomObjectCalls } from "#server/composables/realtime/useRoomObject.test";
-import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
+import { roomObjectCalls } from "#server/composables/realtime/roomObjectCalls.test";
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
 import { getDirectMessageParticipantKey } from "#server/services/room/directMessage/getDirectMessageParticipantKey";
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createMockUser } from "#server/trpc/createMockUser.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
+import { getUncoveredWrites } from "#server/trpc/getUncoveredWrites.test";
 import { createCallerFactory } from "#server/trpc/index";
-import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { blockRouter } from "#server/trpc/routers/block";
 import { createFriends } from "#server/trpc/routers/createFriends.test";
 import { friendRouter } from "#server/trpc/routers/friend";

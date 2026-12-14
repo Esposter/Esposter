@@ -1,9 +1,10 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import { clickDialogButton } from "#src/components/Ui/driveDialogs.test";
+import { clickDialogButton } from "#src/components/Ui/clickDialogButton.test";
 import UserApiKeysCard from "#src/components/User/ApiKeysCard/Index.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
-import { apiKeyDelete, apiKeyList } from "#src/services/auth/authClient.test";
+import { apiKeyDelete } from "#src/services/auth/apiKeyDelete.test";
+import { apiKeyList } from "#src/services/auth/apiKeyList.test";
 import { DOMWrapper, flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -13,6 +14,7 @@ const mountCard = () =>
     attachTo: document.body,
     props: { section: UserSettingsPageSection.ApiKeys },
   });
+
 // The delete dialog is drawn in the body, outside the card, so its confirm is found there by its label
 describe("userApiKeysCard", () => {
   const apiKey = { createdAt: new Date(0), id: v7(), name: "name", permissions: null, start: "start" };

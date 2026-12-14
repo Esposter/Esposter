@@ -21,9 +21,10 @@ describe(computeTreeTubes, () => {
     const { positions } = computeTreeTubes([tube]);
     const vertexAt = (vertex: number): Vector3 => new Vector3().fromArray(positions, vertex * 3);
     // A ring's seam repeats its first vertex, so the ring's vertex count is one past that repeat
-    const [seam = 0] = Array.from({ length: positions.length / 3 - 1 }, (_value, index) => index + 1).filter(
-      (vertex) => vertexAt(vertex).distanceTo(vertexAt(0)) < precision,
-    );
+    const seam =
+      Array.from({ length: positions.length / 3 - 1 }, (_value, index) => index + 1).find(
+        (vertex) => vertexAt(vertex).distanceTo(vertexAt(0)) < precision,
+      ) ?? 0;
     const ringVertexCount = seam + 1;
     const deviations = tube.flatMap(({ radius, x, y, z }, pointIndex) =>
       Array.from({ length: ringVertexCount }, (_value, side) =>

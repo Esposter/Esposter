@@ -4,7 +4,7 @@ import type { Page } from "@esposter/db-schema";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { flushCache } from "#src/composables/cache/indexedDb/flushCache.test";
-import { goOffline } from "#src/composables/shared/network.test";
+import { goOffline } from "#src/composables/shared/goOffline.test";
 import { MessageIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/MessageIndexedDbStoreConfiguration";
 import { resetIndexedDb } from "#src/services/cache/indexedDb/openIndexedDb";
 import { readIndexedDb } from "#src/services/cache/indexedDb/readIndexedDb";

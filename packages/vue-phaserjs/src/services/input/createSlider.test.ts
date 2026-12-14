@@ -2,7 +2,7 @@ import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 import type { GameObjects } from "phaser";
 
 import { createSlider } from "#src/services/input/createSlider";
-import { getTestGame } from "#src/test/fixtures/headlessGame.test";
+import { getTestGame } from "#src/test/fixtures/getTestGame.test";
 import { setupSceneSuite } from "#src/test/fixtures/setupSceneSuite.test";
 import { Input } from "phaser";
 import { beforeEach, describe, expect, test, vi } from "vitest";

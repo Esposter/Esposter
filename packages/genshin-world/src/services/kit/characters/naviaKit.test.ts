@@ -6,6 +6,7 @@ import type { KitHit } from "#src/models/kit/KitHit";
 import type { KitInfusion } from "#src/models/kit/KitInfusion";
 import type { KitStatus } from "#src/models/kit/KitStatus";
 import type { KitSummon } from "#src/models/kit/KitSummon";
+import type { GroundPoint } from "genshin-engine";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
@@ -251,7 +252,7 @@ describe(createNaviaKitBehaviour, () => {
 
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
     // The summon count after the blade strikes the enemy twice, and the position of the cannon shot it fired
-    const readStrikes = (constellationCount: number): { count: number; shotPosition: unknown } => {
+    const readStrikes = (constellationCount: number): { count: number; shotPosition?: GroundPoint | undefined } => {
       const combatant = createNaviaCombatant(constellationCount);
       const kitEffectState = pressAfterShrapnel(constellationCount, 0);
       const blade = takeOne(takeOne(readSummons(kitEffectState)).hits);

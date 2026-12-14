@@ -1,7 +1,7 @@
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createSavedWebpage } from "#server/trpc/routers/createSavedWebpage.test";
 import { trpcRouter } from "#server/trpc/routers/index";

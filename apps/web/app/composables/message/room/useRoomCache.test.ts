@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { flushCache } from "#src/composables/cache/indexedDb/flushCache.test";
-import { goOffline } from "#src/composables/shared/network.test";
+import { goOffline } from "#src/composables/shared/goOffline.test";
 import { RoomIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/RoomIndexedDbStoreConfiguration";
 import { UserToRoomIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/UserToRoomIndexedDbStoreConfiguration";
 import { resetIndexedDb } from "#src/services/cache/indexedDb/openIndexedDb";

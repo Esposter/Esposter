@@ -2,7 +2,7 @@ import { useWorldClock } from "#src/composables/useWorldClock";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useWorldClock, () => {
-  const OFFSET_MILLISECONDS = 120_000;
+  const OFFSET_MILLISECONDS = Temporal.Duration.from({ minutes: 2 }).total("milliseconds");
 
   beforeEach(() => {
     vi.useFakeTimers({ now: 0, toFake: ["Temporal"] });

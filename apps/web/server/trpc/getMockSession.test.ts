@@ -1,6 +1,7 @@
 import type { AuthSession } from "#server/models/auth/AuthSession";
 
-import { authMocks, createMockSession } from "#server/auth.test";
+import { authMocks } from "#server/authMocks.test";
+import { createMockSession } from "#server/createMockSession.test";
 import { describe } from "vitest";
 
 // The identity every test acts as unless it names another, and reads to learn who it is. One session for the whole

@@ -6,8 +6,8 @@ import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-imp
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
+import { getUncoveredWrites } from "#server/trpc/getUncoveredWrites.test";
 import { createCallerFactory } from "#server/trpc/index";
-import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { createRoomMember } from "#server/trpc/routers/createRoomMember.test";
 import { messageRouter } from "#server/trpc/routers/message/index";
 import { roleRouter } from "#server/trpc/routers/role";

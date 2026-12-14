@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { useMemberActionItems } from "#src/composables/message/user/useMemberActionItems";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { serveMemberRoles } from "#src/services/message/member/serveMemberRoles.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { createRoomRole } from "#src/services/message/room/createRoomRole.test";

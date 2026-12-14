@@ -1,6 +1,7 @@
 import { TweenSetter } from "#src/models/setterMap/global/TweenSetter";
 import { TweenSetterMap } from "#src/services/setterMap/global/TweenSetterMap";
-import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { takeOne } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
 

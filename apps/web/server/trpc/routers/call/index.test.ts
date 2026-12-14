@@ -1,7 +1,7 @@
 import type { Context } from "#server/trpc/context";
 
 import { useCallObject } from "#server/composables/realtime/useCallObject";
-import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
 import { createParticipant } from "#server/services/message/call/createParticipant";
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockCaller } from "#server/trpc/createMockCaller.test";

@@ -38,6 +38,12 @@ const buy = (
 describe(buyShopGood, () => {
   const ADVENTURE_RANK = 4;
   const STARGLITTER_PRICE = 5;
+  const STARGLITTER_WALLET = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE * 2 };
+  const STARGLITTER_WALLET_AFTER_FATE = {
+    ...STARGLITTER_WALLET,
+    [Currency.IntertwinedFate]: 1,
+    [Currency.MasterlessStarglitter]: STARGLITTER_PRICE,
+  };
   const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   // Today's refresh, four hours before the moment
   const DAILY_REFRESH = MONTHLY_NOW.subtract({ hours: 4 });
@@ -86,7 +92,7 @@ describe(buyShopGood, () => {
   test("should take the price and give the item's currency, keeping no purchase of a good with no limit", () => {
     expect.hasAssertions();
 
-    const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE * 2 };
+    const wallet = STARGLITTER_WALLET;
     const result = buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, [], fateGood, ADVENTURE_RANK, MONTHLY_NOW);
 
     expect(result?.wallet[Currency.MasterlessStarglitter]).toBe(STARGLITTER_PRICE);
@@ -118,7 +124,7 @@ describe(buyShopGood, () => {
   test("a purchase past the limit is refused", () => {
     expect.hasAssertions();
 
-    const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE * 2 };
+    const wallet = STARGLITTER_WALLET;
     const boughtThisMonth = [
       { count: 1, goodsId: limitedGood.goodsId, lastPurchasedAt: MONTHLY_NOW.subtract({ hours: 24 }) },
     ];
@@ -134,14 +140,14 @@ describe(buyShopGood, () => {
     ).toStrictEqual({
       inventory: EMPTY_INVENTORY,
       purchases: [{ count: 1, goodsId: limitedGood.goodsId, lastPurchasedAt: MONTHLY_NOW }],
-      wallet: { ...wallet, [Currency.IntertwinedFate]: 1, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE },
+      wallet: STARGLITTER_WALLET_AFTER_FATE,
     });
   });
 
   test("a daily good's limit returns at the daily refresh", () => {
     expect.hasAssertions();
 
-    const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE * 2 };
+    const wallet = STARGLITTER_WALLET;
     const dailyGood = { ...limitedGood, refresh: ShopRefresh.Daily };
     const boughtBeforeRefresh = [
       { count: 1, goodsId: dailyGood.goodsId, lastPurchasedAt: DAILY_REFRESH.subtract({ hours: 1 }) },
@@ -155,7 +161,7 @@ describe(buyShopGood, () => {
     ).toStrictEqual({
       inventory: EMPTY_INVENTORY,
       purchases: [{ count: 1, goodsId: dailyGood.goodsId, lastPurchasedAt: MONTHLY_NOW }],
-      wallet: { ...wallet, [Currency.IntertwinedFate]: 1, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE },
+      wallet: STARGLITTER_WALLET_AFTER_FATE,
     });
     expect(
       buy(wallet, EMPTY_INVENTORY, getNoItemDefinition, boughtAfterRefresh, dailyGood, ADVENTURE_RANK, MONTHLY_NOW),
@@ -165,7 +171,7 @@ describe(buyShopGood, () => {
   test("a good with no refresh stays bought", () => {
     expect.hasAssertions();
 
-    const wallet = { ...EMPTY_WALLET, [Currency.MasterlessStarglitter]: STARGLITTER_PRICE * 2 };
+    const wallet = STARGLITTER_WALLET;
     const unrefreshedGood = { ...limitedGood, refresh: ShopRefresh.None };
     const bought = [
       { count: 1, goodsId: unrefreshedGood.goodsId, lastPurchasedAt: MONTHLY_NOW.subtract({ hours: 24 * 5 }) },

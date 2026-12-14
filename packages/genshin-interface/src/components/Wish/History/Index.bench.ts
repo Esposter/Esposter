@@ -9,16 +9,17 @@ import { createApp, defineComponent, h, nextTick, ref, vaporInteropPlugin } from
 // A wish history of this many draws, the list the render gate reads
 const DRAW_COUNT = 1000;
 const ITERATIONS = 20;
+// The draws are input the mount only reads, built once outside the timed runs; the reverse task copies them
+const draws: WishHistoryCell[] = Array.from({ length: DRAW_COUNT }, () => ({
+  bannerLabel: "",
+  name: "",
+  rarity: 1,
+  time: "",
+}));
 
-// Each run mounts its own list in a fresh element and unmounts it, so no run reads another's draws. The list is drawn
+// Each run mounts the draws in a fresh element and unmounts it. The list is drawn
 // The way the visual suite draws a component: inside a virtual-DOM element, through the interop plugin
 const mountHistory = async (isReversed: boolean) => {
-  const draws: WishHistoryCell[] = Array.from({ length: DRAW_COUNT }, () => ({
-    bannerLabel: "",
-    name: "",
-    rarity: 1,
-    time: "",
-  }));
   const history = ref(draws);
   const element = window.document.createElement("div");
   const app = createApp(

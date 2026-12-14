@@ -9,11 +9,11 @@ import { todoListRouter } from "#server/trpc/routers/todoList";
 import { RecurrenceUnit } from "#shared/models/resource/todoList/RecurrenceUnit";
 import { TodoListItem } from "#shared/models/resource/todoList/TodoListItem";
 import { McpScope, ResourceType } from "@esposter/db-schema";
-import { jsonDateParse, NotFoundError } from "@esposter/shared";
+import { jsonDateParse, NotFoundError, takeOne } from "@esposter/shared";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { v7 } from "uuid";
-import { afterEach, beforeAll, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
+import { afterEach, assert, beforeAll, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 describe("todoListRouter", () => {
   const { getCaller, getMockContext } = setupResourceSuite(todoListRouter);
@@ -89,7 +89,9 @@ describe("todoListRouter", () => {
     await caller.addFollowUp({ id, name, notes: " ", repository, sessionId });
     const content = await caller.readResourceContent({ id });
 
-    expect(content?.items[1]?.notes).toBe("");
+    assert.exists(content);
+
+    expect(takeOne(content.items, 1).notes).toBe("");
   });
 
   test("completes a follow-up with its summary, and refuses a todo the owner wrote", async () => {
@@ -101,7 +103,9 @@ describe("todoListRouter", () => {
     await caller.completeFollowUp({ id, itemId, summary: " ", timeZone });
     const content = await caller.readResourceContent({ id });
 
-    expect(content?.items[1]).toStrictEqual({
+    assert.exists(content);
+
+    expect(takeOne(content.items, 1)).toStrictEqual({
       completedAt: new Date(0),
       createdAt: new Date(0),
       id: itemId,
@@ -125,7 +129,9 @@ describe("todoListRouter", () => {
     await caller.handBackFollowUp({ id, itemId, reason: " " });
     const content = await caller.readResourceContent({ id });
 
-    expect(content?.items[0]?.origin).toStrictEqual({ handedBackAt: new Date(0), repository, sessionId });
+    assert.exists(content);
+
+    expect(takeOne(content.items, 0).origin).toStrictEqual({ handedBackAt: new Date(0), repository, sessionId });
     await expect(caller.readFollowUps({ id, repository })).resolves.toStrictEqual([]);
     await expect(caller.handBackFollowUp({ id, itemId, reason: " " })).rejects.toThrowErrorMatchingInlineSnapshot(
       `[TRPCError: ${new NotFoundError("FollowUp", itemId).message}]`,
@@ -155,8 +161,10 @@ describe("todoListRouter", () => {
     await caller.toggleTodoCompleted({ id, itemId: item.id, timeZone });
     const content = await caller.readResourceContent({ id });
 
-    expect(content?.items[0]?.dueAt).toStrictEqual(new Date(Date.UTC(1970, 0, 2)));
-    expect(content?.items[0]?.completedAt).toBeUndefined();
+    assert.exists(content);
+
+    expect(takeOne(content.items, 0).dueAt).toStrictEqual(new Date(Date.UTC(1970, 0, 2)));
+    expect(takeOne(content.items, 0).completedAt).toBeUndefined();
   });
 
   // A follow-ups key holds the FollowUps scope alone, so the tick is refused as a tool it does not have
@@ -178,6 +186,8 @@ describe("todoListRouter", () => {
 
     const content = await caller.readResourceContent({ id });
 
-    expect(content?.items[0]?.dueAt).toStrictEqual(new Date(0));
+    assert.exists(content);
+
+    expect(takeOne(content.items, 0).dueAt).toStrictEqual(new Date(0));
   });
 });

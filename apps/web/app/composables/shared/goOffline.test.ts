@@ -6,9 +6,4 @@ export const goOffline = () => {
   window.dispatchEvent(new Event("offline"));
 };
 
-export const goOnline = () => {
-  vi.spyOn(navigator, "onLine", "get").mockReturnValue(true);
-  window.dispatchEvent(new Event("online"));
-};
-
-describe.todo("network");
+describe.todo("goOffline");

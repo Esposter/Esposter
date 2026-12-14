@@ -2,7 +2,7 @@
 import type { VueWrapper } from "@vue/test-utils";
 
 import { useReadData } from "#src/composables/useReadData";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { useAlertStore } from "#src/store/alert";
 import { noop } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";

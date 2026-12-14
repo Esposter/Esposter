@@ -1,5 +1,7 @@
 import { sleepScene } from "#src/services/shared/sleepScene";
-import { getTestGame, removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { getTestGame } from "#src/test/fixtures/getTestGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { describe, expect, test } from "vitest";
 
 describe(sleepScene, () => {

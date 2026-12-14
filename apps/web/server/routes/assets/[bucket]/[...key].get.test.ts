@@ -3,7 +3,7 @@ import type { RequestEvent } from "nuxt/server";
 
 import assetRoute from "#server/routes/assets/[bucket]/[...key].get";
 import { TEST_FILENAME } from "#server/routes/assets/[bucket]/constants.test";
-import { mockBuckets } from "#server/services/storage/getBucket.test";
+import { mockBuckets } from "#server/services/storage/mockBuckets.test";
 import { TEST_ORIGIN } from "#shared/services/pageBuilder/constants.test";
 import { createMockBuckets } from "@esposter/db-mock";
 import { StorageBucket } from "@esposter/db-schema";

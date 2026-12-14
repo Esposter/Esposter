@@ -4,12 +4,10 @@ import type { CreateInviteInput } from "#shared/models/db/room/CreateInviteInput
 import type { BlobDeletionQueueMessage } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import {
-  roomObjectCalls,
-  roomObjectFailures,
-  roomObjectReplies,
-} from "#server/composables/realtime/useRoomObject.test";
-import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
+import { roomObjectCalls } from "#server/composables/realtime/roomObjectCalls.test";
+import { roomObjectFailures } from "#server/composables/realtime/roomObjectFailures.test";
+import { roomObjectReplies } from "#server/composables/realtime/roomObjectReplies.test";
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
 import { banRoomMember } from "#server/services/message/moderation/banRoomMember";
 import { getRoomProfileImageBlobPrefix } from "#server/services/room/getRoomProfileImageBlobPrefix";
 import { getBucket } from "#server/services/storage/getBucket";
@@ -19,8 +17,8 @@ import { createMockCaller } from "#server/trpc/createMockCaller.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
+import { getUncoveredWrites } from "#server/trpc/getUncoveredWrites.test";
 import { createCallerFactory } from "#server/trpc/index";
-import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { bookmarkRouter } from "#server/trpc/routers/bookmark";
 import { createRoomMember } from "#server/trpc/routers/createRoomMember.test";
 import { inviteRouter } from "#server/trpc/routers/invite";

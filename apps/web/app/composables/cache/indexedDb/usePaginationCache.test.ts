@@ -5,7 +5,8 @@ import type { CursorPaginationSlice } from "#src/models/pagination/cursor/Cursor
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { flushCache } from "#src/composables/cache/indexedDb/flushCache.test";
-import { goOffline, goOnline } from "#src/composables/shared/network.test";
+import { goOffline } from "#src/composables/shared/goOffline.test";
+import { goOnline } from "#src/composables/shared/goOnline.test";
 import { MessageIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/MessageIndexedDbStoreConfiguration";
 import { resetIndexedDb } from "#src/services/cache/indexedDb/openIndexedDb";
 import { readIndexedDb } from "#src/services/cache/indexedDb/readIndexedDb";

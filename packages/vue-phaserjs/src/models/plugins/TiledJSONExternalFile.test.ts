@@ -1,6 +1,7 @@
 import { TiledJSONExternalFile } from "#src/models/plugins/TiledJSONExternalFile";
 import { TilesetFile } from "#src/models/plugins/TilesetFile";
-import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { afterEach, describe, expect, test } from "vitest";
 
 describe(TiledJSONExternalFile, () => {

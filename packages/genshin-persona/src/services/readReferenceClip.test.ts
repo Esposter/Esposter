@@ -39,7 +39,6 @@ describe(readReferenceClip, () => {
 
   afterEach(() => {
     rmSync(directory, { force: true, recursive: true });
-    vi.clearAllMocks();
   });
 
   test("a cached file that will not decode is fetched again", async () => {

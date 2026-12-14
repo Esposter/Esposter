@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import type { UserSettingsInMessage } from "@esposter/db-schema";
 
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserSettingsStore } from "#src/store/message/user/settings/index";
 import {

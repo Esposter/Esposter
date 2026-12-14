@@ -1,4 +1,6 @@
-export const computeUnaryNumberValue = (operator: string, argument: number): number | undefined => {
+import type { ESTree } from "@oxlint/plugins";
+
+export const computeUnaryNumberValue = (operator: ESTree.UnaryOperator, argument: number): number | undefined => {
   switch (operator) {
     case "-":
       return -argument;

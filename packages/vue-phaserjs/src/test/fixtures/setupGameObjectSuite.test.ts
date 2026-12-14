@@ -2,7 +2,8 @@ import type { ComponentMountingOptions, VueWrapper } from "@vue/test-utils";
 import type { Component } from "vue";
 
 import { InjectionKeyMap } from "#src/services/shared/InjectionKeyMap";
-import { getTestPinia, removeTestScene } from "#src/test/fixtures/headlessGame.test";
+import { getTestPinia } from "#src/test/fixtures/getTestPinia.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
 import { mountInHost } from "#src/test/mountInHost.test";
 import { afterEach, describe } from "vitest";
 

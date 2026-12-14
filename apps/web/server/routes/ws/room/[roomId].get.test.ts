@@ -1,6 +1,6 @@
 import type { db } from "#server/db/index";
 
-import { roomObjectCalls } from "#server/composables/realtime/useRoomObject.test";
+import { roomObjectCalls } from "#server/composables/realtime/roomObjectCalls.test";
 import { createSessionPayload } from "#server/routes/ws/createSessionPayload.test";
 import { createSocketEvent } from "#server/routes/ws/createSocketEvent.test";
 import roomSocket from "#server/routes/ws/room/[roomId].get";

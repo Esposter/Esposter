@@ -2,7 +2,7 @@
 import type { VueWrapper } from "@vue/test-utils";
 
 import { useUserSocket } from "#src/composables/realtime/useUserSocket";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

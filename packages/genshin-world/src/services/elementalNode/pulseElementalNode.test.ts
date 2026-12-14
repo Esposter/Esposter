@@ -6,7 +6,8 @@ import {
   ELEMENTAL_NODE_MAX_GAUGE,
   ELEMENTAL_NODE_PULSE_GAUGE,
 } from "#src/services/elementalNode/constants";
-import { createTestEnemy, enemyTables } from "#src/services/elementalNode/createTestEnemy.test";
+import { createTestEnemy } from "#src/services/elementalNode/createTestEnemy.test";
+import { enemyTables } from "#src/services/elementalNode/enemyTables.test";
 import { pulseElementalNode } from "#src/services/elementalNode/pulseElementalNode";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getEnemyResistance } from "#src/services/enemy/getEnemyResistance";

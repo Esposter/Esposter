@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { mountInHost } from "#shared/test/mountInHost.test";
 import UiStyleField from "#src/components/PageBuilder/StylePanel/Field.vue";
-import { readOptions } from "#src/components/Ui/driveFields.test";
+import { readOptions } from "#src/components/Ui/readOptions.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { STYLE_BORDER_WIDTH_UNITS } from "#src/services/pageBuilder/constants";

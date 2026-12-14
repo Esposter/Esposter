@@ -3,7 +3,8 @@ import type { VueWrapper } from "@vue/test-utils";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorTheme from "#src/components/Resource/Survey/Creator/Theme.vue";
-import { chooseFile, chooseOption } from "#src/components/Ui/driveFields.test";
+import { chooseFile } from "#src/components/Ui/chooseFile.test";
+import { chooseOption } from "#src/components/Ui/chooseOption.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { useSurveyFiles } from "#src/composables/survey/useSurveyFiles";
 import { UiStyles } from "#src/models/ui/UiStyle";

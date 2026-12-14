@@ -1,6 +1,7 @@
 import type { Context } from "#server/trpc/context";
 
-import { authMocks, insertMockSession } from "#server/auth.test";
+import { authMocks } from "#server/authMocks.test";
+import { insertMockSession } from "#server/insertMockSession.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createMockDb as baseCreateMockDb } from "@esposter/db-mock";
 import { usersInAuth } from "@esposter/db-schema";

@@ -11,7 +11,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/useDungeonsStore.test"));
 
 // Text animation drives Phaser's scene, and the dialog store only reaches it once a message is shown, which these tests
 // Never do

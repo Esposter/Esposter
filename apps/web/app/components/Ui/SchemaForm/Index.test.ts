@@ -2,7 +2,7 @@
 import { createResourceLinkSchema } from "#shared/services/resource/link/createResourceLinkSchema";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import { chooseOption } from "#src/components/Ui/driveFields.test";
+import { chooseOption } from "#src/components/Ui/chooseOption.test";
 import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";

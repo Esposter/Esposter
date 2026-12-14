@@ -2,7 +2,7 @@
 import type { SessionSummary } from "#server/models/session/SessionSummary";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import { clickDialogButton } from "#src/components/Ui/driveDialogs.test";
+import { clickDialogButton } from "#src/components/Ui/clickDialogButton.test";
 import UserSessionsCard from "#src/components/User/SessionsCard/Index.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
@@ -13,6 +13,7 @@ import { describe, expect, test, vi } from "vitest";
 
 const mountCard = () =>
   mountSuspendedInHost(UserSessionsCard, { props: { section: UserSettingsPageSection.Sessions } });
+
 // The card draws its revoke dialog among its own children, so the dialog's answer is found there by its label
 describe("userSessionsCard", () => {
   const { trpcMsw } = setupMswTrpc();

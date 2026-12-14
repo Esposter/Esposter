@@ -9,16 +9,15 @@ import { describe, expect, test } from "vitest";
 
 describe(completeSurvey, () => {
   const now = new Date(0);
+  const page = createSurveyPage([
+    { props: { id: "a", name: "a" }, type: SurveyNodeType.Text },
+    { props: { id: "b", name: "b", visibleIf: "{a} = 'yes'" }, type: SurveyNodeType.Text },
+  ]);
 
   test("a hidden question's earlier answer is dropped on completion", () => {
     expect.hasAssertions();
 
-    const document = createSurveyRunnerDocument([
-      createSurveyPage([
-        { props: { id: "a", name: "a" }, type: SurveyNodeType.Text },
-        { props: { id: "b", name: "b", visibleIf: "{a} = 'yes'" }, type: SurveyNodeType.Text },
-      ]),
-    ]);
+    const document = createSurveyRunnerDocument([page]);
     const answered = setSurveyAnswer(setSurveyAnswer(createSurveyRunnerState(document, {}, 0), "a", "yes"), "b", "b");
 
     const completion = completeSurvey(document, setSurveyAnswer(answered, "a", "no"), now);
@@ -112,15 +111,7 @@ describe(completeSurvey, () => {
   test("a calculated value reads only the answers the result keeps", () => {
     expect.hasAssertions();
 
-    const document = createSurveyRunnerDocument(
-      [
-        createSurveyPage([
-          { props: { id: "a", name: "a" }, type: SurveyNodeType.Text },
-          { props: { id: "b", name: "b", visibleIf: "{a} = 'yes'" }, type: SurveyNodeType.Text },
-        ]),
-      ],
-      [{ expression: "{b}", includeIntoResult: true, name: "c" }],
-    );
+    const document = createSurveyRunnerDocument([page], [{ expression: "{b}", includeIntoResult: true, name: "c" }]);
     const answered = setSurveyAnswer(setSurveyAnswer(createSurveyRunnerState(document, {}, 0), "b", "b"), "a", "no");
 
     expect(completeSurvey(document, answered, now).answers).toStrictEqual({ a: "no" });

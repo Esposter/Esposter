@@ -1,8 +1,8 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { LINGER_SECONDS } from "#src/services/kit/constants";
 import { createKitBody } from "#src/services/kit/createKitBody";
+import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitSummon } from "#src/services/kit/effects/createKitSummon";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test } from "vitest";
@@ -15,15 +15,7 @@ describe(createKitSummon, () => {
 
     const summon = createKitSummon(
       createKitBody({ x: 0, z: 0 }),
-      {
-        ascension: 0,
-        attributes: computeCharacterAttributes([]),
-        characterId: TRAVELER_CHARACTER_ID,
-        constellationCount: 0,
-        elementalResonances: [],
-        kit: TRAVELER_KIT,
-        level: 90,
-      },
+      createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: 90 }),
       [],
     );
 

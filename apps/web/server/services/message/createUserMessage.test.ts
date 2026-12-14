@@ -1,7 +1,7 @@
 import type { AuthSession } from "#server/models/auth/AuthSession";
 import type { Context } from "#server/trpc/context";
 
-import { roomObjectReplies } from "#server/composables/realtime/useRoomObject.test";
+import { roomObjectReplies } from "#server/composables/realtime/roomObjectReplies.test";
 import { createRoomMessage } from "#server/services/message/createRoomMessage.test";
 import { createUserMessage } from "#server/services/message/createUserMessage";
 import { readThreadFollows } from "#server/services/message/thread/readThreadFollows";

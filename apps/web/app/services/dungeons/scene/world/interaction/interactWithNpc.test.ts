@@ -21,7 +21,7 @@ import { ok } from "neverthrow";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/useDungeonsStore.test"));
 
 // The typing of a message into the dialog is Phaser's, so the message is taken as typed the moment it is shown
 vi.mock("#src/services/dungeons/dialog/animateDialogMessage", () => ({

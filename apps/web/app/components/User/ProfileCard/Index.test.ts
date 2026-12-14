@@ -1,7 +1,8 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UserProfileCard from "#src/components/User/ProfileCard/Index.vue";
-import { updateUser, useSession } from "#src/services/auth/authClient.test";
+import { updateUser } from "#src/services/auth/updateUser.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";

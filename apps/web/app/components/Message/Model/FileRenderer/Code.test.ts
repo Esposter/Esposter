@@ -2,7 +2,8 @@
 import type { Extension } from "@codemirror/state";
 
 import { MimeType } from "#shared/models/file/MimeType";
-import { mountSuspendedInHost, mountWithParentProp } from "#shared/test/mountSuspendedInHost.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
+import { mountWithParentProp } from "#shared/test/mountWithParentProp.test";
 import MessageModelFileRendererCode from "#src/components/Message/Model/FileRenderer/Code.vue";
 import { getLanguageExtension } from "#src/services/codemirror/getLanguageExtension";
 import { PREVIEW_MAX_HEIGHT } from "#src/services/message/file/constants";

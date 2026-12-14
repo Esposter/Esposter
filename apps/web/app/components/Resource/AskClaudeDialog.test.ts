@@ -2,7 +2,7 @@
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceAskClaudeDialog from "#src/components/Resource/AskClaudeDialog.vue";
-import { apiKeyList } from "#src/services/auth/authClient.test";
+import { apiKeyList } from "#src/services/auth/apiKeyList.test";
 import { getAssistantPrompt } from "#src/services/resource/getAssistantPrompt";
 import { McpScope } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";

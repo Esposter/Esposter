@@ -4,9 +4,9 @@ import type { TextElement } from "#src/models/TextElement";
 
 import { PositionedElementType } from "#src/models/PositionedElementType";
 import { TextSize } from "#src/models/TextSize";
+import { applyPositionedEdit } from "#src/services/applyPositionedEdit.test";
 import { getTextWidth } from "#src/services/export/getTextWidth";
 import { POSITIONED_ARROW, POSITIONED_RECTANGLE } from "#src/services/positionedConstants.test";
-import { applyPositionedEdit } from "#src/services/positionedEdit.test";
 import { updatePositionedElementText } from "#src/services/updatePositionedElementText";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";

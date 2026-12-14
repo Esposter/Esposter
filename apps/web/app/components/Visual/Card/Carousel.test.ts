@@ -8,10 +8,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The cycle's timer runs on the worker timers, which the test environment has no Web Worker for: the stand-in runs it
 // On the fake timers this suite advances
-vi.mock(
-  import("#src/services/shared/getWorkerTimers"),
-  () => import("#src/services/shared/getWorkerTimersStandIn.test"),
-);
+vi.mock(import("#src/services/shared/getWorkerTimers"), async () => ({
+  getWorkerTimers: (await import("#src/services/shared/getWorkerTimersStandIn.test")).getWorkerTimersStandIn,
+}));
 
 describe("visualCardCarousel", () => {
   const DURATION_MS = 1000;

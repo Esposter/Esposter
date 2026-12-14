@@ -5,7 +5,7 @@ import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySetti
 import { TOPICS_HEADER } from "#shared/services/realtime/constants";
 import { formatTopicsHeaderValue } from "#shared/services/realtime/formatTopicsHeaderValue";
 import { useReadSurveyResponses } from "#src/composables/resource/survey/useReadSurveyResponses";
-import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
+import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/getLastOpenRealtimeSocketCall.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { getTopic, SurveyResponseMode, TopicKind } from "@esposter/db-schema";

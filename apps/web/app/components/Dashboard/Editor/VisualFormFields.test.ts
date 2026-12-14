@@ -3,7 +3,7 @@ import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardEditorVisualFormFields from "#src/components/Dashboard/Editor/VisualFormFields.vue";
-import { setFieldValue } from "#src/components/Ui/driveFields.test";
+import { setFieldValue } from "#src/components/Ui/setFieldValue.test";
 import { describe, expect, test } from "vitest";
 
 describe("dashboardEditorVisualFormFields", () => {

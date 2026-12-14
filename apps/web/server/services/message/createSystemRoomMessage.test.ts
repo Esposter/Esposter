@@ -1,4 +1,5 @@
-import { roomObjectCalls, roomObjectFailures } from "#server/composables/realtime/useRoomObject.test";
+import { roomObjectCalls } from "#server/composables/realtime/roomObjectCalls.test";
+import { roomObjectFailures } from "#server/composables/realtime/roomObjectFailures.test";
 import { createSystemRoomMessage } from "#server/services/message/createSystemRoomMessage";
 import { MessageType } from "@esposter/db-schema";
 import { noop } from "@esposter/shared";

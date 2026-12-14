@@ -2,7 +2,7 @@
 import type { VueWrapper } from "@vue/test-utils";
 
 import { createId } from "#shared/util/math/random/createId";
-import { goOnline } from "#src/composables/shared/network.test";
+import { goOnline } from "#src/composables/shared/goOnline.test";
 import { createMeeting } from "#src/services/message/room/realtime/createMeeting.test";
 import { createParticipant } from "#src/services/message/room/realtime/createParticipant.test";
 import { spyOnMeetingInit } from "#src/services/message/room/realtime/spyOnMeetingInit.test";

@@ -1,10 +1,11 @@
 // @vitest-environment nuxt
 import { SocialProvider } from "#shared/models/auth/SocialProvider";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import { clickDialogButton } from "#src/components/Ui/driveDialogs.test";
+import { clickDialogButton } from "#src/components/Ui/clickDialogButton.test";
 import UserLinkedAccountsCard from "#src/components/User/LinkedAccountsCard/Index.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
-import { listAccounts, unlinkAccount } from "#src/services/auth/authClient.test";
+import { listAccounts } from "#src/services/auth/listAccounts.test";
+import { unlinkAccount } from "#src/services/auth/unlinkAccount.test";
 import { toTitleCase } from "#src/util/text/toTitleCase";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -19,6 +20,7 @@ const getRow = (component: Awaited<ReturnType<typeof mountCard>>, provider: Soci
   assert.exists(row);
   return row;
 };
+
 // The unlink dialog is answered by the button of its footer that says Unlink
 describe("userLinkedAccountsCard", () => {
   const accountId = v7();

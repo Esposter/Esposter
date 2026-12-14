@@ -1,24 +1,11 @@
-import type { HomeProgress } from "#src/models/home/HomeProgress";
-
+import { createHomeProgress } from "#src/services/home/createHomeProgress.test";
 import { dismissHomeCompanion } from "#src/services/home/dismissHomeCompanion";
 import { describe, expect, test } from "vitest";
 
 describe(dismissHomeCompanion, () => {
-  const EPOCH = Temporal.Instant.fromEpochMilliseconds(0);
   const CHARACTER_ID = 10_000_001;
   const OTHER_CHARACTER_ID = 10_000_002;
-  const progress: HomeProgress = {
-    claimedRewardIds: [],
-    companionIds: [CHARACTER_ID, OTHER_CHARACTER_ID],
-    learnedBlueprintIds: [],
-    madeBlueprintIds: [],
-    orders: [],
-    realmBounty: 0,
-    realmBountyAccruedAt: EPOCH,
-    realmCurrency: 0,
-    realmCurrencyAccruedAt: EPOCH,
-    trustExp: 0,
-  };
+  const progress = createHomeProgress({ companionIds: [CHARACTER_ID, OTHER_CHARACTER_ID] });
 
   test("a dismissed companion leaves the realm", () => {
     expect.hasAssertions();

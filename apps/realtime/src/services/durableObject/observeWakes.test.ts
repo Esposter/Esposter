@@ -1,8 +1,9 @@
 import type { ColumnTopic } from "@esposter/db-schema";
 
-import { RealtimeObject } from "#src/durableObjects/RealtimeObject";
+import { getRpcMethods } from "#src/services/durableObject/getRpcMethods.test";
+import { wakeFailures } from "#src/services/durableObject/wakeFailures.test";
 import { getWokenTopics } from "@esposter/db-mock";
-import { describe, expect } from "vitest";
+import { describe } from "vitest";
 
 // The contract an observed object answers: each method answers a promise of its result, as the object's RPC stub does.
 // The entry is the check's own channel, so it keeps the type the object gives it
@@ -30,33 +31,6 @@ interface ObservedRead {
   member: string;
   readSet: ColumnTopic[];
 }
-
-// The failures found since a test last took them, each naming the read a write changed and the write that changed it
-const wakeFailures: string[] = [];
-export const takeWakeFailures = (): string[] => {
-  const failures = [...wakeFailures];
-  wakeFailures.length = 0;
-  return failures;
-};
-
-// Asserts after a test that every answer a write changed was woken by a topic that write published
-export const verifyWakes = (): void => {
-  expect(takeWakeFailures()).toStrictEqual([]);
-};
-
-// The methods an object's class adds to the base it extends, so each is one of its RPC methods. The base's own methods
-// Are left out, as is the entry the check goes through
-const getRpcMethods = (object: object): string[] => {
-  const names = new Set<string>();
-  for (
-    let prototype: null | object = Object.getPrototypeOf(object) as null | object;
-    prototype !== null && prototype !== Object.prototype && prototype !== RealtimeObject.prototype;
-    prototype = Object.getPrototypeOf(prototype) as null | object
-  )
-    for (const name of Object.getOwnPropertyNames(prototype))
-      if (name !== "constructor" && name !== "invoke") names.add(name);
-  return [...names];
-};
 
 // Observes an object's RPC methods: each call runs through its entry, and a call whose write set is non-empty is
 // A write. After A write, every read answered before it that recorded a read set is asked again, and an answer that
@@ -101,4 +75,4 @@ export const observeWakes = <T extends object>(object: T): ObservedContract<T> =
 };
 
 // Describes nothing: the check is imported by the object suites, which run its self-test beside it
-describe.todo("wakeCheck");
+describe.todo("observeWakes");

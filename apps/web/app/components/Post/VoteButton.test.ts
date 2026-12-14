@@ -3,7 +3,7 @@ import type { LikeInPost } from "@esposter/db-schema";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PostVoteButton from "#src/components/Post/VoteButton.vue";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createPost } from "#src/services/post/createPost.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { waitForSynchronizedFunctions } from "@esposter/shared";

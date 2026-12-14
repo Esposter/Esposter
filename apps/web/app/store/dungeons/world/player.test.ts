@@ -10,7 +10,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/useDungeonsStore.test"));
 
 describe(useWorldPlayerStore, () => {
   // The player component is not mounted here, so a handler stands in for it and records the command it is sent

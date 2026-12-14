@@ -235,7 +235,7 @@ describe(useWorldCombatStore, () => {
     kitContext.enemyMap.set("", enemy);
     kitContext.primaryTarget = enemy;
     kitContext.kitEffectState.fieldCharacterId = TRAVELER_CHARACTER_ID;
-    kitContext.kitEffectState.fieldPosition = { x: 1, z: 2 };
+    kitContext.kitEffectState.fieldPosition = { x: 0, z: 0 };
     buffKitMember(kitContext.kitEffectState, TRAVELER_CHARACTER_ID, {
       amount: 1,
       attribute: Attribute.Health,

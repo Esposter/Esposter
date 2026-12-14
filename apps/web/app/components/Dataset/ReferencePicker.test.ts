@@ -3,8 +3,8 @@ import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType"
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DatasetReferencePicker from "#src/components/Dataset/ReferencePicker.vue";
-import { chooseOption } from "#src/components/Ui/driveFields.test";
-import { useSession } from "#src/services/auth/authClient.test";
+import { chooseOption } from "#src/components/Ui/chooseOption.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { DOMWrapper, flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";

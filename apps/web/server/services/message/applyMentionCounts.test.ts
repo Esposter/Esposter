@@ -1,5 +1,5 @@
+import { roomObject } from "#server/composables/realtime/roomObject.test";
 import { useRoomObject } from "#server/composables/realtime/useRoomObject";
-import { roomObject } from "#server/composables/realtime/useRoomObject.test";
 import { applyMentionCounts } from "#server/services/message/applyMentionCounts";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";

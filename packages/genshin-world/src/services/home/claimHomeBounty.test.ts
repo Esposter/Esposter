@@ -1,10 +1,10 @@
 import type { Character } from "#src/models/character/Character";
 import type { FriendshipLevels } from "#src/models/friendship/FriendshipLevels";
-import type { HomeProgress } from "#src/models/home/HomeProgress";
 
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { claimHomeBounty } from "#src/services/home/claimHomeBounty";
 import { HOME_RATE_PERIOD_SECONDS } from "#src/services/home/constants";
+import { createHomeProgress } from "#src/services/home/createHomeProgress.test";
 import { describe, expect, test } from "vitest";
 
 describe(claimHomeBounty, () => {
@@ -35,18 +35,7 @@ describe(claimHomeBounty, () => {
     },
     weapon: { ascension: 0, experience: 0, id: 1, level: 1, refinement: 1 },
   };
-  const progress: HomeProgress = {
-    claimedRewardIds: [],
-    companionIds: [FIRST_CHARACTER_ID, SECOND_CHARACTER_ID],
-    learnedBlueprintIds: [],
-    madeBlueprintIds: [],
-    orders: [],
-    realmBounty: 0,
-    realmBountyAccruedAt: EPOCH,
-    realmCurrency: 0,
-    realmCurrencyAccruedAt: EPOCH,
-    trustExp: 0,
-  };
+  const progress = createHomeProgress({ companionIds: [FIRST_CHARACTER_ID, SECOND_CHARACTER_ID] });
   const options = {
     comfort: COMFORT,
     comfortLevels: [{ bountyRate: RATE, coinRate: 0, comfort: COMFORT, level: 1 }],

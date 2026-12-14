@@ -1,15 +1,16 @@
 // @vitest-environment nuxt
 import type { ClientMessage } from "#src/models/message/ClientMessage";
 import type { ComposerTarget } from "#src/models/message/ComposerTarget";
-import type { MockSessionValue } from "#src/services/auth/authClient.test";
+import type { MockSessionValue } from "#src/services/auth/signInAs.test";
 import type { Page } from "@esposter/db-schema";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { MimeType } from "#shared/models/file/MimeType";
 import { createPendingQuery } from "#src/composables/data/pagination/createPendingQuery.test";
-import { goOnline } from "#src/composables/shared/network.test";
+import { goOnline } from "#src/composables/shared/goOnline.test";
 import { MessageHook } from "#src/models/message/MessageHook";
-import { signInAs, useSession } from "#src/services/auth/authClient.test";
+import { signInAs } from "#src/services/auth/signInAs.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { SPOILER_FILENAME_PREFIX } from "#src/services/message/file/constants";
 import { createMessage as createRoomMessage } from "#src/services/message/message/createMessage.test";

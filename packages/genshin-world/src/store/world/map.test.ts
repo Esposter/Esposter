@@ -125,6 +125,7 @@ describe(useWorldMapStore, () => {
     pointId: TRANS_POINT_ID,
     primogems: TRANS_POINT_PRIMOGEMS,
   };
+  const transPointWallet = { ...EMPTY_WALLET, [Currency.Primogem]: TRANS_POINT_PRIMOGEMS };
   // A statue standing within the pointer's reach of the origin, where the character is
   const statue: StatueLandmark = {
     areaId: AREA_ID,
@@ -209,6 +210,7 @@ describe(useWorldMapStore, () => {
     ],
   };
   const catalogue = { regions: [{ areas: [], id: REGION_ID, name: "a" }] };
+  const worldOverrides = { catalogue, gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch };
   // The character stands at the origin, where a revived team is jumped to the nearest unlocked waypoint from
   const CHARACTER_BODY = { position: { x: 0, z: 0 } };
   // The composable under test, given the landmarks already unlocked, with the Reputation and the wallet it pays into
@@ -219,10 +221,10 @@ describe(useWorldMapStore, () => {
   ) => {
     const placedDoings = shallowRef<PlacedDoing[]>([]);
     const recordedDoingIds = shallowRef<ReadonlySet<string>>(new Set<string>());
-    const worldSessionStore = startTestWorldSession(
-      { catalogue, gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch },
-      { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
-    );
+    const worldSessionStore = startTestWorldSession(worldOverrides, {
+      inventory: { ...EMPTY_INVENTORY },
+      wallet: EMPTY_WALLET,
+    });
     const { events } = worldSessionStore;
     const { wallet } = storeToRefs(worldSessionStore);
     const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -600,7 +602,7 @@ describe(useWorldMapStore, () => {
     activateLandmark(waypoint.id);
     await flushReads();
 
-    expect(wallet.value).toStrictEqual({ ...EMPTY_WALLET, [Currency.Primogem]: TRANS_POINT_PRIMOGEMS });
+    expect(wallet.value).toStrictEqual(transPointWallet);
     expect(gainWorldAdventureExp).toHaveBeenCalledExactlyOnceWith(TRANS_POINT_ADVENTURE_EXP);
   });
 
@@ -632,7 +634,7 @@ describe(useWorldMapStore, () => {
     activateLandmark(LandmarkIdStatuePointId.WindriseStatueOfTheSeven);
     await flushReads();
 
-    expect(wallet.value).toStrictEqual({ ...EMPTY_WALLET, [Currency.Primogem]: TRANS_POINT_PRIMOGEMS });
+    expect(wallet.value).toStrictEqual(transPointWallet);
     expect(gainWorldAdventureExp).toHaveBeenCalledExactlyOnceWith(TRANS_POINT_ADVENTURE_EXP);
   });
 
@@ -682,10 +684,10 @@ describe(useWorldMapStore, () => {
     // The second start has read every region
     const staleRegionRead = Promise.withResolvers<RegionLandmarks>();
     vi.mocked(readRegionLandmarks).mockReturnValueOnce(staleRegionRead.promise);
-    const worldSessionStore = startTestWorldSession(
-      { catalogue, gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch },
-      { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET },
-    );
+    const worldSessionStore = startTestWorldSession(worldOverrides, {
+      inventory: { ...EMPTY_INVENTORY },
+      wallet: EMPTY_WALLET,
+    });
     const worldMapStore = useWorldMapStore();
     worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
     worldSessionStore.stop();
@@ -743,7 +745,7 @@ describe(useWorldMapStore, () => {
     await flushReads();
 
     expect(unlockedLandmarkIds.value).toStrictEqual(new Set([waypoint.id]));
-    expect(wallet.value).toStrictEqual({ ...EMPTY_WALLET, [Currency.Primogem]: TRANS_POINT_PRIMOGEMS });
+    expect(wallet.value).toStrictEqual(transPointWallet);
     expect(gainWorldAdventureExp).toHaveBeenCalledExactlyOnceWith(TRANS_POINT_ADVENTURE_EXP);
     expect(questEvents).toStrictEqual([
       { kind: QuestObjectiveKind.Interact, targetId: waypoint.id },

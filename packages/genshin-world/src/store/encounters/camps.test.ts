@@ -12,7 +12,7 @@ describe(useWorldCampsStore, () => {
     const { start } = worldCampsStore;
     const { clearedCamps } = storeToRefs(worldCampsStore);
     start([]);
-    const camp = { id: "id", position: { x: 1, z: 2 } };
+    const camp = { id: "id", position: { x: 0, z: 0 } };
 
     events.emit("clearCamp", camp);
     events.emit("clearCamp", camp);

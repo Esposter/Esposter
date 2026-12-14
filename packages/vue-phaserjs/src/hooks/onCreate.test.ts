@@ -1,7 +1,8 @@
 import type { SceneWithPlugins } from "#src/models/scene/SceneWithPlugins";
 
 import { onCreate } from "#src/hooks/onCreate";
-import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { describe, expect, test, vi } from "vitest";
 
 describe(onCreate, () => {

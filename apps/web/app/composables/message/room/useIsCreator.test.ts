@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { useIsCreator } from "#src/composables/message/room/useIsCreator";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { MessageType } from "@esposter/db-schema";
 import { v7 } from "uuid";

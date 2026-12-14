@@ -3,7 +3,7 @@ import { MimeType } from "#shared/models/file/MimeType";
 import { TEST_ID, TEST_OTHER_ID, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderMediaField from "#src/components/PageBuilder/MediaField.vue";
-import { chooseFile } from "#src/components/Ui/driveFields.test";
+import { chooseFile } from "#src/components/Ui/chooseFile.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { MimeCategory, ResourceType } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";

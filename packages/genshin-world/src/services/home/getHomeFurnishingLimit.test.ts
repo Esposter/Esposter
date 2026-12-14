@@ -53,9 +53,9 @@ describe(getHomeFurnishingLimit, () => {
     expect.hasAssertions();
 
     const areaPlacements = Array.from({ length: HOME_INTERIOR_FURNISHING_LIMIT + 1 }, () => placement(CHAIR_ITEM_ID));
-    const load = [placement(CHAIR_ITEM_ID)];
+    const singlePlacement = [placement(CHAIR_ITEM_ID)];
 
     expect(getHomeFurnishingLimit(areaPlacements, interiorArea, itemIdFurnishingMap)).toBe(HomeFurnishingLimit.Count);
-    expect(getHomeFurnishingLimit(load, interiorArea, itemIdFurnishingMap)).toBeUndefined();
+    expect(getHomeFurnishingLimit(singlePlacement, interiorArea, itemIdFurnishingMap)).toBeUndefined();
   });
 });

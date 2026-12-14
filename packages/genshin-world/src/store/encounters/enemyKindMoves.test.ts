@@ -2,7 +2,7 @@ import type { BossMove } from "#src/models/bosses/BossMove";
 
 import { EnemyKindMovesLoaderMap } from "#src/generated/enemyKindMovesLoaderMap/EnemyKindMovesLoaderMap";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
-import { useWorldEnemyKindMovesStore } from "#src/store/encounters/enemyKindMoves";
+import { ENEMY_KIND_MOVES_ATTEMPTS, useWorldEnemyKindMovesStore } from "#src/store/encounters/enemyKindMoves";
 import { createPinia, setActivePinia } from "pinia";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { watch } from "vue";
@@ -80,10 +80,10 @@ describe(useWorldEnemyKindMovesStore, () => {
     await attempt();
     await attempt();
 
-    // Its camps keep waiting, and the third failure is final, so no fourth request is made
-    expect(worldEnemyKindMovesStore.enemyKindMovesFailureMap[KIND]).toBe(3);
+    // Its camps keep waiting, and the last failure is final, so no further request is made
+    expect(worldEnemyKindMovesStore.enemyKindMovesFailureMap[KIND]).toBe(ENEMY_KIND_MOVES_ATTEMPTS);
     expect(worldEnemyKindMovesStore.loadEnemyKindMoves([KIND])).toBe(true);
-    expect(loadMoves).toHaveBeenCalledTimes(3);
+    expect(loadMoves).toHaveBeenCalledTimes(ENEMY_KIND_MOVES_ATTEMPTS);
     expect(worldEnemyKindMovesStore.enemyKindMovesMap[KIND]).toBeUndefined();
   });
 });

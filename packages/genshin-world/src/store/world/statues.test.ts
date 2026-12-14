@@ -30,6 +30,14 @@ vi.mock(import("#src/services/statue/readOculusPlaces"), () => ({ readOculusPlac
 vi.mock(import("#src/services/statue/readStatueLevels"));
 vi.mock(import("#src/services/transPoint/readOpenWorldTransPointRewards"));
 
+// The player activating a statue's landmark, which the statue's unlock answers
+const activateStatue = (id: string) => ({
+  id,
+  kind: InteractionKind.Activate,
+  name: "",
+  position: { x: 0, y: 0, z: 0 },
+});
+
 describe(useWorldStatuesStore, () => {
   const FAR_X = -100;
   const start = async (characterPosition = { x: FAR_X, z: 0 }) => {
@@ -115,12 +123,7 @@ describe(useWorldStatuesStore, () => {
     const statueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
     assert.exists(statueLandmarkId);
 
-    dispatchInteraction({
-      id: statueLandmarkId,
-      kind: InteractionKind.Activate,
-      name: "",
-      position: { x: 0, y: 0, z: 0 },
-    });
+    dispatchInteraction(activateStatue(statueLandmarkId));
     await flushReads();
 
     expect(worldMapStore.unlockedLandmarkIds.has(statueLandmarkId)).toBe(false);
@@ -151,12 +154,7 @@ describe(useWorldStatuesStore, () => {
     const statueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
     assert.exists(statueLandmarkId);
 
-    dispatchInteraction({
-      id: statueLandmarkId,
-      kind: InteractionKind.Activate,
-      name: "",
-      position: { x: 0, y: 0, z: 0 },
-    });
+    dispatchInteraction(activateStatue(statueLandmarkId));
     await flushReads();
     worldSessionStore.stop();
     rewardsRead.resolve([]);

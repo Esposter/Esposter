@@ -1,4 +1,4 @@
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { v7 } from "uuid";
 import { describe } from "vitest";
 

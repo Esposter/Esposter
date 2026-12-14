@@ -1,7 +1,7 @@
 import type { useUserObject } from "#server/composables/realtime/useUserObject";
 import type { Database, UserObjectRpc } from "@esposter/db-schema";
 
-import { roomObjectReplies } from "#server/composables/realtime/useRoomObject.test";
+import { roomObjectReplies } from "#server/composables/realtime/roomObjectReplies.test";
 import { createRoomMessage } from "#server/services/message/createRoomMessage.test";
 import { readMySentMessages } from "#server/services/message/readMySentMessages";
 import { setupMockDb } from "@esposter/db-mock/vitest";

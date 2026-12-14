@@ -3,8 +3,8 @@ import type { Entry } from "#src/models/shared/overlay/Entry";
 
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
+import { getUncoveredWrites } from "#server/trpc/getUncoveredWrites.test";
 import { createCallerFactory } from "#server/trpc/index";
-import { getUncoveredWrites } from "#server/trpc/optimisticWriteCrossCheck.test";
 import { blockRouter } from "#server/trpc/routers/block";
 import { createFriendship } from "#server/trpc/routers/createFriendship.test";
 import { blockTable, friendRequestTable, friendTable, pairTables } from "#src/services/message/user/pair/constants";

@@ -1,6 +1,6 @@
 import type { db } from "#server/db/index";
 
-import { callObjectCalls } from "#server/composables/realtime/useCallObject.test";
+import { callObjectCalls } from "#server/composables/realtime/callObjectCalls.test";
 import callSocket from "#server/routes/ws/call/[callSessionId].get";
 import { createSessionPayload } from "#server/routes/ws/createSessionPayload.test";
 import { createSocketEvent } from "#server/routes/ws/createSocketEvent.test";

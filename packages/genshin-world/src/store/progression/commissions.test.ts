@@ -9,6 +9,7 @@ import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKin
 import { CommissionKind } from "#src/models/commission/CommissionKind";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import {
   ADVENTURE_ENCOUNTERS_UNLOCK_RANK,
   ENCOUNTER_POINT_STORAGE,
@@ -68,7 +69,7 @@ describe(useWorldCommissionsStore, () => {
       newGroupIds: [],
       oldGroupIds: [],
       poolId: 3001,
-      preferredRegion: "liyue",
+      preferredRegion: RegionId.Liyue,
       questId: "",
       rewardTier: 2,
     })),

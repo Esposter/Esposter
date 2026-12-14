@@ -3,7 +3,7 @@ import type { CreateDirectMessageParticipantsInput } from "#shared/models/db/roo
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageContentHeaderCreateDirectMessageParticipantDialog from "#src/components/Message/Content/Header/CreateDirectMessageParticipantDialog.vue";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createFriend } from "#src/services/message/user/createFriend.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";

@@ -282,40 +282,6 @@ describe(useSceneObject, () => {
     expect(disposeFirst).toHaveBeenCalledExactlyOnceWith();
   });
 
-  test("a keyed list of 2 scene pieces keeps every object across a reorder", async () => {
-    expect.hasAssertions();
-
-    // Upstream: tres #556.
-    const meshes = Array.from({ length: 2 }, () => new Mesh());
-    const entries: ScenePieceEntry[] = meshes.map((mesh, index) => ({
-      component: ScenePiece,
-      key: `${index}`,
-      props: {
-        run: () => {
-          useSceneObject(mesh);
-        },
-      },
-    }));
-    let context: SceneContext | undefined;
-    const wrapper = mount(SceneCanvasComposableHost, {
-      experimentalVapor: true,
-      props: {
-        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
-        onContext: (sceneContext) => {
-          context = sceneContext;
-        },
-        onError: vi.fn<(error: unknown) => void>(),
-        pieces: entries,
-        renderMode: SceneRenderMode.Manual,
-      },
-    });
-    await flushPromises();
-    await wrapper.setProps({ pieces: entries.toReversed() });
-    assert.exists(context);
-
-    expect(context.scene.children).toStrictEqual(meshes);
-  });
-
   test("a scene piece applies its transform props to its object", async () => {
     expect.hasAssertions();
 

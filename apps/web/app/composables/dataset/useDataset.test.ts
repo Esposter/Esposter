@@ -4,7 +4,7 @@ import type { Dataset } from "#shared/models/dataset/Dataset";
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
 import { TOPICS_HEADER } from "#shared/services/realtime/constants";
 import { formatTopicsHeaderValue } from "#shared/services/realtime/formatTopicsHeaderValue";
-import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
+import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/getLastOpenRealtimeSocketCall.test";
 import { getMissingResourceMessage } from "#src/services/resource/getMissingResourceMessage";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useConnectionStore } from "#src/store/realtime/connection";

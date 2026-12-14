@@ -3,9 +3,9 @@ import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { roomObject } from "#server/composables/realtime/useRoomObject.test";
+import { roomObject } from "#server/composables/realtime/roomObject.test";
+import { userObject } from "#server/composables/realtime/userObject.test";
 import { useUserObject } from "#server/composables/realtime/useUserObject";
-import { userObject } from "#server/composables/realtime/useUserObject.test";
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";

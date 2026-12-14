@@ -2,7 +2,7 @@ import type { Component } from "vue";
 
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { describe } from "vitest";
-import { defineComponent, h, ref, useAttrs } from "vue";
+import { defineComponent, h, useAttrs } from "vue";
 
 // A component mounted by `mountSuspended` under a virtual-DOM host, so a suite works whether the component compiles as
 // Virtual DOM or as Vapor. The released test utilities read a mounted root's setup state and walk its subtree, which a
@@ -28,20 +28,6 @@ export const mountSuspendedInHost = <TComponent extends object>(
     },
   });
   return mountSuspended<TComponent>(host as TComponent, options);
-};
-
-// A parent owns the prop, so a change to the ref reaches the component as its re-render. The ref is returned
-export const mountWithParentProp = async (
-  component: Component,
-  props: Record<string, unknown>,
-  name: string,
-  initial: string,
-) => {
-  const owned = ref(initial);
-  await mountSuspendedInHost(defineComponent({ render: () => h(component, { ...props, [name]: owned.value }) }), {
-    attachTo: document.body,
-  });
-  return owned;
 };
 
 describe.todo("mountSuspendedInHost");

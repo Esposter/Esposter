@@ -1,7 +1,6 @@
-import type { HomeProgress } from "#src/models/home/HomeProgress";
-
 import { claimHomeCurrency } from "#src/services/home/claimHomeCurrency";
 import { HOME_RATE_PERIOD_SECONDS } from "#src/services/home/constants";
+import { createHomeProgress } from "#src/services/home/createHomeProgress.test";
 import { describe, expect, test } from "vitest";
 
 describe(claimHomeCurrency, () => {
@@ -10,18 +9,7 @@ describe(claimHomeCurrency, () => {
   const COIN_RATE = 4;
   const LIMIT = 10;
   const COMFORT = 0;
-  const progress: HomeProgress = {
-    claimedRewardIds: [],
-    companionIds: [],
-    learnedBlueprintIds: [],
-    madeBlueprintIds: [],
-    orders: [],
-    realmBounty: 0,
-    realmBountyAccruedAt: EPOCH,
-    realmCurrency: 0,
-    realmCurrencyAccruedAt: EPOCH,
-    trustExp: 0,
-  };
+  const progress = createHomeProgress();
   const options = {
     comfort: COMFORT,
     comfortLevels: [{ bountyRate: BOUNTY_RATE, coinRate: COIN_RATE, comfort: COMFORT, level: 1 }],

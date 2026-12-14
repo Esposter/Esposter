@@ -6,6 +6,7 @@ import type { JsonPatchOperation } from "@esposter/shared";
 import { ArrowheadKind } from "#src/models/ArrowheadKind";
 import { PositionedElementType } from "#src/models/PositionedElementType";
 import { StrokeWidth } from "#src/models/StrokeWidth";
+import { applyPositionedEdit } from "#src/services/applyPositionedEdit.test";
 import { movePositionedElement } from "#src/services/movePositionedElement";
 import {
   POSITIONED_ARROW,
@@ -13,7 +14,6 @@ import {
   POSITIONED_PROCESS_ID,
   POSITIONED_RECTANGLE,
 } from "#src/services/positionedConstants.test";
-import { applyPositionedEdit } from "#src/services/positionedEdit.test";
 import { applyPatches, createHistory, pushHistory, undoHistory } from "@esposter/shared";
 import { v7 } from "uuid";
 import { assert, describe, expect, test } from "vitest";

@@ -1,10 +1,10 @@
 import type { HomeBlueprint } from "#src/models/home/HomeBlueprint";
 import type { HomeOrder } from "#src/models/home/HomeOrder";
-import type { HomeProgress } from "#src/models/home/HomeProgress";
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 import type { ItemDefinition } from "#src/models/inventory/ItemDefinition";
 
 import { collectHomeOrder } from "#src/services/home/collectHomeOrder";
+import { createHomeProgress } from "#src/services/home/createHomeProgress.test";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ItemCategory } from "genshin-interface";
@@ -31,18 +31,7 @@ describe(collectHomeOrder, () => {
     stackLimit: 1,
   };
   const order: HomeOrder = { blueprintId: FURNISHING_ID, startedAt: EPOCH };
-  const progress: HomeProgress = {
-    claimedRewardIds: [],
-    companionIds: [],
-    learnedBlueprintIds: [FURNISHING_ID],
-    madeBlueprintIds: [],
-    orders: [order],
-    realmBounty: 0,
-    realmBountyAccruedAt: EPOCH,
-    realmCurrency: 0,
-    realmCurrencyAccruedAt: EPOCH,
-    trustExp: 0,
-  };
+  const progress = createHomeProgress({ learnedBlueprintIds: [FURNISHING_ID], orders: [order] });
   const emptyInventory = { items: [] as InventoryItem[], nextId: 1, quickSwapItemIds: [] };
 
   test("should keep the furnishing queued until its seconds have passed", () => {

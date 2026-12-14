@@ -2,7 +2,7 @@
 import type { PostCountsRow } from "#shared/models/db/post/PostCountsRow";
 import type { LikeInPost } from "@esposter/db-schema";
 
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createPost } from "#src/services/post/createPost.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";

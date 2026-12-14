@@ -2,8 +2,8 @@
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorChoiceListEditor from "#src/components/Resource/Survey/Creator/ChoiceListEditor.vue";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
-import { getDialogTitle } from "#src/components/Ui/driveDialogs.test";
-import { submitForm } from "#src/components/Ui/driveFields.test";
+import { getDialogTitle } from "#src/components/Ui/getDialogTitle.test";
+import { submitForm } from "#src/components/Ui/submitForm.test";
 import { assert, describe, expect, test, vi } from "vitest";
 
 // The title the confirm's dialog names itself with

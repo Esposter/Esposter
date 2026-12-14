@@ -1,18 +1,9 @@
+import type { UserObjectCall } from "#server/composables/realtime/userObjectCalls.test";
 import type { useUserObject as useRealUserObject } from "#server/composables/realtime/useUserObject";
-import type { UserObjectRpc } from "@esposter/db-schema";
 
 import { createObjectStubDouble } from "#server/composables/realtime/createObjectStubDouble.test";
-import { describe, vi } from "vitest";
-
-// Every RPC a person's object was sent, in order, with the person it was sent to.
-// The stub exists only inside the Worker, so a test asserts what was called rather than what the object then did.
-export interface UserObjectCall {
-  args: unknown[];
-  method: string;
-  userId: string;
-}
-const userObjectCallsHolder = vi.hoisted(() => ({ userObjectCalls: [] as UserObjectCall[] }));
-export const userObjectCalls = userObjectCallsHolder.userObjectCalls;
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
+import { describe } from "vitest";
 
 // The person's stub answers each call the way the person's `invoke` does. A read answers with nothing held: the double
 // Keeps no state, so its read and write sets are empty too.
@@ -22,36 +13,5 @@ export const useUserObject = (userId: string): ReturnType<typeof useRealUserObje
     (method, args) => ({ args, method, userId }),
     (method) => Promise.resolve({ readSet: [], result: method.startsWith("read") ? [] : undefined, writeSet: [] }),
   );
-
-// The person's every RPC as a typed fake a test programs: each contract is listed in full with `satisfies`, so a
-// Method added to the interface fails here until it has a fake
-export const userObject = {
-  addJoinedCall: vi.fn<UserObjectRpc["addJoinedCall"]>(),
-  addReminder: vi.fn<UserObjectRpc["addReminder"]>(),
-  addScheduledMessage: vi.fn<UserObjectRpc["addScheduledMessage"]>(),
-  addSentMessage: vi.fn<UserObjectRpc["addSentMessage"]>(),
-  broadcastEvent: vi.fn<UserObjectRpc["broadcastEvent"]>(),
-  closeSession: vi.fn<UserObjectRpc["closeSession"]>(),
-  countScheduledMessageJobs: vi.fn<UserObjectRpc["countScheduledMessageJobs"]>(),
-  erase: vi.fn<UserObjectRpc["erase"]>(),
-  invalidate: vi.fn<UserObjectRpc["invalidate"]>(),
-  readJoinedCallIds: vi.fn<UserObjectRpc["readJoinedCallIds"]>(),
-  readReminders: vi.fn<UserObjectRpc["readReminders"]>(),
-  readScheduledMessages: vi.fn<UserObjectRpc["readScheduledMessages"]>(),
-  readSentMessages: vi.fn<UserObjectRpc["readSentMessages"]>(),
-  reconcileTodoReminders: vi.fn<UserObjectRpc["reconcileTodoReminders"]>(),
-  removeJoinedCall: vi.fn<UserObjectRpc["removeJoinedCall"]>(),
-  removeReminder: vi.fn<UserObjectRpc["removeReminder"]>(),
-  removeRoomScheduledItems: vi.fn<UserObjectRpc["removeRoomScheduledItems"]>(),
-  removeScheduledMessage: vi.fn<UserObjectRpc["removeScheduledMessage"]>(),
-  removeSentMessages: vi.fn<UserObjectRpc["removeSentMessages"]>(),
-  removeSentMessagesInRoom: vi.fn<UserObjectRpc["removeSentMessagesInRoom"]>(),
-  replaceSession: vi.fn<UserObjectRpc["replaceSession"]>(),
-  roomActivity: vi.fn<UserObjectRpc["roomActivity"]>(),
-  updateAchievement: vi.fn<UserObjectRpc["updateAchievement"]>(),
-  updateUsage: vi.fn<UserObjectRpc["updateUsage"]>(),
-  updateUserToRoom: vi.fn<UserObjectRpc["updateUserToRoom"]>(),
-  upsertStatus: vi.fn<UserObjectRpc["upsertStatus"]>(),
-} satisfies UserObjectRpc;
 
 describe.todo("useUserObject");

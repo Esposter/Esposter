@@ -3,7 +3,8 @@ import type { Context } from "#server/trpc/context";
 import type { ColumnTopic } from "@esposter/db-schema";
 import type { AnyRouter } from "@trpc/server";
 
-import { wakeCheck } from "#server/trpc/liveTopicWakeCheck.test";
+import "#server/trpc/liveTopicWakeCheck.test";
+import { wakeCheck } from "#server/trpc/wakeCheck.test";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";
 import { transformer } from "#shared/services/trpc/transformer";
 import { getWokenTopics, MockPublishedTopics } from "@esposter/db-mock";

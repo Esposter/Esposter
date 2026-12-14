@@ -1,14 +1,15 @@
 import type { SessionCookie } from "#server/models/auth/SessionCookie";
 
 import { readSession } from "#server/services/auth/readSession";
-import { auth, db } from "#server/services/devSession/devSessionAuth.test";
+import { auth } from "#server/services/devSession/auth.test";
+import { db } from "#server/services/devSession/db.test";
 import { HYDRATION_CHECK_USER_ID } from "#server/services/hydrationCheck/constants";
 import { openHydrationCheckSession } from "#server/services/hydrationCheck/openHydrationCheckSession";
 import { MOCK_ENVIRONMENT_VARIABLES } from "#shared/services/environment/constants.test";
 import { sessionsInAuth, usersInAuth } from "@esposter/db-schema";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
-vi.mock(import("#server/auth"), () => import("#server/services/devSession/devSessionAuth.test"));
+vi.mock(import("#server/auth"), () => import("#server/services/devSession/auth.test"));
 
 const readCookieSession = (cookie: SessionCookie) =>
   readSession(new Headers({ cookie: `${cookie.name}=${encodeURIComponent(cookie.value)}` }));

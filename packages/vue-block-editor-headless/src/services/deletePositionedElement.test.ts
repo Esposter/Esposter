@@ -8,6 +8,7 @@ import { PositionedElementType } from "#src/models/PositionedElementType";
 import { SketchLevel } from "#src/models/SketchLevel";
 import { StrokeWidth } from "#src/models/StrokeWidth";
 import { TextSize } from "#src/models/TextSize";
+import { applyPositionedEdit } from "#src/services/applyPositionedEdit.test";
 import { deletePositionedElement } from "#src/services/deletePositionedElement";
 import {
   POSITIONED_ARROW,
@@ -15,7 +16,6 @@ import {
   POSITIONED_PROCESS_ID,
   POSITIONED_RECTANGLE,
 } from "#src/services/positionedConstants.test";
-import { applyPositionedEdit } from "#src/services/positionedEdit.test";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 

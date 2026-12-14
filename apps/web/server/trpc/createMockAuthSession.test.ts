@@ -1,7 +1,8 @@
 import type { AuthSession } from "#server/models/auth/AuthSession";
 import type { Context } from "#server/trpc/context";
 
-import { createMockSession, insertMockSession } from "#server/auth.test";
+import { createMockSession } from "#server/createMockSession.test";
+import { insertMockSession } from "#server/insertMockSession.test";
 import { usersInAuth } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { v7 } from "uuid";

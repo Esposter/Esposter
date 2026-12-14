@@ -68,7 +68,7 @@ describe(useWorldCommissionClaims, () => {
     newGroupIds: [],
     oldGroupIds: [],
     poolId: 1001,
-    preferredRegion: "mondstadt",
+    preferredRegion: "preferredRegion",
     questId: "",
     rewardTier: REWARD_TIER,
   };

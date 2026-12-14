@@ -52,16 +52,18 @@ describe("api/webhooks/realtimekit", () => {
   });
 
   afterEach(() => {
-    vi.clearAllMocks();
     vi.unstubAllGlobals();
   });
 
-  // A signed join of a connection, under the participant id RealtimeKit was given it with
-  const sendJoin = async () => {
+  const stubPublicKeyFetch = () =>
     vi.stubGlobal(
       "fetch",
       vi.fn(() => Promise.resolve(Response.json({ data: { publicKey: signer.publicKeyPem } }))),
     );
+
+  // A signed join of a connection, under the participant id RealtimeKit was given it with
+  const sendJoin = async () => {
+    stubPublicKeyFetch();
     findCallSession.mockResolvedValueOnce({ id: callSessionId });
     const body = new TextEncoder().encode(
       JSON.stringify({
@@ -110,10 +112,7 @@ describe("api/webhooks/realtimekit", () => {
   test("answers 401 to a signature that is not base64, rather than failing the request", async () => {
     expect.hasAssertions();
 
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(() => Promise.resolve(Response.json({ data: { publicKey: signer.publicKeyPem } }))),
-    );
+    stubPublicKeyFetch();
     const event = createEvent(new ArrayBuffer(0), "!");
 
     const response = await callWebhook(event);

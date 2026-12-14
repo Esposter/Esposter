@@ -1,4 +1,4 @@
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { beforeEach, describe } from "vitest";
 
 // Signs one user in for every test of the suite that calls it, which is the session a store reads through useSession

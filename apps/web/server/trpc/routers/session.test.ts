@@ -3,7 +3,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 import type { Session } from "better-auth";
 
-import { createMockSession } from "#server/auth.test";
+import { createMockSession } from "#server/createMockSession.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getMockRevokeOtherSessions } from "#server/trpc/getMockRevokeOtherSessions.test";
 import { getMockRevokeSession } from "#server/trpc/getMockRevokeSession.test";

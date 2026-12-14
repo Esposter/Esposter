@@ -3,7 +3,7 @@ import type { Context } from "#server/trpc/context";
 import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { roomObject } from "#server/composables/realtime/useRoomObject.test";
+import { roomObject } from "#server/composables/realtime/roomObject.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { emojiRouter } from "#server/trpc/routers/message/emoji";

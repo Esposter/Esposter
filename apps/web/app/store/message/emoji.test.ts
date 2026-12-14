@@ -1,10 +1,11 @@
 // @vitest-environment nuxt
-import type { MockSessionValue } from "#src/services/auth/authClient.test";
+import type { MockSessionValue } from "#src/services/auth/signInAs.test";
 import type { RoomReaction } from "@esposter/db-schema";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { useReadEmojis } from "#src/composables/message/emoji/useReadEmojis";
-import { signInAs, useSession } from "#src/services/auth/authClient.test";
+import { signInAs } from "#src/services/auth/signInAs.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { MessageHookMap } from "#src/services/message/MessageHookMap";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";

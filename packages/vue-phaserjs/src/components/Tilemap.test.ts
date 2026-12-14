@@ -3,8 +3,10 @@ import type { Tilemaps } from "phaser";
 
 import Tilemap from "#src/components/Tilemap.vue";
 import { createSceneClass } from "#src/services/shared/createSceneClass";
-import { getTestGame, startTestScene, stepScene } from "#src/test/fixtures/headlessGame.test";
+import { getTestGame } from "#src/test/fixtures/getTestGame.test";
 import { setupGameObjectSuite } from "#src/test/fixtures/setupGameObjectSuite.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
+import { stepScene } from "#src/test/fixtures/stepScene.test";
 import { takeOne } from "@esposter/shared";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 

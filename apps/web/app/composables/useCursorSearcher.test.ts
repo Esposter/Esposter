@@ -5,7 +5,7 @@ import type { ToData } from "@esposter/shared";
 
 import { BACKOFF_BASE_DELAY_MS } from "#shared/services/pagination/constants";
 import { createPendingQuery } from "#src/composables/data/pagination/createPendingQuery.test";
-import { goOnline } from "#src/composables/shared/network.test";
+import { goOnline } from "#src/composables/shared/goOnline.test";
 import { useCursorSearcher } from "#src/composables/useCursorSearcher";
 import { AUTO_SEARCH_THROTTLE_MS } from "#src/services/shared/constants";
 import { noop } from "@esposter/shared";
@@ -44,7 +44,6 @@ describe(useCursorSearcher, () => {
 
   afterEach(() => {
     vi.useRealTimers();
-    vi.restoreAllMocks();
   });
 
   // The waypoint re-reads after a failure, and by then the reader may have typed a new search. The continuation of the

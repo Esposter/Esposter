@@ -20,10 +20,10 @@ describe(readMemoryRow, () => {
   test("counts the memory folder of the main checkout, not the worktree's", () => {
     expect.hasAssertions();
 
-    const environment = createEnvironment({ countFiles: (path) => (path === MEMORY_DIRECTORY ? 15 : undefined) });
+    const environment = createEnvironment({ countFiles: (path) => (path === MEMORY_DIRECTORY ? 1 : undefined) });
 
     expect(readMemoryRow(environment)).toStrictEqual({
-      next: `15 files at ${MEMORY_DIRECTORY}; ${MEMORY_NEXT}`,
+      next: `1 files at ${MEMORY_DIRECTORY}; ${MEMORY_NEXT}`,
       status: SetupStatus.Info,
       step: "memory",
     });

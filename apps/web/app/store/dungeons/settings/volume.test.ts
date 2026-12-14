@@ -1,6 +1,6 @@
 import { SettingsOption } from "#shared/models/dungeons/data/settings/SettingsOption";
 import { getInitialSettings } from "#shared/services/dungeons/data/settings/Settings";
-import { saveDungeons } from "#src/store/dungeons/index.test";
+import { saveDungeons } from "#src/store/dungeons/saveDungeons.test";
 import { useSettingsStore } from "#src/store/dungeons/settings/index";
 import { useVolumeStore } from "#src/store/dungeons/settings/volume";
 import { Direction } from "grid-engine-headless";
@@ -8,7 +8,7 @@ import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment
-vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/useDungeonsStore.test"));
 
 describe(useVolumeStore, () => {
   beforeEach(() => {

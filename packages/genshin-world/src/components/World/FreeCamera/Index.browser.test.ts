@@ -4,6 +4,7 @@ import type { SceneContext } from "vue-threejs-headless";
 import FreeCameraScene from "#src/components/World/FreeCamera/Index.vue";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { createIdleInputState } from "genshin-engine";
 import { Vector3 } from "three";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
@@ -16,19 +17,7 @@ const mountScene = async (isHeld: boolean) => {
   vi.spyOn(performance, "now").mockImplementation(() => now);
   const { promise: isReady, resolve: resolveReady } = Promise.withResolvers<void>();
   const { promise: contextReady, resolve: resolveContext } = Promise.withResolvers<SceneContext>();
-  const inputState: InputState = {
-    heldActions: new Set(),
-    lookPitch: 0,
-    lookYaw: 0,
-    menuDown: 0,
-    menuRight: 0,
-    menuTabSteps: 0,
-    moveForward: 1,
-    moveRight: 0,
-    moveUp: 0,
-    pressedActions: new Set(),
-    zoomSteps: 0,
-  };
+  const inputState: InputState = { ...createIdleInputState(), moveForward: 1 };
   // Reads the canvas's context once its pieces have set up, so the test can draw a frame and read the camera
   const probe = defineComponent({
     setup() {

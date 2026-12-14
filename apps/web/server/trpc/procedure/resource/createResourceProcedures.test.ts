@@ -14,7 +14,7 @@ import { FileProcedureNames } from "#server/services/resource/FileProcedureNames
 import { getStagingContentBlobName } from "#server/services/resource/getStagingContentBlobName";
 import { PublishProcedureNames } from "#server/services/resource/PublishProcedureNames";
 import { softDeleteResources } from "#server/services/resource/softDeleteResources";
-import { mockBuckets } from "#server/services/storage/getBucket.test";
+import { mockBuckets } from "#server/services/storage/mockBuckets.test";
 import { setupMockStorageBucket } from "#server/services/storage/setupMockStorageBucket.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createMockOtherUserCaller } from "#server/trpc/createMockOtherUserCaller.test";

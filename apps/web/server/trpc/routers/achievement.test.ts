@@ -3,7 +3,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { UserAchievementInAchievementWithRelations } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockCaller } from "#server/trpc/createMockCaller.test";
 import { createMockUser } from "#server/trpc/createMockUser.test";

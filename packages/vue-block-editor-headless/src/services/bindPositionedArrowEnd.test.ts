@@ -2,6 +2,7 @@ import type { PositionedDocument } from "#src/models/PositionedDocument";
 
 import { ArrowEndKey } from "#src/models/ArrowEndKey";
 import { positionedDocumentSchema } from "#src/models/PositionedDocument";
+import { applyPositionedEdit } from "#src/services/applyPositionedEdit.test";
 import { bindPositionedArrowEnd } from "#src/services/bindPositionedArrowEnd";
 import { CONNECTION_POINT_COUNT } from "#src/services/constants";
 import {
@@ -10,7 +11,6 @@ import {
   POSITIONED_FREE_ARROW,
   POSITIONED_RECTANGLE,
 } from "#src/services/positionedConstants.test";
-import { applyPositionedEdit } from "#src/services/positionedEdit.test";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 

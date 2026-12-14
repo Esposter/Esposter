@@ -1,10 +1,12 @@
-import type { ObservedContract } from "#src/services/durableObject/wakeCheck.test";
+import type { ObservedContract } from "#src/services/durableObject/observeWakes.test";
 import type { MockObjectState } from "@esposter/db-mock";
 import type { CallParticipantProfile } from "@esposter/db-schema";
 
 import { CallObject } from "#src/durableObjects/CallObject";
-import { createSocket, readFrames } from "#src/services/durableObject/createMockSocket.test";
-import { observeWakes, verifyWakes } from "#src/services/durableObject/wakeCheck.test";
+import { createSocket } from "#src/services/durableObject/createSocket.test";
+import { observeWakes } from "#src/services/durableObject/observeWakes.test";
+import { readFrames } from "#src/services/durableObject/readFrames.test";
+import { verifyWakes } from "#src/services/durableObject/verifyWakes.test";
 import { REALTIMEKIT_API_ORIGIN } from "#src/services/realtimeKit/constants";
 import { createMockObjectState } from "@esposter/db-mock";
 import {

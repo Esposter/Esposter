@@ -1,6 +1,6 @@
 import type { RoomObject } from "#src/durableObjects/RoomObject";
-import type { MockSocket } from "#src/services/durableObject/createMockSocket.test";
-import type { ObservedContract } from "#src/services/durableObject/wakeCheck.test";
+import type { MockSocket } from "#src/services/durableObject/createSocket.test";
+import type { ObservedContract } from "#src/services/durableObject/observeWakes.test";
 import type {
   ColumnTopic,
   Page,
@@ -15,8 +15,10 @@ import type {
 import type { Mock } from "vitest";
 
 import { UserObject } from "#src/durableObjects/UserObject";
-import { createSocket, readFrames } from "#src/services/durableObject/createMockSocket.test";
-import { observeWakes, verifyWakes } from "#src/services/durableObject/wakeCheck.test";
+import { createSocket } from "#src/services/durableObject/createSocket.test";
+import { observeWakes } from "#src/services/durableObject/observeWakes.test";
+import { readFrames } from "#src/services/durableObject/readFrames.test";
+import { verifyWakes } from "#src/services/durableObject/verifyWakes.test";
 import { createOnlineStatus } from "#src/services/room/createOnlineStatus.test";
 import { sendTodoReminder } from "#src/services/todoReminder/sendTodoReminder";
 import { toPage } from "@esposter/db";

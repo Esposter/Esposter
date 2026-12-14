@@ -4,7 +4,8 @@ import type { PDFDocumentLoadingTask, PDFDocumentProxy, PDFPageProxy } from "pdf
 import type { PdfApi, PdfRenderer } from "vue-pdfjs-headless";
 
 import { MimeType } from "#shared/models/file/MimeType";
-import { mountSuspendedInHost, mountWithParentProp } from "#shared/test/mountSuspendedInHost.test";
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
+import { mountWithParentProp } from "#shared/test/mountWithParentProp.test";
 import MessageModelFileRendererPdf from "#src/components/Message/Model/FileRenderer/Pdf.vue";
 import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
 import { loadPdfRenderer } from "#src/services/pdf/loadPdfRenderer";

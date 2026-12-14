@@ -7,7 +7,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { findImportButton } from "#src/components/Resource/Sheet/findImportButton.test";
 import ResourceSheetImportDatasetDialog from "#src/components/Resource/Sheet/ImportDatasetDialog.vue";
-import { chooseOption } from "#src/components/Ui/driveFields.test";
+import { chooseOption } from "#src/components/Ui/chooseOption.test";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";

@@ -1,8 +1,9 @@
+import "#server/trpc/liveTopicWakeCheck.test";
 import { createMockAuthSession } from "#server/trpc/createMockAuthSession.test";
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { createMockUser } from "#server/trpc/createMockUser.test";
 import { createCallerFactory, publicProcedure, router } from "#server/trpc/index";
-import { takeWakeFailures } from "#server/trpc/liveTopicWakeCheck.test";
+import { takeWakeFailures } from "#server/trpc/takeWakeFailures.test";
 import { usersInAuth } from "@esposter/db-schema";
 import { eq } from "drizzle-orm";
 import { describe, expect, test } from "vitest";

@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { useAdminActionMap } from "#src/composables/message/moderation/useAdminActionMap";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { useAlertStore } from "#src/store/alert";
 import { AdminActionType } from "@esposter/db-schema";
 import { v7 } from "uuid";

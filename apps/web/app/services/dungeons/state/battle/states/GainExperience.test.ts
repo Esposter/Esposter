@@ -28,7 +28,7 @@ vi.mock("#src/services/dungeons/scene/battle/battleStateMachine", () => ({ battl
 vi.mock("#src/store/dungeons/battle/dialog", () => ({ useBattleDialogStore: () => ({ showMessages }) }));
 
 // The dungeons store imports Phaser, which cannot initialise under the test environment, so the fake replaces it.
-vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/useDungeonsStore.test"));
 
 describe("gainExperience", () => {
   const scene = createSceneWithPlugins();

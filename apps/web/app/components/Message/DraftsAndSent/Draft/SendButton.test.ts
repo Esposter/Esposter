@@ -3,7 +3,7 @@ import type { DraftItem } from "#src/models/message/draftsAndSent/DraftItem";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageDraftsAndSentDraftSendButton from "#src/components/Message/DraftsAndSent/Draft/SendButton.vue";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useInputStore } from "#src/store/message/input/index";

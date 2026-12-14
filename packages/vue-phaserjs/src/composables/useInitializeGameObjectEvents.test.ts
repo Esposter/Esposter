@@ -3,8 +3,8 @@ import type { GameObjects } from "phaser";
 
 import Sprite from "#src/components/Sprite.vue";
 import { useInitializeGameObjectEvents } from "#src/composables/useInitializeGameObjectEvents";
-import { startTestScene } from "#src/test/fixtures/headlessGame.test";
 import { setupGameObjectSuite } from "#src/test/fixtures/setupGameObjectSuite.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { noop } from "@esposter/shared";
 import { assert, describe, expect, test } from "vitest";
 

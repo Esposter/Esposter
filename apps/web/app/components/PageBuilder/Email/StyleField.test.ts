@@ -3,7 +3,7 @@ import type { EmailStyleField } from "#src/models/pageBuilder/EmailStyleField";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderEmailStyleField from "#src/components/PageBuilder/Email/StyleField.vue";
-import { readOptions } from "#src/components/Ui/driveFields.test";
+import { readOptions } from "#src/components/Ui/readOptions.test";
 import { MjmlAttributeKind } from "mjml-blocks";
 import { describe, expect, test, vi } from "vitest";
 

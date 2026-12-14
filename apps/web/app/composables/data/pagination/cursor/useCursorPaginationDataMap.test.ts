@@ -2,7 +2,7 @@
 import type { useCursorPaginationOperationData } from "#src/services/data/pagination/cursor/useCursorPaginationOperationData";
 
 import { createPendingQuery } from "#src/composables/data/pagination/createPendingQuery.test";
-import { goOnline } from "#src/composables/shared/network.test";
+import { goOnline } from "#src/composables/shared/goOnline.test";
 import { createEmptyPage } from "@esposter/db-schema";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { flushPromises } from "@vue/test-utils";

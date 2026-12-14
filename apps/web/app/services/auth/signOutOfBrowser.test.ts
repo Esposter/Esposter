@@ -1,7 +1,7 @@
 import type { MemberRowInRoom } from "#shared/models/db/room/MemberRowInRoom";
 import type { ClientMessage } from "#src/models/message/ClientMessage";
 
-import { signOut } from "#src/services/auth/authClient.test";
+import { signOut } from "#src/services/auth/signOut.test";
 import { signOutOfBrowser } from "#src/services/auth/signOutOfBrowser";
 import { MemberIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/MemberIndexedDbStoreConfiguration";
 import { MessageIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/MessageIndexedDbStoreConfiguration";

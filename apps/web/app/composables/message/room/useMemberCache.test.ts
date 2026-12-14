@@ -4,7 +4,8 @@ import type { MemberInRoom } from "#shared/models/db/room/MemberInRoom";
 import type { MemberRowInRoom } from "#shared/models/db/room/MemberRowInRoom";
 
 import { flushCache } from "#src/composables/cache/indexedDb/flushCache.test";
-import { goOffline, goOnline } from "#src/composables/shared/network.test";
+import { goOffline } from "#src/composables/shared/goOffline.test";
+import { goOnline } from "#src/composables/shared/goOnline.test";
 import { MemberIndexedDbStoreConfiguration } from "#src/services/cache/indexedDb/configurations/MemberIndexedDbStoreConfiguration";
 import { resetIndexedDb } from "#src/services/cache/indexedDb/openIndexedDb";
 import { writeIndexedDb } from "#src/services/cache/indexedDb/writeIndexedDb";

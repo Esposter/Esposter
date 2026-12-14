@@ -2,7 +2,7 @@
 import type { PollMessageContent } from "@esposter/db-schema";
 
 import { useVotePoll } from "#src/composables/message/poll/useVotePoll";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";

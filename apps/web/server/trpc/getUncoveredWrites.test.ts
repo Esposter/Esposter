@@ -65,4 +65,4 @@ export const getUncoveredWrites = async <TRows extends Versioned[]>({
   return { named, uncovered };
 };
 
-describe.todo(getUncoveredWrites);
+describe.todo("getUncoveredWrites");

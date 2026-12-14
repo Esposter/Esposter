@@ -10,6 +10,7 @@ describe(countShopCost, () => {
   const FISH_ITEM_ID = 9001;
   const FISH_HELD = 3;
   const MORA_HELD = 7;
+  const wallet = { ...EMPTY_WALLET, [Currency.Mora]: MORA_HELD };
   const inventoryWithFish: Inventory = {
     items: [{ definition: getFishDefinition(FISH_ITEM_ID), id: 0, quantity: FISH_HELD }],
     nextId: 1,
@@ -19,15 +20,11 @@ describe(countShopCost, () => {
   test("counts a currency cost from the wallet", () => {
     expect.hasAssertions();
 
-    const wallet = { ...EMPTY_WALLET, [Currency.Mora]: MORA_HELD };
-
     expect(countShopCost(inventoryWithFish, wallet, MORA_ITEM_ID)).toBe(MORA_HELD);
   });
 
   test("counts an item cost from the bag, whatever the wallet holds", () => {
     expect.hasAssertions();
-
-    const wallet = { ...EMPTY_WALLET, [Currency.Mora]: MORA_HELD };
 
     expect(countShopCost(inventoryWithFish, wallet, FISH_ITEM_ID)).toBe(FISH_HELD);
   });

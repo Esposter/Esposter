@@ -20,14 +20,13 @@ describe(upgradeTalent, () => {
     stackLimit: 99,
   };
   const UPGRADES: TalentUpgrade[] = [{ coinCost: 500, costItems: [{ count: 3, id: MATERIAL.id }], level: 2, phase: 2 }];
+  const INVENTORY = { items: [{ definition: MATERIAL, id: 0, quantity: 5 }], nextId: 1, quickSwapItemIds: [] };
+  const WALLET = { ...EMPTY_WALLET, [Currency.Mora]: 500 };
 
   test("takes the level's Mora and items and raises the talent one level", () => {
     expect.hasAssertions();
     expect(
-      upgradeTalent(CHARACTER, CombatTalent.NormalAttack, UPGRADES, {
-        inventory: { items: [{ definition: MATERIAL, id: 0, quantity: 5 }], nextId: 1, quickSwapItemIds: [] },
-        wallet: { ...EMPTY_WALLET, [Currency.Mora]: 500 },
-      }),
+      upgradeTalent(CHARACTER, CombatTalent.NormalAttack, UPGRADES, { inventory: INVENTORY, wallet: WALLET }),
     ).toStrictEqual({
       character: { ...CHARACTER, talentLevels: { ...CHARACTER.talentLevels, [CombatTalent.NormalAttack]: 2 } },
       inventory: { items: [{ definition: MATERIAL, id: 0, quantity: 2 }], nextId: 1, quickSwapItemIds: [] },
@@ -39,8 +38,8 @@ describe(upgradeTalent, () => {
     expect.hasAssertions();
     expect(() =>
       upgradeTalent({ ...CHARACTER, ascension: 1 }, CombatTalent.NormalAttack, UPGRADES, {
-        inventory: { items: [{ definition: MATERIAL, id: 0, quantity: 5 }], nextId: 1, quickSwapItemIds: [] },
-        wallet: { ...EMPTY_WALLET, [Currency.Mora]: 500 },
+        inventory: INVENTORY,
+        wallet: WALLET,
       }),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Update, name: upgradeTalent, ascension 2 for NormalAttack]`,
@@ -50,10 +49,7 @@ describe(upgradeTalent, () => {
   test("refuses a talent already at its last level", () => {
     expect.hasAssertions();
     expect(() =>
-      upgradeTalent(CHARACTER, CombatTalent.NormalAttack, [], {
-        inventory: { items: [{ definition: MATERIAL, id: 0, quantity: 5 }], nextId: 1, quickSwapItemIds: [] },
-        wallet: { ...EMPTY_WALLET, [Currency.Mora]: 500 },
-      }),
+      upgradeTalent(CHARACTER, CombatTalent.NormalAttack, [], { inventory: INVENTORY, wallet: WALLET }),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Update, name: upgradeTalent, NormalAttack at its last level]`,
     );
@@ -63,7 +59,7 @@ describe(upgradeTalent, () => {
     expect.hasAssertions();
     expect(() =>
       upgradeTalent(CHARACTER, CombatTalent.NormalAttack, UPGRADES, {
-        inventory: { items: [{ definition: MATERIAL, id: 0, quantity: 5 }], nextId: 1, quickSwapItemIds: [] },
+        inventory: INVENTORY,
         wallet: { ...EMPTY_WALLET, [Currency.Mora]: 499 },
       }),
     ).toThrowErrorMatchingInlineSnapshot(
@@ -76,7 +72,7 @@ describe(upgradeTalent, () => {
     expect(() =>
       upgradeTalent(CHARACTER, CombatTalent.NormalAttack, UPGRADES, {
         inventory: { items: [{ definition: MATERIAL, id: 0, quantity: 2 }], nextId: 1, quickSwapItemIds: [] },
-        wallet: { ...EMPTY_WALLET, [Currency.Mora]: 500 },
+        wallet: WALLET,
       }),
     ).toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Update, name: upgradeTalent, materials for NormalAttack]`,

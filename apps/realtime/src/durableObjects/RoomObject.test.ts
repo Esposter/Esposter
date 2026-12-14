@@ -1,11 +1,13 @@
-import type { ObservedContract } from "#src/services/durableObject/wakeCheck.test";
+import type { ObservedContract } from "#src/services/durableObject/observeWakes.test";
 import type { ObjectInvoker } from "@esposter/db";
 import type { ColumnTopic, PageCursor, RoomObjectRpc, RoomReaction, Topic, UserObjectRpc } from "@esposter/db-schema";
 import type { Mock } from "vitest";
 
 import { RoomObject } from "#src/durableObjects/RoomObject";
-import { createSocket, readFrames } from "#src/services/durableObject/createMockSocket.test";
-import { observeWakes, verifyWakes } from "#src/services/durableObject/wakeCheck.test";
+import { createSocket } from "#src/services/durableObject/createSocket.test";
+import { observeWakes } from "#src/services/durableObject/observeWakes.test";
+import { readFrames } from "#src/services/durableObject/readFrames.test";
+import { verifyWakes } from "#src/services/durableObject/verifyWakes.test";
 import {
   RECONCILE_PENDING_WINDOW_MS,
   ROOM_ACTIVITY_DELAY_MS,

@@ -3,7 +3,7 @@ import type { ResourceFile } from "#shared/models/resource/ResourceFile";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
-import { readOptions } from "#src/components/Ui/driveFields.test";
+import { readOptions } from "#src/components/Ui/readOptions.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { MimeCategory, ResourceType } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";

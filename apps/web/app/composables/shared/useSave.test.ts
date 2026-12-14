@@ -1,5 +1,5 @@
 // @vitest-environment nuxt
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { TRPCClientError } from "@trpc/client";
 import { flushPromises } from "@vue/test-utils";

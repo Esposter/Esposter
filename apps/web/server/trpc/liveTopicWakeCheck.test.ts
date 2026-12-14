@@ -1,43 +1,14 @@
 import type { Meta } from "#server/models/trpc/Meta";
-import type { RawCallerFactory } from "#server/models/trpc/RawCallerFactory";
-import type { Context } from "#server/trpc/context";
-import type { ColumnTopic } from "@esposter/db-schema";
 import type { WakeRecord } from "@esposter/shared-node/wake-check";
 import type { AnyRouter } from "@trpc/server";
 
+import { takeWakeFailures } from "#server/trpc/takeWakeFailures.test";
+import { wakeCheck } from "#server/trpc/wakeCheck.test";
 import { getWakeRecordDirectory } from "@esposter/shared-node/wake-check";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, afterEach, describe, expect } from "vitest";
-
-// A read answered by a query that published nothing, kept to be asked again after a later write. It is asked again as
-// The Context it was answered in, so it is answered for the viewer it was answered for
-interface ObservedRead {
-  answer: string;
-  args: unknown;
-  context: Context;
-  createCaller: RawCallerFactory;
-  path: string;
-  router: AnyRouter;
-  topics: ColumnTopic[];
-}
-
-// The state one file's tests share: the calls and writes it saw, its reads and the failures found
-export const wakeCheck = {
-  // The procedures this file called, as the router each was built in holds them.
-  // A suite builds its caller from its own router.
-  // So the app's path for a procedure is found from the app's router once the file's tests are done, not during them.
-  calledProcedures: new Set<unknown>(),
-  // What the wake check saw in this file, summed across the run by its teardown
-  counts: { changed: 0, reruns: 0, writes: 0 },
-  // Every failure found since a test last took them, each naming the read a write changed and the write that changed it
-  failures: [] as string[],
-  // The reads of the running test, each the latest answer it gave
-  reads: new Map<string, ObservedRead>(),
-  // The writes a rerun was refused, counted so a read that tried to write is recognised whatever became of its error
-  refusedWrites: 0,
-};
 
 // The app's procedures keyed by their own identity, which a suite's router shares with the app's: the path each is
 // Called by in the app's router, and whether the run-level check requires a suite to call it (no static reason)
@@ -48,13 +19,6 @@ const getAppProcedures = async () => {
     procedure,
     watched: (procedure._def.meta as Meta | undefined)?.staticReason === undefined,
   }));
-};
-
-// Takes the failures found since the last take, which a self-test reads before the after-each check does
-export const takeWakeFailures = (): string[] => {
-  const taken = wakeCheck.failures;
-  wakeCheck.failures = [];
-  return taken;
 };
 
 // Asserts after each test that no write changed a read it did not wake, then forgets the test's reads

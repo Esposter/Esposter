@@ -1,4 +1,4 @@
-import { COOKING_INGREDIENT_ID } from "#src/services/cooking/createCookingRecipe.test";
+import { COOKING_INGREDIENT_ID } from "#src/services/cooking/constants.test";
 import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
 import { describe } from "vitest";
 

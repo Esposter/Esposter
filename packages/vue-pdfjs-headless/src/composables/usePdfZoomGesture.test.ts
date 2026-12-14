@@ -11,6 +11,9 @@ const dispatchPointer = (target: HTMLElement, type: string, pointerId: number, c
 };
 // The viewer keeps only the scale the gestures read and write, so a plain object stands in for it
 const createViewer = (currentScale: number) => ({ currentScale }) as PdfJsViewer;
+// A wheel turned with Ctrl held over the container's origin, which zooms by its deltaY
+const createCtrlWheel = (deltaY: number) =>
+  Object.assign(new Event("wheel", { cancelable: true }), { clientX: 0, clientY: 0, ctrlKey: true, deltaY });
 const mountGesture = (viewer: PdfJsViewer) => {
   const container = window.document.createElement("div");
   const scope = effectScope();
@@ -43,12 +46,7 @@ describe(usePdfZoomGesture, () => {
 
     const viewer = createViewer(1);
     const { container, scope } = mountGesture(viewer);
-    const wheel = Object.assign(new Event("wheel", { cancelable: true }), {
-      clientX: 0,
-      clientY: 0,
-      ctrlKey: true,
-      deltaY: -PDF_WHEEL_ZOOM_DIVISOR,
-    });
+    const wheel = createCtrlWheel(-PDF_WHEEL_ZOOM_DIVISOR);
     container.dispatchEvent(wheel);
 
     expect(viewer.currentScale).toBeCloseTo(Math.E);
@@ -62,14 +60,7 @@ describe(usePdfZoomGesture, () => {
 
     const viewer = createViewer(PDF_MAX_SCALE / 2);
     const { container, scope } = mountGesture(viewer);
-    container.dispatchEvent(
-      Object.assign(new Event("wheel", { cancelable: true }), {
-        clientX: 0,
-        clientY: 0,
-        ctrlKey: true,
-        deltaY: -PDF_WHEEL_ZOOM_DIVISOR * 2,
-      }),
-    );
+    container.dispatchEvent(createCtrlWheel(-PDF_WHEEL_ZOOM_DIVISOR * 2));
 
     expect(viewer.currentScale).toBe(PDF_MAX_SCALE);
 
@@ -103,14 +94,7 @@ describe(usePdfZoomGesture, () => {
     const element = window.document.createElement("div");
     container.value = element;
     await nextTick();
-    element.dispatchEvent(
-      Object.assign(new Event("wheel", { cancelable: true }), {
-        clientX: 0,
-        clientY: 0,
-        ctrlKey: true,
-        deltaY: -PDF_WHEEL_ZOOM_DIVISOR,
-      }),
-    );
+    element.dispatchEvent(createCtrlWheel(-PDF_WHEEL_ZOOM_DIVISOR));
 
     expect(viewer.currentScale).toBeCloseTo(Math.E);
 
@@ -135,14 +119,7 @@ describe(usePdfZoomGesture, () => {
     const viewer = createViewer(1);
     const { container, scope } = mountGesture(viewer);
     scope.stop();
-    container.dispatchEvent(
-      Object.assign(new Event("wheel", { cancelable: true }), {
-        clientX: 0,
-        clientY: 0,
-        ctrlKey: true,
-        deltaY: -PDF_WHEEL_ZOOM_DIVISOR,
-      }),
-    );
+    container.dispatchEvent(createCtrlWheel(-PDF_WHEEL_ZOOM_DIVISOR));
 
     expect(viewer.currentScale).toBe(1);
   });

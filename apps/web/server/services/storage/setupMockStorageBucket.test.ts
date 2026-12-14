@@ -1,7 +1,7 @@
 import type { R2Bucket } from "@cloudflare/workers-types";
 import type { StorageBucket } from "@esposter/db-schema";
 
-import { mockBuckets } from "#server/services/storage/getBucket.test";
+import { mockBuckets } from "#server/services/storage/mockBuckets.test";
 import { setupMockBucket } from "@esposter/db-mock/vitest";
 import { afterAll, beforeAll, describe } from "vitest";
 

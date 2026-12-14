@@ -7,11 +7,9 @@ import { createCallerFactory } from "#server/trpc/index";
 import { friendRouter } from "#server/trpc/routers/friend";
 import { readTopicsHeader } from "#shared/services/realtime/readTopicsHeader";
 import { createId } from "#shared/util/math/random/createId";
-import {
-  getLastOpenRealtimeSocketCall,
-  openRealtimeSocket,
-  sendRealtimeFrame,
-} from "#src/services/realtime/openRealtimeSocket.test";
+import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/getLastOpenRealtimeSocketCall.test";
+import { openRealtimeSocket } from "#src/services/realtime/openRealtimeSocket.test";
+import { sendRealtimeFrame } from "#src/services/realtime/sendRealtimeFrame.test";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { bindMockTopicNamespace, getMockPublishedTopics, MockPublishedTopics } from "@esposter/db-mock";
 import {

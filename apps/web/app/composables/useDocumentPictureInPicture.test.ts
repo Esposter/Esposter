@@ -2,6 +2,13 @@
 import { useDocumentPictureInPicture } from "#src/composables/useDocumentPictureInPicture";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
+const createTarget = () => ({
+  addEventListener: vi.fn<Window["addEventListener"]>(),
+  close: vi.fn<Window["close"]>(),
+  closed: false,
+  document: window.document.implementation.createHTMLDocument(),
+});
+
 describe(useDocumentPictureInPicture, () => {
   const attributeNames = ["a", "b"];
 
@@ -15,12 +22,7 @@ describe(useDocumentPictureInPicture, () => {
 
     for (const attributeName of attributeNames)
       window.document.documentElement.setAttribute(attributeName, attributeName);
-    const target = {
-      addEventListener: vi.fn<Window["addEventListener"]>(),
-      close: vi.fn<Window["close"]>(),
-      closed: false,
-      document: window.document.implementation.createHTMLDocument(),
-    };
+    const target = createTarget();
     vi.stubGlobal("documentPictureInPicture", { requestWindow: () => Promise.resolve(target) });
     const scope = effectScope();
     const documentPictureInPicture = scope.run(() => useDocumentPictureInPicture());
@@ -37,12 +39,7 @@ describe(useDocumentPictureInPicture, () => {
   test("closes a window that arrives after its owner is disposed, rather than leaving it open with nothing to close it", async () => {
     expect.hasAssertions();
 
-    const target = {
-      addEventListener: vi.fn<Window["addEventListener"]>(),
-      close: vi.fn<Window["close"]>(),
-      closed: false,
-      document: window.document.implementation.createHTMLDocument(),
-    };
+    const target = createTarget();
     vi.stubGlobal("documentPictureInPicture", { requestWindow: () => Promise.resolve(target) });
     const scope = effectScope();
     const documentPictureInPicture = scope.run(() => useDocumentPictureInPicture());

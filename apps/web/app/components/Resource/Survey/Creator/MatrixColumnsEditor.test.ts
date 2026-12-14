@@ -5,8 +5,9 @@ import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import { getFieldByLabel } from "#src/components/Resource/Survey/Creator/getFieldByLabel.test";
 import ResourceSurveyCreatorMatrixColumnsEditor from "#src/components/Resource/Survey/Creator/MatrixColumnsEditor.vue";
-import { getDialogTitle } from "#src/components/Ui/driveDialogs.test";
-import { chooseOption, submitForm } from "#src/components/Ui/driveFields.test";
+import { chooseOption } from "#src/components/Ui/chooseOption.test";
+import { getDialogTitle } from "#src/components/Ui/getDialogTitle.test";
+import { submitForm } from "#src/components/Ui/submitForm.test";
 import { assert, describe, expect, test, vi } from "vitest";
 import { SurveyMatrixCellType } from "vue-survey-engine-headless";
 

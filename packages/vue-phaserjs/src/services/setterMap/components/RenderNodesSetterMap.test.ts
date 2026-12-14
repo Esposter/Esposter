@@ -1,6 +1,7 @@
 import { RenderNodesSetter } from "#src/models/setterMap/components/RenderNodesSetter";
 import { RenderNodesSetterMap } from "#src/services/setterMap/components/RenderNodesSetterMap";
-import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { afterEach, assert, describe, expect, test } from "vitest";
 
 describe("renderNodesSetterMap", () => {

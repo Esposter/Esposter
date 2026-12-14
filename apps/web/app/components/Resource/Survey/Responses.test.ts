@@ -8,7 +8,7 @@ import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySetti
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyResponses from "#src/components/Resource/Survey/Responses.vue";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useResourceStore } from "#src/store/resource/index";
 import { ResourceType, SurveyResponseMode } from "@esposter/db-schema";

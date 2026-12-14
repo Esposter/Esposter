@@ -2,7 +2,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { BlueprintResource } from "#shared/models/resource/blueprint/BlueprintResource";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { blueprintRouter } from "#server/trpc/routers/blueprint";
 import { createSavedResource } from "#server/trpc/routers/createSavedResource.test";

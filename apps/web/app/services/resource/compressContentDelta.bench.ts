@@ -1,4 +1,5 @@
-import { BENCH_DOCUMENT_BYTE_COUNTS, createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
+import { BENCH_DOCUMENT_BYTE_COUNTS } from "#shared/services/resource/constants.bench";
+import { createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
 import { compressContentDelta } from "#src/services/resource/compressContentDelta";
 import { instantiateZstdEncoder } from "#src/services/resource/instantiateZstdEncoder";
 import { DEFAULT_COMPRESSION_LEVEL, getWindowLog } from "@esposter/shared";

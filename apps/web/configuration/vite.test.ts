@@ -16,12 +16,18 @@ const runViteExtend = async (config: ViteConfig) => {
   } as Parameters<typeof extend>[0]);
 };
 
+// The build's log hook, which a warning is passed through or refused by
+const readOnLog = () => {
+  const onLog = vite.build?.rolldownOptions?.onLog;
+  assert.exists(onLog);
+  return onLog;
+};
+
 describe("vite", () => {
   test.each(TOLERATED_BUILD_WARNINGS)("passes a tolerated %o warning through as a warning", (tolerated) => {
     expect.hasAssertions();
 
-    const onLog = vite.build?.rolldownOptions?.onLog;
-    assert.exists(onLog);
+    const onLog = readOnLog();
     const handler = vi.fn<Parameters<typeof onLog>[2]>();
     const log = { message: "", ...tolerated };
     onLog("warn", log, handler);
@@ -32,8 +38,7 @@ describe("vite", () => {
   test("throws on a warning outside the tolerated list", () => {
     expect.hasAssertions();
 
-    const onLog = vite.build?.rolldownOptions?.onLog;
-    assert.exists(onLog);
+    const onLog = readOnLog();
     const handler = vi.fn<Parameters<typeof onLog>[2]>();
 
     expect(() => {

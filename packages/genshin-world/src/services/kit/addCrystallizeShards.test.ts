@@ -17,8 +17,8 @@ import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { addCrystallizeShards } from "#src/services/kit/addCrystallizeShards";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitEnemy } from "#src/services/kit/createKitEnemy.test";
-import { levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
 import { KitEffectKind } from "#src/services/kit/KitEffectKind";
+import { levelCoefficientTables } from "#src/services/kit/levelCoefficientTables.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { describe, expect, test } from "vitest";
 

@@ -11,7 +11,7 @@ import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceProgramStatus from "#src/components/Resource/Program/Status.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createParticipantLinksCsv } from "#src/services/resource/program/createParticipantLinksCsv";
 import { createProgramInviteHtml } from "#src/services/resource/program/createProgramInviteHtml";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";

@@ -8,9 +8,9 @@ describe(createSurveyRunnerState, () => {
 
   test.each([
     ["a page within the document", 1, 1],
-    ["a page past the last", 5, 1],
-    ["a page before the first", -1, 0],
-  ])("%s opens at page %s, clamped", (_name, pageIndex, expected) => {
+    ["a page past the last, clamped to it", 5, 1],
+    ["a page before the first, clamped to it", -1, 0],
+  ])("%s opens at page %s", (_name, pageIndex, expected) => {
     expect.hasAssertions();
 
     expect(createSurveyRunnerState(document, {}, pageIndex).pageIndex).toBe(expected);

@@ -1,4 +1,10 @@
-export const computeBinaryNumberValue = (operator: string, left: number, right: number): number | undefined => {
+import type { ESTree } from "@oxlint/plugins";
+
+export const computeBinaryNumberValue = (
+  operator: ESTree.BinaryOperator,
+  left: number,
+  right: number,
+): number | undefined => {
   switch (operator) {
     case "-":
       return left - right;

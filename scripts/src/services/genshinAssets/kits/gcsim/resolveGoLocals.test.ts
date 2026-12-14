@@ -1,39 +1,14 @@
-import type { KitOverlay } from "#src/models/shared/KitOverlay";
-
 import { KitSource } from "#src/models/genshinAssets/kits/KitSource";
-import { GCSIM_CONFIG_FILE, GO_COMPOUND_ASSIGNMENT_OPERATORS } from "#src/services/genshinAssets/kits/constants";
+import { GO_COMPOUND_ASSIGNMENT_OPERATORS } from "#src/services/genshinAssets/kits/constants";
 import { TALENT_GROUP_ID_MAP } from "#src/services/genshinAssets/kits/constants.test";
-import { readGcsimCharacter } from "#src/services/genshinAssets/kits/gcsim/readGcsimCharacter";
+import { createGcsimCharacter } from "#src/services/genshinAssets/kits/gcsim/createGcsimCharacter.test";
+import { createGcsimDirectory } from "#src/services/genshinAssets/kits/gcsim/createGcsimDirectory.test";
+import { overlayFor } from "#src/services/genshinAssets/kits/gcsim/overlayFor.test";
 import { readGcsimCitedCandidates } from "#src/services/genshinAssets/kits/gcsim/readGcsimCitedCandidates";
 import { resolveGoLocals } from "#src/services/genshinAssets/kits/gcsim/resolveGoLocals";
-import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-const overlayFor = (path: string, line = 5): KitOverlay => ({
-  [path]: { file: "burst.go", line, source: KitSource.Gcsim, value: { angle: 2 * Math.PI, height: 2, radius: 4 } },
-});
-
-describe("readGcsimCitedCandidates local aliases", () => {
-  const FOLDER = "aino";
-
-  const createGcsimDirectory = (source: string) => {
-    const directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
-    mkdirSync(join(directory, "internal", "characters", FOLDER), { recursive: true });
-    writeFileSync(join(directory, "internal", "characters", FOLDER, "burst.go"), source);
-    return directory;
-  };
-
-  const createCharacter = (source: string) =>
-    readGcsimCharacter(
-      FOLDER,
-      new Map([
-        ["burst.go", source],
-        [GCSIM_CONFIG_FILE, "name: aino\n"],
-      ]),
-    );
+describe(resolveGoLocals, () => {
   // The alias is bound once, `player := c.Core.Combat.Player()`, before the constructor that reads it
   const SINGLE_GO = [
     "package aino",
@@ -124,9 +99,9 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
     const candidates =
       readGcsimCitedCandidates(
-        overlayFor("burst.area", 6),
-        createGcsimDirectory(CONSTANT_GO),
-        createCharacter(CONSTANT_GO),
+        overlayFor("burst.area", "burst.go", 6),
+        createGcsimDirectory("burst.go", CONSTANT_GO),
+        createGcsimCharacter("burst.go", CONSTANT_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
 
@@ -143,9 +118,9 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
     const candidates =
       readGcsimCitedCandidates(
-        overlayFor("burst.area"),
-        createGcsimDirectory(SINGLE_GO),
-        createCharacter(SINGLE_GO),
+        overlayFor("burst.area", "burst.go", 5),
+        createGcsimDirectory("burst.go", SINGLE_GO),
+        createGcsimCharacter("burst.go", SINGLE_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
 
@@ -182,8 +157,8 @@ describe("readGcsimCitedCandidates local aliases", () => {
             value: { angle: 2 * Math.PI, height: 2, radius: 10 },
           },
         },
-        createGcsimDirectory(SUM_GO),
-        createCharacter(SUM_GO),
+        createGcsimDirectory("burst.go", SUM_GO),
+        createGcsimCharacter("burst.go", SUM_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
 
@@ -237,9 +212,9 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
     const candidates =
       readGcsimCitedCandidates(
-        overlayFor("burst.area", 8),
-        createGcsimDirectory(BRANCH_GO),
-        createCharacter(BRANCH_GO),
+        overlayFor("burst.area", "burst.go", 8),
+        createGcsimDirectory("burst.go", BRANCH_GO),
+        createGcsimCharacter("burst.go", BRANCH_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
     const provenance = { file: "internal/characters/aino/burst.go", line: 8, source: KitSource.Gcsim };
@@ -255,9 +230,9 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
     const candidates =
       readGcsimCitedCandidates(
-        overlayFor("burst.area", 5),
-        createGcsimDirectory(WRITTEN_AFTER_GO),
-        createCharacter(WRITTEN_AFTER_GO),
+        overlayFor("burst.area", "burst.go", 5),
+        createGcsimDirectory("burst.go", WRITTEN_AFTER_GO),
+        createGcsimCharacter("burst.go", WRITTEN_AFTER_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
 
@@ -269,9 +244,9 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
     const candidates =
       readGcsimCitedCandidates(
-        overlayFor("burst.area", 3),
-        createGcsimDirectory(LOOP_GO),
-        createCharacter(LOOP_GO),
+        overlayFor("burst.area", "burst.go", 3),
+        createGcsimDirectory("burst.go", LOOP_GO),
+        createGcsimCharacter("burst.go", LOOP_GO),
         TALENT_GROUP_ID_MAP,
       ).get("burst.area") ?? [];
     const provenance = { file: "internal/characters/aino/burst.go", line: 3, source: KitSource.Gcsim };
@@ -288,9 +263,9 @@ describe("readGcsimCitedCandidates local aliases", () => {
 
     const candidates =
       readGcsimCitedCandidates(
-        overlayFor("skill.area", 8),
-        createGcsimDirectory(PAIRED_LOOP_GO),
-        createCharacter(PAIRED_LOOP_GO),
+        overlayFor("skill.area", "burst.go", 8),
+        createGcsimDirectory("burst.go", PAIRED_LOOP_GO),
+        createGcsimCharacter("burst.go", PAIRED_LOOP_GO),
         TALENT_GROUP_ID_MAP,
       ).get("skill.area") ?? [];
     // Row 0 sizes the circle at 3 and moves it 0.8, and row 1 sizes it at 3.5 and moves it back 1.5, so the radius is

@@ -3,8 +3,9 @@ import type { GameObjects } from "phaser";
 
 import Container from "#src/components/Container.vue";
 import Sprite from "#src/components/Sprite.vue";
-import { startTestScene, stepScene } from "#src/test/fixtures/headlessGame.test";
 import { setupGameObjectSuite } from "#src/test/fixtures/setupGameObjectSuite.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
+import { stepScene } from "#src/test/fixtures/stepScene.test";
 import { assert, describe, expect, test } from "vitest";
 import { h, nextTick, ref } from "vue";
 

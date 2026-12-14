@@ -3,10 +3,14 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 describe("websocket", () => {
+  const EXPORT_SOURCE_REGEX = /\bexport \* from "#src\/(?<path>[^"]+)"/gu;
+  // The entry's own export lines name the modules it re-exports, so a module added there is checked as well
   const WEBSOCKET_SOURCE_PATHS = [
     "websocket.ts",
-    "models/WebSocketClientAdapter.ts",
-    "models/WebSocketServerAdapter.ts",
+    ...Array.from(
+      readFileSync(join(import.meta.dirname, "websocket.ts"), "utf8").matchAll(EXPORT_SOURCE_REGEX),
+      ({ groups }) => `${groups?.path}.ts`,
+    ),
   ];
   const IMPORT_SPECIFIER_REGEX = /\bfrom\s+"(?<specifier>[^"]+)"/gu;
 

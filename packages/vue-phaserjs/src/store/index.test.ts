@@ -1,6 +1,9 @@
 import { createSceneClass } from "#src/services/shared/createSceneClass";
 import { usePhaserStore } from "#src/store/index";
-import { getTestGame, getTestPinia, removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { getTestGame } from "#src/test/fixtures/getTestGame.test";
+import { getTestPinia } from "#src/test/fixtures/getTestPinia.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { Scenes } from "phaser";
 import { setActivePinia, storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";

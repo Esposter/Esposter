@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
 import { TOPICS_HEADER } from "#shared/services/realtime/constants";
 import { formatTopicsHeaderValue } from "#shared/services/realtime/formatTopicsHeaderValue";
-import { goOnline } from "#src/composables/shared/network.test";
+import { goOnline } from "#src/composables/shared/goOnline.test";
 import { createUser } from "#src/services/message/user/createUser.test";
-import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
+import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/getLastOpenRealtimeSocketCall.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserStore } from "#src/store/message/user/index";
 import { useConnectionStore } from "#src/store/realtime/connection";

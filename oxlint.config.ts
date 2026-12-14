@@ -175,6 +175,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
       rules: { "typescript/no-unsafe-class-instance-assignment": "off" },
     },
     { files: ["**/*.test.ts"], rules: { "testing/fake-clock-only": "error", "testing/require-suite": "error" } },
+    { files: ["**/*.test.ts", "**/*.bench.ts"], rules: { "testing/one-helper-export": "error" } },
     {
       // Nuxt auto-imports Vue into the app tree alone: a package, the Nuxt configuration and `shared/` reach it by
       // Import

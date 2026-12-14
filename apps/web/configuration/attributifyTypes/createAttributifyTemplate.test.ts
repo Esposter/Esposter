@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createGenerator } from "unocss";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(createAttributifyTemplate, () => {
   const withName = `<template><div flex-col /></template>`;
@@ -179,6 +179,33 @@ describe(createAttributifyTemplate, () => {
     await expect(template.getContents()).resolves.toMatchInlineSnapshot(`
       "interface AttributifyAttributes {
 
+      }
+
+      declare module "vue" {
+        interface AllowedComponentProps extends AttributifyAttributes {}
+        interface HTMLAttributes extends AttributifyAttributes {}
+        interface SVGAttributes extends AttributifyAttributes {}
+      }
+
+      export {};
+      "
+    `);
+  });
+
+  test("declares a utility whose generation failed once the generator answers again", async () => {
+    expect.hasAssertions();
+
+    const generator = await createGenerator(unoConfig);
+    vi.spyOn(generator, "generate").mockRejectedValueOnce(new Error("generate failed"));
+    const template = createAttributifyTemplate(directory, Promise.resolve(generator));
+    await writeFile(join(directory, `${TEST_FILENAME}.vue`), withName);
+
+    await expect(template.getContents()).rejects.toThrowErrorMatchingInlineSnapshot(`[Error: generate failed]`);
+
+    await expect(template.getContents()).resolves.toMatchInlineSnapshot(`
+      "interface AttributifyAttributes {
+        "flex-col"?: unknown;
+        "flexCol"?: unknown;
       }
 
       declare module "vue" {

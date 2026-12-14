@@ -69,7 +69,7 @@ describe(useWorldPickupsStore, () => {
   test("a material source picked up goes into the bag and leaves the world, in whichever region it lies", () => {
     expect.hasAssertions();
 
-    const MATERIAL_ITEM_ID = 1001;
+    const MATERIAL_ITEM_ID = 1;
     const CRAB = { id: "", kind: { hasStandIn: true, itemId: MATERIAL_ITEM_ID }, position: { x: 1, z: 2 } };
     const materialDataMap = new Map<number, MaterialData>([
       [
@@ -80,15 +80,15 @@ describe(useWorldPickupsStore, () => {
           nameTextId: "1",
           rank: 1,
           rarity: 1,
-          stackLimit: 99,
+          stackLimit: 1,
         },
       ],
     ]);
     // The source lies in the second region, so a pick up that reads only the first region would miss it
     const { worldPickupsStore, worldSessionStore } = setUpPickups(
       new Map([
-        ["liyue", []],
-        ["mondstadt", [CRAB]],
+        ["", []],
+        [" ", [CRAB]],
       ]),
       { materialDataMap, nameText: { "1": "Crab" } },
     );

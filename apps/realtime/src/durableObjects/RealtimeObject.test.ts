@@ -1,5 +1,5 @@
 import { RealtimeObject } from "#src/durableObjects/RealtimeObject";
-import { createSocket } from "#src/services/durableObject/createMockSocket.test";
+import { createSocket } from "#src/services/durableObject/createSocket.test";
 import { createMockObjectState } from "@esposter/db-mock";
 import { SOCKET_IDENTITY_HEADER, TopicKind } from "@esposter/db-schema";
 import { v7 } from "uuid";

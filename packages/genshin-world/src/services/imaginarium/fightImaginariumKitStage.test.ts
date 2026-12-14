@@ -15,7 +15,7 @@ import { BEIDOU_CHARACTER_ID } from "#src/services/kit/characters/beidouKit";
 import { BENNETT_CHARACTER_ID } from "#src/services/kit/characters/bennettKit";
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
-import { levelCoefficientTables } from "#src/services/kit/createKitTestContext.test";
+import { levelCoefficientTables } from "#src/services/kit/levelCoefficientTables.test";
 import { readCharacterKits } from "#src/services/kit/readCharacterKits";
 import { describe, expect, test } from "vitest";
 

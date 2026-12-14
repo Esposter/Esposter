@@ -1,6 +1,6 @@
 import type { Context } from "#server/trpc/context";
 
-import { authMocks } from "#server/auth.test";
+import { authMocks } from "#server/authMocks.test";
 import { RateLimiterType } from "#server/models/rateLimiter/RateLimiterType";
 import { getAgentSession } from "#server/services/auth/getAgentSession";
 import { createMockContext } from "#server/trpc/createMockContext.test";

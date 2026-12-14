@@ -247,7 +247,7 @@ describe(useWorldTrialsStore, () => {
 
     stepTrial({ deltaMilliseconds: 1500, isPartyDown: false, isPlaying: true });
 
-    expect(trialSecondsRemaining.value).toBe(299);
+    expect(trialSecondsRemaining.value).toBe(TRIAL_PROVISIONAL_TIME_LIMIT_MILLISECONDS / 1000 - 1);
 
     stepTrial(TIMED_OUT_STEP);
 

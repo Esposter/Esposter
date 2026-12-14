@@ -6,14 +6,14 @@ import { getInitialSettings } from "#shared/services/dungeons/data/settings/Sett
 import { useSettingsOnGridClick } from "#src/composables/dungeons/scene/settings/useSettingsOnGridClick";
 import { PlayerSpecialInput } from "#src/models/dungeons/UI/input/PlayerSpecialInput";
 import { useControlsStore } from "#src/store/dungeons/controls";
-import { saveDungeons } from "#src/store/dungeons/index.test";
+import { saveDungeons } from "#src/store/dungeons/saveDungeons.test";
 import { getRowPosition } from "#src/store/dungeons/settings/getRowPosition.test";
 import { useSettingsStore } from "#src/store/dungeons/settings/index";
 import { useSettingsSceneStore } from "#src/store/dungeons/settings/scene";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/index.test"));
+vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/useDungeonsStore.test"));
 
 describe(useSettingsOnGridClick, () => {
   let controls: Controls;

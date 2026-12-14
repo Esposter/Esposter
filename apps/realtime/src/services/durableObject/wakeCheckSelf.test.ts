@@ -1,6 +1,7 @@
 import type { ColumnTopic } from "@esposter/db-schema";
 
-import { observeWakes, takeWakeFailures } from "#src/services/durableObject/wakeCheck.test";
+import { observeWakes } from "#src/services/durableObject/observeWakes.test";
+import { takeWakeFailures } from "#src/services/durableObject/takeWakeFailures.test";
 import { describe, expect, test } from "vitest";
 
 // An object whose `bump` writes the counter's topic, and whose read reports the read set it was given

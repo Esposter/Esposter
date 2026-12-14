@@ -3,8 +3,8 @@ import type { RequestEvent } from "nuxt/server";
 
 import authRoute from "#server/api/auth/[...]";
 import { auth } from "#server/auth";
-import { callObjectCalls } from "#server/composables/realtime/useCallObject.test";
-import { userObjectCalls } from "#server/composables/realtime/useUserObject.test";
+import { callObjectCalls } from "#server/composables/realtime/callObjectCalls.test";
+import { userObjectCalls } from "#server/composables/realtime/userObjectCalls.test";
 import { createCallSessionId } from "#server/services/message/call/createCallSessionId";
 import { TEST_ORIGIN } from "#shared/services/pageBuilder/constants.test";
 import { createMockDb } from "@esposter/db-mock";
@@ -37,6 +37,10 @@ describe("api/auth/[...]", () => {
   const userId = v7();
   const sessionId = v7();
   const token = v7();
+  const expectedSignOutUserObjectCalls = [
+    { args: [], method: "readJoinedCallIds", userId },
+    { args: [sessionId], method: "closeSession", userId },
+  ];
   let mockDatabase: MockDatabase;
 
   const insertUser = async (id: string) => {
@@ -83,10 +87,7 @@ describe("api/auth/[...]", () => {
     const response = await authRoute(createEvent("POST", "/api/auth/sign-out", await createSessionCookie(token)));
 
     expect(response.status).toBe(200);
-    expect(userObjectCalls).toStrictEqual([
-      { args: [], method: "readJoinedCallIds", userId },
-      { args: [sessionId], method: "closeSession", userId },
-    ]);
+    expect(userObjectCalls).toStrictEqual(expectedSignOutUserObjectCalls);
     await expect(mockDatabase.db.$count(sessionsInAuth)).resolves.toBe(0);
   });
 
@@ -124,10 +125,7 @@ describe("api/auth/[...]", () => {
     const response = await authRoute(createEvent("GET", "/api/auth/get-session", await createSessionCookie(token)));
 
     await expect(response.json()).resolves.toBeNull();
-    expect(userObjectCalls).toStrictEqual([
-      { args: [], method: "readJoinedCallIds", userId },
-      { args: [sessionId], method: "closeSession", userId },
-    ]);
+    expect(userObjectCalls).toStrictEqual(expectedSignOutUserObjectCalls);
     await expect(mockDatabase.db.$count(sessionsInAuth)).resolves.toBe(0);
   });
 });

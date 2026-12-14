@@ -3,7 +3,7 @@ import type { EffectScope } from "vue";
 
 import { createRoomMessage } from "#server/services/message/createRoomMessage.test";
 import { useMessageEvents } from "#src/composables/message/events/useMessageEvents";
-import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/openRealtimeSocket.test";
+import { getLastOpenRealtimeSocketCall } from "#src/services/realtime/getLastOpenRealtimeSocketCall.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";

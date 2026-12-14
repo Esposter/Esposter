@@ -1,6 +1,7 @@
 import { ShapeSetter } from "#src/models/setterMap/shared/ShapeSetter";
 import { ShapeSetterMap } from "#src/services/setterMap/shared/ShapeSetterMap";
-import { removeTestScene, startTestScene } from "#src/test/fixtures/headlessGame.test";
+import { removeTestScene } from "#src/test/fixtures/removeTestScene.test";
+import { startTestScene } from "#src/test/fixtures/startTestScene.test";
 import { afterEach, describe, expect, test } from "vitest";
 
 describe("shapeSetterMap", () => {

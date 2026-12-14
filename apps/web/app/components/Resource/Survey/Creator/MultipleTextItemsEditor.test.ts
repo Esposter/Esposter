@@ -1,7 +1,8 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorMultipleTextItemsEditor from "#src/components/Resource/Survey/Creator/MultipleTextItemsEditor.vue";
-import { chooseOption, submitForm } from "#src/components/Ui/driveFields.test";
+import { chooseOption } from "#src/components/Ui/chooseOption.test";
+import { submitForm } from "#src/components/Ui/submitForm.test";
 import { describe, expect, test, vi } from "vitest";
 import { SurveyMultipleTextItemInputType } from "vue-survey-engine-headless";
 

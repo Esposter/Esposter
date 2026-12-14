@@ -3,7 +3,7 @@ import type { VueWrapper } from "@vue/test-utils";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorProperties from "#src/components/Resource/Survey/Creator/Properties.vue";
-import { setFieldValue } from "#src/components/Ui/driveFields.test";
+import { setFieldValue } from "#src/components/Ui/setFieldValue.test";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { takeOne } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";

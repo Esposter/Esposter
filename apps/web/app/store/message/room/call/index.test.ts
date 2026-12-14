@@ -5,7 +5,7 @@ import type { CallParticipantRow } from "@esposter/db-schema";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createId } from "#shared/util/math/random/createId";
 import { useCallParticipantActions } from "#src/composables/message/room/call/useCallParticipantActions";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { AdminActionHookMap } from "#src/services/message/moderation/AdminActionHookMap";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";

@@ -4,7 +4,7 @@ import type { TRPCRouter } from "#server/trpc/routers/index";
 import type { RoomObjectRpc } from "@esposter/db-schema";
 import type { DecorateRouterRecord } from "@trpc/server/unstable-core-do-not-import";
 
-import { roomObject } from "#server/composables/realtime/useRoomObject.test";
+import { roomObject } from "#server/composables/realtime/roomObject.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory } from "#server/trpc/index";
 import { scheduledMessageRouter } from "#server/trpc/routers/message/scheduledMessage";

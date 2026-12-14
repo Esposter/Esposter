@@ -15,8 +15,8 @@ import { CommandType } from "#shared/models/resource/sheet/commands/CommandType"
 import { createDataSource } from "#shared/models/resource/sheet/datasource/createDataSource.test";
 import { Row } from "#shared/models/resource/sheet/datasource/Row";
 import { ResourceType } from "@esposter/db-schema";
-import { jsonDateParse } from "@esposter/shared";
-import { beforeAll, describe, expect, test } from "vitest";
+import { jsonDateParse, takeOne } from "@esposter/shared";
+import { assert, beforeAll, describe, expect, test } from "vitest";
 
 // The content of a Sheet of the given columns and rows, with the metadata and settings every Sheet carries
 const createSheetResource = (columns: Column[], rows: Row[]): SheetResource => ({
@@ -69,7 +69,9 @@ describe("sheetRouter", () => {
     });
     const content = await caller.readResourceContent({ id: newResource.id });
 
-    expect(content?.data.rows[0]?.data[column.id]).toBe(cell);
+    assert.exists(content);
+
+    expect(takeOne(content.data.rows, 0).data[column.id]).toBe(cell);
   });
 
   // A Sheet saved as the first content of a new resource, for a command to run on; answers the saved resource

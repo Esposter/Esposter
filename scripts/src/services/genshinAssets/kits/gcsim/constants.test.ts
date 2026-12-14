@@ -20,5 +20,8 @@ export const GCSIM_SARA_FIXTURE_DIRECTORY: string = join(import.meta.dirname, "f
 // A character with no talent variables, for the readers whose suites read no talent table
 export const GCSIM_EMPTY_CONFIG: GcsimConfig = { abilityHitboxesMap: new Map(), names: [], talentVariables: [] };
 
+// The character folder the suites write their gcsim directories under
+export const GCSIM_TEST_CHARACTER_FOLDER = "aino";
+
 // Fixtures only: a suite here would run again in every file that imports them
 describe.todo("constants");

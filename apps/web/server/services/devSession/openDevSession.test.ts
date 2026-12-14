@@ -1,5 +1,6 @@
 import { readSession } from "#server/services/auth/readSession";
-import { auth, db } from "#server/services/devSession/devSessionAuth.test";
+import { auth } from "#server/services/devSession/auth.test";
+import { db } from "#server/services/devSession/db.test";
 import { openDevSession } from "#server/services/devSession/openDevSession";
 import { Environment } from "#shared/models/environment/Environment";
 import { sessionsInAuth, usersInAuth } from "@esposter/db-schema";
@@ -8,7 +9,7 @@ import { afterEach, assert, describe, expect, test, vi } from "vitest";
 
 // Registered over `#server/auth` for this suite alone, so the session the route mints is read back by `readSession` and
 // The app's own better-auth instance. The module is the in-memory one the suite's other helpers use
-vi.mock(import("#server/auth"), () => import("#server/services/devSession/devSessionAuth.test"));
+vi.mock(import("#server/auth"), () => import("#server/services/devSession/auth.test"));
 
 // The row the seed writes for the driven user, the only one the route signs in
 const seedDrivenUser = () => {

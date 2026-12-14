@@ -8,7 +8,7 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceDashboardEditor from "#src/components/Resource/Dashboard/Editor.vue";
 import { DashboardSelectionKind } from "#src/models/dashboard/DashboardSelectionKind";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { DashboardEditorRegistry } from "#src/services/dashboard/editor/DashboardEditorRegistry";
 import { DashboardLayout } from "#src/services/dashboard/editor/DashboardLayout";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";

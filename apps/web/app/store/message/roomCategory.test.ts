@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { getMockSession } from "#server/trpc/getMockSession.test";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { createRoomCategory } from "#src/services/message/roomCategory/createRoomCategory.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";

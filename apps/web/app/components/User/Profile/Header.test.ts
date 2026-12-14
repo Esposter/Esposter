@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import UserProfileHeader from "#src/components/User/Profile/Header.vue";
-import { useSession } from "#src/services/auth/authClient.test";
+import { useSession } from "#src/services/auth/useSession.test";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 

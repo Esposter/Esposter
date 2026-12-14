@@ -29,6 +29,8 @@ const materialDataMap = await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL);
 const levels = await readFrostbearingTreeLevels(GAME_DATA_LOCAL_BASE_URL);
 
 describe(useWorldOfferings, () => {
+  const frostbearingTreePlace: FrostbearingTreePlace = { id: "id", position: { x: 1, z: 2 } };
+
   test("offers the bag as it stands once the tree's levels arrive, gains the levels' Adventure EXP and drops what the bag has no room for at the tree", async () => {
     expect.hasAssertions();
 
@@ -47,7 +49,6 @@ describe(useWorldOfferings, () => {
       new Map([[OfferingKind.FrostbearingTree, { heldCounts: {}, level: 1 }]]),
     );
     const gainedAdventureExps: number[] = [];
-    const frostbearingTreePlace: FrostbearingTreePlace = { id: "id", position: { x: 1, z: 2 } };
     const placedDrops: [FrostbearingTreePlace, DroppedItem[]][] = [];
     const achievementEvents: AchievementEvent[][] = [];
     events.on("achievementEvents", (emitted) => {
@@ -127,7 +128,6 @@ describe(useWorldOfferings, () => {
       offeringLandmarks: shallowRef<OfferingLandmark[]>([]),
       offeringProgressMap,
     });
-    const frostbearingTreePlace: FrostbearingTreePlace = { id: "id", position: { x: 1, z: 2 } };
     const offer = offerOffering(OfferingKind.FrostbearingTree, frostbearingTreePlace);
     const worldNow = shallowRef(Temporal.Instant.fromEpochMilliseconds(0));
     const nextOfferedBag = {

@@ -3,6 +3,10 @@ import { DIALOG_CLOSE_DURATION_MS } from "#src/services/ui/constants";
 import { v7 } from "uuid";
 import { describe, expect, onTestFinished, test, vi } from "vitest";
 
+// The lookup a dialog is handed, reading out of the list the row its target names
+const lookupFor = (items: Ref<{ id: string }[]>, target: Ref<string>) => () =>
+  items.value.find((current) => current.id === target.value);
+
 describe(useSingletonDialog, () => {
   const id = v7();
   const otherId = v7();
@@ -12,22 +16,33 @@ describe(useSingletonDialog, () => {
 
     const target = ref(id);
     const items = ref([{ id }]);
-    const { item } = useSingletonDialog(target, () => items.value.find((current) => current.id === target.value));
+    const { item } = useSingletonDialog(target, lookupFor(items, target));
 
     expect(item.value).toStrictEqual({ id });
   });
 
-  test("is open while the target is set, and clears it on close", () => {
+  test.each([
+    {
+      createTarget: () => ref<string | string[]>(id),
+      emptied: "",
+      name: "is open while the target is set, and clears it on close",
+    },
+    {
+      createTarget: () => ref<string | string[]>([id]),
+      emptied: [],
+      name: "is open while a set target holds ids, and empties it on close",
+    },
+  ])("$name", ({ createTarget, emptied }) => {
     expect.hasAssertions();
 
-    const target = ref(id);
+    const target = createTarget();
     const { isOpen } = useSingletonDialog(target);
 
     expect(isOpen.value).toBe(true);
 
     isOpen.value = false;
 
-    expect(target.value).toBe("");
+    expect(target.value).toStrictEqual(emptied);
   });
 
   // A dialog whose parent owns the lookup passes no item and must keep its target: reconciling against an item
@@ -50,7 +65,7 @@ describe(useSingletonDialog, () => {
 
     const target = ref(id);
     const items = ref([{ id }]);
-    useSingletonDialog(target, () => items.value.find((current) => current.id === target.value));
+    useSingletonDialog(target, lookupFor(items, target));
     items.value = [{ id: otherId }];
     await nextTick();
 
@@ -67,9 +82,7 @@ describe(useSingletonDialog, () => {
     });
     const target = ref(id);
     const items = ref([{ id }]);
-    const { isOpen, item } = useSingletonDialog(target, () =>
-      items.value.find((current) => current.id === target.value),
-    );
+    const { isOpen, item } = useSingletonDialog(target, lookupFor(items, target));
     isOpen.value = false;
     await nextTick();
 
@@ -87,7 +100,7 @@ describe(useSingletonDialog, () => {
 
     const target = ref(id);
     const items = ref([{ id: otherId }]);
-    useSingletonDialog(target, () => items.value.find((current) => current.id === target.value));
+    useSingletonDialog(target, lookupFor(items, target));
 
     expect(target.value).toBe("");
   });
@@ -100,7 +113,7 @@ describe(useSingletonDialog, () => {
     const target = ref(id);
     const items = ref([{ id }]);
     const scope = effectScope();
-    scope.run(() => useSingletonDialog(target, () => items.value.find((current) => current.id === target.value)));
+    scope.run(() => useSingletonDialog(target, lookupFor(items, target)));
     scope.stop();
 
     expect(target.value).toBe("");
@@ -117,19 +130,6 @@ describe(useSingletonDialog, () => {
     scope.stop();
 
     expect(target.value).toBe(id);
-  });
-
-  test("is open while a set target holds ids, and empties it on close", () => {
-    expect.hasAssertions();
-
-    const target = ref([id]);
-    const { isOpen } = useSingletonDialog(target);
-
-    expect(isOpen.value).toBe(true);
-
-    isOpen.value = false;
-
-    expect(target.value).toStrictEqual([]);
   });
 
   // A selection's delete resolves the rows still present, so a read that takes every one of them away is the same
@@ -151,7 +151,7 @@ describe(useSingletonDialog, () => {
 
     const target = ref(id);
     const items = ref([{ id }]);
-    useSingletonDialog(target, () => items.value.find((current) => current.id === target.value));
+    useSingletonDialog(target, lookupFor(items, target));
     items.value = [{ id }, { id: otherId }];
     await nextTick();
 

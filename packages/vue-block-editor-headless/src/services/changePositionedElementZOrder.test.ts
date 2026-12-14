@@ -1,8 +1,8 @@
 import type { PositionedDocument } from "#src/models/PositionedDocument";
 
+import { applyPositionedEdit } from "#src/services/applyPositionedEdit.test";
 import { changePositionedElementZOrder } from "#src/services/changePositionedElementZOrder";
 import { POSITIONED_FREE_ARROW, POSITIONED_RECTANGLE } from "#src/services/positionedConstants.test";
-import { applyPositionedEdit } from "#src/services/positionedEdit.test";
 import { describe, expect, test } from "vitest";
 
 describe(changePositionedElementZOrder, () => {
