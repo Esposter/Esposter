@@ -201,6 +201,45 @@ describe(processBlobDeletionHandler, () => {
     await expect(readBlobNames(StorageBucket.ResourceAssets)).resolves.toStrictEqual([]);
   });
 
+  // A lease covers one wave, not the whole delete: a deletion of more blobs than one wave takes a fresh lease for each
+  // Wave, so a delete that outlasts a lease cannot leave the next wave's check and delete unguarded
+  test("a named resource deletion takes a fresh lease for each wave of its blobs", async () => {
+    expect.hasAssertions();
+
+    const resourceId = takeOne(
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name: "name", resourceType: ResourceType.Webpage, userId })
+        .returning(),
+    ).id;
+    const resourceBlobNames = Array.from({ length: MAX_CONCURRENT_BLOB_DELETIONS + 1 }, (_value, index) =>
+      getResourceFileBlobName(resourceId, index.toString(16).padStart(64, "0")),
+    );
+    await Promise.all(resourceBlobNames.map(async (name) => seedBlob(StorageBucket.ResourceAssets, name)));
+    const holdersDuringDelete: (string | undefined)[] = [];
+    const bucket = getBucket(StorageBucket.ResourceAssets) as R2Bucket;
+    vi.mocked(getBucket).mockReturnValueOnce(
+      createDeletingBucket(async (names) => {
+        const [lease] = await mockDb
+          .select({ holder: resourceObjectLocksInResource.holder })
+          .from(resourceObjectLocksInResource)
+          .where(eq(resourceObjectLocksInResource.resourceId, resourceId));
+        holdersDuringDelete.push(lease?.holder);
+        await bucket.delete(names);
+      }),
+    );
+    await processBlobDeletionHandler({
+      blobNames: resourceBlobNames,
+      decidedAt: new Date(),
+      storageBucket: StorageBucket.ResourceAssets,
+    } satisfies BlobDeletionQueueMessage);
+
+    expect(holdersDuringDelete).toHaveLength(2);
+    expect(holdersDuringDelete.every((holder) => holder !== undefined)).toBe(true);
+    expect(new Set(holdersDuringDelete).size).toBe(2);
+    await expect(readBlobNames(StorageBucket.ResourceAssets)).resolves.toStrictEqual([]);
+  });
+
   // A resource whose row is gone has no lease to take, since the lease references the row, and nothing can name its
   // Blobs any more, so the deletion goes through without one rather than failing on the missing row
   test("a named resource deletion for a resource whose row is gone deletes its blobs without a lease", async () => {
