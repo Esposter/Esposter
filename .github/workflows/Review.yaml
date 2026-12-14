@@ -94,7 +94,7 @@ jobs:
   # `ai/queue` by pull and push.
   fix:
     # The settle job reads this name (`getFixJobName`) to tell whether an issue's fixer is still on it
-    name: Fix issue #${{ matrix.issue }}
+    name: "Fix issue #${{ matrix.issue }}"
     needs: review
     if: ${{ !cancelled() && needs.review.outputs.fix_issues != '' && needs.review.outputs.fix_issues != '[]' }}
     runs-on: ubuntu-latest
