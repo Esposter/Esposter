@@ -2,11 +2,8 @@ import { SAMPLE_SIZE } from "#src/services/sweeps/ledgerCoverage/constants";
 import { formatLedgerSample } from "#src/services/sweeps/ledgerCoverage/formatLedgerSample";
 import { getLedgerSample } from "#src/services/sweeps/ledgerCoverage/getLedgerSample";
 import { getTouchedLedgerSample } from "#src/services/sweeps/ledgerCoverage/getTouchedLedgerSample";
-import { readLedgerEvents } from "#src/services/sweeps/ledgerCoverage/readLedgerEvents";
-import { readLedgerStatus } from "#src/services/sweeps/ledgerCoverage/readLedgerStatus";
-import { readPartitionUnits } from "#src/services/sweeps/ledgerCoverage/readPartitionUnits";
+import { readClusteredStatus } from "#src/services/sweeps/ledgerCoverage/readClusteredStatus";
 import { readRangeChangedPaths } from "#src/services/sweeps/ledgerCoverage/readRangeChangedPaths";
-import { readTrackedQuestionUnits } from "#src/services/sweeps/ledgerCoverage/readTrackedQuestionUnits";
 import { runCommand } from "#src/services/timing/runCommand";
 import { defineCommand } from "citty";
 
@@ -36,11 +33,15 @@ await runCommand(
       name: "ai:sweep:sample",
     },
     run: ({ args }) => {
-      const ledgerCoverages = readLedgerStatus(readLedgerEvents(), readTrackedQuestionUnits());
+      const { clusters, coverages } = readClusteredStatus();
       const ledgerSamples =
         args.touched === undefined
-          ? getLedgerSample(ledgerCoverages, args.seed, SAMPLE_SIZE)
-          : getTouchedLedgerSample(ledgerCoverages, readPartitionUnits(), readRangeChangedPaths(args.touched));
+          ? getLedgerSample(coverages, args.seed, SAMPLE_SIZE)
+          : getTouchedLedgerSample(
+              coverages,
+              clusters.map(({ unit }) => unit),
+              readRangeChangedPaths(args.touched),
+            );
       for (const ledgerSample of ledgerSamples) console.info(formatLedgerSample(ledgerSample));
     },
   }),

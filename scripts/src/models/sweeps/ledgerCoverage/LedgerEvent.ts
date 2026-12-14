@@ -13,6 +13,8 @@ export interface LedgerEvent {
   ledger: string;
   // The Claude model the commit's `Co-Authored-By` trailer names (`Opus 5.5`), the one a carried trailer names, or ""
   model: string;
+  // Whether the commit is from the first day trailers name paths, so the unit is a list of them
+  namesPaths?: boolean;
   type: LedgerEventType;
   // The unit with its backticks dropped; a reopen may name a whole ledger instead, and a sample never names one
   unit?: string | undefined;

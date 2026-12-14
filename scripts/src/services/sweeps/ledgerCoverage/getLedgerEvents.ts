@@ -2,7 +2,11 @@ import type { LedgerEvent } from "#src/models/sweeps/ledgerCoverage/LedgerEvent"
 
 import { LedgerEventType, LedgerEventTypes } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
 import { getGitRecords } from "#src/services/shared/getGitRecords";
-import { SWEPT_CELL_SEPARATOR, TRAILER_VALUE_SEPARATOR } from "#src/services/sweeps/ledgerCoverage/constants";
+import {
+  PATH_TRAILERS_FROM,
+  SWEPT_CELL_SEPARATOR,
+  TRAILER_VALUE_SEPARATOR,
+} from "#src/services/sweeps/ledgerCoverage/constants";
 import { getLedgerArea } from "#src/services/sweeps/ledgerCoverage/getLedgerArea";
 import { getLedgerQuestion } from "#src/services/sweeps/ledgerCoverage/getLedgerQuestion";
 import { normalizeLedgerUnit } from "#src/services/sweeps/ledgerCoverage/normalizeLedgerUnit";
@@ -49,6 +53,11 @@ export const getLedgerEvents = (log: string, areas: readonly string[]): LedgerEv
       .filter((event) => event !== undefined)
       .map((event) => {
         const area = getLedgerArea(event.ledger, areas);
-        return { ...event, ...(area === undefined ? {} : { area }), ledger: getLedgerQuestion(event.ledger, areas) };
+        return {
+          ...event,
+          ...(area === undefined ? {} : { area }),
+          ledger: getLedgerQuestion(event.ledger, areas),
+          ...(date >= PATH_TRAILERS_FROM ? { namesPaths: true } : {}),
+        };
       });
   });

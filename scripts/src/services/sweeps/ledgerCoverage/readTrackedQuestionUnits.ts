@@ -1,5 +1,11 @@
-import { readQuestionUnits } from "#src/services/sweeps/ledgerCoverage/readQuestionUnits";
+import { readQuestionFiles } from "#src/services/sweeps/ledgerCoverage/readQuestionFiles";
 import { readTrackedFiles } from "#src/services/sweeps/ledgerCoverage/readTrackedFiles";
 
-// Each question's units over the tracked files the sweeps scan, read off the working tree in one call
-export const readTrackedQuestionUnits = (): Record<string, string[]> => readQuestionUnits(readTrackedFiles());
+// Each file-based question's cells, the tracked files it judges, each spelled as a unit cell: the path in backticks
+export const readTrackedQuestionUnits = (): Record<string, string[]> =>
+  Object.fromEntries(
+    Object.entries(readQuestionFiles(readTrackedFiles())).map(([ledger, files]) => [
+      ledger,
+      files.map((file) => `\`${file}\``),
+    ]),
+  );

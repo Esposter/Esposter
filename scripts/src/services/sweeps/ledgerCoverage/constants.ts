@@ -38,3 +38,10 @@ export const UNIT_LINE_CAP = 3000;
  * files only to the data file cap.
  */
 export const UNIT_CODE_FILE_REGEX = /\.(?:[cm]?[jt]sx?|vue|css)$/u;
+// The first day a trailer's unit names paths. A trailer from an earlier day named a unit of the retired area list,
+// Which the migration commits restate as paths, so it is history and covers no file
+export const PATH_TRAILERS_FROM = "2026-12-15";
+// The most files and bytes one reading cluster holds, so a reader is handed what one sitting reads whatever the files
+// Are: a file past the bytes reads alone
+export const CLUSTER_FILE_CAP = 20;
+export const CLUSTER_BYTE_CAP = 150_000;
