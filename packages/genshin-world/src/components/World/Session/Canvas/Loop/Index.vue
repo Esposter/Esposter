@@ -7,14 +7,14 @@ import { useSceneContext, useSceneFrame, useSceneFrameDrawn } from "vue-threejs-
 
 const emit = defineEmits<{
   beforeLoop: [clock: SceneClock];
-  context: [context: null | SceneContext];
+  context: [context: SceneContext | undefined];
   loop: [clock: SceneClock];
 }>();
 // The canvas's context is handed up as this child mounts, the first child a canvas mounts once its renderer is ready,
 // And taken back as it unmounts, since this component reads no store
 emit("context", useSceneContext());
 onUnmounted(() => {
-  emit("context", null);
+  emit("context", undefined);
 });
 // The canvas's frame events: `beforeLoop` ahead of every frame's steps, and `loop` once each frame is drawn
 useSceneFrame((clock) => {

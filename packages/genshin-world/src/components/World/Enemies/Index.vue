@@ -207,17 +207,8 @@ let isHeldPictureSettled = false;
 let drawnTargetX: number | undefined;
 let drawnTargetZ: number | undefined;
 let drawnGroundHeight: ((x: number, z: number) => number) | undefined;
-useSceneFrame(({ delta }) => {
-  const isStill = isHeld || isPaused;
-  if (!isHeld && !isPaused) fixedStepLoop.advance(delta);
-  const isTargetMoved = target?.x !== drawnTargetX || target?.z !== drawnTargetZ;
-  const isGroundChanged = getGroundHeight !== drawnGroundHeight;
-  if (isStill && isHeldPictureSettled && !isTargetMoved && !isLoadChanged && !isGroundChanged) return;
-  isHeldPictureSettled = isStill;
-  isLoadChanged = false;
-  drawnTargetX = target?.x;
-  drawnTargetZ = target?.z;
-  drawnGroundHeight = getGroundHeight;
+// Writes the drawn enemies' capsules, hit flashes and windup telegraphs, and the counts that show each of them
+const drawEnemies = (): void => {
   let flashCount = 0;
   const drawnCount = selectDrawnEnemies(enemyMap.values(), target, ENEMY_CAPACITY, drawnEnemies, drawnDistances);
   for (let index = 0; index < drawnCount; index += 1) {
@@ -243,6 +234,19 @@ useSceneFrame(({ delta }) => {
   if (sightProxy.instanceColor) sightProxy.instanceColor.needsUpdate = true;
   hitFlashMesh.instanceMatrix.needsUpdate = true;
   telegraphMesh.instanceMatrix.needsUpdate = true;
+};
+useSceneFrame(({ delta }) => {
+  const isStill = isHeld || isPaused;
+  if (!isHeld && !isPaused) fixedStepLoop.advance(delta);
+  const isTargetMoved = target?.x !== drawnTargetX || target?.z !== drawnTargetZ;
+  const isGroundChanged = getGroundHeight !== drawnGroundHeight;
+  if (isStill && isHeldPictureSettled && !isTargetMoved && !isLoadChanged && !isGroundChanged) return;
+  isHeldPictureSettled = isStill;
+  isLoadChanged = false;
+  drawnTargetX = target?.x;
+  drawnTargetZ = target?.z;
+  drawnGroundHeight = getGroundHeight;
+  drawEnemies();
 });
 </script>
 

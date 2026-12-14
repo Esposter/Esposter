@@ -135,6 +135,20 @@ watch(
     transitionSeconds = 0;
   },
 );
+// Hides the bolt, then, on a roll at the weather's rate, stands a new one on the ground round the eye
+const strikeBolt = (delta: number): void => {
+  boltMesh.visible = false;
+  if (Math.random() >= (weatherState.lightningRate / 60) * delta) return;
+  const { x, z } = precipitationUniforms.eye.value;
+  const angle = Math.random() * Math.PI * 2;
+  const distance = MathUtils.lerp(LIGHTNING_MIN_DISTANCE, LIGHTNING_MAX_DISTANCE, Math.random());
+  const strikeX = x + Math.cos(angle) * distance;
+  const strikeZ = z + Math.sin(angle) * distance;
+  boltMesh.position.set(strikeX, getGroundHeight(strikeX, strikeZ), strikeZ);
+  boltMesh.rotation.y = Math.random() * Math.PI * 2;
+  boltMesh.visible = true;
+  strikeSeconds = 0;
+};
 // After the sky, whose fog colour, sky colours and ambient light the weather's haze and a strike's flash are laid over,
 // And before the water, whose haze replaces the weather's under its surface. The particles gather round the eye, in the
 // World group's coordinates as the ground's grass does, and a strike comes at the weather's rate, one at a time, its
@@ -161,17 +175,7 @@ useSceneFrame(({ camera, delta }) => {
     return;
   }
 
-  boltMesh.visible = false;
-  if (Math.random() >= (weatherState.lightningRate / 60) * delta) return;
-  const { x, z } = precipitationUniforms.eye.value;
-  const angle = Math.random() * Math.PI * 2;
-  const distance = MathUtils.lerp(LIGHTNING_MIN_DISTANCE, LIGHTNING_MAX_DISTANCE, Math.random());
-  const strikeX = x + Math.cos(angle) * distance;
-  const strikeZ = z + Math.sin(angle) * distance;
-  boltMesh.position.set(strikeX, getGroundHeight(strikeX, strikeZ), strikeZ);
-  boltMesh.rotation.y = Math.random() * Math.PI * 2;
-  boltMesh.visible = true;
-  strikeSeconds = 0;
+  strikeBolt(delta);
 });
 </script>
 

@@ -21,6 +21,6 @@ const { bagFullHint } = storeToRefs(worldPickupsStore);
   transform: translate(-50%, -50%);
   margin: 0;
   color: v-bind(GAME_CREAM);
-  text-shadow: 0 0 4px rgb(0 0 0 / 0.8);
+  text-shadow: 0 0 0.25rem rgb(0 0 0 / 0.8);
 }
 </style>

@@ -109,7 +109,7 @@ const emit = defineEmits<{
   clearCamp: [camp: ClearedCamp];
   clearKitEffects: [];
   coldDamage: [damage: number];
-  context: [context: null | SceneContext];
+  context: [context: SceneContext | undefined];
   defeat: [enemy: Enemy, enemyDrops: EnemyDrops];
   drown: [];
   enterCombat: [];

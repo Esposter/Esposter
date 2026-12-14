@@ -11,7 +11,7 @@ import { shallowRef, watch } from "vue";
 // The context is cleared as the session stops, and the origin and the pause are read as each session starts, so a
 // Second session takes the values its own host gives it
 export const useWorldCameraStore = defineStore("world/camera", () => {
-  const context = shallowRef<null | Pick<SceneContext, "advance" | "camera">>(null);
+  const context = shallowRef<Pick<SceneContext, "advance" | "camera"> | undefined>(undefined);
   // The floating origin the camera's position is offset by, which is zero until the session starts
   let origin = new Vector3();
   let stopPauseWatch: undefined | WatchHandle;
@@ -20,7 +20,7 @@ export const useWorldCameraStore = defineStore("world/camera", () => {
     const activeCamera = getCamera();
     return activeCamera ? activeCamera.position.clone().add(origin) : origin.clone();
   };
-  const setContext = (sceneContext: null | Pick<SceneContext, "advance" | "camera">) => {
+  const setContext = (sceneContext: Pick<SceneContext, "advance" | "camera"> | undefined) => {
     context.value = sceneContext;
   };
   // A manual canvas draws only when advanced, so the frame the uncovered world is owed is drawn as the pause lifts,
@@ -38,7 +38,7 @@ export const useWorldCameraStore = defineStore("world/camera", () => {
   const stop = (): void => {
     stopPauseWatch?.();
     stopPauseWatch = undefined;
-    context.value = null;
+    context.value = undefined;
   };
   return { getCamera, readCameraPosition, setContext, start, stop };
 });

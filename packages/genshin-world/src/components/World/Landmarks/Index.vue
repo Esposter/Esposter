@@ -69,6 +69,7 @@ interface Props {
 
 const {
   getGroundHeight,
+  hiddenKinds,
   kindFamilyMap = {},
   landmarkCollider,
   lightUniforms,
@@ -103,6 +104,13 @@ const regionLandmarkEntries = computed(() =>
 );
 // The landmarks the exports draw in place of ours, read again as a region or a component's exports arrive or go
 const exportedLandmarkIds = computed(() => getExportedLandmarkIds(regionLandmarks.value, sceneExportMap.values()));
+// Each entry with whether its group is drawn: not while a witness render holds its kind, nor while an export draws it
+const landmarkEntries = computed(() =>
+  regionLandmarkEntries.value.map((entry) => ({
+    ...entry,
+    isVisible: !hiddenKinds.includes(entry.landmark.kind) && !exportedLandmarkIds.value.has(entry.landmark.id),
+  })),
+);
 // The palettes every region in reach read with its data, which each of its buildings is drawn in
 const regionPalettes = computed(() => {
   const mergedRegionPalettes: Partial<RegionPaletteMap> = {};
@@ -180,12 +188,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <SceneGroup
-    v-for="{ key, landmark, userData } of regionLandmarkEntries"
-    :key
-    :is-visible="!hiddenKinds.includes(landmark.kind) && !exportedLandmarkIds.has(landmark.id)"
-    :user-data
-  >
+  <SceneGroup v-for="{ isVisible, key, landmark, userData } of landmarkEntries" :key :is-visible="isVisible" :user-data>
     <WorldLandmarkTreeScene
       v-if="landmark.kind === LandmarkKind.Tree"
       :bark-material
