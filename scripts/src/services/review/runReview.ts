@@ -3,6 +3,7 @@ import type { ReviewRange } from "#src/models/review/ReviewRange";
 import type { ReviewRunInput } from "#src/models/review/ReviewRunInput";
 
 import { ReviewMode } from "#src/models/review/ReviewMode";
+import { ReviewProvider } from "#src/models/review/ReviewProvider";
 import { ReviewWindowStatus } from "#src/models/review/ReviewWindowStatus";
 import { checkIsBacklogOwed } from "#src/services/review/checkIsBacklogOwed";
 import { checkIsMainAncestor } from "#src/services/review/checkIsMainAncestor";
@@ -23,6 +24,7 @@ import { checkoutQueue } from "#src/services/review/git/checkoutQueue";
 import { fetchRemote } from "#src/services/review/git/fetchRemote";
 import { mergeMain } from "#src/services/review/git/mergeMain";
 import { openReviewIssues } from "#src/services/review/issues/openReviewIssues";
+import { readReviewProvider } from "#src/services/review/readReviewProvider";
 import { readReviewWindows } from "#src/services/review/readReviewWindows";
 import { recordBundleSizes } from "#src/services/review/recordBundleSizes";
 import { reviewWindows } from "#src/services/review/reviewWindows";
@@ -88,7 +90,7 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
     else if (record) recordNotices.push(...record.lines);
   }
 
-  if (!isDryRun && mode === ReviewMode.Steady && process.env.CODEX_PR_REVIEW === "true") {
+  if (!isDryRun && mode === ReviewMode.Steady && readReviewProvider() === ReviewProvider.Codex) {
     if (!verifiedTip) {
       writeReviewSummary(recordNotices);
       return;

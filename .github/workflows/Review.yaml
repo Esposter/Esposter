@@ -73,7 +73,6 @@ jobs:
           CODEX_API_KEY: ${{ vars.REVIEW_PROVIDER == 'codex' && secrets.CODEX_API_KEY || '' }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ vars.REVIEW_PROVIDER != 'codex' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           GH_TOKEN: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
-          CODEX_PR_REVIEW: ${{ vars.CODEX_PR_REVIEW }}
           FROM: ${{ inputs.from }}
           TO: ${{ inputs.to }}
         run: |

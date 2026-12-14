@@ -1,20 +1,13 @@
 import type { ReviewSessionRole } from "#src/models/review/ReviewSessionRole";
 
-import { ReviewProvider, reviewProviderSchema } from "#src/models/review/ReviewProvider";
+import { ReviewProvider } from "#src/models/review/ReviewProvider";
 import { getSessionEnvironment } from "#src/services/review/getSessionEnvironment";
+import { readReviewProvider } from "#src/services/review/readReviewProvider";
 import { ReviewProviderDefinitionMap } from "#src/services/review/ReviewProviderDefinitionMap";
 import { InvalidOperationError, omitUndefined, Operation } from "@esposter/shared";
 
 export const getSessionCommand = (role: ReviewSessionRole): { args: string[]; env: NodeJS.ProcessEnv } => {
-  const selectedResult = reviewProviderSchema.safeParse(process.env.REVIEW_PROVIDER?.trim() || ReviewProvider.Claude);
-  if (!selectedResult.success)
-    throw new InvalidOperationError(
-      Operation.Read,
-      "REVIEW_PROVIDER",
-      `expected ${Object.values(ReviewProvider).join(" or ")}`,
-    );
-
-  const selected = selectedResult.data;
+  const selected = readReviewProvider();
   const provider = ReviewProviderDefinitionMap[selected].roles.includes(role) ? selected : ReviewProvider.Claude;
   const isSelected = provider === selected;
   const model = isSelected ? process.env.REVIEW_MODEL?.trim() : undefined;

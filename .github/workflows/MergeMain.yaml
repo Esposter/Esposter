@@ -18,7 +18,7 @@ jobs:
     name: Check pending reviews
     if: >-
       github.event_name != 'issue_comment' ||
-      (vars.CODEX_PR_REVIEW == 'true' && github.event.issue.pull_request &&
+      (vars.REVIEW_PROVIDER == 'codex' && github.event.issue.pull_request &&
         github.event.comment.user.login == 'chatgpt-codex-connector[bot]' &&
         startsWith(github.event.comment.body, '<!-- codex-pull-request-review-summary -->') &&
         contains(github.event.comment.body, '"status":"completed"'))
@@ -45,7 +45,7 @@ jobs:
         if: >-
           steps.compare.outputs.status == 'behind' ||
           steps.compare.outputs.status == 'diverged' ||
-          (steps.compare.outputs.status == 'ahead' && (github.event_name == 'schedule' || vars.CODEX_PR_REVIEW == 'true')) ||
+          (steps.compare.outputs.status == 'ahead' && (github.event_name == 'schedule' || vars.REVIEW_PROVIDER == 'codex')) ||
           steps.issues.outputs.count == '1'
         env:
           GH_TOKEN: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
