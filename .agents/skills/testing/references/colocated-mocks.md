@@ -19,8 +19,8 @@ vi.mock(import("#src/services/getFoo"), () => ({ getFoo: () => fooMock.current()
 **A module whose export is a dynamic-path `Proxy` can only be mocked at the module seam.** `authClient`
 (better-auth) resolves its methods through a `Proxy`, so `useSession` is not a configurable own property and
 `vi.spyOn(authClient, "useSession")` throws rather than replacing anything. Its colocated
-`app/services/auth/authClient.test.ts` is that seam: it exports the loosely typed `useSession`/`signOut` doubles
-beside the cast `authClient`, and `app/test/setup.ts` registers it for every suite, so a suite drives the method
+`app/services/auth/authClient.test.ts` is that seam: it composes the loosely typed doubles, one per helper file
+beside it (`useSession.test.ts`, `signOut.test.ts` and the rest), into the cast `authClient`, and `app/test/setup.ts` registers it for every suite, so a suite drives the method
 it imported from the mock file and registers nothing — never a per-file factory that re-rolls the cast. The
 registration is global because the real client's session store outlives the component that read it: nanostores runs
 its cleanup on a timer, and a suite that mounted such a component unmocked saw that cleanup fire after the

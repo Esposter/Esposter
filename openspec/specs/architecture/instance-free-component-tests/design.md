@@ -42,7 +42,7 @@ A read the DOM cannot reach stays, under a disable directive whose reason opens 
 | File                                                                                    | Role                                                                              |
 | :-------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
 | `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedWrapperInstanceSyntaxes.ts` | the ban on the wrapper's instance proxy in component tests                        |
-| `apps/web/app/components/Ui/driveFields.test.ts`                                        | the field, select, file and form moves                                            |
+| `apps/web/app/components/Ui/setFieldValue.test.ts`                                      | the field move, with `chooseOption`, `chooseFile` and `submitForm` beside it      |
 | `apps/web/app/composables/shared/mountComposable.test.ts`                               | composes a composable in a mounted component and returns its result               |
 | `apps/web/app/components/PageBuilder/ContentPanel.test.ts`                              | the heaviest user of child events, driven through the form, select and file input |
 

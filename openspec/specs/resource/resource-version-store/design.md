@@ -82,7 +82,7 @@ Eviction hands the deletion path the exact set of objects nothing references, ra
 | `apps/web/server/services/resource/snapshot/chargeSnapshotVersion.ts`      | the charge for the stored bytes, after the batch                        |
 | `apps/web/server/services/resource/snapshot/readSnapshotVersionContent.ts` | reconstruct and parse one version                                       |
 | `apps/web/server/services/resource/snapshot/collectSnapshotObjects.ts`     | what an eviction or unpublish may delete                                |
-| `apps/web/server/services/resource/snapshot/withResourceObjectLock.ts`     | the per-resource lease a write and a collection both hold               |
+| `packages/db/src/services/resource/withResourceObjectLock.ts`              | the per-resource lease a write and a collection both hold               |
 | `apps/web/server/services/resource/snapshot/takeResourceRevision.ts`       | where a revision is taken and the expired and the oldest evicted        |
 | `apps/web/server/trpc/procedure/resource/createResourceProcedures.ts`      | where publishing, the public read and unpublishing are wired            |
 
