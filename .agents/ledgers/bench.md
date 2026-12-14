@@ -20,10 +20,10 @@ the two ways a bench quietly stops measuring what it names.
 
 ## Units
 
-| Unit                                                                                                                                                                               | Notes                                                                        |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `packages/keyframe-store`                                                                                                                                                          | one `test.for` per document size; every write task copies the seeded backend |
-| `apps/web/app` — `storeRefDestructure.test.ts`, `templates.bench.json`, `templates.bench.md`, `templates.bench.ts`, `templates.test.ts`, `test`, `walkElements.test.ts`, `workers` | the template checks' parse, walk and generate costs                          |
+| Unit                                                                                                                                                                                                                                                                      | Notes                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `packages/keyframe-store`                                                                                                                                                                                                                                                 | one `test.for` per document size; every write task copies the seeded backend |
+| `apps/web/app/storeRefDestructure.test.ts`, `apps/web/app/templates.bench.json`, `apps/web/app/templates.bench.md`, `apps/web/app/templates.bench.ts`, `apps/web/app/templates.test.ts`, `apps/web/app/test`, `apps/web/app/walkElements.test.ts`, `apps/web/app/workers` | the template checks' parse, walk and generate costs                          |
 
 Notes on a tree several units share:
 

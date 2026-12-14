@@ -4,7 +4,7 @@ The question is the `invariants` skill's: is a rule that must hold in many place
 
 ## Areas
 
-The areas and their units are the shared [area list](../areas/), and `pnpm ai:sweep:status invariants` says where each unit stands. It holds a note on no unit, so it keeps no area file of its own.
+Every tracked file its `Scope` names is a cell, and `pnpm ai:sweep:status invariants` says which folders still hold open files. It holds a note on no path, so it keeps no notes file of its own.
 
 ## The find recipe
 

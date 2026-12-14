@@ -4,7 +4,7 @@ The question is the write-once design's: does a declaration, or a list kept by h
 
 ## Areas
 
-The areas and their units are the shared [area list](../areas/), and `pnpm ai:sweep:status write-once` says where each unit stands. It holds a note on no unit, so it keeps no area file of its own. A pass loads this file and the area's file in the list.
+Every tracked file its `Scope` names is a cell, and `pnpm ai:sweep:status write-once` says which folders still hold open files. It holds a note on no path, so it keeps no notes file of its own.
 
 ## The find recipe
 

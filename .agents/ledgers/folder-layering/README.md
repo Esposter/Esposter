@@ -4,7 +4,7 @@ The question is whether each folder holds one layer's kind of file and holds no 
 
 ## Areas
 
-The areas and their units are the shared [area list](../areas/), and `pnpm ai:sweep:status folder-layering` says where each unit stands. The findings are the scan's own output, read fresh each time, so this folder keeps no area file: a unit's note, when one is needed, goes in the area's file beside the others.
+Every tracked file its `Scope` names is a cell, and `pnpm ai:sweep:status folder-layering` says which folders still hold open files. The findings are the scan's own output, read fresh each time, so this folder keeps no notes file.
 
 ## Find recipe
 

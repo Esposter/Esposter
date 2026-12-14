@@ -14,7 +14,7 @@ Read unit by unit, since no grep decides them:
 - A `] ?? []` fallback on an index. Most of the ninety hits are a keyed map with no entry for a key, or the type checker's answer to an index, where empty is the right value; the defect is a parallel array the loop assumes is as long as the loop, read past its end and measured as nothing, which only the loop's bounds show.
 - A note string that states a fact about what was read, such as "none", for a value the code never reads. A note's claim is checked against the branch that writes it, which no grep names.
 
-The first run of item 3 settled these, by file, since the area list names no unit for some of them:
+The first run of item 3 settled these, by file:
 
 - `packages/genshin-world/src/services/forging/constants.ts`: "FORGE_QUEUE_PLAYER_LEVELS" was "ForgeUpdateExcelConfigData"'s `playerLevel` (1, 5, 10, 15), and is now the `stats/forgeQueuePlayerLevels` table, read by key and threaded through `startForge`, `computeForgeQueueCount`, `computeForgeQueueSlots` and the Forge screen. `FORGE_ORE_ITEM_IDS` names ten ids all in `MaterialExcelConfigData`, but the enhancement recipes name eight of them, so it is not derivable from the recipes and stays.
 - `packages/genshin-world/src/services/adventureRank/constants.ts`: the wish, co-op and handbook unlock quests are "OpenStateConfigData"'s "OPEN_STATE_COND_QUEST" params (2010001, 35001). The screen-to-row mapping is not in the dump, since "SystemOpenUIConfigData" names icons and not screens, so `ScreenKindOpenRankMap` (the wiki's Game System Unlocks table) is not moved.

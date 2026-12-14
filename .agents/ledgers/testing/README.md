@@ -30,7 +30,7 @@ of environment, so the rule cannot fail anywhere else and the rows outside it ke
 
 ## Areas
 
-The areas and their units are the shared [area list](../areas/), and `pnpm ai:sweep:status testing` says where each unit stands. It keeps an area file only for the units it holds a note on: [app-shell](app-shell.md), [dungeons](dungeons.md), [messaging](messaging.md), [packages](packages.md), [resource](resource.md), [server](server.md), [shared](shared.md) and [tooling](tooling.md). A pass loads this file, the unit's bullet in the list and this ledger's file for the area where it has one.
+Every tracked file its `Scope` names is a cell, and `pnpm ai:sweep:status testing` says which folders still hold open files. It keeps a notes file only for the paths it holds a note on: [app-shell](app-shell.md), [dungeons](dungeons.md), [messaging](messaging.md), [packages](packages.md), [resource](resource.md), [server](server.md), [shared](shared.md) and [tooling](tooling.md). A pass loads this file and the notes file for the paths it reads.
 
 ## Find recipe
 
