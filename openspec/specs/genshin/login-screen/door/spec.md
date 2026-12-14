@@ -48,12 +48,12 @@ A click SHALL open the door only once the door has formed, and a click made whil
 
 ### Requirement: Camera rush to the door
 
-When the door is clicked, the camera SHALL close 41% of its distance to the door in the first third of a second, gathering speed as it goes, and SHALL stop short of the door under the white.
+When the door is clicked, the camera SHALL close a fixed share of its distance to the door within a short rush, gathering speed as it goes, and SHALL stop short of the door under the white.
 
 #### Scenario: Click rushes the camera
 
 - **WHEN** the player clicks the formed door
-- **THEN** the camera closes 41% of its distance to the door in the first third of a second
+- **THEN** the camera closes its share of the distance to the door within the rush
 - **AND** it stops short of the door under the white
 
 ### Requirement: Door lights from its middle

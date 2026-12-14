@@ -5,15 +5,18 @@ A screen's interface is laid out by the game's own tree. Unity places every piec
 ## How it works
 
 ```mermaid
-flowchart LR
-  MEASURED["Pieces the tree cannot hold: measured"] --> LEAF["Scoped CSS inside the GameRect holding it"]
-  RECT["GameRect: nested in the nearest GameRect, or on the canvas"] --> LEAF
+flowchart TD
+  TREE["Game RectTransform tree"] --> FIT["fitInterfaceRects keys each rect by path"]
+  FIT --> RECORD["Screen's named rects"]
+  RECORD --> NEST["GameRect nests each piece in its parent's box"]
+  NEST --> CSS["toCanvasRectStyle turns each rect into calc() offsets"]
+  NEST --> SCOPED["Pieces the tree cannot hold: scoped CSS in the holding GameRect"]
 ```
 
 - **The tree is the screen's data.** `genshin:assets interface` exports the screen's RectTransforms from the game's block, outside the repository like every other reference (`scripts/src/services/genshinAssets/interface/extractComponentInterface.ts`). The screen's `fit` turns it into its `interfaceRects` record with `fitInterfaceRects`: every piece's anchors, pivot, position and size in canvas units, and its scale where it is not one, keyed by its path under the interface's root. The root is the canvas itself, so it is left out (`scripts/src/services/genshinAssets/fit/fitInterfaceRects.test.ts`). Each screen reads its rects from their published record in the [hosted game data](../hosted-game-data/design.md) and keeps only the pieces it places by, each named by the screen's own value set of them (`HudInterfaceRectName` for the [HUD](../hud/design.md), `LoginInterfaceRectName` for the login, whose rects the opening reads during its splashes) (`packages/genshin-world/src/generated/gameDataLock.json`, keys `hud/interfaceRects` and `login/interfaceRects`).
 - **One component nests the tree.** `GameRect` takes a piece's rect and draws a box placed by it inside its game parent's box, or on the canvas when its `parent` is the canvas's own rect, which is the default for a root. A nested piece takes its parent's resolved rect explicitly: the parent exposes it as a slot prop, `<GameRect v-slot="{ rect: centerRect }" ...>`, and the child passes it as `:parent="centerRect"`. The markup reads as the game's tree: `<GameRect :rect="interfaceRects['GrpLogin/Bottom']">` holds the `GameRect` of `GrpLogin/Bottom/CurrentAccount`, which holds that of its build string.
 - **The browser is the layout engine.** A RectTransform's corners are its anchors' points in the parent plus `offsetMin = anchoredPosition − sizeDelta × pivot` and `offsetMax = offsetMin + sizeDelta`, which absolute positioning with `calc()` expresses exactly (`toCanvasRectStyle`, over `computeRectOffsets`; `packages/genshin-interface/src/services/computeRectOffsets.test.ts`, `packages/genshin-interface/src/services/toCanvasRectStyle.test.ts`), at no cost per piece. A layout engine of its own (Yoga, Taffy) would lay out a different model and need Unity's rebuilt on top of it.
-- **A scaled piece scales about its pivot.** A rect whose scale is not one takes it as a CSS `scale` with its origin at the pivot, as Unity scales a RectTransform, so a piece pivoted at a corner keeps that corner where the tree places it. Whether the minimap's `GrpMap` is pivoted at a corner is open below.
+- **A scaled piece scales about its pivot.** A rect whose scale is not one takes it as a CSS `scale` with its origin at the pivot, as Unity scales a RectTransform, so a piece pivoted at a corner keeps that corner where the tree places it. Whether the minimap's `GrpMap` is pivoted at a corner is open (see Open).
 - **A layout group's children are left out.** A `GridLayoutGroup` places its children at run time, so their rects read zero; the fit keeps the group's own rect and drops everything under it (`scripts/src/services/genshinAssets/fit/fitInterfaceRects.test.ts`), and the group's stacking and spacing are scoped CSS on its `GameRect`, measured off a recording.
 - **What the tree cannot hold is measured inside the piece holding it.** A prefab the page loads at run time, such as the door's prompt in `BtnPressStart`, has no rect in the page's block, and a script that resizes a piece at run time (the age rating's layout adaptor) makes its rect a container only. Each is measured on a recording and written as CSS inside the `GameRect` it loads into, so it still rides with its parent. A line of text is set by the game's text component at run time, so its place inside its rect is measured too.
 - **The game's clips play on the same tree.** Each `GameRect` a clip moves carries its path under the clips' root as its `data-clip-target`, so a fade the game plays on a parent fades everything the markup nests in it, as the door's prompt fades with `Center/SwitchServer` (the login clips `Ani_LoginMainPage_FadeIn` and `Ani_LoginMainPage_FadeOut` in `{data-root}/genshin-parity/extracted/login/clips/clips.json` each carry a curve on that path). The tag's name appears in `packages/genshin-interface/src/services/playInterfaceClip.ts`, `packages/genshin-world/src/models/login/LoginInterfaceClipTarget.ts` and `packages/genshin-world/src/components/Login/Interface/Index.vue`.
@@ -36,8 +39,9 @@ flowchart LR
 
 ## Open
 
-The requirement-level open items (a nested piece's placement, the scale origin, the layout group's spacing, the clip's tag and the run-time prefab's place) sit on the [spec's Open list](spec.md). The items below are this page's own.
+The requirement-level open items (the layout group's spacing, the clip's tag, the run-time prefab's place, the named filter and the calc mapping) sit on the [spec's Open list](spec.md). The items below are this page's own.
 
+- [ ] **Whether the minimap's `GrpMap` is pivoted at a corner** — no source yet: the record cited under Sources gives its local scale, and no source the page cites gives its pivot.
 - [ ] **The prompt's 38-unit measure is taken off a recording** — no source yet: the recording is not named.
 
 ## Sources

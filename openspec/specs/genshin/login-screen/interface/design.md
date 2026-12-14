@@ -5,12 +5,14 @@ The login page drawn over the scene: the title and its account label, the status
 ## How it works
 
 ```mermaid
-stateDiagram-v2
-  [*] --> Stage
-  Stage --> Clip: playInterfaceClip plays the stage's clip
-  Clip --> White: the white curtain fades the page in or out
-  White --> Begin: the entering fade ends
-  Begin --> [*]
+sequenceDiagram
+  participant Stage as Login interface
+  participant Play as playInterfaceClip
+  participant Opening as Opening
+  Stage->>Play: stage begins, the curtain and fade in
+  Stage->>Play: click, the title fades out
+  Stage->>Play: entering, the page fades into white
+  Play-->>Opening: begin, when the entering fade ends
 ```
 
 - **The stages set which buttons show.** The title has the notices and exit; the door has settings, repair, notices and exit (packages/genshin-world/src/components/Login/Interface/Index.vue). The door's buttons and prompt show as the [door](../door/design.md) page sets them.

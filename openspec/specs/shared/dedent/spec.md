@@ -79,21 +79,15 @@ The template tag SHALL cook the single-letter, numeric and Unicode escapes of a 
 - **THEN** the escape appears in the result as typed
 - **AND** no error is thrown
 
-### Requirement: A string argument keeps its escapes unless asked to cook them
+### Requirement: A string argument keeps its escapes
 
-The template tag SHALL take a string argument as raw text and SHALL cook its escapes only when the escape option is set.
+The template tag SHALL take a string argument as raw text and SHALL NOT cook its escapes.
 
-#### Scenario: A string keeps its backslash sequences by default
+#### Scenario: A string keeps its backslash sequences
 
 - **GIVEN** a string argument holding a backslash followed by the letter n
 - **WHEN** a caller calls the tag with the string as a function argument
 - **THEN** the backslash and the letter n remain in the result
-
-#### Scenario: Cooking a string is opt-in
-
-- **GIVEN** a string argument holding a backslash followed by the letter n
-- **WHEN** a caller calls the tag with the escape option set
-- **THEN** the sequence is cooked into a line break
 
 ### Requirement: A line continuation joins its line to the next
 
@@ -105,21 +99,15 @@ The template tag SHALL join a line ending in a backslash to the line after it.
 - **WHEN** a caller tags the template
 - **THEN** the following line continues on the same line of the result
 
-### Requirement: The result is trimmed of its surrounding whitespace by default
+### Requirement: The result is always trimmed of its surrounding whitespace
 
-The template tag SHALL trim the leading and trailing whitespace of its result unless the trim option is turned off.
+The template tag SHALL trim the leading and trailing whitespace of its result.
 
-#### Scenario: Surrounding whitespace is removed by default
+#### Scenario: Surrounding whitespace is removed
 
 - **GIVEN** a template with blank lines before and after its text
 - **WHEN** a caller tags the template
 - **THEN** the result begins and ends with its text
-
-#### Scenario: Turning the trim off keeps the surrounding whitespace
-
-- **GIVEN** a template with blank lines before and after its text
-- **WHEN** a caller tags the template with the trim option turned off
-- **THEN** the surrounding whitespace remains in the result
 
 #### Scenario: An escaped newline at the end survives the trim
 
@@ -127,29 +115,12 @@ The template tag SHALL trim the leading and trailing whitespace of its result un
 - **WHEN** a caller tags the template
 - **THEN** the result ends in a line break
 
-### Requirement: Interpolated multi-line values align only when asked to
+### Requirement: Interpolated multi-line values are inserted as given
 
-The template tag SHALL indent each line of a multi-line interpolated value to the indentation of the line it is inserted on, and SHALL do so only when the align option is set.
+The template tag SHALL insert each interpolated value as typed, without indenting its lines to the line it is inserted on.
 
-#### Scenario: A multi-line value takes the indentation of its insertion line
+#### Scenario: Values keep their own indentation
 
-- **GIVEN** the align option set
-- **WHEN** a caller interpolates a multi-line value on an indented line
-- **THEN** each following line of the value is indented to match that line
-
-#### Scenario: Values are inserted as given by default
-
-- **GIVEN** the default options
-- **WHEN** a caller interpolates a multi-line value on an indented line
+- **GIVEN** a template with an interpolated multi-line value on an indented line
+- **WHEN** a caller tags the template
 - **THEN** the lines of the value keep their own indentation
-
-### Requirement: Options derive a new tag without changing the original
-
-The template tag SHALL return a new tag with the given options merged over the current ones and SHALL leave the original tag's options unchanged.
-
-#### Scenario: Options applied to a derived tag
-
-- **GIVEN** a tag with its default options
-- **WHEN** a caller derives a new tag with one option changed
-- **THEN** the new tag applies the changed option
-- **AND** the original tag keeps its default options

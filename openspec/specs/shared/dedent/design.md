@@ -111,7 +111,7 @@ Every issue and pull request in `dmnd/dedent` has one verdict, and the [dependen
 | [#75](https://github.com/dmnd/dedent/issues/75)   | False positive — docs                        | changelog, no behaviour                                                            |
 | [#76](https://github.com/dmnd/dedent/issues/76)   | Out of scope                                 | owner: TC39 String.dedent proposal, at stage 2; no caller depends on its rules     |
 | [#77](https://github.com/dmnd/dedent/issues/77)   | False positive — maintenance                 | removes Flow files, no behaviour                                                   |
-| [#78](https://github.com/dmnd/dedent/issues/78)   | In scope — feature                           | #78 #12 keeps a multi-line JSON value's indentation when aligned                   |
+| [#78](https://github.com/dmnd/dedent/issues/78)   | Feature — not built                          | no align option; an interpolated value is inserted as typed                        |
 | [#79](https://github.com/dmnd/dedent/issues/79)   | False positive — usage                       | owner: a registry mirror, not dedent                                               |
 | [#80](https://github.com/dmnd/dedent/issues/80)   | Out of scope — tooling                       | owner: the upstream's publishing tokens                                            |
 | [#81](https://github.com/dmnd/dedent/issues/81)   | False positive — documented behaviour        | #81 removes only the indentation every line shares                                 |
@@ -129,8 +129,8 @@ Every issue and pull request in `dmnd/dedent` has one verdict, and the [dependen
 | [#93](https://github.com/dmnd/dedent/issues/93)   | Out of scope — packaging (superseded by ESM) | owner: `packages/shared` build; no engines field                                   |
 | [#94](https://github.com/dmnd/dedent/issues/94)   | False positive — fixed upstream, pinned      | #94 turns a carriage return escape into a carriage return                          |
 | [#95](https://github.com/dmnd/dedent/issues/95)   | In scope — defect                            | #95 keeps an escaped backslash from escaping the escape after it                   |
-| [#96](https://github.com/dmnd/dedent/issues/96)   | In scope — feature                           | with trimWhitespace                                                                |
-| [#97](https://github.com/dmnd/dedent/issues/97)   | In scope — feature                           | with trimWhitespace                                                                |
+| [#96](https://github.com/dmnd/dedent/issues/96)   | Feature — not built                          | no trimWhitespace option; the result is always trimmed                             |
+| [#97](https://github.com/dmnd/dedent/issues/97)   | Feature — not built                          | no trimWhitespace option; the result is always trimmed                             |
 | [#98](https://github.com/dmnd/dedent/issues/98)   | False positive — release                     | release PR                                                                         |
 | [#99](https://github.com/dmnd/dedent/issues/99)   | False positive — docs                        | badges, no behaviour                                                               |
 | [#100](https://github.com/dmnd/dedent/issues/100) | False positive — docs                        | badges, no behaviour                                                               |

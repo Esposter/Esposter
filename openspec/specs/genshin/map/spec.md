@@ -60,10 +60,10 @@ Choosing a landmark on the map or in the jump list SHALL fade the screen to the 
 - **WHEN** the player chooses a statue on the map
 - **THEN** the screen fades to pale grey, the character is placed at the statue's arrival facing its turn, and the screen fades back in
 
-#### Scenario: Cross-region fade durations
+#### Scenario: Cross-region fade
 
 - **WHEN** a cross-region jump fades
-- **THEN** the fade out takes 801 milliseconds and the fade in takes 200 milliseconds
+- **THEN** the screen holds the pale grey between the fade out and the fade in
 
 ### Requirement: Jump list for the keyboard and screen readers
 

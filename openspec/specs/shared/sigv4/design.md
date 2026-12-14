@@ -38,11 +38,11 @@ The surface is the slice R2 uses:
 | An "AwsClient" that takes a `Request`, clones bodies, and caches signing keys | Functions over a URL and headers; no `Request`, no cache         | No caller passes a `Request`; deriving a key is four HMACs beside a network round trip |
 | Session tokens, SigV2-era services, "appendSessionToken"                      | None                                                             | R2 tokens carry no session                                                             |
 
-Measured: aws4fetch was 64 KB installed across three packages' manifests; the signer is about 250 lines of our own code, comments included, in `@esposter/shared`, with no dependency.
+The signer is a few hundred lines of our own code in `@esposter/shared`, with no dependency.
 
 ## Upstream
 
-Every issue and pull request of [mhart/aws4fetch](https://github.com/mhart/aws4fetch) (85: 24 open, 61 closed) has one verdict. The in-scope rows are below; a regression test is named by its issue number. Each defect's Proof names its regression test, which runs against this signer. The table does not record which defects a probe reproduced against aws4fetch 1.0.20 before the rewrite, since that API differs from ours and the test cannot be pointed at it unchanged; the Verdict is the tracker's report, not a probe's result.
+Every issue and pull request of [mhart/aws4fetch](https://github.com/mhart/aws4fetch) has one verdict. The in-scope rows are below; a regression test is named by its issue number. Each defect's Proof names its regression test, which runs against this signer. The table does not record which defects a probe reproduced against aws4fetch 1.0.20, since that API differs from ours and the test cannot be pointed at it unchanged; the Verdict is the tracker's report, not a probe's result.
 
 | Issue                                               | Verdict             | Proof                                                                                                                |
 | :-------------------------------------------------- | :------------------ | :------------------------------------------------------------------------------------------------------------------- |
@@ -64,12 +64,12 @@ Every issue and pull request of [mhart/aws4fetch](https://github.com/mhart/aws4f
 | [#69](https://github.com/mhart/aws4fetch/issues/69) | Feature — not built | A network error is thrown, not retried: whether a request is safe to repeat after it may have landed is the caller's |
 | [#84](https://github.com/mhart/aws4fetch/issues/84) | Feature — not built | A 408 is outside the 5xx and 429 policy, which no caller has met                                                     |
 
-Two defects the tracker does not hold, found in the audit's probes and fixed here: a literal `+` in an S3 path (`keeps a literal plus in an S3 path as a plus`), and a repeated query name (`keeps every pair of a repeated query name`).
+Two defects the tracker does not hold, fixed here: a literal `+` in an S3 path (`keeps a literal plus in an S3 path as a plus`), and a repeated query name (`keeps every pair of a repeated query name`).
 
-The other 68 items, by class (10 + 7 + 25 + 43 = 85):
+The remaining items, by class:
 
-- **Out of scope (25)** — other services and hosts (#12, #13, #30, #45, #48, #53, #59, #76, #79, #82), runtimes we do not run on or that now ship `fetch` and Web Crypto (#3, #22, #47, #61, #70), the upstream's own tooling and dependency bumps (#9, #21, #24, #37, #49, #71, #75), other services' URI encoding (#26), globals injection into the client (#43), and headers a proxy rewrites in transit (#77), whose constraint is that only headers sent unchanged are signed.
-- **False positive (43)** — fixed in an upstream release (#6, #7, #8, #16, #17, #18, #19, #29, #35, #41, #42, #44, #57, #58, #60, #62), duplicates (#32 of #15, #56 of #57), usage questions (#1, #2, #4, #14, #15, #20, #23, #25, #27, #28, #31, #33, #34, #38, #40, #51, #63, #64, #66, #67, #68, #72, #78) and documentation gaps (#10, #11).
+- **Out of scope** — other services and hosts (#12, #13, #30, #45, #48, #53, #59, #76, #79, #82), runtimes we do not run on or that now ship `fetch` and Web Crypto (#3, #22, #47, #61, #70), the upstream's own tooling and dependency bumps (#9, #21, #24, #37, #49, #71, #75), other services' URI encoding (#26), globals injection into the client (#43), and headers a proxy rewrites in transit (#77), whose constraint is that only headers sent unchanged are signed.
+- **False positive** — fixed in an upstream release (#6, #7, #8, #16, #17, #18, #19, #29, #35, #41, #42, #44, #57, #58, #60, #62), duplicates (#32 of #15, #56 of #57), usage questions (#1, #2, #4, #14, #15, #20, #23, #25, #27, #28, #31, #33, #34, #38, #40, #51, #63, #64, #66, #67, #68, #72, #78) and documentation gaps (#10, #11).
 
 ## Notes
 
@@ -91,7 +91,7 @@ The other 68 items, by class (10 + 7 + 25 + 43 = 85):
 
 ## Sources
 
-- The upstream repository, [mhart/aws4fetch](https://github.com/mhart/aws4fetch), and its issue tracker, read whole before the rewrite.
+- The upstream repository, [mhart/aws4fetch](https://github.com/mhart/aws4fetch), and its issue tracker, read whole.
 - [Signature Version 4 for API requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html), the canonical request and the signing key's derivation.
 - [Authenticating Requests: Using Query Parameters](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html) and [Using the Authorization Header](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-header-based-auth.html), whose examples are the suite's two published signatures.
 - [R2 presigned URLs](https://developers.cloudflare.com/r2/api/s3/presigned-urls/), the seven-day limit and the `auto` region.
