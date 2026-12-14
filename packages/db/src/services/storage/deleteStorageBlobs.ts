@@ -21,7 +21,9 @@ import { chunk, getResultAsync, rethrowRejections } from "@esposter/shared";
 // Handed each wave's owners as the wave lands, for the same reason the release itself does not wait: a wave that gives
 // Bytes back and then throws would otherwise announce nothing, and the redelivery that follows re-resolves a smaller
 // Set, one that can be empty, leaving the meter stale with nothing left to fix it. Deduped across waves, so a
-// Directory-sized deletion costs its owner one re-read rather than one per wave.
+// Directory-sized deletion costs its owner one re-read rather than one per wave: the first wave to release an owner
+// Announces it, and an owner a later wave releases again is announced once more, after the last wave or before a
+// Rethrow, since that later wave moved the meter with nothing said.
 export const deleteStorageBlobs = async (
   db: Database,
   bucket: UndeletableR2Bucket,
@@ -30,6 +32,13 @@ export const deleteStorageBlobs = async (
   onReleased: (userIds: UserInAuth["id"][]) => Promise<void>,
 ): Promise<void> => {
   const releasedUserIds = new Set<UserInAuth["id"]>();
+  const staleUserIds = new Set<UserInAuth["id"]>();
+  const announceStaleUserIds = async () => {
+    if (staleUserIds.size === 0) return;
+    const userIds = [...staleUserIds];
+    staleUserIds.clear();
+    await onReleased(userIds);
+  };
   for (const blobNamesChunk of chunk(blobNames, MAX_CONCURRENT_BLOB_DELETIONS)) {
     const errors: Error[] = [];
     /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- exception: the one primitive that deletes from a
@@ -42,13 +51,18 @@ export const deleteStorageBlobs = async (
       },
     );
     // After the blobs are gone, so a release can never hand bytes back for a blob still stored
-    const newlyReleasedUserIds = (await releaseStorageLedgerEntries(db, bucketName, deletedBlobNames)).filter(
-      (userId) => !releasedUserIds.has(userId),
-    );
-    for (const newlyReleasedUserId of newlyReleasedUserIds) releasedUserIds.add(newlyReleasedUserId);
+    const newlyReleasedUserIds: UserInAuth["id"][] = [];
+    const releasedWaveUserIds = await releaseStorageLedgerEntries(db, bucketName, deletedBlobNames);
+    for (const userId of releasedWaveUserIds)
+      if (releasedUserIds.has(userId)) staleUserIds.add(userId);
+      else newlyReleasedUserIds.push(userId);
+    for (const userId of newlyReleasedUserIds) releasedUserIds.add(userId);
     if (newlyReleasedUserIds.length > 0) await onReleased(newlyReleasedUserIds);
     // Rethrown once the release has landed, never before it: the failure is what makes the queue redeliver, and the
-    // Blobs this wave did remove must not wait for that redelivery to be given back
+    // Blobs this wave did remove must not wait for that redelivery to be given back. The stale owners are announced
+    // Before the rethrow too, since a redelivery re-resolves only what is left and would never see them
+    if (errors.length > 0) await announceStaleUserIds();
     rethrowRejections(errors);
   }
+  await announceStaleUserIds();
 };

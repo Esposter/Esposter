@@ -2,11 +2,13 @@ import type { UndeletableR2Bucket } from "#src/models/storage/UndeletableR2Bucke
 import type { Database, ResourceInResource } from "@esposter/db-schema";
 
 import { createUser } from "#src/services/message/createUser.test";
+import { getRowsPerStatement } from "#src/services/shared/getRowsPerStatement";
 import { deleteStorageBlobs } from "#src/services/storage/deleteStorageBlobs";
 import { listBlobNames } from "#src/services/storage/listBlobNames";
 import { createMockDb } from "@esposter/db-mock";
 import { setupMockBucket } from "@esposter/db-mock/vitest";
-import { StorageBucket, storageLedgerInStorage, usersInAuth } from "@esposter/db-schema";
+import { MAX_CONCURRENT_BLOB_DELETIONS, StorageBucket, storageLedgerInStorage, usersInAuth } from "@esposter/db-schema";
+import { chunk } from "@esposter/shared";
 import { v7 } from "uuid";
 import { beforeAll, describe, expect, test } from "vitest";
 
@@ -77,5 +79,52 @@ describe(deleteStorageBlobs, () => {
       otherHeldBlobName,
     ]);
     await expect(readStorageBytesUsed()).resolves.toBe(countedBytes * 2);
+  });
+
+  // An owner a later wave releases again is announced with the counter as its first wave left it, so the announcement
+  // Has to be sent once more after the last wave, or the meter keeps showing bytes the second wave gave back
+  test("announces an owner's final counter when a later wave releases it again", async () => {
+    expect.hasAssertions();
+
+    const otherUserId = v7();
+    const otherResourceId: ResourceInResource["id"] = v7();
+    const otherBlobNames = Array.from(
+      { length: MAX_CONCURRENT_BLOB_DELETIONS + 1 },
+      (_value, index) => `${otherResourceId}/${index}`,
+    );
+    const bucket = getBucket();
+    await db.insert(usersInAuth).values(createUser(otherUserId, new Date(0), "other"));
+    await Promise.all(otherBlobNames.map((blobName) => bucket.put(blobName, "")));
+    await Promise.all(
+      chunk(otherBlobNames, getRowsPerStatement(storageLedgerInStorage)).map((blobNamesChunk) =>
+        db
+          .insert(storageLedgerInStorage)
+          .values(
+            blobNamesChunk.map((blobName) => ({
+              blobName,
+              countedBytes,
+              declaredBytes: countedBytes,
+              expiresAt: new Date(0),
+              reconciledAt: new Date(0),
+              storageBucket: StorageBucket.ResourceAssets,
+              userId: otherUserId,
+            })),
+          ),
+      ),
+    );
+    await db.update(usersInAuth).set({ storageBytesUsed: countedBytes * otherBlobNames.length });
+    const announcedBytesUsed: (number | undefined)[] = [];
+
+    await deleteStorageBlobs(db, bucket, StorageBucket.ResourceAssets, otherBlobNames, async (userIds) => {
+      expect(userIds).toStrictEqual([otherUserId]);
+
+      const row = await db.query.usersInAuth.findFirst({
+        columns: { storageBytesUsed: true },
+        where: { id: { eq: otherUserId } },
+      });
+      announcedBytesUsed.push(row?.storageBytesUsed);
+    });
+
+    expect(announcedBytesUsed).toStrictEqual([countedBytes, 0]);
   });
 });
