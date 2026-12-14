@@ -1,3 +1,5 @@
+import type { SourceWordCache } from "#src/models/sweeps/staleNames/SourceWordCache";
+
 import { APP_DIRECTORY, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { addWords } from "#src/services/sweeps/staleNames/addWords";
@@ -17,9 +19,11 @@ const NUXT_DECLARATIONS_DIRECTORY = join(REPOSITORY_ROOT, APP_DIRECTORY, ".nuxt"
 // Own words vouch for nothing, so a name only a comment holds is not here. A source file whose modification time and
 // Size still match the cache is not read again, and a tree none of whose files changed takes its words from the cache
 // Rather than from every entry
-export const readSourceNames = (): Set<string> => {
+export const readSourceNames = (
+  paths: string[] = readSweepFilePaths("."),
+  sourceEntries: SourceWordCache = readSourceEntries(paths),
+): Set<string> => {
   const names = new Set<string>();
-  const paths = readSweepFilePaths(".");
 
   for (const path of paths) {
     for (const segment of path.split("/")) {
@@ -30,7 +34,7 @@ export const readSourceNames = (): Set<string> => {
     const componentPath = COMPONENT_PATH_REGEX.exec(path)?.groups?.componentPath;
     if (componentPath) names.add(getComponentName(componentPath));
   }
-  const { codeWords } = readSourceEntries(paths);
+  const { codeWords } = sourceEntries;
 
   for (const declarationPath of globSync("**/*.d.ts", { cwd: NUXT_DECLARATIONS_DIRECTORY }))
     addWords(names, readFileSync(join(NUXT_DECLARATIONS_DIRECTORY, declarationPath), "utf8"));

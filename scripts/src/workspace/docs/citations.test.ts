@@ -7,6 +7,7 @@ import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { SKILLS_DIRECTORY } from "#src/services/sweeps/constants";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { getSkillName } from "#src/services/sweeps/skillDocs/getSkillName";
+import { readSourceEntries } from "#src/services/sweeps/staleNames/readSourceEntries";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { checkHasGlobMatch } from "#src/workspace/source/checkHasGlobMatch.test";
 import { AGENT_WORKTREES_DIRECTORY, APP_RELATIVE_PREFIXES } from "@esposter/configuration/constants";
@@ -47,7 +48,8 @@ describe("citations", () => {
   // A token is a path when its first segment names something git tracks at the repo root or it carries an
   // App-relative prefix — which keeps the identifier tokens in the same prose (`useQuery`, `--no-cache`) and the
   // Install-time paths (`node_modules/.vite`) out of the check.
-  const repositoryEntryNames = new Set(readSweepFilePaths(".").map((path) => takeOne(path.split("/"), 0)));
+  const treePaths = readSweepFilePaths(".");
+  const repositoryEntryNames = new Set(treePaths.map((path) => takeOne(path.split("/"), 0)));
   const checkIsRepositoryPath = (token: string) =>
     REPOSITORY_PATH_REGEX.test(token) &&
     !token.startsWith(AGENT_WORKTREES_DIRECTORY) &&
@@ -92,7 +94,7 @@ describe("citations", () => {
   test("every path a source comment cites exists", { timeout: TREE_READ_TIMEOUT_MS }, async () => {
     expect.hasAssertions();
 
-    await expect(checkCitesResolve(readSourceComments())).resolves.toStrictEqual([]);
+    await expect(checkCitesResolve(readSourceComments(readSourceEntries(treePaths)))).resolves.toStrictEqual([]);
   });
 
   test("every cited skill exists", () => {

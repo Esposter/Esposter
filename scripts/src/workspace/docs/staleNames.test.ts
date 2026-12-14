@@ -1,7 +1,11 @@
+import type { SourceWordCache } from "#src/models/sweeps/staleNames/SourceWordCache";
+
 import { readCitingPages } from "#src/services/citations/readCitingPages";
 import { readSourceComments } from "#src/services/citations/readSourceComments";
+import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { getStaleNames } from "#src/services/sweeps/staleNames/getStaleNames";
 import { readDependencyNames } from "#src/services/sweeps/staleNames/readDependencyNames";
+import { readSourceEntries } from "#src/services/sweeps/staleNames/readSourceEntries";
 import { readSourceNames } from "#src/services/sweeps/staleNames/readSourceNames";
 import { beforeAll, describe, expect, test } from "vitest";
 
@@ -18,11 +22,15 @@ import { beforeAll, describe, expect, test } from "vitest";
 describe("staleNames", () => {
   // A cold read of the store's declarations, before its cache under `node_modules/.cache` exists
   const STORE_READ_TIMEOUT_MS = Temporal.Duration.from({ minutes: 2 }).total("milliseconds");
-  // Both tests judge their citations against the same names, so the tree and the store are read once for the file
+  // Both tests judge their citations against the same names, so the tree and the store are read once for the file, and
+  // The source files' entries serve the names and the comments alike
   let heldNames: Set<string>;
+  let sourceEntries: SourceWordCache;
 
   beforeAll(() => {
-    heldNames = readSourceNames().union(readDependencyNames());
+    const treePaths = readSweepFilePaths(".");
+    sourceEntries = readSourceEntries(treePaths);
+    heldNames = readSourceNames(treePaths, sourceEntries).union(readDependencyNames());
   }, STORE_READ_TIMEOUT_MS);
 
   test("every cited code name is one the tree or an installed package holds", () => {
@@ -34,8 +42,8 @@ describe("staleNames", () => {
   test("every name a source comment cites is one the code or an installed package holds", () => {
     expect.hasAssertions();
 
-    expect(getStaleNames(readSourceComments(), heldNames).map(({ name, path }) => `${path} → ${name}`)).toStrictEqual(
-      [],
-    );
+    expect(
+      getStaleNames(readSourceComments(sourceEntries), heldNames).map(({ name, path }) => `${path} → ${name}`),
+    ).toStrictEqual([]);
   });
 });
