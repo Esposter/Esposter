@@ -188,7 +188,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <SceneGroup v-for="{ isVisible, key, landmark, userData } of landmarkEntries" :key :is-visible="isVisible" :user-data>
+  <SceneGroup v-for="{ isVisible, key, landmark, userData } of landmarkEntries" :key :is-visible :user-data>
     <WorldLandmarkTreeScene
       v-if="landmark.kind === LandmarkKind.Tree"
       :bark-material
