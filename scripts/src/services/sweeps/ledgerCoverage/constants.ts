@@ -1,4 +1,5 @@
-// A trailer value is `<ledger> | <unit>`, the unit being the row's first cell with its backticks dropped.
+// A trailer value is `<ledger> | <paths>`: the paths of a file question, or an entity ledger's row.
+// With backticks dropped from the second field.
 // A carried trailer adds `| <date> · <model>` for a pass no trailer recorded
 export const TRAILER_VALUE_SEPARATOR = " | ";
 // What the status prints for a unit no pass has read

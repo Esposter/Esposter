@@ -31,7 +31,7 @@ Each sweep is a **question**, kept as a ledger: one row in `.agents/ledgers/READ
 
 ## One pass
 
-Behaviour-preserving only (a unit correcting toward the reference or spec is named in its commit body), one unit per commit with a `Ledger: <ledger> | <paths>` trailer, a clean unit's trailer riding the next commit or a trailer-only record commit, and the checks once when the sitting goes out — the loop and every rule inside it are `references/one-pass.md`.
+Behaviour-preserving only (a unit correcting toward the reference or spec is named in its commit body), one unit per commit with a `Ledger: <ledger> | <paths>` trailer naming the unit's paths, a clean unit's trailer riding the next commit or a trailer-only record commit, and the checks once when the sitting goes out — the loop and every rule inside it are `references/one-pass.md`.
 
 ## The ledger file — `references/ledger-files.md`
 

@@ -5,7 +5,7 @@ page holds why every sweep is standing and how one resumes.
 
 ## The command
 
-`pnpm ai:sweep:status <ledger>` runs first and prints each unit's date and model from the trailers; a trailer it reports as naming no unit is a unit reworded since its pass, which opens at `—`. A pass then resumes from what changed since the unit's date rather than re-reading it, over the pathspecs the
+`pnpm ai:sweep:status <ledger>` runs first and prints each unit's date and model from the trailers; a trailer it reports as naming no unit the ledger holds is a unit reworded or renamed since its pass, which opens at `—`. A pass then resumes from what changed since the unit's date rather than re-reading it, over the pathspecs the
 sweep's **`Scope`** declares in `.agents/ledgers/README.md`:
 
 ```bash
@@ -75,7 +75,7 @@ to declaring one.
 
 ## A rule change reopens what its recipe finds
 
-A change to a rule runs that rule's find recipe and writes one `Reopens: <ledger> | <unit>` trailer for each unit the recipe hits, in the commit that changes the rule. A rule with no recipe reopens its whole question with `Reopens: <question>`, and the question goes back to sampling (`references/windows-and-convergence.md`, "Sampled clean") rather than to a read of every cell. A skill edit therefore costs a pass over what it touched, or about thirty cells, and a rule earns a recipe, or a lint rule, by being cheaper to reopen. The recipe stays where the rule's owning skill or the ledger's `README.md` keeps it; the status runs none itself (`SKILL.md`, Settled).
+A change to a rule runs that rule's find recipe and writes one `Reopens: <ledger> | <paths>` trailer for each path the recipe hits, in the commit that changes the rule. A rule with no recipe reopens its whole question with `Reopens: <question>`, and the question goes back to sampling (`references/windows-and-convergence.md`, "Sampled clean") rather than to a read of every cell. A skill edit therefore costs a pass over what it touched, or about thirty cells, and a rule earns a recipe, or a lint rule, by being cheaper to reopen. The recipe stays where the rule's owning skill or the ledger's `README.md` keeps it; the status runs none itself (`SKILL.md`, Settled).
 
 ## A fully dated ledger is kept
 

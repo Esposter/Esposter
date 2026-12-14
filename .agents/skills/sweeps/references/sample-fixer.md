@@ -19,7 +19,7 @@ A JSON file of units, each `{ "unit": …, "judgements": [...] }`: one unit and 
    - a finding that shows the rule is stale, or contradicts code that is right, is fixed in the skill or spec that owns the rule, and its outcome is `skill`.
 4. **Unread cells.** A judgement with an `unread` finding was never read. Read that question's in-scope files in the unit in full first: the unit's files by the grammar in `references/sample-reader.md`, its scope from the question's `Scope` cell, its rules from the ledger and the owning skill. What you find becomes your own findings, fixed the same way, and the cell's `Ledger:` trailer waits until you have read it whole.
 5. Commit each unit by pathspec as its own commit, `fix(<scope>): …` or `refactor(<scope>): …`, carrying:
-   - one `Ledger: <question> | <unit>` trailer per question judged on the unit, the unit spelled exactly as in the input;
+   - one `Ledger: <question> | <paths>` trailer per question judged on the unit, the paths spelled exactly as in the input;
    - the co-author trailer of the model that did the work (`git` skill).
 
    A unit whose findings were all refuted still gets its trailers: they ride the next commit, or a trailer-only `git commit --allow-empty` record commit (`references/one-pass.md`).

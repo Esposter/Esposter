@@ -15,7 +15,7 @@ flowchart LR
   GATE -->|"no"| TESTS["ground it — regression test, dedupe fixtures"]
   RAISE --> TESTS
   TESTS --> CARRY["carry docs + owning skill"]
-  CARRY --> TICK["commit<br/>Ledger trailer for the unit, plus any held"]
+  CARRY --> TICK["commit<br/>Ledger trailer naming the unit's paths, plus any held"]
   TICK --> PICK
   TICK -.->|"the sitting goes out"| CHECK["the touched tests, once"]
   CHECK --> COVER
