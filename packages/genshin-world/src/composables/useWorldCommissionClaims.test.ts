@@ -57,14 +57,14 @@ describe(useWorldCommissionClaims, () => {
   const moraBands = createEmptyBands();
   moraBands[2] = [{ itemId: MORA_ITEM_ID, maxCount: MORA_REWARD, minCount: MORA_REWARD }];
   const commission: Commission = {
-    centerPosition: "centerPosition",
+    centerPosition: "",
     enterDistance: 40,
     exitDistance: 60,
     finishKind: CommissionFinishKind.Monster,
     finishProgress: FINISH_PROGRESS,
     id: 1,
     kind: CommissionKind.Scene,
-    nameTextId: "nameTextId",
+    nameTextId: "",
     newGroupIds: [],
     oldGroupIds: [],
     poolId: 1001,

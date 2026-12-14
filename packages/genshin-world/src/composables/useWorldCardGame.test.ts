@@ -13,10 +13,10 @@ describe(useWorldCardGame, () => {
   const OTHER_GAME_ID = 2;
   const PLAYER_EXP = 1;
   const createResident = (gameId: number): Resident => ({
-    areaId: "areaId",
-    id: "id",
-    nameTextId: "nameTextId",
-    talkId: "talkId",
+    areaId: "",
+    id: "",
+    nameTextId: "",
+    talkId: "",
     weekGame: { gameId, gcgLevel: 1, luckyCoins: 1, playerExp: PLAYER_EXP },
   });
   const startCardGame = () => {
