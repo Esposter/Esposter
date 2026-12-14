@@ -20,6 +20,8 @@ This is about waiting on an **external process from the shell** — a dev server
 
 Wait until the thing you need is actually true — the harness's `Monitor` tool with an until-condition, since the Bash tool blocks a foreground `sleep`. A fixed sleep is wrong in both directions — wasted when the work finished early, a false failure when it didn't. This matters most where "done" lies: a server can answer while still building its client bundle, and async UI resolves long after the document reports complete. Poll the state you care about, not a proxy for it.
 
+**A task the session started already reports its own exit, so nothing watches it.** A `run_in_background` command and a subagent each send a notification when they finish: never start a `Monitor` on one's output file, and never re-arm a `Monitor` that expired, because each one is a task record of its own for a wait that was already covered. A `Monitor` is for a condition outside every task the session started, such as a remote CI run or a deploy, and a wait that needs only the next notification ends the turn with a status line instead of a second task.
+
 ## Diff against a clean tree before chasing an error
 
 The question is never "are there errors" but "does my change add errors" — rebuild stale packages first, and compare against the commit before the change, never HEAD (`references/pre-existing-errors.md`).

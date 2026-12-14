@@ -41,7 +41,7 @@ A pass over a whole tree is split by who decides each edit. A find recipe or an 
 
 ## Writing the delegation prompt
 
-The prompt is the agent's whole world: the spec with its judgement calls resolved, the skills it must load, a done-definition it can prove, git discipline, and a report-back contract with a length bound (`references/delegation-prompt.md`).
+The prompt is the agent's whole world: the spec with its judgement calls resolved, the skills it must load, a done-definition it can prove, git discipline, every command run in the foreground with its own limit (an agent that backgrounds a run and waits on it spawns one wait task per turn, which is how a session ends up with dozens), and a report-back contract with a length bound (`references/delegation-prompt.md`).
 
 ## In automation — the tiers
 
