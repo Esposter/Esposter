@@ -17,7 +17,6 @@ import {
   roomObjectReplies,
 } from "@esposter/db-mock/workers";
 import {
-  accountsInAuth,
   achievementsInAchievement,
   AdminActionType,
   AppNotificationType,
@@ -168,7 +167,6 @@ describe(buildUserDataArchive, () => {
 
     const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(accountsInAuth).values({ accountId: "accountId", id: v7(), providerId: "providerId", userId });
 
     // A room the person is a member of, with their message and its attachment
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
@@ -182,8 +180,7 @@ describe(buildUserDataArchive, () => {
     // A room the person has left, which the archive does not ask
     await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId });
 
-    // The account's own stores: a save, a profile image, an owned resource with a working copy and asset, and a
-    // Moderation record naming the person as its target
+    // The account's own stores: a save, a profile image, and an owned resource with a working copy and asset
     const savesBucket = getBucket(StorageBucket.GenshinAssets);
     await writeJsonBlob(savesBucket, getSaveBlobName(userId), content);
     const publicBucket = getBucket(StorageBucket.PublicUserAssets);
@@ -200,9 +197,6 @@ describe(buildUserDataArchive, () => {
     await mockDb.insert(resourceWorkingAssetsInResource).values({ assetHash, resourceId: resource.id });
     const resourceFileBlobName = getResourceFileBlobName(resource.id, assetHash);
     await resourceBucket.put(resourceFileBlobName, attachmentBytes);
-    await mockDb
-      .insert(moderationLogsInMessage)
-      .values({ actorUserId: otherUserId, roomId: room.id, targetUserId: userId, type: AdminActionType.Warn });
 
     await buildUserDataArchive(userId, blobName);
     const entries = await readArchiveEntries(blobName);
@@ -312,11 +306,8 @@ describe(buildUserDataArchive, () => {
   test("leaves a removed block and a removed friendship out of the export", async () => {
     expect.hasAssertions();
 
-    const userId = v7();
-    const otherUserId = v7();
+    const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    await mockDb.insert(usersInAuth).values(createUser(userId));
-    await mockDb.insert(usersInAuth).values(createUser(otherUserId));
     await mockDb.insert(blocksInSocial).values({ blockedId: otherUserId, blockerId: userId, deletedAt: new Date(0) });
     await mockDb
       .insert(friendsInSocial)
@@ -451,7 +442,6 @@ describe(buildUserDataArchive, () => {
     const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
-    await joinRoom(room.id, userId, otherUserId);
     const searchHistory = takeOne(
       await mockDb.insert(searchHistoriesInMessage).values({ query: message, roomId: room.id, userId }).returning(),
     );
@@ -682,7 +672,6 @@ describe(buildUserDataArchive, () => {
     const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
     const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
-    await joinRoom(room.id, userId, otherUserId);
     // The person's unfollow is a decision they made, so its row stays; the other person's follow of the same thread is
     // Not theirs
     const threadFollow = takeOne(
