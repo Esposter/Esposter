@@ -1,7 +1,7 @@
 import type { DevRegistry } from "#src/models/dev/DevRegistry";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 
-import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { SESSION_TEST_TIMEOUT_MS } from "#src/components/World/Session/constants.test";
 import { createSessionDriver } from "#src/components/World/Session/createSessionDriver.fixture";
 import { Currency } from "#src/models/inventory/Currency";
 import { QuestId } from "#src/models/quest/QuestId";
@@ -12,7 +12,6 @@ import { SCRIPTED_FRAME_MS } from "#src/services/dev/constants";
 import { createDevRegistry } from "#src/services/dev/createDevRegistry";
 import { stepFramesUntil } from "#src/services/dev/stepFramesUntil";
 import { EMPTY_CURRENCIES, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
-import { readQuests } from "#src/services/quest/readQuests";
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
 import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
@@ -59,44 +58,6 @@ const checkIsFadeHeld = (): boolean => document.querySelector(".teleport-fade")?
 describe.skipIf(!webGpuAdapter)("worldSession", () => {
   // A wallet holding one Mora, which a save seeds for a case to read back
   const MORA_WALLET = { ...EMPTY_GENSHIN_SAVE.wallet, currencies: { ...EMPTY_CURRENCIES, [Currency.Mora]: 1 } };
-  // A session mounts a whole world and unmounts it, which takes longer than the default timeout on a machine the suite
-  // Shares with its other files, so each case gets a minute
-  const timeoutMs = 60_000;
-
-  test(
-    "a load restores what the save holds",
-    async () => {
-      expect.hasAssertions();
-
-      const { devRegistry, sessionDriver } = createSession();
-      // A save that holds one step of Wanderer's Trail, one defeat and one Mora, so each reading is off its empty value
-      const seededSave: GenshinSave = {
-        ...EMPTY_GENSHIN_SAVE,
-        archive: { ...EMPTY_GENSHIN_SAVE.archive, kills: { "-1": 1 } },
-        quests: { [QuestId.WanderersTrail]: { objectiveCounts: [], stepIndex: 1 } },
-        wallet: MORA_WALLET,
-      };
-      // The quest's own record, read as the world reads it, so the total the quest reading gives is the record's
-      const quest = (await readQuests(GAME_DATA_LOCAL_BASE_URL)).find(({ id }) => id === QuestId.WanderersTrail);
-      assert(quest);
-      const mounted = await sessionDriver.mount(seededSave);
-      const readingsBeforeSave = readHolds(devRegistry);
-      const saved = await sessionDriver.save();
-      const loaded = await sessionDriver.load();
-      const readingsAfterLoad = readHolds(devRegistry);
-
-      expect(mounted).toStrictEqual({ ok: true });
-      expect(readingsBeforeSave).toStrictEqual({
-        defeats: { ok: true, value: 1 },
-        mora: { ok: true, value: 1 },
-        questStep: { ok: true, value: `step 2 of ${quest.steps.length}` },
-      });
-      expect(saved).toStrictEqual({ ok: true });
-      expect(loaded).toStrictEqual({ ok: true });
-      expect(readingsAfterLoad).toStrictEqual(readingsBeforeSave);
-    },
-    timeoutMs,
-  );
 
   test(
     "a save the schema refuses fails the script",
@@ -118,7 +79,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(mounted).toStrictEqual({ ok: true });
       expect(saved).toStrictEqual({ error: z.prettifyError(refusal.error), ok: false });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -144,7 +105,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       // It did not
       expect(kills).toStrictEqual({ error: "not available here", ok: false, usage: "kills" });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -180,7 +141,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(secondSaved).toStrictEqual({ ok: true });
       expect(secondStopped).toStrictEqual({ inventory: EMPTY_INVENTORY, wallet: EMPTY_WALLET });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -205,7 +166,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(landed).toBe(true);
       expect(sheerCold).toBeGreaterThan(0);
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -247,7 +208,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(isHeld).toBe(true);
       expect(lifted).toBe(true);
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -267,7 +228,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(secondMounted).toStrictEqual({ ok: true });
       expect(kills).toStrictEqual({ error: "not available here", ok: false, usage: "kills" });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -290,7 +251,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(opened).toBe(true);
       expect(saved).toStrictEqual({ ok: true });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -313,7 +274,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(opened).toBe(true);
       expect(saved).toStrictEqual({ ok: true });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -336,7 +297,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(opened).toBe(true);
       expect(saved).toStrictEqual({ ok: true });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -362,7 +323,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(opened).toBe(true);
       expect(saved).toStrictEqual({ ok: true });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -385,7 +346,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(opened).toBe(true);
       expect(saved).toStrictEqual({ ok: true });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -408,7 +369,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(opened).toBe(true);
       expect(saved).toStrictEqual({ ok: true });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 
   test(
@@ -431,6 +392,6 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(opened).toBe(true);
       expect(saved).toStrictEqual({ ok: true });
     },
-    timeoutMs,
+    SESSION_TEST_TIMEOUT_MS,
   );
 });

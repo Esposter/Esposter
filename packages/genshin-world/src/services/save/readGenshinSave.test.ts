@@ -12,6 +12,7 @@ import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
 import { Attribute } from "#src/models/character/Attribute";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { FishingStockType } from "#src/models/fishing/FishingStockType";
+import { Currency } from "#src/models/inventory/Currency";
 import { DestroyRule } from "#src/models/inventory/DestroyRule";
 import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
@@ -19,6 +20,7 @@ import { QuestId } from "#src/models/quest/QuestId";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { COMMISSION_UNLOCK_RANK, COMMISSIONS_PER_DAY } from "#src/services/commission/constants";
 import { getFishingStockKey } from "#src/services/fishing/getFishingStockKey";
+import { EMPTY_CURRENCIES } from "#src/services/inventory/constants";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { roundTripGenshinSave } from "#src/services/save/roundTripGenshinSave.fixture";
@@ -443,6 +445,19 @@ describe(readGenshinSave, () => {
         kills: { [ARCHIVE_ENTRY_ID]: ARCHIVE_KILL_COUNT },
         progress: { ...EMPTY_GENSHIN_SAVE.archive.progress, [ArchiveSection.LivingBeings]: [ARCHIVE_ENTRY_ID] },
       },
+    };
+
+    await expect(
+      roundTripGenshinSave(readGenshinSave(save, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
+    ).resolves.toStrictEqual(withPrologueQuest(save));
+  });
+
+  test("a held currency survives a reload", async () => {
+    expect.hasAssertions();
+
+    const save: GenshinSave = {
+      ...EMPTY_GENSHIN_SAVE,
+      wallet: { ...EMPTY_GENSHIN_SAVE.wallet, currencies: { ...EMPTY_CURRENCIES, [Currency.Mora]: 1 } },
     };
 
     await expect(
