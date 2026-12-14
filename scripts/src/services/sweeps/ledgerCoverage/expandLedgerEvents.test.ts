@@ -29,7 +29,7 @@ describe(expandLedgerEvents, () => {
     expect(getUnits(expandLedgerEvents([getEvent({ unit: "a, a/x.ts" })], expansion))).toStrictEqual(["a/x.ts"]);
   });
 
-  test("a reopen naming no unit, a trailer covering no file of the question, another ledger's trailer and a trailer from before the paths stay as they were", () => {
+  test("a reopen naming no unit, a trailer covering no file of the question and another ledger's trailer stay as they were", () => {
     expect.hasAssertions();
     expect(
       getUnits(
@@ -38,11 +38,15 @@ describe(expandLedgerEvents, () => {
             getEvent({ type: LedgerEventType.Reopens }),
             getEvent({ unit: "gone" }),
             getEvent({ ledger: "other", unit: "a" }),
-            getEvent({ namesPaths: false, unit: "a/x.ts" }),
           ],
           expansion,
         ),
       ),
-    ).toStrictEqual([undefined, "gone", "a", "a/x.ts"]);
+    ).toStrictEqual([undefined, "gone", "a"]);
+  });
+
+  test("a trailer naming a unit from before the paths covers nothing and is dropped", () => {
+    expect.hasAssertions();
+    expect(expandLedgerEvents([getEvent({ namesPaths: false, unit: "a/x.ts" })], expansion)).toStrictEqual([]);
   });
 });

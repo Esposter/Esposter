@@ -8,8 +8,8 @@ import { getOrCreate } from "@esposter/shared";
  * Each trailer of a file-based question as one event per file it covers, so a file is the cell a pass dates and a
  * reopen clears. A trailer names paths, each a file or a folder's whole tree, looked up in the index of tracked paths.
  * One that covers no file the question judges, or names no path at all, stays as it was, so it still reads as naming a
- * unit no ledger holds or as a whole-question reopen. A trailer from before the first day of paths, a sample trailer
- * and every other ledger's are not touched.
+ * unit no ledger holds or as a whole-question reopen. A trailer naming a unit from before the first day of paths is
+ * dropped, and a sample trailer and every other ledger's are not touched.
  */
 export const expandLedgerEvents = (
   events: readonly LedgerEvent[],
@@ -18,8 +18,9 @@ export const expandLedgerEvents = (
   const scopes = new Map<string, Set<string>>();
   return events.flatMap((event) => {
     const files = questionFiles[event.ledger];
-    if (files === undefined || !event.namesPaths || event.type === LedgerEventType.Sampled || event.unit === undefined)
-      return [event];
+    if (files === undefined || event.type === LedgerEventType.Sampled || event.unit === undefined) return [event];
+    // A trailer from before the first day of paths names a unit of the retired list and covers no file
+    if (!event.namesPaths) return [];
 
     const scope = getOrCreate(scopes, event.ledger, () => new Set(files));
     const covered = new Set(event.unit.split(",").flatMap((path) => pathFilesMap.get(path.trim()) ?? []));
