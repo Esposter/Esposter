@@ -111,13 +111,13 @@ tsdown cleans `outDir` before each build. Every emitted chunk carries a content 
 
 ## A package builds as a task of the root
 
-Each package with a `build` script is one `vp` task, `build:<directory>`, which `vite/services/readPackageBuildTasks.ts` generates from the manifest for the root `vite.config.ts`, so a new package gains its task without an edit there. The task runs `pnpm run build` in the package's directory, after the build tasks of every workspace package the manifest names in `dependencies`, `devDependencies`, `optionalDependencies` or `peerDependencies`. An edit rebuilds its package and every package downstream of it, and the rest replay. `build:packages` orders the set and caches nothing itself, since each package's task answers for its own.
+Each package with a `build` script is one `vp` task, `build:<directory>`, which `vite/services/readPackageBuildTasks.ts` generates from the manifest for the root `vite.config.ts`, so a new package gains its task without an edit there. The task runs `pnpm build` in the package's directory, after the build tasks of every workspace package the manifest names in `dependencies`, `devDependencies`, `optionalDependencies` or `peerDependencies`. An edit rebuilds its package and every package downstream of it, and the rest replay. `build:packages` orders the set and caches nothing itself, since each package's task answers for its own.
 
 ```mermaid
 flowchart TD
   D["dependency build tasks run first, from the manifest"] --> K{"every file the recorded build read still matches?"}
   K -->|"yes"| R["replay the recorded dist and barrels"]
-  K -->|"no"| B["pnpm run build in the package directory"]
+  K -->|"no"| B["pnpm build in the package directory"]
   B --> W["record what the build read and wrote"]
 ```
 

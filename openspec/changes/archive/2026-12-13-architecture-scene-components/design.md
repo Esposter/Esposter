@@ -389,7 +389,7 @@ The change is done when the scene layer is judged on three measures, and not on 
 
 Bundle size is recorded in the [bundle size record](../../../specs/architecture/bundle-sizes/design.md) and is not a gate: the walk of TresJS importers moves it without a saving of its own. A measure that misses stops the replacement, and its cause is recorded here, as the pilot gate does. Phase 3's task records each number in this design.
 
-`tresjs-nuxt` is published to npm. Its removal from the repository retires it on npm by the owner's hand, following the file-organization skill's npm lifecycle: deprecated. Its unpublish is [deferred](../../../deferred/architecture/tresjs-nuxt-npm-unpublish/design.md).
+`tresjs-nuxt` is published to npm. Its removal from the repository retires it on npm by the owner's hand, following the file-organization skill's npm lifecycle: deprecated. Its unpublish was deferred, then done in `4c75d4a31d`.
 
 ### The scene set and the measures today
 
