@@ -1,4 +1,4 @@
-import { getUnitPaths } from "#src/services/sweeps/ledgerCoverage/getUnitPaths";
+import { getBacktickedTokens } from "#src/services/citations/getBacktickedTokens";
 import { readLedgerUnits } from "#src/services/sweeps/ledgerCoverage/readLedgerUnits";
 
 // Each path a note row of a question names that no tracked file is at or under. A rename or a removal leaves a row
@@ -6,7 +6,7 @@ import { readLedgerUnits } from "#src/services/sweeps/ledgerCoverage/readLedgerU
 // Tracked file and every folder above it, so a path is one lookup
 export const getStalePathRowFindings = (label: string, text: string, heldPaths: ReadonlySet<string>): string[] =>
   readLedgerUnits(text).flatMap((unit) =>
-    getUnitPaths(unit)
+    getBacktickedTokens(unit)
       .filter((path) => !heldPaths.has(path))
       .map(
         (path) => `stale row ${path} in ${label}: no tracked file is at or under it, so respell the row or remove it`,
