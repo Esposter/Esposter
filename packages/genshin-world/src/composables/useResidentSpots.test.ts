@@ -9,7 +9,7 @@ import { DAY_END_MINUTES, DAY_START_MINUTES } from "#src/services/resident/const
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
 import { PerspectiveCamera, Vector3 } from "three";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const getFlatGroundHeight = (): number => 0;
 const { camera, onBeforeRender } = vi.hoisted(() => {
@@ -28,10 +28,6 @@ describe(useResidentSpots, () => {
   beforeEach(() => {
     // A default camera looks down the negative z axis, so a resident at a positive z stands behind it, in no view
     camera.value = new PerspectiveCamera();
-  });
-
-  afterEach(() => {
-    vi.clearAllMocks();
   });
 
   test("setting the time moves residents", () => {

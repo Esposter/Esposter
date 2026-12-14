@@ -21,7 +21,6 @@ describe(readWikiReferenceClip, () => {
   const decoder: ClipDecoder = { decode, free: vi.fn<ClipDecoder["free"]>() };
 
   beforeEach(() => {
-    vi.clearAllMocks();
     vi.mocked(readWikiFileUrls).mockResolvedValue(
       new Map([[getWikiFileTitle(TEST_FILENAME, VoiceLanguage.English), TEST_FILENAME]]),
     );

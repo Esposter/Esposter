@@ -68,7 +68,6 @@ describe(register, () => {
 
   afterEach(() => {
     process.off("unhandledRejection", onUnhandledRejection);
-    vi.clearAllMocks();
   });
 
   test("a status the script printed that is not JSON resolves and changes no state", async () => {

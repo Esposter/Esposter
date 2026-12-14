@@ -8,7 +8,7 @@ import { setupTemporaryDirectory } from "#src/setupTemporaryDirectory.test";
 import { addServerTemplate } from "@nuxt/kit";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { afterEach, assert, describe, expect, test, vi } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("@nuxt/kit"), async (importOriginal) => ({
   ...(await importOriginal<typeof import("@nuxt/kit")>()),
@@ -23,10 +23,6 @@ vi.mock(import("@nuxt/kit"), async (importOriginal) => ({
 
 describe(securityModule, () => {
   const getDirectory = setupTemporaryDirectory();
-
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
 
   test("the client bundles the build writes are hashed once Nitro has copied its public assets, into the template the plugin reads", async () => {
     expect.hasAssertions();

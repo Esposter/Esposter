@@ -62,7 +62,6 @@ describe(useRegionData, () => {
   });
 
   afterEach(() => {
-    vi.clearAllMocks();
     vi.unstubAllGlobals();
   });
 

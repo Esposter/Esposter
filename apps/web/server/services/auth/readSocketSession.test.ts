@@ -4,15 +4,11 @@ import { readSession } from "#server/services/auth/readSession";
 import { readSocketSession } from "#server/services/auth/readSocketSession";
 import { TEST_ORIGIN } from "#shared/services/pageBuilder/constants.test";
 import { v7 } from "uuid";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#server/services/auth/readSession"), () => ({ readSession: vi.fn<typeof readSession>() }));
 
 describe(readSocketSession, () => {
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
-
   // A page on another site can open a socket to this app, and the browser sends the session cookie with it
   test("refuses an upgrade another site opened, before it reads the session", async () => {
     expect.hasAssertions();

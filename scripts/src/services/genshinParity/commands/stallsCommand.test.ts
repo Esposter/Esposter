@@ -2,17 +2,13 @@ import { genshinParityCommand } from "#src/services/genshinParity/commands/gensh
 import { measureStalls } from "#src/services/genshinParity/shared/measureStalls";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { runCommand } from "citty";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/genshinParity/shared/measureStalls"), () => ({
   measureStalls: vi.fn<() => Promise<string>>(),
 }));
 
 describe("stallsCommand", () => {
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
-
   test("refuses the size 1600 before it measures", async () => {
     expect.hasAssertions();
 

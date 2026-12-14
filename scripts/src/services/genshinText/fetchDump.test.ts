@@ -12,7 +12,7 @@ import { getGitBlobSha } from "#src/services/genshinText/getGitBlobSha";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { writeProvenance } from "#src/services/provenance/writeProvenance";
 import { fetchJson } from "#src/services/shared/fetchJson";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const { CONTENT } = vi.hoisted(() => ({ CONTENT: "a" }));
 
@@ -60,10 +60,6 @@ describe(fetchDump, () => {
         truncated: false,
       }),
     );
-  });
-
-  afterEach(() => {
-    vi.clearAllMocks();
   });
 
   test("a carried quest binary the dump already holds is counted once, as held", async () => {

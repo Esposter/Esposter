@@ -16,7 +16,7 @@ import { encodePageCursor, ScheduledMessageJobType, usersToRoomsInMessage } from
 import { takeOne } from "@esposter/shared";
 import { and, eq } from "drizzle-orm";
 import { v7 } from "uuid";
-import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The room's and the person's objects are the shared fakes a test programs. The person's is a spy, since a test asserts
 // Which person it was asked for
@@ -53,10 +53,6 @@ describe("scheduledMessageJobRouter", () => {
     mockContext.db
       .delete(usersToRoomsInMessage)
       .where(and(eq(usersToRoomsInMessage.roomId, roomId), eq(usersToRoomsInMessage.userId, getMockSession().user.id)));
-
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
 
   test("schedules a reminder in the person's own object", async () => {
     expect.hasAssertions();

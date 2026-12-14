@@ -12,7 +12,7 @@ import { setupRoomSuite } from "#server/trpc/routers/setupRoomSuite.test";
 import { DatabaseEntityType } from "@esposter/db-schema";
 import { NotFoundError } from "@esposter/shared";
 import { v7 } from "uuid";
-import { afterEach, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#server/composables/realtime/useRoomObject"), () => ({
   useRoomObject: () => roomObject as unknown as ReturnType<typeof useRoomObject>,
@@ -33,10 +33,6 @@ describe("scheduledMessageRouter", () => {
 
   beforeEach(() => {
     roomId = getRoomId();
-  });
-
-  afterEach(() => {
-    vi.clearAllMocks();
   });
 
   test("schedules a message in its room's object", async () => {

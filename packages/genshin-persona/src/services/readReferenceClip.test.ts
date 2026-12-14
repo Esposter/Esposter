@@ -38,7 +38,6 @@ describe(readReferenceClip, () => {
   });
 
   afterEach(() => {
-    vi.clearAllMocks();
     rmSync(directory, { force: true, recursive: true });
   });
 

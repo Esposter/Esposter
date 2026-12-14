@@ -19,7 +19,6 @@ const createGainNodeStub = (onConnect: (node: object) => unknown, onDisconnect: 
 
 describe(createMusicPlayer, () => {
   afterEach(() => {
-    vi.clearAllMocks();
     vi.unstubAllGlobals();
     vi.useRealTimers();
   });

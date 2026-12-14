@@ -6,7 +6,7 @@ import { mapCommand } from "#src/services/genshinAssets/commands/mapCommand";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";
 import { defineCommand, runCommand } from "citty";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 vi.mock(import("node:fs"), async (importOriginal) => ({ ...(await importOriginal()), existsSync: () => true }));
 vi.mock(import("#src/services/genshinAssets/blocks/adoptCabMap"), () => ({
@@ -32,10 +32,6 @@ const runMap = (rawArgs: string[]) =>
   runCommand(defineCommand({ subCommands: { map: mapCommand } }), { rawArgs: ["map", ...rawArgs] });
 
 describe("mapCommand", () => {
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
-
   test("the map is remade for another game version", async () => {
     expect.hasAssertions();
 

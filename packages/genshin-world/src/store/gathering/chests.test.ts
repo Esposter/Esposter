@@ -71,7 +71,6 @@ const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, 
 describe(useWorldChestsStore, () => {
   afterEach(() => {
     urlRecordsMap.clear();
-    vi.clearAllMocks();
   });
 
   const SEELIE_ID = "a";

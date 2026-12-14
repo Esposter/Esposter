@@ -7,7 +7,7 @@ import { publishCharacterPacks } from "#src/services/genshinAssets/characterPack
 import { characterPacksCommand } from "#src/services/genshinAssets/commands/characterPacksCommand";
 import { defineCommand, runCommand } from "citty";
 import { GameDataset } from "genshin-world/definitions";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 const SHA256 = "a".repeat(64);
 const FILES: CharacterPackFile[] = [
@@ -50,10 +50,6 @@ const runCharacterPacks = (rawArgs: string[]) =>
   });
 
 describe("characterPacksCommand", () => {
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
-
   // The dry run states the index's avatars and bytes, and asks the game data step for its change without a request
   test("dry run reports the index and writes nothing", async () => {
     expect.hasAssertions();

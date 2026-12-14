@@ -2,7 +2,7 @@ import type { Nuxt, NuxtPluginTemplate } from "@nuxt/schema";
 
 import pwaModule from "#src/module";
 import { addPluginTemplate, addVitePlugin } from "@nuxt/kit";
-import { afterEach, assert, describe, expect, test, vi } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("@nuxt/kit"), async (importOriginal) => ({
   ...(await importOriginal<typeof import("@nuxt/kit")>()),
@@ -26,10 +26,6 @@ const createNuxt = (baseURL = "/"): { hooks: string[]; nuxt: Nuxt } => {
 };
 
 describe(pwaModule, () => {
-  afterEach(() => {
-    vi.clearAllMocks();
-  });
-
   test("the manifest is linked under the base URL", async () => {
     expect.hasAssertions();
 

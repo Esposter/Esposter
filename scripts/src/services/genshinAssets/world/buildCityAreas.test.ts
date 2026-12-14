@@ -50,7 +50,6 @@ describe(buildCityAreas, () => {
   const CACHED: CityAreaFile = { areas: [], candidateCount: 0, gameVersion: INSTALL_VERSION };
 
   beforeEach(() => {
-    vi.clearAllMocks();
     readGameVersion.mockResolvedValue(INSTALL_VERSION);
     readCityAreaCandidates.mockResolvedValue([]);
     extractCityAreas.mockResolvedValue([]);

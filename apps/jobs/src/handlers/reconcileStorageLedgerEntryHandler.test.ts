@@ -68,7 +68,6 @@ describe(reconcileStorageLedgerEntryHandler, () => {
   afterEach(async () => {
     userObjectCalls.length = 0;
     vi.restoreAllMocks();
-    vi.clearAllMocks();
     await clearMockBuckets();
     await mockDb.delete(storageLedgerInStorage);
     await mockDb.update(usersInAuth).set({ storageBytesUsed: 0 });
