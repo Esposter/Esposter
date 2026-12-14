@@ -1,3 +1,4 @@
+// @TODO: no upstream issue — openai/codex cannot raise findings or fix in CI, so a PR carries the verdict
 import { SnapshotVerdict } from "#src/models/review/SnapshotVerdict";
 import { CODEX_REVIEW_AUTHOR, REVIEW_FIX_MATRIX_CAP } from "#src/services/review/constants";
 import { getSnapshotVerdict } from "#src/services/review/getSnapshotVerdict";
