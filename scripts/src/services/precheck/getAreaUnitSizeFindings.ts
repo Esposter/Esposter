@@ -1,7 +1,7 @@
 import type { UnitSize } from "#src/models/sweeps/ledgerCoverage/UnitSize";
 
 import { LEDGER_AREA_DIRECTORY } from "#src/services/sweeps/constants";
-import { UNIT_FILE_CAP, UNIT_LINE_CAP } from "#src/services/sweeps/ledgerCoverage/constants";
+import { UNIT_DATA_FILE_CAP, UNIT_LINE_CAP } from "#src/services/sweeps/ledgerCoverage/constants";
 
 // Each unit of the partition past the cap one pass reads in full, the area list's and the derived openspec folders'
 // Alike. A unit past it is split at its directory boundaries, since no sitting reads it whole and a grep pass would
@@ -15,11 +15,11 @@ export const getAreaUnitSizeFindings = (
 ): string[] => {
   const getSizeFindings = (unit: string, source: string): string[] => {
     const sizes = (unitFiles.get(unit) ?? []).map((file) => readSize(file));
-    const files = sizes.reduce((sum, size) => sum + size.files, 0);
+    const dataFiles = sizes.reduce((sum, size) => sum + size.dataFiles, 0);
     const lines = sizes.reduce((sum, size) => sum + size.lines, 0);
-    return files > UNIT_FILE_CAP || lines > UNIT_LINE_CAP
+    return dataFiles > UNIT_DATA_FILE_CAP || lines > UNIT_LINE_CAP
       ? [
-          `oversized unit ${unit}${source}: ${files} files and ${lines} code lines, past the cap of ${UNIT_FILE_CAP} files and ${UNIT_LINE_CAP} lines, so split it at its directory boundaries`,
+          `oversized unit ${unit}${source}: ${dataFiles} data files and ${lines} code lines, past the cap of ${UNIT_DATA_FILE_CAP} data files and ${UNIT_LINE_CAP} lines, so split it at its directory boundaries`,
         ]
       : [];
   };
