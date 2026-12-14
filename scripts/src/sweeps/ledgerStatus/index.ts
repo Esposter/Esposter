@@ -3,9 +3,8 @@ import { formatUnitCoverage } from "#src/services/sweeps/ledgerCoverage/formatUn
 import { getFolderCoverageLines } from "#src/services/sweeps/ledgerCoverage/getFolderCoverageLines";
 import { getUnmatchedLedgerEvents } from "#src/services/sweeps/ledgerCoverage/getUnmatchedLedgerEvents";
 import { readFileQuestionIndex } from "#src/services/sweeps/ledgerCoverage/readFileQuestionIndex";
-import { readLedgerEvents } from "#src/services/sweeps/ledgerCoverage/readLedgerEvents";
+import { readLedgerState } from "#src/services/sweeps/ledgerCoverage/readLedgerState";
 import { readLedgerStatus } from "#src/services/sweeps/ledgerCoverage/readLedgerStatus";
-import { readLedgerUnitsByLedger } from "#src/services/sweeps/ledgerCoverage/readLedgerUnitsByLedger";
 import { runCommand } from "#src/services/timing/runCommand";
 import { defineCommand } from "citty";
 
@@ -33,8 +32,7 @@ await runCommand(
       name: "ai:sweep:status",
     },
     run: ({ args }) => {
-      const events = readLedgerEvents();
-      const unitsByLedger = readLedgerUnitsByLedger();
+      const { events, unitsByLedger } = readLedgerState();
       const name = args.ledger ?? "";
       const status = readLedgerStatus(events, unitsByLedger).filter(
         ({ ledger }) => !name || ledger === name || ledger.startsWith(`${name}/`),

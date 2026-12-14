@@ -16,8 +16,10 @@ export const getClusterCoverages = (
   return statuses.map(({ ledger, units }) => {
     const openIndexes = new Set<number>();
     for (const { state, unit } of units) {
+      if (state !== UnitState.Open) continue;
+
       const index = clusterIndexes.get(normalizeLedgerUnit(unit));
-      if (state === UnitState.Open && index !== undefined) openIndexes.add(index);
+      if (index !== undefined) openIndexes.add(index);
     }
     return {
       ledger,

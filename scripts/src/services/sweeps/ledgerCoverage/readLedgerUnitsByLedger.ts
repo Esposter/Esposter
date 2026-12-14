@@ -5,15 +5,14 @@ import { readTrackedQuestionUnits } from "#src/services/sweeps/ledgerCoverage/re
 
 // Every ledger's units by the name a trailer gives it: a question's cells, a derived ledger's from its listing, and any
 // Other ledger's from its own unit table
-export const readLedgerUnitsByLedger = (): Record<string, string[]> => {
-  const questionUnits = readTrackedQuestionUnits();
-  return {
-    ...Object.fromEntries(
-      readLedgerFiles()
-        .filter(({ ledger }) => !(ledger in questionUnits) && !(ledger in LedgerUnitsMap))
-        .map(({ ledger, text }) => [ledger, readLedgerUnits(text)]),
-    ),
-    ...Object.fromEntries(Object.entries(LedgerUnitsMap).map(([ledger, readUnits]) => [ledger, readUnits()])),
-    ...questionUnits,
-  };
-};
+export const readLedgerUnitsByLedger = (
+  questionUnits: Record<string, string[]> = readTrackedQuestionUnits(),
+): Record<string, string[]> => ({
+  ...Object.fromEntries(
+    readLedgerFiles()
+      .filter(({ ledger }) => !(ledger in questionUnits) && !(ledger in LedgerUnitsMap))
+      .map(({ ledger, text }) => [ledger, readLedgerUnits(text)]),
+  ),
+  ...Object.fromEntries(Object.entries(LedgerUnitsMap).map(([ledger, readUnits]) => [ledger, readUnits()])),
+  ...questionUnits,
+});

@@ -2,7 +2,7 @@ import type { UnitCoverage } from "#src/models/sweeps/ledgerCoverage/UnitCoverag
 
 import { UnitState, UnitStates } from "#src/models/sweeps/ledgerCoverage/UnitState";
 import { normalizeLedgerUnit } from "#src/services/sweeps/ledgerCoverage/normalizeLedgerUnit";
-import { getOrCreate } from "@esposter/shared";
+import { compareText, getOrCreate } from "@esposter/shared";
 
 // A file-based question's cells rolled up to the folder holding each, one line for every folder that still has an open
 // Or sampled file, so a question's status reads as the places work remains and not as a line per file
@@ -19,7 +19,7 @@ export const getFolderCoverageLines = (ledger: string, units: readonly UnitCover
   }
   return [...folderCounts]
     .filter(([, counts]) => counts[UnitState.Open] + counts[UnitState.Sampled] > 0)
-    .toSorted(([firstFolder], [secondFolder]) => firstFolder.localeCompare(secondFolder))
+    .toSorted(([firstFolder], [secondFolder]) => compareText(firstFolder, secondFolder))
     .map(
       ([folder, counts]) =>
         `${ledger} | ${folder || "."} | ${UnitStates.map((state) => `${state.toLowerCase()} ${counts[state]}`).join(", ")}`,

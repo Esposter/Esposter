@@ -8,7 +8,7 @@ import { getLatestSample } from "#src/services/sweeps/ledgerCoverage/getLatestSa
 import { getUnitPaths } from "#src/services/sweeps/ledgerCoverage/getUnitPaths";
 import { mergeSortedIndexes } from "#src/services/sweeps/ledgerCoverage/mergeSortedIndexes";
 import { normalizeLedgerUnit } from "#src/services/sweeps/ledgerCoverage/normalizeLedgerUnit";
-import { getOrCreate } from "@esposter/shared";
+import { compareText, getOrCreate } from "@esposter/shared";
 
 /**
  * Each unit's state from the ledger's events, taken in the order their dates fall rather than the order the log lists
@@ -26,7 +26,7 @@ export const getLedgerCoverage = (
 ): UnitCoverage[] => {
   const ledgerEvents = events
     .filter((event) => event.ledger === ledger)
-    .toSorted((firstEvent, secondEvent) => firstEvent.date.localeCompare(secondEvent.date));
+    .toSorted((firstEvent, secondEvent) => compareText(firstEvent.date, secondEvent.date));
   const sample = getLatestSample(ledgerEvents, ledger);
   const isSampledClean = sample?.defects === 0;
   // Each unit reads the events that name it and the ones that name no unit, in the order the dates sort them, so the

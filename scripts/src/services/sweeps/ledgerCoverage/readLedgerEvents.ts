@@ -1,4 +1,5 @@
 import type { LedgerEvent } from "#src/models/sweeps/ledgerCoverage/LedgerEvent";
+import type { LedgerEventExpansion } from "#src/models/sweeps/ledgerCoverage/LedgerEventExpansion";
 
 import { LedgerEventTypes } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
 import { runGit } from "#src/services/shared/runGit";
@@ -14,7 +15,10 @@ import { readLedgerEventExpansion } from "#src/services/sweeps/ledgerCoverage/re
 // A trailer often sits in a paragraph of its own above the co-author lines.
 // `git interpret-trailers` does not read a trailer in such a paragraph.
 // The range is the commits to read, all of history by default.
-export const readLedgerEvents = (revisionRange: string[] = []): LedgerEvent[] =>
+export const readLedgerEvents = (
+  revisionRange: string[] = [],
+  expansion: LedgerEventExpansion = readLedgerEventExpansion(),
+): LedgerEvent[] =>
   expandLedgerEvents(
     getLedgerEvents(
       runGit([
@@ -23,8 +27,9 @@ export const readLedgerEvents = (revisionRange: string[] = []): LedgerEvent[] =>
         "--author-date-order",
         "--format=%as%x1F%B%x1E",
         ...revisionRange,
-        ...LedgerEventTypes.map((type) => `--grep=^${type}: `),
+        "--extended-regexp",
+        `--grep=^(${LedgerEventTypes.join("|")}): `,
       ]),
     ),
-    readLedgerEventExpansion(),
+    expansion,
   );

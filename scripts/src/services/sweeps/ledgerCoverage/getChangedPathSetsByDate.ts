@@ -1,4 +1,5 @@
 import { getChangedPathSet } from "#src/services/sweeps/ledgerCoverage/getChangedPathSet";
+import { compareText } from "@esposter/shared";
 
 // The paths changed on or after each date, as a set a lookup reads, from commits each with its own day. Commits are
 // Taken newest first and added once, so each date's set is its newer neighbour's plus the commits between them
@@ -8,7 +9,7 @@ export const getChangedPathSetsByDate = (
 ): Map<string, ReadonlySet<string>> => {
   const sets = new Map<string, ReadonlySet<string>>();
   const sortedCommits = commits.toSorted((firstCommit, secondCommit) =>
-    secondCommit.date.localeCompare(firstCommit.date),
+    compareText(secondCommit.date, firstCommit.date),
   );
   const running = new Set<string>();
   let commitIndex = 0;
