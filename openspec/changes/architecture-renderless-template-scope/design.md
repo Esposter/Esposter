@@ -4,7 +4,7 @@ The renderless pieces are the `.vue` files that make their objects in the script
 
 ## Decision: a fourth exemption shape, named per file
 
-The renderless pieces take a fourth exemption shape in the lint-directives design: the rule is off in `vite/vueOptions.ts` for an explicit list of files, each one an empty-template piece, with one line in the override's comment that says what the list is. It sits beside the three shapes, because the file is the single place the rule's ban is excused for that piece.
+The renderless pieces take a fourth exemption shape in the lint-directives design: the rule is off in `vite/vueOptions.ts` for an explicit list of files, each one an empty-template piece, with one line in the override's comment that says what the list is. It sits beside the three shapes, because the file is the single place the rule's ban is excused for that piece. The three shapes are overrides in `oxlint.config.ts`, and this one is an override in `vite/vueOptions.ts`, since `vue/valid-template-root` is read by vize, not oxlint. So the section's opening sentence is amended to name both configs as the homes of the shapes, not only `oxlint.config.ts`; a session that writes the override into `oxlint.config.ts` would have no effect.
 
 Alternatives rejected:
 
@@ -18,8 +18,8 @@ A workspace test reads every `.vue` file in the tracked tree. It fails when a fi
 
 ## Key files
 
-| Path                                                    | Role                                                         |
-| :------------------------------------------------------ | :----------------------------------------------------------- |
-| `vite/vueOptions.ts`                                    | Holds the `vue/valid-template-root` override and its comment |
-| `openspec/specs/architecture/lint-directives/design.md` | The exemption shapes section gains the fourth shape          |
-| `scripts/src/workspace/`                                | Home of the workspace test that holds the list to the tree   |
+| Path                                                    | Role                                                                                                                                             |
+| :------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vite/vueOptions.ts`                                    | Holds the `vue/valid-template-root` override and its comment                                                                                     |
+| `openspec/specs/architecture/lint-directives/design.md` | The exemption shapes section's opening sentence names `vite/vueOptions.ts` as well as `oxlint.config.ts`, and the section gains the fourth shape |
+| `scripts/src/workspace/`                                | Home of the workspace test that holds the list to the tree                                                                                       |
