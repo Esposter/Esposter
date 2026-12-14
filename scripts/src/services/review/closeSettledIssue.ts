@@ -1,6 +1,7 @@
 import type { ReviewIssue } from "#src/models/review/ReviewIssue";
 import type { ReviewSettlementDisposition } from "#src/models/review/ReviewSettlementDisposition";
 
+import { ReviewSettlementOutcome } from "#src/models/review/ReviewSettlementOutcome";
 import { landCommits } from "#src/services/review/git/landCommits";
 import { getReviewIssueFindingLines } from "#src/services/review/issues/getReviewIssueFindingLines";
 import { renderOutcomeComment } from "#src/services/review/issues/renderOutcomeComment";
@@ -15,10 +16,11 @@ import { takeOne } from "@esposter/shared";
 export const closeSettledIssue = (issue: ReviewIssue, dispositions: ReviewSettlementDisposition[]): boolean => {
   const lines = getReviewIssueFindingLines(issue.body);
   const isAhead = runGit(["rev-list", "--count", `${REMOTE_QUEUE_REF}..HEAD`]).trim() !== "0";
-  if (isAhead && !landCommits()) {
+  const needsCommit = dispositions.some(({ outcome }) => outcome !== ReviewSettlementOutcome.Refuted);
+  if (isAhead ? !landCommits() : needsCommit) {
     runGhWithBody(
       ["issue", "comment", String(issue.number)],
-      "The settler's commits did not land on ai/queue, so this issue stays open for the next run.",
+      "The settlement has no landed commit on ai/queue, so this issue stays open for the next run.",
     );
     return false;
   }

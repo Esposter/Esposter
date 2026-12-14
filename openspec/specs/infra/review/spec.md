@@ -151,9 +151,15 @@ The settle job SHALL settle every open review issue, oldest first, and SHALL lea
 
 #### Scenario: Settler answer omits a finding
 
-- **GIVEN** a settler's answer leaves a finding out
+- **GIVEN** a settler's answer omits a finding or answers one twice
 - **WHEN** the answer is validated
 - **THEN** the issue fails and stays open
+
+#### Scenario: Settlement without a commit
+
+- **GIVEN** a settler reports a fix or a record
+- **WHEN** it leaves no commit to land
+- **THEN** the issue stays open
 
 ### Requirement: Issues past the fix matrix limit are left to settle
 
