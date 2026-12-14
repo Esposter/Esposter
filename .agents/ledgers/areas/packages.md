@@ -53,7 +53,10 @@
 - `apps/jobs/src/services/account`, `apps/jobs/src/services/environment`
 - `apps/jobs/src/services/notification`, `apps/jobs/src/services/queue`, `apps/jobs/src/services/realtime`, `apps/jobs/src/services/resource`, `apps/jobs/src/services/room`
 - `apps/jobs/src/services/shared`, `apps/jobs/src/services/storage`
-- `apps/jobs/src/services/user`, `apps/jobs/src/test`
+- `apps/jobs/src/services/user` — `writeAccountEntry.test.ts`, `writeAccountEntry.ts`, `writeCallSessionEntry.test.ts`, `writeCallSessionEntry.ts`, `writeFriendEntries.test.ts`, `writeFriendEntries.ts`, `writeLikeEntries.test.ts`, `writeLikeEntries.ts`, `writeMembershipEntry.test.ts`, `writeMembershipEntry.ts`, `writePostEntries.test.ts`, `writePostEntries.ts`, `writeSearchHistoryEntry.test.ts`, `writeSearchHistoryEntry.ts`, `writeThreadFollowEntry.test.ts`, `writeThreadFollowEntry.ts`
+- `apps/jobs/src/services/user` — `readModerationRecordsByTarget.ts`, `readRoomModerationActionsByUser.ts`, `writeModerationActionEntry.test.ts`, `writeModerationActionEntry.ts`, `writeModerationEntry.test.ts`, `writeModerationEntry.ts`, `writeOwnedRoomEntries.test.ts`, `writeOwnedRoomEntries.ts`, `writeResourceAccessEntry.test.ts`, `writeResourceAccessEntry.ts`, `writeResourceEntries.test.ts`, `writeResourceEntries.ts`, `writeResourceFavoriteEntry.test.ts`, `writeResourceFavoriteEntry.ts`
+- `apps/jobs/src/services/user` — the rest
+- `apps/jobs/src/test`
 - `apps/jobs/src` — the rest
 - `apps/jobs/types`
 - `apps/jobs` — the rest
