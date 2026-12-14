@@ -24,10 +24,10 @@ export const repository: github.Repository = new github.Repository(
     // The Delete Merged Branch workflow cleans up head branches, and excludes `main` and `ai/queue`.
     deleteBranchOnMerge: false,
     description: SITE_DESCRIPTION,
-    hasDiscussions: true,
+    hasDiscussions: false,
     hasIssues: true,
-    hasProjects: true,
-    hasWiki: true,
+    hasProjects: false,
+    hasWiki: false,
     homepageUrl: "https://esposter.com",
     mergeCommitMessage: "PR_BODY",
     mergeCommitTitle: "PR_TITLE",
