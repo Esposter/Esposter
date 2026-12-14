@@ -108,7 +108,7 @@ When the account's usage limit runs out during a run, the windows after the limi
 
 ### Requirement: Deadline stops new batches and queues one next run
 
-The run SHALL start no new batch after its deadline, and SHALL dispatch one next run when the deadline alone left windows unreviewed.
+The run SHALL start no new batch after its deadline, and SHALL dispatch one next run when the deadline or the cap on windows a run reviews alone left windows unreviewed.
 
 #### Scenario: Deadline reached with windows owed
 
@@ -248,9 +248,9 @@ The scheduled check SHALL dispatch a review when the branches differ or review i
 - **WHEN** the scheduled check runs
 - **THEN** it dispatches a review so settlement can resume without a push
 
-### Requirement: Every limit is an amount, and the deadline is the only time bound
+### Requirement: Every limit is an amount, and the deadline bounds the run
 
-Every limit in the review SHALL be bounded by an amount read or held, and the run deadline SHALL be its only time bound.
+Every limit in the review SHALL be bounded by an amount read or held, and the run deadline SHALL be the only time bound on the run itself, a session's own wall clock bounding only that session.
 
 #### Scenario: Limit reached on a run
 

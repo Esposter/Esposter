@@ -1,6 +1,5 @@
 import type { ReviewRange } from "#src/models/review/ReviewRange";
 
-import { ReviewMode } from "#src/models/review/ReviewMode";
 import { readOwedShas } from "#src/services/review/readOwedShas";
 import { runGit } from "#src/services/shared/runGit";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -33,7 +32,7 @@ describe(readOwedShas, () => {
     runGit([...COMMIT_ARGUMENTS, "merge", "-q", "--no-ff", "-m", "merge main", "main"], repositoryPath);
     runGit([...COMMIT_ARGUMENTS, "commit", "-q", "--allow-empty", "-m", "queue second"], repositoryPath);
 
-    const range: ReviewRange = { from: "main", mode: ReviewMode.Steady, to: "queue" };
+    const range: ReviewRange = { from: "main", to: "queue" };
 
     expect(readOwedShas(range, repositoryPath)).toStrictEqual([
       runGit(["rev-parse", "queue~2"], repositoryPath).trim(),

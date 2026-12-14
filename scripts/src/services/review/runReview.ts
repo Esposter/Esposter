@@ -44,10 +44,9 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
   if (!isDryRun) assertCheckoutIsDisposable();
   const range: ReviewRange =
     mode === ReviewMode.Steady
-      ? { from: REMOTE_MAIN_REF, mode, to: REMOTE_QUEUE_REF }
+      ? { from: REMOTE_MAIN_REF, to: REMOTE_QUEUE_REF }
       : {
           from: runGit(["rev-parse", "--verify", `${from}^{commit}`]).trim(),
-          mode,
           to: runGit(["rev-parse", "--verify", `${to}^{commit}`]).trim(),
         };
   // `main` pushed by hand past the queue is merged in first, and that push starts the next run
@@ -203,7 +202,7 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
   // Every window settles by the pool's end, and a window that somehow did not was not read, so it is unreached
   const settled = statuses.map((status) => status ?? ReviewWindowStatus.Unreached);
   const passedCount = getPassedWindowCount(settled);
-  const isBacklogOwed = mode === ReviewMode.Steady && checkIsBacklogOwed(settled, hasWindowsPastCap);
+  const isBacklogOwed = mode === ReviewMode.Steady && checkIsBacklogOwed(settled, hasWindowsPastCap, isStopped);
   if (isBacklogOwed)
     getResult(dispatchReview).match(noop, (error) => {
       issueErrors.push(`the next run was not dispatched: ${error.message}`);
