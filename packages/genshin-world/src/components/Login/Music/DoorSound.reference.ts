@@ -187,6 +187,13 @@ export const doorSoundTopic: ReferenceTopic = {
       result:
         "Searched before: Minimum.pck and Banks0 to Banks31, 4.8 gigabytes. Not searched: Music0 to Music31 and Streamed0 to Streamed31, 16.8 gigabytes together, against the earlier note's 15.9. The other families hold about 56 gigabytes more: English(US) 18.8 in 178 files, Japanese 17.2, Chinese 14.5, BeyondUGC 4.5 and MusicGame 1.1. A decode of all of it is hours of work, so no search of these was run in this sitting, and the layer's source is not found",
     },
+    {
+      method:
+        "Render the forming layer in a mono OfflineAudioContext at 48 kHz with the full lead. Compare octave amplitudes to the English capture from 11.0 seconds after subtracting the preceding quarter-second's mean power per band. Shift the render half a second each way as timing controls.",
+      outcome: InvestigationOutcome.Adopted,
+      result:
+        "The three synthetic impacts and rolling noise score 0.569 through 13.6 seconds and 0.558 through 13.9, up from 0.518 and 0.507. The first window scores 0.461 early and 0.562 late. The late control has a lower residual, so the timing is provisional. The recording includes music. The mixed-recording prototype still scores higher.",
+    },
   ],
   openQuestions: [
     "The shared mixer's low-pass of 20 and high-pass of 15 on Wwise's scale, whose cutoffs sit behind Audiokinetic's documentation's captcha, and the compressor's detector, unpublished, so the browser's own stands in: each measured from a recording whose music is the login's own, or from the cutoff table",

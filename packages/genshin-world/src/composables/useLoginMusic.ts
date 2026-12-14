@@ -4,17 +4,14 @@ import type { MaybeRefOrGetter } from "vue";
 
 import { VolumeSetting } from "#src/models/menu/VolumeSetting";
 import {
-  LOGIN_DOOR_FORMING_ATTACK_MS,
-  LOGIN_DOOR_FORMING_HOLD_MS,
-  LOGIN_DOOR_FORMING_LEAD_MS,
-  LOGIN_DOOR_FORMING_LEVEL_DECIBELS,
-  LOGIN_DOOR_FORMING_RELEASE_MS,
+  LOGIN_DOOR_FORMING_BANDS,
   LOGIN_DOOR_SOUND_DELAY_MS,
   LOGIN_EFFECTS_COMPRESSOR_OPTIONS,
   LOGIN_MASTER_LIMITER_OPTIONS,
 } from "#src/services/login/constants";
 import { getSourceEnded } from "#src/services/login/music/getSourceEnded";
 import { loadMusicRecordings } from "#src/services/login/music/loadMusicRecordings";
+import { scheduleLoginDoorForming } from "#src/services/login/music/scheduleLoginDoorForming";
 import { getStoredChannelGain } from "#src/services/menu/getStoredChannelGain";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { useEventListener } from "@vueuse/core";
@@ -54,32 +51,13 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
     const musicBus = new GainNode(context, { gain: getStoredChannelGain(VolumeSetting.Music) });
     musicBus.connect(context.destination);
     const doorSound = createSoundEffectBuffer(context, sounds.door);
-    // The forming's layer is the one octave band of our own noise at its level, the 63 hertz band
-    const formingNoise = createNoiseBuffer(context, [10 ** (LOGIN_DOOR_FORMING_LEVEL_DECIBELS / 20)]);
+    const formingNoise = createNoiseBuffer(context, LOGIN_DOOR_FORMING_BANDS);
     const effectsBus = new DynamicsCompressorNode(context, LOGIN_EFFECTS_COMPRESSOR_OPTIONS);
     effectsBus.connect(new DynamicsCompressorNode(context, LOGIN_MASTER_LIMITER_OPTIONS)).connect(context.destination);
     const sfxBus = new GainNode(context, { gain: getStoredChannelGain(VolumeSetting.Sfx) });
     sfxBus.connect(effectsBus);
     playDoorForming = (leftMs) => {
-      const source = new AudioBufferSourceNode(context, { buffer: formingNoise ?? null, loop: true });
-      const envelope = new GainNode(context, { gain: 0 });
-      source.connect(envelope).connect(sfxBus);
-      // The envelope is an attack to full, a hold, then a release to silence, anchored to the rise: it began a full
-      // Lead before the rise, which lies `leftMs` ahead, so it is `elapsedMs` into its attack now. The lead is shorter
-      // Than the attack, and the hold and release land at the rise's times, all scheduled on the context's clock
-      const now = context.currentTime;
-      const elapsedMs = LOGIN_DOOR_FORMING_LEAD_MS - leftMs;
-      const startedAt = now - elapsedMs / 1000;
-      const attackEnd = startedAt + LOGIN_DOOR_FORMING_ATTACK_MS / 1000;
-      const holdEnd = attackEnd + LOGIN_DOOR_FORMING_HOLD_MS / 1000;
-      const end = holdEnd + LOGIN_DOOR_FORMING_RELEASE_MS / 1000;
-      envelope.gain
-        .setValueAtTime(elapsedMs / LOGIN_DOOR_FORMING_ATTACK_MS, now)
-        .linearRampToValueAtTime(1, attackEnd)
-        .setValueAtTime(1, holdEnd)
-        .linearRampToValueAtTime(0, end);
-      source.start(now);
-      source.stop(end);
+      const source = scheduleLoginDoorForming(context, sfxBus, formingNoise, leftMs);
       formingEnded = getSourceEnded(source);
     };
     playDoorSound = () => {

@@ -107,7 +107,7 @@ The login's low layer SHALL start as the door begins to form, a fixed lead befor
 
 - **GIVEN** the door is due with less than the lead of glide left before it rises
 - **WHEN** the door begins to form
-- **THEN** the low layer starts with the due, at the point a full lead before the rise would have reached, and its hold and release land at the rise's times
+- **THEN** the low layer fades in at the elapsed loop position and skips impacts already past. The remaining impacts, hold and release keep their times relative to the rise
 
 #### Scenario: The layer waits with the forming on the download
 
@@ -118,4 +118,3 @@ The login's low layer SHALL start as the door begins to form, a fixed lead befor
 ## Open
 
 - [ ] **A deployed product holds no game sound, only the measured levels** — no source yet: the built product's contents are not inspected here, and the hosted `login/sounds` record is named in the game-data lock by its hash only.
-- [ ] **Our door sits as near the game's as a second render sits to the first** — no source yet: the 2.12-decibel offset of the door and the 3.32 spread between two resyntheses are not recorded in `{data-root}/genshin-parity/comparisons/` or `{data-root}/genshin-parity/references/`, so no grain for the audio pass to set beside them is on disk.
