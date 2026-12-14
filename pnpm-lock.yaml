@@ -418,6 +418,9 @@ catalogs:
     '@vue/compiler-core':
       specifier: ^3.6.0-rc.19
       version: 3.6.0-rc.19
+    '@vue/server-renderer':
+      specifier: ^3.6.0-rc.19
+      version: 3.6.0-rc.19
     '@vue/test-utils':
       specifier: ^2.6.0
       version: 2.6.0
@@ -1442,6 +1445,9 @@ importers:
       '@esposter/shared':
         specifier: workspace:*
         version: link:../shared
+      '@vue/server-renderer':
+        specifier: 'catalog:'
+        version: 3.6.0-rc.19
       vue:
         specifier: 'catalog:'
         version: 3.6.0-rc.19(typescript@6.0.3)
@@ -2252,6 +2258,9 @@ importers:
       '@esposter/shared':
         specifier: workspace:*
         version: link:../shared
+      '@vue/server-renderer':
+        specifier: 'catalog:'
+        version: 3.6.0-rc.19
       three:
         specifier: 'catalog:'
         version: 0.187.0

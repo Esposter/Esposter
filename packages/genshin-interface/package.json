@@ -106,7 +106,8 @@
     "typecheck": "tsrs --fast --runExternalCode"
   },
   "dependencies": {
-    "@esposter/shared": "workspace:*"
+    "@esposter/shared": "workspace:*",
+    "@vue/server-renderer": "catalog:"
   },
   "devDependencies": {
     "@esposter/configuration": "workspace:*",
