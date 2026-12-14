@@ -3,8 +3,8 @@ import { getCanvasScale } from "#src/services/getCanvasScale";
 import { describe, expect, test } from "vitest";
 
 describe(getCanvasScale, () => {
-  const PAGE_HEIGHT = 792;
-  const PAGE_WIDTH = 612;
+  const PAGE_HEIGHT = 2;
+  const PAGE_WIDTH = 1;
   const PIXEL_RATIO = 2;
 
   test("draws a page at its screen width times the pixel ratio", () => {

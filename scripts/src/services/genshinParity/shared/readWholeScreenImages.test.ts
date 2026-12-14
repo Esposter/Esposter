@@ -1,5 +1,6 @@
 import type { WikiImagesResponse } from "#src/models/genshinParity/WikiImagesResponse";
 
+import { WHOLE_SCREEN_MIN_WIDTH } from "#src/services/genshinParity/shared/constants";
 import { readWholeScreenImages } from "#src/services/genshinParity/shared/readWholeScreenImages";
 import { WIKI_ORIGIN } from "genshin-persona/src/services/constants.ts";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -18,8 +19,8 @@ describe(readWholeScreenImages, () => {
       {
         query: {
           pages: {
-            1: { imageinfo: [{ height: 1730, url: "a", width: 3130 }] },
-            2: { imageinfo: [{ height: 1440, url: "b", width: 2560 }], title: "b" },
+            1: { imageinfo: [{ height: 720, url: "a", width: WHOLE_SCREEN_MIN_WIDTH + 1 }] },
+            2: { imageinfo: [{ height: 720, url: "b", width: WHOLE_SCREEN_MIN_WIDTH }], title: "b" },
           },
         },
       },
@@ -28,8 +29,8 @@ describe(readWholeScreenImages, () => {
     for (const response of responses) fetchSpy.mockResolvedValueOnce(Response.json(response));
 
     await expect(readWholeScreenImages("a")).resolves.toStrictEqual([
-      { height: 1730, title: "a", url: "a", width: 3130 },
-      { height: 1440, title: "b", url: "b", width: 2560 },
+      { height: 720, title: "a", url: "a", width: WHOLE_SCREEN_MIN_WIDTH + 1 },
+      { height: 720, title: "b", url: "b", width: WHOLE_SCREEN_MIN_WIDTH },
     ]);
     expect(fetchSpy.mock.calls[1]?.[0]).toBe(
       `${WIKI_ORIGIN}/api.php?action=query&generator=images&gimlimit=max&titles=a&prop=imageinfo&iiprop=size|url&format=json&continue=gimcontinue%7C%7C&gimcontinue=2%7Cb`,

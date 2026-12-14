@@ -7,7 +7,7 @@ interface Events {
 }
 
 describe(TypedEventEmitter, () => {
-  test("emit takes only the event names the map declares", () => {
+  test("emit's event parameter is the names the map declares", () => {
     expect.hasAssertions();
 
     expectTypeOf<TypedEventEmitter<Events>["emit"]>().parameter(0).toEqualTypeOf<"ping" | "pong">();

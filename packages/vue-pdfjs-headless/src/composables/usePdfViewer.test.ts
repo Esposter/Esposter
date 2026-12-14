@@ -73,7 +73,7 @@ describe(usePdfViewer, () => {
   const FIND_STATE_NOT_FOUND = 1;
   const LINK_TARGET_BLANK = 2;
   const CHAPTER_PAGE = 3;
-  const IMAGE_RESOURCES_PATH = "/pdfjs/images/";
+  const IMAGE_RESOURCES_PATH = "a";
 
   type EventBusStub = ReturnType<typeof createEventBus>;
   type LinkServiceStub = ReturnType<typeof createLinkService>;
@@ -491,31 +491,31 @@ describe(usePdfViewer, () => {
   test("downloading a document under its name", async () => {
     expect.hasAssertions();
 
-    const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:document");
+    const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("a");
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
     let downloadName = "";
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
       downloadName = this.download;
     });
     const { state } = mountViewer(createDocument(3));
-    state.download("report.pdf");
+    state.download("a");
     await flushPromises();
     const [blob] = createObjectURL.mock.calls[0] ?? [];
     assert(blob instanceof Blob);
 
-    expect(downloadName).toBe("report.pdf");
+    expect(downloadName).toBe("a");
     expect(new Uint8Array(await blob.arrayBuffer())).toStrictEqual(new Uint8Array([1, 2, 3]));
   });
 
   test("an unedited document downloads its original bytes", async () => {
     expect.hasAssertions();
 
-    const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:document");
+    const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("a");
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     const pdfDocument = createDocument(3);
     const { state } = mountViewer(pdfDocument);
-    state.download("report.pdf");
+    state.download("a");
     await flushPromises();
     const [blob] = createObjectURL.mock.calls[0] ?? [];
     assert(blob instanceof Blob);
@@ -527,14 +527,14 @@ describe(usePdfViewer, () => {
   test("an entry in the annotation storage makes the download save the renderer's bytes", async () => {
     expect.hasAssertions();
 
-    const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:document");
+    const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("a");
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     const pdfDocument = createDocument(3);
     const { state } = mountViewer(pdfDocument);
     // The renderer keys a field's value by the field's id, which its input writes under that id
-    pdfDocument.annotationStorage.setValue("4R", { value: "a" });
-    state.download("report.pdf");
+    pdfDocument.annotationStorage.setValue("a", { value: "a" });
+    state.download("a");
     await flushPromises();
     const [blob] = createObjectURL.mock.calls[0] ?? [];
     assert(blob instanceof Blob);
@@ -546,7 +546,7 @@ describe(usePdfViewer, () => {
   test("#37 A watermarked download", async () => {
     expect.hasAssertions();
 
-    const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:document");
+    const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("a");
     vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     const pdfDocument = createDocument(3);
@@ -558,7 +558,7 @@ describe(usePdfViewer, () => {
       return Promise.resolve(new Uint8Array([4, 5, 6]));
     });
     const { state } = mountViewer(pdfDocument);
-    state.download("report.pdf", "a");
+    state.download("a", "a");
     await flushPromises();
 
     // Each page's watermark is centred on the page's height, PAGE_WIDTH wide and the font size tall
@@ -785,7 +785,7 @@ describe(usePdfViewer, () => {
   test("an outline that cannot be read is empty and logged", async () => {
     expect.hasAssertions();
 
-    const error = new Error("a");
+    const error = new Error(" ");
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
     const failing = Object.assign(createDocument(3), { getOutline: () => Promise.reject(error) });
     const { state } = mountViewer(failing);

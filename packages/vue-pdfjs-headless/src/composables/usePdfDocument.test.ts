@@ -147,7 +147,7 @@ describe(usePdfDocument, () => {
   test("a source change while a file is still being read destroys the task that arrives after it", async () => {
     expect.hasAssertions();
 
-    const file = new File([new Uint8Array([1, 2, 3])], "report.pdf");
+    const file = new File([new Uint8Array([1, 2, 3])], "a");
     const read = Promise.withResolvers<ArrayBuffer>();
     vi.spyOn(file, "arrayBuffer").mockReturnValue(read.promise);
     const staleTask = createTask(new Promise(() => {}));
@@ -270,7 +270,7 @@ describe(usePdfDocument, () => {
     const getDocument = vi.fn<PdfApi["getDocument"]>(() => createTask(Promise.resolve(pdfDocument)));
     const scope = createTestScope();
     const state = scope.run(() =>
-      usePdfDocument({ renderer: createRenderer(getDocument), source: new File([bytes], "report.pdf") }),
+      usePdfDocument({ renderer: createRenderer(getDocument), source: new File([bytes], "a") }),
     );
     await flushPromises();
 

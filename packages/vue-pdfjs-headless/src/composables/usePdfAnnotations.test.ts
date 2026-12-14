@@ -7,7 +7,7 @@ import type { MaybeRefOrGetter } from "vue";
 import { createAnnotationStorage } from "#src/composables/createAnnotationStorage.fixture";
 import { usePdfAnnotations } from "#src/composables/usePdfAnnotations";
 import { PdfEditorMode } from "#src/models/PdfEditorMode";
-import { PDF_FREE_TEXT_COLOR, PDF_FREE_TEXT_FONT_SIZE } from "#src/services/constants";
+import { PDF_EDITOR_KEY_PREFIX, PDF_FREE_TEXT_COLOR, PDF_FREE_TEXT_FONT_SIZE } from "#src/services/constants";
 import { writeXfdf } from "#src/xfdf/writeXfdf";
 import { noop } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
@@ -245,7 +245,7 @@ describe("usePdfAnnotations", () => {
 
     const pdfDocument = createDocument([[], []]);
     // A drawn editor serialises without an element id, as it has none until a page it sits on has saved it
-    pdfDocument.annotationStorage.setValue("pdfjs_internal_editor_0", {
+    pdfDocument.annotationStorage.setValue(`${PDF_EDITOR_KEY_PREFIX}0`, {
       serialize: () => ({
         annotationElementId: null,
         annotationType: PdfEditorMode.FreeText,
@@ -298,7 +298,7 @@ describe("usePdfAnnotations", () => {
     // Stored as a clone, the renderer restores it onto its page as an editor, so the save holds it once, as that editor
     expect([...pdfDocument.annotationStorage]).toStrictEqual([
       [
-        "pdfjs_internal_editor_xfdfnote",
+        `${PDF_EDITOR_KEY_PREFIX}xfdfnote`,
         {
           annotationType: PdfEditorMode.FreeText,
           color: PDF_FREE_TEXT_COLOR,
@@ -322,13 +322,13 @@ describe("usePdfAnnotations", () => {
 
     const pdfDocument = createDocument([[]]);
     const drawn = { drawn: true };
-    pdfDocument.annotationStorage.setValue("pdfjs_internal_editor_0", drawn);
+    pdfDocument.annotationStorage.setValue(`${PDF_EDITOR_KEY_PREFIX}0`, drawn);
     const { state } = mountAnnotations(pdfDocument);
 
     expect(
       state.importXfdf(writeXfdf([{ contents: "a", id: "0", pageNumber: 1, rect: [72, 300, 200, 320] }])),
     ).toStrictEqual(ok(undefined));
-    expect([...pdfDocument.annotationStorage][0]).toStrictEqual(["pdfjs_internal_editor_0", drawn]);
+    expect([...pdfDocument.annotationStorage][0]).toStrictEqual([`${PDF_EDITOR_KEY_PREFIX}0`, drawn]);
     expect(pdfDocument.annotationStorage.size).toBe(2);
   });
 

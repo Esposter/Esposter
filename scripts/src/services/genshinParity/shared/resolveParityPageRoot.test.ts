@@ -2,7 +2,6 @@ import type { Server } from "node:http";
 
 import { PARITY_PAGE_TITLE, PARITY_PORT_COUNT } from "#src/services/genshinParity/shared/constants";
 import { resolveParityPageRoot } from "#src/services/genshinParity/shared/resolveParityPageRoot";
-import { InvalidOperationError, Operation } from "@esposter/shared";
 import { createServer } from "node:http";
 import { afterEach, describe, expect, test } from "vitest";
 
@@ -39,14 +38,9 @@ describe(resolveParityPageRoot, () => {
     expect.hasAssertions();
 
     const port = await serve("a");
-    const { message } = new InvalidOperationError(
-      Operation.Read,
-      "parity page",
-      `no server answers on ports ${port} to ${port + PARITY_PORT_COUNT - 1}; start one with pnpm -C packages/genshin-world parity`,
-    );
 
     await expect(resolveParityPageRoot(port)).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: ${message}]`,
+      `[InvalidOperationError: Invalid operation: Read, name: parity page, no server answers on ports ${port} to ${port + PARITY_PORT_COUNT - 1}; start one with pnpm -C packages/genshin-world parity]`,
     );
   });
 });

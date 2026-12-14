@@ -53,7 +53,11 @@ describe(getDownloadBytes, () => {
       expect.hasAssertions();
 
       const pdfDocument = await getDocument({ data: createFormPdf({ needAppearances }), verbosity: 0 }).promise;
-      pdfDocument.annotationStorage.setValue("4R", { value: "a" });
+      const widget = (await (await pdfDocument.getPage(1)).getAnnotations()).find(
+        (annotation) => annotation.subtype === "Widget",
+      );
+      assert(widget);
+      pdfDocument.annotationStorage.setValue(widget.id, { value: "a" });
       const bytes = await getDownloadBytes(pdfDocument, undefined);
 
       await expect(readFieldValue(bytes)).resolves.toBe("a");
