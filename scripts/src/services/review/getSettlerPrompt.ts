@@ -14,7 +14,7 @@ export const getSettlerPrompt = ({
 
 The issue's body is the findings the review owes. They are the bullets that open with a backtick, numbered from 0 in the order the body lists them. Each finding must end in exactly one of three terminal states, and none may be deferred:
 - fixed: fix it at its root, following the \`code-review\` skill's \`references/fixing-findings.md\` and loading the skills the touched files need;
-- refuted: the code disproves it, and the reason says what does;
+- refuted: the code disproves it, or the tip already contains the fix or record. Cite that evidence in the reason;
 - recorded: it needs a design decision or a feature. Write it into the owning area's change or roadmap (the \`building-proposals\` and \`openspec\` skills), so the build loop takes it. Never open an issue for it.
 
 ${REVIEW_SESSION_CHECKS}
@@ -24,5 +24,5 @@ Never push, never amend, never stash, and never touch a file no finding concerns
 
 ${getDataBlock("The issue's body, as the review wrote it", body)}
 
-Answer with one JSON object and nothing after it, with every finding answered by its index:
+Answer with one JSON object and nothing after it, with each finding answered exactly once by its index. Only claim a fix or record you committed in this session:
 {"dispositions":[{"index":<the finding's index, from 0>,"outcome":"fixed"|"refuted"|"recorded","reason":"<one sentence>"}]}`;

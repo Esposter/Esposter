@@ -7,10 +7,10 @@ import { ReviewSessionRoleArgumentsMap } from "#src/services/review/ReviewSessio
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
 export const getSessionCommand = (role: ReviewSessionRole): { args: string[]; env: NodeJS.ProcessEnv } => {
-  const isReviewer = role === ReviewSessionRole.Reviewer;
-  const provider = (isReviewer && process.env.REVIEW_PROVIDER?.trim()) || ReviewProvider.Claude;
-  const model = isReviewer ? process.env.REVIEW_MODEL?.trim() : undefined;
-  const effort = isReviewer ? process.env.REVIEW_EFFORT?.trim() : undefined;
+  const selected = process.env.REVIEW_PROVIDER?.trim() || ReviewProvider.Claude;
+  const provider = role === ReviewSessionRole.Reviewer ? selected : ReviewProvider.Claude;
+  const model = provider === selected ? process.env.REVIEW_MODEL?.trim() : undefined;
+  const effort = provider === selected ? process.env.REVIEW_EFFORT?.trim() : undefined;
   if (model?.startsWith("-") || effort?.startsWith("-"))
     throw new InvalidOperationError(Operation.Read, "review settings", "expected a model and effort without CLI flags");
   if (provider === ReviewProvider.Codex)

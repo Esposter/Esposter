@@ -1,40 +1,67 @@
-name: 🔀 Merge main back
+name: 🔀 Start pending reviews
 
-# Starts the review run whenever a push moves `main` ahead of `ai/queue`, so the version commit a release pushes, or a
-# push to `main` by hand, reaches the queue with no step of its own. The review's own fast-forward moves `main` onto
-# `ai/queue`, so `main` is already an ancestor there and nothing is dispatched. The dispatch runs under the collector's
-# token, as the review's fast-forward does, so this workflow's own token stays read-only.
 on:
   push:
-    branches: [main]
+    branches: [main, ai/queue]
+  schedule:
+    # Retry after a usage window even when neither branch moves.
+    - cron: "16 3,9,15,21 * * *"
 
 permissions:
   contents: read
+  issues: read
+  pull-requests: read
 
 jobs:
   dispatch:
-    name: Start the review run
+    name: Check pending reviews
+    if: github.event_name == 'schedule' || github.ref_name == 'main' || vars.CODEX_PR_REVIEW == 'true'
     runs-on: ubuntu-latest
+    concurrency:
+      group: pending-reviews-${{ github.event_name }}-${{ github.ref_name }}
+      cancel-in-progress: false
     steps:
-      - name: 📥 Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: 🔎 Check whether main is ahead of ai/queue
-        id: check
+      - name: 🔎 Compare main with ai/queue
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git fetch origin main ai/queue
-          if git merge-base --is-ancestor origin/main origin/ai/queue; then
-            echo "main is already in ai/queue, nothing to merge back."
-            echo "dispatch=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "dispatch=true" >> "$GITHUB_OUTPUT"
-          fi
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...ai%2Fqueue?per_page=1" --jq .status)
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: 🔎 Check for open review issues
+        if: github.event_name == 'schedule' && steps.compare.outputs.status == 'identical'
+        id: issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label review --limit 1 --json number --jq length)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
 
       - name: 🔁 Start the review run
-        if: steps.check.outputs.dispatch == 'true'
+        if: >-
+          (github.event_name == 'push' && github.ref_name == 'main' &&
+            (steps.compare.outputs.status == 'behind' || steps.compare.outputs.status == 'diverged')) ||
+          (github.event_name == 'schedule' &&
+            (steps.compare.outputs.status != 'identical' || steps.issues.outputs.count == '1'))
         env:
           GH_TOKEN: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
         run: gh workflow run Review.yaml --ref ai/queue --repo "$GITHUB_REPOSITORY"
+
+      - name: 🔎 Check for a queue pull request
+        if: github.event_name == 'push' && github.ref_name == 'ai/queue' && steps.compare.outputs.status == 'ahead'
+        id: pull
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&head=$GITHUB_REPOSITORY_OWNER:ai%2Fqueue" --jq length)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      - name: 📝 Open the queue for native Codex review
+        if: steps.pull.outcome == 'success' && steps.pull.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
+        run: |
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head ai/queue \
+            --title "Advisory review of ai/queue" \
+            --body "For native Codex review only. Do not merge or delete the branch. The review workflow advances main."

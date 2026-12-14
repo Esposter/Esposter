@@ -22,7 +22,7 @@ import { getResult, getResultAsync } from "@esposter/shared";
 // Settles every open review issue one at a time, oldest first. Each settler starts clean on the queue's latest tip, and
 // Its commits land before the next one starts, so settlers never conflict with each other. An issue a fixer may still
 // Be On is left for a later settle job. A usage limit stops the loop, and every issue not yet settled stays open for
-// The next Push's run. The deadline stops it too, and then the run dispatches the next one, since no push may follow.
+// The next run. The deadline stops it too, and then the run dispatches the next one, since no push may follow.
 export const runReviewSettle = async (): Promise<void> => {
   const deadline = Date.now() + REVIEW_SETTLE_DEADLINE.total("milliseconds");
   const currentRunId = process.env.GITHUB_RUN_ID ?? "";
@@ -73,7 +73,9 @@ export const runReviewSettle = async (): Promise<void> => {
     }
 
     const { dispositions } = outcome;
-    const result = closeSettledIssue(issue, dispositions) ? "closed" : "left open";
+    const isClosed = closeSettledIssue(issue, dispositions);
+    if (!isClosed) process.exitCode = 1;
+    const result = isClosed ? "closed" : "left open";
     rows.push(
       `| #${issue.number} | ${countOutcome(dispositions, ReviewSettlementOutcome.Fixed)} | ${countOutcome(dispositions, ReviewSettlementOutcome.Recorded)} | ${countOutcome(dispositions, ReviewSettlementOutcome.Refuted)} | ${result} |`,
     );

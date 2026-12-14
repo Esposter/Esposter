@@ -18,6 +18,17 @@ describe(getSessionCommand, () => {
     expect(args).not.toContain("--effort");
   });
 
+  test.each(Object.values(ReviewSessionRole))("shares Claude settings with the %s", (role) => {
+    expect.hasAssertions();
+
+    vi.stubEnv("REVIEW_PROVIDER", "").stubEnv("REVIEW_MODEL", "a").stubEnv("REVIEW_EFFORT", "low");
+    const { args } = getSessionCommand(role);
+
+    expect(args).toContain("a");
+    expect(args).toContain("low");
+    expect(args.includes("--allowedTools")).toBe(role === ReviewSessionRole.Reviewer);
+  });
+
   test("a Codex reviewer reads only and receives only its own authentication", () => {
     expect.hasAssertions();
 

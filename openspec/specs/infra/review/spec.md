@@ -211,16 +211,33 @@ A batch SHALL close before its diffs pass the character cap, a file over either 
 - **THEN** the diff is cut at the limit
 - **AND** the prompt says it was cut
 
-### Requirement: Review reads commits and opens no pull requests
+### Requirement: The collector reads commits independently of pull requests
 
-The review SHALL read commits rather than pull requests and SHALL open no pull requests.
+The collector SHALL review commits independently of any advisory pull request.
 
 #### Scenario: Commit pushed to the queue
 
 - **GIVEN** a commit is pushed to the queue
 - **WHEN** the review runs
 - **THEN** the commit is read as part of a window
-- **AND** no pull request is opened
+- **AND** the collector never waits for a pull request review
+
+#### Scenario: Native review enabled
+
+- **GIVEN** native review is enabled and the queue is ahead of main
+- **WHEN** a push updates the queue
+- **THEN** the dispatcher reuses an open queue pull request or opens one for advisory review
+- **AND** the dispatcher never merges it
+
+### Requirement: Recover pending work on a quiet queue
+
+The scheduled check SHALL dispatch a review when the branches differ or review issues remain open.
+
+#### Scenario: A limit interrupted settlement
+
+- **GIVEN** the branch tips match and a review issue is still open
+- **WHEN** the scheduled check runs
+- **THEN** it dispatches a review so settlement can resume without a push
 
 ### Requirement: Every limit is an amount, and the deadline is the only time bound
 
@@ -234,13 +251,13 @@ Every limit in the review SHALL be bounded by an amount read or held, and the ru
 
 ### Requirement: Sessions receive only their own credential
 
-Every review session SHALL receive only its own Claude credential, with every other credential-like variable removed.
+Every review session SHALL receive only its selected provider's credential, with every other credential-like variable removed.
 
 #### Scenario: Session starts
 
 - **GIVEN** a review session is launched
 - **WHEN** its environment is prepared
-- **THEN** no credential-like variable is passed to it other than its own Claude credential
+- **THEN** no credential-like variable is passed to it other than its selected provider's credential
 
 ### Requirement: The review writes a stale bundle-size record on the queue's tip
 

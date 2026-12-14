@@ -16,8 +16,8 @@ import { takeOne } from "@esposter/shared";
 export const closeSettledIssue = (issue: ReviewIssue, dispositions: ReviewSettlementDisposition[]): boolean => {
   const lines = getReviewIssueFindingLines(issue.body);
   const isAhead = runGit(["rev-list", "--count", `${REMOTE_QUEUE_REF}..HEAD`]).trim() !== "0";
-  const needsCommit = dispositions.some(({ outcome }) => outcome !== ReviewSettlementOutcome.Refuted);
-  if (isAhead ? !landCommits() : needsCommit) {
+  const isCommitRequired = dispositions.some(({ outcome }) => outcome !== ReviewSettlementOutcome.Refuted);
+  if (isAhead ? !landCommits() : isCommitRequired) {
     runGhWithBody(
       ["issue", "comment", String(issue.number)],
       "The settlement has no landed commit on ai/queue, so this issue stays open for the next run.",

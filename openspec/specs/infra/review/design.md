@@ -16,7 +16,7 @@ Until a finding reaches one of these, it lives in an open issue labelled `review
 
 CodeRabbit's limits are time-based. Its plan allows a set number of reviews an hour, and a repository that sends more than that in a week is cut down to one an hour. Commits arrive faster than that, and a backlog of many commits and thousands of files sits unreviewed.
 
-A review collector would exist only to work around a bot: it would cut windows to the bot's file cap and open a stack of pull requests to `main`, with `develop` behind them. That machinery is most of the code paid for one job, getting a review. Without a bot, none of it is needed: there are no pull requests, so there is no `develop`, and nothing is rewritten. `main` is the reviewed prefix of `ai/queue`, and a review moves it forward.
+A review collector would exist only to work around a bot: it would cut windows to the bot's file cap and open a stack of pull requests to `main`, with `develop` behind them. That machinery is most of the code paid for one job, getting a review. The collector reads the queue directly. An optional native Codex review sees the same branches through one advisory pull request. `main` is the reviewed prefix of `ai/queue`, and a review moves it forward.
 
 ## How a run goes
 
@@ -89,7 +89,7 @@ An issue whose `Run:` line names another run is left alone while that run's revi
 - refuted, with the reason the code disproves it;
 - recorded, in the owning area's proposal or roadmap page, where the build loop takes it.
 
-A settler never defers and never opens an issue. Its answer is validated against a schema whose outcomes are only those three, and each finding needs exactly one answer. A fix or a record requires a landed commit. An issue with only refutations can close without one. When the settler's commits land, the issue is commented with each finding's outcome and closed. When they do not land, the issue stays open for the next run. When the settler fails, its error is commented on the issue, the issue stays open, and the job goes on to the next issue and ends red. A usage limit stops the loop, and every issue not yet settled stays open for the next push's run. No settler starts once `REVIEW_SETTLE_DEADLINE` has passed, which leaves one settler's wall clock below the job's timeout, and a loop the deadline stopped dispatches the next run, since no push may follow.
+A settler never defers and never opens an issue. Its answer is validated against a schema whose outcomes are only those three, and each finding needs exactly one answer. A fix or a record requires a landed commit. An issue with only refutations can close without one. When the settler's commits land, the issue is commented with each finding's outcome and closed. When they do not land, the issue stays open for the next run. When the settler fails, its error is commented on the issue, the issue stays open, and the job goes on to the next issue and ends red. A usage limit stops the loop and leaves unsettled issues open for the next run. A missing or rejected commit leaves the issue open and fails the job. If a previous attempt already landed the change, the next settler cites it as a refutation. No settler starts once `REVIEW_SETTLE_DEADLINE` has passed, which leaves one settler's wall clock below the job's timeout, and a loop the deadline stopped dispatches the next run, since no push may follow.
 
 ### The deadline and its one dispatch
 
@@ -101,7 +101,7 @@ A dispatch may name a `from` and a `to` commit. Steps 3 to 8 then run over the c
 
 ### The usage limit
 
-By default every session draws on the same Claude account as a person's working session, so the account's limit can run out in the middle of a run. The next push resumes steady state.
+By default every session draws on the same Claude account as a person's working session, so the account's limit can run out in the middle of a run. The next push resumes steady state. Every six hours `MergeMain.yaml` also compares the branches and checks for outstanding review issues when the tips match. It dispatches the ordinary review only when work remains. This gives a quiet queue another attempt after a failed run or an exhausted account without immediately retrying the same refusal.
 
 ### The dry run
 
@@ -109,7 +109,7 @@ By default every session draws on the same Claude account as a person's working 
 
 ## Sessions and their models
 
-The default is Claude Haiku. The review step reads repository variables `REVIEW_PROVIDER` (`claude` or `codex`), `REVIEW_MODEL` (the selected CLI's model identifier) and `REVIEW_EFFORT` (for example `low`). An empty model selects Haiku for Claude and the CLI default for Codex. An empty effort leaves the CLI default. Codex uses the `CODEX_API_KEY` Actions secret and its own billing. The fixer and settler keep Claude Haiku and require `CLAUDE_CODE_OAUTH_TOKEN`. The command and child environment are chosen together by `scripts/src/services/review/getSessionCommand.ts`.
+The default is Claude Haiku. The workflow reads repository variables `REVIEW_PROVIDER` (`claude` or `codex`), `REVIEW_MODEL` (the selected CLI's model identifier) and `REVIEW_EFFORT` (for example `low`). An empty model selects Haiku for Claude and the CLI default for Codex. An empty effort leaves the CLI default. Codex uses the `CODEX_API_KEY` Actions secret and its own billing. All three Claude roles share the model and effort settings and use `CLAUDE_CODE_OAUTH_TOKEN`. When the reviewer uses a different provider, the Claude fixer and settler retain their defaults. The command and child environment are chosen together by `scripts/src/services/review/getSessionCommand.ts`.
 
 - **Reviewer**, one per batch, read-only. Claude uses its read-only tool list. Codex runs in an ephemeral read-only sandbox.
 - **Fixer**, one per issue, in its own fix job. It may edit and commit, may defer a finding it cannot settle, and never touches GitHub; the script lands its commits.
@@ -117,12 +117,18 @@ The default is Claude Haiku. The review step reads repository variables `REVIEW_
 
 The settler runs only on what the fixer left open. A run's spend is still bounded by the files it reads, and a settler's by its issue's findings.
 
+### Native Codex review
+
+For subscription review, connect the repository to the [Codex GitHub App](https://developers.openai.com/codex/integrations/github), enable automatic review for queue pull requests on every push in [Codex settings](https://chatgpt.com/codex/settings/code-review), then set the repository variable `CODEX_PR_REVIEW` to `true`. Leave `REVIEW_PROVIDER` unset. This path needs no API key or local sign-in on the runner. Codex controls its own model and effort.
+
+On a push to `ai/queue` ahead of `main`, `MergeMain.yaml` opens a ready pull request only if the same repository has none open for that head and base. Further pushes update it in place. The collector advances `main` independently. Never merge this pull request or delete the queue. Native comments stay on the pull request for human review. They neither certify that a window passed nor enter the fix or settle jobs. A missing response cannot block the collector. Disable the variable to stop opening new pull requests.
+
 ## Decisions
 
 - **The deadline is the only time bound.** It leaves the rest for the next run rather than failing this one.
 - **`main` advances as the prefix grows, behind its issues.** The windows that have passed open their issues before `main` moves past them, and where `main` cannot move yet they wait with their issues, so a timeout or a crash loses only what is still in flight, and `main` never passes a finding no issue holds.
-- **Every finding is owed an issue.** A finding lives in an open issue until a terminal state closes it, so no finding can be lost to a job that ends early.
-- **No pull requests, no `develop`, no express lane, no repair.** A pull request is a review slot the bot must spend, and a `develop` branch is a second place the reviewed prefix would have to be kept. Every commit is reviewed in its window, however small, and a red `main` is fixed on `ai/queue` first, never repaired in place (`AGENTS.md`, step 6).
+- **Every collector finding is owed an issue.** A finding lives in an open issue until a terminal state closes it, so no finding can be lost to a job that ends early.
+- **No pull request per window, no `develop`, no express lane, no repair.** The optional advisory pull request follows the queue and holds no collector state. Every commit is reviewed in its window, however small, and a red `main` is fixed on `ai/queue` first, never repaired in place (`AGENTS.md`, step 6).
 - **`main` is the reviewed prefix of `ai/queue`.** The review's fast-forward moves `main`, and so does the nightly release's version commit, which the run it starts merges back into `ai/queue`, so `main` is an ancestor of `ai/queue` again within one run, and what `main` holds is what a review has read plus the version bumps of what it read.
 - **`ai/queue` is the default branch.** GitHub runs a push-triggered workflow from the default branch's copy of its file, and `main` holds only what a review has passed, so a review workflow on `ai/queue` alone could never run. Renovate also reads its config from the default branch.
 - **Renovate targets `ai/queue` and merges by pull request.** Its bumps enter through the queue like a session's commits, so they are reviewed like any other change instead of landing on `main` unread.
@@ -161,7 +167,7 @@ Each job runs with a committer identity that is the repository's own automation 
 
 | File                                                              | Role                                                                                                             |
 | :---------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
-| `.github/workflows/MergeMain.yaml`                                | the push to `main` that dispatches this workflow when `main` is ahead of `ai/queue`                              |
+| `.github/workflows/MergeMain.yaml`                                | merge-back dispatch, scheduled recovery and the optional advisory pull request                                   |
 | `.github/workflows/Review.yaml`                                   | the workflow: its triggers, the review job, the fix matrix, the settle job, and the groups, timeouts and outputs |
 | `scripts/src/review/index.ts`                                     | the entry point, `pnpm -C scripts ai:review`, with `--from`, `--to`, `--dry-run` and `--findings-directory`      |
 | `scripts/src/reviewFix/index.ts`                                  | the entry point, `pnpm -C scripts ai:review:fix`, the fixer over one issue's findings file                       |
@@ -199,6 +205,6 @@ Each job runs with a committer identity that is the repository's own automation 
 
 ## Notes
 
-- There is no pull request to comment on, so a finding lives in the run's summary and, from then on, in its issue until a settlement closes it.
+- A collector finding lives in the run's summary and, from then on, in its issue until a settlement closes it.
 - The collector's token, `REVIEW_COLLECTOR_TOKEN`, is the session account's `gh auth token`, kept in ESC. It also dispatches the workflow, so the workflow's own token stays read-only, and a personal access token or a GitHub App is never substituted for it.
 - Shipping a fix to the review's scripts: a settle job already running keeps the code it loaded, so every run whose settle job is in progress and whose head predates the fix is cancelled. Cancelling one lets the queued settle job start, and that one may predate the fix too, so it is checked the same way. `git merge-base --is-ancestor <fix> <head>` tells which.

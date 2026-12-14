@@ -20,6 +20,11 @@ on:
 permissions:
   contents: read
 
+env:
+  REVIEW_PROVIDER: ${{ vars.REVIEW_PROVIDER }}
+  REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
+  REVIEW_EFFORT: ${{ vars.REVIEW_EFFORT }}
+
 jobs:
   review:
     # The settle job reads this name (`REVIEW_JOB_NAME`) to tell whether a run is still opening issues
@@ -65,9 +70,6 @@ jobs:
       - name: 🔍 Review
         id: review
         env:
-          REVIEW_PROVIDER: ${{ vars.REVIEW_PROVIDER }}
-          REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
-          REVIEW_EFFORT: ${{ vars.REVIEW_EFFORT }}
           CODEX_API_KEY: ${{ vars.REVIEW_PROVIDER == 'codex' && secrets.CODEX_API_KEY || '' }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ vars.REVIEW_PROVIDER != 'codex' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           GH_TOKEN: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
