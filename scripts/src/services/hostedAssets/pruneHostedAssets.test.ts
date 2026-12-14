@@ -1,6 +1,6 @@
 import { createMemoryR2BucketClient } from "#src/services/cloudflare/createMemoryR2BucketClient.test";
 import { CHARACTER_PACKS_PREFIX } from "#src/services/genshinAssets/characterPacks/constants";
-import { DAY_MS } from "#src/services/hostedAssets/constants";
+import { DAY_MS, HOSTED_ASSET_RETENTION_MS } from "#src/services/hostedAssets/constants";
 import { pruneHostedAssets } from "#src/services/hostedAssets/pruneHostedAssets";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { GameDataset } from "genshin-world/definitions";
@@ -41,6 +41,7 @@ describe(pruneHostedAssets, () => {
       isDryRun: false,
       liveObjects: [{ extension: ".json", scope, sha256: liveHash }],
       now: 100 * DAY_MS,
+      retentionMs: HOSTED_ASSET_RETENTION_MS,
       scopes,
     });
 
@@ -59,6 +60,7 @@ describe(pruneHostedAssets, () => {
       isDryRun: false,
       liveObjects: [],
       now: 100 * DAY_MS,
+      retentionMs: HOSTED_ASSET_RETENTION_MS,
       scopes,
     });
 
@@ -75,10 +77,31 @@ describe(pruneHostedAssets, () => {
       isDryRun: true,
       liveObjects: [],
       now: 100 * DAY_MS,
+      retentionMs: HOSTED_ASSET_RETENTION_MS,
       scopes,
     });
 
     expect(result).toStrictEqual({ candidateCount: 1, deletedCount: 0, keptCount: 0 });
     expect(bucketClient.store.size).toBe(1);
+  });
+
+  test("with no retention deletes an object no live lock reaches whatever its age", async () => {
+    expect.hasAssertions();
+
+    await writeObject(toPath(liveHash));
+    vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(DAY_MS));
+    await writeObject(toPath(youngHash));
+    vi.setSystemTime(Temporal.Instant.fromEpochMilliseconds(2 * DAY_MS));
+    const result = await pruneHostedAssets({
+      bucketClient,
+      isDryRun: false,
+      liveObjects: [{ extension: ".json", scope, sha256: liveHash }],
+      now: 2 * DAY_MS,
+      retentionMs: 0,
+      scopes,
+    });
+
+    expect(result).toStrictEqual({ candidateCount: 1, deletedCount: 1, keptCount: 0 });
+    expect([...bucketClient.store.keys()]).toStrictEqual([toPath(liveHash)]);
   });
 });

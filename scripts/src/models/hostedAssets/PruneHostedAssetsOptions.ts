@@ -8,6 +8,8 @@ export interface PruneHostedAssetsOptions extends DryRunOptions {
   liveObjects: HostedAssetName[];
   // The instant the retention window ends at, in epoch milliseconds
   now: number;
+  // How long an object no live lock reaches is kept after its last write, so zero deletes it at once
+  retentionMs: number;
   // The scopes a product's lock may name, so only an object under one of them is a candidate
   scopes: readonly string[];
 }

@@ -9,6 +9,7 @@ import { getHostedAssetFilesScope } from "#src/services/hostedAssets/getHostedAs
 import { getHostedAssetFilesSource } from "#src/services/hostedAssets/getHostedAssetFilesSource";
 import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
 import { planHostedAssetFiles } from "#src/services/hostedAssets/planHostedAssetFiles";
+import { pruneHostedAssetProduct } from "#src/services/hostedAssets/pruneHostedAssetProduct";
 import { publishHostedAssets } from "#src/services/hostedAssets/publishHostedAssets";
 import { readHostedAssetSourceFolder } from "#src/services/hostedAssets/readHostedAssetSourceFolder";
 import { readOtherHostedAssetLocks } from "#src/services/hostedAssets/readOtherHostedAssetLocks";
@@ -17,8 +18,8 @@ import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { CloudflareEnvironment } from "@esposter/db-schema";
 
 // A files product's publish: its folder's files are planned, stored in both environments, and the lock committed once
-// Both hold them. A dry run stores nothing and needs no credential, and names each lock entry and object it would
-// Change
+// Both hold them, then what the product holds and no live lock names is pruned, so a superseded version never
+// Accumulates. A dry run stores nothing and needs no credential, and names each lock entry and object it would change
 export const publishHostedAssetFiles = async (product: HostedAssetProduct, isDryRun: boolean): Promise<string> => {
   const { folder, unhostedExtensions } = getHostedAssetFilesSource(product);
   // A files product declares one scope, under which every object of its folder is stored, so the scope is checked
@@ -39,5 +40,6 @@ export const publishHostedAssetFiles = async (product: HostedAssetProduct, isDry
     return formatHostedAssetFilesDryRun(product.name, currentLock, result.nextLock, result.records);
   await commitHostedAssetLock(product, [scope], result.plannedLock);
   const { uploadedCountMap } = result;
-  return `${product.name}: ${result.storedObjectCount} objects published, ${uploadedCountMap[CloudflareEnvironment.Development]} uploaded to dev and ${uploadedCountMap[CloudflareEnvironment.Production]} to prod`;
+  const published = `${product.name}: ${result.storedObjectCount} objects published, ${uploadedCountMap[CloudflareEnvironment.Development]} uploaded to dev and ${uploadedCountMap[CloudflareEnvironment.Production]} to prod`;
+  return `${published}\n${await pruneHostedAssetProduct(product, false)}`;
 };

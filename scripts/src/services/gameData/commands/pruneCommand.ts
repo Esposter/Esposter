@@ -6,14 +6,14 @@ import type { SubCommandsDef } from "citty";
 import { GAME_DATA_PRODUCT } from "#src/services/gameData/constants";
 import { createGameDataBucketClientMap } from "#src/services/gameData/createGameDataBucketClientMap";
 import { readGameDataLock } from "#src/services/gameData/readGameDataLock";
+import { HOSTED_ASSET_RETENTION_MS } from "#src/services/hostedAssets/constants";
+import { fetchOrigin } from "#src/services/hostedAssets/fetchOrigin";
 import { pruneHostedAssets } from "#src/services/hostedAssets/pruneHostedAssets";
 import { readHostedAssetReachableObjects } from "#src/services/hostedAssets/readHostedAssetReachableObjects";
 import { readLiveHostedAssetLocks } from "#src/services/hostedAssets/readLiveHostedAssetLocks";
 import { toIndexPaths } from "#src/services/hostedAssets/toIndexPaths";
 import { dryRunArgs } from "#src/services/shared/dryRunArgs";
-import { runGit } from "#src/services/shared/runGit";
 import { CloudflareEnvironment } from "@esposter/db-schema";
-import { getResult } from "@esposter/shared";
 import { defineCommand } from "citty";
 
 export const pruneCommand: SubCommandsDef[string] = defineCommand({
@@ -26,13 +26,7 @@ export const pruneCommand: SubCommandsDef[string] = defineCommand({
   run: async ({ args }) => {
     // Without a fetch the live set is stale, and a stale set could delete what a branch just pushed, so the prune is
     // Skipped
-    const isFetched = getResult(() => runGit(["fetch", "-q", "origin"])).match(
-      () => true,
-      (error) => {
-        console.warn(`Prune skipped: git fetch origin failed (${error.message})`);
-        return false;
-      },
-    );
+    const isFetched = fetchOrigin();
     // A skipped prune deleted nothing, so the exit code tells a chain that runs after it that the prune did not happen
     if (!isFetched) {
       process.exitCode = 1;
@@ -58,6 +52,7 @@ export const pruneCommand: SubCommandsDef[string] = defineCommand({
         isDryRun: args["dry-run"],
         liveObjects,
         now: Date.now(),
+        retentionMs: HOSTED_ASSET_RETENTION_MS,
         scopes: GAME_DATA_PRODUCT.scopes,
       });
       console.log(

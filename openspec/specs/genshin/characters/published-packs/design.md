@@ -8,7 +8,7 @@ The packs' bundled terms still say not to redistribute (「请勿二次配布」
 
 ## Layout
 
-Each file of an avatar folder publishes to `public-hosted-assets` under `characterPacks/<avatar id>/<path>`, with the path kept inside the folder and written with forward slashes. That covers the model, its textures, its `sph` files, its terms files, and the pack's own `manifest.json`, which publishes unchanged. Both environments' buckets hold the same names. `genshin:data prune` reaches only the game data datasets, so it never deletes a pack.
+Each file of an avatar folder publishes to `public-hosted-assets` under `characterPacks/<avatar id>/<path>`, with the path kept inside the folder and written with forward slashes. That covers the model, its textures, its `sph` files, its terms files, and the pack's own `manifest.json`, which publishes unchanged. Both environments' buckets hold the same names. `genshin:data prune` reaches only the game data datasets, so it never deletes a pack; the publish deletes the file a pack drops.
 
 ## Publish
 
@@ -25,7 +25,7 @@ flowchart LR
   INDEX --> LOCK
 ```
 
-Both accounts upload in parallel, and each file replaces the account's copy under the same name. Before any upload, the index is built from the same listing, and a folder whose files disagree with its manifest stops the publish there. Once both accounts hold every file, the index is published to both through the game data publish step, which commits the lock, so no account lists a file it does not hold.
+Both accounts upload in parallel, and each file replaces the account's copy under the same name; once an account holds every file, a key under `characterPacks/` that the packs no longer hold is deleted from it. Before any upload, the index is built from the same listing, and a folder whose files disagree with its manifest stops the publish there. Once both accounts hold every file, the index is published to both through the game data publish step, which commits the lock, so no account lists a file it does not hold.
 
 ## The world reads the packs
 
@@ -44,7 +44,6 @@ The elemental loading screen is the scene's own load after the door, and the gam
 ## Not built
 
 - An upload does not compare content first, so an unchanged file uploads again on a rerun.
-- A file a pack drops is not unpublished: a rerun replaces only the names the packs still hold.
 - The download's total size is not shown. The text map holds `Downloaded: {0:F2}GB/{1:F2}GB` (text id 2598187350), but no captured frame of the login's download shows it, so the bar shows the share alone. A capture showing the total on the login would add it beside the line.
 
 ## Rejected

@@ -2,7 +2,6 @@ import type { HostedAssetPruneResult } from "#src/models/hostedAssets/HostedAsse
 import type { PruneHostedAssetsOptions } from "#src/models/hostedAssets/PruneHostedAssetsOptions";
 import type { R2ListedObject } from "@esposter/db";
 
-import { HOSTED_ASSET_RETENTION_MS } from "#src/services/hostedAssets/constants";
 import { readBucketLastModifiedMap } from "#src/services/hostedAssets/readBucketLastModifiedMap";
 import { toHostedAssetPaths } from "#src/services/hostedAssets/toHostedAssetPaths";
 import { settleAll } from "@esposter/shared";
@@ -16,10 +15,11 @@ export const pruneHostedAssets = async ({
   isDryRun,
   liveObjects,
   now,
+  retentionMs,
   scopes,
 }: PruneHostedAssetsOptions): Promise<HostedAssetPruneResult> => {
   const livePaths = toHostedAssetPaths(liveObjects);
-  const cutoff = new Date(now - HOSTED_ASSET_RETENTION_MS);
+  const cutoff = new Date(now - retentionMs);
   const isPastRetention = ({ key, lastModified }: R2ListedObject) =>
     !livePaths.has(key) && lastModified < cutoff && scopes.includes(key.split("/")[0] ?? "");
   // Only an object under a product's scope is a candidate: the bucket holds other publishes too, which no lock names
