@@ -8,10 +8,12 @@ import { setupMockStorageBucket } from "#server/services/storage/setupMockStorag
 import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { chargeStorageLedgerEntry } from "@esposter/db";
+import { QueueJobMessagesMap } from "@esposter/db-mock";
 import {
   resourceActivitiesInResource,
   ResourceActivityType,
   resourcesInResource,
+  QueueJob,
   ResourceType,
   StorageBucket,
   usersInAuth,
@@ -58,6 +60,7 @@ describe(deleteCreatedResources, () => {
     vi.restoreAllMocks();
     // The row's delete cascades to the activity trail, so clearing the rows clears the trail too
     await mockContext.db.delete(resourcesInResource);
+    QueueJobMessagesMap.clear();
   });
 
   // The trail opened at insert time goes with its row, so the rollback leaves no entry that no read can reach
@@ -74,7 +77,7 @@ describe(deleteCreatedResources, () => {
 
   // The caller is already failing for its own reason, and a rollback that stops at its first failed step leaves
   // Behind the half-created resource it exists to remove
-  test("deletes the row even when the blob cleanup fails", async () => {
+  test("deletes the row and queues the directory's removal when the blob cleanup fails", async () => {
     expect.hasAssertions();
 
     vi.spyOn(console, "error").mockImplementation(noop);
@@ -89,6 +92,9 @@ describe(deleteCreatedResources, () => {
 
     await expect(readActivityIds(resource.id)).resolves.toStrictEqual([]);
     await expect(readResourceRow(resource.id)).resolves.toBeUndefined();
+    expect(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion)).toStrictEqual([
+      { prefix: resource.id, storageBucket: StorageBucket.ResourceAssets },
+    ]);
   });
 
   test("gives the rolled back resource's bytes back to its owner", async () => {
