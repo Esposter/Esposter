@@ -36,7 +36,7 @@ catalog:
   "@better-auth/drizzle-adapter": ^1.7.30
   "@cloudflare/realtimekit": ^2.2.0
   "@cloudflare/realtimekit-virtual-background": ^0.0.3
-  "@cloudflare/workers-types": ^5.20261210.1
+  "@cloudflare/workers-types": ^5.20261211.1
   "@codemirror/lang-vue": ^0.1.3
   "@codemirror/language": ^6.13.1
   "@codemirror/language-data": ^6.5.2
@@ -67,7 +67,7 @@ catalog:
   "@nuxt/scripts": ^2.0.0-beta.19
   "@nuxt/test-utils": ^4.5.0
   "@nuxtjs/seo": ^6.2.0
-  "@oxlint/plugins": ^1.97.0
+  "@oxlint/plugins": ^1.98.0
   "@pinia/nuxt": ^1.0.3
   "@pulumi/cloudflare": ^6.25.0
   "@pulumi/github": ^6.15.1
@@ -112,10 +112,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.905.0
-  "@vizejs/nuxt": ^0.905.0
-  "@vizejs/unplugin": ^0.905.0
-  "@vizejs/vite-plugin": ^0.905.0
+  "@vizejs/native": ^0.910.0
+  "@vizejs/nuxt": ^0.910.0
+  "@vizejs/unplugin": ^0.910.0
+  "@vizejs/vite-plugin": ^0.910.0
   "@vue/compiler-core": ^3.6.0-rc.19
   "@vue/server-renderer": ^3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
@@ -153,8 +153,7 @@ catalog:
   module-replacements: ^3.5.0
   msw: ^3.0.10
   neverthrow: ^8.2.0
-  # @TODO: https://github.com/nitrojs/nitro/releases/tag/v3.0.0 — back to a range once Nitro 3 reaches `latest`
-  nitro: npm:nitro-nightly@latest
+  nitro: ^3.0.261211-rc
   node-html-parser: ^9.0.22
   # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to a range once Nuxt 5 reaches `latest`
   nuxt: npm:nuxt-nightly@5x
@@ -162,9 +161,9 @@ catalog:
   onnxruntime-common: ^1.31.1
   onnxruntime-node: ^1.31.1
   onnxruntime-web: ^1.31.1
-  oxc-parser: ^0.162.0
-  oxfmt: ^0.82.0
-  oxlint: ^1.97.0
+  oxc-parser: ^0.163.0
+  oxfmt: ^0.83.0
+  oxlint: ^1.98.0
   parse5: ^8.1.1
   pdfjs-dist: ^6.5.438
   phaser: ^4.3.0
@@ -172,7 +171,7 @@ catalog:
   playwright: ^1.66.0
   publint: ^0.3.25
   re2js: ^2.11.0
-  read-excel-file: ^9.3.27
+  read-excel-file: ^9.3.28
   rolldown: ^1.5.0
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
@@ -188,16 +187,16 @@ catalog:
   unicode-emoji-json: ^0.9.0
   unocss: ^66.14.0
   uuid: ^14.0.3
-  vite: ^8.4.2
+  vite: ^8.4.3
   vite-plus: ^1.10.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.905.0
+  vize: ^0.910.0
   vue: ^3.6.0-rc.19
   vue-router: ^5.7.1
   web-push: ^4.0.0
   wrangler: ^4.173.1
-  write-excel-file: ^4.1.13
+  write-excel-file: ^4.1.17
   yaml: ^2.9.1
   zod: ^4.6.7
 
@@ -242,10 +241,7 @@ overrides:
   "minimatch@<11.0.1": ^11.0.13
   # js-beautify, mjml-cli and three npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
-  "glob@<15": ^15.0.3
-  # Without it the lockfile holds a second `nitro@3.0.261103-rc` beside the nightly the alias installs: drop with the
-  # alias, once Nitro 3 reaches `latest` (the marker above the catalog entry links it)
-  nitro: "catalog:"
+  "glob@<15": ^15.0.5
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds 0.153, 0.155,
   # 0.157 and 0.161 copies beside the catalog's 0.162. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
   oxc-parser: "catalog:"
@@ -319,12 +315,6 @@ packageExtensions:
         optional: true
       "vue-router":
         optional: true
-  # @TODO: https://github.com/nitrojs/nitro/releases/tag/v3.0.0 — drop with the `nitro` alias, once Nitro 3 reaches `latest`
-  # Nitro's nightly is installed under the `nitro` alias, and its types import themselves by that name (`nitro/types`),
-  # Which its own folder in the store, named `nitro-nightly`, cannot resolve until the alias is linked beside it
-  nitro-nightly:
-    peerDependencies:
-      nitro: "*"
   # Three ships no types, and its add-ons leave `@types/three` to the app, as three's own docs ask the app to install it
   # Pointer-events imports `three` at runtime and declares no dependency on it, so the global virtual store links none
   # Beside it, and a plain Node load of its built files, as an editor extension does, fails to resolve it
