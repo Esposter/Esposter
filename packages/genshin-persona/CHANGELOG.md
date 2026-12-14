@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **genshin:** the weapon panels draw the game's rank, level cap, ascension and held colours ([b5795ba](https://github.com/Esposter/Esposter/commit/b5795ba4f0304f45c18d81dc9eafb6abb8e748e3))
+
+### Features
+
+* **genshin:** the map's top bar plus refills Original Resin with Primogems ([8a1c108](https://github.com/Esposter/Esposter/commit/8a1c108980705cdf3b6c87a38defdf723e8f1859))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 ### Bug Fixes

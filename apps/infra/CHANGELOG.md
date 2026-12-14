@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Features
+
+* **review:** pin native Codex reviews to verified queue snapshots and fast-forward clean ones ([e708cd9](https://github.com/Esposter/Esposter/commit/e708cd9be890cf48f49a3263357f34d35c518965))
+* **review:** retry pending work, share Claude settings and support advisory Codex pull requests ([05600d7](https://github.com/Esposter/Esposter/commit/05600d7a57b7cbe5311bd9eff70bf93c8cd6915c))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 ### Features

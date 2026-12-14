@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **genshin-world:** the red lint and typecheck on ai/queue, the post pipeline host typed as the engine's ([78bb8d2](https://github.com/Esposter/Esposter/commit/78bb8d2b4c65a90110d764b123d106338e4dad62))
+* **packages:** the lint errors the explicit imports left are cleared ([381ac0d](https://github.com/Esposter/Esposter/commit/381ac0d543ef35921f1f82935e5a18d5640e50fd))
+
+### Features
+
+* **vue-phaserjs:** the package compiles with Vapor, since the pinned Vue delivers events emitted from onUnmounted ([fdc3039](https://github.com/Esposter/Esposter/commit/fdc30391afa0e637dc247085ff30b4c83cf80d59))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package vue-phaserjs

@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **mjml-blocks:** an unclosed wrapper keeps its children under it on read back ([ea34931](https://github.com/Esposter/Esposter/commit/ea34931df77003d7ed44527fd5a7e027babb553c))
+* **mjml-blocks:** the getting-started example imports v7 and installs uuid ([ddbf758](https://github.com/Esposter/Esposter/commit/ddbf758007013f57afcbc24cfe11181fd6ae001c))
+* **mjml-blocks:** the label schema comment says markup is escaped, not refused ([8bbb13f](https://github.com/Esposter/Esposter/commit/8bbb13f76fbc494396bbe777856c73dfe029b6e2))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package mjml-blocks

@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Features
+
+* **scripts:** resume lists unpushed refs and detached worktrees, setup checks the Claude login, and the parity folder name has one home ([7015722](https://github.com/Esposter/Esposter/commit/7015722af94716f929f0d2f31e18439ddcd8524c))
+
+### Performance Improvements
+
+* **ci:** the hosted game data is no longer cached, and a test downloads what it reads ([3f061a4](https://github.com/Esposter/Esposter/commit/3f061a49e657f43a4e86376fe1b62c35a12da89b))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package @esposter/shared-node

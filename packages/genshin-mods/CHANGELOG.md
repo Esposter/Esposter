@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **genshin-mods:** a subagent's launch is not followed, a told command is dropped once its output ends, and the output is judged by its tail ([aa9e1e7](https://github.com/Esposter/Esposter/commit/aa9e1e7a28070f5631a68e21db8cd45c5bcd4a60))
+* **genshin-mods:** the lifecycle test's subagent agent id is the least defined string ([a8c284f](https://github.com/Esposter/Esposter/commit/a8c284f7f6a2510ded81c896af8d527c15cc8f41))
+* **genshin-mods:** the stall tests type their claude-code mocks by the engine's own functions and name the unused description, so the Lint job passes ([45721a6](https://github.com/Esposter/Esposter/commit/45721a653c21f3209f8ba4d6e7c234576077e0e1))
+* **genshin-mods:** the stall watch ends a command on its output's last line, not on a notification ([bf7c96b](https://github.com/Esposter/Esposter/commit/bf7c96beb7ce1a0a25427a2d1da65da7c0d8516a))
+* **genshin-mods:** the stall watch tracks a background launch from every shell tool ([4f4e605](https://github.com/Esposter/Esposter/commit/4f4e6050ab88d82b7b0f880a47332e770240b5c8))
+
+### Features
+
+* **genshin-mods:** the stall mod tells a session once a background run has been silent for ten minutes ([e0e0a04](https://github.com/Esposter/Esposter/commit/e0e0a04fdaf862be05312caf08515aea539030ee))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package genshin-mods

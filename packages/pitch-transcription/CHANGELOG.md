@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Features
+
+* **pitch-transcription:** the readings drop the contour output nothing read, with its exports CONTOURS_TENSOR, CONTOUR_BINS and CONTOUR_BINS_PER_SEMITONE and the ModelReadings field ([3e2088e](https://github.com/Esposter/Esposter/commit/3e2088e2ce943e798eced65baa34d4e15721eb63))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package pitch-transcription

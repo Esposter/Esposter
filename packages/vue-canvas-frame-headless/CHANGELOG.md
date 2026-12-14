@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **vue-canvas-frame-headless:** the browser suite pins the frame's sandbox with an event handler, the fill option is isFill, and the test values are least values ([497d49b](https://github.com/Esposter/Esposter/commit/497d49b628e4226c1e858a21f6bf580bc411487c))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package vue-canvas-frame-headless
