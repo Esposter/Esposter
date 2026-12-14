@@ -1,9 +1,7 @@
-import { OWN_TABLE_LEDGERS } from "#src/services/sweeps/ledgerCoverage/constants";
 import { getPathspecFiles } from "#src/services/sweeps/ledgerCoverage/getPathspecFiles";
 import { getQuestionUnits } from "#src/services/sweeps/ledgerCoverage/getQuestionUnits";
 import { getUnitFiles } from "#src/services/sweeps/ledgerCoverage/getUnitFiles";
-import { LedgerUnitsMap } from "#src/services/sweeps/ledgerCoverage/LedgerUnitsMap";
-import { readLedgerIndex } from "#src/services/sweeps/ledgerCoverage/readLedgerIndex";
+import { readFileQuestionIndex } from "#src/services/sweeps/ledgerCoverage/readFileQuestionIndex";
 import { readPartitionUnits } from "#src/services/sweeps/ledgerCoverage/readPartitionUnits";
 
 // Each question's units, keyed by its index row: the partition's cells holding a file its `Scope` names.
@@ -16,10 +14,8 @@ export const readQuestionUnits = (
   unitFiles: Map<string, string[]> = getUnitFiles(units, trackedFiles),
 ): Record<string, string[]> =>
   Object.fromEntries(
-    readLedgerIndex()
-      .filter(({ ledger }) => !(ledger in LedgerUnitsMap) && !OWN_TABLE_LEDGERS.includes(ledger))
-      .map(({ ledger, pathspecs }) => [
-        ledger,
-        getQuestionUnits(units, unitFiles, new Set(getPathspecFiles(trackedFiles, pathspecs))),
-      ]),
+    readFileQuestionIndex().map(({ ledger, pathspecs }) => [
+      ledger,
+      getQuestionUnits(units, unitFiles, new Set(getPathspecFiles(trackedFiles, pathspecs))),
+    ]),
   );
