@@ -19,8 +19,17 @@ interface Props {
 defineOptions({ inheritAttrs: false });
 defineSlots<{ append?: (props: { value: T }) => VNode }>();
 const modelValue = defineModel<T | undefined>();
-const { isDisabled = false } = defineProps<Props>();
+const { isDisabled = false, items } = defineProps<Props>();
 const id = useId();
+const options = computed(() =>
+  items.map(({ description, title, value }, index) => ({
+    checked: getCheckedAttributes(value === modelValue.value),
+    description,
+    index,
+    title,
+    value,
+  })),
+);
 </script>
 
 <template>
@@ -36,7 +45,7 @@ const id = useId();
   >
     <div :="mergeProps(attrs, $attrs as VNodeProps)" flex flex-col>
       <Radio.Root
-        v-for="({ description, title, value }, index) of items"
+        v-for="{ checked, description, index, title, value } of options"
         #default="{ attrs: itemAttrs }"
         :key="value"
         :aria-describedby="description ? `${id}-${index}` : undefined"
@@ -45,18 +54,13 @@ const id = useId();
         renderless
       >
         <button
-          :="mergeProps(itemAttrs, getCheckedAttributes(value === modelValue))"
+          :="mergeProps(itemAttrs, checked)"
           class="aria-disabled:cursor-default aria-disabled:op-disabled"
           type="button"
           ui-item
         >
           <span class="field-mark" p-1 flex shrink-0 size-6 ui-field ui-pill>
-            <span
-              class="mark"
-              bg-accent
-              :data-state="getCheckedAttributes(value === modelValue)['data-state']"
-              flex-1
-            />
+            <span class="mark" bg-accent :data-state="checked['data-state']" flex-1 />
           </span>
           <span flex flex-1 flex-col min-w-0>
             {{ title }}
