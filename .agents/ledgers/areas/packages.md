@@ -6,7 +6,8 @@
 - `packages/db-mock/src/models`, `packages/db-mock/src/vitest`
 - `packages/db-mock` — `tsconfig.json`, `tsdown.config.ts`, `vitest.config.ts`
 - `packages/db/src/models`
-- `packages/db/src/models/realtime`
+- `packages/db/src/models/realtime` — `AliasDeclaration.ts`, `BatchItem.ts`, `BeforeRead.ts`, `CascadeWalk.ts`, `ChangedCondition.ts`, `ChunkScan.ts`, `Declaration.ts`, `DerivedSource.ts`, `DerivedSubquery.ts`, `FilterSite.ts`, `IncomingKey.ts`, `JoinContext.ts`, `JoinKind.ts`, `JoinSide.ts`, `ObjectInvocation.ts`, `ObjectInvoker.ts`, `ObjectNamespace.ts`, `ReadColumn.ts`, `ReadContext.ts`, `ReadEquality.ts`
+- `packages/db/src/models/realtime` — the rest
 - `packages/db/src/services/message`
 - `packages/db/src/services/notification`
 - `packages/db/src/services/realtime` — `answerReturned.ts`, `batchStatements.ts`, `checkIsSecretColumn.ts`, `checkIsStatement.ts`, `computeReadSet.ts`, `computeReadTopics.test.ts`, `computeReadTopics.ts`, `computeStatementReadSet.test.ts`
@@ -60,7 +61,8 @@
 - `apps/realtime/src/durableObjects` — `RoomObject.test.ts`
 - `apps/realtime/src/durableObjects` — `RoomObject.ts`, `TopicObject.test.ts`, `TopicObject.ts`, `UserObject.test.ts`, `UserObject.ts`
 - `apps/realtime/src/models`
-- `apps/realtime/src/services` — `durableObject`, `queue`, `realtime`, `realtimeKit`, `reminder`, `room`, `shared`, `storage`, `todoReminder`
+- `apps/realtime/src/services` — `durableObject`
+- `apps/realtime/src/services` — `queue`, `realtime`, `realtimeKit`, `reminder`, `room`, `shared`, `storage`, `todoReminder`
 - `apps/realtime/src/services` — `topic`, `user`
 - `apps/realtime/src` — the rest
 - `apps/realtime/types`

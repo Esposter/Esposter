@@ -224,6 +224,7 @@
 - `scripts/src/imageStudio`
 - `scripts/src/services/imageStudio`
 - `scripts/src/services/shared` — the rest
+- `scripts/src/services/genshinAssets` — the rest
 - `scripts/src` — the rest
 - `scripts/src/services` — `benchTypes`, `bundleSizes`, `ci`
 - `scripts/src/derived`
