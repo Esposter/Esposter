@@ -46,6 +46,7 @@
     "build": "tsdown",
     "test": "vitest",
     "test:browser": "vitest --config vitest.browser.config.ts",
+    "test:browser:ci": "vitest run --config vitest.browser.config.ts --exclude \"**/*.visual.ts\" --passWithNoTests --reporter=verbose",
     "typecheck": "tsrs --fast"
   },
   "devDependencies": {

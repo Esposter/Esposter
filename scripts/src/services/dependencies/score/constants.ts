@@ -11,8 +11,9 @@ export const VERDICT_SEPARATOR = " — ";
 // The reasons a Keep verdict is right to keep a package for whatever its type workarounds, which the shim check does
 // Not second-guess
 const CORE_EXEMPT_REASONS: string[] = ["engine", "SDK", "framework", "tooling"];
-// The reasons a Keep verdict is right to keep a package for, which the absorb check does not second-guess
-export const KEEP_EXEMPT_REASONS: string[] = [...CORE_EXEMPT_REASONS, "types", "hold"];
+// The reasons a Keep verdict is right to keep a package for, which the absorb check does not second-guess: a file-format
+// Codec or standard is kept as an engine is, so `spec` joins the core reasons
+export const KEEP_EXEMPT_REASONS: string[] = [...CORE_EXEMPT_REASONS, "spec", "types", "hold"];
 // The score's weights: four dimensions out of 100, each band's points under its exclusive upper bound
 export const SIZE_BANDS: ScoreBand[] = [
   { below: 500, points: 35 },
@@ -61,8 +62,9 @@ export const TYPE_SHIM_PATTERN = `@ts-expect-error|as unknown as|declare module 
 // The lines either side of a directive or a cast that an import or a call must fall within to be counted against a
 // Package
 export const SHIM_LINE_WINDOW = 3;
-// The reasons a Keep verdict keeps a package whose type workarounds absorbing it would fix at the root
-export const SHIM_EXEMPT_REASONS: string[] = CORE_EXEMPT_REASONS;
+// The reasons a Keep verdict keeps a package whose type workarounds absorbing it would fix at the root. A spec's shims
+// Sit on the calls to it, not on a seam with it (uuid's ledger reason), so `spec` is exempt here too
+export const SHIM_EXEMPT_REASONS: string[] = [...CORE_EXEMPT_REASONS, "spec"];
 // How many of the largest bundle costs the report ends on
 export const TOP_BUNDLE_COUNT = 25;
 // The report the score's `nuxt analyze` run writes beside the app's build output, which the bundle column reads

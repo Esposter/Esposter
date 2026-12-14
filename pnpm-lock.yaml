@@ -418,9 +418,6 @@ catalogs:
     '@vue/compiler-core':
       specifier: ^3.6.0-rc.19
       version: 3.6.0-rc.19
-    '@vue/server-renderer':
-      specifier: ^3.6.0-rc.19
-      version: 3.6.0-rc.19
     '@vue/test-utils':
       specifier: ^2.6.0
       version: 2.6.0
@@ -1322,9 +1319,6 @@ importers:
       node-html-parser:
         specifier: 'catalog:'
         version: 9.0.21
-      type-fest:
-        specifier: 'catalog:'
-        version: 6.0.3
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1344,6 +1338,9 @@ importers:
       tsdown:
         specifier: 'catalog:'
         version: 0.23.10(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.10)(publint@0.3.25)(tsrs@7.1.0-rc.4)(typescript@6.0.3)
+      type-fest:
+        specifier: 'catalog:'
+        version: 6.0.3
 
   packages/db-mock:
     dependencies:
@@ -1445,9 +1442,6 @@ importers:
       '@esposter/shared':
         specifier: workspace:*
         version: link:../shared
-      '@vue/server-renderer':
-        specifier: 'catalog:'
-        version: 3.6.0-rc.19
       vue:
         specifier: 'catalog:'
         version: 3.6.0-rc.19(typescript@6.0.3)
@@ -1582,6 +1576,9 @@ importers:
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.82.0(vite-plus@1.10.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.66.0)(terser@5.51.4)(yaml@2.9.1))
       rolldown:
         specifier: 'catalog:'
         version: 1.5.0
@@ -2255,9 +2252,6 @@ importers:
       '@esposter/shared':
         specifier: workspace:*
         version: link:../shared
-      '@vue/server-renderer':
-        specifier: 'catalog:'
-        version: 3.6.0-rc.19
       three:
         specifier: 'catalog:'
         version: 0.187.0

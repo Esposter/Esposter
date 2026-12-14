@@ -46,7 +46,6 @@
     "link-preview-js": "catalog:",
     "linkifyjs": "catalog:",
     "node-html-parser": "catalog:",
-    "type-fest": "catalog:",
     "uuid": "catalog:"
   },
   "devDependencies": {
@@ -54,7 +53,8 @@
     "@esposter/configuration": "workspace:*",
     "@esposter/db-mock": "workspace:*",
     "@esposter/shared-node": "workspace:*",
-    "tsdown": "catalog:"
+    "tsdown": "catalog:",
+    "type-fest": "catalog:"
   },
   "peerDependencies": {
     "@esposter/db-schema": "workspace:*",

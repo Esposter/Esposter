@@ -19,7 +19,7 @@ export const BUILD_TASKS: RunTasks = {
   // Replays it while nothing the page reads has moved. The world package is built first, as the page imports it
   "build:parity": {
     cache: createBuildCache("genshin-world", PACKAGE_REWRITTEN_PATTERNS, [PARITY_BUILD_PATTERN]),
-    command: "pnpm run build:parity",
+    command: "pnpm build:parity",
     cwd: `${PACKAGES_DIRECTORY}/genshin-world`,
     dependsOn: [getBuildTaskName("genshin-world")],
   },

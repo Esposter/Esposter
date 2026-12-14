@@ -109,6 +109,7 @@
     "build:parity": "vite build --config parity/vite.config.ts --mode production --outDir parity-build --emptyOutDir",
     "parity": "vite --config parity/vite.config.ts",
     "test": "vitest",
+    "test:browser:ci": "vitest run --config vitest.browser.config.ts --exclude \"**/*.visual.ts\" --passWithNoTests --reporter=verbose",
     "test:visual": "vitest --config vitest.browser.config.ts",
     "typecheck": "tsrs --fast --runExternalCode"
   },
@@ -128,6 +129,7 @@
     "@types/three": "catalog:",
     "@vue/test-utils": "catalog:",
     "happy-dom": "catalog:",
+    "oxfmt": "catalog:",
     "rolldown": "catalog:",
     "tsdown": "catalog:",
     "uuid": "catalog:",

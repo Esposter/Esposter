@@ -32,7 +32,7 @@ export const readPackageBuildTasks = (): [string, RunTask][] => {
           [...PACKAGE_REWRITTEN_PATTERNS, ...BUILD_HOOK_GENERATED_PATTERNS],
           [...PACKAGE_BUILD_WRITTEN_PATTERNS, ...BUILD_HOOK_GENERATED_PATTERNS],
         ),
-        command: "pnpm run build",
+        command: "pnpm build",
         cwd: `${PACKAGES_DIRECTORY}/${directory}`,
         dependsOn: dependencyNames.flatMap((dependencyName) => buildTaskNameMap.get(dependencyName) ?? []),
       },

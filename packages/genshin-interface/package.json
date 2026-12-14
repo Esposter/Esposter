@@ -101,12 +101,12 @@
     "build": "tsdown",
     "bench": "vitest bench --run",
     "test": "vitest",
+    "test:browser:ci": "vitest run --config vitest.browser.config.ts --exclude \"**/*.visual.ts\" --passWithNoTests --reporter=verbose",
     "test:visual": "vitest --config vitest.browser.config.ts",
     "typecheck": "tsrs --fast --runExternalCode"
   },
   "dependencies": {
-    "@esposter/shared": "workspace:*",
-    "@vue/server-renderer": "catalog:"
+    "@esposter/shared": "workspace:*"
   },
   "devDependencies": {
     "@esposter/configuration": "workspace:*",
