@@ -15,8 +15,8 @@ import { describe, expect, test, vi } from "vitest";
 
 describe(useWorldPickupsStore, () => {
   const SOURCE = { id: "a", position: { x: 1, z: 2 } };
-  const MORA_COUNT = 40;
-  const GROUND_HEIGHT = 5;
+  const MORA_COUNT = 1;
+  const GROUND_HEIGHT = 1;
 
   const setUpPickups = (
     regionMaterialSourceMap = new Map<string, MaterialSourcePlace[]>(),
@@ -70,7 +70,7 @@ describe(useWorldPickupsStore, () => {
     expect.hasAssertions();
 
     const MATERIAL_ITEM_ID = 1001;
-    const CRAB = { id: "crab", kind: { hasStandIn: true, itemId: MATERIAL_ITEM_ID }, position: { x: 1, z: 2 } };
+    const CRAB = { id: "", kind: { hasStandIn: true, itemId: MATERIAL_ITEM_ID }, position: { x: 1, z: 2 } };
     const materialDataMap = new Map<number, MaterialData>([
       [
         MATERIAL_ITEM_ID,

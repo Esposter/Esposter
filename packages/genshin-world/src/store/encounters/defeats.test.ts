@@ -5,7 +5,7 @@ import { storeToRefs } from "pinia";
 import { describe, expect, test } from "vitest";
 
 describe(useWorldDefeatsStore, () => {
-  const SPAWN_KEY = "spawnKey";
+  const SPAWN_KEY = "";
   const DEFEATED_AT = new Date(0).toISOString();
 
   test("forgets a boss defeat once its boss comes back", () => {

@@ -33,7 +33,7 @@ describe(useWorldTrialsStore, () => {
   const TRIAL_AVATAR_ID = 1022;
   const STAGE_ID = 51_001;
   const REWARD_ID = 480_001;
-  const PRIMOGEM_COUNT = 20;
+  const PRIMOGEM_COUNT = 1;
   const PRIMOGEM_ITEM_ID = CurrencyItemIdMap[Currency.Primogem];
   const WEAPON_ID = 2001;
   const TABLES: CharacterTrialTables = {
@@ -69,7 +69,7 @@ describe(useWorldTrialsStore, () => {
   // A session's trials started over the save's claims, with the trial tables the records hold
   const setUpTrials = ({ claimedStageIds = new Set<number>() }: { claimedStageIds?: ReadonlySet<number> } = {}) => {
     const worldSessionStore = startTestWorldSession({
-      gameDataBaseUrl: "https://example.test/game-data/",
+      gameDataBaseUrl: "",
       statTables: {
         ...worldTables.statTables,
         characterDataMap: CHARACTER_DATA_MAP,
@@ -243,7 +243,7 @@ describe(useWorldTrialsStore, () => {
     const { enterTrial, stepTrial, trials, trialSecondsRemaining } = setUpTrials();
     await enterTrial(takeOne(trials.value), RETURN_POSE);
 
-    expect(trialSecondsRemaining.value).toBe(300);
+    expect(trialSecondsRemaining.value).toBe(TRIAL_PROVISIONAL_TIME_LIMIT_MILLISECONDS / 1000);
 
     stepTrial({ deltaMilliseconds: 1500, isPartyDown: false, isPlaying: true });
 

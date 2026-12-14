@@ -30,7 +30,8 @@ describe(useWorldHomeRealm, () => {
     region: "",
   };
   const standing = { position: { x: 3, y: 5, z: -4 }, yaw: 1 };
-  const destination = { heightOffset: 0, point: { x: 100, z: 100 }, yaw: 0 };
+  // One step off the realm's spawn, which is the origin, so a teleport that jumped there would not pass
+  const destination = { heightOffset: 0, point: { x: 1, z: 0 }, yaw: 0 };
 
   test("the pot's gadget sets the pot down at the feet, and any other gadget sets nothing down", () => {
     expect.hasAssertions();

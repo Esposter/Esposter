@@ -63,7 +63,7 @@ describe("worldPlantsScene", () => {
     createdBuffers.length = 0;
     // The ground is a new function each time a height it gives changes, as the world's is
     const getGroundHeight = shallowRef<() => number>(() => 0);
-    const plants = [{ name: "Grass", places: [{ position: { x: 0, z: 0 }, rotation: 0, scale: [1, 1, 1] }] }];
+    const plants = [{ name: "name", places: [{ position: { x: 0, z: 0 }, rotation: 0, scale: [1, 1, 1] }] }];
     const { screen } = await mountScene(
       h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
       h(

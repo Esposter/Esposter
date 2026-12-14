@@ -142,11 +142,13 @@ describe(useWorldDomainsStore, () => {
   const SET_ID = 10_030;
   const RARITY = 5;
   const TREE_CLAIM_RESIN = 20;
-  const names = { TEST_PIECE: "Test Piece", TEST_SET: "Test Set" };
+  const PIECE_NAME_TEXT_ID = "";
+  const SET_NAME_TEXT_ID = " ";
+  const names = { [PIECE_NAME_TEXT_ID]: "", [SET_NAME_TEXT_ID]: " " };
   const pieces: ReliquaryPieceData[] = ARTIFACT_SLOT_ORDER.flatMap((slot, slotIndex) =>
     [3, 4].map((startingMinorCount, countIndex) => ({
       itemId: 100_000 + slotIndex * 2 + countIndex,
-      nameTextId: "TEST_PIECE",
+      nameTextId: PIECE_NAME_TEXT_ID,
       rank: 10,
       rarity: RARITY,
       slot,
@@ -182,7 +184,9 @@ describe(useWorldDomainsStore, () => {
     itemRooms: { [ItemCategory.Artifact]: 1 },
     nameText: names,
     reliquaryPieceEntryMap,
-    reliquarySets: [{ id: SET_ID, nameTextId: "TEST_SET", needCounts: [2, 4], pieces } satisfies ReliquarySetData],
+    reliquarySets: [
+      { id: SET_ID, nameTextId: SET_NAME_TEXT_ID, needCounts: [2, 4], pieces } satisfies ReliquarySetData,
+    ],
   };
   // The Domain of Forgery above with a tree that draws one artifact of the set on each claim, and no chance of a second
   const treeSchedule: DomainSchedule = {

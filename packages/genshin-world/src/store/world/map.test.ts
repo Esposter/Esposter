@@ -87,8 +87,8 @@ describe(useWorldMapStore, () => {
   });
 
   const REGION_ID = "a";
-  const REGION_DATA_BASE_URL = "c";
-  const GAME_DATA_BASE_URL = "d";
+  const REGION_DATA_BASE_URL = "";
+  const GAME_DATA_BASE_URL = "";
   const AREA_ID = "b";
   const WAYPOINT_ID = "40";
   const WAYPOINT_WEIGHT = 40;

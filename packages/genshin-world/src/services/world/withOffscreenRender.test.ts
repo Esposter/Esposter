@@ -25,7 +25,7 @@ describe(withOffscreenRender, () => {
       getClearColor: vi.fn<Renderer["getClearColor"]>(),
       getRenderTarget: () => null,
       render: () => {
-        throw new Error("a");
+        throw new Error(" ");
       },
       setClearColor,
       setRenderTarget,
@@ -37,7 +37,7 @@ describe(withOffscreenRender, () => {
 
     expect(() => {
       withOffscreenRender(renderer, draw, scene);
-    }).toThrowErrorMatchingInlineSnapshot(`[Error: a]`);
+    }).toThrowErrorMatchingInlineSnapshot(`[Error:  ]`);
     expect(scene.overrideMaterial).toBe(material);
     expect(scene.backgroundNode).toBe(sky);
     expect(setRenderTarget).toHaveBeenLastCalledWith(null, 1, 2);

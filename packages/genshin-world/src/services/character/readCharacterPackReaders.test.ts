@@ -15,9 +15,11 @@ describe(readCharacterPackReaders, () => {
   test("fetches the index once for the preload and the world gate", async () => {
     expect.hasAssertions();
 
-    const gameDataBaseUrl = "http://pack-readers.test";
+    const gameDataBaseUrl = "";
     const index: CharacterPackIndex = {
-      avatars: [{ avatarId: 1, files: [{ bytes: 5, path: CHARACTER_MODEL_PATH, sha256: "0".repeat(64) }], name: "a" }],
+      avatars: [
+        { avatarId: 1, files: [{ bytes: 0, path: CHARACTER_MODEL_PATH, sha256: "0".repeat(64) }], name: "name" },
+      ],
     };
     const fetchMock = vi.fn<typeof fetch>(() => Promise.resolve(Response.json(index)));
     vi.stubGlobal("fetch", fetchMock);

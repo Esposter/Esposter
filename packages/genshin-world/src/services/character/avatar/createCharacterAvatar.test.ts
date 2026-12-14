@@ -12,7 +12,7 @@ const createFixture = () => {
   floats.set([0, 0, 0, 1, 0, 0, 0, 1, 0]);
   const manifest: AvatarManifest = {
     bones: [
-      { name: "Bip001", parent: -1, position: [0, 0, 0], rotation: [0, 0, 0, 1], scale: [1, 1, 1] },
+      { name: "", parent: -1, position: [0, 0, 0], rotation: [0, 0, 0, 1], scale: [1, 1, 1] },
       { name: "Bone_Hips", parent: 0, position: [0, 1, 0], rotation: [0, 0, 0, 1], scale: [1, 1, 1] },
     ],
     humanoid: { Hips: 1 },
@@ -60,7 +60,7 @@ describe(createCharacterAvatar, () => {
     });
     const [skinnedMesh] = skinnedMeshes;
 
-    expect(skinnedMesh?.skeleton.bones.map(({ name }) => name)).toStrictEqual(["Bip001", MmdBoneName.Lower]);
+    expect(skinnedMesh?.skeleton.bones.map(({ name }) => name)).toStrictEqual(["", MmdBoneName.Lower]);
     expect(skinnedMesh?.geometry.getAttribute("position").array.buffer).toBe(buffer);
   });
 });

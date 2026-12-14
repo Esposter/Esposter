@@ -117,7 +117,7 @@ describe(useWorldTipsStore, () => {
 
     expect(showingTip.value).toBeUndefined();
 
-    events.emit("worldLevelUp", 99);
+    events.emit("worldLevelUp", 0);
 
     await waitForSynchronizedFunctions();
 

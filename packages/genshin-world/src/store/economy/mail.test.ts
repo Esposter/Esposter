@@ -52,7 +52,7 @@ describe(useWorldMailStore, () => {
   };
   const MORA_ROW: Mail = {
     contentTextId: "1",
-    expireDays: 365,
+    expireDays: 0,
     id: 1,
     isStar: false,
     items: [{ itemId: CurrencyItemIdMap[Currency.Mora], quantity: MORA_COUNT }],

@@ -232,7 +232,7 @@ describe(useWorldCombatStore, () => {
     const { worldCombatStore } = startTestWorldCombat();
     const { kitContext, start } = worldCombatStore;
     const enemy = createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, "");
-    kitContext.enemyMap.set("enemy", enemy);
+    kitContext.enemyMap.set("", enemy);
     kitContext.primaryTarget = enemy;
     kitContext.kitEffectState.fieldCharacterId = TRAVELER_CHARACTER_ID;
     kitContext.kitEffectState.fieldPosition = { x: 1, z: 2 };

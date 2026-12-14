@@ -13,6 +13,7 @@ import { MaterialType } from "#src/models/inventory/MaterialType";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
 import { computeAdventureExpAtRank } from "#src/services/adventureRank/computeAdventureExpAtRank";
 import { MAX_ADVENTURE_RANK, MORA_PER_EXCESS_ADVENTURE_EXP } from "#src/services/adventureRank/constants";
+import { ASCENSION_QUEST_IDS } from "#src/services/adventureRank/constants.test";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import {
   NORMAL_BOSS_ADVENTURE_EXP,
@@ -82,7 +83,6 @@ describe(useWorldTrounceBlossoms, () => {
   ]);
   const savedState = readGenshinSave(EMPTY_GENSHIN_SAVE, {}, new Map(), new Map(), new Map());
   const maxAdventureExp = computeAdventureExpAtRank(adventureRankTables.levels, MAX_ADVENTURE_RANK);
-  const ascensionQuestIds = new Set([25_001, 25_005, 25_009, 25_011]);
   const createNormalBoss = (): TrounceBlossom => ({
     claimedAts: [],
     kind: BlossomKind.NormalBoss,
@@ -248,7 +248,7 @@ describe(useWorldTrounceBlossoms, () => {
       { ...EMPTY_WALLET, [Currency.OriginalResin]: BlossomClaimResinMap[BlossomKind.NormalBoss] },
     );
     const { wallet } = storeToRefs(worldSessionStore);
-    finishTestMainQuests(...ascensionQuestIds);
+    finishTestMainQuests(...[...ASCENSION_QUEST_IDS].map(Number));
     const worldAdventureRankStore = useWorldAdventureRankStore();
     vi.mocked(worldAdventureRankStore.gainWorldAdventureExp).mockRestore();
     worldAdventureRankStore.start({

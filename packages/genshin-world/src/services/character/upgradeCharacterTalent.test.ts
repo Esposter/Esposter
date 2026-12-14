@@ -30,7 +30,7 @@ describe(upgradeCharacterTalent, () => {
   const OTHER_CHARACTER: Character = { ...CHARACTER, id: 2 };
   const MATERIAL: ItemDefinition = {
     category: ItemCategory.Material,
-    id: 104_323,
+    id: 1,
     name: "",
     rank: 1,
     rarity: 1,

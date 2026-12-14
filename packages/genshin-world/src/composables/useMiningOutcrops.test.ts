@@ -17,9 +17,11 @@ describe(useMiningOutcrops, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
   const drawDay1 = epoch.add({ hours: 480_000 }).subtract({ hours: 2 });
   const drawDay2 = drawDay1.add({ hours: 24 });
+  const FIRST_ID = "";
+  const SECOND_ID = " ";
   const places: GatheringPlace[] = [
-    { id: "a", kind: 101_004, position: { x: 0, z: 0 } },
-    { id: "b", kind: 101_004, position: { x: 50, z: 50 } },
+    { id: FIRST_ID, kind: 101_004, position: { x: 0, z: 0 } },
+    { id: SECOND_ID, kind: 101_004, position: { x: 50, z: 50 } },
   ];
   const body: KitBody = { facing: 0, height: 0, position: { x: 0, z: 0 } };
   // A claymore's normal attack breaks an outcrop in one hit: its poise damage is the outcrop's melee requirement
@@ -47,7 +49,7 @@ describe(useMiningOutcrops, () => {
     const { breakOre, mining, now } = setup();
     mining.refreshMiningOutcrops(now.value, random);
 
-    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["a", "b"]);
+    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual([FIRST_ID, SECOND_ID]);
 
     mining.strikeMiningOutcrops(body, claymoreHit, random);
 
@@ -55,31 +57,31 @@ describe(useMiningOutcrops, () => {
 
     mining.refreshMiningOutcrops(now.value, random);
 
-    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["b"]);
+    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual([SECOND_ID]);
 
     now.value = drawDay2;
     mining.refreshMiningOutcrops(now.value, random);
 
-    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["a", "b"]);
+    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual([FIRST_ID, SECOND_ID]);
   });
 
   test("a reload keeps a mined outcrop gone past the 04:00 reset until its 06:00 respawn", () => {
     expect.hasAssertions();
 
-    const { mining, now } = setup([{ id: "a", minedAt: drawDay1.add({ hours: 5 }) }]);
+    const { mining, now } = setup([{ id: FIRST_ID, minedAt: drawDay1.add({ hours: 5 }) }]);
     mining.refreshMiningOutcrops(now.value, random);
 
-    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["b"]);
+    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual([SECOND_ID]);
 
     now.value = drawDay2.subtract({ minutes: 1 });
     mining.refreshMiningOutcrops(now.value, random);
 
-    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["b"]);
+    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual([SECOND_ID]);
 
     now.value = drawDay2;
     mining.refreshMiningOutcrops(now.value, random);
 
-    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual(["a", "b"]);
+    expect(mining.standingMiningOutcrops.value.map(({ id }) => id)).toStrictEqual([FIRST_ID, SECOND_ID]);
   });
 
   test("a strike out of reach breaks no outcrop", () => {

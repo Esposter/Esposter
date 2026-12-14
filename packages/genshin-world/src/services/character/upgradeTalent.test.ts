@@ -13,7 +13,7 @@ describe(upgradeTalent, () => {
   const CHARACTER = createTestCharacter({ ascension: 2, level: 20 });
   const MATERIAL: ItemDefinition = {
     category: ItemCategory.Material,
-    id: 104_323,
+    id: 1,
     name: "",
     rank: 1,
     rarity: 1,

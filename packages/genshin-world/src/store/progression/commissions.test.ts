@@ -9,7 +9,13 @@ import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKin
 import { CommissionKind } from "#src/models/commission/CommissionKind";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
-import { LONG_TERM_MAJOR_VERSION } from "#src/services/commission/constants";
+import {
+  ADVENTURE_ENCOUNTERS_UNLOCK_RANK,
+  ENCOUNTER_POINT_STORAGE,
+  HALF_POINTS_PER_ENCOUNTER_POINT,
+  LONG_TERM_MAJOR_VERSION,
+  QUEST_ENCOUNTER_POINTS,
+} from "#src/services/commission/constants";
 import { readCommissionSlices } from "#src/services/commission/readCommissionSlices";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
@@ -180,14 +186,9 @@ describe(useWorldCommissionsStore, () => {
     expect.hasAssertions();
 
     const { encounterPoints, events } = useAfterReset();
-    events.emit(
-      "finishQuest",
-      { id: "archon", kind: QuestKind.Archon } as Quest,
-      {} as QuestProgress,
-      {} as QuestProgress,
-    );
+    events.emit("finishQuest", { id: "-1", kind: QuestKind.Archon } as Quest, {} as QuestProgress, {} as QuestProgress);
 
-    expect(encounterPoints.value.halfPoints).toBe(8);
+    expect(encounterPoints.value.halfPoints).toBe(QUEST_ENCOUNTER_POINTS * HALF_POINTS_PER_ENCOUNTER_POINT);
   });
 
   test("a World quest earns none", () => {
@@ -203,12 +204,7 @@ describe(useWorldCommissionsStore, () => {
     expect.hasAssertions();
 
     const { events, longTermEncounterPoints } = useAfterReset({ earnedOn: todayReset, halfPoints: 4 });
-    events.emit(
-      "finishQuest",
-      { id: "archon", kind: QuestKind.Archon } as Quest,
-      {} as QuestProgress,
-      {} as QuestProgress,
-    );
+    events.emit("finishQuest", { id: "-1", kind: QuestKind.Archon } as Quest, {} as QuestProgress, {} as QuestProgress);
 
     expect(longTermEncounterPoints.value).toStrictEqual({ halfPoints: 4, majorVersion: LONG_TERM_MAJOR_VERSION });
   });
@@ -280,7 +276,9 @@ describe(useWorldCommissionsStore, () => {
   test("the Commissions tab offers a point claim at Adventure Rank 24", async () => {
     expect.hasAssertions();
 
-    const { handbookDayCommissions, isAdventureEncountersUnlocked } = useUnfinishedDay(24);
+    const { handbookDayCommissions, isAdventureEncountersUnlocked } = useUnfinishedDay(
+      ADVENTURE_ENCOUNTERS_UNLOCK_RANK,
+    );
     await flushReads();
 
     expect(isAdventureEncountersUnlocked.value).toBe(true);
@@ -291,12 +289,12 @@ describe(useWorldCommissionsStore, () => {
     expect.hasAssertions();
 
     const { encounterPointLimit, isAdventureEncountersUnlocked, wholeEncounterPoints, wholeLongTermEncounterPoints } =
-      useUnfinishedDay(24, 4);
+      useUnfinishedDay(ADVENTURE_ENCOUNTERS_UNLOCK_RANK, 4);
     await flushReads();
 
     expect(isAdventureEncountersUnlocked.value).toBe(true);
     expect(wholeEncounterPoints.value).toBe(2);
-    expect(encounterPointLimit.value).toBe(4);
+    expect(encounterPointLimit.value).toBe(ENCOUNTER_POINT_STORAGE);
     expect(wholeLongTermEncounterPoints.value).toBe(0);
   });
 
