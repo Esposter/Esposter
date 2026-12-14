@@ -32,7 +32,7 @@ export const getLedgerCoverage = (
   const ledgerEvents = events
     .filter((event) => event.ledger === ledger)
     .toSorted((firstEvent, secondEvent) => firstEvent.date.localeCompare(secondEvent.date));
-  const sample = getLatestSample(events, ledger);
+  const sample = getLatestSample(ledgerEvents, ledger);
   const isSampledClean = sample?.defects === 0;
   // Each unit reads the events that name it and the ones that name no unit, in the order the dates sort them, so the
   // Events are indexed once instead of every unit reading all of them
