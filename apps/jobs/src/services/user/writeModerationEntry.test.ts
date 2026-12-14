@@ -60,8 +60,7 @@ describe(writeModerationEntry, () => {
 
     await writeModerationEntry(archive, userId);
 
-    // A record carries its actor, its room and the time it was made beside what it did or said, and no update or delete
-    // Time
+    // A record carries its actor, its room and its time beside what it did or said, with no update or delete time.
     expect(archive.addJsonEntry).toHaveBeenCalledExactlyOnceWith("moderation.json", {
       logs: [
         {
