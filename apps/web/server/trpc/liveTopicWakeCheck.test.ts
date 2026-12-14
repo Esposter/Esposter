@@ -50,6 +50,7 @@ const writeWakeRecord = async () => {
 
 export const liveTopicWakeCheck = (): void => {
   afterEach(verifyWakes);
+
   afterAll(writeWakeRecord);
 };
 
