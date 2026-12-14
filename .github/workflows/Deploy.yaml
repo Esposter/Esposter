@@ -176,9 +176,26 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
 
       - name: 🚀 Deploy the web Worker
+        id: web-deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: pnpm -C apps/web deploy:worker
+
+      # `wrangler check startup` builds the Worker the deploy step built, from the same wrangler configuration, and profiles
+      # its startup. The guard is the deploy's own outcome, not `failure()` alone, so a failure earlier in the job does not
+      # profile a Worker that never reached this step
+      - name: ⌛ Profile the web Worker's startup
+        if: ${{ failure() && steps.web-deploy.outcome == 'failure' }}
+        env:
+          OUTFILE: ${{ runner.temp }}/worker-startup.cpuprofile
+        run: pnpm -C apps/web exec wrangler check startup --outfile "$OUTFILE"
+
+      - name: 📤 Upload the web Worker's startup profile
+        if: ${{ failure() && steps.web-deploy.outcome == 'failure' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-worker-startup-profile
+          path: ${{ runner.temp }}/worker-startup.cpuprofile
 
       # This build's copy alone, not the merged set, so each deploy carries exactly one previous release. A `workflow_run`
       # run is on the default branch whichever branch it deploys, and the condition keeps the implied `success()`
