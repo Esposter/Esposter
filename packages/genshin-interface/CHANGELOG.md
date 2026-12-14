@@ -3,6 +3,27 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **genshin-interface, vue-threejs-headless, renovate:** the server suites hold their constants in their describe, the Renovate pin's @TODO carries its link, and the scene-components tasks cite the package path ([f044c0e](https://github.com/Esposter/Esposter/commit/f044c0eccd072adcb4ef22b693acc69beed1f905))
+* **genshin-interface:** the bench's happy-dom environment is a declared devDependency ([0f40b0e](https://github.com/Esposter/Esposter/commit/0f40b0e46e253bc0740e047d39091cca5beb4fc1))
+* **genshin-interface:** the dialogue choice's mark has a pure entry, so genshin-world's definitions loads under plain Node ([0127be1](https://github.com/Esposter/Esposter/commit/0127be1bac71a9b7c470564e30e6637ff16565ac))
+* **genshin-world, vue-threejs-headless, genshin-interface:** the scene roots declare their slot in macro order, and the Vapor browser tests and the terrain receiver type the renderer they are given ([3125692](https://github.com/Esposter/Esposter/commit/31256921f18cf073e15c01a970fd194657df70e6))
+* **genshin-world:** the lint errors of the character, weapon and bench files are fixed, and the resin confirm names its call ([a437ef0](https://github.com/Esposter/Esposter/commit/a437ef0e62c4013d92a76794b6df0fa4b300707d))
+* **genshin-world:** the red lint and typecheck on ai/queue, the post pipeline host typed as the engine's ([78bb8d2](https://github.com/Esposter/Esposter/commit/78bb8d2b4c65a90110d764b123d106338e4dad62))
+* **genshin:** the weapon panels draw the game's rank, level cap, ascension and held colours ([b5795ba](https://github.com/Esposter/Esposter/commit/b5795ba4f0304f45c18d81dc9eafb6abb8e748e3))
+* keep the server renderer the compiled components import ([304e654](https://github.com/Esposter/Esposter/commit/304e654298a053ed1737231eafc24b4b3cd3139d))
+
+### Features
+
+* **genshin-interface, vue-threejs-headless:** the root entry's node condition takes a server build, which plain Node renders and the Vapor client build hydrates ([5fec05d](https://github.com/Esposter/Esposter/commit/5fec05d7985338aa50e9881ce1209c2e814c003b))
+* **genshin-interface:** the item tile's icon and bare states are titled by their scenarios ([9181d5e](https://github.com/Esposter/Esposter/commit/9181d5ec19f640dc398f1ec3a39af1b2f4a56743))
+* **genshin-interface:** the package is Vapor by its option, and its visual suite draws each component through an element ([35533ac](https://github.com/Esposter/Esposter/commit/35533ac6d9b30adb97151449df642d3097d972ed)), references [vuejs/test-utils#3054](https://github.com/vuejs/test-utils/issues/3054)
+* **genshin:** draw the held rank's weapon passive description in its colour runs ([5996e3f](https://github.com/Esposter/Esposter/commit/5996e3f8cdcf7cd05c222bc0c5f179ba45fb27a7))
+* **genshin:** the bag's weapon detail panel is fed from the weapon screen's reader ([10de153](https://github.com/Esposter/Esposter/commit/10de1532f1344c5d8b18bb8c6985516e8f0d99c7))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package genshin-interface

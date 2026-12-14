@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **browser:** the browser job checks out its history, and the Linux channel typechecks ([25feda5](https://github.com/Esposter/Esposter/commit/25feda5dea88af6e913a657494cd421f042234c6))
+* **configuration:** a *.test.vue component is left out of the component barrel ([48bcd4f](https://github.com/Esposter/Esposter/commit/48bcd4fb2c2913a364bcefc88a85091e1acb825e))
+* **configuration:** a node-environment test resolves a sibling through its source export, so the changed-file selection reaches the app and every consumer ([eefb603](https://github.com/Esposter/Esposter/commit/eefb603a97332cb6ffa4e425818b36c616fd3b8f))
+* **configuration:** the build passes with its yaml dependency and keeps the package manifest export ([96d58db](https://github.com/Esposter/Esposter/commit/96d58dbda248af209ac01baf9372a663e2e1e2db))
+* **configuration:** the Vitest source conditions are one array, and the app's config comments sit beside the code they describe ([916e253](https://github.com/Esposter/Esposter/commit/916e2535f615265f1d30769bb1667cc144449d59))
+* **genshin-world:** the red lint and typecheck on ai/queue, the post pipeline host typed as the engine's ([78bb8d2](https://github.com/Esposter/Esposter/commit/78bb8d2b4c65a90110d764b123d106338e4dad62))
+* **packages:** the lint errors the explicit imports left are cleared ([381ac0d](https://github.com/Esposter/Esposter/commit/381ac0d543ef35921f1f82935e5a18d5640e50fd))
+* the lint errors the whole-repo check reports once CI's earlier lint tasks pass ([7254164](https://github.com/Esposter/Esposter/commit/72541641dd66a8966652f27676f5bd4cbcaf8b87))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package @esposter/configuration

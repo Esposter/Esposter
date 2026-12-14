@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* the typecheck, lint and citation errors of the refactor round ([8e291dc](https://github.com/Esposter/Esposter/commit/8e291dc48853656fb08046a42e8d94a91197b688))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package vue-pdfjs-headless

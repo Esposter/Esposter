@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* the lint errors the whole-repo check reports once CI's earlier lint tasks pass ([7254164](https://github.com/Esposter/Esposter/commit/72541641dd66a8966652f27676f5bd4cbcaf8b87))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 ### Performance Improvements

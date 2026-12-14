@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* clear whole-repo lint errors on the queue tip ([0860a50](https://github.com/Esposter/Esposter/commit/0860a509cd7e147da9a14ae6286f8a252f07cab3))
+* close review findings and ai/queue lint errors ([efd1645](https://github.com/Esposter/Esposter/commit/efd1645d43b333f4c528a5eaa9183c175f469dac))
+* **genshin-engine:** a still trail's neutral bends reach the GPU before anything moves ([edd8848](https://github.com/Esposter/Esposter/commit/edd8848445c082808a9b05bbeb5f2bc4d5497fd9))
+* **genshin-engine:** isolate music restarts and avoid redundant scheduling ([811ce09](https://github.com/Esposter/Esposter/commit/811ce09c51d1b6d1f45701c8f108579d600e0e6b))
+* **genshin-engine:** parts that mix indexed and non-indexed geometry merge instead of coming out empty ([8f96134](https://github.com/Esposter/Esposter/commit/8f961343e3ce1d38f4ef555cbcd736a58df26ba2))
+* **genshin-engine:** prepare opening instruments before starting the audio clock ([3ed79da](https://github.com/Esposter/Esposter/commit/3ed79daea3c3e5ae132ea7a70eb2c391fee64f2a))
+* **genshin-world:** the lint errors of the character, weapon and bench files are fixed, and the resin confirm names its call ([a437ef0](https://github.com/Esposter/Esposter/commit/a437ef0e62c4013d92a76794b6df0fa4b300707d))
+* **genshin:** keep definitions' runtime imports off three.js ([830f170](https://github.com/Esposter/Esposter/commit/830f170a0473a924c635d3327f01512ef09f7987))
+* **genshin:** the oak's crown is outlined through its cards' mask, so its outline can reach its floor ([573552a](https://github.com/Esposter/Esposter/commit/573552a0ae4508724dd986901df0797ae2e6b70f))
+* the engine tests and comments pass lint, the test constants sit in their describe, and the ledger rows stay under the unit cap ([84fc417](https://github.com/Esposter/Esposter/commit/84fc417ef0624d6fd60902999c6f9827bbca7f51))
+
+### Performance Improvements
+
+* **genshin-engine:** ground reads take one height sample, a settled grass trail uploads nothing, and a landmark cast tests only the volumes its sweep reaches ([b103beb](https://github.com/Esposter/Esposter/commit/b103beb55bf8be9def2dc3e36099b0c5d13cbf5e))
+* **genshin-engine:** reuse static plant visibility across unchanged frames ([c132ab1](https://github.com/Esposter/Esposter/commit/c132ab16a1e8c5e0ac2f0240354a147337bc10b1))
+
+### Reverts
+
+* **genshin:** the oak's crown draws no outline again ([32ac95b](https://github.com/Esposter/Esposter/commit/32ac95bcd6fe42afaea9515fbc4b34400a25f964))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package genshin-engine

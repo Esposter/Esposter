@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **unplugin-pwa-nuxt:** the plugin takes its name from the module name, the segment and load guards are if / else chains, and the test values are canonical ([54e0385](https://github.com/Esposter/Esposter/commit/54e0385803dd6dd55b620383e21e25a4cf4d6ab5))
+* **unplugin-pwa-nuxt:** the RegExp.escape comment sits above the escape line ([a23b9f5](https://github.com/Esposter/Esposter/commit/a23b9f56b76033cae74d21c454561ca4bb0844f0))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package unplugin-pwa-nuxt

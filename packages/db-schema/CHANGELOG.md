@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **db-schema:** a webhook username is held to a user's name, the emoji tag counts its segments without a list, and the unused room emoji schema and the message schemas' shape forms are finished ([4d5af1a](https://github.com/Esposter/Esposter/commit/4d5af1aaa97bda37f20f1cac6071207a47991f50))
+* delete an unreferenced asset once its grace window passes ([f3fc306](https://github.com/Esposter/Esposter/commit/f3fc306b33c21c183cf5bbbcb4e08f3f804e2285))
+* give back the bytes of a rolled back create and a mismatched asset ([c6d9dea](https://github.com/Esposter/Esposter/commit/c6d9dea07238fe7628bccfc505f582680c94def5))
+* hold the resource lease across a blob deletion and release what a failed delete removed ([f8d1159](https://github.com/Esposter/Esposter/commit/f8d1159043a068de00852971913b84f58c102a27))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 ### Bug Fixes

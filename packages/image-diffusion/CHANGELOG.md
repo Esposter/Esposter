@@ -3,6 +3,34 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **image-diffusion:** a decoded image too short for its pixels is refused, not painted black ([26395c0](https://github.com/Esposter/Esposter/commit/26395c0e58d67173b4497730b5d9df0f9a0d6900))
+* **image-diffusion:** a picture at a strength of one runs no encoder, since its start is the seed's noise ([9aabd8c](https://github.com/Esposter/Esposter/commit/9aabd8c0ce6fedcc5be8f498e0c9169563943861))
+* **image-diffusion:** a short velocity or decoded image is a visible NaN again, not silent zeros ([229415d](https://github.com/Esposter/Esposter/commit/229415db9491468cfcadc9d0ac17620e240b8866))
+* **image-diffusion:** sizes the model cannot make, a cancel during decoding and hostile LoRA files are all refused ([2e02303](https://github.com/Esposter/Esposter/commit/2e023033ee5a50513c718abb00778bd914445ae4))
+* **image-diffusion:** the lint findings are fixed at their cause ([cb29b82](https://github.com/Esposter/Esposter/commit/cb29b82761abeb19c6af37fb34fafc7778a767ca))
+* **image-diffusion:** the options' picture takes undefined, as the worker passes it when a generation has no picture ([20aba1a](https://github.com/Esposter/Esposter/commit/20aba1a978b6b977bd67e069affc9de19f9d779c))
+* **image-diffusion:** the picture pipeline's test imports SessionTensor from the services folder it moved to ([0b2a003](https://github.com/Esposter/Esposter/commit/0b2a003be58cffd71eb7df1373a362963e23e522))
+* **image-diffusion:** the pipeline's comments pass the lint rules, and the README names the sampler it exports ([bf70cd6](https://github.com/Esposter/Esposter/commit/bf70cd6aa3f9882fd0963314828b60c311c22728))
+* **image-diffusion:** the start-step test's second comment line opens with a capital, as the comment rule requires ([0dd33dd](https://github.com/Esposter/Esposter/commit/0dd33dd919c693d22266bf4c26287d951b70faf7))
+* **image-studio:** a picture is drawn at thirty steps with guidance on every step at scale 5, since guidance on the first half left a 1024 px face soft and the picture washed out ([f619c66](https://github.com/Esposter/Esposter/commit/f619c661e9223a6d1a481bd920dbf6800fdc7eac))
+* **image-studio:** a prompt past the text encoder's limit is refused before any model runs, not cut short ([88d97f1](https://github.com/Esposter/Esposter/commit/88d97f15e92e654aeef1ab8d03df241747113ff0))
+* **image-studio:** a prompt too long names which prompt it was, the negative prompt included ([8d9f303](https://github.com/Esposter/Esposter/commit/8d9f3031513dc0f21eddfd34b9595429dde5138f))
+* **lint:** clear the Lint job's findings in the image-diffusion sampler and the hosted-asset publish ([e813941](https://github.com/Esposter/Esposter/commit/e813941064e534bdca07893028b7a096aef739e8))
+
+### Features
+
+* **image-diffusion:** a picture starts the sampler from its encoded latent, at the noise level the strength names ([e259bf6](https://github.com/Esposter/Esposter/commit/e259bf6ab59e508cdcfdf95130beaa57c7650706))
+* **image-diffusion:** guidance on the first half of the steps, DPM-Solver++ 2M on the linear_quadratic schedule ([0b9b578](https://github.com/Esposter/Esposter/commit/0b9b578e5e0a29e41f8584b1d380718229d26fe4))
+* **image-studio:** the studio is the output alone, its composer pinned beneath it, and every option in the panel ([b3f609c](https://github.com/Esposter/Esposter/commit/b3f609c6c1dad90f34421fd679e2d73fcb802f6a))
+
+### Performance Improvements
+
+* **image-diffusion:** LoRAs that fit a slot are placed side by side instead of decomposed ([97b153f](https://github.com/Esposter/Esposter/commit/97b153fc02cf207dfff50714fa5b8e56abdf549e))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package image-diffusion

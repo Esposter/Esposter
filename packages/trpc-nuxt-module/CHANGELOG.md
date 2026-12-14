@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **deps:** the Nuxt nightlies follow the 5x tag again, with test-utils' nitroEnvironment on ([17158b3](https://github.com/Esposter/Esposter/commit/17158b3561c295058e8fec59e3deed7cde48973e))
+* **trpc-nuxt-module:** a Nuxt module reaches its own runtime by a path from itself, never its package name ([76b88bf](https://github.com/Esposter/Esposter/commit/76b88bff8aa24a850dfa3a4e408a21c1dca21b25))
+
+### Performance Improvements
+
+* **oxlint:** three selector bans anchor on call and meta nodes instead of every member expression ([0a5ae6d](https://github.com/Esposter/Esposter/commit/0a5ae6dd950ef7e174989fd9371f4167566b6b50))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package trpc-nuxt-module

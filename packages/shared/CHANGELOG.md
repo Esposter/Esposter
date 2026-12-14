@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **shared:** a failed transaction nobody reads is logged, not left unhandled ([2446fbc](https://github.com/Esposter/Esposter/commit/2446fbc1b0cf1789a7497a2505b67138571fa888))
+* **shared:** drop getResult's directive over the toAppError import it never covered ([7cf8bb9](https://github.com/Esposter/Esposter/commit/7cf8bb9e83af23c7b101f8ad85f8c994fa9a96a6))
+* **shared:** scope getResult's neverthrow exemption to its one import ([3323e3d](https://github.com/Esposter/Esposter/commit/3323e3de425e3d431883122a029119046da1f43f))
+* **shared:** the getResult directive sits on the fromThrowable import it exempts ([93d5f64](https://github.com/Esposter/Esposter/commit/93d5f6454d6e2b513c8bec2f8b8b09ff2e2e8a94))
+* **shared:** the neverthrow exemption in getResult scopes to its one import ([4ad4c66](https://github.com/Esposter/Esposter/commit/4ad4c66b30b5f7e191d3d73520fc48efe965cca0))
+* **shared:** the profanity NOTICE moves beside the word list it licenses ([ed517c8](https://github.com/Esposter/Esposter/commit/ed517c84548f278cdfeb77a5cdc3f7fdb0eaca83))
+* **shared:** the util helpers hold one function per file, and two walks stop misreading their input ([9b85a32](https://github.com/Esposter/Esposter/commit/9b85a324c032c89e688bb08a47b7b775c260d90c))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 ### Bug Fixes

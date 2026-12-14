@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
+
+### Bug Fixes
+
+* **hosted-assets:** a download with a storage failure and a connection failure reports storage, since the storage one is the failure the page explains ([73c2392](https://github.com/Esposter/Esposter/commit/73c2392ef598e3cba5e05771585f856e113b7948))
+* **hosted-assets:** a failed download's error says what a file failed with, not only which files ([f2879f9](https://github.com/Esposter/Esposter/commit/f2879f9f71eaefa4a03f2d76b20910db118023f0))
+* **hosted-assets:** a file the browser's storage refuses to keep fails the preload as a storage failure, and the studio says so and that a retry keeps what is downloaded ([f53b02a](https://github.com/Esposter/Esposter/commit/f53b02a21a79a9e785a4b180511b1fc1bc719790))
+* **hosted-assets:** a model download reads the cache back against the lock, so a file the browser does not keep fails the download with how many are missing ([fdf2c65](https://github.com/Esposter/Esposter/commit/fdf2c65a17cb321ac5e6c3cf8d0d78f1f1a141bc))
+* **hosted-assets:** a page opened on its lock evicts the stale entries before it reads its room, so an earlier model no longer blocks Download ([645a77a](https://github.com/Esposter/Esposter/commit/645a77a4ef39964ad1058553a3279075b80c041c))
+* **hosted-assets:** the preload test drops an import nothing reads and counts its retry call with toHaveBeenCalledTimes ([dc0a562](https://github.com/Esposter/Esposter/commit/dc0a5623f0c8b5193d520ef0973aa31d0ead9e1e))
+
+### Features
+
+* **hosted-assets:** a .gz object is served as application/gzip, so a gzipped file can be a hosted object ([9a7f946](https://github.com/Esposter/Esposter/commit/9a7f9464954177fc6daaaa525421cbf681efd41f))
+* **image-studio:** the LoRA slot list is written from the build's denoiser graph, and hosted assets serve .bin and .onnx files ([d1429dc](https://github.com/Esposter/Esposter/commit/d1429dc026fd27cce696f2925746669228b5299b))
+
 # [4.22.0](https://github.com/Esposter/Esposter/compare/v4.21.0...v4.22.0) (2026-12-05)
 
 **Note:** Version bump only for package hosted-assets

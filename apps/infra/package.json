@@ -1,6 +1,6 @@
 {
   "name": "@esposter/infra",
-  "version": "4.22.0",
+  "version": "4.23.0",
   "private": true,
   "description": "Pulumi program for the Cloudflare estate and GitHub repository.",
   "homepage": "https://github.com/Esposter/Esposter/blob/main/apps/infra#readme",
