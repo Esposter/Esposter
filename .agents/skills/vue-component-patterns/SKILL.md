@@ -68,6 +68,10 @@ A multi-statement handler is written inline in the template binding (`@submit="a
 
 A component that gains a folder moves into it as `Index.vue`, never beside the folder; the folder path is the prefix and is never repeated in the filename, since Nuxt builds the auto-import name from both.
 
+## A Renderless Piece Keeps An Empty Template
+
+A component that draws nothing and only makes objects in its script (a scene or phaser piece) is written `<template></template>`, never with the block left out: a component with no template block makes Vue warn in development, and the empty one renders the same comment node with no warning. `vize fmt --check` holds that one spelling, so `<template />` and a two-line form fail it, and `vue/valid-template-root` is off in `vite/vueOptions.ts` for the pieces that keep it. A warning filter in the app and each test setup was weighed and rejected: it saves one line per file and needs a handler in every place Vue runs, beside a testing rule that treats any printed warning as a defect.
+
 ## File Length
 
 The line-count target and its exception are the `file-organization` skill's, "File Length". What a `.vue` over it is split into, and the shape a component in normal form has, is `references/normal-form.md`. How an extracted slot is named and where it lives is `references/slots.md`.
