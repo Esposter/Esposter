@@ -104,6 +104,20 @@ Co-Authored-By: Claude ${model} (d) <e>
     ]);
   });
 
+  // The migration restates earlier passes as path trailers carrying the date of the pass,
+  // So the rule follows the commit
+  test("marks a carried trailer by the commit's date and not the date it carries", () => {
+    expect.hasAssertions();
+
+    const body = `${LedgerEventType.Ledger}: a${TRAILER_VALUE_SEPARATOR}b${TRAILER_VALUE_SEPARATOR}${EPOCH_DATE}${SWEPT_CELL_SEPARATOR}d\n`;
+
+    expect(
+      getLedgerEvents(`${PATH_TRAILERS_FROM}${FIELD_SEPARATOR}${body}${RECORD_SEPARATOR}`).map(
+        ({ namesPaths }) => namesPaths,
+      ),
+    ).toStrictEqual([true]);
+  });
+
   test("reads a sample as its ledger and the defects it found", () => {
     expect.hasAssertions();
 
