@@ -226,6 +226,9 @@ minimumReleaseAge: 0
 nodeOptions: --max-old-space-size=8192 --trace-warnings
 
 overrides:
+  # node-gyp, pacote and skills still declare tar 7, below the patched 8.0.2 of the advisories Dependabot lists:
+  # Drop once no lockfile package resolves below 8.0.2
+  "tar@<8.0.2": ^8.1.8
   # `css-select` 5 and 6 (cheerio under mjml, and svgo) still ask for css-what 6 and 7, below the patched 8.1.0 of
   # GHSA-9j36-46c5-8qff; 8 drops only the CJS build, which Node requires as ESM: drop once no lockfile package resolves
   # below 8.1.0
