@@ -8,9 +8,7 @@ import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { findImportButton } from "#src/components/Resource/Sheet/findImportButton.test";
 import ResourceSheetImportDatasetDialog from "#src/components/Resource/Sheet/ImportDatasetDialog.vue";
 import { chooseOption } from "#src/components/Ui/driveFields.test";
-import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
-import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { encodePageCursor } from "@esposter/db-schema";
@@ -37,7 +35,7 @@ describe("resourceSheetImportDatasetDialog", () => {
     await wrapper.setProps({ modelValue: true });
     await surveysRead;
     await flushPromises();
-    await chooseOption(wrapper.getComponent(UiSelect), survey.id);
+    await chooseOption(wrapper, survey.id);
     return wrapper;
   };
 
@@ -58,7 +56,7 @@ describe("resourceSheetImportDatasetDialog", () => {
     await datasetRead;
     await flushPromises();
 
-    expect(wrapper.findComponent(ResourceSheetImportDatasetDialog).emitted("update:modelValue")).toBeUndefined();
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
   });
 
   // A Sheet import keeps the sheet's working copy as a revision first, so a revision that fails reads no survey and
@@ -80,7 +78,7 @@ describe("resourceSheetImportDatasetDialog", () => {
     await flushPromises();
 
     expect(readDataset).not.toHaveBeenCalled();
-    expect(wrapper.findComponent(ResourceSheetImportDatasetDialog).emitted("update:modelValue")).toBeUndefined();
+    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
   });
 
   // The survey list is read to its end, so a survey past the first page is still offered to import
@@ -107,9 +105,14 @@ describe("resourceSheetImportDatasetDialog", () => {
     await lastPageRead;
     await flushPromises();
 
-    expect(wrapper.findComponent({ name: "UiSelect" }).props("items")).toStrictEqual([
-      { meaning: UiIconMeaning.Survey, title: firstSurvey.name, value: firstSurvey.id },
-      { meaning: UiIconMeaning.Survey, title: lastSurvey.name, value: lastSurvey.id },
+    await wrapper.get('[role="combobox"]').trigger("click");
+    await flushPromises();
+
+    expect(
+      wrapper.findAll('[role="option"]').map((option) => [option.text(), option.attributes("data-id")]),
+    ).toStrictEqual([
+      [firstSurvey.name, firstSurvey.id],
+      [lastSurvey.name, lastSurvey.id],
     ]);
   });
 

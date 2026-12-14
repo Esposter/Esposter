@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 /* oxlint-disable selector-ban/no-restricted-syntax -- runtime: happy-dom gives the canvas frame no document to key */
 import type { ResourceListPage } from "#shared/models/resource/ResourceListPage";
+import type { VueWrapper } from "@vue/test-utils";
 
 import { ButtonTarget } from "#shared/models/pageBuilder/ButtonTarget";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
@@ -8,6 +9,7 @@ import { PageBuilderDevice } from "#shared/models/pageBuilder/PageBuilderDevice"
 import { StyleBreakpoint } from "#shared/models/pageBuilder/StyleBreakpoint";
 import { StyleState } from "#shared/models/pageBuilder/StyleState";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
+import { DEVICE_WIDTH_MAP } from "#shared/services/pageBuilder/constants";
 import {
   TEST_ID,
   TEST_LABEL,
@@ -22,10 +24,8 @@ import {
   TEST_GREY_RGB_VALUE,
 } from "#shared/services/pageBuilder/critique/constants.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import PageBuilderCanvasFrame from "#src/components/PageBuilder/Canvas/Frame.vue";
 import PageBuilderCanvas from "#src/components/PageBuilder/Canvas/Index.vue";
 import PageBuilderEditor from "#src/components/PageBuilder/Editor.vue";
-import PageBuilderEmptyPage from "#src/components/PageBuilder/EmptyPage.vue";
 import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
 import { findSheet } from "#src/services/editor/findSheet.test";
 import { WEBPAGE_NODE_TYPE_TITLE_MAP, WEBPAGE_PALETTE_CATEGORIES } from "#src/services/pageBuilder/constants";
@@ -53,6 +53,14 @@ import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } fro
 const pressKey = (init: KeyboardEventInit, target: EventTarget = document.body) => {
   target.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, ...init }));
   return nextTick();
+};
+// The editor takes Enter on its own root, which a key pressed on the mount's host never reaches, so Enter is
+// Pressed there
+const editorRoot = (component: Pick<VueWrapper, "element">) => {
+  const root = component.element.firstElementChild;
+  if (!root) throw new Error("The editor draws no root");
+
+  return root;
 };
 // The size class is read from the display composable, so a test says how small the window is before the editor mounts
 const display = vi.hoisted(() => ({ isCompact: false, isMobile: false }));
@@ -187,8 +195,10 @@ describe("pageBuilderEditor", () => {
 
     const mobile = component.findAll('[role="radio"]').find((option) => option.text() === "Mobile");
     await mobile?.trigger("click");
+    await flushPromises();
 
-    expect(component.findComponent(PageBuilderCanvasFrame).props("device")).toBe(PageBuilderDevice.Mobile);
+    expect(mobile?.attributes("aria-checked")).toBe("true");
+    expect(component.get("iframe").element.style.width).toBe(`${DEVICE_WIDTH_MAP[PageBuilderDevice.Mobile]}px`);
   });
 
   test("a compact window opens the inspector as a sheet", async () => {
@@ -507,7 +517,7 @@ describe("pageBuilderEditor", () => {
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
     const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
-    await component.findComponent(PageBuilderEditor).trigger("keydown", { key: "Enter" });
+    await pressKey({ key: "Enter" }, editorRoot(component));
 
     expect(getEditingNodeId(resourceId)).toBe(TEST_ROOT_TEXT_ID);
   });
@@ -533,7 +543,7 @@ describe("pageBuilderEditor", () => {
     setSelectedNodeId(resourceId, TEST_ID);
     const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
-    await component.findComponent(PageBuilderEditor).trigger("keydown", { key: "Enter" });
+    await pressKey({ key: "Enter" }, editorRoot(component));
 
     expect(getEditingNodeId(resourceId)).toBe("");
   });
@@ -709,6 +719,9 @@ describe("pageBuilderEditor", () => {
     const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
 
     expect(component.find("iframe").exists()).toBe(false);
-    expect(component.findComponent(PageBuilderEmptyPage).exists()).toBe(true);
+    expect(component.findAll("p").map((paragraph) => paragraph.text())).toStrictEqual([
+      "This page is empty",
+      "Add a block from the palette on the left to start.",
+    ]);
   });
 });

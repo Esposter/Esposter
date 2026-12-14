@@ -1,11 +1,9 @@
 // @vitest-environment nuxt
-import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 
 import { createEmptyBlueprint } from "#shared/services/resource/blueprint/createEmptyBlueprint";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceBlueprintEditor from "#src/components/Resource/Blueprint/Editor.vue";
-import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { showOpenFilePicker } from "#src/services/file/showOpenFilePicker";
 import { PortableFormatMap } from "#src/services/resource/PortableFormatMap";
@@ -167,12 +165,15 @@ describe("resourceBlueprintEditor", () => {
     assert.exists(deployButton);
     await deployButton.trigger("click");
     await flushPromises();
-    const choice = component.findComponent(UiSelect).props() as { items: UiMenuItem<string>[]; modelValue: string };
+    await component.get('[role="combobox"]').trigger("click");
+    await flushPromises();
+    const options = component.findAll('[role="option"]');
 
-    expect(choice.items).toStrictEqual([
-      { title: "a", value: "a" },
-      { title: " ", value: " " },
-    ]);
-    expect(choice.modelValue).toBe("a");
+    expect({
+      chosen: options
+        .filter((option) => option.attributes("aria-selected") === "true")
+        .map((option) => option.attributes("data-id")),
+      options: options.map((option) => option.attributes("data-id")),
+    }).toStrictEqual({ chosen: ["a"], options: ["a", " "] });
   });
 });

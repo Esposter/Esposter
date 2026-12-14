@@ -4,6 +4,7 @@ import UiStyleField from "#src/components/PageBuilder/StylePanel/Field.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { STYLE_BORDER_WIDTH_UNITS } from "#src/services/pageBuilder/constants";
+import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("pageBuilderStylePanelField", () => {
@@ -135,17 +136,24 @@ describe("pageBuilderStylePanelField", () => {
       component.unmount();
     });
 
-    test("a border's width offers every length unit but the percentage", () => {
+    test("a border's width offers every length unit but the percentage", async () => {
       expect.hasAssertions();
 
-      vi.stubGlobal("CSS", { supports: () => true });
+      // Opening the select highlights its option by an id run through CSS.escape, which this stub replaces, so the stub
+      // Carries it: the option ids are plain unit names, which need no escaping
+      vi.stubGlobal("CSS", { escape: (value: string) => value, supports: () => true });
       const component = mountInHost(UiStyleField, {
         props: { label: "a", modelValue: "2px", property: "border-width" },
       });
 
-      expect(component.findComponent({ name: "UiSelect" }).props("items")).toStrictEqual(
-        STYLE_BORDER_WIDTH_UNITS.map((lengthUnit) => ({ title: lengthUnit, value: lengthUnit })),
-      );
+      await component.get('[role="combobox"]').trigger("click");
+      await flushPromises();
+
+      expect(
+        component
+          .findAll('[role="option"]')
+          .map((option) => ({ title: option.text(), value: option.attributes("data-id") })),
+      ).toStrictEqual(STYLE_BORDER_WIDTH_UNITS.map((lengthUnit) => ({ title: lengthUnit, value: lengthUnit })));
     });
   });
 });

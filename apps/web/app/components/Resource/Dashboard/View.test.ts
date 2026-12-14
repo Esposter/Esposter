@@ -3,8 +3,6 @@ import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import DashboardVisualPreviewActionsMenu from "#src/components/Dashboard/Visual/Preview/ActionsMenu.vue";
-import EditorShell from "#src/components/Editor/Shell.vue";
 import ResourceDashboardView from "#src/components/Resource/Dashboard/View.vue";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -56,7 +54,7 @@ describe("resourceDashboardView", () => {
 
     expect({
       exportPng: component.findAll("button").some((button) => button.text() === "Export PNG"),
-      menu: component.findComponent(DashboardVisualPreviewActionsMenu).exists(),
+      menu: component.find('[aria-label="Visual actions"]').exists(),
       tiles: component.findAll(".dashboard-grid-tile").length,
     }).toStrictEqual({ exportPng: true, menu: false, tiles: 1 });
   });
@@ -72,8 +70,8 @@ describe("resourceDashboardView", () => {
 
     expect({
       addVisual: buttonTexts.has("Add visual"),
-      editorShell: component.findComponent(EditorShell).exists(),
+      editorRegions: component.findAll("aside").map((region) => region.attributes("aria-label")),
       layout: buttonTexts.has("Layout"),
-    }).toStrictEqual({ addVisual: false, editorShell: false, layout: false });
+    }).toStrictEqual({ addVisual: false, editorRegions: [], layout: false });
   });
 });

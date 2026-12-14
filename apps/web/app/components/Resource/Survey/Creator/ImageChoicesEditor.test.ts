@@ -3,11 +3,10 @@ import type { SurveyDocument } from "vue-survey-engine-headless";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
+import { getFieldByLabel } from "#src/components/Resource/Survey/Creator/getFieldByLabel.test";
 import ResourceSurveyCreatorImageChoicesEditor from "#src/components/Resource/Survey/Creator/ImageChoicesEditor.vue";
-import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
+import { getDialogTitle } from "#src/components/Ui/driveDialogs.test";
 import { chooseFile } from "#src/components/Ui/driveFields.test";
-import UiFileField from "#src/components/Ui/FileField.vue";
-import UiTextField from "#src/components/Ui/TextField.vue";
 import { useSurveyFiles } from "#src/composables/survey/useSurveyFiles";
 import { useAlertStore } from "#src/store/alert";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
@@ -56,6 +55,7 @@ const getChoices = (document: SurveyDocument, pointer: string) => {
   return node?.type === SurveyNodeType.ImagePicker ? node.props.choices : [];
 };
 
+// The title the confirm's dialog names itself with
 describe("resourceSurveyCreatorImageChoicesEditor", () => {
   const pointer = "/content/0/props/children/0";
 
@@ -70,7 +70,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     uploadFile.mockResolvedValue(url);
 
     const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
-    await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
+    await chooseFile(component, new File(["a"], "a", { type: "image/png" }));
 
     const choices = getChoices(surveyDocument.value, pointer);
     const choice = takeOne(choices, 0);
@@ -154,7 +154,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
     await component.get('[aria-label="Remove choice 1"]').trigger("click");
 
-    expect(component.findComponent(UiConfirmDialog).props("title")).toBe("Remove choice 1?");
+    expect(getDialogTitle(component)).toBe("Remove choice 1?");
 
     const cancelButton = getButtonByText(component, "Cancel");
     assert.exists(cancelButton);
@@ -173,15 +173,12 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
     const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
-    const valueField = component
-      .findAllComponents(UiTextField)
-      .find((field) => field.props("label") === "Value of choice 2");
-    await valueField?.get("input").setValue("a");
+    await getFieldByLabel(component, "Value of choice 2").setValue("a");
     await flushPromises();
 
     expect(getChoices(surveyDocument.value, pointer).map(({ value }) => value)).toStrictEqual(["a", "b"]);
-    expect(valueField?.props("modelValue")).toBe("a");
-    expect(valueField?.props("error")).toBe("Choice values must be unique");
+    expect((getFieldByLabel(component, "Value of choice 2").element as HTMLInputElement).value).toBe("a");
+    expect(component.get('[role="alert"]').text()).toBe("Choice values must be unique");
   });
 
   // The editor opens on a picker with no choices, adds one from a picked image and removes it, and closes.
@@ -199,7 +196,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     uploadFile.mockResolvedValue(url);
 
     const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
-    await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
+    await chooseFile(component, new File(["a"], "a", { type: "image/png" }));
     await component.get('[aria-label="Remove choice 1"]').trigger("click");
     await getButtonByText(component, "Remove")?.trigger("click");
     await flushPromises();
@@ -222,11 +219,7 @@ describe("resourceSurveyCreatorImageChoicesEditor", () => {
     uploadFile.mockReturnValue(promise);
 
     const component = await mountSuspendedInHost(ResourceSurveyCreatorImageChoicesEditor, { props: { pointer } });
-    const replaceField = component
-      .findAllComponents(UiFileField)
-      .find((field) => field.props("label") === "Replace image of choice 2");
-    assert.exists(replaceField);
-    await chooseFile(replaceField, new File(["c"], "c", { type: "image/png" }));
+    await chooseFile(component.get('[aria-label="Choice 2"]'), new File(["c"], "c", { type: "image/png" }));
     await component.get('[aria-label="Remove choice 2"]').trigger("click");
     await getButtonByText(component, "Remove")?.trigger("click");
     resolve("c");

@@ -1,8 +1,6 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import MessageModelMessageListItem from "#src/components/Message/Model/Message/List/Item.vue";
 import MessageModelMessageListItemContainer from "#src/components/Message/Model/Message/List/ItemContainer.vue";
-import MessageModelMessageOptionsMenu from "#src/components/Message/Model/Message/OptionsMenu/Index.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { MessageType } from "@esposter/db-schema";
 import { getZonedDateTime } from "@esposter/shared";
@@ -35,7 +33,7 @@ describe("messageModelMessageListItemContainer", () => {
       props: { message: clientMessage },
     });
 
-    expect(component.findComponent(MessageModelMessageListItem).exists()).toBe(true);
+    expect(component.find(`[id="${clientMessage.id}"]`).exists()).toBe(true);
     expect(component.text()).toMatchInlineSnapshot(`"UUnknown user0:00messageToday"`);
   });
 
@@ -52,6 +50,6 @@ describe("messageModelMessageListItemContainer", () => {
     await component.get(`[id="${clientMessage.id}"]`).trigger("focusin");
     await flushPromises();
 
-    expect(component.findComponent(MessageModelMessageOptionsMenu).exists()).toBe(true);
+    expect(component.find('[aria-label="Message actions"]').exists()).toBe(true);
   });
 });

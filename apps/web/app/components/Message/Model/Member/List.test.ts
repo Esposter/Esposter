@@ -1,14 +1,13 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMemberList from "#src/components/Message/Model/Member/List.vue";
-import UiPopover from "#src/components/Ui/Popover.vue";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { flushPromises } from "@vue/test-utils";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe("messageModelMemberList", () => {
   const { trpcMsw } = setupMswTrpc();
@@ -50,10 +49,15 @@ describe("messageModelMemberList", () => {
     await flushPromises();
     await component.get(`[data-member-id="${secondMember.id}"]`).trigger("click");
     await flushPromises();
-    component.get('[role="dialog"]').element.dispatchEvent(Object.assign(new Event("toggle"), { newState: "closed" }));
+    // The DOM test environment has no popover API, so the open panel is read through the call that shows it. The
+    // Dismissal closed that panel, and the guard shows it again
+    const panel = component.get<HTMLElement>('[role="dialog"]').element;
+    const showPopover = vi.fn<HTMLElement["showPopover"]>();
+    panel.showPopover = showPopover;
+    panel.dispatchEvent(Object.assign(new Event("toggle"), { newState: "closed" }));
     await flushPromises();
 
-    expect(component.getComponent(UiPopover).props("isOpen")).toBe(true);
+    expect(showPopover).toHaveBeenCalledExactlyOnceWith();
     expect(component.get('[role="dialog"]').attributes("aria-label")).toBe(secondMember.displayName);
   });
 });

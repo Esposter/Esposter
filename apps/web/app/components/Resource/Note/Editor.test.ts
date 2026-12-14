@@ -5,7 +5,6 @@ import { getResourceAssetUrl } from "#shared/services/resource/getResourceAssetU
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { getNoteExtensions } from "#shared/services/resource/note/getNoteExtensions";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import ResourceNoteCountLine from "#src/components/Resource/Note/CountLine.vue";
 import ResourceNoteEditor from "#src/components/Resource/Note/Editor.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -132,6 +131,10 @@ describe("resourceNoteEditor", () => {
     const component = await mountSuspendedInHost(ResourceNoteEditor);
     await flushPromises();
 
-    expect(component.findComponent(ResourceNoteCountLine).text()).toBe("3 words · 5 characters");
+    expect(component.findAll("p").map((paragraph) => paragraph.text())).toStrictEqual([
+      "a b",
+      "c",
+      "3 words · 5 characters",
+    ]);
   });
 });

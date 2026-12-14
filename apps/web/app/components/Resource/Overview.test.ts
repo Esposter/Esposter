@@ -3,7 +3,6 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { SnapshotChannelDefinitionMap } from "#shared/services/resource/SnapshotChannelDefinitionMap";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceOverview from "#src/components/Resource/Overview.vue";
-import UiSkeleton from "#src/components/Ui/Skeleton.vue";
 import { SnapshotChannel } from "@esposter/db-schema";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -29,7 +28,7 @@ describe("resourceOverview", () => {
       props: { isPending: true, resource: createResourceListItem() },
     });
 
-    expect(wrapper.findComponent(UiSkeleton).exists()).toBe(false);
+    expect(wrapper.find(".skeleton").exists()).toBe(false);
   });
 
   // Every revision expires with its age while the counter never goes back down, so a resource untouched past the age

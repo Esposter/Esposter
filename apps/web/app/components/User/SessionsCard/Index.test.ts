@@ -2,11 +2,8 @@
 import type { SessionSummary } from "#server/models/session/SessionSummary";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
-import UserSessionsCardConfirmRevokeDialog from "#src/components/User/SessionsCard/ConfirmRevokeDialog.vue";
+import { clickDialogButton } from "#src/components/Ui/driveDialogs.test";
 import UserSessionsCard from "#src/components/User/SessionsCard/Index.vue";
-import UserSessionsCardRow from "#src/components/User/SessionsCard/Row.vue";
-import UserSettingsListSkeleton from "#src/components/User/Settings/ListSkeleton.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -16,7 +13,7 @@ import { describe, expect, test, vi } from "vitest";
 
 const mountCard = () =>
   mountSuspendedInHost(UserSessionsCard, { props: { section: UserSettingsPageSection.Sessions } });
-
+// The card draws its revoke dialog among its own children, so the dialog's answer is found there by its label
 describe("userSessionsCard", () => {
   const { trpcMsw } = setupMswTrpc();
   const session: SessionSummary = { deviceLabel: "deviceLabel", id: v7(), isCurrent: false, updatedAt: new Date(0) };
@@ -31,8 +28,8 @@ describe("userSessionsCard", () => {
     });
     const component = await mountCard();
 
-    expect(component.findComponent(UserSettingsListSkeleton).exists()).toBe(true);
-    expect(component.findComponent(UserSessionsCardRow).exists()).toBe(false);
+    expect(component.find('[aria-busy="true"]').exists()).toBe(true);
+    expect(component.find("li").exists()).toBe(false);
 
     releaseRead();
     await flushPromises();
@@ -51,13 +48,13 @@ describe("userSessionsCard", () => {
     const component = await mountCard();
     await flushPromises();
 
-    expect(component.findComponent(UiErrorState).exists()).toBe(true);
+    expect(component.get('[role="alert"]').get("p").text()).toBe("Something went wrong");
 
-    await component.findComponent(UiErrorState).get("button").trigger("click");
+    await component.get('[role="alert"]').get("button").trigger("click");
     await flushPromises();
 
     expect(readSessions).toHaveBeenCalledTimes(2);
-    expect(component.findAllComponents(UserSessionsCardRow)).toHaveLength(1);
+    expect(component.findAll("li")).toHaveLength(1);
   });
 
   // The session stays listed while its revoke is out, and a refused revoke leaves it listed
@@ -73,18 +70,17 @@ describe("userSessionsCard", () => {
     });
     const component = await mountCard();
     await flushPromises();
-    await component.findComponent(UserSessionsCardRow).get("button").trigger("click");
+    await component.get("li button").trigger("click");
     await flushPromises();
-    const revoking = component.findComponent(UserSessionsCardConfirmRevokeDialog).props("revoke")();
+    await clickDialogButton(component, "Revoke");
     await revokeReceived;
     await flushPromises();
 
-    expect(component.findAllComponents(UserSessionsCardRow)).toHaveLength(1);
+    expect(component.findAll("li")).toHaveLength(1);
 
     refuseRevoke(TEST_TRPC_ERROR);
-    await revoking;
     await flushPromises();
 
-    expect(component.findAllComponents(UserSessionsCardRow)).toHaveLength(1);
+    expect(component.findAll("li")).toHaveLength(1);
   });
 });

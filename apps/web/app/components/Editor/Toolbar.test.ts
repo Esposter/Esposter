@@ -2,13 +2,13 @@
 import type { EditorToolbarGroup } from "#src/models/editor/EditorToolbarGroup";
 import type { EditorToolbarItem } from "#src/models/editor/EditorToolbarItem";
 
+import { DEFAULT_UI_STYLE } from "#configuration/constants";
 import { mountInHost } from "#shared/test/mountInHost.test";
 import EditorToolbar from "#src/components/Editor/Toolbar.vue";
-import UiIcon from "#src/components/Ui/Icon.vue";
-import UiOverflowMenu from "#src/components/Ui/OverflowMenu.vue";
 import { EditorToolbarGroupKind } from "#src/models/editor/EditorToolbarGroupKind";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { stubResizeObserver } from "#src/services/shared/stubResizeObserver.test";
+import { UiIconMap } from "#src/services/ui/UiIconMap";
 import { takeOne } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -79,10 +79,9 @@ describe("editorToolbar", () => {
     await flushPromises();
     await takeOne(component.findAll('[role="menuitemradio"]'), 1).trigger("click");
     await flushPromises();
-    const slot = component.get('[data-toolbar-item="shape"]');
-    const slotIcon = component.findAllComponents(UiIcon).find((icon) => slot.element.contains(icon.element));
+    const slotIcon = component.get('[data-toolbar-item="shape"] span');
 
-    expect(slotIcon?.props("meaning")).toBe(takeOne(variants, 1).meaning);
+    expect(slotIcon.element.classList.contains(UiIconMap[DEFAULT_UI_STYLE][takeOne(variants, 1).meaning])).toBe(true);
     expect(component.findAll('[data-toolbar-item="shape"]')).toHaveLength(1);
   });
 
@@ -99,10 +98,9 @@ describe("editorToolbar", () => {
     await flushPromises();
     await component.setProps({ modelValue: takeOne(tools, 0).value });
     await flushPromises();
-    const slot = component.get('[data-toolbar-item="shape"]');
-    const slotIcon = component.findAllComponents(UiIcon).find((icon) => slot.element.contains(icon.element));
+    const slotIcon = component.get('[data-toolbar-item="shape"] span');
 
-    expect(slotIcon?.props("meaning")).toBe(takeOne(variants, 1).meaning);
+    expect(slotIcon.element.classList.contains(UiIconMap[DEFAULT_UI_STYLE][takeOne(variants, 1).meaning])).toBe(true);
   });
 
   test("a toolbar folds what does not fit into one menu", async () => {
@@ -129,13 +127,16 @@ describe("editorToolbar", () => {
       takeOne(tools, 0).title,
       takeOne(tools, 3).title,
     ]);
-    expect(component.findAllComponents(UiOverflowMenu)).toHaveLength(1);
-    expect(
-      component
-        .findComponent(UiOverflowMenu)
-        .props("items")
-        .map(({ title }) => title),
-    ).toStrictEqual([takeOne(tools, 1).title, takeOne(tools, 2).title]);
+
+    expect(component.findAll("[data-toolbar-overflow]")).toHaveLength(1);
+
+    await component.get("[data-toolbar-overflow]").trigger("keydown", { key: "ArrowDown" });
+    await flushPromises();
+
+    expect(component.findAll('[role^="menuitem"]').map((item) => item.text())).toStrictEqual([
+      takeOne(tools, 1).title,
+      takeOne(tools, 2).title,
+    ]);
   });
 
   test("an unavailable tool says why", async () => {

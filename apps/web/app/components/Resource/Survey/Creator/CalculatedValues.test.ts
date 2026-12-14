@@ -5,7 +5,6 @@ import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import CalculatedValues from "#src/components/Resource/Survey/Creator/CalculatedValues.vue";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import { getFieldByLabel } from "#src/components/Resource/Survey/Creator/getFieldByLabel.test";
-import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import { createSurveyTestDocument } from "#src/services/survey/createSurveyTestDocument.test";
 import { createSurveyTestPage } from "#src/services/survey/createSurveyTestPage.test";
 import { createSurveyTestQuestion } from "#src/services/survey/createSurveyTestQuestion.test";
@@ -93,7 +92,7 @@ describe("resourceSurveyCreatorCalculatedValues", () => {
 
     await component.get('[aria-label="Remove calculated value"]').trigger("click");
 
-    expect(component.findComponent(UiConfirmDialog).props("modelValue")).toBe(true);
+    expect(component.get<HTMLDialogElement>('[role="alertdialog"]').element.open).toBe(true);
 
     const cancelButton = getButtonByText(component, "Cancel");
     assert.exists(cancelButton);

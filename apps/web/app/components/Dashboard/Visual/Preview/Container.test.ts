@@ -5,7 +5,6 @@ import { MimeType } from "#shared/models/file/MimeType";
 import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualPreviewContainer from "#src/components/Dashboard/Visual/Preview/Container.vue";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
 import { failDatasetRead } from "#src/services/dashboard/failDatasetRead.test";
 import { openVisualMenu } from "#src/services/dashboard/openVisualMenu.test";
@@ -75,7 +74,7 @@ describe("dashboardVisualPreviewContainer", () => {
     await readAnswered;
     await flushPromises();
 
-    expect(wrapper.findComponent(UiErrorState).exists()).toBe(true);
+    expect(wrapper.get('[role="alert"]').text()).toBe("Something went wrong Try again");
 
     const items = await openVisualMenu(wrapper);
 

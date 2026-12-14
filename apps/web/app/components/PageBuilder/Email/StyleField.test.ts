@@ -3,7 +3,7 @@ import type { EmailStyleField } from "#src/models/pageBuilder/EmailStyleField";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderEmailStyleField from "#src/components/PageBuilder/Email/StyleField.vue";
-import UiSwitch from "#src/components/Ui/Switch.vue";
+import { flushPromises } from "@vue/test-utils";
 import { MjmlAttributeKind } from "mjml-blocks";
 import { describe, expect, test, vi } from "vitest";
 
@@ -28,7 +28,15 @@ describe("pageBuilderEmailStyleField", () => {
       props: { field: createField({ kind: MjmlAttributeKind.Enum, options: [ENUM_OPTION, ENUM_OTHER_OPTION] }) },
     });
 
-    expect(component.findComponent({ name: "UiSelect" }).props("items")).toStrictEqual([
+    // The select opens onto its options, which are read as the reader sees them: each by its name and its value
+    await component.get('[role="combobox"]').trigger("click");
+    await flushPromises();
+
+    expect(
+      component
+        .findAll('[role="option"]')
+        .map((option) => ({ title: option.text(), value: option.attributes("data-id") })),
+    ).toStrictEqual([
       { title: ENUM_OPTION, value: ENUM_OPTION },
       { title: ENUM_OTHER_OPTION, value: ENUM_OTHER_OPTION },
     ]);
@@ -57,7 +65,7 @@ describe("pageBuilderEmailStyleField", () => {
     });
     await component.get('[role="switch"]').trigger("click");
 
-    expect(component.findComponent(UiSwitch).props("modelValue")).toBe(false);
+    expect(component.get('[role="switch"]').attributes("aria-checked")).toBe("false");
     expect(onUpdate).toHaveBeenCalledExactlyOnceWith("true");
   });
 

@@ -3,7 +3,6 @@ import type { CreateDirectMessageParticipantsInput } from "#shared/models/db/roo
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageContentHeaderCreateDirectMessageParticipantDialog from "#src/components/Message/Content/Header/CreateDirectMessageParticipantDialog.vue";
-import MessageModelRoomDirectMessageFriendPicker from "#src/components/Message/Model/Room/DirectMessage/FriendPicker.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { createFriend } from "#src/services/message/user/createFriend.test";
 import { createUser } from "#src/services/message/user/createUser.test";
@@ -96,11 +95,15 @@ describe("messageContentHeaderCreateDirectMessageParticipantDialog", () => {
   test("a refused add keeps the dialog open on the friend picked", async () => {
     expect.hasAssertions();
 
-    const { component, onUpdateModelValue } = await submitRefusedAdd();
+    const { onUpdateModelValue } = await submitRefusedAdd();
 
     expect(onUpdateModelValue).not.toHaveBeenCalled();
-    expect(component.findComponent(MessageModelRoomDirectMessageFriendPicker).props("modelValue")).toStrictEqual([
-      friend.id,
-    ]);
+
+    // The picker is drawn in the dialog, which portals into the body outside the mounted host
+    // Each option's id ends in the friend it stands for
+    const selectedOptions = [...document.body.querySelectorAll<HTMLElement>('[role="option"][aria-selected="true"]')];
+    const selectedIds = Array.from(selectedOptions, ({ id }) => id.slice(-friend.id.length));
+
+    expect(selectedIds).toStrictEqual([friend.id]);
   });
 });

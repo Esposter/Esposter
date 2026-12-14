@@ -6,7 +6,6 @@ import type { Mock } from "vitest";
 
 import { MimeType } from "#shared/models/file/MimeType";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import ImageStudio from "#src/components/ImageStudio/Index.vue";
 import ImageStudioPage from "#src/pages/image-studio.vue";
 import {
   DEFAULT_GENERATION_STEP_COUNT,
@@ -412,7 +411,11 @@ describe("imageStudio", () => {
 
     const component = await mountWithPrompt();
 
-    expect(component.findComponent(ImageStudio).classes()).not.toContain("max-w-3xl");
+    // The studio's own box is the one the composer's form sits in, since the form is its direct child
+    const studio = component.get("form").element.parentElement;
+    assert.exists(studio);
+
+    expect(studio.classList.contains("max-w-3xl")).toBe(false);
   });
 
   test("the settings sit in a panel beside the image on a wide window", async () => {

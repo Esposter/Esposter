@@ -1,22 +1,25 @@
 // @vitest-environment nuxt
 import type { FrameGeometry } from "#src/models/pageBuilder/FrameGeometry";
+import type { DOMWrapper, VueWrapper } from "@vue/test-utils";
 import type { BlockNode } from "vue-block-editor-headless";
 
+import { DEFAULT_UI_STYLE } from "#configuration/constants";
 import { WebpageNodeType } from "#shared/models/pageBuilder/WebpageNodeType";
 import { TEST_ID, TEST_OTHER_ID, TEST_ROOT, TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderPalette from "#src/components/PageBuilder/Palette.vue";
-import UiPalette from "#src/components/Ui/Palette/Index.vue";
+import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { WEBPAGE_NODE_TYPE_TITLE_MAP } from "#src/services/pageBuilder/constants";
 import { TEST_SECTION_ID, TEST_TEXT_CONTENT } from "#src/services/pageBuilder/constants.test";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { webpageKind } from "#src/services/pageBuilder/webpageKind";
+import { UiIconMap } from "#src/services/ui/UiIconMap";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { takeOne } from "@esposter/shared";
 import { MjmlNodeType } from "mjml-blocks";
 import { v7 } from "uuid";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, assert, describe, expect, test, vi } from "vitest";
 import { SurveyNodeType } from "vue-survey-engine-headless";
 
 vi.mock(import("uuid"), async (importOriginal) => {
@@ -31,6 +34,21 @@ const createFrameGeometry = (): FrameGeometry => ({
   getNodeIdAt: () => undefined,
   scale: 1,
 });
+
+// The icon a drawn item carries, named by the meaning whose icon class it has in the default style
+const readIcon = (item: DOMWrapper<Element>) =>
+  Object.values(UiIconMeaning).find((meaning) =>
+    item.find('[aria-hidden="true"]').element.classList.contains(UiIconMap[DEFAULT_UI_STYLE][meaning]),
+  );
+
+// The palette's groups as a reader sees them: each header's title, then the icon and title of each item it holds
+const readGroups = (component: Pick<VueWrapper, "findAll">) =>
+  component.findAll("section").map((section) => {
+    const [header, ...items] = section.findAll("button");
+    assert(header);
+
+    return { items: items.map((item) => ({ icon: readIcon(item), title: item.text() })), title: header.text() };
+  });
 
 describe("pageBuilderPalette", () => {
   type StartPaletteDrag = (
@@ -77,9 +95,9 @@ describe("pageBuilderPalette", () => {
       props: { announce: vi.fn<(message: string) => void>(), getDocument: () => undefined, kind, resourceId: TEST_ID },
     });
 
-    expect(component.findComponent(UiPalette).props("groups")).toStrictEqual(
+    expect(readGroups(component)).toStrictEqual(
       kind.paletteCategories.map(({ category, types }) => ({
-        items: types.map((type) => ({ icon: kind.icons[type], kind: type, title: kind.titles[type] })),
+        items: types.map((type) => ({ icon: kind.icons[type], title: kind.titles[type] })),
         title: category,
       })),
     );
@@ -295,15 +313,9 @@ describe("pageBuilderPalette", () => {
       },
     });
 
-    expect(component.findComponent(UiPalette).props("groups")).toStrictEqual([
+    expect(readGroups(component)).toStrictEqual([
       {
-        items: [
-          {
-            icon: webpageKind.icons[WebpageNodeType.Column],
-            kind: WebpageNodeType.Column,
-            title: webpageKind.titles[WebpageNodeType.Column],
-          },
-        ],
+        items: [{ icon: webpageKind.icons[WebpageNodeType.Column], title: webpageKind.titles[WebpageNodeType.Column] }],
         title: takeOne(webpageKind.paletteCategories, 0).category,
       },
     ]);

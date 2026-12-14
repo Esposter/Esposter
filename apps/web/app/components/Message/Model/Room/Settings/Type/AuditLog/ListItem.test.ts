@@ -3,7 +3,6 @@ import type { ModerationLogInRoom } from "#shared/models/db/room/ModerationLogIn
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeAuditLogListItem from "#src/components/Message/Model/Room/Settings/Type/AuditLog/ListItem.vue";
-import UiItemContent from "#src/components/Ui/ItemContent.vue";
 import { UNKNOWN_USER_NAME } from "#src/services/message/constants";
 import { AdminActionType } from "@esposter/db-schema";
 import { v7 } from "uuid";
@@ -30,7 +29,7 @@ describe("messageModelRoomSettingsTypeAuditLogListItem", () => {
     };
     const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeAuditLogListItem, { props: { item } });
 
-    expect(component.findComponent(UiItemContent).props("title")).toBe(
+    expect(component.get('[role="listitem"]').text()).toBe(
       `${AdminActionType.Warn} — ${UNKNOWN_USER_NAME} acted on ${UNKNOWN_USER_NAME}`,
     );
   });

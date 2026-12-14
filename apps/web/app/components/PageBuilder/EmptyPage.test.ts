@@ -1,7 +1,6 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderEmptyPage from "#src/components/PageBuilder/EmptyPage.vue";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import { describe, expect, test } from "vitest";
 
 describe("pageBuilderEmptyPage", () => {
@@ -10,9 +9,10 @@ describe("pageBuilderEmptyPage", () => {
 
     const component = await mountSuspendedInHost(PageBuilderEmptyPage);
 
-    expect(component.getComponent(UiEmptyState).props("description")).toBe(
+    expect(component.findAll("p").map((paragraph) => paragraph.text())).toStrictEqual([
+      "This page is empty",
       "Add a block from the palette on the left to start.",
-    );
+    ]);
     expect(component.findAll("button")).toHaveLength(0);
 
     component.unmount();

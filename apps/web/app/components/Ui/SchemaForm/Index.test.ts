@@ -2,13 +2,9 @@
 import { createResourceLinkSchema } from "#shared/services/resource/link/createResourceLinkSchema";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import ResourceLinkSelect from "#src/components/Resource/Link/Select.vue";
 import { chooseOption } from "#src/components/Ui/driveFields.test";
 import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
-import UiSchemaFormText from "#src/components/Ui/SchemaForm/Text.vue";
-import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
-import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { ResourceLinkType, ResourceType } from "@esposter/db-schema";
@@ -44,11 +40,15 @@ describe("uiSchemaForm", () => {
       });
       await flushPromises();
 
-      expect(component.findAllComponents(UiSchemaFormText)).toHaveLength(1);
-      expect(component.findComponent(ResourceLinkSelect).props("resources")).toStrictEqual({
-        items: [{ meaning: UiIconMeaning.Survey, title: survey.name, value: survey.id }],
-        nextCursor: "",
-      });
+      expect(component.findAll("input")).toHaveLength(1);
+      expect(component.get('[role="combobox"]').text()).toBe(survey.name);
+
+      await component.get('[role="combobox"]').trigger("click");
+      await flushPromises();
+
+      expect(
+        component.findAll('[role="option"]').map((option) => [option.text(), option.attributes("data-id")]),
+      ).toStrictEqual([[survey.name, survey.id]]);
     });
 
     test("draws a string as the library's text field named by its title, and writes what is typed", async () => {
@@ -86,8 +86,10 @@ describe("uiSchemaForm", () => {
       expect.hasAssertions();
 
       const unionValidationSchema = z.discriminatedUnion("type", [
-        z.object({ name: z.string().min(1), type: z.literal("Text").readonly() }),
-        z.object({ name: z.string().min(1), step: z.number(), type: z.literal("Count").readonly() }),
+        z.object({ name: z.string().min(1), type: z.literal("Text").readonly() }).meta({ title: "Text" }),
+        z
+          .object({ name: z.string().min(1), step: z.number(), type: z.literal("Count").readonly() })
+          .meta({ title: "Count" }),
       ]);
       const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
       const component = await mountSuspendedInHost(UiSchemaForm, {
@@ -101,19 +103,16 @@ describe("uiSchemaForm", () => {
         },
       });
       await flushPromises();
-      // The select is generic, so its props read as `never`; the model it holds is a string here
-      const getSelectModelValue = () =>
-        (component.findComponent(UiSelect).props() as { modelValue?: string }).modelValue;
 
-      expect(getSelectModelValue()).toBe("1");
-      expect(component.findAllComponents(UiSchemaFormText)).toHaveLength(2);
+      expect(component.get('[role="combobox"]').text()).toBe("Count");
+      expect(component.findAll("input")).toHaveLength(2);
 
       await chooseOption(component, "0");
       await flushPromises();
 
       expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ id: "id", name: "", type: "Text" }]);
-      expect(getSelectModelValue()).toBe("0");
-      expect(component.findAllComponents(UiSchemaFormText)).toHaveLength(1);
+      expect(component.get('[role="combobox"]').text()).toBe("Text");
+      expect(component.findAll("input")).toHaveLength(1);
     });
 
     test("draws the options a schema names as plain titles, with no mark the schema never gave them", async () => {
@@ -124,9 +123,14 @@ describe("uiSchemaForm", () => {
       });
       await flushPromises();
 
-      expect((component.findComponent(UiSelect).props() as { items: unknown }).items).toStrictEqual([
-        { title: "Standard", value: "standard" },
-        { title: "Detailed", value: "detailed" },
+      await component.get('[role="combobox"]').trigger("click");
+      await flushPromises();
+
+      expect(
+        component.findAll('[role="option"]').map((option) => [option.text(), option.attributes("data-id")]),
+      ).toStrictEqual([
+        ["Standard", "standard"],
+        ["Detailed", "detailed"],
       ]);
     });
 

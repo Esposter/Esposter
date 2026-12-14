@@ -4,9 +4,6 @@ import type { ResourceTagCount } from "#shared/models/resource/ResourceTagCount"
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { createFailOnceThenReturn } from "#src/components/Resource/createFailOnceThenReturn.test";
 import ResourceTagList from "#src/components/Resource/TagList.vue";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
-import UiItemContent from "#src/components/Ui/ItemContent.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
@@ -25,7 +22,7 @@ describe("resourceTagList", () => {
     const component = await mountSuspendedInHost(ResourceTagList);
 
     expect(component.find(".skeleton").exists()).toBe(true);
-    expect(component.findComponent(UiItemContent).exists()).toBe(false);
+    expect(component.find('[aria-label="Tags"]').exists()).toBe(false);
 
     releaseRead();
     await flushPromises();
@@ -41,13 +38,13 @@ describe("resourceTagList", () => {
     const component = await mountSuspendedInHost(ResourceTagList);
     await flushPromises();
 
-    expect(component.findComponent(UiErrorState).exists()).toBe(true);
+    expect(component.find('[role="alert"]').exists()).toBe(true);
 
     await component.get("button").trigger("click");
     await flushPromises();
 
     expect(readResourceTagCounts).toHaveBeenCalledTimes(2);
-    expect(component.findAllComponents(UiItemContent).map((item) => item.props("title"))).toStrictEqual([name]);
+    expect(component.findAll("nav a").map((link) => link.text())).toStrictEqual([`${name} ${count}`]);
   });
 
   test("a read that returned no tags says so", async () => {
@@ -57,17 +54,21 @@ describe("resourceTagList", () => {
     const component = await mountSuspendedInHost(ResourceTagList);
     await flushPromises();
 
-    expect(component.findComponent(UiEmptyState).props("title")).toBe("No tags yet");
+    expect(component.findAll("p").map((paragraph) => paragraph.text())).toStrictEqual([
+      "No tags yet",
+      "Tag a resource from its Overview blade and it will show up here.",
+    ]);
   });
 
   test("the tags are listed by name", async () => {
     expect.hasAssertions();
 
     const name = "a";
-    trpcMsw.resource.readResourceTagCounts.query(() => [{ count: 1, name }]);
+    const count = 1;
+    trpcMsw.resource.readResourceTagCounts.query(() => [{ count, name }]);
     const component = await mountSuspendedInHost(ResourceTagList);
     await flushPromises();
 
-    expect(component.findAllComponents(UiItemContent).map((item) => item.props("title"))).toStrictEqual([name]);
+    expect(component.findAll("nav a").map((link) => link.text())).toStrictEqual([`${name} ${count}`]);
   });
 });

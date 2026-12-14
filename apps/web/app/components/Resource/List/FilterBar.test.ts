@@ -1,9 +1,6 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceListFilterBar from "#src/components/Resource/List/FilterBar.vue";
-import ResourceListStatusFilterPill from "#src/components/Resource/List/StatusFilterPill.vue";
-import ResourceListTagFilterPill from "#src/components/Resource/List/TagFilterPill.vue";
-import ResourceListUpdatedFilterPill from "#src/components/Resource/List/UpdatedFilterPill.vue";
 import { ResourceStatusFilter } from "#src/models/resource/list/ResourceStatusFilter";
 import { ResourceUpdatedFilter } from "#src/models/resource/list/ResourceUpdatedFilter";
 import { describe, expect, test, vi } from "vitest";
@@ -31,10 +28,7 @@ describe("resourceListFilterBar", () => {
 
     const onUpdateStatus = vi.fn<(status: "" | ResourceStatusFilter) => void>();
     const component = await mountFilterBar({ "onUpdate:status": onUpdateStatus });
-    await component
-      .findComponent(ResourceListStatusFilterPill)
-      .get('[aria-label="Remove the Status filter"]')
-      .trigger("click");
+    await component.get('[aria-label="Remove the Status filter"]').trigger("click");
     await nextTick();
 
     expect(onUpdateStatus.mock.calls).toStrictEqual([[""]]);
@@ -49,10 +43,7 @@ describe("resourceListFilterBar", () => {
       "onUpdate:tagName": onUpdateTagName,
       "onUpdate:tagValue": onUpdateTagValue,
     });
-    await component
-      .findComponent(ResourceListTagFilterPill)
-      .get('[aria-label="Remove the Tag filter"]')
-      .trigger("click");
+    await component.get('[aria-label="Remove the Tag filter"]').trigger("click");
     await nextTick();
 
     expect(onUpdateTagName.mock.calls).toStrictEqual([[""]]);
@@ -70,10 +61,7 @@ describe("resourceListFilterBar", () => {
       "onUpdate:updatedBefore": onUpdateUpdatedBefore,
       "onUpdate:updatedFilter": onUpdateUpdatedFilter,
     });
-    await component
-      .findComponent(ResourceListUpdatedFilterPill)
-      .get('[aria-label="Remove the Updated filter"]')
-      .trigger("click");
+    await component.get('[aria-label="Remove the Updated filter"]').trigger("click");
     await nextTick();
 
     expect(onUpdateUpdatedFilter.mock.calls).toStrictEqual([[""]]);

@@ -1,8 +1,6 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import ResourceSurveyCreatorCanvas from "#src/components/Resource/Survey/Creator/Canvas/Index.vue";
 import ResourceSurveyCreatorShell from "#src/components/Resource/Survey/Creator/Shell.vue";
-import ResourceSurveyRunner from "#src/components/Resource/Survey/Runner.vue";
 import { SurveyEditorRegion } from "#src/models/resource/survey/SurveyEditorRegion";
 import { SurveyEditorSelectionKind } from "#src/models/resource/survey/SurveyEditorSelectionKind";
 import { findSheet } from "#src/services/editor/findSheet.test";
@@ -10,6 +8,7 @@ import { SurveyEditorLayout } from "#src/services/resource/survey/SurveyEditorLa
 import { SurveyEditorRegionNameMap } from "#src/services/resource/survey/SurveyEditorRegionNameMap";
 import { SurveyEditorRegistry } from "#src/services/resource/survey/SurveyEditorRegistry";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
+import { takeOne } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { checkLayout } from "vue-editor-layout-headless";
@@ -78,8 +77,8 @@ describe("resourceSurveyCreatorShell", () => {
 
     loadSurvey();
     const component = await mountSuspendedInHost(ResourceSurveyCreatorShell);
-    // The canvas draws the page first, then its two questions
-    await component.getComponent(ResourceSurveyCreatorCanvas).findAll('[tabindex="0"]').at(2)?.trigger("click");
+    // The canvas draws each question as a child element, so the second one is the element at index 1
+    await takeOne(component.findAll('[data-survey-child="true"]'), 1).trigger("click");
 
     expect(component.get(`[data-pointer="${secondQuestionPointer}"]`).attributes("aria-current")).toBe("true");
 
@@ -126,7 +125,7 @@ describe("resourceSurveyCreatorShell", () => {
     isPreview.value = true;
     await nextTick();
 
-    expect(component.findComponent(ResourceSurveyRunner).exists()).toBe(true);
+    expect(component.findAll("button").filter((button) => button.text() === "Complete")).toHaveLength(1);
     expect(component.findAll(structureSelector)).toHaveLength(0);
     expect(component.findAll(inspectorSelector)).toHaveLength(0);
 
@@ -218,7 +217,7 @@ describe("resourceSurveyCreatorShell", () => {
     await flushPromises();
 
     expect(inspectorSheet?.element.open).toBe(true);
-    expect(component.findComponent(ResourceSurveyCreatorCanvas).exists()).toBe(true);
+    expect(component.findAll('[data-survey-child="true"]')).toHaveLength(2);
 
     component.unmount();
   });

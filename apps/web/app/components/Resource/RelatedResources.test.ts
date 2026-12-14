@@ -2,7 +2,6 @@
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { createFailOnceThenReturn } from "#src/components/Resource/createFailOnceThenReturn.test";
 import ResourceRelatedResources from "#src/components/Resource/RelatedResources.vue";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -39,9 +38,9 @@ describe("resourceRelatedResources", () => {
     const component = await mountRelatedResources();
     await flushPromises();
 
-    expect(component.findComponent(UiErrorState).exists()).toBe(true);
+    expect(component.get('[role="alert"] p[ui-heading]').text()).toBe("Something went wrong");
 
-    await component.findComponent(UiErrorState).get("button").trigger("click");
+    await component.get('[role="alert"] button').trigger("click");
     await flushPromises();
 
     expect(readResourceReferences).toHaveBeenCalledTimes(2);

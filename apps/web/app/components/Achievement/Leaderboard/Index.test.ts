@@ -2,9 +2,7 @@
 import type { PointsLeaderboard } from "#shared/models/achievement/PointsLeaderboard";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import AchievementLeaderboardCard from "#src/components/Achievement/Leaderboard/Card.vue";
 import AchievementLeaderboard from "#src/components/Achievement/Leaderboard/Index.vue";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { flushPromises } from "@vue/test-utils";
@@ -25,7 +23,7 @@ describe("achievementLeaderboard", () => {
     const component = await mountSuspendedInHost(AchievementLeaderboard);
 
     expect(component.find('[aria-busy="true"]').exists()).toBe(true);
-    expect(component.findComponent(AchievementLeaderboardCard).exists()).toBe(false);
+    expect(component.text()).toBe("");
 
     releaseRead();
     await flushPromises();
@@ -44,12 +42,14 @@ describe("achievementLeaderboard", () => {
     const component = await mountSuspendedInHost(AchievementLeaderboard);
     await flushPromises();
 
-    expect(component.findComponent(UiErrorState).exists()).toBe(true);
+    expect(component.get('[role="alert"]').text()).toBe("Something went wrong Try again");
 
     await component.get("button").trigger("click");
     await flushPromises();
 
     expect(readPointsLeaderboard).toHaveBeenCalledTimes(2);
-    expect(component.findComponent(AchievementLeaderboardCard).exists()).toBe(true);
+    expect(component.text()).toBe(
+      "Ranked by total unlocked achievement pointsNo ranked players yetUnlock an achievement to claim a spot on the leaderboard.",
+    );
   });
 });

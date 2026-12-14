@@ -40,7 +40,7 @@ describe("uiTree", () => {
       component.get<HTMLElement>('[data-item-id="a"]').element.focus();
 
       await expect(press("ArrowDown")).resolves.toBe("b");
-      expect(component.findComponent(UiTree).props("modelValue")).toBe("b");
+      expect(component.get('[data-item-id="b"]').attributes("aria-selected")).toBe("true");
 
       component.unmount();
     });
@@ -59,7 +59,7 @@ describe("uiTree", () => {
       });
       await component.get('[data-item-id="ba"] button').trigger("click");
 
-      expect(component.findComponent(UiTree).props("modelValue")).toBe("ba");
+      expect(component.get('[data-item-id="ba"]').attributes("aria-selected")).toBe("true");
 
       component.unmount();
     });

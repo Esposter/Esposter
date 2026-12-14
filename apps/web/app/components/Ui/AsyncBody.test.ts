@@ -1,8 +1,6 @@
 // @vitest-environment happy-dom
 import { mountInHost } from "#shared/test/mountInHost.test";
 import UiAsyncBody from "#src/components/Ui/AsyncBody.vue";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { UiStyles } from "#src/models/ui/UiStyle";
@@ -32,7 +30,7 @@ describe("uiAsyncBody", () => {
       const onRetry = vi.fn<() => void>();
       const component = mountInHost(UiAsyncBody, { props: { error: " ", onRetry }, slots });
 
-      expect(component.findComponent(UiErrorState).exists()).toBe(true);
+      expect(component.find('[role="alert"]').exists()).toBe(true);
 
       await component.get("button").trigger("click");
 
@@ -44,7 +42,7 @@ describe("uiAsyncBody", () => {
 
       const component = mountInHost(UiAsyncBody, { props: { error: " ", isPending: true }, slots });
 
-      expect(component.findComponent(UiErrorState).exists()).toBe(true);
+      expect(component.find('[role="alert"]').exists()).toBe(true);
     });
 
     test("an empty read draws the empty slot", () => {
@@ -63,7 +61,7 @@ describe("uiAsyncBody", () => {
         slots: { default: slots.default, loading: slots.loading },
       });
 
-      expect(component.findComponent(UiEmptyState).props("title")).toBe(emptyState.title);
+      expect(component.findAll("p").map((paragraph) => paragraph.text())).toStrictEqual([emptyState.title]);
     });
 
     test("a read that holds rows draws its content", () => {

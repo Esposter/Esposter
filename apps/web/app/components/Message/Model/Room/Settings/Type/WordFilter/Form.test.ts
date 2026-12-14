@@ -4,7 +4,6 @@ import type { VueWrapper } from "@vue/test-utils";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeWordFilterForm from "#src/components/Message/Model/Room/Settings/Type/WordFilter/Form.vue";
-import MessageModelRoomSettingsTypeWordFilterWordsInput from "#src/components/Message/Model/Room/Settings/Type/WordFilter/WordsInput.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { WordFilterAction } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";
@@ -108,8 +107,9 @@ describe("messageModelRoomSettingsTypeWordFilterForm", () => {
     answerSave(createFilter(["a", "b"]));
     await flushPromises();
 
-    expect(component.findComponent(MessageModelRoomSettingsTypeWordFilterWordsInput).props("modelValue")).toStrictEqual(
-      ["a", "b", "c"],
-    );
+    // Each listed word is a button that removes it, named by the word
+    expect(
+      component.findAll('[aria-label^="Remove "]').map((wordButton) => wordButton.attributes("aria-label")),
+    ).toStrictEqual(["Remove a", "Remove b", "Remove c"]);
   });
 });

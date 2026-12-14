@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 /* oxlint-disable selector-ban/no-restricted-syntax -- runtime: happy-dom measures no content height for a tile */
 import type { ResourceInResource } from "@esposter/db-schema";
-import type { DOMWrapper, VueWrapper } from "@vue/test-utils";
+import type { VueWrapper } from "@vue/test-utils";
 
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
@@ -9,11 +9,6 @@ import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardEditorContent from "#src/components/Dashboard/Editor/Content.vue";
-import DashboardGrid from "#src/components/Dashboard/Grid/Index.vue";
-import DashboardGridTile from "#src/components/Dashboard/Grid/Tile.vue";
-import DashboardVisualPreviewActionsMenu from "#src/components/Dashboard/Visual/Preview/ActionsMenu.vue";
-import DashboardVisualPreviewContainer from "#src/components/Dashboard/Visual/Preview/Container.vue";
-import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import {
   DASHBOARD_EDITOR_ROW_HEIGHT,
@@ -29,7 +24,7 @@ import { useVisualStore } from "#src/store/dashboard/visual";
 import { useCommandStore } from "#src/store/ui/command";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
-import { flushPromises } from "@vue/test-utils";
+import { DOMWrapper, flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -41,11 +36,44 @@ const dragTileTo = async (tile: Pick<DOMWrapper<Element>, "trigger">, point: { c
   await tile.trigger("pointerup", { ...point, pointerId });
 };
 
+// A visual's tile is named by its type, and a group's own menu is the one its tile holds outside its children's tiles:
+// A child's menu sits inside the group's tile too. The menu's trigger is the element that opens it, and its panel is
+// The one with the menu role, which the trigger names as its popup
+const getTileMenuTrigger = (wrapper: VueWrapper, tileLabel: string) => {
+  const tile = wrapper.get(`[aria-label="${tileLabel}"]`).element;
+  const trigger = [...tile.querySelectorAll('[aria-label="Visual actions"][aria-haspopup="menu"]')].find(
+    (element) => element.closest(".dashboard-grid-tile") === tile,
+  );
+  assert(trigger);
+  return new DOMWrapper(trigger);
+};
+
+// A menu's item picked on a visual's tile, opened from the keyboard the way the overflow menu's own test opens it
+const pickTileMenuItem = async (wrapper: VueWrapper, tileLabel: string, title: string) => {
+  const trigger = getTileMenuTrigger(wrapper, tileLabel);
+  await trigger.trigger("keydown", { key: "ArrowDown" });
+  await flushPromises();
+  // A toggle item is a menuitemcheckbox, so the prefix reaches every row the menu lists
+  await new DOMWrapper(trigger.element.parentElement ?? trigger.element)
+    .findAll('[role^="menuitem"]')
+    .find((item) => item.text() === title)
+    ?.trigger("click");
+  await flushPromises();
+};
+
+// The confirm is drawn into the body, so it is read and answered there, by the title and buttons it shows
+const getConfirmDialog = () => {
+  const dialog = document.querySelector('[role="alertdialog"]');
+  assert(dialog);
+  return new DOMWrapper(dialog);
+};
+const getConfirmTitles = () =>
+  [...document.querySelectorAll('[role="alertdialog"]')].map((dialog) => new DOMWrapper(dialog).get("hgroup").text());
+
 describe("dashboardEditorContent", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const gridWidth = 970;
-  const menuLabel = '[aria-label="Visual actions"]';
   const createResource = (contentVersion = 0) =>
     createResourceListItem({ contentVersion, id: resourceId, resourceType: ResourceType.Dashboard });
 
@@ -70,25 +98,10 @@ describe("dashboardEditorContent", () => {
     const dashboardStore = useDashboardStore();
     const { loadContent } = dashboardStore;
     await loadContent();
-    const wrapper = await mountSuspendedInHost(DashboardEditorContent);
+    // Attached to the body, where the confirm's dialog is drawn and where the tests read it
+    const wrapper = await mountSuspendedInHost(DashboardEditorContent, { attachTo: document.body });
     await flushPromises();
     return wrapper;
-  };
-
-  // A menu's item picked on a visual's tile, opened from the keyboard the way the overflow menu's own test opens it.
-  const pickTileMenuItem = async (wrapper: VueWrapper, visualId: Visual["id"], title: string) => {
-    const menu = wrapper
-      .findAllComponents(DashboardVisualPreviewActionsMenu)
-      .find((item) => item.props("visual").id === visualId);
-    assert(menu);
-    await menu.get(menuLabel).trigger("keydown", { key: "ArrowDown" });
-    await flushPromises();
-    // A toggle item is a menuitemcheckbox, so the prefix reaches every row the menu lists
-    await menu
-      .findAll('[role^="menuitem"]')
-      .find((item) => item.text() === title)
-      ?.trigger("click");
-    await flushPromises();
   };
 
   // A Delete picked on any tile's menu opens the one confirm the editor mounts, and nothing else on the grid mounts one
@@ -97,11 +110,9 @@ describe("dashboardEditorContent", () => {
 
     const tableVisual = new Visual({ type: VisualType.Table });
     const wrapper = await mountEditor([new Visual({ type: VisualType.Card }), tableVisual]);
-    await pickTileMenuItem(wrapper, tableVisual.id, "Delete visual");
+    await pickTileMenuItem(wrapper, "Table visual", "Delete visual");
 
-    expect(wrapper.findAllComponents(UiConfirmDialog).map((dialog) => dialog.props("title"))).toStrictEqual([
-      "Delete Table visual",
-    ]);
+    expect(getConfirmTitles()).toStrictEqual(["Delete Table visual"]);
   });
 
   test("confirming deletes the visual whose tile asked, and no other", async () => {
@@ -110,8 +121,11 @@ describe("dashboardEditorContent", () => {
     const cardVisual = new Visual({ type: VisualType.Card });
     const tableVisual = new Visual({ type: VisualType.Table, x: 4 });
     const wrapper = await mountEditor([cardVisual, tableVisual]);
-    await pickTileMenuItem(wrapper, tableVisual.id, "Delete visual");
-    await wrapper.getComponent(UiConfirmDialog).props("confirm")();
+    await pickTileMenuItem(wrapper, "Table visual", "Delete visual");
+    await getConfirmDialog()
+      .findAll("button")
+      .find((button) => button.text() === "Delete")
+      ?.trigger("click");
     await flushPromises();
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
@@ -126,7 +140,7 @@ describe("dashboardEditorContent", () => {
     const cardVisual = new Visual({ type: VisualType.Card });
     const tableVisual = new Visual({ type: VisualType.Table, x: 4 });
     const wrapper = await mountEditor([cardVisual, tableVisual]);
-    await pickTileMenuItem(wrapper, tableVisual.id, "Edit visual");
+    await pickTileMenuItem(wrapper, "Table visual", "Edit visual");
     const visualStore = useVisualStore();
     const { editedItem, selectedVisualId } = storeToRefs(visualStore);
 
@@ -141,14 +155,14 @@ describe("dashboardEditorContent", () => {
 
     const cardVisual = new Visual({ type: VisualType.Card });
     const wrapper = await mountEditor([cardVisual]);
-    await pickTileMenuItem(wrapper, cardVisual.id, "Delete visual");
+    await pickTileMenuItem(wrapper, "Card visual", "Delete visual");
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
 
-    expect({
-      isOpen: wrapper.getComponent(UiConfirmDialog).props("modelValue"),
-      visuals: visuals.value.map(({ id }) => id),
-    }).toStrictEqual({ isOpen: true, visuals: [cardVisual.id] });
+    expect({ titles: getConfirmTitles(), visuals: visuals.value.map(({ id }) => id) }).toStrictEqual({
+      titles: ["Delete Card visual"],
+      visuals: [cardVisual.id],
+    });
   });
 
   // A press with no move is the grid's release with nothing to commit, and the click that follows opens the visual
@@ -161,15 +175,19 @@ describe("dashboardEditorContent", () => {
     const tile = wrapper.get(".dashboard-grid-tile");
     await tile.trigger("pointerdown", pointer);
     await tile.trigger("pointerup", pointer);
-    const preview = takeOne(wrapper.findAllComponents(DashboardVisualPreviewContainer));
+    const preview = wrapper.get(".visual-preview");
     await preview.trigger("mousedown");
     await preview.trigger("click");
     const visualStore = useVisualStore();
-    const { editedItem } = storeToRefs(visualStore);
+    const { editedItem, visuals } = storeToRefs(visualStore);
 
-    expect({ commits: wrapper.findComponent(DashboardGrid).emitted("commit"), id: editedItem.value?.id }).toStrictEqual(
-      { commits: undefined, id: cardVisual.id },
-    );
+    expect({
+      geometry: visuals.value.map(({ h, w, x, y }) => ({ h, w, x, y })),
+      id: editedItem.value?.id,
+    }).toStrictEqual({
+      geometry: [{ h: cardVisual.h, w: cardVisual.w, x: cardVisual.x, y: cardVisual.y }],
+      id: cardVisual.id,
+    });
   });
 
   // A press on a visual selects it, and the canvas does not clear that selection on the same click
@@ -181,7 +199,7 @@ describe("dashboardEditorContent", () => {
     const visualStore = useVisualStore();
     const { selectedVisualId } = storeToRefs(visualStore);
     const selectedVisualIdBeforePress = selectedVisualId.value;
-    const preview = takeOne(wrapper.findAllComponents(DashboardVisualPreviewContainer));
+    const preview = wrapper.get(".visual-preview");
     await preview.trigger("mousedown");
     await preview.trigger("click");
 
@@ -201,12 +219,18 @@ describe("dashboardEditorContent", () => {
     >(() => createResource(1));
     trpcMsw.dashboard.saveResourceContent.mutation(saveResourceContent);
     const table = new Visual({ h: 5, type: VisualType.Table });
+    // A tile measures its content through the observer the browser gives it. A DOM without layout reports no box, so
+    // The grid's stub reports its width and returns its spy, and the tile's callback is read from the calls it took
+    const observe = stubGridWidth(gridWidth);
     const wrapper = await mountEditor([table]);
-    await pickTileMenuItem(wrapper, table.id, "Fit height to content");
+    await pickTileMenuItem(wrapper, "Table visual", "Fit height to content");
     // The tile reports the height its content draws, two rows of the editor's cells with the gap between them
-    takeOne(wrapper.findAllComponents(DashboardGridTile)).vm.$emit(
-      "measure",
-      DASHBOARD_EDITOR_ROW_HEIGHT * 2 + DASHBOARD_GRID_MARGIN,
+    const tile = wrapper.get('[aria-label="Table visual"]').element;
+    const observedCallback = observe.mock.calls.findLast(([, target]) => target === tile)?.[0];
+    assert(observedCallback);
+    observedCallback(
+      [{ contentRect: { height: DASHBOARD_EDITOR_ROW_HEIGHT * 2 + DASHBOARD_GRID_MARGIN } }] as ResizeObserverEntry[],
+      {} as ResizeObserver,
     );
     await flushPromises();
     const visualStore = useVisualStore();
@@ -266,8 +290,10 @@ describe("dashboardEditorContent", () => {
 
     // The group's corner menu follows the body that holds its child, as the template places it
     expect(
-      wrapper.findAllComponents(DashboardVisualPreviewActionsMenu).map((menu) => menu.props("visual").id),
-    ).toStrictEqual([cardVisual.id, group.id]);
+      wrapper
+        .findAll('[role="menu"][aria-label="Visual actions"]')
+        .map((menu) => menu.element.closest(".dashboard-grid-tile")?.getAttribute("aria-label")),
+    ).toStrictEqual(["Card visual", "Group visual"]);
   });
 
   // A group draws an editable grid of its own, and each grid takes the same keys, so the editor lists each one once
@@ -308,9 +334,9 @@ describe("dashboardEditorContent", () => {
       visuals: [new Visual({ type: VisualType.Card }), new Visual({ type: VisualType.Table, x: 4 })],
     });
     const wrapper = await mountEditor([group]);
-    await pickTileMenuItem(wrapper, group.id, "Delete visual");
+    await pickTileMenuItem(wrapper, "Group visual", "Delete visual");
 
-    expect(wrapper.getComponent(UiConfirmDialog).text()).toBe(
+    expect(getConfirmDialog().text()).toBe(
       "Delete Group visualCloseDelete this group from the dashboard, and 2 visuals inside?CancelDelete",
     );
   });

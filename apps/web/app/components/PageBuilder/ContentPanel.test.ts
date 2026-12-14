@@ -5,6 +5,7 @@ import type { WebpageDocument } from "#shared/models/pageBuilder/WebpageDocument
 import type { ResourceFile } from "#shared/models/resource/ResourceFile";
 import type { EmailDocument } from "#src/models/pageBuilder/EmailDocument";
 import type { ResourcePublicationInResource } from "@esposter/db-schema";
+import type { VueWrapper } from "@vue/test-utils";
 import type { MjmlColumnNode } from "mjml-blocks";
 
 import { ButtonTarget } from "#shared/models/pageBuilder/ButtonTarget";
@@ -26,15 +27,8 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { mountInHost } from "#shared/test/mountInHost.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderContentPanel from "#src/components/PageBuilder/ContentPanel.vue";
-import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
-import PageBuilderMediaField from "#src/components/PageBuilder/MediaField.vue";
-import ResourceLinkSelect from "#src/components/Resource/Link/Select.vue";
+import { getFieldInput } from "#src/components/PageBuilder/StylePanel/getFieldInput.test";
 import { chooseFile, chooseOption, setFieldValue } from "#src/components/Ui/driveFields.test";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
-import UiFileField from "#src/components/Ui/FileField.vue";
-import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
-import UiSelect from "#src/components/Ui/Select/Index.vue";
-import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { TEST_EMAIL, TEST_NESTED_TEXT_ID } from "#src/services/pageBuilder/constants.test";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { renderCanvasVNodes } from "#src/services/pageBuilder/renderCanvasVNodes";
@@ -122,6 +116,14 @@ const mountMediaPanel = async (resourceId: string, node: ImageNode | VideoNode) 
   await flushPromises();
   return component;
 };
+// The select is opened as a person opens it, and the options it offers are read off the list it opens
+const openSelectAndReadOptions = async (component: VueWrapper) => {
+  await component.get('[role="combobox"]').trigger("click");
+  await flushPromises();
+  return component
+    .findAll('[role="option"]')
+    .map((option) => ({ title: option.text(), value: option.attributes("data-id") }));
+};
 const getMediaSource = (resourceId: string) => {
   const pageBuilderDocumentStore = usePageBuilderDocumentStore();
   const { getDocument } = pageBuilderDocumentStore;
@@ -203,7 +205,7 @@ describe("pageBuilderContentPanel", () => {
     setSelectedNodeId(resourceId, TEST_ID);
     const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: emailKind, resourceId } });
 
-    expect(component.findComponent({ name: "UiSchemaForm" }).props("modelValue")).toStrictEqual({ content: "a" });
+    expect(getFieldInput(component, "Content").element.value).toBe("a");
 
     await setFieldValue(component, "Content", "b");
 
@@ -224,11 +226,11 @@ describe("pageBuilderContentPanel", () => {
     setSelectedNodeId(resourceId, TEST_NESTED_TEXT_ID);
     const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: emailKind, resourceId } });
 
-    expect(component.findComponent(UiSchemaForm).exists()).toBe(false);
-    expect(component.getComponent(UiEmptyState).props("title")).toBe("No content settings");
-    expect(component.getComponent(UiEmptyState).props("description")).toBe(
+    expect(component.find("input").exists()).toBe(false);
+    expect(component.findAll("p").map((paragraph) => paragraph.text())).toStrictEqual([
+      "No content settings",
       "Edit this block on the canvas, or change how it looks in the Style tab.",
-    );
+    ]);
 
     component.unmount();
   });
@@ -280,12 +282,12 @@ describe("pageBuilderContentPanel", () => {
     const { component, pageBuilderDocumentStore, published, resourceId } = await mountInvitePicker(webpageKind);
     const { getDocument } = pageBuilderDocumentStore;
 
-    expect(component.getComponent(ResourceLinkSelect).props("resources")).toStrictEqual({
-      items: [{ meaning: UiIconMeaning.Survey, title: published.name, value: published.id }],
-      nextCursor: "",
-    });
+    await expect(openSelectAndReadOptions(component)).resolves.toStrictEqual([
+      { title: published.name, value: published.id },
+    ]);
 
-    await chooseOption(component.getComponent(ResourceLinkSelect), published.id);
+    await component.get(`[role="option"][data-id="${published.id}"]`).trigger("click");
+    await flushPromises();
 
     expect(getDocument(resourceId)?.content).toStrictEqual(createSurveyInviteDocument(published.id).content);
 
@@ -298,12 +300,12 @@ describe("pageBuilderContentPanel", () => {
     const { component, pageBuilderDocumentStore, published, resourceId } = await mountInvitePicker(emailKind);
     const { getEmailDocument } = pageBuilderDocumentStore;
 
-    expect(component.getComponent(ResourceLinkSelect).props("resources")).toStrictEqual({
-      items: [{ meaning: UiIconMeaning.Survey, title: published.name, value: published.id }],
-      nextCursor: "",
-    });
+    await expect(openSelectAndReadOptions(component)).resolves.toStrictEqual([
+      { title: published.name, value: published.id },
+    ]);
 
-    await chooseOption(component.getComponent(ResourceLinkSelect), published.id);
+    await component.get(`[role="option"][data-id="${published.id}"]`).trigger("click");
+    await flushPromises();
 
     expect(getEmailDocument(resourceId)?.content).toStrictEqual(createEmailSurveyInviteDocument(published.id).content);
 
@@ -330,7 +332,7 @@ describe("pageBuilderContentPanel", () => {
     expect(component.findAll('[role="alert"]').map((alert) => alert.text())).toStrictEqual([
       getUnpublishedResourceMessage(survey.name),
     ]);
-    expect(component.getComponent(ResourceLinkSelect).props("resources")).toStrictEqual(createEmptyPage());
+    await expect(openSelectAndReadOptions(component)).resolves.toStrictEqual([]);
     expect(getDocument(resourceId)?.content).toStrictEqual(document.content);
 
     component.unmount();
@@ -352,7 +354,7 @@ describe("pageBuilderContentPanel", () => {
     await flushPromises();
 
     expect(component.get('[role="status"]').text()).toBe("A survey must be published before it can be chosen");
-    expect(component.findComponent({ name: "UiSelect" }).props("items")).toStrictEqual([]);
+    await expect(openSelectAndReadOptions(component)).resolves.toStrictEqual([]);
     expect(getDocument(resourceId)?.content).toStrictEqual(document.content);
 
     component.unmount();
@@ -370,7 +372,7 @@ describe("pageBuilderContentPanel", () => {
     setSelectedNodeId(resourceId, TEST_ID);
     const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
 
-    await chooseOption(component.getComponent(UiSelect), ButtonTarget.NewTab);
+    await chooseOption(component, ButtonTarget.NewTab);
 
     expect(getDocument(resourceId)?.content).toStrictEqual([
       {
@@ -417,7 +419,7 @@ describe("pageBuilderContentPanel", () => {
     uploadFileMock.mockResolvedValueOnce(TEST_UPLOADED_URL);
     const component = await mountMediaPanel(resourceId, createTestImageNode(PLACEHOLDER_MEDIA_URL, TEST_OTHER_ID));
     const file = createFile("image/png");
-    await chooseFile(component.getComponent(UiFileField), file);
+    await chooseFile(component, file);
     await flushPromises();
 
     expect(uploadFileMock).toHaveBeenCalledExactlyOnceWith(file);
@@ -430,7 +432,7 @@ describe("pageBuilderContentPanel", () => {
     const resourceId = v7();
     uploadFileMock.mockRejectedValueOnce(new Error(" "));
     const component = await mountMediaPanel(resourceId, createTestImageNode(TEST_URL, TEST_OTHER_ID));
-    await chooseFile(component.getComponent(UiFileField), createFile("image/png"));
+    await chooseFile(component, createFile("image/png"));
     await flushPromises();
 
     const alertStore = useAlertStore();
@@ -445,7 +447,7 @@ describe("pageBuilderContentPanel", () => {
 
     const resourceId = v7();
     const component = await mountMediaPanel(resourceId, createTestImageNode(TEST_URL, TEST_OTHER_ID));
-    await chooseFile(component.getComponent(UiFileField), createFile("text/plain"));
+    await chooseFile(component, createFile("text/plain"));
     await flushPromises();
 
     expect(uploadFileMock).not.toHaveBeenCalled();
@@ -458,7 +460,7 @@ describe("pageBuilderContentPanel", () => {
     const resourceId = v7();
     uploadFileMock.mockResolvedValueOnce(TEST_UPLOADED_URL);
     const component = await mountMediaPanel(resourceId, createVideoNode(PLACEHOLDER_MEDIA_URL));
-    await chooseFile(component.getComponent(UiFileField), createFile("video/mp4"));
+    await chooseFile(component, createFile("video/mp4"));
     await flushPromises();
 
     expect(getMediaSource(resourceId)).toBe(TEST_UPLOADED_URL);
@@ -469,7 +471,7 @@ describe("pageBuilderContentPanel", () => {
 
     const resourceId = v7();
     const component = await mountMediaPanel(resourceId, createVideoNode(TEST_URL));
-    await chooseFile(component.getComponent(UiFileField), createFile("video/mp4", MAX_FILE_REQUEST_SIZE + 1));
+    await chooseFile(component, createFile("video/mp4", MAX_FILE_REQUEST_SIZE + 1));
     await flushPromises();
 
     expect(uploadFileMock).not.toHaveBeenCalled();
@@ -482,10 +484,10 @@ describe("pageBuilderContentPanel", () => {
     const resourceId = v7();
     trpcMsw.webpage.readResourceFiles.query(() => [IMAGE_FILE, VIDEO_FILE]);
     const component = await mountMediaPanel(resourceId, createTestImageNode(PLACEHOLDER_MEDIA_URL, TEST_OTHER_ID));
-    await chooseOption(component.getComponent(PageBuilderFilePicker), IMAGE_FILE.url);
+    await chooseOption(component, IMAGE_FILE.url);
     await flushPromises();
 
-    expect(component.findComponent(PageBuilderMediaField).exists()).toBe(true);
+    expect(component.find('input[type="file"]').exists()).toBe(true);
     expect(getMediaSource(resourceId)).toBe(IMAGE_FILE.url);
   });
 
@@ -495,7 +497,7 @@ describe("pageBuilderContentPanel", () => {
     const resourceId = v7();
     trpcMsw.webpage.readResourceFiles.query(() => [IMAGE_FILE, VIDEO_FILE]);
     const component = await mountMediaPanel(resourceId, createVideoNode(PLACEHOLDER_MEDIA_URL));
-    await chooseOption(component.getComponent(PageBuilderFilePicker), VIDEO_FILE.url);
+    await chooseOption(component, VIDEO_FILE.url);
     await flushPromises();
 
     expect(getMediaSource(resourceId)).toBe(VIDEO_FILE.url);

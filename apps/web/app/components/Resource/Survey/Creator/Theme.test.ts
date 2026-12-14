@@ -4,15 +4,13 @@ import type { VueWrapper } from "@vue/test-utils";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSurveyCreatorTheme from "#src/components/Resource/Survey/Creator/Theme.vue";
 import { chooseFile, chooseOption } from "#src/components/Ui/driveFields.test";
-import UiFileField from "#src/components/Ui/FileField.vue";
-import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { useSurveyFiles } from "#src/composables/survey/useSurveyFiles";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { EMPTY_FILE_MESSAGE } from "#src/services/file/constants";
 import { useAlertStore } from "#src/store/alert";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
-import { flushPromises } from "@vue/test-utils";
+import { DOMWrapper, flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test, vi } from "vitest";
 import { surveyDocumentSchema, SurveyProgressBarPlacement } from "vue-survey-engine-headless";
 
@@ -24,9 +22,12 @@ const { deleteFile, uploadFile } = vi.hoisted(() => ({
 vi.mock(import("#src/composables/resource/useUploadResourceFile"), () => ({ useUploadResourceFile: () => uploadFile }));
 vi.mock(import("#src/composables/resource/useDeleteResourceFile"), () => ({ useDeleteResourceFile: () => deleteFile }));
 
-// The file fields the Theme tab draws, each found by the label it is drawn with
-const findFileField = (component: VueWrapper, label: string) =>
-  component.findAllComponents(UiFileField).find((field) => field.props("label") === label);
+// A file field is its label span over the field's button, the picker's input beside them, all in one root element, so
+// The field is found by its label and the root is what a pick is made through
+const findFileField = (component: VueWrapper, label: string) => {
+  const labelElement = component.findAll("span").find((element) => element.text() === label);
+  return labelElement && new DOMWrapper(labelElement.element.parentElement);
+};
 
 describe("resourceSurveyCreatorTheme", () => {
   const accentColor = "#00ff00";
@@ -73,7 +74,7 @@ describe("resourceSurveyCreatorTheme", () => {
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
-      await chooseOption(component.getComponent(UiSelect), SurveyProgressBarPlacement.Bottom);
+      await chooseOption(component, SurveyProgressBarPlacement.Bottom);
 
       expect(surveyDocument.value.root.props.showProgressBar).toBe(SurveyProgressBarPlacement.Bottom);
     });
@@ -131,7 +132,9 @@ describe("resourceSurveyCreatorTheme", () => {
       uploadFile.mockResolvedValue(url);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
-      await chooseFile(component.getComponent(UiFileField), new File(["a"], "a", { type: "image/png" }));
+      const logoField = findFileField(component, "Logo");
+      assert.exists(logoField);
+      await chooseFile(logoField, new File(["a"], "a", { type: "image/png" }));
       await component
         .findAll("button")
         .find((button) => button.text() === "Remove logo")

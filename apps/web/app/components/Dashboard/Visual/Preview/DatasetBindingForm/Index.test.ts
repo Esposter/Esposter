@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { VisualDatasetBinding } from "#shared/models/dashboard/data/VisualDatasetBinding";
 import type { DatasetReference } from "#shared/models/dataset/DatasetReference";
+import type { VueWrapper } from "@vue/test-utils";
 
 import { DatasetAggregationType } from "#shared/models/dataset/DatasetAggregationType";
 import { DatasetOrderDirection } from "#shared/models/dataset/DatasetOrderDirection";
@@ -9,14 +10,19 @@ import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualPreviewDatasetBindingForm from "#src/components/Dashboard/Visual/Preview/DatasetBindingForm/Index.vue";
-import DatasetReferencePicker from "#src/components/Dataset/ReferencePicker.vue";
 import { chooseOption } from "#src/components/Ui/driveFields.test";
-import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { flushPromises } from "@vue/test-utils";
+import { DOMWrapper, flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";
+
+// A select is found by the label it carries, and the column it sits in holds that select's options and nothing else
+const getSelectScope = (wrapper: VueWrapper, label: string) => {
+  const column = wrapper.get(`[role="combobox"][aria-label="${label}"]`).element.parentElement;
+  assert(column);
+  return new DOMWrapper(column);
+};
 
 describe("dashboardVisualPreviewDatasetBindingForm", () => {
   const { trpcMsw } = setupMswTrpc();
@@ -59,13 +65,10 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
       attrs: { "onUpdate:modelValue": onUpdateModelValue },
       props: { modelValue: undefined },
     });
-    const [typeSelect, sourceSelect] = wrapper.getComponent(DatasetReferencePicker).findAllComponents(UiSelect);
-    assert.exists(typeSelect);
-    assert.exists(sourceSelect);
-    await chooseOption(typeSelect, DatasetProviderType.Sheet);
-    await chooseOption(sourceSelect, firstReference.id);
+    await chooseOption(getSelectScope(wrapper, "Data source"), DatasetProviderType.Sheet);
+    await chooseOption(getSelectScope(wrapper, "Source"), firstReference.id);
     await firstReadReached;
-    await chooseOption(sourceSelect, secondReference.id);
+    await chooseOption(getSelectScope(wrapper, "Source"), secondReference.id);
     await flushPromises();
     releaseRead();
     await flushPromises();
@@ -95,13 +98,10 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
     const wrapper = await mountSuspendedInHost(DashboardVisualPreviewDatasetBindingForm, {
       props: { modelValue: undefined },
     });
-    const [typeSelect, sourceSelect] = wrapper.getComponent(DatasetReferencePicker).findAllComponents(UiSelect);
-    assert.exists(typeSelect);
-    assert.exists(sourceSelect);
-    await chooseOption(typeSelect, DatasetProviderType.Sheet);
-    await chooseOption(sourceSelect, firstReference.id);
+    await chooseOption(getSelectScope(wrapper, "Data source"), DatasetProviderType.Sheet);
+    await chooseOption(getSelectScope(wrapper, "Source"), firstReference.id);
     await firstReadReached;
-    await chooseOption(sourceSelect, secondReference.id);
+    await chooseOption(getSelectScope(wrapper, "Source"), secondReference.id);
     await flushPromises();
 
     const [, firstReadInit] =
@@ -143,16 +143,8 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
       props: { modelValue: binding },
     });
     await flushPromises();
-    const orderBy = wrapper
-      .findAllComponents({ name: "UiSelect" })
-      .find((select) => select.props("label") === "Order by");
-    assert.exists(orderBy);
-    await chooseOption(orderBy, "1");
-    const direction = wrapper
-      .findAllComponents({ name: "UiSelect" })
-      .find((select) => select.props("label") === "Direction");
-    assert.exists(direction);
-    await chooseOption(direction, DatasetOrderDirection.Descending);
+    await chooseOption(getSelectScope(wrapper, "Order by"), "1");
+    await chooseOption(getSelectScope(wrapper, "Direction"), DatasetOrderDirection.Descending);
 
     expect(binding.query.order).toStrictEqual({ direction: DatasetOrderDirection.Descending, seriesIndex: 1 });
   });

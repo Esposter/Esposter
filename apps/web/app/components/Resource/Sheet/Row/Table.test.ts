@@ -12,7 +12,6 @@ import { createDataSource } from "#shared/models/resource/sheet/datasource/creat
 import { createRow } from "#shared/models/resource/sheet/datasource/createRow.test";
 import { USD_CURRENCY_FORMATTER } from "#shared/services/intl/constants";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import ResourceSheetRowColumnFilterInput from "#src/components/Resource/Sheet/Row/ColumnFilterInput/Index.vue";
 import ResourceSheetRowTable from "#src/components/Resource/Sheet/Row/Table.vue";
 import { createBooleanColumn } from "#src/composables/resource/sheet/commands/createBooleanColumn.test";
 import { setupWithDataSource } from "#src/composables/resource/sheet/commands/setupWithDataSource.test";
@@ -38,6 +37,12 @@ describe("resourceSheetRowTable", () => {
   const firstDataColumnIndex = 4;
   const getCellTexts = (columnIndex = firstDataColumnIndex) =>
     wrapper.findAll(`tbody tr td:nth-child(${columnIndex})`).map((cell) => cell.text());
+  // The fields a column's filter draws are labelled by the column they filter, and a computed column draws none
+  const getFilterLabels = () =>
+    wrapper
+      .findAll("label")
+      .map((label) => label.text())
+      .filter((text) => /^(?:Filter|Minimum of|Maximum of) /u.test(text));
 
   afterEach(() => {
     // The sheet stores belong to the nuxt app, not to a test, so a search, sort or filter left behind would
@@ -103,7 +108,7 @@ describe("resourceSheetRowTable", () => {
     const computedColumn = createComputedColumn("a", sourceColumn.id);
     await mountWithDataSource(createDataSource([sourceColumn, computedColumn], [createRow({ [name]: 0 })]));
 
-    expect(wrapper.findAllComponents(ResourceSheetRowColumnFilterInput)).toHaveLength(1);
+    expect(getFilterLabels()).toStrictEqual(["Minimum of name", "Maximum of name"]);
   });
 
   // What a reader sees is the formatted text, so that is what the search box has to match — matching the

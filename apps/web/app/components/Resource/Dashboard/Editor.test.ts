@@ -6,15 +6,7 @@ import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import DashboardEditorGroupForm from "#src/components/Dashboard/Editor/GroupForm.vue";
-import DashboardEditorPalette from "#src/components/Dashboard/Editor/Palette.vue";
-import DashboardEditorSettings from "#src/components/Dashboard/Editor/Settings.vue";
-import DashboardEditorVisualForm from "#src/components/Dashboard/Editor/VisualForm.vue";
-import DashboardVisualPreviewContainer from "#src/components/Dashboard/Visual/Preview/Container.vue";
 import ResourceDashboardEditor from "#src/components/Resource/Dashboard/Editor.vue";
-import { chooseOption } from "#src/components/Ui/driveFields.test";
-import UiRadioGroup from "#src/components/Ui/RadioGroup.vue";
-import UiTextField from "#src/components/Ui/TextField.vue";
 import { DashboardSelectionKind } from "#src/models/dashboard/DashboardSelectionKind";
 import { useSession } from "#src/services/auth/authClient.test";
 import { DashboardEditorRegistry } from "#src/services/dashboard/editor/DashboardEditorRegistry";
@@ -48,16 +40,18 @@ vi.mock(import("#src/composables/ui/useUiDisplay"), async (importOriginal) => {
   };
 });
 
-// A press on a visual's tile, which the tile's container takes as a click: the press selects the visual it draws
-const pressVisual = async (wrapper: VueWrapper, visualId: Visual["id"]) => {
-  const preview = wrapper
-    .findAllComponents(DashboardVisualPreviewContainer)
-    .find((container) => container.props("visual").id === visualId);
-  assert(preview);
+// A press on a visual's tile, which the tile's container takes as a click: the press selects the visual it draws. The
+// Tile is named by its visual's type, and the container it draws is the first one inside it
+const pressVisual = async (wrapper: VueWrapper, label: string) => {
+  const preview = wrapper.get(`[aria-label="${label}"] .visual-preview`);
   await preview.trigger("mousedown");
   await preview.trigger("click");
   await flushPromises();
 };
+
+// The select a reader sees under the label it is named by
+const findSelect = (wrapper: VueWrapper, label: string) =>
+  wrapper.findAll('[role="combobox"]').find((select) => select.attributes("aria-label") === label);
 
 describe("resourceDashboardEditor", () => {
   const { trpcMsw } = setupMswTrpc();
@@ -134,13 +128,13 @@ describe("resourceDashboardEditor", () => {
     expect.hasAssertions();
 
     const wrapper = await mountEditor([barVisual]);
-    await pressVisual(wrapper, barVisual.id);
+    await pressVisual(wrapper, "Bar visual");
 
     expect({
-      form: wrapper.findComponent(DashboardEditorVisualForm).exists(),
+      form: findSelect(wrapper, "Visual type") !== undefined,
       grid: wrapper.find(".dashboard-grid").exists(),
-      settings: wrapper.findComponent(DashboardEditorSettings).exists(),
-    }).toStrictEqual({ form: true, grid: true, settings: false });
+      radioGroups: wrapper.findAll('[role="radiogroup"]').map((group) => group.attributes("aria-label")),
+    }).toStrictEqual({ form: true, grid: true, radioGroups: [] });
   });
 
   // The form's change is written onto the visual while the canvas is in view, so the tile it draws redraws as the type
@@ -149,12 +143,13 @@ describe("resourceDashboardEditor", () => {
     expect.hasAssertions();
 
     const wrapper = await mountEditor([barVisual]);
-    await pressVisual(wrapper, barVisual.id);
-    const typeSelect = wrapper
-      .findAllComponents({ name: "UiSelect" })
-      .find((select) => select.props("label") === "Visual type");
+    await pressVisual(wrapper, "Bar visual");
+    const typeSelect = findSelect(wrapper, "Visual type");
     assert(typeSelect);
-    await chooseOption(typeSelect, VisualType.Line);
+    await typeSelect.trigger("click");
+    await flushPromises();
+    await wrapper.get(`[role="option"][data-id="${VisualType.Line}"]`).trigger("click");
+    await flushPromises();
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
 
@@ -167,13 +162,9 @@ describe("resourceDashboardEditor", () => {
 
     const groupVisual = new Visual({ type: VisualType.Group, visuals: [] });
     const wrapper = await mountEditor([groupVisual]);
-    await pressVisual(wrapper, groupVisual.id);
-    const groupForm = wrapper.findComponent(DashboardEditorGroupForm);
+    await pressVisual(wrapper, "Group visual");
 
-    expect({ form: groupForm.exists(), label: groupForm.findComponent(UiTextField).props("label") }).toStrictEqual({
-      form: true,
-      label: "Title",
-    });
+    expect(wrapper.findAll("label").map((label) => label.text())).toStrictEqual(["Title"]);
   });
 
   // With nothing selected the inspector shows how visuals pack and what a drop does
@@ -182,12 +173,10 @@ describe("resourceDashboardEditor", () => {
 
     const wrapper = await mountEditor([barVisual]);
 
-    expect({
-      labels: wrapper
-        .findAllComponents(UiRadioGroup)
-        .map((group) => group.get('[role="radiogroup"]').attributes("aria-label")),
-      settings: wrapper.findComponent(DashboardEditorSettings).exists(),
-    }).toStrictEqual({ labels: ["Packing", "Overlaps"], settings: true });
+    expect(wrapper.findAll('[role="radiogroup"]').map((group) => group.attributes("aria-label"))).toStrictEqual([
+      "Packing",
+      "Overlaps",
+    ]);
   });
 
   // A compact window draws the palette as a sheet that stays shut until the reader opens it, from the sheet button the
@@ -202,10 +191,10 @@ describe("resourceDashboardEditor", () => {
     assert(paletteButton);
     await paletteButton.trigger("click");
     await flushPromises();
-    const palette = wrapper.findComponent(DashboardEditorPalette);
-    assert(palette.element instanceof HTMLElement);
+    const paletteSheet = wrapper.findAll("dialog").find((dialog) => dialog.text().startsWith("Visuals"));
+    assert(paletteSheet);
 
-    expect(palette.element.closest("dialog")?.open).toBe(true);
+    expect(paletteSheet.element.open).toBe(true);
   });
 
   test("an editor's layout passes the layout check", () => {

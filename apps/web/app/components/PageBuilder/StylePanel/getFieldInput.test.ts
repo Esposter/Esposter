@@ -8,7 +8,7 @@ export const getFieldInput = (component: VueWrapper, label: string) => {
     .findAll("label")
     .find((element) => element.text() === label)
     ?.attributes("for");
-  return component.get(`input[id="${forId}"]`);
+  return component.get<HTMLInputElement>(`input[id="${forId}"]`);
 };
 
 describe.todo("getFieldInput");

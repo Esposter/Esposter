@@ -28,7 +28,6 @@ describe("uiCheckbox", () => {
 
       await checkbox.trigger("click");
 
-      expect(component.findComponent(UiCheckbox).props("modelValue")).toBe(true);
       expect(checkbox.attributes("aria-checked")).toBe("true");
     });
 

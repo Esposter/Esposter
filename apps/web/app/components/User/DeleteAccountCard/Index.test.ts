@@ -1,6 +1,5 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import UserDeleteAccountCard from "#src/components/User/DeleteAccountCard/Index.vue";
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
@@ -106,7 +105,11 @@ describe("userDeleteAccountCard", () => {
     typeName(name);
     await flushPromises();
 
-    await expect(component.getComponent(UiConfirmDialog).props("confirm")()).resolves.toBe(false);
+    getConfirmButton().click();
+    await flushPromises();
+
+    // The refused delete keeps the dialog open with the name still typed, so the reader can try again
+    expect(getDialog().querySelector<HTMLInputElement>("input")?.value).toBe(name);
     expect(signOutOfBrowser).not.toHaveBeenCalled();
   });
 });

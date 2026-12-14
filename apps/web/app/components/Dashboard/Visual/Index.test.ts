@@ -4,10 +4,7 @@ import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { DatasetAggregationType } from "#shared/models/dataset/DatasetAggregationType";
 import { DatasetProviderType } from "#shared/models/dataset/DatasetProviderType";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import DashboardVisualCard from "#src/components/Dashboard/Visual/Card.vue";
 import DashboardVisualIndex from "#src/components/Dashboard/Visual/Index.vue";
-import DashboardVisualTable from "#src/components/Dashboard/Visual/Table.vue";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
 import { failDatasetRead } from "#src/services/dashboard/failDatasetRead.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { flushPromises } from "@vue/test-utils";
@@ -35,8 +32,8 @@ describe("dashboardVisualIndex", () => {
     await readAnswered;
     await flushPromises();
 
-    expect(wrapper.findComponent(UiErrorState).exists()).toBe(true);
-    expect(wrapper.findComponent(DashboardVisualTable).exists()).toBe(false);
+    expect(wrapper.get('[role="alert"]').text()).toBe("Something went wrong Try again");
+    expect(wrapper.find('[aria-label="Visual table"]').exists()).toBe(false);
   });
 
   test("a card with no binding shows the demo value", async () => {
@@ -46,11 +43,12 @@ describe("dashboardVisualIndex", () => {
       props: { ...gridProps, visual: new Visual({ type: VisualType.Card }) },
     });
 
+    // The card's two lines are the spans that carry text: the action row's icon glyph is an empty span beside them
     expect(
       wrapper
-        .findComponent(DashboardVisualCard)
         .findAll("span")
-        .map((span) => span.text()),
+        .map((span) => span.text())
+        .filter(Boolean),
     ).toStrictEqual(["412", "Count of Response"]);
   });
 });

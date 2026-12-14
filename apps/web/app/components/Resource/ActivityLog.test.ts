@@ -3,7 +3,6 @@ import type { Page, ResourceActivityInResource } from "@esposter/db-schema";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceActivityLog from "#src/components/Resource/ActivityLog.vue";
-import UiSkeleton from "#src/components/Ui/Skeleton.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useActivityStore } from "#src/store/resource/activity";
 import { setRouteId } from "#src/util/router/setRouteId.test";
@@ -45,7 +44,10 @@ describe("resourceActivityLog", () => {
     await isReadReached;
     await nextTick();
 
-    expect(wrapper.findComponent(UiSkeleton).exists()).toBe(false);
+    expect({
+      rows: wrapper.findAll("resource-activity-log-list-item-stub").length,
+      skeletons: wrapper.findAll(".skeleton").length,
+    }).toStrictEqual({ rows: 1, skeletons: 0 });
 
     releaseRead();
     await flushPromises();

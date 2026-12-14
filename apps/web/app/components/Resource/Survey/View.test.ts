@@ -4,9 +4,7 @@ import type { useSurveyResponse } from "#src/composables/survey/useSurveyRespons
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { DEFAULT_COMPLETED_MESSAGE, INVITE_ONLY_MESSAGE } from "#shared/services/resource/survey/constants";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import ResourceSurveyRunner from "#src/components/Resource/Survey/Runner.vue";
 import ResourceSurveyView from "#src/components/Resource/Survey/View.vue";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import { createSurveyTestDocument } from "#src/services/survey/createSurveyTestDocument.test";
 import { createSurveyTestPage } from "#src/services/survey/createSurveyTestPage.test";
 import { createSurveyTestQuestion } from "#src/services/survey/createSurveyTestQuestion.test";
@@ -67,7 +65,7 @@ describe("resourceSurveyView", () => {
     const component = await mountSuspendedInHost(ResourceSurveyView, { props: { id } });
     await flushPromises();
 
-    expect(component.findComponent(UiEmptyState).props("description")).toBe("b");
+    expect(component.findAll("p").map((paragraph) => paragraph.text())).toStrictEqual([name, "b"]);
   });
 
   test("asks for the personal link when the survey is open to invited participants only", async () => {
@@ -77,7 +75,7 @@ describe("resourceSurveyView", () => {
     const component = await mountSuspendedInHost(ResourceSurveyView, { props: { id } });
     await flushPromises();
 
-    expect(component.findComponent(UiEmptyState).props("description")).toBe(INVITE_ONLY_MESSAGE);
+    expect(component.findAll("p").map((paragraph) => paragraph.text())).toStrictEqual([name, INVITE_ONLY_MESSAGE]);
   });
 
   test("thanks the respondent after a submit that persisted", async () => {
@@ -96,7 +94,7 @@ describe("resourceSurveyView", () => {
     saveSurveyResponseMock.mockResolvedValue(false);
     const component = await submitSurvey();
 
-    expect(component.findComponent(ResourceSurveyRunner).exists()).toBe(true);
+    expect(component.get("button").text()).toBe("Complete");
     expect(component.find('[role="alert"]').exists()).toBe(true);
     expect(clearSurveyResponseIdMock).not.toHaveBeenCalled();
   });

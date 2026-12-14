@@ -38,7 +38,7 @@ describe("messageModelMessageEditor", () => {
 
     findButton(component, "Save").click();
     await flushPromises();
-    await component.findComponent({ name: "RichTextEditor" }).trigger("keydown", { key: "Escape" });
+    await component.get(".ProseMirror").trigger("keydown", { key: "Escape" });
 
     expect(findButton(component, "Cancel").disabled).toBe(true);
     expect(onUpdateMode).not.toHaveBeenCalled();

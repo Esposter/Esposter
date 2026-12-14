@@ -3,7 +3,6 @@ import { DataSourceType } from "#shared/models/resource/sheet/datasource/DataSou
 import { createDefaultSheetSettings } from "#shared/services/resource/sheet/createDefaultSheetSettings";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceSheetSettings from "#src/components/Resource/Sheet/Settings.vue";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import { useSheetStore } from "#src/store/resource/sheet/index";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -49,6 +48,6 @@ describe("resourceSheetSettings", () => {
     await flushPromises();
 
     expect(component.find("input").exists()).toBe(false);
-    expect(component.findComponent(UiEmptyState).get("[ui-heading]").text()).toBe("Nothing to set");
+    expect(component.get("[ui-heading]").text()).toBe("Nothing to set");
   });
 });

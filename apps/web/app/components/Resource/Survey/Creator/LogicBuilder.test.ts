@@ -6,7 +6,6 @@ import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import { getFieldByLabel } from "#src/components/Resource/Survey/Creator/getFieldByLabel.test";
 import LogicBuilder from "#src/components/Resource/Survey/Creator/LogicBuilder.vue";
-import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -163,7 +162,7 @@ describe("resourceSurveyCreatorLogicBuilder", () => {
 
     await component.get('[aria-label="Remove condition"]').trigger("click");
 
-    expect(component.findComponent(UiConfirmDialog).props("modelValue")).toBe(true);
+    expect(component.get<HTMLDialogElement>('[role="alertdialog"]').element.open).toBe(true);
 
     const cancelButton = getButtonByText(component, "Cancel");
     assert.exists(cancelButton);

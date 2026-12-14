@@ -7,9 +7,6 @@ import { MimeType } from "#shared/models/file/MimeType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceWhiteboardEditor from "#src/components/Resource/Whiteboard/Editor/Index.vue";
-import ResourceWhiteboardEditorPropertiesArrow from "#src/components/Resource/Whiteboard/Editor/Properties/Arrow.vue";
-import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
-import UiPalette from "#src/components/Ui/Palette/Index.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { RESOURCE_AUTOSAVE_DEBOUNCE_MS } from "#src/services/resource/constants";
 import { getSha256Hex } from "#src/services/shared/getSha256Hex";
@@ -336,7 +333,7 @@ describe("resourceWhiteboardEditor", () => {
     await flushPromises();
 
     expect(whiteboard.value.elements).toHaveLength(2);
-    expect(component.findComponent(UiConfirmDialog).props("modelValue")).toBe(true);
+    expect(component.find('[role="alertdialog"]').exists()).toBe(true);
   });
 
   // A paste is an image file's clipboard event, which the canvas inserts.
@@ -393,9 +390,8 @@ describe("resourceWhiteboardEditor", () => {
     await drag(canvas, { x: 50, y: 50 }, { x: 50, y: 50 });
     pressKey({ bubbles: true, key: "Delete" });
     await flushPromises();
-    const deleteDialog = component.getComponent(UiConfirmDialog);
 
-    expect(deleteDialog.props("modelValue")).toBe(true);
+    expect(component.find('[role="alertdialog"]').exists()).toBe(true);
     expect(whiteboard.value.elements).toStrictEqual([WHITEBOARD_PROCESS, RIGHT_ANGLED_ARROW]);
   });
 
@@ -518,7 +514,7 @@ describe("resourceWhiteboardEditor", () => {
     ];
 
     expect(toolTitles.filter((title) => toolbar.find(`[aria-label="${title}"]`).exists())).toStrictEqual(toolTitles);
-    expect(component.findComponent(UiPalette).exists()).toBe(false);
+    expect(component.findAll("label").filter((label) => label.text() === "Search")).toHaveLength(0);
   });
 
   test("the image tool opens the file picker", async () => {
@@ -584,9 +580,8 @@ describe("resourceWhiteboardEditor", () => {
     selectElement(WHITEBOARD_ARROW.id);
     await flushPromises();
 
-    expect(component.findComponent(ResourceWhiteboardEditorPropertiesArrow).props("arrow")).toStrictEqual(
-      WHITEBOARD_ARROW,
-    );
+    // The route select of the arrow's properties shows the route the arrow holds
+    expect(component.get('[aria-label="Properties"]').get('[role="combobox"]').text()).toBe("Straight");
   });
 
   test("a compact window moves the toolbar to the bottom", async () => {

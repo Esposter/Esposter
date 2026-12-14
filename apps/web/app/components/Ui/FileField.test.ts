@@ -1,4 +1,6 @@
 // @vitest-environment happy-dom
+import type { VueWrapper } from "@vue/test-utils";
+
 import { MimeType } from "#shared/models/file/MimeType";
 import { mountInHost } from "#shared/test/mountInHost.test";
 import UiFileField from "#src/components/Ui/FileField.vue";
@@ -7,6 +9,10 @@ import { UiStyles } from "#src/models/ui/UiStyle";
 import { KIBIBYTE } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
+
+// The files the field holds, as its button describes them
+const getFilesText = (component: VueWrapper) =>
+  component.get(`#${component.get("button").attributes("aria-describedby")}`).text();
 
 const createDropEvent = (files: File[]) => {
   const event = new Event("drop", { bubbles: true, cancelable: true });
@@ -67,14 +73,12 @@ describe("uiFileField", () => {
       await input.trigger("change");
 
       expect(input.attributes("multiple")).toBe("");
-      expect(component.findComponent(UiFileField).props("modelValue")).toStrictEqual([image]);
-      expect(component.get(`#${component.get("button").attributes("aria-describedby")}`).text()).toBe(
-        `${image.name} 1 KB`,
-      );
+      expect(getFilesText(component)).toBe(`${image.name} 1 KB`);
 
       await component.get(`[aria-label="Clear ${label}"]`).trigger("click");
 
-      expect(component.findComponent(UiFileField).props("modelValue")).toStrictEqual([]);
+      expect(component.get("button").text()).toBe("Choose or drop files");
+      expect(component.get("button").attributes("aria-describedby")).toBeUndefined();
       expect(component.find(`[aria-label="Clear ${label}"]`).exists()).toBe(false);
     });
 
@@ -88,7 +92,7 @@ describe("uiFileField", () => {
       Object.defineProperty(input.element, "files", { configurable: true, value: [text] });
       await input.trigger("change");
 
-      expect(component.findComponent(UiFileField).props("modelValue")).toStrictEqual([image]);
+      expect(getFilesText(component)).toBe(`${image.name} 1 KB`);
     });
 
     test("takes what is dropped onto it that it accepts", async () => {
@@ -99,7 +103,7 @@ describe("uiFileField", () => {
       component.get("button").element.dispatchEvent(createDropEvent([text, image]));
       await flushPromises();
 
-      expect(component.findComponent(UiFileField).props("modelValue")).toStrictEqual([image]);
+      expect(getFilesText(component)).toBe(`${image.name} 1 KB`);
     });
   });
 });

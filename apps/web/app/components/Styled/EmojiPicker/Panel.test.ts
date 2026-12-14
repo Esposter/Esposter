@@ -5,9 +5,7 @@ import type { CustomEmoji } from "#src/models/message/emoji/CustomEmoji";
 import type { VueWrapper } from "@vue/test-utils";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import StyledEmojiPickerGrid from "#src/components/Styled/EmojiPicker/Grid.vue";
 import StyledEmojiPickerPanel from "#src/components/Styled/EmojiPicker/Panel.vue";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import { EmojiGroup, EmojiGroups } from "#src/models/message/emoji/EmojiGroup";
 import { EmojiType } from "#src/models/message/emoji/EmojiType";
 import { SkinTone } from "#src/models/message/emoji/SkinTone";
@@ -24,11 +22,9 @@ import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 // The aria-label is what makes a grid cell identifiable, so selecting on it also asserts every button has one.
 // Scoped to the grid because the rail's categories are aria-labelled buttons as well — they are icon-only, so the
 // Category title is their accessible name
-const getGridEmojis = (component: VueWrapper) => {
-  // The grid is not rendered at all when nothing matches — the empty state stands in its place
-  const grid = component.findComponent(StyledEmojiPickerGrid);
-  return grid.exists() ? grid.findAll("button[aria-label]").map((button) => button.text()) : [];
-};
+const getGridCells = (component: VueWrapper) => component.findAll('[role="grid"] button[aria-label]');
+// The grid is not rendered at all when nothing matches — the empty state stands in its place
+const getGridEmojis = (component: VueWrapper) => getGridCells(component).map((button) => button.text());
 // One category's emoji by character, in the order the grid shows them
 const getCategoryCharacters = (group: EmojiGroup) =>
   getEmojiIndex()
@@ -83,7 +79,10 @@ describe("styledEmojiPickerPanel", () => {
     await component.find("input").setValue("-");
 
     expect(getGridEmojis(component)).toStrictEqual([]);
-    expect(component.findComponent(UiEmptyState).text()).toBe("No resultsNothing matches “-”.");
+    expect(component.findAll("p").map((paragraph) => paragraph.text())).toStrictEqual([
+      "No results",
+      "Nothing matches “-”.",
+    ]);
   });
 
   // The tag leads and the record follows: reaction surfaces store the first, the composer needs the second to
@@ -97,7 +96,7 @@ describe("styledEmojiPickerPanel", () => {
     const onSelect = vi.fn<(tag: string, record: unknown) => void>();
     const component = await mountSuspendedInHost(StyledEmojiPickerPanel, { attrs: { onSelect } });
     await component.find("input").setValue("technologist");
-    await component.findComponent(StyledEmojiPickerGrid).find("button[aria-label]").trigger("click");
+    await takeOne(getGridCells(component), 0).trigger("click");
 
     expect(onSelect.mock.calls).toStrictEqual([["🧑🏽‍💻", takeOne(searchEmojis("technologist"))]]);
     expect(recentEmojiSlugs.value).toStrictEqual(["technologist"]);
@@ -113,7 +112,7 @@ describe("styledEmojiPickerPanel", () => {
       props: { customEmojis: [customEmoji] },
     });
     await component.find("input").setValue(name);
-    await component.findComponent(StyledEmojiPickerGrid).find("button[aria-label]").trigger("click");
+    await takeOne(getGridCells(component), 0).trigger("click");
 
     expect(onSelect.mock.calls).toStrictEqual([[getCustomEmojiTag(customEmoji.id), customEmoji]]);
   });

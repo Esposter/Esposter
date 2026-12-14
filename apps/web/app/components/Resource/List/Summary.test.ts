@@ -1,7 +1,6 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceListSummary from "#src/components/Resource/List/Summary.vue";
-import UiSkeleton from "#src/components/Ui/Skeleton.vue";
 import { ResourceType } from "@esposter/db-schema";
 import { describe, expect, test } from "vitest";
 
@@ -15,6 +14,6 @@ describe("resourceListSummary", () => {
       props: { counts: [{ count: 0, type: ResourceType.Sheet }], error: "", isPending: true },
     });
 
-    expect(wrapper.findComponent(UiSkeleton).exists()).toBe(false);
+    expect(wrapper.find(".skeleton").exists()).toBe(false);
   });
 });

@@ -7,12 +7,7 @@ import { ColumnType } from "#shared/models/resource/sheet/column/ColumnType";
 import { surveySettingsSchema } from "#shared/models/resource/survey/SurveySettings";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import ResourceSurveyResponseSummaryCard from "#src/components/Resource/Survey/Response/SummaryCard.vue";
 import ResourceSurveyResponses from "#src/components/Resource/Survey/Responses.vue";
-import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
-import UiOverflowMenu from "#src/components/Ui/OverflowMenu.vue";
 import { useSession } from "#src/services/auth/authClient.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useResourceStore } from "#src/store/resource/index";
@@ -25,15 +20,19 @@ import { assert, beforeEach, describe, expect, test } from "vitest";
 import { createSurveyDocument, SurveyNodeType, surveyNodeTypeDefinitionMap } from "vue-survey-engine-headless";
 
 // The row's own menu chooses the delete and the confirm answers it, as the owner does it on screen
-const chooseDelete = (component: VueWrapper) => {
-  const deleteItem = component
-    .findComponent(UiOverflowMenu)
-    .props("items")
-    .find((item) => "title" in item && item.title === "Delete response");
+const chooseDelete = async (component: VueWrapper) => {
+  await component.get('[aria-label="Response actions"]').trigger("click");
+  const deleteItem = component.findAll('[role="menuitem"]').find((item) => item.text() === "Delete response");
   assert.exists(deleteItem);
-  deleteItem.onClick?.();
-  component.findComponent(UiConfirmDialog).props("confirm")();
+  await deleteItem.trigger("click");
+  const confirmButton = component.findAll("button").find((button) => button.text() === "Delete");
+  assert.exists(confirmButton);
+  await confirmButton.trigger("click");
+  await flushPromises();
 };
+// The empty state's title is the one paragraph that reads so
+const findEmptyStateTitles = (component: VueWrapper) =>
+  component.findAll("p").filter((paragraph) => paragraph.text() === "No responses yet");
 // The Individual tab is where the responses' rows are read, so a test that reads them opens it first
 const openIndividual = async (component: VueWrapper) => {
   const individualTab = component.findAll('[role="tab"]').find((tab) => tab.text() === "Individual");
@@ -107,7 +106,7 @@ describe("resourceSurveyResponses", () => {
     }));
     const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
 
-    expect(component.findComponent(UiEmptyState).props("title")).toBe("No responses yet");
+    expect(findEmptyStateTitles(component)).toHaveLength(1);
   });
 
   test("summarises each question the responses answer", async () => {
@@ -115,10 +114,8 @@ describe("resourceSurveyResponses", () => {
 
     const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
 
-    const cards = component.findAllComponents(ResourceSurveyResponseSummaryCard);
-
-    expect(cards.map((card) => card.props("card").title)).toStrictEqual([question]);
-    expect(component.findComponent(UiEmptyState).exists()).toBe(false);
+    expect(component.findAll("section h3").map((title) => title.text())).toStrictEqual([question]);
+    expect(findEmptyStateTitles(component)).toHaveLength(0);
   });
 
   // The survey is read only for the summary.
@@ -131,7 +128,12 @@ describe("resourceSurveyResponses", () => {
     });
     const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
 
-    expect(component.findComponent(UiErrorState).props("error")).toBe("Survey unavailable");
+    expect(
+      component
+        .get('[role="alert"]')
+        .findAll("p")
+        .map((paragraph) => paragraph.text()),
+    ).toStrictEqual(["Something went wrong", "Survey unavailable"]);
 
     await openIndividual(component);
 
@@ -169,8 +171,7 @@ describe("resourceSurveyResponses", () => {
     });
     const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
     await openIndividual(component);
-    chooseDelete(component);
-    await flushPromises();
+    await chooseDelete(component);
     const listedWhileDeleting = component.findAll("td").map((cell) => cell.text());
     isDeleted.resolve();
     await flushPromises();
@@ -203,13 +204,13 @@ describe("resourceSurveyResponses", () => {
     // The table's own read, the one a delete's refresh supersedes, is started as the owner's screen would start it
     // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed refresh starts the late read
     const lateRefresh = component.findComponent(ResourceSurveyResponses).vm.refreshResponses();
-    chooseDelete(component);
+    await chooseDelete(component);
     // The delete's answer refreshes the table, so the refresh is in flight before the late read is released
     await isRefreshing.promise;
     lateRead.resolve();
     await lateRefresh;
     await flushPromises();
 
-    expect(component.findComponent(UiEmptyState).props("title")).toBe("No responses yet");
+    expect(findEmptyStateTitles(component)).toHaveLength(1);
   });
 });

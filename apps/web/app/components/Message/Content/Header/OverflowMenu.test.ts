@@ -1,15 +1,16 @@
 // @vitest-environment nuxt
 import type { UpdateUserToRoomInput } from "#shared/models/db/userToRoom/UpdateUserToRoomInput";
+import type { VueWrapper } from "@vue/test-utils";
 
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageContentHeaderOverflowMenu from "#src/components/Message/Content/Header/OverflowMenu.vue";
-import UiOverflowMenu from "#src/components/Ui/OverflowMenu.vue";
 import { RightDrawer } from "#src/models/message/RightDrawer";
 import { setupSession } from "#src/services/auth/setupSession.test";
 import { NotificationTypeLabelMap } from "#src/services/message/NotificationTypeLabelMap";
 import { RightDrawerToggleMap } from "#src/services/message/RightDrawerToggleMap";
 import { createUserToRoom } from "#src/services/message/room/createUserToRoom.test";
+import { findButton } from "#src/services/shared/findButton.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useUserToRoomStore } from "#src/store/message/room/userToRoom";
 import { setRouteId } from "#src/util/router/setRouteId.test";
@@ -17,6 +18,13 @@ import { NotificationType, NotificationTypes } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test, vi } from "vitest";
+
+// The header's overflow mark opens the menu by its label, the way a keyboard does, and the items it draws are read
+// Once it is open
+const openMenu = async (component: Pick<VueWrapper, "get">) => {
+  await component.get('[aria-label="Room actions"]').trigger("keydown", { key: "ArrowDown" });
+  await flushPromises();
+};
 
 describe("messageContentHeaderOverflowMenu", () => {
   const { trpcMsw } = setupMswTrpc();
@@ -28,9 +36,9 @@ describe("messageContentHeaderOverflowMenu", () => {
     const component = await mountSuspendedInHost(MessageContentHeaderOverflowMenu, {
       props: { isToolsInHeader: true },
     });
-    const items = component.findComponent(UiOverflowMenu).props("items");
+    await openMenu(component);
 
-    expect(items.map(({ title }) => title)).toStrictEqual([
+    expect(component.findAll('[role^="menuitem"]').map((item) => item.text())).toStrictEqual([
       "Pinned Messages",
       ...NotificationTypes.map((type) => NotificationTypeLabelMap[type]),
     ]);
@@ -42,16 +50,26 @@ describe("messageContentHeaderOverflowMenu", () => {
     const component = await mountSuspendedInHost(MessageContentHeaderOverflowMenu, {
       props: { isToolsInHeader: false },
     });
-    const items = component.findComponent(UiOverflowMenu).props("items");
+    await openMenu(component);
 
-    expect(items.map(({ isChecked, isGroupStart, title }) => ({ isChecked, isGroupStart, title }))).toStrictEqual([
-      { isChecked: undefined, isGroupStart: undefined, title: "Start Call" },
-      { isChecked: false, isGroupStart: undefined, title: RightDrawerToggleMap[RightDrawer.Threads].title },
-      { isChecked: false, isGroupStart: undefined, title: RightDrawerToggleMap[RightDrawer.Search].title },
-      { isChecked: false, isGroupStart: undefined, title: RightDrawerToggleMap[RightDrawer.Member].title },
-      { isChecked: undefined, isGroupStart: true, title: "Pinned Messages" },
+    // A divider stands before every group's first row but the menu's first
+    expect(
+      component
+        .findAll('[role^="menuitem"]')
+        .map((item) => ({
+          checked: item.attributes("aria-checked"),
+          isGroupStart: item.element.previousElementSibling?.getAttribute("role") === "separator",
+          title: item.text(),
+        })),
+    ).toStrictEqual([
+      { checked: undefined, isGroupStart: false, title: "Start Call" },
+      { checked: "false", isGroupStart: false, title: RightDrawerToggleMap[RightDrawer.Threads].title },
+      { checked: "false", isGroupStart: false, title: RightDrawerToggleMap[RightDrawer.Search].title },
+      { checked: "false", isGroupStart: false, title: RightDrawerToggleMap[RightDrawer.Member].title },
+      { checked: undefined, isGroupStart: true, title: "Pinned Messages" },
       ...NotificationTypes.map((type, index) => ({
-        isChecked: undefined,
+        // The level the reader has, which is Direct Message until their room membership has arrived
+        checked: String(type === NotificationType.DirectMessage),
         isGroupStart: index === 0,
         title: NotificationTypeLabelMap[type],
       })),
@@ -82,11 +100,8 @@ describe("messageContentHeaderOverflowMenu", () => {
     });
     // Set after mounting, which resets the route the room is read from
     setRouteId(roomId);
-    const item = component
-      .findComponent(UiOverflowMenu)
-      .props("items")
-      .find(({ title }) => title === NotificationTypeLabelMap[NotificationType.Never]);
-    item?.onClick?.(new MouseEvent("click"));
+    await openMenu(component);
+    findButton(component, NotificationTypeLabelMap[NotificationType.Never]).click();
     await flushPromises();
 
     expect(receivedUpdate).toHaveBeenCalledExactlyOnceWith({ displayName: "a", roomId });

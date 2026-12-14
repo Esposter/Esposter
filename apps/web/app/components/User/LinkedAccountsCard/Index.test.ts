@@ -1,23 +1,25 @@
 // @vitest-environment nuxt
 import { SocialProvider } from "#shared/models/auth/SocialProvider";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
-import UserLinkedAccountsCardConfirmUnlinkDialog from "#src/components/User/LinkedAccountsCard/ConfirmUnlinkDialog.vue";
+import { clickDialogButton } from "#src/components/Ui/driveDialogs.test";
 import UserLinkedAccountsCard from "#src/components/User/LinkedAccountsCard/Index.vue";
-import UserLinkedAccountsCardRow from "#src/components/User/LinkedAccountsCard/Row.vue";
-import UserSettingsListSkeleton from "#src/components/User/Settings/ListSkeleton.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { listAccounts, unlinkAccount } from "#src/services/auth/authClient.test";
+import { toTitleCase } from "#src/util/text/toTitleCase";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 const mountCard = () =>
   mountSuspendedInHost(UserLinkedAccountsCard, { props: { section: UserSettingsPageSection.LinkedAccounts } });
 
-const findRow = (component: Awaited<ReturnType<typeof mountCard>>, provider: SocialProvider) =>
-  component.findAllComponents(UserLinkedAccountsCardRow).find((row) => row.props("provider") === provider);
-
+// A row is named by its provider's title, which it draws first
+const getRow = (component: Awaited<ReturnType<typeof mountCard>>, provider: SocialProvider) => {
+  const row = component.findAll("li").find((item) => item.text().startsWith(toTitleCase(provider)));
+  assert.exists(row);
+  return row;
+};
+// The unlink dialog is answered by the button of its footer that says Unlink
 describe("userLinkedAccountsCard", () => {
   const accountId = v7();
   const otherAccountId = v7();
@@ -32,8 +34,8 @@ describe("userLinkedAccountsCard", () => {
     });
     const component = await mountCard();
 
-    expect(component.findComponent(UserSettingsListSkeleton).exists()).toBe(true);
-    expect(component.findComponent(UserLinkedAccountsCardRow).exists()).toBe(false);
+    expect(component.find('[aria-busy="true"]').exists()).toBe(true);
+    expect(component.find("li").exists()).toBe(false);
 
     releaseRead();
     await flushPromises();
@@ -48,12 +50,12 @@ describe("userLinkedAccountsCard", () => {
     const component = await mountCard();
     await flushPromises();
 
-    expect(component.findComponent(UiErrorState).exists()).toBe(true);
+    expect(component.get('[role="alert"]').get("p").text()).toBe("Something went wrong");
 
-    await component.findComponent(UiErrorState).get("button").trigger("click");
+    await component.get('[role="alert"]').get("button").trigger("click");
     await flushPromises();
 
-    expect(component.findComponent(UiErrorState).exists()).toBe(false);
+    expect(component.find('[role="alert"]').exists()).toBe(false);
     expect(listAccounts).toHaveBeenCalledTimes(2);
   });
 
@@ -77,18 +79,17 @@ describe("userLinkedAccountsCard", () => {
     });
     const component = await mountCard();
     await flushPromises();
-    await findRow(component, provider)?.get("button").trigger("click");
+    await getRow(component, provider).get("button").trigger("click");
     await flushPromises();
-    const unlinking = component.findComponent(UserLinkedAccountsCardConfirmUnlinkDialog).props("unlink")();
+    await clickDialogButton(component, "Unlink");
     await unlinkReceived;
     await flushPromises();
 
-    expect(findRow(component, provider)?.props("isLinked")).toBe(true);
+    expect(getRow(component, provider).get("button").text()).toBe("Unlink");
 
     refuseUnlink(new Error(" "));
-    await unlinking;
     await flushPromises();
 
-    expect(findRow(component, provider)?.props("isLinked")).toBe(true);
+    expect(getRow(component, provider).get("button").text()).toBe("Unlink");
   });
 });

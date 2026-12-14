@@ -5,7 +5,6 @@ import { getMockSession } from "#server/trpc/getMockSession.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceShareDialog from "#src/components/Resource/ShareDialog.vue";
 import { chooseOption, submitForm } from "#src/components/Ui/driveFields.test";
-import UiSelect from "#src/components/Ui/Select/Index.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
@@ -28,7 +27,7 @@ describe("resourceShareDialog", () => {
     const createNotification = vi.spyOn(notificationStore, "createNotification");
     const component = await mountSuspendedInHost(ResourceShareDialog, { props: { modelValue: true, resource } });
     await flushPromises();
-    await chooseOption(component.getComponent(UiSelect), roomId);
+    await chooseOption(component, roomId);
     await submitForm(component);
     await flushPromises();
     return createNotification;

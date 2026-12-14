@@ -1,5 +1,4 @@
 // @vitest-environment nuxt
-import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 import type { MjmlDocument } from "mjml-blocks";
 
 import { MimeType } from "#shared/models/file/MimeType";
@@ -12,12 +11,9 @@ import {
 } from "#shared/services/pageBuilder/constants.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderEmailStylePanel from "#src/components/PageBuilder/Email/StylePanel.vue";
-import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
-import PageBuilderMediaField from "#src/components/PageBuilder/MediaField.vue";
 import { getFieldInput } from "#src/components/PageBuilder/StylePanel/getFieldInput.test";
 import { getSectorTitle } from "#src/components/PageBuilder/StylePanel/getSectorTitle.test";
-import { chooseFile, chooseOption } from "#src/components/Ui/driveFields.test";
-import UiSelect from "#src/components/Ui/Select/Index.vue";
+import { chooseFile } from "#src/components/Ui/driveFields.test";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
@@ -184,7 +180,7 @@ describe("pageBuilderEmailStylePanel", () => {
     setSelectedNodeId(resourceId, TEST_OTHER_ID);
 
     const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId } });
-    await chooseFile(component.getComponent(PageBuilderMediaField), new File([], "a", { type: MimeType.Png }));
+    await chooseFile(component, new File([], "a", { type: MimeType.Png }));
     await flushPromises();
     await nextTick();
     const forId = component
@@ -274,9 +270,15 @@ describe("pageBuilderEmailStylePanel", () => {
     const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId } });
     await flushPromises();
 
-    const select = component.findComponent(PageBuilderFilePicker).findComponent(UiSelect);
+    // The picker is the select labelled by its category, and it lists the images the email holds as its options
+    await component.get('[role="combobox"][aria-label="Choose image"]').trigger("click");
+    await flushPromises();
 
-    expect((select.props() as { items: UiMenuItem<string>[] }).items).toStrictEqual([
+    expect(
+      component
+        .findAll('[role="option"]')
+        .map((option) => ({ title: option.text(), value: option.attributes("data-id") })),
+    ).toStrictEqual([
       { title: "image/png, 2 KB", value: TEST_URL },
       { title: "image/gif, 1 KB", value: TEST_OTHER_FILE_URL },
     ]);
@@ -296,7 +298,9 @@ describe("pageBuilderEmailStylePanel", () => {
 
     const component = await mountSuspendedInHost(PageBuilderEmailStylePanel, { props: { resourceId } });
     await flushPromises();
-    await chooseOption(component.getComponent(PageBuilderFilePicker), TEST_URL);
+    await component.get('[role="combobox"][aria-label="Choose image"]').trigger("click");
+    await flushPromises();
+    await component.get(`[role="option"][data-id="${TEST_URL}"]`).trigger("click");
     await flushPromises();
 
     expect((getFieldInput(component, "src").element as HTMLInputElement).value).toBe(TEST_URL);

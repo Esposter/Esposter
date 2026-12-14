@@ -1,6 +1,5 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import MessageModelRoomSettingsTypeRoleDeleteButton from "#src/components/Message/Model/Room/Settings/Type/Role/DeleteButton.vue";
 import MessageModelRoomSettingsTypeRoleListIndex from "#src/components/Message/Model/Room/Settings/Type/Role/List/Index.vue";
 import { createRoomRole } from "#src/services/message/room/createRoomRole.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -22,13 +21,22 @@ describe("messageModelRoomSettingsTypeRoleListIndex", () => {
     const roleStore = useRoleStore();
     const { readMyPermissions } = roleStore;
     await readMyPermissions({ roomIds: [roomId] });
-    const outrankedRole = createRoomRole({ position: 1, roomId });
     const component = await mountSuspendedInHost(MessageModelRoomSettingsTypeRoleListIndex, {
-      props: { roles: [outrankedRole, createRoomRole({ position: 5, roomId })], roomId },
+      props: {
+        roles: [
+          createRoomRole({ name: "Outranked", position: 1, roomId }),
+          createRoomRole({ name: "Outranking", position: 5, roomId }),
+        ],
+        roomId,
+      },
     });
 
+    // A row is named by its title, so the rows that carry a Delete button are the ones it is offered on
     expect(
-      component.findAllComponents(MessageModelRoomSettingsTypeRoleDeleteButton).map((button) => button.props("roleId")),
-    ).toStrictEqual([outrankedRole.id]);
+      component
+        .findAll('[role="listitem"]')
+        .filter((row) => row.find('[aria-label="Delete role"]').exists())
+        .map((row) => row.get("[ui-item]").text()),
+    ).toStrictEqual(["Outranked"]);
   });
 });

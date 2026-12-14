@@ -4,7 +4,6 @@ import type { PDFDocumentProxy } from "pdfjs-dist";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PdfViewer from "#src/components/Pdf/Viewer/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
-import UiSpinner from "#src/components/Ui/Spinner.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { loadPdfViewer } from "#src/services/pdf/loadPdfViewer";
 import { noop } from "@esposter/shared";
@@ -143,7 +142,7 @@ describe("pdfViewer", () => {
 
       const component = await mountViewer({});
 
-      expect(component.findComponent(UiSpinner).exists()).toBe(true);
+      expect(component.find(".spinner").exists()).toBe(true);
     });
 
     test("a wrong password says so", async () => {
@@ -179,7 +178,7 @@ describe("pdfViewer", () => {
       const onSubmitPassword = vi.fn<(password: string) => void>();
       const component = await mountViewer({ isPasswordRequested: true, onSubmitPassword });
 
-      expect(component.findComponent(UiSpinner).exists()).toBe(false);
+      expect(component.find(".spinner").exists()).toBe(false);
       expect(component.find('input[type="password"]').exists()).toBe(true);
 
       await component.find('input[type="password"]').setValue("a");

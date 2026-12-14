@@ -1,7 +1,6 @@
 // @vitest-environment nuxt
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import ResourceHomeList from "#src/components/Resource/Home/List.vue";
 import ResourceHomeRecentsList from "#src/components/Resource/Home/RecentsList.vue";
 import { CacheTag } from "#src/models/cache/CacheTag";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -37,10 +36,9 @@ describe("resourceHomeRecentsList", () => {
     const wrapper = await mountSuspendedInHost(ResourceHomeRecentsList);
     await flushPromises();
 
-    const list = wrapper.findComponent(ResourceHomeList);
-
-    expect(list.props("resources")).toStrictEqual([recent]);
-    expect(list.props("isPending")).toBe(false);
+    expect(wrapper.findAll("li")).toHaveLength(1);
+    expect(wrapper.get("li").text()).toContain(recent.name);
+    expect(wrapper.find(".skeleton").exists()).toBe(false);
 
     releaseRead();
     await flushPromises();

@@ -1,7 +1,6 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ClickerModelItemList from "#src/components/Clicker/Model/ItemList.vue";
-import UiPopover from "#src/components/Ui/Popover.vue";
 import { DIALOG_CLOSE_DURATION_MS } from "#src/services/ui/constants";
 import { ID_SEPARATOR } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -61,10 +60,15 @@ describe("clickerModelItemList", () => {
     await nextTick();
     await component.get(getRowSelector(otherId)).trigger("click");
     await nextTick();
-    component.get('[role="dialog"]').element.dispatchEvent(Object.assign(new Event("toggle"), { newState: "closed" }));
+    // The DOM test environment has no popover API, so the panel being open again is read through the call that
+    // Shows it
+    const dialog = component.get<HTMLElement>('[role="dialog"]').element;
+    const showPopover = vi.fn<HTMLElement["showPopover"]>();
+    dialog.showPopover = showPopover;
+    dialog.dispatchEvent(Object.assign(new Event("toggle"), { newState: "closed" }));
     await nextTick();
 
-    expect(component.getComponent(UiPopover).props("isOpen")).toBe(true);
+    expect(showPopover).toHaveBeenCalledExactlyOnceWith();
     expect(component.get(".detail").text()).toBe(otherId);
   });
 });

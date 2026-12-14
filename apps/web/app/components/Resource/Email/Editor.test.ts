@@ -6,7 +6,6 @@ import { DEVICE_WIDTH_MAP } from "#shared/services/pageBuilder/constants";
 import { TEST_THIRD_ID } from "#shared/services/pageBuilder/constants.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceEmailEditor from "#src/components/Resource/Email/Editor.vue";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
 import { createEmailResourceListItem } from "#src/services/emailEditor/createEmailResourceListItem.test";
 import { TEST_ROOT_TEXT_ID, TEST_SECTION_ID, TEST_TEXT_CONTENT } from "#src/services/pageBuilder/constants.test";
 import { createEmailButtonSection } from "#src/services/pageBuilder/email/createEmailButtonSection.test";
@@ -58,12 +57,12 @@ describe("resourceEmailEditor", () => {
     await waitForSynchronizedFunctions();
     await flushPromises();
 
-    const prompt = component
-      .findAllComponents(UiEmptyState)
-      .find((emptyState) => emptyState.props("title") === "Nothing selected");
-    assert(prompt);
+    const title = component.findAll("p").find((paragraph) => paragraph.text() === "Nothing selected");
+    assert(title);
 
-    expect(prompt.props("description")).toBe("Select a block on the canvas to edit its content and style.");
+    expect(title.element.nextElementSibling?.textContent).toBe(
+      "Select a block on the canvas to edit its content and style.",
+    );
   });
 
   test("a link finding on a button is counted as one problem", async () => {
@@ -132,7 +131,8 @@ describe("resourceEmailEditor", () => {
     await waitForSynchronizedFunctions();
     await flushPromises();
 
-    await component.findComponent(ResourceEmailEditor).trigger("keydown", { key: "Enter" });
+    // The editor's own root takes the key, the child of the host's element that the app root holds
+    await component.get("div > div > div").trigger("keydown", { key: "Enter" });
 
     expect(getEditingNodeId(resourceId)).toBe(TEST_ROOT_TEXT_ID);
   });

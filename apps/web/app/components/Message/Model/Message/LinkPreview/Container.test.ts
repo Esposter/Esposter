@@ -3,6 +3,7 @@ import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageLinkPreviewConfirmRemoveDialog from "#src/components/Message/Model/Message/LinkPreview/ConfirmRemoveDialog.vue";
 import MessageModelMessageLinkPreviewContainer from "#src/components/Message/Model/Message/LinkPreview/Container.vue";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
+import { findButton } from "#src/services/shared/findButton.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDataStore } from "#src/store/message/data";
 import { useLinkPreviewDialogStore } from "#src/store/message/linkPreviewDialog";
@@ -11,7 +12,7 @@ import { MessageType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 describe("messageModelMessageLinkPreviewContainer", () => {
   const { trpcMsw } = setupMswTrpc();
@@ -48,13 +49,13 @@ describe("messageModelMessageLinkPreviewContainer", () => {
     removingRoomId.value = otherRoomId;
     removingMessageId.value = message.id;
     await flushPromises();
-    const deleted = component.findComponent({ name: "UiConfirmDialog" }).props("confirm")();
+    findButton(component, "Remove All Embeds").click();
     await flushPromises();
 
     expect(takeOne(items.value).linkPreviewResponse).toStrictEqual(linkPreviewResponse);
 
     answerDelete();
-    await deleted;
+    await flushPromises();
 
     expect(takeOne(items.value).linkPreviewResponse).toBeNull();
   });
@@ -67,17 +68,20 @@ describe("messageModelMessageLinkPreviewContainer", () => {
     const component = await mountSuspendedInHost(MessageModelMessageLinkPreviewContainer, {
       props: { linkPreviewResponse, messageId: message.id, roomId: message.roomId },
     });
-    // The hover is the container's own, so it is triggered on the container rather than on the host around it
-    const embed = component.findComponent(MessageModelMessageLinkPreviewContainer);
+    // The hover is the container's own, the element the remove button sits in, so it is dispatched there
     const removeButton = component.get('[aria-label="Remove embeds"]');
+    const embed = removeButton.element.parentElement;
+    assert.exists(embed);
 
     expect(removeButton.classes()).toContain(hiddenClass);
 
-    await embed.trigger("mouseenter");
+    embed.dispatchEvent(new Event("mouseenter"));
+    await nextTick();
 
     expect(removeButton.classes()).not.toContain(hiddenClass);
 
-    await embed.trigger("mouseleave");
+    embed.dispatchEvent(new Event("mouseleave"));
+    await nextTick();
 
     expect(removeButton.classes()).toContain(hiddenClass);
   });

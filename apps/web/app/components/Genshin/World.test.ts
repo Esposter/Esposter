@@ -1,8 +1,6 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import GenshinDevConsole from "#src/components/Genshin/Dev/Console/Index.vue";
 import GenshinDev from "#src/components/Genshin/Dev/Index.vue";
-import GenshinDevPanel from "#src/components/Genshin/Dev/Panel/Index.vue";
 import GenshinWorld from "#src/components/Genshin/World.vue";
 import { useGenshinDevSaveCommands } from "#src/composables/genshin/useGenshinDevSaveCommands";
 import { noop } from "@esposter/shared";
@@ -84,9 +82,17 @@ describe("genshinWorld", () => {
     vi.spyOn(window.navigator, "webdriver", "get").mockReturnValue(false);
     const component = await mountDevSurface();
     await flushPromises();
+    // Both are closed until their shortcut opens them, so the player presses each key and the frames are drawn
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "`" }));
+    document.body.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "F2" }));
+    await flushPromises();
 
-    expect(component.findComponent(GenshinDevConsole).exists()).toBe(true);
-    expect(component.findComponent(GenshinDevPanel).exists()).toBe(true);
+    // The panel's first section is the stats overlay's, so its frame is drawn inside the panel
+    expect(component.findAll("h2").map((frame) => frame.text())).toStrictEqual([
+      "Developer console",
+      "Developer panel",
+      "Overlay",
+    ]);
     expect(window).not.toHaveProperty("__dev");
   });
 
@@ -96,8 +102,7 @@ describe("genshinWorld", () => {
     const component = await mountWorld();
     await flushPromises();
 
-    expect(component.findComponent(GenshinDevConsole).exists()).toBe(false);
-    expect(component.findComponent(GenshinDevPanel).exists()).toBe(false);
+    expect(component.findAll("h2")).toHaveLength(0);
     expect(useGenshinDevSaveCommands).not.toHaveBeenCalled();
     expect(window).not.toHaveProperty("__dev");
   });
@@ -112,7 +117,6 @@ describe("genshinWorld", () => {
     expect(window).toHaveProperty("__dev.run");
     expect(useGenshinDevSaveCommands).toHaveBeenCalledTimes(1);
     expect(vi.mocked(useGenshinDevSaveCommands).mock.lastCall?.[0].devRegistry).toBeDefined();
-    expect(component.findComponent(GenshinDevConsole).exists()).toBe(false);
-    expect(component.findComponent(GenshinDevPanel).exists()).toBe(false);
+    expect(component.findAll("h2")).toHaveLength(0);
   });
 });

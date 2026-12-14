@@ -1,39 +1,26 @@
 // @vitest-environment nuxt
 import type { VueWrapper } from "@vue/test-utils";
-import type { z } from "zod";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import ResourceSurveyCreatorChoiceListEditor from "#src/components/Resource/Survey/Creator/ChoiceListEditor.vue";
-import ResourceSurveyCreatorImageChoicesEditor from "#src/components/Resource/Survey/Creator/ImageChoicesEditor.vue";
-import ResourceSurveyCreatorImageUpload from "#src/components/Resource/Survey/Creator/ImageUpload.vue";
 import ResourceSurveyCreatorProperties from "#src/components/Resource/Survey/Creator/Properties.vue";
-import { chooseOption, setFieldValue } from "#src/components/Ui/driveFields.test";
-import UiSchemaForm from "#src/components/Ui/SchemaForm/Index.vue";
-import UiSelect from "#src/components/Ui/Select/Index.vue";
+import { setFieldValue } from "#src/components/Ui/driveFields.test";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { takeOne } from "@esposter/shared";
+import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test } from "vitest";
 import { surveyDocumentSchema, SurveyNodeType } from "vue-survey-engine-headless";
 
-// The keys a form draws, which are the keys of the schema it is given
-const getDrawnKeys = (wrapper: VueWrapper) => {
-  const schema: z.ZodObject = Reflect.get(wrapper.getComponent(UiSchemaForm).props(), "schema");
-  return Object.keys(schema.shape);
+// The labels a form draws, each naming the field it labels
+const getDrawnLabels = (wrapper: VueWrapper) => wrapper.findAll("label").map((label) => label.text());
+
+// The texts a form draws in its spans, which is where a list's name and a file field's label are drawn
+const getDrawnSpans = (wrapper: VueWrapper) => wrapper.findAll("span").map((span) => span.text());
+
+// Opens the first step's select, which the rating's form names by its label
+const openFirstStep = async (wrapper: VueWrapper) => {
+  await wrapper.get('[role="combobox"][aria-label="Rate Min"]').trigger("click");
+  await flushPromises();
 };
-
-// The options a select is given, read from its props
-const getSelectItems = (uiSelect: VueWrapper) =>
-  (uiSelect.props() as { items: { title: string; value: string }[] }).items;
-
-// The select a rating's first step is drawn by: the one whose options include zero, which no other select of a rating
-// Offers
-const findFirstStepSelect = (wrapper: VueWrapper) =>
-  takeOne(
-    wrapper
-      .findAllComponents(UiSelect)
-      .filter((uiSelect) => getSelectItems(uiSelect).some(({ value }) => value === "0")),
-    0,
-  );
 
 // A page holding one question of the given kind, which the panel edits once it is selected
 const createSurveyDocument = (type: SurveyNodeType = SurveyNodeType.RadioGroup, props: Record<string, unknown> = {}) =>
@@ -64,7 +51,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     const question = takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0);
     const renamedProps = { ...question.props, name: "renamed" };
-    await setFieldValue(wrapper.getComponent(UiSchemaForm), "Name", "renamed");
+    await setFieldValue(wrapper, "Name", "renamed");
     await nextTick();
 
     expect(takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0).props).toStrictEqual(renamedProps);
@@ -82,7 +69,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     const question = takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0);
     const initialProps = { ...question.props };
-    await setFieldValue(wrapper.getComponent(UiSchemaForm), "Name", "a{b");
+    await setFieldValue(wrapper, "Name", "a{b");
     await nextTick();
 
     expect(takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0).props).toStrictEqual(initialProps);
@@ -97,11 +84,9 @@ describe("resourceSurveyCreatorProperties", () => {
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
+    await openFirstStep(wrapper);
 
-    expect(getSelectItems(findFirstStepSelect(wrapper)).map(({ title, value }) => ({ title, value }))).toStrictEqual([
-      { title: "0", value: "0" },
-      { title: "1", value: "1" },
-    ]);
+    expect(wrapper.findAll('[role="option"]').map((option) => option.text())).toStrictEqual(["0", "1"]);
   });
 
   test("choosing a first step writes it to the question as a number", async () => {
@@ -114,7 +99,8 @@ describe("resourceSurveyCreatorProperties", () => {
     const { select } = useSurveyCreatorCommands();
     select("/content/0/props/children/0");
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
-    await chooseOption(findFirstStepSelect(wrapper), "0");
+    await openFirstStep(wrapper);
+    await wrapper.get('[role="option"][data-id="0"]').trigger("click");
     await nextTick();
 
     expect(Reflect.get(takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0).props, "rateMin")).toBe(0);
@@ -130,11 +116,11 @@ describe("resourceSurveyCreatorProperties", () => {
     select("/content/0/props/children/0");
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
-    expect(getDrawnKeys(wrapper)).not.toContain("choices");
-    expect(wrapper.findComponent(ResourceSurveyCreatorChoiceListEditor).exists()).toBe(true);
+    expect(getDrawnSpans(wrapper).filter((text) => text === "Choices")).toStrictEqual(["Choices"]);
+    expect(wrapper.find('input[placeholder="Value or value|text"]').exists()).toBe(true);
   });
 
-  test("an image question draws its upload editor beside its form, for the question at the selection", async () => {
+  test("an image question draws its upload editor beside its form, and no choices editor", async () => {
     expect.hasAssertions();
 
     const surveyCreatorStore = useSurveyCreatorStore();
@@ -144,13 +130,11 @@ describe("resourceSurveyCreatorProperties", () => {
     select("/content/0/props/children/0");
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
-    expect(wrapper.findComponent(ResourceSurveyCreatorImageUpload).props("pointer")).toBe(
-      "/content/0/props/children/0",
-    );
-    expect(wrapper.findComponent(ResourceSurveyCreatorImageChoicesEditor).exists()).toBe(false);
+    expect(getDrawnSpans(wrapper)).toContain("Upload image");
+    expect(getDrawnSpans(wrapper)).not.toContain("Add a choice from an image");
   });
 
-  test("an image picker draws its choices editor, and its form leaves the choices to that editor", async () => {
+  test("an image picker draws its choices editor, and no upload editor", async () => {
     expect.hasAssertions();
 
     const surveyCreatorStore = useSurveyCreatorStore();
@@ -160,11 +144,9 @@ describe("resourceSurveyCreatorProperties", () => {
     select("/content/0/props/children/0");
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
-    expect(getDrawnKeys(wrapper)).not.toContain("choices");
-    expect(wrapper.findComponent(ResourceSurveyCreatorImageChoicesEditor).props("pointer")).toBe(
-      "/content/0/props/children/0",
-    );
-    expect(wrapper.findComponent(ResourceSurveyCreatorImageUpload).exists()).toBe(false);
+    expect(getDrawnSpans(wrapper).filter((text) => text === "Choices")).toStrictEqual(["Choices"]);
+    expect(getDrawnSpans(wrapper)).toContain("Add a choice from an image");
+    expect(getDrawnSpans(wrapper)).not.toContain("Upload image");
   });
 
   test("a text question draws neither image editor", async () => {
@@ -177,8 +159,8 @@ describe("resourceSurveyCreatorProperties", () => {
     select("/content/0/props/children/0");
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
-    expect(wrapper.findComponent(ResourceSurveyCreatorImageUpload).exists()).toBe(false);
-    expect(wrapper.findComponent(ResourceSurveyCreatorImageChoicesEditor).exists()).toBe(false);
+    expect(getDrawnSpans(wrapper)).not.toContain("Upload image");
+    expect(getDrawnSpans(wrapper)).not.toContain("Add a choice from an image");
   });
 
   test("with nothing selected, the root's form writes the survey's own texts", async () => {
@@ -191,15 +173,15 @@ describe("resourceSurveyCreatorProperties", () => {
     const { select } = useSurveyCreatorCommands();
     select("");
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
-    const rootKeys = getDrawnKeys(wrapper);
+    const rootLabels = getDrawnLabels(wrapper);
     const renamedRootProps = { ...surveyDocument.value.root.props, title: "Renamed survey" };
-    await setFieldValue(wrapper.getComponent(UiSchemaForm), "Title", "Renamed survey");
+    await setFieldValue(wrapper, "Title", "Renamed survey");
     await nextTick();
 
-    expect(rootKeys).toContain("title");
-    expect(rootKeys).not.toContain("logo");
-    expect(rootKeys).not.toContain("backgroundImage");
-    expect(rootKeys).not.toContain("calculatedValues");
+    expect(rootLabels).toContain("Title");
+    expect(rootLabels).not.toContain("Logo");
+    expect(rootLabels).not.toContain("Background Image");
+    expect(rootLabels).not.toContain("Calculated Values");
     expect(surveyDocument.value.root.props).toStrictEqual(renamedRootProps);
   });
 });

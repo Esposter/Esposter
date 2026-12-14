@@ -4,6 +4,7 @@ import { describe } from "vitest";
 // A DOM without layout never reports a width, so every element the grid observes reports the width given.
 // The spy of `stubResizeObserver` is given that behaviour.
 // Its constructor call carries no target, so only an observed element reports a width.
+// The spy is returned, so a test can read the callback an element's observer was made with.
 export const stubGridWidth = (width: number) => {
   const observe = stubResizeObserver();
   observe.mockImplementation((callback, target) => {
@@ -14,6 +15,8 @@ export const stubGridWidth = (width: number) => {
       callback(entries, {} as ResizeObserver);
     });
   });
+
+  return observe;
 };
 
 describe.todo("stubGridWidth");

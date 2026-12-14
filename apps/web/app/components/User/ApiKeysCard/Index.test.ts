@@ -1,19 +1,19 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import UiEmptyState from "#src/components/Ui/EmptyState.vue";
-import UiErrorState from "#src/components/Ui/ErrorState.vue";
-import UserApiKeysCardConfirmDeleteDialog from "#src/components/User/ApiKeysCard/ConfirmDeleteDialog.vue";
+import { clickDialogButton } from "#src/components/Ui/driveDialogs.test";
 import UserApiKeysCard from "#src/components/User/ApiKeysCard/Index.vue";
-import UserApiKeysCardRow from "#src/components/User/ApiKeysCard/Row.vue";
-import UserSettingsListSkeleton from "#src/components/User/Settings/ListSkeleton.vue";
 import { UserSettingsPageSection } from "#src/models/user/UserSettingsPageSection";
 import { apiKeyDelete, apiKeyList } from "#src/services/auth/authClient.test";
-import { flushPromises } from "@vue/test-utils";
+import { DOMWrapper, flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
-const mountCard = () => mountSuspendedInHost(UserApiKeysCard, { props: { section: UserSettingsPageSection.ApiKeys } });
-
+const mountCard = () =>
+  mountSuspendedInHost(UserApiKeysCard, {
+    attachTo: document.body,
+    props: { section: UserSettingsPageSection.ApiKeys },
+  });
+// The delete dialog is drawn in the body, outside the card, so its confirm is found there by its label
 describe("userApiKeysCard", () => {
   const apiKey = { createdAt: new Date(0), id: v7(), name: "name", permissions: null, start: "start" };
 
@@ -27,8 +27,8 @@ describe("userApiKeysCard", () => {
     });
     const component = await mountCard();
 
-    expect(component.findComponent(UserSettingsListSkeleton).exists()).toBe(true);
-    expect(component.findComponent(UiEmptyState).exists()).toBe(false);
+    expect(component.find('[aria-busy="true"]').exists()).toBe(true);
+    expect(component.text()).not.toContain("No API keys");
 
     releaseRead();
     await flushPromises();
@@ -43,12 +43,12 @@ describe("userApiKeysCard", () => {
     const component = await mountCard();
     await flushPromises();
 
-    expect(component.findComponent(UiErrorState).exists()).toBe(true);
+    expect(component.get('[role="alert"]').get("p").text()).toBe("Something went wrong");
 
-    await component.findComponent(UiErrorState).get("button").trigger("click");
+    await component.get('[role="alert"]').get("button").trigger("click");
     await flushPromises();
 
-    expect(component.findAllComponents(UserApiKeysCardRow)).toHaveLength(1);
+    expect(component.findAll("li")).toHaveLength(1);
   });
 
   test("a read that holds no keys says so", async () => {
@@ -58,7 +58,7 @@ describe("userApiKeysCard", () => {
     const component = await mountCard();
     await flushPromises();
 
-    expect(component.findComponent(UiEmptyState).props("title")).toBe("No API keys");
+    expect(component.get("p[ui-heading]").text()).toBe("No API keys");
   });
 
   // The key stays listed while its delete is out, and a refused delete leaves it listed rather than putting it back
@@ -74,18 +74,17 @@ describe("userApiKeysCard", () => {
     });
     const component = await mountCard();
     await flushPromises();
-    await component.findComponent(UserApiKeysCardRow).get("button").trigger("click");
+    await component.get("li button").trigger("click");
     await flushPromises();
-    const deleting = component.findComponent(UserApiKeysCardConfirmDeleteDialog).props("deleteKey")();
+    await clickDialogButton(new DOMWrapper(document.body), "Delete");
     await deleteReceived;
     await flushPromises();
 
-    expect(component.findAllComponents(UserApiKeysCardRow)).toHaveLength(1);
+    expect(component.findAll("li")).toHaveLength(1);
 
     answerDelete({ data: null, error: { message: " " } });
-    await deleting;
     await flushPromises();
 
-    expect(component.findAllComponents(UserApiKeysCardRow)).toHaveLength(1);
+    expect(component.findAll("li")).toHaveLength(1);
   });
 });

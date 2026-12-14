@@ -2,7 +2,6 @@
 import type { InviteInMessageWithCreator } from "@esposter/db-schema";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import MessageModelRoomInviteEditButton from "#src/components/Message/Model/Room/Invite/EditButton.vue";
 import MessageModelRoomInviteRow from "#src/components/Message/Model/Room/Invite/Row.vue";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
@@ -48,7 +47,7 @@ describe("messageModelRoomInviteRow", () => {
         props: { invite, isCreator: true, roomId },
       });
 
-      expect(component.findComponent(MessageModelRoomInviteEditButton).exists()).toBe(isOffered);
+      expect(component.find('[aria-label="Edit invite link"]').exists()).toBe(isOffered);
     },
   );
 });

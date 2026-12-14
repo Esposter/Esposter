@@ -34,9 +34,12 @@ interface Row {
 
 const getRowTexts = (component: VueWrapper) =>
   component.findAll("tbody tr").map((row) => row.findAll("td").map((cell) => cell.text()));
-// A generic SFC's model props do not reach the typed `props(key)`, so the table's props are read whole
-const getTableProps = (component: VueWrapper) =>
-  component.findComponent(UiDataTable).props() as Record<string, unknown>;
+// The range the footer reads out, such as "1–2 of 3", which is the page the reader is on
+const getRangeText = (component: VueWrapper) =>
+  component
+    .findAll("footer span")
+    .map((span) => span.text())
+    .find((text) => text.includes(" of "));
 
 describe("uiDataTable", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
@@ -82,7 +85,6 @@ describe("uiDataTable", () => {
 
       await header.get("button").trigger("click");
 
-      expect(getTableProps(component).sortBy).toStrictEqual([{ key: "name", order: SortOrder.Asc }]);
       expect(header.attributes("aria-sort")).toBe("ascending");
 
       await header.get("button").trigger("click");
@@ -95,18 +97,18 @@ describe("uiDataTable", () => {
 
       const component = mountTable();
       const [pageCheckbox, firstRowCheckbox] = component.findAll('[role="checkbox"]');
+      const getCheckedStates = () =>
+        component.findAll('[role="checkbox"]').map((checkbox) => checkbox.attributes("aria-checked"));
 
       expect(firstRowCheckbox?.attributes("aria-label")).toBe("Select 0");
 
       await firstRowCheckbox?.trigger("click");
 
-      expect(getTableProps(component).selectedIds).toStrictEqual(["0"]);
-      expect(pageCheckbox?.attributes("aria-checked")).toBe("mixed");
+      expect(getCheckedStates()).toStrictEqual(["mixed", "true", "false"]);
 
       await pageCheckbox?.trigger("click");
 
-      expect(getTableProps(component).selectedIds).toStrictEqual(["0", "1"]);
-      expect(pageCheckbox?.attributes("aria-checked")).toBe("true");
+      expect(getCheckedStates()).toStrictEqual(["true", "true", "true"]);
     });
 
     test("hands each header cell and data cell the props its call site gives them", () => {
@@ -176,7 +178,7 @@ describe("uiDataTable", () => {
       const next = component.get('button[aria-label="Next page"]');
       await next.trigger("click");
 
-      expect(getTableProps(component).page).toBe(2);
+      expect(getRangeText(component)).toBe("3–3 of 3");
       expect(next.attributes("disabled")).toBe("");
     });
 
@@ -184,14 +186,16 @@ describe("uiDataTable", () => {
       expect.hasAssertions();
 
       const component = mountTable();
+      const previous = component.get('button[aria-label="Previous page"]');
       await component.setProps({ itemsLength: 0, page: 2 });
 
-      expect(getTableProps(component).page).toBe(2);
+      expect(previous.attributes("disabled")).toBeUndefined();
 
       await component.setProps({ itemsLength: 3 });
       await component.setProps({ itemsLength: 2 });
 
-      expect(getTableProps(component).page).toBe(1);
+      expect(getRangeText(component)).toBe("1–2 of 2");
+      expect(previous.attributes("disabled")).toBe("");
     });
 
     test("closes a group from its header, which says whether it is open", async () => {
@@ -262,9 +266,9 @@ describe("uiDataTable", () => {
       await nameHeader?.trigger("click");
       await valueHeader?.trigger("click");
 
-      expect(getTableProps(component).sortBy).toStrictEqual([
-        { key: "name", order: SortOrder.Asc },
-        { key: "value", order: SortOrder.Asc },
+      expect(component.findAll("th").map((header) => header.attributes("aria-sort"))).toStrictEqual([
+        "ascending",
+        "ascending",
       ]);
       expect(getRowTexts(component)).toStrictEqual([
         ["0", "9"],
@@ -279,7 +283,7 @@ describe("uiDataTable", () => {
       const component = mountClientTable();
       await component.setProps({ page: 2, search: "9" });
 
-      expect(getTableProps(component).page).toBe(1);
+      expect(getRangeText(component)).toBe("1–1 of 1");
       expect(getRowTexts(component)).toStrictEqual([["0", "9"]]);
     });
 
