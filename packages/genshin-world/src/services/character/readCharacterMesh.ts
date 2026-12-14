@@ -23,7 +23,6 @@ import { z } from "zod";
 
 // Validate each optional clip independently while keeping the publisher's record schema strict
 const motionEntries = z.record(characterMotionRecordSchema.keyType, z.unknown());
-
 // A character's model from its pack: the PMX is read, then every texture a material draws with, read once.
 // Its texture, its sphere map and its toon ramp are each read where the file names one in the model's list.
 // Each is decoded for each role it is drawn in, as a colour and as a toon ramp, since a toon is read differently.
@@ -48,13 +47,13 @@ export const readCharacterMesh = (
         const file = await characterPackReader.readFile(CHARACTER_MOTION_PATH);
         if (!file) return undefined;
         const entries = motionEntries.parse(jsonDateParse(await file.text()));
-        const motion: CharacterMotionRecord = {};
+        const clips: CharacterMotionRecord = {};
         for (const [name, entry] of Object.entries(entries)) {
           const clip = characterMotionRecordSchema.valueType.safeParse(entry);
-          if (clip.success) motion[name] = clip.data;
+          if (clip.success) clips[name] = clip.data;
           else console.warn(`Ignoring invalid motion clip ${name}`, clip.error);
         }
-        return motion;
+        return clips;
       }).match(
         (record) => record,
         (error) => {
