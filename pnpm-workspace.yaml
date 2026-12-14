@@ -87,8 +87,8 @@ catalog:
   "@tiptap/static-renderer": ^3.35.2
   "@tiptap/suggestion": ^3.35.2
   "@tiptap/vue-3": ^3.35.2
-  "@trpc/client": ^11.36.14
-  "@trpc/server": ^11.36.14
+  "@trpc/client": ^11.36.15
+  "@trpc/server": ^11.36.15
   "@tsdown/css": ^0.23.10
   "@tsrs/win32-x64": ^7.1.0-rc.4
   "@types/esquery": ^1.5.4
@@ -155,7 +155,7 @@ catalog:
   neverthrow: ^8.2.0
   # @TODO: https://github.com/nitrojs/nitro/releases/tag/v3.0.0 — back to a range once Nitro 3 reaches `latest`
   nitro: npm:nitro-nightly@latest
-  node-html-parser: ^9.0.21
+  node-html-parser: ^9.0.22
   # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to a range once Nuxt 5 reaches `latest`
   nuxt: npm:nuxt-nightly@5x
   ohash: ^2.0.12

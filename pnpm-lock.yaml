@@ -350,11 +350,11 @@ catalogs:
       specifier: ^3.35.2
       version: 3.35.2
     '@trpc/client':
-      specifier: ^11.36.14
-      version: 11.36.14
+      specifier: ^11.36.15
+      version: 11.36.15
     '@trpc/server':
-      specifier: ^11.36.14
-      version: 11.36.14
+      specifier: ^11.36.15
+      version: 11.36.15
     '@tsdown/css':
       specifier: ^0.23.10
       version: 0.23.10
@@ -530,8 +530,8 @@ catalogs:
       specifier: npm:nitro-nightly@latest
       version: 3.0.1-20261211-185427-d6198558
     node-html-parser:
-      specifier: ^9.0.21
-      version: 9.0.21
+      specifier: ^9.0.22
+      version: 9.0.22
     nuxt:
       specifier: npm:nuxt-nightly@5x
       version: 5.0.0-2612132136-9c79a4c
@@ -799,7 +799,7 @@ importers:
         version: 0.8.4
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.21
+        version: 9.0.22
       temporal-polyfill:
         specifier: 'catalog:'
         version: 1.0.9
@@ -966,10 +966,10 @@ importers:
         version: 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.6.0-rc.19(typescript@6.0.3))
       '@trpc/client':
         specifier: 'catalog:'
-        version: 11.36.14(@trpc/server@11.36.14(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
+        version: 11.36.15(@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
       '@trpc/server':
         specifier: 'catalog:'
-        version: 11.36.14(@types/ws@8.18.2)(typescript@6.0.3)
+        version: 11.36.15(@types/ws@8.18.2)(typescript@6.0.3)
       '@vuetify/v0':
         specifier: 'catalog:'
         version: 1.4.0(@floating-ui/dom@1.8.0)(@vue/devtools-api@8.2.1)(vue@3.6.0-rc.19(typescript@6.0.3))
@@ -1044,7 +1044,7 @@ importers:
         version: link:../../packages/mjml-blocks
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.21
+        version: 9.0.22
       onnxruntime-common:
         specifier: 'catalog:'
         version: 1.31.1
@@ -1322,7 +1322,7 @@ importers:
         version: 4.4.0
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.21
+        version: 9.0.22
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1707,7 +1707,7 @@ importers:
         version: link:../shared
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.21
+        version: 9.0.22
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1834,7 +1834,7 @@ importers:
         version: 8.2.0
       node-html-parser:
         specifier: 'catalog:'
-        version: 9.0.21
+        version: 9.0.22
       parse5:
         specifier: 'catalog:'
         version: 8.1.1
@@ -1918,7 +1918,7 @@ importers:
         version: link:../shared-node
       '@trpc/server':
         specifier: 'catalog:'
-        version: 11.36.14(@types/ws@8.18.2)(typescript@6.0.3)
+        version: 11.36.15(@types/ws@8.18.2)(typescript@6.0.3)
       msw:
         specifier: 'catalog:'
         version: 3.0.10(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -1934,7 +1934,7 @@ importers:
         version: 1.1.0
       '@trpc/client':
         specifier: 'catalog:'
-        version: 11.36.14(@trpc/server@11.36.14(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
+        version: 11.36.15(@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -1964,10 +1964,10 @@ importers:
         version: '@nuxt/schema-nightly@5.0.0-2612132136-9c79a4c(d74e1e29ac0e6e9936150429d1d301d9)'
       '@trpc/client':
         specifier: 'catalog:'
-        version: 11.36.14(@trpc/server@11.36.14(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
+        version: 11.36.15(@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
       '@trpc/server':
         specifier: 'catalog:'
-        version: 11.36.14(@types/ws@8.18.2)(typescript@6.0.3)
+        version: 11.36.15(@types/ws@8.18.2)(typescript@6.0.3)
       crossws:
         specifier: 'catalog:'
         version: 0.4.17(srvx@1.0.10)
@@ -5723,14 +5723,14 @@ packages:
       '@tiptap/pm': 3.35.2
       vue: ^3.0.0
 
-  '@trpc/client@11.36.14':
-    resolution: {integrity: sha512-VCQ6Yp72Qq23TgpWEUgaWMl2Yn9+XUY5XOemvm9Bb3wG9JwSQiV00hbGS0SkoIol7GtE/ZOcZXIIwXbB7s5fxg==}
+  '@trpc/client@11.36.15':
+    resolution: {integrity: sha512-2vtexava9PsC7GM/G7QXjDeSFnOxTD+tzJ6oSPw96TKyoyatO6mkvRsvNkVWCvQwuTZt03CZUY1eDaokTga33A==}
     peerDependencies:
-      '@trpc/server': 11.36.14
+      '@trpc/server': 11.36.15
       typescript: '>=5.7.2'
 
-  '@trpc/server@11.36.14':
-    resolution: {integrity: sha512-Q902FJrSXOtBwlUtymT0t5k0RzgZoub+VFdMrV8llJcp8skKUwWsiFwC9BTHryfKV+NaPzdtNl9hQs+gjetJfQ==}
+  '@trpc/server@11.36.15':
+    resolution: {integrity: sha512-DVkajQXJurSAmRZvMHje2FdHR31y90S9agENaDf3LTJDvQR5l9c2wVn/66mL/VTUnmWzw8yVVi93cyPr87q9rA==}
     peerDependencies:
       '@types/aws-lambda': '*'
       '@types/express': '*'
@@ -9112,8 +9112,8 @@ packages:
     engines: {node: ^20.17.0 || >=22.9.0}
     hasBin: true
 
-  node-html-parser@9.0.21:
-    resolution: {integrity: sha512-HGMYwG8mb3+mbib2YfiaT3FK2ODqvMpEtWj8X5LqsFZkOPKfSitcgS7+txVALR4lGu8LMtU1jWUP++kTOoGalw==}
+  node-html-parser@9.0.22:
+    resolution: {integrity: sha512-R7HD3fEyVwkK7bTGYVEZSJF6XhTOvshPDSenuDVv7wDqXlnGxddVsyT3KkWFneKuTX0n2jnru3Hq01xEDbEPXA==}
 
   node-int64@0.4.0:
     resolution: {integrity: sha512-O5lz91xSOeoXP6DulyHfllpq+Eg00MWitZIbtPfoSEvqIHdl5gfcY6hYzDWnj0qD5tz52PI08u9qUvSVeUBeHw==}
@@ -14887,12 +14887,12 @@ snapshots:
       '@tiptap/extension-bubble-menu': 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
       '@tiptap/extension-floating-menu': 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
 
-  '@trpc/client@11.36.14(@trpc/server@11.36.14(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)':
+  '@trpc/client@11.36.15(@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
-      '@trpc/server': 11.36.14(@types/ws@8.18.2)(typescript@6.0.3)
+      '@trpc/server': 11.36.15(@types/ws@8.18.2)(typescript@6.0.3)
       typescript: 6.0.3
 
-  '@trpc/server@11.36.14(@types/ws@8.18.2)(typescript@6.0.3)':
+  '@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
     optionalDependencies:
@@ -18649,7 +18649,7 @@ snapshots:
       undici: 6.29.2
       which: 6.0.1
 
-  node-html-parser@9.0.21:
+  node-html-parser@9.0.22:
     dependencies:
       css-select: 7.0.0
       entities: 8.1.0
