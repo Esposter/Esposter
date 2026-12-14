@@ -63,5 +63,6 @@ The parity commands read three further measures from the same frames.
 
 ## Open
 
+- [ ] **The game's noise reading reproduces what ships** — unresolved: the reference estimate disagrees with the stored values (under "The noise read back" above, 0.0170 stored against 0.0717 at 63 Hz, and 0.0240 against 0.0000 at 125 Hz); `pnpm -C scripts genshin:parity noise` must print each band's reading of the game beside what ships, the two agreeing.
 - [ ] **A band gain fitted to half a segment's frames leaves about as much distance as none** — no source yet: no half-frame fit run is recorded; `fitBandGain` (`scripts/src/services/genshinParity/music/fitBandGain.ts`) fitted on half a segment's frames and scored on the rest would show it.
 - [ ] **Solved in the score's own bands, the solve's distance came within a few tenths of a decibel of what `listen` measured** — no source yet: no solve-against-`listen` comparison is recorded; `pnpm -C scripts genshin:parity listen` printing the same render's distance beside the solve's would show it.
