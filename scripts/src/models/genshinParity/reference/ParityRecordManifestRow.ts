@@ -1,6 +1,7 @@
 import type { ParityStoredFile } from "#src/models/genshinParity/reference/ParityStoredFile";
 
-import { parityStoredFileSchema, sourceFormatSchema } from "#src/models/genshinParity/reference/ParityStoredFile";
+import { parityStoredFileSchema } from "#src/models/genshinParity/reference/ParityStoredFile";
+import { sourceFormatSchema } from "#src/models/genshinParity/reference/SourceFormat";
 import { z } from "zod";
 
 // A record: a file a person can only have on disk, named by its path from the parity folder it is restored to

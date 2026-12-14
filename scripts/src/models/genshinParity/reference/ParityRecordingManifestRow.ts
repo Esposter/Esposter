@@ -2,7 +2,8 @@ import type { ParityReferenceAttribution } from "#src/models/genshinParity/refer
 import type { ParityStoredFile } from "#src/models/genshinParity/reference/ParityStoredFile";
 
 import { parityReferenceAttributionSchema } from "#src/models/genshinParity/reference/ParityReferenceAttribution";
-import { parityStoredFileSchema, sourceFormatSchema } from "#src/models/genshinParity/reference/ParityStoredFile";
+import { parityStoredFileSchema } from "#src/models/genshinParity/reference/ParityStoredFile";
+import { sourceFormatSchema } from "#src/models/genshinParity/reference/SourceFormat";
 import { z } from "zod";
 
 // A public recording in the captures folder, named by its file name.

@@ -2,6 +2,9 @@ import type { ReadSet } from "#src/models/realtime/ReadSet";
 
 import { shiftLevel } from "#src/services/realtime/shiftLevel";
 
+// The read set of the statements a procedure awaited through its handle, merged into one set of facts. Each statement
+// Numbers its levels from zero, so the merged read set moves a statement's level numbers past the levels the statements
+// Before it opened
 export const getShiftedReadSet = (readSet: ReadSet, offset: number): ReadSet => ({
   ...readSet,
   filters: readSet.filters.map((filter) => ({ ...filter, level: shiftLevel(filter.level, offset) })),

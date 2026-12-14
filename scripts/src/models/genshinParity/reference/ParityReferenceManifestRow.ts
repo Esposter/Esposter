@@ -4,7 +4,7 @@ import type { ParityReferenceManifestImage } from "#src/models/genshinParity/ref
 import { parityReferenceAttributionSchema } from "#src/models/genshinParity/reference/ParityReferenceAttribution";
 import { ParityReferenceKind } from "#src/models/genshinParity/reference/ParityReferenceKind";
 import { parityReferenceManifestImageSchema } from "#src/models/genshinParity/reference/ParityReferenceManifestImage";
-import { sourceFormatSchema } from "#src/models/genshinParity/reference/ParityStoredFile";
+import { sourceFormatSchema } from "#src/models/genshinParity/reference/SourceFormat";
 import { z } from "zod";
 
 // One reference, by its id: its committed image's hash and dimensions, and its plate when its entry has one.
