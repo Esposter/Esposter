@@ -1,5 +1,4 @@
 // @vitest-environment nuxt
-/* oxlint-disable selector-ban/no-restricted-syntax -- runtime: happy-dom gives the canvas frame no document to key */
 import type { ResourceListPage } from "#shared/models/resource/ResourceListPage";
 import type { VueWrapper } from "@vue/test-utils";
 
@@ -24,7 +23,6 @@ import {
   TEST_GREY_RGB_VALUE,
 } from "#shared/services/pageBuilder/critique/constants.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
-import PageBuilderCanvas from "#src/components/PageBuilder/Canvas/Index.vue";
 import PageBuilderEditor from "#src/components/PageBuilder/Editor.vue";
 import { UiDialogPlacement } from "#src/models/ui/UiDialogPlacement";
 import { findSheet } from "#src/services/editor/findSheet.test";
@@ -62,6 +60,11 @@ const editorRoot = (component: Pick<VueWrapper, "element">) => {
 
   return root;
 };
+// The frame's keys stop at its document, as an iframe's do, so the one the canvas forwards is the only copy the window
+// Gets
+const stopAtFrame = (event: KeyboardEvent) => {
+  event.stopPropagation();
+};
 // The size class is read from the display composable, so a test says how small the window is before the editor mounts
 const display = vi.hoisted(() => ({ isCompact: false, isMobile: false }));
 vi.mock(import("#src/composables/ui/useUiDisplay"), async (importOriginal) => {
@@ -82,6 +85,13 @@ describe("pageBuilderEditor", () => {
   // The settings tabs are the inspector's, which the layout names by its region's name
   const settingsTabs = `[role="tablist"][aria-label="${PAGE_BUILDER_REGION_NAME_MAP[PAGE_BUILDER_REGION_ID_MAP.Inspector]}"] [role="tab"]`;
   const problemRows = '[role="dialog"] button';
+  // The canvas hears its keys on the document its content is drawn in, which happy-dom gives the iframe no page for, so
+  // The frame is drawn as its own slot in the app's document, where a key pressed on the canvas reaches its listener
+  const FrameStub = defineComponent(
+    (_props, { slots }) =>
+      () =>
+        h("div", slots.default?.()),
+  );
 
   beforeEach(() => {
     display.isCompact = false;
@@ -587,13 +597,15 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
-    // An element of the frame's document comes from another realm, so it fails instanceof Element against this window's
-    const frameButton: { closest: () => unknown; tagName: string } = { closest: () => frameButton, tagName: "BUTTON" };
-    const event = new KeyboardEvent("keydown", { key: "Enter" });
-    Object.defineProperty(event, "target", { value: frameButton });
+    const component = await mountSuspendedInHost(PageBuilderEditor, {
+      attachTo: document.body,
+      global: { stubs: { PageBuilderCanvasFrame: FrameStub } },
+      props: { kind: webpageKind, resourceId },
+    });
+    const button = document.createElement("button");
+    component.get('[aria-label="Canvas of the page"]').element.append(button);
 
-    component.findComponent(PageBuilderCanvas).vm.$emit("canvasKeydown", event);
+    await pressKey({ key: "Enter" }, button);
 
     expect(getEditingNodeId(resourceId)).toBe("");
   });
@@ -649,10 +661,19 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, {
+      attachTo: document.body,
+      global: { stubs: { PageBuilderCanvasFrame: FrameStub } },
+      props: { kind: webpageKind, resourceId },
+    });
 
-    const canvas = component.findComponent(PageBuilderCanvas);
-    canvas.vm.$emit("canvasKeydown", new KeyboardEvent("keydown", { key: "Delete" }));
+    // A key in an iframe never reaches the window that holds it, so the window hears only the copy the canvas forwards
+    document.addEventListener("keydown", stopAtFrame);
+    onTestFinished(() => {
+      document.removeEventListener("keydown", stopAtFrame);
+    });
+
+    await pressKey({ key: "Delete" }, component.get('[aria-label="Canvas of the page"]').element);
 
     expect(getDocument(resourceId)?.content.map(({ props }) => props.id)).toStrictEqual([TEST_OTHER_ID]);
   });
@@ -673,10 +694,13 @@ describe("pageBuilderEditor", () => {
       root: TEST_ROOT,
     });
     setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspendedInHost(PageBuilderEditor, { props: { kind: webpageKind, resourceId } });
+    const component = await mountSuspendedInHost(PageBuilderEditor, {
+      attachTo: document.body,
+      global: { stubs: { PageBuilderCanvasFrame: FrameStub } },
+      props: { kind: webpageKind, resourceId },
+    });
 
-    const canvas = component.findComponent(PageBuilderCanvas);
-    canvas.vm.$emit("canvasKeydown", new KeyboardEvent("keydown", { key: "Enter" }));
+    await pressKey({ key: "Enter" }, component.get('[aria-label="Canvas of the page"]').element);
 
     expect(getEditingNodeId(resourceId)).toBe(TEST_ROOT_TEXT_ID);
   });

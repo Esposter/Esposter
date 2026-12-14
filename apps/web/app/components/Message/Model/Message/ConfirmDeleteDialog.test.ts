@@ -1,7 +1,7 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageConfirmDeleteDialog from "#src/components/Message/Model/Message/ConfirmDeleteDialog.vue";
-import UiConfirmDialog from "#src/components/Ui/ConfirmDialog.vue";
+import { clickDialogButton } from "#src/components/Ui/clickDialogButton.test";
 import { createOptimisticMessage } from "#src/services/message/createOptimisticMessage";
 import { createUser } from "#src/services/message/user/createUser.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
@@ -11,7 +11,7 @@ import { useMessageDialogStore } from "#src/store/message/dialog";
 import { useUserStore } from "#src/store/message/user/index";
 import { setRouteId } from "#src/util/router/setRouteId.test";
 import { MessageType } from "@esposter/db-schema";
-import { flushPromises } from "@vue/test-utils";
+import { DOMWrapper, flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -32,10 +32,8 @@ describe("messageModelMessageConfirmDeleteDialog", () => {
       await deleteReleased;
       throw TEST_TRPC_ERROR;
     });
-    // Only the confirm dialog is stubbed: a shallow mount would stub the component under test, now the host's child
-    const component = await mountSuspendedInHost(MessageModelMessageConfirmDeleteDialog, {
-      global: { stubs: { UiConfirmDialog: true } },
-    });
+    // The dialog is drawn in the body, outside the component, so its confirm is found there by its label
+    await mountSuspendedInHost(MessageModelMessageConfirmDeleteDialog, { attachTo: document.body });
     setRouteId(roomId);
     const dataStore = useDataStore();
     const { items } = storeToRefs(dataStore);
@@ -55,13 +53,12 @@ describe("messageModelMessageConfirmDeleteDialog", () => {
     deletingMessageId.value = deletedMessage.id;
     await flushPromises();
 
-    const deleted = component.getComponent(UiConfirmDialog).props("confirm")();
+    await clickDialogButton(new DOMWrapper(document.body), "Delete");
     await deleteRequested;
     // A message a subscription delivered while the delete was in flight
     const arrivedMessage = createOptimisticMessage({ message, roomId, type: MessageType.Message }, userId);
     getSlice(roomId).items.value = [deletedMessage, arrivedMessage];
     releaseDelete();
-    await deleted;
     await flushPromises();
 
     expect(items.value.map(({ id }) => id)).toStrictEqual([deletedMessage.id, arrivedMessage.id]);

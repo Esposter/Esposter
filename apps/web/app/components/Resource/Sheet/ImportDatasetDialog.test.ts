@@ -18,6 +18,8 @@ import { describe, expect, test, vi } from "vitest";
 
 describe("resourceSheetImportDatasetDialog", () => {
   const { trpcMsw } = setupMswTrpc();
+  // The dialog's model is its only way out, and the host mounts it as a child, so it is heard through its handler
+  const onUpdateModelValue = vi.fn<(value: boolean) => void>();
 
   // The survey list answers its read with the given surveys, and the promise it returns settles once it has answered
   const answerSurveysRead = (surveys: ResourceListItem[]) => {
@@ -31,7 +33,9 @@ describe("resourceSheetImportDatasetDialog", () => {
   // Opens the dialog over the survey list once it is read, then picks the survey
   const openAndPick = async (survey: ResourceListItem) => {
     const surveysRead = answerSurveysRead([survey]);
-    const wrapper = await mountSuspendedInHost(ResourceSheetImportDatasetDialog, { props: { modelValue: false } });
+    const wrapper = await mountSuspendedInHost(ResourceSheetImportDatasetDialog, {
+      props: { modelValue: false, "onUpdate:modelValue": onUpdateModelValue },
+    });
     await wrapper.setProps({ modelValue: true });
     await surveysRead;
     await flushPromises();
@@ -56,7 +60,7 @@ describe("resourceSheetImportDatasetDialog", () => {
     await datasetRead;
     await flushPromises();
 
-    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(onUpdateModelValue).not.toHaveBeenCalled();
   });
 
   // A Sheet import keeps the sheet's working copy as a revision first, so a revision that fails reads no survey and
@@ -78,7 +82,7 @@ describe("resourceSheetImportDatasetDialog", () => {
     await flushPromises();
 
     expect(readDataset).not.toHaveBeenCalled();
-    expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+    expect(onUpdateModelValue).not.toHaveBeenCalled();
   });
 
   // The survey list is read to its end, so a survey past the first page is still offered to import
