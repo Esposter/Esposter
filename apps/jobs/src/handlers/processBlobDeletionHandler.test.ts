@@ -13,7 +13,17 @@ import {
   openMockBuckets,
   userObjectCalls,
 } from "@esposter/db-mock/workers";
-import { MAX_CONCURRENT_BLOB_DELETIONS, StorageBucket, storageLedgerInStorage, usersInAuth } from "@esposter/db-schema";
+import {
+  getResourceFileBlobName,
+  MAX_CONCURRENT_BLOB_DELETIONS,
+  ResourceType,
+  resourcesInResource,
+  resourceWorkingAssetsInResource,
+  StorageBucket,
+  storageLedgerInStorage,
+  usersInAuth,
+} from "@esposter/db-schema";
+import { takeOne } from "@esposter/shared";
 import { v7 } from "uuid";
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
@@ -76,7 +86,7 @@ describe(processBlobDeletionHandler, () => {
 
   beforeAll(async () => {
     mockDb = (await createMockDb()).db;
-    await openMockBuckets([StorageBucket.MessageAssets]);
+    await openMockBuckets([StorageBucket.MessageAssets, StorageBucket.ResourceAssets]);
     await mockDb.insert(usersInAuth).values(createUser(userId));
   });
 
@@ -85,6 +95,7 @@ describe(processBlobDeletionHandler, () => {
     vi.restoreAllMocks();
     await clearMockBuckets();
     await mockDb.delete(storageLedgerInStorage);
+    await mockDb.delete(resourcesInResource);
     await mockDb.update(usersInAuth).set({ storageBytesUsed: 0 });
   });
 
@@ -114,6 +125,32 @@ describe(processBlobDeletionHandler, () => {
     } satisfies BlobDeletionQueueMessage);
 
     await expect(readContainer()).resolves.toStrictEqual([blobName]);
+  });
+
+  // An undo can name a resource asset again through a row that does not touch its object, so a decided deletion keeps
+  // the one a row names and still deletes the one none names
+  test("a named resource deletion keeps an asset a row names again and deletes one no row names", async () => {
+    expect.hasAssertions();
+
+    const resourceId = takeOne(
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name: "name", resourceType: ResourceType.Webpage, userId })
+        .returning(),
+    ).id;
+    const assetHash = "a".repeat(64);
+    const referencedBlobName = getResourceFileBlobName(resourceId, assetHash);
+    const unreferencedBlobName = getResourceFileBlobName(resourceId, "b".repeat(64));
+    await mockDb.insert(resourceWorkingAssetsInResource).values({ assetHash, resourceId });
+    await seedBlob(StorageBucket.ResourceAssets, referencedBlobName);
+    await seedBlob(StorageBucket.ResourceAssets, unreferencedBlobName);
+    await processBlobDeletionHandler({
+      blobNames: [referencedBlobName, unreferencedBlobName],
+      decidedAt: new Date(),
+      storageBucket: StorageBucket.ResourceAssets,
+    } satisfies BlobDeletionQueueMessage);
+
+    await expect(readBlobNames(StorageBucket.ResourceAssets)).resolves.toStrictEqual([referencedBlobName]);
   });
 
   // A replayed deletion whose blob was written before its decision is the blob the decision judged, so it still goes

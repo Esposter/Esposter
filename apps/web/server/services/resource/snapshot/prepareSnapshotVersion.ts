@@ -6,9 +6,9 @@ import { createSnapshotKeyframeStore } from "#server/services/resource/snapshot/
 import { getSnapshotAssetHashes } from "#server/services/resource/snapshot/getSnapshotAssetHashes";
 import { getSnapshotSummary } from "#server/services/resource/snapshot/getSnapshotSummary";
 import { getSnapshotUrlAssetHashes } from "#server/services/resource/snapshot/getSnapshotUrlAssetHashes";
-import { readReferencedAssetHashes } from "#server/services/resource/snapshot/readReferencedAssetHashes";
 import { readSnapshotAnchor } from "#server/services/resource/snapshot/readSnapshotAnchor";
 import { touchSnapshotAssets } from "#server/services/resource/snapshot/touchSnapshotAssets";
+import { readReferencedAssetHashes } from "@esposter/db";
 import { DatabaseEntityType, SnapshotChannel } from "@esposter/db-schema";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
 

@@ -17,6 +17,8 @@ export const publishBlobDeletion = (
   blobNames: (() => Promise<string[]>) | string[],
   // The instant the names were judged unreferenced, forwarded so the handler keeps any blob written after it
   decidedAt?: Date,
+  // Seconds the queue holds the deletion before delivering it, for names still inside their grace window
+  delaySeconds?: number,
 ) =>
   getResultAsync(async () => {
     const blobNamesValue = typeof blobNames === "function" ? await blobNames() : blobNames;
@@ -35,6 +37,9 @@ export const publishBlobDeletion = (
       };
       /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Committed prefix: a failed chunk stops the ones
          behind it, and every chunk before it stays durable for a redelivery */
-      await getJobQueue(QueueJob.ProcessBlobDeletion).send(blobDeletionQueueMessage);
+      await getJobQueue(QueueJob.ProcessBlobDeletion).send(
+        blobDeletionQueueMessage,
+        delaySeconds ? { delaySeconds } : undefined,
+      );
     }
   });

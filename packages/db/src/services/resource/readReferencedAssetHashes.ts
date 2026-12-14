@@ -1,5 +1,4 @@
-import type { Context } from "#server/trpc/context";
-import type { ResourceInResource } from "@esposter/db-schema";
+import type { Database, ResourceInResource } from "@esposter/db-schema";
 
 import { resourceVersionAssetsInResource, resourceWorkingAssetsInResource } from "@esposter/db-schema";
 import { eq } from "drizzle-orm";
@@ -7,7 +6,7 @@ import { eq } from "drizzle-orm";
 // Every asset a row of this resource names, in a stored version or in the working copy. A row keeps its asset, so a
 // Write that names one has no grace window to restart for it, and a write is only owed a touch for the rest.
 export const readReferencedAssetHashes = async (
-  db: Context["db"],
+  db: Database,
   resourceId: ResourceInResource["id"],
 ): Promise<Set<string>> => {
   const [versionRows, workingRows] = await Promise.all([

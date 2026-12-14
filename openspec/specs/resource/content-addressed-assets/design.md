@@ -32,9 +32,12 @@ Release. Every path that can leave a file unreferenced hands its candidate hashe
 ```mermaid
 flowchart TD
   released["Release, on every path"] --> lock["Read the rows under the resource lock"]
-  lock --> held{"Named by a version or working-copy row, or written within the grace window?"}
-  held -->|yes| keep["Kept"]
-  held -->|no| delete["Deletion published after the rows are dropped"]
+  lock --> named{"Named by a version or working-copy row?"}
+  named -->|yes| keep["Kept"]
+  named -->|no| window{"Written within the grace window?"}
+  window -->|no| now["Deletion published now"]
+  window -->|yes| delayed["Deletion published, delayed until the window has passed"]
+  delayed --> due["Handler keeps a blob a row names again, or one written after the decision"]
 ```
 
 ## Working-copy references
@@ -68,7 +71,7 @@ A reserve names the old content's assets and the new content's together, so a wr
 - **Version reference rows** live in `resourceVersionAssetsInResource`, keyed by resource, channel, version and asset hash, with a composite foreign key to the version row and cascade delete. `getSnapshotVersionWrites` writes a version's rows under the resource lock, from `getSnapshotAssetHashes` run on the serialized content it stores. `saveResourceContent` runs the same scan on the content it is about to write.
 - **Working-copy rows** live in `resourceWorkingAssetsInResource`, keyed by resource and asset hash, with a foreign key to the resource and cascade delete. They name exactly the assets the working content embeds. The single content writer, `saveResourceContent`, is the only writer: `reserveWorkingAssets` checks and touches only the newly referenced assets under the resource lock, and `pruneWorkingAssets` deletes the rows the new content drops as its own statement once the object has landed. The hashes it drops are released afterwards through `releaseResourceAssets`.
 - **A published version never names a missing file by url.** Under the same lock, `prepareSnapshotVersion` touches each url of the resource's own file the content names, and every other hash it carries that no row of the resource names, and fails a published write when a url of this resource's own file names one that is not stored, with "cannot store content naming a missing asset". The refusal reads urls only (`getSnapshotUrlAssetHashes`). A bare id is not held to it, since a 64-hex token can be a digest in text rather than a file, and a page that names no file must not fail on one. A url of another resource is not held to it either, since this resource does not serve that file, and refusing it would fail a duplicated or blueprint-deployed page. A publish that races a file delete therefore fails cleanly when the file was named by url, instead of publishing a page with broken images. Other channels keep the content as the owner wrote it: a revision or a restore naming a gone file is data, not a failed write, so a restore is never blocked by a broken reference in the working copy.
-- **Release is one function for every path.** `releaseResourceAssets` is called by an eviction, an unpublish, a file delete, and a save that drops working-copy rows. It reads only the two row sets, version rows and working-copy rows, under the resource lock. It never downloads or scans the working content object. A candidate is deleted only if neither set names it and its object was not written within the grace window. The grace window is `ASSET_GRACE_MS`.
+- **Release is one function for every path.** `releaseResourceAssets` is called by an eviction, an unpublish, a file delete, and a save that drops working-copy rows. It reads only the two row sets, version rows and working-copy rows, under the resource lock. It never downloads or scans the working content object. A candidate that neither set names is deleted. One whose object was written within the grace window is not dropped: its deletion is published with a delay that ends the window, decided at the newest upload among them, so the handler keeps any blob written again after that. When the deletion lands, the handler also keeps a blob that a row names again, so an undo or a save inside the delay keeps its file. The grace window is `ASSET_GRACE_MS`.
 - **Grace protects an upload until its save.** An upload that dedupes onto an old object touches it, which starts the grace window, so a collection cannot take the object between that upload and the save that names it. That is the window's whole job. Working content does not depend on it: the working-copy rows keep what the working copy embeds.
 - **Publishing neither clones nor rewrites.** A publish stores the content its transform returns and writes that version's reference rows. Unpublish deletes the published channel's version rows, and the files those rows named go to the one release. There is no `{id}/published/` prefix and no sweep of one.
 - **Read access.** The owner reads any `{resourceId}/files/{hash}`. Anyone else reads one only while the resource has a publication and its current published version row names the hash. The check runs on every request and is never cached, so an unpublish revokes access at once. A refused anonymous request is 401, and a signed-in caller who may not read is 404.
@@ -78,34 +81,35 @@ A reserve names the old content's assets and the new content's together, so a wr
 
 ## Key files
 
-| File                                                                                     | Role                                                                                                     |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `apps/web/app/composables/resource/useUploadResourceFile.ts`                             | hashes the file, skips the PUT for a held address, returns the stable url                                |
-| `apps/web/app/services/file/uploadFileToUrl.ts`                                          | the create-only PUT (`If-None-Match: *`) and its 412                                                     |
-| `apps/web/server/services/resource/generateReservedResourceAssetPresignedUrlEntities.ts` | the held check, the reservation and the presigned PUT per address                                        |
-| `apps/web/server/services/resource/checkIsResourceAssetHeld.ts`                          | the held check: the bytes are verified, then the object is touched                                       |
-| `apps/web/server/services/resource/touchResourceAssetBlob.ts`                            | the touch: rewrites the object under its own name, restarting its upload time and taking a declared type |
-| `packages/db/src/services/storage/findMismatchedResourceAssetHash.ts`                    | the streamed hash check and the removal of mismatched bytes, shared by both paths                        |
-| `apps/web/shared/models/resource/ResourceFilePresignedUrlEntity.ts`                      | the write target, with `isHeld`                                                                          |
-| `apps/jobs/src/handlers/reconcileStorageLedgerEntryHandler.ts`                           | the object-create handler                                                                                |
-| `apps/jobs/src/services/storage/verifyResourceAssetBlob.ts`                              | the object-create check, logging what the shared hash check removes                                      |
-| `packages/db-schema/src/schema/resource/resourceVersionAssetsInResource.ts`              | the version reference table                                                                              |
-| `packages/db-schema/src/schema/resource/resourceWorkingAssetsInResource.ts`              | the working-copy reference table                                                                         |
-| `apps/web/server/services/resource/saveResourceContent.ts`                               | the one content writer: reserves, prunes and releases its assets                                         |
-| `apps/web/server/services/resource/reserveWorkingAssets.ts`                              | the first half of a save, under the resource lock, before the upload                                     |
-| `apps/web/server/services/resource/pruneWorkingAssets.ts`                                | the second half of a save, once the object has landed, returning dropped hashes                          |
-| `apps/web/server/services/resource/snapshot/getSnapshotAssetHashes.ts`                   | the scan of a serialized document for the file hashes it carries, on every write                         |
-| `apps/web/server/services/resource/snapshot/getSnapshotUrlAssetHashes.ts`                | the files a document's own urls name, which a publish is refused for when missing                        |
-| `apps/web/server/services/resource/snapshot/prepareSnapshotVersion.ts`                   | touches the assets a version names and refuses a publish naming a missing file by url                    |
-| `apps/web/server/services/resource/snapshot/getSnapshotVersionWrites.ts`                 | writes the version and reference rows in one batch                                                       |
-| `apps/web/server/services/resource/snapshot/readReferencedAssetHashes.ts`                | the hashes a row of the resource names, which a write has no touch to owe                                |
-| `apps/web/server/services/resource/snapshot/touchSnapshotAssets.ts`                      | touches the stored assets a write names and hands back the missing ones                                  |
-| `apps/web/server/services/resource/snapshot/releaseResourceAssets.ts`                    | the one release, with the lock and the grace window                                                      |
-| `apps/web/shared/services/resource/constants.ts`                                         | `ASSET_HASH_TOKEN_REGEX` and `ASSET_GRACE_MS`                                                            |
-| `apps/web/server/services/resource/checkIsResourceAssetReadable.ts`                      | the one read-access question, asked by the endpoint and by duplicate                                     |
-| `apps/web/server/services/resource/readResourceAccess.ts`                                | the owner and publication checks, made once for all its assets                                           |
-| `apps/web/server/services/resource/collectResourceAssetPaths.ts`                         | the scan of content for asset urls, behind duplicate and the publish refusal                             |
-| `apps/web/server/services/resource/cloneContentAssets.ts`                                | duplicate's copy of the files its urls and bare ids name, and the url rewrite                            |
+| File                                                                                     | Role                                                                                                      |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `apps/web/app/composables/resource/useUploadResourceFile.ts`                             | hashes the file, skips the PUT for a held address, returns the stable url                                 |
+| `apps/web/app/services/file/uploadFileToUrl.ts`                                          | the create-only PUT (`If-None-Match: *`) and its 412                                                      |
+| `apps/web/server/services/resource/generateReservedResourceAssetPresignedUrlEntities.ts` | the held check, the reservation and the presigned PUT per address                                         |
+| `apps/web/server/services/resource/checkIsResourceAssetHeld.ts`                          | the held check: the bytes are verified, then the object is touched                                        |
+| `apps/web/server/services/resource/touchResourceAssetBlob.ts`                            | the touch: rewrites the object under its own name, restarting its upload time and taking a declared type  |
+| `packages/db/src/services/storage/findMismatchedResourceAssetHash.ts`                    | the streamed hash check and the removal of mismatched bytes, shared by both paths                         |
+| `apps/web/shared/models/resource/ResourceFilePresignedUrlEntity.ts`                      | the write target, with `isHeld`                                                                           |
+| `apps/jobs/src/handlers/reconcileStorageLedgerEntryHandler.ts`                           | the object-create handler                                                                                 |
+| `apps/jobs/src/services/storage/verifyResourceAssetBlob.ts`                              | the object-create check, logging what the shared hash check removes                                       |
+| `packages/db-schema/src/schema/resource/resourceVersionAssetsInResource.ts`              | the version reference table                                                                               |
+| `packages/db-schema/src/schema/resource/resourceWorkingAssetsInResource.ts`              | the working-copy reference table                                                                          |
+| `apps/web/server/services/resource/saveResourceContent.ts`                               | the one content writer: reserves, prunes and releases its assets                                          |
+| `apps/web/server/services/resource/reserveWorkingAssets.ts`                              | the first half of a save, under the resource lock, before the upload                                      |
+| `apps/web/server/services/resource/pruneWorkingAssets.ts`                                | the second half of a save, once the object has landed, returning dropped hashes                           |
+| `apps/web/server/services/resource/snapshot/getSnapshotAssetHashes.ts`                   | the scan of a serialized document for the file hashes it carries, on every write                          |
+| `apps/web/server/services/resource/snapshot/getSnapshotUrlAssetHashes.ts`                | the files a document's own urls name, which a publish is refused for when missing                         |
+| `apps/web/server/services/resource/snapshot/prepareSnapshotVersion.ts`                   | touches the assets a version names and refuses a publish naming a missing file by url                     |
+| `apps/web/server/services/resource/snapshot/getSnapshotVersionWrites.ts`                 | writes the version and reference rows in one batch                                                        |
+| `packages/db/src/services/resource/readReferencedAssetHashes.ts`                         | the hashes a row of the resource names, which a write has no touch to owe, and which the handler rechecks |
+| `apps/jobs/src/services/storage/dropBlobNamesReferenced.ts`                              | the handler's recheck: keeps a named resource asset a row names again, one row read per resource          |
+| `apps/web/server/services/resource/snapshot/touchSnapshotAssets.ts`                      | touches the stored assets a write names and hands back the missing ones                                   |
+| `apps/web/server/services/resource/snapshot/releaseResourceAssets.ts`                    | the one release, with the lock and the grace window                                                       |
+| `apps/web/shared/services/resource/constants.ts`                                         | `ASSET_HASH_TOKEN_REGEX` and `ASSET_GRACE_MS`                                                             |
+| `apps/web/server/services/resource/checkIsResourceAssetReadable.ts`                      | the one read-access question, asked by the endpoint and by duplicate                                      |
+| `apps/web/server/services/resource/readResourceAccess.ts`                                | the owner and publication checks, made once for all its assets                                            |
+| `apps/web/server/services/resource/collectResourceAssetPaths.ts`                         | the scan of content for asset urls, behind duplicate and the publish refusal                              |
+| `apps/web/server/services/resource/cloneContentAssets.ts`                                | duplicate's copy of the files its urls and bare ids name, and the url rewrite                             |
 
 ## Notes
 

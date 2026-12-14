@@ -2,6 +2,7 @@ import type { AuthedContext } from "#server/models/auth/AuthedContext";
 import type { Context } from "#server/trpc/context";
 import type { ResourceInResource } from "@esposter/db-schema";
 
+import { publishBlobDeletion } from "#server/services/queue/publishBlobDeletion";
 import { getSnapshotVersionDeletes } from "#server/services/resource/snapshot/getSnapshotVersionDeletes";
 import { releaseResourceAssets } from "#server/services/resource/snapshot/releaseResourceAssets";
 import { writeSnapshotVersion } from "#server/services/resource/snapshot/writeSnapshotVersion";
@@ -29,6 +30,12 @@ import {
 import { takeOne } from "@esposter/shared";
 import { and, eq } from "drizzle-orm";
 import { afterEach, assert, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
+
+// Spied on while still delivering to the queue, so a test can read the delay a deletion was published with
+vi.mock(import("#server/services/queue/publishBlobDeletion"), async (importOriginal) => {
+  const actual = await importOriginal();
+  return { ...actual, publishBlobDeletion: vi.fn(actual.publishBlobDeletion) };
+});
 
 const getFileIdContent = (...fileIds: string[]) => JSON.stringify({ elements: fileIds.map((fileId) => ({ fileId })) });
 
@@ -209,14 +216,27 @@ describe(releaseResourceAssets, () => {
     });
   });
 
-  // An upload that dedupes onto an object touches it, and the save that names it can land a moment later
-  test("a re-uploaded asset is kept through the grace window", async () => {
+  // An upload that dedupes onto an object touches it, and the save that names it can land a moment later, so the
+  // deletion is held until the window has passed rather than dropped for good
+  test("an unreferenced asset inside its grace window is deleted once the window has passed", async () => {
     expect.hasAssertions();
 
     await uploadAsset(assetHash);
+    const upload = await getMockBucket().head(getResourceFileBlobName(resource.id, assetHash));
+    assert.exists(upload);
 
     await releaseResourceAssets(mockContext.db, resource.id, [assetHash]);
 
-    expect(QueueJobMessagesMap.size).toBe(0);
+    expect(publishBlobDeletion).toHaveBeenCalledWith(
+      StorageBucket.ResourceAssets,
+      [getResourceFileBlobName(resource.id, assetHash)],
+      upload.uploaded,
+      Temporal.Duration.from({ milliseconds: ASSET_GRACE_MS }).total("seconds"),
+    );
+    expect(takeOne(QueueJobMessagesMap.get(QueueJob.ProcessBlobDeletion) ?? [])).toStrictEqual({
+      blobNames: [getResourceFileBlobName(resource.id, assetHash)],
+      decidedAt: upload.uploaded,
+      storageBucket: StorageBucket.ResourceAssets,
+    });
   });
 });

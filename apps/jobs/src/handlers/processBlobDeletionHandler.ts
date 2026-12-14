@@ -1,8 +1,9 @@
 import { deleteStorageBlobsAndBroadcast } from "#src/services/storage/deleteStorageBlobsAndBroadcast";
+import { dropBlobNamesReferenced } from "#src/services/storage/dropBlobNamesReferenced";
 import { dropBlobNamesWrittenAfter } from "#src/services/storage/dropBlobNamesWrittenAfter";
 import { getBucket } from "#src/services/storage/getBucket";
 import { listBlobNames } from "@esposter/db";
-import { blobDeletionQueueMessageSchema, QueueJob } from "@esposter/db-schema";
+import { blobDeletionQueueMessageSchema, QueueJob, StorageBucket } from "@esposter/db-schema";
 
 // A presigned read url outlives the delete request that should have invalidated it.
 // So a blob whose delete was dropped stays downloadable to anyone still holding one.
@@ -28,8 +29,13 @@ export const processBlobDeletionHandler = async (body: unknown): Promise<void> =
     console.log(
       `${QueueJob.ProcessBlobDeletion} kept ${data.blobNames.length - blobNames.length} blobs written after their deletion was decided.`,
     );
+  // A resource asset decided unreferenced may be named again before a delayed deletion lands, so one a row names is kept
+  const deletedBlobNames =
+    "blobNames" in data && data.decidedAt && data.storageBucket === StorageBucket.ResourceAssets
+      ? await dropBlobNamesReferenced(blobNames)
+      : blobNames;
   // The delete and the release of the bytes it frees are one operation, waved and retried together — see
   // `deleteStorageBlobs` and openspec/specs/resource/storage-quotas/design.md
-  await deleteStorageBlobsAndBroadcast(bucket, data.storageBucket, blobNames);
-  console.log(`${QueueJob.ProcessBlobDeletion} deleted ${blobNames.length} blobs from ${data.storageBucket}.`);
+  await deleteStorageBlobsAndBroadcast(bucket, data.storageBucket, deletedBlobNames);
+  console.log(`${QueueJob.ProcessBlobDeletion} deleted ${deletedBlobNames.length} blobs from ${data.storageBucket}.`);
 };

@@ -1,4 +1,4 @@
-import type { R2Bucket } from "@cloudflare/workers-types";
+import type { UndeletableR2Bucket } from "@esposter/db";
 import type { Database } from "@esposter/db-schema";
 
 import { cloneContentAssets } from "#server/services/resource/cloneContentAssets";
@@ -30,7 +30,7 @@ vi.mock(import("@esposter/db"), async (importOriginal) => {
       _db: Database,
       _userId: string,
       _bucketName: StorageBucket,
-      bucket: R2Bucket,
+      bucket: UndeletableR2Bucket,
       sourceBlobName: string,
       destinationBlobName: string,
     ) => original.copyBlob(bucket, sourceBlobName, destinationBlobName),
