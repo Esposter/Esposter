@@ -67,6 +67,7 @@ export const REVIEW_SETTLE_DEADLINE: Temporal.Duration = Temporal.Duration.from(
 export const REVIEW_JOB_NAME = "Review";
 // The Claude Code CLI, run through `pnpm dlx` so the session needs no install in the checkout
 export const CLAUDE_CODE_PACKAGE = "@anthropic-ai/claude-code";
+export const CODEX_REVIEW_AUTHOR = "chatgpt-codex-connector[bot]";
 // Every other variable whose name reads as a secret is dropped from a session's environment, since a session's prompt
 // Can carry text a reviewer read from the repository
 export const SECRET_VARIABLE_REGEX: RegExp = /credential|key|password|secret|token/iu;

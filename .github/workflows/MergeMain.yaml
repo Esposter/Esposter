@@ -2,7 +2,9 @@ name: 🔀 Start pending reviews
 
 on:
   push:
-    branches: [main, ai/queue]
+    branches: [main]
+  issue_comment:
+    types: [created, edited]
   schedule:
     # Retry after a usage window even when neither branch moves.
     - cron: "16 3,9,15,21 * * *"
@@ -10,16 +12,17 @@ on:
 permissions:
   contents: read
   issues: read
-  pull-requests: read
 
 jobs:
   dispatch:
     name: Check pending reviews
-    if: github.event_name == 'schedule' || github.ref_name == 'main' || vars.CODEX_PR_REVIEW == 'true'
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (vars.CODEX_PR_REVIEW == 'true' && github.event.issue.pull_request &&
+        github.event.comment.user.login == 'chatgpt-codex-connector[bot]' &&
+        startsWith(github.event.comment.body, '<!-- codex-pull-request-review-summary -->') &&
+        contains(github.event.comment.body, '"status":"completed"'))
     runs-on: ubuntu-latest
-    concurrency:
-      group: pending-reviews-${{ github.event_name }}-${{ github.ref_name }}
-      cancel-in-progress: false
     steps:
       - name: 🔎 Compare main with ai/queue
         id: compare
@@ -40,28 +43,10 @@ jobs:
 
       - name: 🔁 Start the review run
         if: >-
-          (github.event_name == 'push' && github.ref_name == 'main' &&
-            (steps.compare.outputs.status == 'behind' || steps.compare.outputs.status == 'diverged')) ||
-          (github.event_name == 'schedule' &&
-            (steps.compare.outputs.status != 'identical' || steps.issues.outputs.count == '1'))
+          steps.compare.outputs.status == 'behind' ||
+          steps.compare.outputs.status == 'diverged' ||
+          (steps.compare.outputs.status == 'ahead' && (github.event_name == 'schedule' || vars.CODEX_PR_REVIEW == 'true')) ||
+          steps.issues.outputs.count == '1'
         env:
           GH_TOKEN: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
         run: gh workflow run Review.yaml --ref ai/queue --repo "$GITHUB_REPOSITORY"
-
-      - name: 🔎 Check for a queue pull request
-        if: github.event_name == 'push' && github.ref_name == 'ai/queue' && steps.compare.outputs.status == 'ahead'
-        id: pull
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          count=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&head=$GITHUB_REPOSITORY_OWNER:ai%2Fqueue" --jq length)
-          echo "count=$count" >> "$GITHUB_OUTPUT"
-
-      - name: 📝 Open the queue for native Codex review
-        if: steps.pull.outcome == 'success' && steps.pull.outputs.count == '0'
-        env:
-          GH_TOKEN: ${{ secrets.REVIEW_COLLECTOR_TOKEN }}
-        run: |
-          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head ai/queue \
-            --title "Advisory review of ai/queue" \
-            --body "For native Codex review only. Do not merge or delete the branch. The review workflow advances main."

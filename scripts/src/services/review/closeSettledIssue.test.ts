@@ -1,10 +1,12 @@
+import type { runGhWithBody } from "#src/services/review/issues/runGhWithBody";
+
 import { ReviewSettlementOutcome } from "#src/models/review/ReviewSettlementOutcome";
 import { closeSettledIssue } from "#src/services/review/closeSettledIssue";
 import { runGh } from "#src/services/shared/runGh";
 import { runGit } from "#src/services/shared/runGit";
 import { describe, expect, test, vi } from "vitest";
 
-vi.mock(import("#src/services/review/issues/runGhWithBody"), () => ({ runGhWithBody: vi.fn() }));
+vi.mock(import("#src/services/review/issues/runGhWithBody"), () => ({ runGhWithBody: vi.fn<typeof runGhWithBody>() }));
 vi.mock(import("#src/services/shared/runGh"), () => ({ runGh: vi.fn<typeof runGh>() }));
 vi.mock(import("#src/services/shared/runGit"), () => ({ runGit: vi.fn<typeof runGit>() }));
 

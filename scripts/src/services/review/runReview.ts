@@ -26,8 +26,8 @@ import { openReviewIssues } from "#src/services/review/issues/openReviewIssues";
 import { readReviewWindows } from "#src/services/review/readReviewWindows";
 import { recordBundleSizes } from "#src/services/review/recordBundleSizes";
 import { reviewWindows } from "#src/services/review/reviewWindows";
+import { runSnapshotReview } from "#src/services/review/runSnapshotReview";
 import { writeFixIssues } from "#src/services/review/writeFixIssues";
-import { writeReviewIssueFindings } from "#src/services/review/writeReviewIssueFindings";
 import { writeReviewSummary } from "#src/services/review/writeReviewSummary";
 import { MAIN_BRANCH, QUEUE_BRANCH, REMOTE_MAIN_REF, REMOTE_QUEUE_REF } from "#src/services/shared/constants";
 import { runGit } from "#src/services/shared/runGit";
@@ -89,6 +89,18 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
     else if (record) recordNotices.push(...record.lines);
   }
 
+  if (!isDryRun && mode === ReviewMode.Steady && process.env.CODEX_PR_REVIEW === "true") {
+    if (!verifiedTip) {
+      writeReviewSummary(recordNotices);
+      return;
+    }
+
+    const result = runSnapshotReview(verifiedTip, findingsDirectory);
+    console.info(result);
+    writeReviewSummary([result]);
+    return;
+  }
+
   if (!isDryRun) checkoutQueue();
   const owedWindows = readReviewWindows(range);
   // In steady mode `main` moves only to a window's end that holds it and a current record. Once `main` was merged into
@@ -110,7 +122,6 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
   if (isDryRun) return;
 
   const deadline = Date.now() + REVIEW_RUN_DEADLINE.total("milliseconds");
-  const runId = process.env.GITHUB_RUN_ID ?? "";
   // A window's status and findings are set when its last batch lands, and the prefix only ever reads settled windows
   const statuses: (ReviewWindowStatus | undefined)[] = windows.map(() => undefined);
   const findingsByWindow: ReviewFinding[][] = windows.map(() => []);
@@ -127,12 +138,9 @@ export const runReview = async ({ findingsDirectory, from, isDryRun, to }: Revie
     const findings = takeOne(findingsByWindow, index);
     if (findings.length === 0) return true;
 
-    return getResult(() => openReviewIssues(base, end, findings, runId)).match(
+    return getResult(() => openReviewIssues(base, end, findings, findingsDirectory)).match(
       (opened) => {
-        for (const issue of opened) {
-          issueNumbers.push(issue.issue);
-          if (findingsDirectory) writeReviewIssueFindings(findingsDirectory, issue);
-        }
+        issueNumbers.push(...opened);
         return true;
       },
       (error) => {

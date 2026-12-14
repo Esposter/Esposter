@@ -16,7 +16,7 @@ Until a finding reaches one of these, it lives in an open issue labelled `review
 
 CodeRabbit's limits are time-based. Its plan allows a set number of reviews an hour, and a repository that sends more than that in a week is cut down to one an hour. Commits arrive faster than that, and a backlog of many commits and thousands of files sits unreviewed.
 
-A review collector would exist only to work around a bot: it would cut windows to the bot's file cap and open a stack of pull requests to `main`, with `develop` behind them. That machinery is most of the code paid for one job, getting a review. The collector reads the queue directly. An optional native Codex review sees the same branches through one advisory pull request. `main` is the reviewed prefix of `ai/queue`, and a review moves it forward.
+A review collector would exist only to work around a bot: it would cut windows to the bot's file cap and open a stack of pull requests to `main`, with `develop` behind them. That machinery is most of the code paid for one job, getting a review. The collector reads the queue directly. Native Codex review uses a snapshot of that queue. `main` is the reviewed prefix of `ai/queue`, and a review moves it forward.
 
 ## How a run goes
 
@@ -109,7 +109,7 @@ By default every session draws on the same Claude account as a person's working 
 
 ## Sessions and their models
 
-The default is Claude Haiku. The workflow reads repository variables `REVIEW_PROVIDER` (`claude` or `codex`), `REVIEW_MODEL` (the selected CLI's model identifier) and `REVIEW_EFFORT` (for example `low`). An empty model selects Haiku for Claude and the CLI default for Codex. An empty effort leaves the CLI default. Codex uses the `CODEX_API_KEY` Actions secret and its own billing. All three Claude roles share the model and effort settings and use `CLAUDE_CODE_OAUTH_TOKEN`. When the reviewer uses a different provider, the Claude fixer and settler retain their defaults. The command and child environment are chosen together by `scripts/src/services/review/getSessionCommand.ts`.
+Batch mode defaults to Claude Haiku. The workflow reads repository variables `REVIEW_PROVIDER` (`claude` or `codex`), `REVIEW_MODEL` (the selected CLI's model identifier) and `REVIEW_EFFORT` (for example `low`). An empty model selects Haiku for Claude and the CLI default for Codex. An empty effort leaves the CLI default. Codex uses the `CODEX_API_KEY` Actions secret and its own billing. All three Claude roles share the model and effort settings and use `CLAUDE_CODE_OAUTH_TOKEN`. When the reviewer uses a different provider, the Claude fixer and settler retain their defaults. The command and child environment are chosen together by `scripts/src/services/review/getSessionCommand.ts`.
 
 - **Reviewer**, one per batch, read-only. Claude uses its read-only tool list. Codex runs in an ephemeral read-only sandbox.
 - **Fixer**, one per issue, in its own fix job. It may edit and commit, may defer a finding it cannot settle, and never touches GitHub; the script lands its commits.
@@ -119,16 +119,18 @@ The settler runs only on what the fixer left open. A run's spend is still bounde
 
 ### Native Codex review
 
-For subscription review, connect the repository to the [Codex GitHub App](https://developers.openai.com/codex/integrations/github), enable automatic review for queue pull requests on every push in [Codex settings](https://chatgpt.com/codex/settings/code-review), then set the repository variable `CODEX_PR_REVIEW` to `true`. Leave `REVIEW_PROVIDER` unset. This path needs no API key or local sign-in on the runner. Codex controls its own model and effort.
+Connect the [Codex GitHub App](https://developers.openai.com/codex/integrations/github) to the repository and set the repository variable `CODEX_PR_REVIEW` to `true`. For steady runs this replaces the batch reviewers with subscription review. The collector requests review by comment, so automatic review in [Codex settings](https://chatgpt.com/codex/settings/code-review) is optional. The app controls the model and effort. This path needs no API key or local login on the runner. Explicit range runs still use batch mode.
 
-On a push to `ai/queue` ahead of `main`, `MergeMain.yaml` opens a ready pull request only if the same repository has none open for that head and base. Further pushes update it in place. The collector advances `main` independently. Never merge this pull request or delete the queue. Native comments stay on the pull request for human review. They neither certify that a window passed nor enter the fix or settle jobs. A missing response cannot block the collector. Disable the variable to stop opening new pull requests.
+After the bundle check the collector pins one built tip on a protected `ai/review/<base>/<head>` branch and opens a pull request to `main`. Pushes to `ai/queue` can continue. The review job serializes snapshots, and a completed app summary wakes it through `MergeMain.yaml`. The scheduled check also recovers missed events. Only a single app-authored version 1 summary for the exact head with completed status and both finding flags false allows the existing fast-forward, after checking ancestry and open review issues. Reactions, receipts and unknown formats leave the snapshot pending. The summary is an observed app format and may change. A push advancing `main` starts another review when the queue is still ahead.
+
+Native review focuses on high-priority issues. A review with findings sends the app's inline comments on that commit through the same review issues, Claude fixers and settlement as batch mode. The snapshot closes without advancing `main`. Missing comments fail the run. Open issues hold the next snapshot until settlement. A fix on the queue needs a fresh review. Native review supplies no unattended writer or conflict resolver. A Claude usage limit can delay fixes, and merge conflicts still require a separate resolution.
 
 ## Decisions
 
 - **The deadline is the only time bound.** It leaves the rest for the next run rather than failing this one.
 - **`main` advances as the prefix grows, behind its issues.** The windows that have passed open their issues before `main` moves past them, and where `main` cannot move yet they wait with their issues, so a timeout or a crash loses only what is still in flight, and `main` never passes a finding no issue holds.
 - **Every collector finding is owed an issue.** A finding lives in an open issue until a terminal state closes it, so no finding can be lost to a job that ends early.
-- **No pull request per window, no `develop`, no express lane, no repair.** The optional advisory pull request follows the queue and holds no collector state. Every commit is reviewed in its window, however small, and a red `main` is fixed on `ai/queue` first, never repaired in place (`AGENTS.md`, step 6).
+- **No pull request per window, no `develop`, no express lane, no repair.** Native review pins one built queue tip at a time. Every commit is reviewed in its window, however small, and a red `main` is fixed on `ai/queue` first, never repaired in place (`AGENTS.md`, step 6).
 - **`main` is the reviewed prefix of `ai/queue`.** The review's fast-forward moves `main`, and so does the nightly release's version commit, which the run it starts merges back into `ai/queue`, so `main` is an ancestor of `ai/queue` again within one run, and what `main` holds is what a review has read plus the version bumps of what it read.
 - **`ai/queue` is the default branch.** GitHub runs a push-triggered workflow from the default branch's copy of its file, and `main` holds only what a review has passed, so a review workflow on `ai/queue` alone could never run. Renovate also reads its config from the default branch.
 - **Renovate targets `ai/queue` and merges by pull request.** Its bumps enter through the queue like a session's commits, so they are reviewed like any other change instead of landing on `main` unread.
@@ -167,7 +169,7 @@ Each job runs with a committer identity that is the repository's own automation 
 
 | File                                                              | Role                                                                                                             |
 | :---------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------- |
-| `.github/workflows/MergeMain.yaml`                                | merge-back dispatch, scheduled recovery and the optional advisory pull request                                   |
+| `.github/workflows/MergeMain.yaml`                                | merge-back dispatch, scheduled recovery and native review completion                                             |
 | `.github/workflows/Review.yaml`                                   | the workflow: its triggers, the review job, the fix matrix, the settle job, and the groups, timeouts and outputs |
 | `scripts/src/review/index.ts`                                     | the entry point, `pnpm -C scripts ai:review`, with `--from`, `--to`, `--dry-run` and `--findings-directory`      |
 | `scripts/src/reviewFix/index.ts`                                  | the entry point, `pnpm -C scripts ai:review:fix`, the fixer over one issue's findings file                       |

@@ -211,13 +211,13 @@ A batch SHALL close before its diffs pass the character cap, a file over either 
 - **THEN** the diff is cut at the limit
 - **AND** the prompt says it was cut
 
-### Requirement: The collector reads commits independently of pull requests
+### Requirement: The collector reviews a fixed range
 
-The collector SHALL review commits independently of any advisory pull request.
+The collector SHALL review fixed commit ranges regardless of later pushes.
 
 #### Scenario: Commit pushed to the queue
 
-- **GIVEN** a commit is pushed to the queue
+- **GIVEN** a commit is pushed to the queue in batch mode
 - **WHEN** the review runs
 - **THEN** the commit is read as part of a window
 - **AND** the collector never waits for a pull request review
@@ -226,8 +226,17 @@ The collector SHALL review commits independently of any advisory pull request.
 
 - **GIVEN** native review is enabled and the queue is ahead of main
 - **WHEN** a push updates the queue
-- **THEN** the dispatcher reuses an open queue pull request or opens one for advisory review
-- **AND** the dispatcher never merges it
+- **THEN** the collector pins the built tip in a snapshot pull request and leaves an in-flight review untouched
+- **AND** only a completed Codex summary for that exact commit with both finding flags false can advance main
+- **AND** open collector issues block that advance
+
+#### Scenario: A snapshot has findings
+
+- **GIVEN** a completed native review reports findings
+- **WHEN** the collector reads its matching inline comments
+- **THEN** the collector opens review issues and hands them to the fix and settle jobs
+- **AND** it requests a fresh review after settlement
+- **AND** main stays at its previous commit until the new review passes
 
 ### Requirement: Recover pending work on a quiet queue
 
