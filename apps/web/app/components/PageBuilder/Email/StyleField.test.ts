@@ -3,7 +3,7 @@ import type { EmailStyleField } from "#src/models/pageBuilder/EmailStyleField";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderEmailStyleField from "#src/components/PageBuilder/Email/StyleField.vue";
-import { flushPromises } from "@vue/test-utils";
+import { readOptions } from "#src/components/Ui/driveFields.test";
 import { MjmlAttributeKind } from "mjml-blocks";
 import { describe, expect, test, vi } from "vitest";
 
@@ -29,14 +29,7 @@ describe("pageBuilderEmailStyleField", () => {
     });
 
     // The select opens onto its options, which are read as the reader sees them: each by its name and its value
-    await component.get('[role="combobox"]').trigger("click");
-    await flushPromises();
-
-    expect(
-      component
-        .findAll('[role="option"]')
-        .map((option) => ({ title: option.text(), value: option.attributes("data-id") })),
-    ).toStrictEqual([
+    await expect(readOptions(component)).resolves.toStrictEqual([
       { title: ENUM_OPTION, value: ENUM_OPTION },
       { title: ENUM_OTHER_OPTION, value: ENUM_OTHER_OPTION },
     ]);

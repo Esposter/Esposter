@@ -1,23 +1,14 @@
 // @vitest-environment nuxt
 import type { ResourceFile } from "#shared/models/resource/ResourceFile";
-import type { VueWrapper } from "@vue/test-utils";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderFilePicker from "#src/components/PageBuilder/FilePicker/Index.vue";
+import { readOptions } from "#src/components/Ui/driveFields.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { MimeCategory, ResourceType } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
-
-// The file choices as the select lists them once it is opened: each option's title and the address it carries
-const readOptions = async (component: Pick<VueWrapper, "findAll" | "get">) => {
-  await component.get('[role="combobox"]').trigger("click");
-  await flushPromises();
-  return component
-    .findAll('[role="option"]')
-    .map((option) => ({ title: option.text(), value: option.attributes("data-id") }));
-};
 
 describe("pageBuilderFilePicker", () => {
   const { trpcMsw } = setupMswTrpc();

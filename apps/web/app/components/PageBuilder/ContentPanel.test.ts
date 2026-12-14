@@ -5,7 +5,6 @@ import type { WebpageDocument } from "#shared/models/pageBuilder/WebpageDocument
 import type { ResourceFile } from "#shared/models/resource/ResourceFile";
 import type { EmailDocument } from "#src/models/pageBuilder/EmailDocument";
 import type { ResourcePublicationInResource } from "@esposter/db-schema";
-import type { VueWrapper } from "@vue/test-utils";
 import type { MjmlColumnNode } from "mjml-blocks";
 
 import { ButtonTarget } from "#shared/models/pageBuilder/ButtonTarget";
@@ -28,7 +27,7 @@ import { mountInHost } from "#shared/test/mountInHost.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderContentPanel from "#src/components/PageBuilder/ContentPanel.vue";
 import { getFieldInput } from "#src/components/PageBuilder/StylePanel/getFieldInput.test";
-import { chooseFile, chooseOption, setFieldValue } from "#src/components/Ui/driveFields.test";
+import { chooseFile, chooseOption, readOptions, setFieldValue } from "#src/components/Ui/driveFields.test";
 import { TEST_EMAIL, TEST_NESTED_TEXT_ID } from "#src/services/pageBuilder/constants.test";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { renderCanvasVNodes } from "#src/services/pageBuilder/renderCanvasVNodes";
@@ -115,14 +114,6 @@ const mountMediaPanel = async (resourceId: string, node: ImageNode | VideoNode) 
   const component = await mountSuspendedInHost(PageBuilderContentPanel, { props: { kind: webpageKind, resourceId } });
   await flushPromises();
   return component;
-};
-// The select is opened as a person opens it, and the options it offers are read off the list it opens
-const openSelectAndReadOptions = async (component: VueWrapper) => {
-  await component.get('[role="combobox"]').trigger("click");
-  await flushPromises();
-  return component
-    .findAll('[role="option"]')
-    .map((option) => ({ title: option.text(), value: option.attributes("data-id") }));
 };
 const getMediaSource = (resourceId: string) => {
   const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -282,9 +273,7 @@ describe("pageBuilderContentPanel", () => {
     const { component, pageBuilderDocumentStore, published, resourceId } = await mountInvitePicker(webpageKind);
     const { getDocument } = pageBuilderDocumentStore;
 
-    await expect(openSelectAndReadOptions(component)).resolves.toStrictEqual([
-      { title: published.name, value: published.id },
-    ]);
+    await expect(readOptions(component)).resolves.toStrictEqual([{ title: published.name, value: published.id }]);
 
     await component.get(`[role="option"][data-id="${published.id}"]`).trigger("click");
     await flushPromises();
@@ -300,9 +289,7 @@ describe("pageBuilderContentPanel", () => {
     const { component, pageBuilderDocumentStore, published, resourceId } = await mountInvitePicker(emailKind);
     const { getEmailDocument } = pageBuilderDocumentStore;
 
-    await expect(openSelectAndReadOptions(component)).resolves.toStrictEqual([
-      { title: published.name, value: published.id },
-    ]);
+    await expect(readOptions(component)).resolves.toStrictEqual([{ title: published.name, value: published.id }]);
 
     await component.get(`[role="option"][data-id="${published.id}"]`).trigger("click");
     await flushPromises();
@@ -332,7 +319,7 @@ describe("pageBuilderContentPanel", () => {
     expect(component.findAll('[role="alert"]').map((alert) => alert.text())).toStrictEqual([
       getUnpublishedResourceMessage(survey.name),
     ]);
-    await expect(openSelectAndReadOptions(component)).resolves.toStrictEqual([]);
+    await expect(readOptions(component)).resolves.toStrictEqual([]);
     expect(getDocument(resourceId)?.content).toStrictEqual(document.content);
 
     component.unmount();
@@ -354,7 +341,7 @@ describe("pageBuilderContentPanel", () => {
     await flushPromises();
 
     expect(component.get('[role="status"]').text()).toBe("A survey must be published before it can be chosen");
-    await expect(openSelectAndReadOptions(component)).resolves.toStrictEqual([]);
+    await expect(readOptions(component)).resolves.toStrictEqual([]);
     expect(getDocument(resourceId)?.content).toStrictEqual(document.content);
 
     component.unmount();

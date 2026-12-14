@@ -1,9 +1,9 @@
 // @vitest-environment nuxt
 import type { UpdateRoomInput } from "@esposter/db-schema";
-import type { VueWrapper } from "@vue/test-utils";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelRoomSettingsTypeOverviewIndex from "#src/components/Message/Model/Room/Settings/Type/Overview/Index.vue";
+import { getFieldInput } from "#src/components/PageBuilder/StylePanel/getFieldInput.test";
 import { createRoom } from "#src/services/message/room/createRoom.test";
 import { pushRooms } from "#src/services/message/room/pushRooms.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
@@ -12,13 +12,6 @@ import { useRoomStore } from "#src/store/message/room/index";
 import { omitUndefined } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { assert, describe, expect, test } from "vitest";
-
-// A field's input is the one its label names, as a person finds it
-const getFieldInput = (scope: VueWrapper, label: string) => {
-  const labelElement = scope.findAll("label").find((element) => element.text() === label);
-  assert.exists(labelElement);
-  return scope.get<HTMLInputElement>(`[id="${labelElement.attributes("for")}"]`);
-};
 
 describe("messageModelRoomSettingsTypeOverviewIndex", () => {
   const { trpcMsw } = setupMswTrpc();

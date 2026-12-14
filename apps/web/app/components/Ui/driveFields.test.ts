@@ -22,6 +22,16 @@ export const chooseOption = async (scope: Pick<VueWrapper, "get">, value: string
   await flushPromises();
 };
 
+// The select inside the scope is opened as a person opens it, and its options are read off the list it opens:
+// Each is taken as its title and the value it carries
+export const readOptions = async (scope: Pick<VueWrapper, "findAll" | "get">, selector = '[role="combobox"]') => {
+  await scope.get(selector).trigger("click");
+  await flushPromises();
+  return scope
+    .findAll('[role="option"]')
+    .map((option) => ({ title: option.text(), value: option.attributes("data-id") }));
+};
+
 // The form is submitted as the browser does on Enter or its submit button: the form's own checks run, and it goes
 // Through only when every field passes
 export const submitForm = async (scope: Pick<VueWrapper, "get">) => {

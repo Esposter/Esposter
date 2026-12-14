@@ -13,7 +13,7 @@ import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderEmailStylePanel from "#src/components/PageBuilder/Email/StylePanel.vue";
 import { getFieldInput } from "#src/components/PageBuilder/StylePanel/getFieldInput.test";
 import { getSectorTitle } from "#src/components/PageBuilder/StylePanel/getSectorTitle.test";
-import { chooseFile } from "#src/components/Ui/driveFields.test";
+import { chooseFile, readOptions } from "#src/components/Ui/driveFields.test";
 import { emailKind } from "#src/services/pageBuilder/emailKind";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
@@ -271,14 +271,7 @@ describe("pageBuilderEmailStylePanel", () => {
     await flushPromises();
 
     // The picker is the select labelled by its category, and it lists the images the email holds as its options
-    await component.get('[role="combobox"][aria-label="Choose image"]').trigger("click");
-    await flushPromises();
-
-    expect(
-      component
-        .findAll('[role="option"]')
-        .map((option) => ({ title: option.text(), value: option.attributes("data-id") })),
-    ).toStrictEqual([
+    await expect(readOptions(component, '[role="combobox"][aria-label="Choose image"]')).resolves.toStrictEqual([
       { title: "image/png, 2 KB", value: TEST_URL },
       { title: "image/gif, 1 KB", value: TEST_OTHER_FILE_URL },
     ]);

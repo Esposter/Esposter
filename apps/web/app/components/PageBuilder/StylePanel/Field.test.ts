@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import { mountInHost } from "#shared/test/mountInHost.test";
 import UiStyleField from "#src/components/PageBuilder/StylePanel/Field.vue";
+import { readOptions } from "#src/components/Ui/driveFields.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { STYLE_BORDER_WIDTH_UNITS } from "#src/services/pageBuilder/constants";
-import { flushPromises } from "@vue/test-utils";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe("pageBuilderStylePanelField", () => {
@@ -146,14 +146,9 @@ describe("pageBuilderStylePanelField", () => {
         props: { label: "a", modelValue: "2px", property: "border-width" },
       });
 
-      await component.get('[role="combobox"]').trigger("click");
-      await flushPromises();
-
-      expect(
-        component
-          .findAll('[role="option"]')
-          .map((option) => ({ title: option.text(), value: option.attributes("data-id") })),
-      ).toStrictEqual(STYLE_BORDER_WIDTH_UNITS.map((lengthUnit) => ({ title: lengthUnit, value: lengthUnit })));
+      await expect(readOptions(component)).resolves.toStrictEqual(
+        STYLE_BORDER_WIDTH_UNITS.map((lengthUnit) => ({ title: lengthUnit, value: lengthUnit })),
+      );
     });
   });
 });
