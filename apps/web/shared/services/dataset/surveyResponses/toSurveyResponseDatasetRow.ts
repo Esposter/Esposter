@@ -10,4 +10,6 @@ export const toSurveyResponseDatasetRow = (
   columns: DatasetColumn[],
   model: SurveyResponseInResource["model"],
 ): Record<string, ColumnValue> =>
-  Object.fromEntries(columns.map(({ name }) => [name, toDatasetColumnValue(model[name])]));
+  Object.fromEntries(
+    columns.map(({ name }) => [name, toDatasetColumnValue(Object.hasOwn(model, name) ? model[name] : undefined)]),
+  );

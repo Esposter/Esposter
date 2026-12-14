@@ -45,7 +45,7 @@ import { deleteRoomInputSchema } from "#shared/models/db/room/DeleteRoomInput";
 import { generateRoomProfileImageUploadUrlInputSchema } from "#shared/models/db/room/GenerateProfileImageUploadUrlInput";
 import { joinRoomInputSchema } from "#shared/models/db/room/JoinRoomInput";
 import { leaveRoomInputSchema } from "#shared/models/db/room/LeaveRoomInput";
-import { readMembersInputSchema, readMembersPageSort } from "#shared/models/db/room/ReadMembersInput";
+import { READ_MEMBERS_PAGE_SORT, readMembersInputSchema } from "#shared/models/db/room/ReadMembersInput";
 import { readRoomInputSchema } from "#shared/models/db/room/ReadRoomInput";
 import { readRoomsInputSchema } from "#shared/models/db/room/ReadRoomsInput";
 import { readUsersByIdsInputSchema } from "#shared/models/db/room/ReadUsersByIdsInput";
@@ -69,6 +69,7 @@ import {
   getPublicUserColumns,
   invitesInMessage,
   MessageType,
+  RealtimeEventType,
   roomIdSchema,
   RoomPermission,
   roomRolesInMessage,
@@ -220,8 +221,6 @@ export const baseRoomRouter = router({
       const userToRoom = requireMutation(removedMembership, Operation.Delete, DatabaseEntityType.UserToRoom, input);
 
       await announceRoomMemberDeparture(userToRoom);
-      // Best-effort after the membership delete — the name lookup only exists to word the system message, so
-      // A failure costs the room one "X left" line, never the leave that already landed.
       await getResultAsync(async () => {
         const leavingMember = await ctx.db.query.usersInAuth.findFirst({
           columns: { name: true },
@@ -277,7 +276,7 @@ export const baseRoomRouter = router({
       // Which is the comparison the client sorts the loaded list by
       const boundSort = createPageSort(
         { displayName: sql<string>`${displayName} collate nocase`, id: usersInAuth.id },
-        readMembersPageSort,
+        READ_MEMBERS_PAGE_SORT,
       );
       // A removed member is read as their tombstone, so a list holding the row drops it by its version, not by absence
       const wheres: (SQL | undefined)[] = [eq(usersToRoomsInMessage.roomId, roomId), getPageWhere(boundSort, cursor)];
@@ -298,7 +297,7 @@ export const baseRoomRouter = router({
         .where(and(...wheres))
         .orderBy(...getPageOrderBy(boundSort, cursor))
         .limit(limit + 1);
-      return toPage(members, readMembersPageSort, cursor, limit);
+      return toPage(members, READ_MEMBERS_PAGE_SORT, cursor, limit);
     },
   ),
   readMembersCount: getMemberProcedure(roomIdSchema, "roomId").query<number>(
@@ -481,7 +480,7 @@ export const baseRoomRouter = router({
     const previousRoom = previousRoomRows[0];
     const updatedRoom = requireMutation(updatedRoomRows[0], Operation.Update, DatabaseEntityType.Room, id);
     const previousImage = image === undefined ? "" : (previousRoom?.image ?? "");
-    await notifyOnlineRoomMembers(id, { data: updatedRoom, type: "updateRoom" });
+    await notifyOnlineRoomMembers(id, { data: updatedRoom, type: RealtimeEventType.UpdateRoom });
     // The rename line is the server's to write, like every other line in the room's voice, so no member can post
     // One for a rename that never happened. Compared against the stored name, so a trailing space alone is not a
     // Rename. Best-effort behind the update, which has already landed

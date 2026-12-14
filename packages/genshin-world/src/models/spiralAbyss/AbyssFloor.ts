@@ -1,6 +1,7 @@
 import type { AbyssChamber } from "#src/models/spiralAbyss/AbyssChamber";
 
 import { abyssChamberSchema } from "#src/models/spiralAbyss/AbyssChamber";
+import { ABYSS_FLOOR_CHAMBER_COUNT } from "#src/services/spiralAbyss/constants";
 import { z } from "zod";
 
 // A floor of the Spiral Abyss: its place in the twelve, its three chambers, the teams each chamber takes (one, or two
@@ -15,7 +16,7 @@ export interface AbyssFloor {
 }
 
 export const abyssFloorSchema = z.object({
-  chambers: z.array(abyssChamberSchema).length(3),
+  chambers: z.array(abyssChamberSchema).length(ABYSS_FLOOR_CHAMBER_COUNT),
   id: z.int().positive(),
   index: z.int().positive(),
   teamCount: z.int().positive(),

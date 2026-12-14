@@ -11,7 +11,7 @@ import { shallowRef, watch } from "vue";
 // The context is cleared as the session stops, and the origin and the pause are read as each session starts, so a
 // Second session takes the values its own host gives it
 export const useWorldCameraStore = defineStore("world/camera", () => {
-  const context = shallowRef<Pick<SceneContext, "advance" | "camera"> | undefined>(undefined);
+  const context = shallowRef<Pick<SceneContext, "advance" | "camera">>();
   // The floating origin the camera's position is offset by, which is zero until the session starts
   let origin = new Vector3();
   let stopPauseWatch: undefined | WatchHandle;

@@ -15,15 +15,20 @@ export const createAttributifyTemplate = (directory: string, generatorPromise: P
   const tokenIndex = createTokenIndex();
   const dirtyPaths = new Set<string>();
   let isScanNeeded = true;
-  let isGenerated = false;
+  let isGenerationNeeded = true;
   let contents = "";
   return {
     getContents: async () => {
       const generator = await generatorPromise;
       if (isScanNeeded) {
         isScanNeeded = false;
-        for await (const path of glob("**/*.vue", { cwd: sourceDirectory }))
-          dirtyPaths.add(resolve(sourceDirectory, path));
+        const [scanOutcome] = await Promise.allSettled([Array.fromAsync(glob("**/*.vue", { cwd: sourceDirectory }))]);
+        // A scan cut short leaves the files it never reached unindexed, so the next call scans again
+        if (scanOutcome.status === "rejected") {
+          isScanNeeded = true;
+          throw scanOutcome.reason;
+        }
+        for (const path of scanOutcome.value) dirtyPaths.add(resolve(sourceDirectory, path));
         // A file the scan no longer finds is read as empty, which takes its tokens out
         for (const path of tokenIndex.getPaths()) dirtyPaths.add(path);
       }
@@ -47,9 +52,11 @@ export const createAttributifyTemplate = (directory: string, generatorPromise: P
       }
       const updates = outcome.value;
       const changes = updates.map(({ path, tokens }) => tokenIndex.update(path, tokens));
-      if (!isGenerated || changes.includes(true)) {
-        isGenerated = true;
+      if (changes.includes(true)) isGenerationNeeded = true;
+      // A failed generation keeps the flag set, so the next call generates again from the index it already holds
+      if (isGenerationNeeded) {
         contents = getAttributifyDeclaration(await getAttributifyNames(generator, tokenIndex.getTokens()));
+        isGenerationNeeded = false;
       }
       return contents;
     },

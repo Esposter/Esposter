@@ -48,11 +48,16 @@ vi.mock(import("#server/services/storage/getBucket"), () => import("#server/serv
 vi.mock(import("#server/auth"), () => import("#server/auth.test"));
 // The global database reads its Worker binding when its module loads, before a suite has made the mock database that
 // Fills the binding, so it is registered over a double that reads the binding on first use
-vi.mock(import("#server/db/index"), () => import("#server/db/index.test"));
+vi.mock(import("#server/db/index"), () => import("#server/db/db.test"));
 // Every suite's caller runs through the live topic wake check, which asks each read again after a write and fails a
 // Read whose answer a write changed without a topic the write published waking it (`liveTopicWakeCheck.test.ts`). The
 // Check registers its own hooks as it loads, so only a file that builds a caller loads it and the schema it reads
-vi.mock(import("#server/trpc/index"), () => import("#server/trpc/indexWithWakeCheck.test"));
+vi.mock(import("#server/trpc/index"), async () => ({
+  createCallerFactory: (await import("#server/trpc/createCallerFactory.test")).createCallerFactory,
+  middleware: (await import("#server/trpc/middleware.test")).middleware,
+  publicProcedure: (await import("#server/trpc/publicProcedure.test")).publicProcedure,
+  router: (await import("#server/trpc/router.test")).router,
+}));
 // A stub returns a fraction of the config, which the typed `import()` form holds to the real return type
 /* oxlint-disable-next-line vitest/prefer-import-in-mock -- limit: the stubbed runtime config is a fraction of the real
    one */

@@ -23,15 +23,15 @@ const { addFromText, addItems, addText, updateItem } = editor;
         :error
         label="Value"
         :model-value="String(row.item.value)"
-        is-label-hidden
         placeholder="Value"
+        is-label-hidden
         @update:model-value="(value) => updateItem(row.id, { value })"
       />
       <UiTextField
         label="Text"
         :model-value="row.item.text"
-        is-label-hidden
         placeholder="Text"
+        is-label-hidden
         @update:model-value="(text) => updateItem(row.id, { text })"
       />
     </template>

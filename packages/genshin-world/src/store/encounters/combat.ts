@@ -50,7 +50,7 @@ import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
 import { useWorldStatuesStore } from "#src/store/world/statues";
-import { InvalidOperationError, Operation } from "@esposter/shared";
+import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import { createSeededRandom, createStamina, LocomotionState } from "genshin-engine";
 import { defineStore } from "pinia";
 import { computed, markRaw, shallowReactive, watch } from "vue";
@@ -325,7 +325,7 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
       const { pressedActions } = getInputState();
       const partyMemberIndex = PARTY_MEMBER_INPUT_ACTIONS.findIndex(
         (action, index) =>
-          pressedActions.has(action) || pressedActions.has(PARTY_MEMBER_BURST_INPUT_ACTIONS[index] ?? action),
+          pressedActions.has(action) || pressedActions.has(takeOne(PARTY_MEMBER_BURST_INPUT_ACTIONS, index)),
       );
       if (checkIsWorldInPlay() && partyMemberIndex !== -1)
         switchPartyMember(party, partyMemberIndex, elapsed, kitContext.kitEffectState.effects);

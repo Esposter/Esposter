@@ -24,7 +24,7 @@ import {
 // Region by region, Mondstadt comes first, then each Fishing Association's shop.
 // Each shop is matched to its member by the stock the wiki lists for them.
 // The dump links no NPC to a shop, so each entry is provisional.
-// Until the vendor shop clip in the roadmap's References sought list confirms it.
+// They wait on the roadmap's References sought list, under Shops, for the vendor shop clip that confirms them.
 export const VendorShopIdMap: Partial<Record<string, number>> = {
   // Sara, the waitress at Good Hunter in Mondstadt, on the Good Hunter shop
   "1419": GOOD_HUNTER_SHOP_ID,

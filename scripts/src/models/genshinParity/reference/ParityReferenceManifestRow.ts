@@ -4,6 +4,7 @@ import type { ParityReferenceManifestImage } from "#src/models/genshinParity/ref
 import { parityReferenceAttributionSchema } from "#src/models/genshinParity/reference/ParityReferenceAttribution";
 import { ParityReferenceKind } from "#src/models/genshinParity/reference/ParityReferenceKind";
 import { parityReferenceManifestImageSchema } from "#src/models/genshinParity/reference/ParityReferenceManifestImage";
+import { sourceFormatSchema } from "#src/models/genshinParity/reference/ParityStoredFile";
 import { z } from "zod";
 
 // One reference, by its id: its committed image's hash and dimensions, and its plate when its entry has one.
@@ -35,5 +36,5 @@ export const parityReferenceManifestRowSchema: z.ZodType<ParityReferenceManifest
       .optional(),
     plate: parityReferenceManifestImageSchema.optional(),
     source: z.string().min(1).optional(),
-    sourceFormat: z.string().regex(/^[\da-z]+$/u),
+    sourceFormat: sourceFormatSchema,
   });

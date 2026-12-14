@@ -18,3 +18,15 @@ export const DATE_TOKEN_REGEX = new RegExp(
   DateTokens.toSorted((firstDateToken, secondDateToken) => secondDateToken.length - firstDateToken.length).join("|"),
   "gu",
 );
+export const ISO_LEADING_DATE_REGEX = /^\d{4}-\d{2}-\d{2}/u;
+export const LETTER_REGEX = /\p{L}/u;
+export const MONTH_NAMES = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+// The engine reads a word by its first three letters, so the check does too
+export const MONTH_NAME_REGEX = new RegExp(String.raw`\b(?<month>${MONTH_NAMES.join("|")})[a-z]*\b`, "iu");
+export const YEAR_REGEX = /\b\d{4}\b/u;
+// A zone's offset, which a four-digit run would read as a year: `GMT-0400`, `UTC+0530` or a space before a `+0400`
+export const TIME_ZONE_OFFSET_REGEX = /(?:\b(?:gmt|utc)|\s)[+-]\d{2}:?\d{2}\b/giu;
+// A number of one or two digits that no colon joins to a time
+export const DAY_CANDIDATE_REGEX = /(?<![\d:])\d{1,2}(?![\d:])/gu;
+// The year the engine gives a text with none, a common one, so a yearless 29 February reads as 1 March
+export const ENGINE_DEFAULT_YEAR = 2001;

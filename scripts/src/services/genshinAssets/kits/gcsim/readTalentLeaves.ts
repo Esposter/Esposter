@@ -3,7 +3,10 @@ import type { GcsimTalentLeaf } from "#src/models/genshinAssets/kits/gcsim/Gcsim
 import { GcsimTalentType } from "#src/models/genshinAssets/kits/gcsim/GcsimTalentType";
 import { z } from "zod";
 
-const TALENT_REFERENCE_REGEX = /^(?<type>attack|burst|skill)\((?<label>.+?)(?:\|(?<selector>\d+))?\)$/u;
+const TALENT_REFERENCE_REGEX = new RegExp(
+  `^(?<type>${Object.values(GcsimTalentType).join("|")})\\((?<label>.+?)(?:\\|(?<selector>\\d+))?\\)$`,
+  "u",
+);
 // The leaves of a talent variable's value, a reference or a list nesting more, each with its place in the nesting.
 // A value naming no talent's table, a passive's `a1#0`, has none
 export const readTalentLeaves = (value: unknown, path: number[]): GcsimTalentLeaf[] => {

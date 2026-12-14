@@ -7,6 +7,7 @@ import {
   EN_US_SHORT_MONTH_FORMATTER,
   EN_US_SHORT_WEEKDAY_FORMATTER,
 } from "#shared/services/intl/constants";
+import { formatDatePart } from "#shared/util/date/formatDatePart";
 
 const PADDED_LENGTH = 2;
 const YEAR_LENGTH = 4;
@@ -19,13 +20,6 @@ const OrdinalSuffixMap: Record<Intl.LDMLPluralRule, string> = {
   [OrdinalSuffix.Two]: "nd",
   [OrdinalSuffix.Zero]: "th",
 };
-// Month and weekday names come from Intl rather than a hand-written table, and pinned to en-US rather than the
-// Reader's locale: these tokens only reach the message list and the resource table, whose labels are the one
-// Place a format string is still written by hand instead of being a `<NuxtTime>`
-// (openspec/specs/architecture/date-time-display/design.md).
-const formatDatePart = (formatter: Intl.DateTimeFormat, zonedDateTime: Temporal.ZonedDateTime): string =>
-  formatter.format(new Date(zonedDateTime.epochMilliseconds));
-
 export const DateTokenFormatterMap: Record<DateToken, (zonedDateTime: Temporal.ZonedDateTime) => string> = {
   [DateToken.A]: ({ hour }) => (hour < NOON_HOUR ? "AM" : "PM"),
   [DateToken.D]: ({ day }) => String(day),

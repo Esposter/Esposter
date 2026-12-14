@@ -11,15 +11,15 @@ const TABLE_ROW_INDEX_REGEX = /(?<name>[A-Za-z_]\w*)\[\s*(?<index>[A-Za-z_]\w*)\
 // Declare
 export const substituteGoLoopIndices = (text: string, lines: readonly string[], lineIndex: number): string[] => {
   const loopIndices = new Set(readEnclosingLoopIndices(lines, lineIndex));
-  const countMap = new Map<string, number>();
+  const indexCountMap = new Map<string, number>();
   for (const { groups } of text.matchAll(TABLE_ROW_INDEX_REGEX)) {
     const index = groups?.index;
     const rowCount = readGcsimTableRows(lines, groups?.name ?? "")?.length;
     if (index === undefined || !loopIndices.has(index) || rowCount === undefined) continue;
-    countMap.set(index, Math.min(countMap.get(index) ?? rowCount, rowCount));
+    indexCountMap.set(index, Math.min(indexCountMap.get(index) ?? rowCount, rowCount));
   }
   let texts = [text];
-  for (const [index, rowCount] of countMap) {
+  for (const [index, rowCount] of indexCountMap) {
     const indexRegex = new RegExp(`\\[\\s*${index}\\s*\\]`, "gu");
     texts = texts.flatMap((current) =>
       Array.from({ length: rowCount }, (_value, row) => current.replaceAll(indexRegex, `[${row}]`)),

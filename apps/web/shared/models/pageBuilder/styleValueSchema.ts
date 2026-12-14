@@ -6,4 +6,4 @@ import { z } from "zod";
 export const styleValueSchema = z
   .string()
   .max(MAX_STYLE_VALUE_LENGTH)
-  .refine((value) => !/[<{}]|\/\*|\*\//u.test(value)) satisfies z.ZodType<string>;
+  .regex(/^(?![\s\S]*(?:[<{}]|\/\*|\*\/))[\s\S]*$/u) satisfies z.ZodType<string>;

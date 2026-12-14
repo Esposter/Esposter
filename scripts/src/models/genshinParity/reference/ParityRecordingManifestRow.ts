@@ -2,7 +2,7 @@ import type { ParityReferenceAttribution } from "#src/models/genshinParity/refer
 import type { ParityStoredFile } from "#src/models/genshinParity/reference/ParityStoredFile";
 
 import { parityReferenceAttributionSchema } from "#src/models/genshinParity/reference/ParityReferenceAttribution";
-import { parityStoredFileSchema } from "#src/models/genshinParity/reference/ParityStoredFile";
+import { parityStoredFileSchema, sourceFormatSchema } from "#src/models/genshinParity/reference/ParityStoredFile";
 import { z } from "zod";
 
 // A public recording in the captures folder, named by its file name.
@@ -22,5 +22,5 @@ export const parityRecordingManifestRowSchema: z.ZodType<ParityRecordingManifest
   name: z.string().min(1),
   range: z.object({ end: z.number().nonnegative(), start: z.number().nonnegative() }).optional(),
   source: z.string().min(1),
-  sourceFormat: z.string().regex(/^[\da-z]+$/u),
+  sourceFormat: sourceFormatSchema,
 });

@@ -36,7 +36,7 @@ const isRemoveOpen = computed({
 
 <template>
   <div flex flex-col gap-2>
-    <span text-sm text-muted>{{ label }}</span>
+    <span ui-body text-muted>{{ label }}</span>
     <div
       v-for="(row, index) of rows"
       :key="row.id"

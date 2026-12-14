@@ -5,7 +5,6 @@ import type { SurveyLogicValue } from "#src/models/SurveyLogicValue";
 // A record is empty when every one of its fields is
 export const checkIsSurveyLogicValueEmpty = (value: SurveyLogicValue): boolean => {
   if (Array.isArray(value)) return value.length === 0;
-  if (typeof value === "object") return Object.values(value).every((field) => checkIsSurveyLogicValueEmpty(field));
-
-  return !value && value !== 0 && value !== false;
+  else if (typeof value === "object") return Object.values(value).every((field) => checkIsSurveyLogicValueEmpty(field));
+  else return !value && value !== 0 && value !== false;
 };

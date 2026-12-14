@@ -6,7 +6,7 @@ import { Currency } from "#src/models/inventory/Currency";
 // Realm Currency is what the Realm Depot prices its goods in.
 // The eight region Sigils are what each Souvenir Shop takes.
 // The pairing of the Masterless two is settled on the shop page's decisions.
-// It awaits a recording's check of their names.
+// It waits on the roadmap's References sought list, under Paimon's Bargains, for a recording's check of their names.
 export const ShopItemCurrencyMap: Partial<Record<number, Currency>> = {
   202: Currency.Mora,
   204: Currency.RealmCurrency,

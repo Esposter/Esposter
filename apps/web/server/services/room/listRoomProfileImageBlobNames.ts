@@ -1,5 +1,4 @@
-import type { UndeletableR2Bucket } from "@esposter/db";
-import type { ListBlobNamesOptions } from "@esposter/db";
+import type { ListBlobNamesOptions, UndeletableR2Bucket } from "@esposter/db";
 import type { RoomInMessage } from "@esposter/db-schema";
 
 import { getRoomProfileImageBlobPrefix } from "#server/services/room/getRoomProfileImageBlobPrefix";

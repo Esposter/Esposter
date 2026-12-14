@@ -16,8 +16,7 @@ import { readFollowUpsInputSchema } from "#shared/models/db/resource/todoList/Re
 import { toggleTodoCompletedInputSchema } from "#shared/models/db/resource/todoList/ToggleTodoCompletedInput";
 import { TodoListItem } from "#shared/models/resource/todoList/TodoListItem";
 import { ResourceDefinitionMap } from "#shared/services/resource/ResourceDefinitionMap";
-import { checkRollsOnTick } from "#shared/services/resource/todoList/checkRollsOnTick";
-import { rollRecurringItem } from "#shared/services/resource/todoList/rollRecurringItem";
+import { tickTodoListItem } from "#shared/services/resource/todoList/tickTodoListItem";
 import { McpScope, ResourceType } from "@esposter/db-schema";
 import { checkIsBlankText } from "@esposter/shared";
 
@@ -62,8 +61,7 @@ export const todoListRouter = router({
         const followUp = requireOpenFollowUp(todoList, itemId);
         appendNotesParagraph(followUp, summary);
         // As the checkbox ticks it
-        if (checkRollsOnTick(followUp)) rollRecurringItem(followUp, timeZone);
-        else followUp.completedAt = new Date();
+        tickTodoListItem(followUp, timeZone);
       });
     }),
   handBackFollowUp: getOwnerProcedure(ResourceType.TodoList, handBackFollowUpInputSchema, "id")
@@ -118,8 +116,7 @@ export const todoListRouter = router({
       await updateTodoListContent(ctx, ctx.resource, (todoList) => {
         const item = todoList.items.find(({ id }) => id === itemId);
         if (!item) throw getNotFoundError("Todo", itemId);
-        if (checkRollsOnTick(item)) rollRecurringItem(item, timeZone);
-        else item.completedAt = item.completedAt ? undefined : new Date();
+        tickTodoListItem(item, timeZone);
       });
     }),
 });

@@ -26,8 +26,8 @@ export const PAIMON_BARGAINS_SHOP_ID = 1001;
 // The Lucky Coin, which the Card Shop prices its cards in and the card game's weekly rewards pay
 export const GCG_LUCKY_COIN_ITEM_ID = 107_021;
 // Paimon's Bargains' tabs in the order the screen shows them, each by its id, the currency its goods are bought with
-// And the key of its name. The Primogem tab's Fates are the inventory's, which the slice does not hold, so that tab is
-// Empty for now
+// And the key of its name. The Primogem tab's Fates are the inventory's, which the slice does not hold, so
+// That tab holds no goods
 export const PAIMON_BARGAINS_TABS: readonly { currency: Currency; id: number; nameKey: GameTextKey }[] = [
   { currency: Currency.MasterlessStarglitter, id: 1, nameKey: GameTextKey.StarglitterExchange },
   { currency: Currency.MasterlessStardust, id: 2, nameKey: GameTextKey.StardustExchange },

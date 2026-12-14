@@ -56,7 +56,7 @@ const getChangedProps = <T extends object>(value: T, saved: T): Partial<T> => {
 
 <template>
   <div flex flex-col gap-2>
-    <span text-sm text-muted>{{ selectedNode ? nodeDefinition?.label : "Survey" }}</span>
+    <span ui-body text-muted>{{ selectedNode ? nodeDefinition?.label : "Survey" }}</span>
     <template v-if="selectedNode">
       <!--
         An edit writes the props it changed as one edit, and nothing while the value it leaves is refused by the schema:

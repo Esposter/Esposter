@@ -120,14 +120,16 @@ defineExpose({ element });
             :class="[
               { 'ui-pill pl-10 pr-10': isSearch, 'pr-10': $slots.trailingInner },
               isBorderless
-                ? 'bg-transparent [color:inherit] [font:inherit] outline-none resize-none field-sizing-content max-h-32'
+                ? 'bg-transparent text-inherit [font:inherit] outline-none resize-none field-sizing-content max-h-32'
                 : 'resize-y ui-field',
             ]"
-            class="control disabled:cursor-default disabled:op-disabled"
+            class="control"
             px-2
             py-1
             min-h-8
             w-full
+            disabled:cursor-default
+            disabled:op-disabled
             @keydown.esc="() => {
               if (isSearch && modelValue) modelValue = '';
             }"

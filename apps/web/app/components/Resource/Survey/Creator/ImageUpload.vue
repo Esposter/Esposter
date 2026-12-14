@@ -15,6 +15,7 @@ const imageLink = computed(() => {
   const picture = node.value;
   return picture?.type === SurveyNodeType.Image ? picture.props.imageLink : "";
 });
+const isRemoveOpen = ref(false);
 </script>
 
 <template>
@@ -34,6 +35,14 @@ const imageLink = computed(() => {
           key: 'imageLink',
         })"
     />
-    <UiButton v-if="imageLink" @click="updateNodeProps({ imageLink: '' })">Remove image</UiButton>
+    <UiButton v-if="imageLink" @click="isRemoveOpen = true">Remove image</UiButton>
+    <UiConfirmDialog
+      v-model="isRemoveOpen"
+      confirm-label="Remove"
+      :confirm="() => updateNodeProps({ imageLink: '' })"
+      title="Remove image"
+    >
+      The picture is removed from the question.
+    </UiConfirmDialog>
   </div>
 </template>

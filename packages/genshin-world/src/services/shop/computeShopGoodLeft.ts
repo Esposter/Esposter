@@ -11,5 +11,5 @@ export const computeShopGoodLeft = (
   now: Temporal.Instant,
 ): number | undefined => {
   if (good.buyLimit === 0) return undefined;
-  return Math.max(good.buyLimit - computeShopGoodBought(good, purchases, now), 0);
+  else return Math.max(good.buyLimit - computeShopGoodBought(good, purchases, now), 0);
 };

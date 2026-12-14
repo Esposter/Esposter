@@ -11,7 +11,7 @@ vi.mock(import("#src/services/auth/authClient"), () => import("#src/services/aut
 // `useSessionData` reads the Nuxt payload, which a suite has no app to hold, so it reads the mocked client's session in
 // Its place: every suite signs a user in the one way, through `useSession` (`setupSession`)
 vi.mock(import("#src/composables/auth/useSessionData"), async () => {
-  const { useSession } = await import("#src/services/auth/authClient.test");
+  const { useSession } = await import("#src/services/auth/useSession.test");
   return {
     useSessionData: () =>
       computed(() => {

@@ -1,6 +1,7 @@
 import type { Plugin } from "@oxlint/plugins";
 
 import { fakeClockOnly } from "#src/services/oxlint/testing/fakeClockOnly";
+import { oneHelperExport } from "#src/services/oxlint/testing/oneHelperExport";
 import { requireSuite } from "#src/services/oxlint/testing/requireSuite";
 import { definePlugin } from "@oxlint/plugins";
 
@@ -16,7 +17,7 @@ import { definePlugin } from "@oxlint/plugins";
 // Every test file is held to `require-suite`.
 const plugin: Plugin = definePlugin({
   meta: { name: "testing" },
-  rules: { "fake-clock-only": fakeClockOnly, "require-suite": requireSuite },
+  rules: { "fake-clock-only": fakeClockOnly, "one-helper-export": oneHelperExport, "require-suite": requireSuite },
 });
 
 export default plugin;

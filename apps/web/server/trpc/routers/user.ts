@@ -174,8 +174,6 @@ export const userRouter = router({
     })
     .input(generateProfileImageUploadUrlInputSchema)
     .mutation<{ presignedUrl: string; publicUrl: string }>(async ({ ctx, input: { mimetype, size } }) => {
-      // Refused before a write url is signed, as a call background's is: the signed type keeps the object an image, and
-      // The size is the cap the client already checks before it asks
       if (size > MAX_FILE_REQUEST_SIZE || !IMAGE_UPLOAD_MIME_TYPES.includes(mimetype))
         throw getInvalidOperationError(Operation.Create, DatabaseEntityType.File, JSON.stringify({ mimetype, size }));
 

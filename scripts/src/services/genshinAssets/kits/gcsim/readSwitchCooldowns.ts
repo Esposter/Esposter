@@ -24,24 +24,25 @@ export const readSwitchCooldowns = (
   let switchIndex = callIndex;
   while (switchIndex > functionStart && tokens[switchIndex]?.text !== "switch") switchIndex--;
   if (switchIndex <= functionStart) return [];
-  const openIndex = tokens.findIndex((token, index) => index > switchIndex && checkIsGoPunctuation(token, "{"));
+  // Each scan starts where the one before it stopped, so a call costs the switch's own tokens, not the whole file's
+  let openIndex = switchIndex + 1;
+  while (openIndex < tokens.length && !checkIsGoPunctuation(tokens[openIndex], "{")) openIndex++;
+  if (openIndex === tokens.length) openIndex = -1;
   const closeIndex = findClosing(tokens, openIndex, "{", "}") ?? tokens.length;
-  const caseIndices = tokens.flatMap((token, index) =>
-    index > openIndex && index < closeIndex && token.text === "case" ? [index] : [],
-  );
+  const caseIndices: number[] = [];
+  for (let index = openIndex + 1; index < closeIndex; index++)
+    if (tokens[index]?.text === "case") caseIndices.push(index);
+  const isAssignment = (index: number) =>
+    tokens[index]?.text === name &&
+    tokens[index]?.kind === GoTokenKind.Identifier &&
+    checkIsGoPunctuation(tokens[index + 1], "=") &&
+    !checkIsGoPunctuation(tokens[index - 1], ".");
   const cooldowns: GcsimHoldCooldown[] = [];
   for (const [caseOrder, caseIndex] of caseIndices.entries()) {
     const end = caseIndices[caseOrder + 1] ?? closeIndex;
-    const assignment = tokens.findIndex(
-      (token, index) =>
-        index > caseIndex &&
-        index < end &&
-        token.text === name &&
-        token.kind === GoTokenKind.Identifier &&
-        checkIsGoPunctuation(tokens[index + 1], "=") &&
-        !checkIsGoPunctuation(tokens[index - 1], "."),
-    );
-    if (assignment === -1) return [];
+    let assignment = caseIndex + 1;
+    while (assignment < end && !isAssignment(assignment)) assignment++;
+    if (assignment === end) return [];
     const frames = readGoNumber(
       evaluateGoExpression(parseGoExpression(tokens, assignment + 2).expression, resolveName),
     );

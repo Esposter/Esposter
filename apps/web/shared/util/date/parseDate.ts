@@ -5,6 +5,18 @@ import { getResult, InvalidOperationError, Operation } from "@esposter/shared";
 
 const UTC_DESIGNATOR = "Z";
 const UTC_OFFSET = "+00:00";
+// The field each numeric token writes. The offset token names a zone, so it is read apart from these
+const DATE_TOKEN_FIELD_MAP: Partial<Record<DateToken, "day" | "hour" | "minute" | "month" | "second" | "year">> = {
+  [DateToken.D]: "day",
+  [DateToken.DD]: "day",
+  [DateToken.H]: "hour",
+  [DateToken.HH]: "hour",
+  [DateToken.M]: "month",
+  [DateToken.MM]: "month",
+  [DateToken.mm]: "minute",
+  [DateToken.ss]: "second",
+  [DateToken.YYYY]: "year",
+};
 // Dayjs's strict "customParseFormat", over Temporal: the format is compiled to an anchored regex, so a value
 // With anything before, after or between its parts fails rather than being read partially, and the fields are
 // Handed to Temporal with `overflow: "reject"` so a real calendar decides whether 31 February is a date.
@@ -31,33 +43,11 @@ export const parseDate = (value: string, format: string): Date | undefined => {
   for (const [index, token] of tokens.entries()) {
     const part = matched[index + 1];
     if (part === undefined) return undefined;
-    switch (token) {
-      case DateToken.D:
-      case DateToken.DD:
-        fields.day = Number(part);
-        break;
-      case DateToken.H:
-      case DateToken.HH:
-        fields.hour = Number(part);
-        break;
-      case DateToken.M:
-      case DateToken.MM:
-        fields.month = Number(part);
-        break;
-      case DateToken.mm:
-        fields.minute = Number(part);
-        break;
-      case DateToken.ss:
-        fields.second = Number(part);
-        break;
-      case DateToken.YYYY:
-        fields.year = Number(part);
-        break;
-      case DateToken.Z:
-        offset = part === UTC_DESIGNATOR ? UTC_OFFSET : part;
-        break;
-      default:
-        return undefined;
+    if (token === DateToken.Z) offset = part === UTC_DESIGNATOR ? UTC_OFFSET : part;
+    else {
+      const field = DATE_TOKEN_FIELD_MAP[token];
+      if (field === undefined) return undefined;
+      fields[field] = Number(part);
     }
   }
 

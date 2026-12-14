@@ -228,7 +228,7 @@ export const useRoleStore = defineStore("message/room/role", () => {
   const createRole = (input: Except<CreateRoleInput, "id">) => {
     const now = new Date();
     const roomRole: RoomRoleInMessage = {
-      color: input.color ?? "",
+      color: input.color,
       createdAt: now,
       deletedAt: null,
       id: v7(),

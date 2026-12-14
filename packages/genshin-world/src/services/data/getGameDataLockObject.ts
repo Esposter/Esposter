@@ -7,7 +7,7 @@ export const getGameDataLockObject = (
   lockObjects: Readonly<Record<string, HostedAssetObject>>,
   key: string,
 ): HostedAssetObject => {
-  const object = lockObjects[key];
+  const object = Object.hasOwn(lockObjects, key) ? lockObjects[key] : undefined;
   if (object === undefined) throw new InvalidOperationError(Operation.Read, key, "is not in the game data lock");
   return object;
 };

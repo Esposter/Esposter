@@ -6,16 +6,7 @@ import { z } from "zod";
 // So this parses only what the realtime and jobs Workers need.
 // The due date is coerced because the blob is read back with plain JSON.parse.
 // That yields an ISO string rather than a Date.
-export const todoReminderContentSchema: z.ZodObject<{
-  items: z.ZodArray<
-    z.ZodObject<{
-      completedAt: z.ZodOptional<z.ZodCoercedDate>;
-      dueAt: z.ZodOptional<z.ZodCoercedDate>;
-      id: z.ZodUUID;
-      name: z.ZodString;
-    }>
-  >;
-}> = z.object({
+export const todoReminderContentSchema = z.object({
   items: z.array(
     z.object({
       completedAt: z.coerce.date().optional(),

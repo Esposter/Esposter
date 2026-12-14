@@ -231,9 +231,10 @@ export const createNahidaKitBehaviour = ({
       // Constellation 4's Elemental Mastery, from the marked enemies within 30 metres of her, as gcsim's c4 gives
       // It: 80, and 20 more for each enemy, up to four
       if (constellationCount < CONSTELLATION_4) return;
-      const markedCount = [...enemyMap.values()].filter(
-        (enemy) => checkHasSeeds(enemy) && checkIsInAttackArea(CONSTELLATION_4_AREA, body, enemy),
-      ).length;
+      let markedCount = 0;
+      for (const enemy of enemyMap.values())
+        if (checkHasSeeds(enemy) && checkIsInAttackArea(CONSTELLATION_4_AREA, body, enemy)) markedCount += 1;
+
       addKitStatus(kitEffectState, characterId, {
         id: CONSTELLATION_4_MARKED_STATUS_ID,
         secondsRemaining: Number.POSITIVE_INFINITY,

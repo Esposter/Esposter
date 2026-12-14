@@ -19,15 +19,17 @@ const CALL_REGEX = /^[A-Za-z_][\w.]*\(.*\)$/u;
 export const resolveGoLocals = (text: string, lines: readonly string[], lineIndex: number): string[] | undefined => {
   const functionLines = readFunctionLines(lines, lineIndex);
   if (functionLines === undefined) return [text];
-  const valuesMap = new Map<string, string[]>();
+  const nameValuesMap = new Map<string, string[]>();
+  const readNames = new Set<string>();
   for (const [, name] of text.matchAll(LOCAL_NAME_REGEX)) {
-    if (name === undefined || valuesMap.has(name)) continue;
+    if (name === undefined || readNames.has(name)) continue;
+    readNames.add(name);
     const values = readLocalValues(name, lines, functionLines, lineIndex);
     if (values === undefined) return undefined;
-    if (values.length > 0) valuesMap.set(name, values);
+    if (values.length > 0) nameValuesMap.set(name, values);
   }
   let combinations: Map<string, string>[] = [new Map()];
-  for (const [name, values] of valuesMap) {
+  for (const [name, values] of nameValuesMap) {
     combinations = combinations.flatMap((combination) => values.map((value) => new Map(combination).set(name, value)));
     if (combinations.length > MAX_ALTERNATIVES) return undefined;
   }

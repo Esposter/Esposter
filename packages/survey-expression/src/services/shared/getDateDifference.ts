@@ -3,9 +3,9 @@ import { getSurveyLogicDayNumber } from "#src/services/shared/getSurveyLogicDayN
 import { getOwnValue, MILLISECONDS_PER_SECOND } from "@esposter/shared";
 
 // The length of each time unit in milliseconds, counted on the wall clock
-const millisecondsPerUnitMap: Record<string, number> = {
-  hours: 3_600_000,
-  minutes: 60_000,
+const unitMillisecondsMap: Record<string, number> = {
+  hours: 3600 * MILLISECONDS_PER_SECOND,
+  minutes: 60 * MILLISECONDS_PER_SECOND,
   seconds: MILLISECONDS_PER_SECOND,
 };
 // The time from one wall-clock date to another, in a unit: the calendar days, the whole months or years.
@@ -16,7 +16,7 @@ export const getDateDifference = (first: Date, second: Date, unit: string): numb
   const [from, to] = first.getTime() <= second.getTime() ? [first, second] : [second, first];
   if (unit === "days") return getSurveyLogicDayNumber(to) - getSurveyLogicDayNumber(from);
 
-  const milliseconds = getOwnValue(millisecondsPerUnitMap, unit);
+  const milliseconds = getOwnValue(unitMillisecondsMap, unit);
   if (milliseconds !== undefined) return Math.ceil((to.getTime() - from.getTime()) / milliseconds);
   if (unit !== "months" && unit !== "years") return undefined;
 

@@ -1,4 +1,4 @@
-// An input a reference's comparison reads from disk that is not there yet, named as the run prints it
+// The kinds of a missing reference input, named as the run prints them
 export const MissingReferenceInputKind = {
   Plate: "plate",
   ReferenceImage: "reference image",

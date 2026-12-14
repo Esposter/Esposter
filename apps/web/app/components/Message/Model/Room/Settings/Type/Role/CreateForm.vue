@@ -35,7 +35,7 @@ const memberItems = computed(() =>
     @submit="() => {
       const newName = name;
       name = '';
-      createRole({ name: newName, permissions: 0n, position: 0, roomId });
+      createRole({ color: '', name: newName, permissions: 0n, position: 0, roomId });
     }"
   >
     <UiTextField
