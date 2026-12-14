@@ -359,7 +359,7 @@ describe(readGenshinSave, () => {
     expect(foundOculusIds).toStrictEqual(new Set());
   });
 
-  test("reads every system a save holds back to the same save once written", async () => {
+  test("a load restores what the save holds", async () => {
     expect.hasAssertions();
     await expect(
       roundTripGenshinSave(readGenshinSave(POPULATED_SAVE, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
