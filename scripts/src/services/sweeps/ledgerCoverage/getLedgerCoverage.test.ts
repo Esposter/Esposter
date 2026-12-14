@@ -6,6 +6,7 @@ import { FIELD_SEPARATOR, RECORD_SEPARATOR } from "#src/services/shared/constant
 import { EPOCH_DATE } from "#src/services/shared/fixtureConstants.test";
 import { TRAILER_VALUE_SEPARATOR } from "#src/services/sweeps/ledgerCoverage/constants";
 import { DAY_AFTER_EPOCH_DATE } from "#src/services/sweeps/ledgerCoverage/constants.test";
+import { getChangedPathSet } from "#src/services/sweeps/ledgerCoverage/getChangedPathSet";
 import { getLedgerCoverage } from "#src/services/sweeps/ledgerCoverage/getLedgerCoverage";
 import { getLedgerEvents } from "#src/services/sweeps/ledgerCoverage/getLedgerEvents";
 import { describe, expect, test } from "vitest";
@@ -186,7 +187,9 @@ describe(getLedgerCoverage, () => {
     expect.hasAssertions();
 
     expect(
-      getLedgerCoverage(ledger, [unit], [getSample(earlier, 0)], { readChangedPaths: () => [changedPath] }),
+      getLedgerCoverage(ledger, [unit], [getSample(earlier, 0)], {
+        readChangedPaths: () => getChangedPathSet([changedPath]),
+      }),
     ).toStrictEqual([{ state: UnitState.Open, unit }]);
   });
 
@@ -194,7 +197,9 @@ describe(getLedgerCoverage, () => {
     expect.hasAssertions();
 
     expect(
-      getLedgerCoverage(ledger, [unit], [getSample(earlier, 0)], { readChangedPaths: () => ["c-d/f.ts"] }),
+      getLedgerCoverage(ledger, [unit], [getSample(earlier, 0)], {
+        readChangedPaths: () => getChangedPathSet(["c-d/f.ts"]),
+      }),
     ).toStrictEqual([{ state: UnitState.Sampled, unit }]);
   });
 });

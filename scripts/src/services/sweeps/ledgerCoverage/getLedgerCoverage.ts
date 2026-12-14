@@ -5,7 +5,9 @@ import type { UnitCoverage } from "#src/models/sweeps/ledgerCoverage/UnitCoverag
 import { LedgerEventType } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
 import { UnitState } from "#src/models/sweeps/ledgerCoverage/UnitState";
 import { getUnitPaths } from "#src/services/sweeps/ledgerCoverage/getUnitPaths";
+import { mergeSortedIndexes } from "#src/services/sweeps/ledgerCoverage/mergeSortedIndexes";
 import { normalizeLedgerUnit } from "#src/services/sweeps/ledgerCoverage/normalizeLedgerUnit";
+import { getOrCreate } from "@esposter/shared";
 
 /**
  * Each unit's state from the ledger's events, taken in the order their dates fall rather than the order the log lists
@@ -22,7 +24,7 @@ export const getLedgerCoverage = (
   events: readonly LedgerEvent[],
   {
     checkIsForcedOpen = () => false,
-    readChangedPaths = () => [],
+    readChangedPaths = () => new Set<string>(),
     readUnitArea = () => undefined,
   }: GetLedgerCoverageOptions = {},
 ): UnitCoverage[] => {
@@ -31,15 +33,25 @@ export const getLedgerCoverage = (
     .toSorted((firstEvent, secondEvent) => firstEvent.date.localeCompare(secondEvent.date));
   const sample = ledgerEvents.findLast(({ type }) => type === LedgerEventType.Sampled);
   const isSampledClean = sample?.defects === 0;
-  let changedPaths: readonly string[] | undefined;
+  // Each unit reads the events that name it and the ones that name no unit, in the order the dates sort them, so the
+  // Events are indexed once instead of every unit reading all of them
+  const unitEventIndexes = new Map<string, number[]>();
+  const wideEventIndexes: number[] = [];
+  for (const [index, event] of ledgerEvents.entries()) {
+    if (event.type === LedgerEventType.Sampled) continue;
+    if (event.unit === undefined) wideEventIndexes.push(index);
+    else getOrCreate(unitEventIndexes, event.unit, () => []).push(index);
+  }
+  let changedPaths: ReadonlySet<string> | undefined;
 
   return units.map((unit) => {
     const bareUnit = normalizeLedgerUnit(unit);
     let date: string | undefined;
     let model = "";
     let reopenDate: string | undefined;
-    for (const event of ledgerEvents) {
-      if (event.type === LedgerEventType.Sampled || (event.unit !== undefined && event.unit !== bareUnit)) continue;
+    for (const index of mergeSortedIndexes(wideEventIndexes, unitEventIndexes.get(bareUnit) ?? [])) {
+      const event = ledgerEvents[index];
+      if (event === undefined) continue;
       // A reopen naming only an area of the question reopens the units that area holds, and no other
       if (event.unit === undefined && event.area !== undefined && readUnitArea(unit) !== event.area) continue;
 
@@ -59,9 +71,7 @@ export const getLedgerCoverage = (
 
     changedPaths ??= readChangedPaths(sample.date);
     const touched = changedPaths;
-    const isChanged = getUnitPaths(unit).some((path) =>
-      touched.some((changedPath) => changedPath === path || changedPath.startsWith(`${path}/`)),
-    );
+    const isChanged = getUnitPaths(unit).some((path) => touched.has(path));
     return { state: isChanged ? UnitState.Open : UnitState.Sampled, unit };
   });
 };
