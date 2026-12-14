@@ -4,6 +4,7 @@ import type { SetupRow } from "#src/models/setup/SetupRow";
 import { SetupStatus } from "#src/models/setup/SetupStatus";
 import { MEMORY_FOLDER_NAME, MEMORY_NEXT } from "#src/services/setup/constants";
 import { getClaudeProjectSlug } from "#src/services/setup/getClaudeProjectSlug";
+import { pluralize } from "@esposter/shared";
 import { dirname, join } from "node:path";
 
 // The main checkout's root, which every linked worktree shares with it. Read through the environment, so a machine
@@ -28,7 +29,7 @@ export const readMemoryRow = (environment: SetupEnvironment): SetupRow => {
     next:
       fileCount === undefined
         ? `no folder at ${directory}; ${MEMORY_NEXT}`
-        : `${fileCount} files at ${directory}; ${MEMORY_NEXT}`,
+        : `${fileCount} ${pluralize("file", fileCount)} at ${directory}; ${MEMORY_NEXT}`,
     status: SetupStatus.Info,
     step: "memory",
   };

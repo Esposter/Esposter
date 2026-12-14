@@ -23,7 +23,7 @@ describe(readMemoryRow, () => {
     const environment = createEnvironment({ countFiles: (path) => (path === MEMORY_DIRECTORY ? 1 : undefined) });
 
     expect(readMemoryRow(environment)).toStrictEqual({
-      next: `1 files at ${MEMORY_DIRECTORY}; ${MEMORY_NEXT}`,
+      next: `1 file at ${MEMORY_DIRECTORY}; ${MEMORY_NEXT}`,
       status: SetupStatus.Info,
       step: "memory",
     });
