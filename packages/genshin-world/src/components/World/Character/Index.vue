@@ -177,7 +177,8 @@ let followCamera: FollowCamera | undefined;
 let poser: CharacterPoser | undefined;
 let clipPlayer: ReturnType<typeof createCharacterClipPlayer>;
 let posedMesh: SkinnedMesh | undefined;
-// The seconds the body has been drawn for, which times its blink
+// Count only simulated time, so pausing or dropping a step also holds the stride, blend and blink.
+let poseDelta = 0;
 let elapsed = 0;
 const { own } = useSceneOwned();
 const skinnedMeshFinder = own(createSkinnedMeshFinder(body));
@@ -193,6 +194,7 @@ const trailVelocity = new Vector2();
 // Plays
 const stillInput: InputState = { ...inputState, moveForward: 0, moveRight: 0 };
 const fixedStepLoop = createFixedStepLoop(FIXED_STEP_SECONDS, () => {
+  poseDelta += FIXED_STEP_SECONDS;
   // The controller's step spends the frame's presses, so the kit reads them first
   const { heldPresses, phase, position } = characterController;
   const previousState = phase.state;
@@ -260,6 +262,7 @@ const pivot = new Vector3();
 // Move the body, and the body is drawn and the camera follows it at its place between its last two steps, by how far
 // The frame has come into the next. A held body stays drawn where it stands, and only an orbit turns its camera
 useSceneFrame(({ delta }) => {
+  poseDelta = 0;
   const activeCamera = camera.value;
   const isFollowing = (!isHeld || isOrbiting) && activeCamera instanceof PerspectiveCamera;
   if (isFollowing) {
@@ -290,16 +293,9 @@ useSceneFrame(({ delta }) => {
   }
   // Read the phase after the fixed steps so a transition and its pose start on the same frame
   const { phase } = characterController;
-  if (
-    !clipPlayer?.update(
-      phase,
-      kitState,
-      kitState.action ? kitContext.activeCombatant.kit : undefined,
-      isHeld ? 0 : delta,
-    )
-  )
-    poser?.update({ delta, locomotion, phase });
-  elapsed += delta;
+  if (!clipPlayer?.update(phase, kitState, kitState.action ? kitContext.activeCombatant.kit : undefined, poseDelta))
+    poser?.update({ delta: poseDelta, locomotion: stepLocomotionCache?.stepLocomotion ?? locomotion, phase });
+  elapsed += poseDelta;
   if (skinnedMesh) applyBlink(skinnedMesh, elapsed);
   body.position.lerpVectors(
     characterController.previousPosition,

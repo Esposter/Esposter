@@ -5,6 +5,7 @@ import type { LocomotionPhase } from "genshin-engine";
 import type { AnimationAction, AnimationClip, SkinnedMesh } from "three";
 
 import { getActionClip } from "#src/services/character/motion/getActionClip";
+import { selectTravelerLocomotionClip } from "#src/services/character/selectTravelerLocomotionClip";
 import { LocomotionState, POSE_CROSSFADE_SECONDS } from "genshin-engine";
 import { AnimationMixer } from "three";
 
@@ -25,6 +26,12 @@ export const createCharacterClipPlayer = (mesh: SkinnedMesh) => {
 
   const mixer = new AnimationMixer(mesh);
   const clips = new Map(mesh.animations.map((clip) => [clip.name, clip]));
+  // Resolve supplied cycle names once per mesh. An explicit state clip takes precedence.
+  for (const state of CYCLING_STATES) {
+    const name = selectTravelerLocomotionClip(state);
+    const cycle = name && clips.get(name);
+    if (cycle && !clips.has(state)) clips.set(state, cycle);
+  }
   let previousAction: KitAction | undefined;
   let actionClip: AnimationClip | undefined;
   let current: AnimationAction | undefined;

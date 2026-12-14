@@ -37,6 +37,26 @@ const createFixture = (record: CharacterMotionRecord) => {
 describe(createCharacterClipPlayer, () => {
   const TARGETING_AREA = { angle: 1, height: 1, radius: 1 };
 
+  test("a named locomotion track plays unless the pack provides a state override", () => {
+    expect.hasAssertions();
+
+    const { bone, player } = createFixture({
+      Ani_Avatar_Girl_RunCycle: clip(4),
+      Ani_Avatar_Girl_WalkCycle: clip(6),
+      Walk: clip(2),
+    });
+    const state = createKitState();
+    player.update({ state: LocomotionState.Run, stateSeconds: 1.5 }, state, undefined, 1);
+
+    expect(bone.position.x).toBeCloseTo(2);
+
+    player.update({ state: LocomotionState.Walk, stateSeconds: 0.5 }, state, undefined, 1);
+
+    expect(bone.position.x).toBeCloseTo(1);
+
+    player.dispose();
+  });
+
   test("cycles use simulation time, a one-shot holds its end and a missing clip releases the skeleton", () => {
     expect.hasAssertions();
 
