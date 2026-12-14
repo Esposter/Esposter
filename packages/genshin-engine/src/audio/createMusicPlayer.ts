@@ -27,7 +27,7 @@ export const createMusicPlayer = (
   let output: GainNode | undefined;
   const instrumentSoundMap = new Map<
     Instrument,
-    Map<number, { noiseBuffer: AudioBuffer | undefined; wave: PeriodicWave }>
+    Map<number, { noiseBuffer?: AudioBuffer | undefined; wave: PeriodicWave }>
   >();
   const getSound = (instrument: Instrument, voiceIndex: number) => {
     let sounds = instrumentSoundMap.get(instrument);

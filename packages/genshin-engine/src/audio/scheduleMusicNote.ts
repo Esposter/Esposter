@@ -43,7 +43,7 @@ export const scheduleMusicNote = (
   noiseSource.connect(gain);
   // Start on the first whole frame of the note. Derive the offset from segment time so a restart or a
   // Different playlist origin cannot change the texture. Fractional reads filter the highest octave.
-  const { sampleRate, length } = noiseBuffer;
+  const { length, sampleRate } = noiseBuffer;
   noiseSource.start(Math.ceil(time * sampleRate) / sampleRate, (Math.ceil(start * sampleRate) % length) / sampleRate);
   noiseSource.stop(end + release * RELEASE_TIME_CONSTANTS);
 };
