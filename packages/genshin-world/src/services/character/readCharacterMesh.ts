@@ -1,3 +1,4 @@
+import type { CharacterMotionRecord } from "#src/models/character/CharacterMotion";
 import type { CharacterPackReader } from "#src/models/character/CharacterPackReader";
 import type { CharacterMaterialOptions, ToonNodeMaterial } from "genshin-engine";
 import type { BufferGeometry, SkinnedMesh } from "three";
@@ -18,6 +19,10 @@ import {
   createPmxToonTexture,
   parsePmx,
 } from "genshin-engine";
+import { z } from "zod";
+
+// Validate each optional clip independently while keeping the publisher's record schema strict
+const motionEntries = z.record(characterMotionRecordSchema.keyType, z.unknown());
 
 // A character's model from its pack: the PMX is read, then every texture a material draws with, read once.
 // Its texture, its sphere map and its toon ramp are each read where the file names one in the model's list.
@@ -41,7 +46,15 @@ export const readCharacterMesh = (
       getCharacterPmxUnitMetres(gameDataBaseUrl, characterId),
       getResultAsync(async () => {
         const file = await characterPackReader.readFile(CHARACTER_MOTION_PATH);
-        return file && characterMotionRecordSchema.parse(jsonDateParse(await file.text()));
+        if (!file) return undefined;
+        const entries = motionEntries.parse(jsonDateParse(await file.text()));
+        const motion: CharacterMotionRecord = {};
+        for (const [name, entry] of Object.entries(entries)) {
+          const clip = characterMotionRecordSchema.valueType.safeParse(entry);
+          if (clip.success) motion[name] = clip.data;
+          else console.warn(`Ignoring invalid motion clip ${name}`, clip.error);
+        }
+        return motion;
       }).match(
         (record) => record,
         (error) => {

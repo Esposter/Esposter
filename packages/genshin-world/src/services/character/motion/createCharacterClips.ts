@@ -19,11 +19,16 @@ export const createCharacterClips = (skeleton: Skeleton, record: CharacterMotion
     for (const key of new Set([bone.name, getBonePath(bone)])) bones.set(key, bones.has(key) ? undefined : bone);
 
   const clips: AnimationClip[] = [];
+  const missing = new Set<string>();
+  const ambiguous = new Set<string>();
   for (const [name, { bones: tracksByPath, duration }] of Object.entries(record)) {
     const tracks: KeyframeTrack[] = [];
     for (const [path, { position, rotation, scale }] of Object.entries(tracksByPath)) {
       const bone = bones.get(path);
-      if (!bone) continue;
+      if (!bone) {
+        (bones.has(path) ? ambiguous : missing).add(path);
+        continue;
+      }
 
       if (position.length > 0)
         tracks.push(
@@ -42,5 +47,7 @@ export const createCharacterClips = (skeleton: Skeleton, record: CharacterMotion
     }
     if (tracks.length > 0) clips.push(new AnimationClip(name, duration, tracks));
   }
+  if (missing.size || ambiguous.size)
+    console.warn("Unbound motion tracks", { ambiguous: [...ambiguous], missing: [...missing] });
   return clips;
 };

@@ -293,8 +293,13 @@ useSceneFrame(({ delta }) => {
   }
   // Read the phase after the fixed steps so a transition and its pose start on the same frame
   const { phase } = characterController;
-  if (!clipPlayer?.update(phase, kitState, kitState.action ? kitContext.activeCombatant.kit : undefined, poseDelta))
-    poser?.update({ delta: poseDelta, locomotion: stepLocomotionCache?.stepLocomotion ?? locomotion, phase });
+  clipPlayer?.update(phase, kitState, kitState.action ? kitContext.activeCombatant.kit : undefined, poseDelta);
+  poser?.update({
+    delta: poseDelta,
+    isRotationControlled: clipPlayer?.isRotationControlled,
+    locomotion: stepLocomotionCache?.stepLocomotion ?? locomotion,
+    phase,
+  });
   elapsed += poseDelta;
   if (skinnedMesh) applyBlink(skinnedMesh, elapsed);
   body.position.lerpVectors(

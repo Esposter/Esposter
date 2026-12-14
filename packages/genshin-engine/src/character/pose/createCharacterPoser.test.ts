@@ -75,6 +75,22 @@ describe(createCharacterPoser, () => {
   };
   const update = { delta: 1, locomotion: LOCOMOTION, phase: { state: LocomotionState.Idle, stateSeconds: 1 } };
 
+  test("a partial clip keeps its rotation while the other joints still move", () => {
+    expect.hasAssertions();
+
+    const mesh = createChain(new Quaternion(), new Quaternion(), [MmdBoneName.LeftArm, MmdBoneName.RightArm]);
+    const poser = createCharacterPoser(mesh);
+    const [left, right] = mesh.skeleton.bones;
+    poser.update({ ...update, isRotationControlled: (bone) => bone === left });
+
+    expect(left?.quaternion.z).toBe(0);
+    expect(right?.quaternion.z).not.toBe(0);
+
+    poser.update(update);
+
+    expect(left?.quaternion.z).not.toBe(0);
+  });
+
   test("poses a bone in its rest frame, so a rotated rest holds the same pose as an identity one", () => {
     expect.hasAssertions();
 

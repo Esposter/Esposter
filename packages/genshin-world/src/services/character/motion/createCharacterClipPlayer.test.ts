@@ -5,8 +5,8 @@ import type { KitAction } from "#src/models/kit/KitAction";
 import { createCharacterClipPlayer } from "#src/services/character/motion/createCharacterClipPlayer";
 import { createCharacterClips } from "#src/services/character/motion/createCharacterClips";
 import { createKitState } from "#src/services/kit/createKitState";
-import { LocomotionState, POSE_CROSSFADE_SECONDS } from "genshin-engine";
-import { Bone, Skeleton, SkinnedMesh } from "three";
+import { createPmxMesh, LocomotionState, POSE_CROSSFADE_SECONDS } from "genshin-engine";
+import { Bone, Skeleton, SkinnedMesh, Vector3 } from "three";
 import { assert, describe, expect, test } from "vitest";
 
 const clip = (end: number) => ({
@@ -36,6 +36,67 @@ const createFixture = (record: CharacterMotionRecord) => {
 
 describe(createCharacterClipPlayer, () => {
   const TARGETING_AREA = { angle: 1, height: 1, radius: 1 };
+
+  test("a clip rotates a weighted PMX vertex and releases only its own rotations after the blend", () => {
+    expect.hasAssertions();
+
+    const mesh = createPmxMesh(
+      {
+        bones: [
+          { name: "a", parentIndex: -1, position: [0, 0, 0] },
+          { name: "b", parentIndex: 0, position: [1, 0, 0] },
+        ],
+        indices: new Uint32Array(),
+        joints: [],
+        materials: [],
+        morphs: [],
+        name: "",
+        rigidBodies: [],
+        textures: [],
+        vertices: {
+          normals: new Float32Array(3),
+          positions: new Float32Array([2, 0, 0]),
+          skinIndices: new Uint16Array([0, 1, 0, 0]),
+          skinWeights: new Float32Array([0.25, 0.75, 0, 0]),
+          subUvs: new Float32Array(),
+          uvs: new Float32Array(2),
+        },
+      },
+      [],
+      0.5,
+    );
+    const turn = { position: [], rotation: [[0, 0, 1, 1]], scale: [] };
+    mesh.animations = createCharacterClips(mesh.skeleton, {
+      Idle: { bones: { a: turn, "a/b": turn }, duration: 1 },
+      Walk: { bones: { a: turn }, duration: 1 },
+    });
+    const player = createCharacterClipPlayer(mesh);
+    assert.isDefined(player);
+    const state = createKitState();
+    const vertex = () => {
+      mesh.updateMatrixWorld(true);
+      return mesh.localToWorld(mesh.getVertexPosition(0, new Vector3()));
+    };
+
+    expect(vertex().x).toBeCloseTo(1);
+
+    player.update({ state: LocomotionState.Idle, stateSeconds: 0 }, state, undefined, 1);
+
+    // The parent carries the point to (0, 2), the child to (-1, 1), before weights and metres
+    expect(vertex().x).toBeCloseTo(-0.375);
+    expect(vertex().y).toBeCloseTo(0.625);
+
+    const walk = { state: LocomotionState.Walk, stateSeconds: 0 };
+    player.update(walk, state, undefined, POSE_CROSSFADE_SECONDS / 2);
+
+    expect(mesh.skeleton.bones.map(player.isRotationControlled)).toStrictEqual([true, true]);
+
+    player.update(walk, state, undefined, POSE_CROSSFADE_SECONDS / 2);
+
+    expect(mesh.skeleton.bones.map(player.isRotationControlled)).toStrictEqual([true, false]);
+
+    player.dispose();
+  });
 
   test("a named locomotion track plays unless the pack provides a state override", () => {
     expect.hasAssertions();

@@ -34,6 +34,13 @@ The field model SHALL play a bound action clip ahead of its movement clip, using
 - **THEN** the strike plays at the simulation's action time
 - **AND** the model returns to its movement clip when the action ends
 
+#### Scenario: A partial clip keeps the rest of the pose moving
+
+- **GIVEN** a model with a movement clip for only some joints
+- **WHEN** the clip plays or fades out
+- **THEN** the procedural pose supplies rotations for every standard joint without an active rotation track
+- **AND** a malformed sibling clip does not suppress the valid one
+
 #### Scenario: A model leaves the field
 
 - **WHEN** the model is detached or its scene unmounts
@@ -41,7 +48,7 @@ The field model SHALL play a bound action clip ahead of its movement clip, using
 
 ### Requirement: The procedural pose follows movement
 
-In the absence of a matching clip, the drawn character SHALL take its pose from its movement state and SHALL cross-fade from one pose to the next as the state changes.
+For joints without an active rotation track, the drawn character SHALL take its pose from its movement state and SHALL cross-fade from one pose to the next as the state changes.
 
 #### Scenario: Walking, running and sprinting swing the limbs
 

@@ -1,6 +1,6 @@
 import type { CharacterPackReader } from "#src/models/character/CharacterPackReader";
 import type { PmxModel } from "genshin-engine";
-import type { BufferGeometry, SkinnedMesh } from "three";
+import type { BufferGeometry } from "three";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { CHARACTER_MODEL_PATH, CHARACTER_MOTION_PATH, TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
@@ -16,7 +16,7 @@ import {
   parsePmx,
   PmxSphereMode,
 } from "genshin-engine";
-import { DataTexture, Texture } from "three";
+import { Bone, DataTexture, Skeleton, SkinnedMesh, Texture } from "three";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("genshin-engine"), async (importOriginal) => {
@@ -34,7 +34,9 @@ vi.mock(import("genshin-engine"), async (importOriginal) => {
 });
 
 describe(readCharacterMesh, () => {
-  const readFile = vi.fn<(path: string) => Promise<Blob>>((path) => Promise.resolve(new Blob([path])));
+  const readFile = vi.fn<(path: string) => Promise<Blob | undefined>>((path) =>
+    Promise.resolve(path === CHARACTER_MOTION_PATH ? undefined : new Blob([path])),
+  );
   const characterPackReader: CharacterPackReader = { characterId: TRAVELER_CHARACTER_ID, key: "", readFile };
   const meshOptions = {
     characterId: TRAVELER_CHARACTER_ID,
@@ -45,6 +47,26 @@ describe(readCharacterMesh, () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  test("a broken clip leaves the other clips on the model", async () => {
+    expect.hasAssertions();
+
+    const bone = new Bone();
+    bone.name = "root";
+    const mesh = new SkinnedMesh(undefined, []);
+    mesh.add(bone);
+    mesh.bind(new Skeleton([bone]));
+    vi.mocked(createPmxMesh).mockReturnValueOnce(mesh);
+    vi.mocked(parsePmx).mockReturnValue({ materials: [], textures: [] } as unknown as PmxModel);
+    const motion = {
+      Idle: { bones: { root: { position: [[1, 0, 0]], rotation: [], scale: [] } }, duration: 1 },
+      Walk: { bones: {}, duration: 0 },
+    };
+    readFile.mockResolvedValueOnce(new Blob()).mockResolvedValueOnce(new Blob([JSON.stringify(motion)]));
+    await readCharacterMesh(characterPackReader, meshOptions);
+
+    expect(mesh.animations.map(({ name }) => name)).toStrictEqual(["Idle"]);
   });
 
   test("a texture drawn both as a colour and as a toon ramp is decoded once each way, not shared", async () => {
