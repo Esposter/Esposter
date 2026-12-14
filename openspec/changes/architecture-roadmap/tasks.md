@@ -1,0 +1,7 @@
+# Roadmap
+
+Open work only. What was decided against is in [deferred](../../deferred/); read it before adding an item.
+
+## Sweeps
+
+- [ ] **A ledger unit's "the rest" names the files no other unit of its ledger holds, and the coverage counts them that way.** [The ledger files rule](../../../.agents/skills/sweeps/references/ledger-files.md) and the `UNIT_CELL_REST` constant mean "the directory's files no other unit holds", but `getUnitPaths` returns the whole directory for `dir — the rest`, and `getLedgerCoverage` subtracts nothing another row names. So `apps/web/app/pages` (the rest) overlaps the `pages/clicker.vue` and `pages/user` rows, and `apps/web/app/components/Resource` overlaps the Blade, Explorer, Overview, Create, Home, RecycleBin and VersionHistory rows, so one file counts under two units and the Resource row repeats the notes of the row above it. The decision to take first is where the subtraction lands: in the coverage read, so a rest row covers its directory less the paths the other rows of its ledger name, or by naming each file a rest row must cover. Done when a rest row's coverage excludes the paths other rows name, the two `.agents/ledgers/ui-library.md` rows read as their own files only, the `— the rest` wording returns to both rows, and the notes shared by several rows sit once under the table as the ledger-files rule asks. A test proves the exclusion over an overlapping pair of rows.
