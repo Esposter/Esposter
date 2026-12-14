@@ -32,7 +32,7 @@ export const runReviewSettle = async (): Promise<void> => {
   startRunnerResourceHeartbeat();
   fetchRemote();
   assertCheckoutIsDisposable();
-  for (const issue of listReviewIssues()) {
+  for (const [index, issue] of listReviewIssues().entries()) {
     if (isLimited) break;
     if (Date.now() >= deadline) {
       isPastDeadline = true;
@@ -44,8 +44,8 @@ export const runReviewSettle = async (): Promise<void> => {
       rows.push(`| #${issue.number} | | | | held by run ${issueRunId} |`);
       continue;
     }
-
-    fetchRemote();
+    // The first settler starts on the tip fetched above, and each one after it on the tip the one before it landed on
+    if (index > 0) fetchRemote();
     checkoutQueue();
 
     console.info(`settler on #${issue.number}`);
