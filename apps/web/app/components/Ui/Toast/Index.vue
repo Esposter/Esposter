@@ -3,6 +3,7 @@ import type { UiStatus } from "#src/models/ui/UiStatus";
 
 import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
+import { UiToken } from "#src/models/ui/UiToken";
 import { UiStatusIconMeaningMap } from "#src/services/ui/UiStatusIconMeaningMap";
 
 interface Props {
@@ -30,7 +31,7 @@ watch([isPointerInside, isFocusInside], ([newIsPointerInside, newIsFocusInside])
 <template>
   <div
     class="toast"
-    :role="status === 'error' ? 'alert' : undefined"
+    :role="status === UiToken.Error ? 'alert' : undefined"
     max-w="[min(30rem,calc(100dvw-2rem))]"
     p-3
     flex

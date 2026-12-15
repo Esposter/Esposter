@@ -22,7 +22,7 @@ describe("uiToggleGroup", () => {
           items,
           label,
           modelValue: "a",
-          "onUpdate:modelValue": (modelValue: string) => component.setProps({ modelValue }),
+          "onUpdate:modelValue": (newModelValue: string) => component.setProps({ modelValue: newModelValue }),
         },
       });
       return component;

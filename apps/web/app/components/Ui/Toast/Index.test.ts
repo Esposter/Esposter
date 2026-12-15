@@ -12,7 +12,7 @@ describe("uiToast", () => {
     const durationMs = 1;
 
     beforeEach(() => {
-      vi.useFakeTimers();
+      vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     });
 
     afterEach(() => {

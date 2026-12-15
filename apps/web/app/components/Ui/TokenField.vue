@@ -26,7 +26,7 @@ const { focused: isFocusWithin } = useFocusWithin(container);
 const focus = () => {
   input.value?.focus();
 };
-const chips = computed(() => tokens.value.map((token, index) => ({ index, title: getTokenTitle(token) })));
+const displayChips = computed(() => tokens.value.map((token, index) => ({ index, title: getTokenTitle(token) })));
 
 watch(isFocusWithin, (newIsFocusWithin) => {
   if (!newIsFocusWithin) isOpen.value = false;
@@ -63,7 +63,7 @@ watch(isFocusWithin, (newIsFocusWithin) => {
     >
       <UiIcon :meaning="UiIconMeaning.Search" text-muted />
       <UiChip
-        v-for="{ index, title } of chips"
+        v-for="{ index, title } of displayChips"
         :key="index"
         :remove-label="`Remove ${title}`"
         @remove="() => {
