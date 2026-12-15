@@ -4,13 +4,14 @@ import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/Der
 import type { BloomAblationRow } from "#src/models/genshinParity/passes/BloomAblationRow";
 import type { BloomBaseline } from "#src/models/genshinParity/passes/BloomBaseline";
 
-import { BloomResize } from "#src/models/genshinParity/passes/BloomResize";
+import { BloomResizes } from "#src/models/genshinParity/passes/BloomResize";
 import { computeBloomReading } from "#src/services/genshinParity/passes/computeBloomReading";
 import { DISPLAY_WIDTH } from "#src/services/genshinParity/passes/constants";
 import { getBloomReferenceIds } from "#src/services/genshinParity/passes/getBloomReferenceIds";
 import { getCurrentBuildReferenceIds } from "#src/services/genshinParity/passes/getCurrentBuildReferenceIds";
 import { listBloomStructures } from "#src/services/genshinParity/passes/listBloomStructures";
-import { readBloomBaseline, readBloomedFrame } from "#src/services/genshinParity/passes/readBloomFrames";
+import { readBloomBaseline } from "#src/services/genshinParity/passes/readBloomBaseline";
+import { readBloomedFrame } from "#src/services/genshinParity/passes/readBloomedFrame";
 import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 
 // The Display pass's bloom reading over every structure of the bloom chain at each measurement, on the references the
@@ -23,7 +24,7 @@ export const readBloomAblation = async (
   await fetchReferences();
   const referenceIds = getBloomReferenceIds(getCurrentBuildReferenceIds(component));
   const rows: BloomAblationRow[] = [];
-  for (const measurement of Object.values(BloomResize)) {
+  for (const measurement of BloomResizes) {
     const baselines = new Map<string, BloomBaseline>();
     for (const referenceId of referenceIds)
       baselines.set(referenceId, await readBloomBaseline(referenceId, component, measurement, pageRoot));

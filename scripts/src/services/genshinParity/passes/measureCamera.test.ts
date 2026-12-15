@@ -33,16 +33,18 @@ vi.mock(import("#src/services/genshinParity/shared/ParityReferenceMap"), () => (
 }));
 
 describe(measureCamera, () => {
+  const witnessPage = {
+    checkIsScored: () => false,
+    close: () => Promise.resolve(),
+    height: 0,
+    image: Buffer.alloc(0),
+    page: {} as Page,
+  };
+
   test("gates each reference at its own pose bar where it sets one, else at the camera pass's gate", async () => {
     expect.hasAssertions();
 
-    openWitnessPage.mockResolvedValue({
-      checkIsScored: () => false,
-      close: () => Promise.resolve(),
-      height: 0,
-      image: Buffer.alloc(0),
-      page: {} as Page,
-    });
+    openWitnessPage.mockResolvedValue(witnessPage);
     solveReferenceCamera.mockResolvedValue({ errors: [], names: [], pose: [], rms: 5, waiting: [] });
 
     const { readings } = await measureCamera(DerivedAssetComponent.Windrise);
@@ -56,13 +58,7 @@ describe(measureCamera, () => {
   test("reads no camera, and names its landmarks waiting, for a reference the witness holds none of", async () => {
     expect.hasAssertions();
 
-    openWitnessPage.mockResolvedValue({
-      checkIsScored: () => false,
-      close: () => Promise.resolve(),
-      height: 0,
-      image: Buffer.alloc(0),
-      page: {} as Page,
-    });
+    openWitnessPage.mockResolvedValue(witnessPage);
     solveReferenceCamera.mockResolvedValue({ errors: [], names: [], pose: [], rms: undefined, waiting: ["a"] });
 
     const { notes, readings } = await measureCamera(DerivedAssetComponent.Windrise);
@@ -74,13 +70,7 @@ describe(measureCamera, () => {
   test("opens each reference's witness page on the run's parity page root", async () => {
     expect.hasAssertions();
 
-    openWitnessPage.mockResolvedValue({
-      checkIsScored: () => false,
-      close: () => Promise.resolve(),
-      height: 0,
-      image: Buffer.alloc(0),
-      page: {} as Page,
-    });
+    openWitnessPage.mockResolvedValue(witnessPage);
     solveReferenceCamera.mockResolvedValue({ errors: [], names: [], pose: [], rms: 5, waiting: [] });
 
     await measureCamera(DerivedAssetComponent.Windrise, "http://localhost:3013/parity/");

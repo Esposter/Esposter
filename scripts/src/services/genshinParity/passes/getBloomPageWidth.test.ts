@@ -1,6 +1,6 @@
 import { BloomResize } from "#src/models/genshinParity/passes/BloomResize";
 import { DISPLAY_WIDTH } from "#src/services/genshinParity/passes/constants";
-import { getBloomPageWidth } from "#src/services/genshinParity/passes/readBloomFrames";
+import { getBloomPageWidth } from "#src/services/genshinParity/passes/getBloomPageWidth";
 import { describe, expect, test } from "vitest";
 
 describe(getBloomPageWidth, () => {
