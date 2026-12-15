@@ -24,9 +24,9 @@ describe(usePaginationCache, () => {
   const partitionKeyRef = ref("");
   // Keyed like the store the harness stands in for, so a read for one partition landing after a switch is
   // Visible as rows in the wrong slice rather than hidden behind a single shared list
-  const sliceMap = new Map<string, CursorPaginationSlice<MessageValue>>();
+  const partitionKeySliceMap = new Map<string, CursorPaginationSlice<MessageValue>>();
   const getTestSlice = (key: string) => {
-    const existingSlice = sliceMap.get(key);
+    const existingSlice = partitionKeySliceMap.get(key);
     if (existingSlice) return existingSlice;
 
     const sliceIsLoaded = ref(false);
@@ -45,7 +45,7 @@ describe(usePaginationCache, () => {
         sliceIsLoaded.value = false;
       },
     };
-    sliceMap.set(key, slice);
+    partitionKeySliceMap.set(key, slice);
     return slice;
   };
   // The current partition's view of the two, which is what a store's ambient refs are and what every test below
@@ -107,7 +107,7 @@ describe(usePaginationCache, () => {
     // Emptied rather than dropped: `items` and `isLoaded` below are computeds over whichever slice the key
     // Names, and a plain Map going away is not a reactive change — they would keep serving the last test's
     // Slice until something else invalidated them
-    for (const slice of sliceMap.values()) {
+    for (const slice of partitionKeySliceMap.values()) {
       slice.isLoaded.value = false;
       slice.items.value = [];
     }
