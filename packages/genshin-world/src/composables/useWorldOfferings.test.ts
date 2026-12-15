@@ -20,6 +20,7 @@ import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { takeOne } from "@esposter/shared";
 import { QualityTier } from "genshin-engine";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
@@ -32,8 +33,7 @@ describe(useWorldOfferings, () => {
   const frostbearingTreePlace: FrostbearingTreePlace = { id: "id", position: { x: 1, z: 2 } };
   const offeringLevel = levels.find(({ items }) => items.length > 0);
   assert.exists(offeringLevel);
-  const offeringItem = offeringLevel.items[0];
-  assert.exists(offeringItem);
+  const offeringItem = takeOne(offeringLevel.items, 0);
   const definition = getItemDefinition(offeringItem.itemId, englishNameText, materialDataMap);
 
   test("offers the bag as it stands once the tree's levels arrive, gains the levels' Adventure EXP and drops what the bag has no room for at the tree", async () => {
