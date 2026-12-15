@@ -20,11 +20,7 @@ The scan lives in `scripts/src/services/sweeps/folderLayering/`, because a folde
 
 ## Deciding a `flat` candidate
 
-A flat folder splits only where files have one consumer: a subfolder holds the files that a single other folder consumes
-alone, and it is made only for more than four of them, so it is more than a rename. The candidate is closed with no move
-where the folder is one feature whose files most of its siblings share, where its files are the package's public exports
-(no importer inside the package), or where each file is a command or handler the parent registers. A move renames paths,
-which opens each moved file as a new cell, so a split is made for a cluster, never for a file or two.
+A flat folder splits only as the sole-consumer rule of the `file-organization` skill (`references/layer-placement.md`) puts its files: a file lives under the one feature that consumes it. The candidate is closed with no move where the folder is one feature whose files most of its siblings share, where its files are the package's public exports (no importer inside the package), or where each file is a command or handler the parent registers. A move renames paths, which opens each moved file as a new cell, so a split is made for a cluster, never for a file or two.
 
 ## Exclusions
 
