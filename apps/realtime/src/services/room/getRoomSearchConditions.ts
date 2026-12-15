@@ -1,7 +1,7 @@
 import type { Filter } from "@esposter/db-schema";
 import type { SQL } from "drizzle-orm";
 
-import { getStartOfDay, inJsonArray } from "@esposter/db";
+import { inJsonArray } from "@esposter/db";
 import {
   FilterType,
   filterTypeAuthorTypeSchema,
@@ -15,6 +15,7 @@ import {
 import {
   getEndOfDay,
   getExtensionMimeTypeMap,
+  getStartOfDay,
   InvalidOperationError,
   NotFoundError,
   Operation,

@@ -7,9 +7,6 @@ import { constants, zstdCompress } from "node:zlib";
 import { v7 } from "uuid";
 import { describe, test } from "vitest";
 
-const BENCH_DOCUMENT_BYTE_COUNTS = [100_000, 10_000_000];
-// Zstd's own default, between the level a JSON blob takes and the one the version store spends
-const ZSTD_DEFAULT_COMPRESSION_LEVEL = 3;
 const compress = promisify(zstdCompress);
 // Rows of a Sheet-shaped document, the one resource type that reaches these sizes: a random id per row, as an
 // Import mints, and values that repeat
@@ -24,6 +21,10 @@ const createDocument = (byteCount: number) =>
 // The level is what this settles, so each task compresses the same document the writer does at one candidate:
 // The writer's own, zstd's default, and the version store's
 describe(writeJsonBlob, () => {
+  const BENCH_DOCUMENT_BYTE_COUNTS = [100_000, 10_000_000];
+  // Zstd's own default, between the level a JSON blob takes and the one the version store spends
+  const ZSTD_DEFAULT_COMPRESSION_LEVEL = 3;
+
   test.for(BENCH_DOCUMENT_BYTE_COUNTS)("%i bytes", async (byteCount, { bench }) => {
     const serializedContent = createDocument(byteCount);
     const compressAtLevel = (level: number) =>
