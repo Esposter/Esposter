@@ -10,6 +10,7 @@ import { useBattleDialogStore } from "#src/store/dungeons/battle/dialog";
 import { useBattlePlayerStore } from "#src/store/dungeons/battle/player";
 import { useBattleSceneStore } from "#src/store/dungeons/battle/scene";
 import { prettify } from "#src/util/text/prettify";
+import { InvalidOperationError, Operation } from "@esposter/shared";
 import { sleepScene } from "vue-phaserjs";
 
 export const PlayerAttack: State<typeof StateName.PlayerAttack> = {
@@ -25,7 +26,8 @@ export const PlayerAttack: State<typeof StateName.PlayerAttack> = {
     const battleSceneStore = useBattleSceneStore();
     const { attackOptionGrid } = battleSceneStore;
     const attack = attackOptionGrid.value;
-    if (!attack) return;
+    if (!attack)
+      throw new InvalidOperationError(Operation.Read, "attackOptionGrid", "no attack chosen before PlayerAttack");
 
     await showMessageNoInputRequired(scene, `${prettify(activeMonster.value.key)} used ${prettify(attack.id)}.`);
     await sleepScene(scene, 500);
