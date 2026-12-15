@@ -3,6 +3,7 @@ import type { State } from "#src/models/dungeons/state/State";
 import { useEnemyActiveMonster } from "#src/composables/dungeons/scene/battle/monster/useEnemyActiveMonster";
 import { StateName } from "#src/models/dungeons/state/battle/StateName";
 import { getExperienceGain } from "#src/services/dungeons/monster/getExperienceGain";
+import { getLevelUpMessage } from "#src/services/dungeons/monster/getLevelUpMessage";
 import { levelUp } from "#src/services/dungeons/monster/levelUp";
 import { levelUpWhileReady } from "#src/services/dungeons/monster/levelUpWhileReady";
 import { battleStateMachine } from "#src/services/dungeons/scene/battle/battleStateMachine";
@@ -44,7 +45,7 @@ export const GainExperience: State<typeof StateName.GainExperience> = {
     activeMonster.value.status.experience += experienceGain;
     if (experienceToNextLevel.value <= 0) {
       // The experience bar is what fires the level-up event, once its fill reaches 100%
-      subscribe("levelUp", ({ key, statistics }, onLevelUpComplete) => {
+      subscribe("levelUp", (monster, onLevelUpComplete) => {
         // The bar's gate opens and the gain completes the same way, whether the message succeeds or fails
         const completeLevelUp = () => {
           onLevelUpComplete();
@@ -55,7 +56,7 @@ export const GainExperience: State<typeof StateName.GainExperience> = {
           if (isSkipAnimations.value || isSettingsSkipAnimations.value) levelUpWhileReady(activeMonster.value);
           else levelUp(activeMonster.value);
 
-          await showMessages(scene, [`${key} leveled up to ${statistics.level}!`]);
+          await showMessages(scene, [getLevelUpMessage(monster)]);
           completeLevelUp();
         }).match(noop, (error) => {
           console.error(error);

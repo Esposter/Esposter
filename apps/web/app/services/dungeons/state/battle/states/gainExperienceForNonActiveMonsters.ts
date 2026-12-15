@@ -1,6 +1,7 @@
 import type { Monster } from "#shared/models/dungeons/monster/Monster";
 import type { SceneWithPlugins } from "vue-phaserjs";
 
+import { getLevelUpMessage } from "#src/services/dungeons/monster/getLevelUpMessage";
 import { levelUpWhileReady } from "#src/services/dungeons/monster/levelUpWhileReady";
 import { useBattleDialogStore } from "#src/store/dungeons/battle/dialog";
 import { useBattlePlayerStore } from "#src/store/dungeons/battle/player";
@@ -23,6 +24,6 @@ export const gainExperienceForNonActiveMonsters = async (scene: SceneWithPlugins
   if (leveledUpNonActiveMonsters.length > 0)
     await showMessages(
       scene,
-      leveledUpNonActiveMonsters.map(({ key, statistics }) => `${key} leveled up to ${statistics.level}!`),
+      leveledUpNonActiveMonsters.map((monster) => getLevelUpMessage(monster)),
     );
 };
