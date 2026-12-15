@@ -1,3 +1,4 @@
+import type { Connection } from "#src/models/call/Connection";
 import type { ParticipantFlags } from "#src/models/call/ParticipantFlags";
 import type { RealtimeKitCredentials } from "#src/models/realtimeKit/RealtimeKitCredentials";
 import type {
@@ -14,6 +15,7 @@ import type {
 import type { SQL } from "drizzle-orm";
 
 import { RealtimeObject } from "#src/durableObjects/RealtimeObject";
+import { rowColumns } from "#src/services/call/rowColumns";
 import { createDurableObjectDatabase } from "#src/services/durableObject/createDurableObjectDatabase";
 import { createObjectHandle } from "#src/services/durableObject/createObjectHandle";
 import { getObjectName } from "#src/services/durableObject/getObjectName";
@@ -50,22 +52,8 @@ import { z } from "zod";
 
 // The one row the call keeps about itself
 const CALL_STATE_ID = 1;
-// A connection's row as a member is shown it: its columns and version, without the session it joined or knocked under
-const rowColumns = (table: typeof knockers | typeof participants) => ({
-  deletedAt: table.deletedAt,
-  id: table.id,
-  image: table.image,
-  isCameraEnabled: table.isCameraEnabled,
-  isHandRaised: table.isHandRaised,
-  isMuted: table.isMuted,
-  name: table.name,
-  userId: table.userId,
-  version: table.version,
-});
 const participantColumns = rowColumns(participants);
 const knockerColumns = rowColumns(knockers);
-// A joined connection as the server knows it, its session included
-type Connection = Pick<typeof participants.$inferSelect, "id" | "sessionId" | "userId">;
 // One Call object per call session. It holds who is in the call and who is knocking.
 // It also holds who has been let in and each joined connection's RealtimeKit participant, all in its own SQLite.
 // A connection is named to the members by its participant or knocker id, a fresh one per join or knock, and is held

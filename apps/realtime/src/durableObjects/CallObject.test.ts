@@ -35,6 +35,14 @@ const createConnection = () => ({
 
 type Connection = ReturnType<typeof createConnection>;
 
+// Accepts a socket on the object under the tags its connection's user and session name, as its upgrade does
+const acceptConnectionSocket = (state: MockObjectState, socket: WebSocket, connection: Connection) => {
+  state.ctx.acceptWebSocket(socket, [
+    getUserSocketTag(connection.profile.userId),
+    getSessionSocketTag(connection.sessionId),
+  ]);
+};
+
 const respondWith = (data: unknown) => Response.json({ data });
 
 const setRejoining = (state: MockObjectState, participantId: string, isRejoining: boolean) => {
@@ -46,6 +54,7 @@ const setRejoining = (state: MockObjectState, participantId: string, isRejoining
 describe(CallObject, () => {
   const callSessionId = v7();
   const credentials = { apiToken: v7(), appId: v7() };
+  const appUrl = `${REALTIMEKIT_API_ORIGIN}/accounts/${CLOUDFLARE_ACCOUNT_ID}/realtime/kit/${credentials.appId}`;
   const meetingId = v7();
   const environment = { CORE: {} } as unknown as Cloudflare.Env;
 
@@ -98,14 +107,8 @@ describe(CallObject, () => {
     const bystander = createConnection();
     const joinerSocket = createSocket();
     const bystanderSocket = createSocket();
-    state.ctx.acceptWebSocket(joinerSocket, [
-      getUserSocketTag(joiner.profile.userId),
-      getSessionSocketTag(joiner.sessionId),
-    ]);
-    state.ctx.acceptWebSocket(bystanderSocket, [
-      getUserSocketTag(bystander.profile.userId),
-      getSessionSocketTag(bystander.sessionId),
-    ]);
+    acceptConnectionSocket(state, joinerSocket, joiner);
+    acceptConnectionSocket(state, bystanderSocket, bystander);
 
     const join = await joinConnection(callObject, joiner);
     assert.exists(join);
@@ -137,10 +140,7 @@ describe(CallObject, () => {
     const joiner = createConnection();
     const bystander = createConnection();
     const bystanderSocket = createSocket();
-    state.ctx.acceptWebSocket(bystanderSocket, [
-      getUserSocketTag(bystander.profile.userId),
-      getSessionSocketTag(bystander.sessionId),
-    ]);
+    acceptConnectionSocket(state, bystanderSocket, bystander);
 
     await joinConnection(callObject, joiner);
 
@@ -223,14 +223,8 @@ describe(CallObject, () => {
     assert.exists(remainerJoin);
     const leaverSocket = createSocket();
     const remainerSocket = createSocket();
-    state.ctx.acceptWebSocket(leaverSocket, [
-      getUserSocketTag(leaver.profile.userId),
-      getSessionSocketTag(leaver.sessionId),
-    ]);
-    state.ctx.acceptWebSocket(remainerSocket, [
-      getUserSocketTag(remainer.profile.userId),
-      getSessionSocketTag(remainer.sessionId),
-    ]);
+    acceptConnectionSocket(state, leaverSocket, leaver);
+    acceptConnectionSocket(state, remainerSocket, remainer);
 
     const leave = await callObject.leaveCall({ callSessionId, sessionId: leaver.sessionId });
 
@@ -327,10 +321,7 @@ describe(CallObject, () => {
     await joinConnection(callObject, bystander);
     assert.exists(join);
     const bystanderSocket = createSocket();
-    state.ctx.acceptWebSocket(bystanderSocket, [
-      getUserSocketTag(bystander.profile.userId),
-      getSessionSocketTag(bystander.sessionId),
-    ]);
+    acceptConnectionSocket(state, bystanderSocket, bystander);
 
     const row = await callObject.setMuted({ callSessionId, isMuted: true, sessionId: member.sessionId });
 
@@ -383,19 +374,11 @@ describe(CallObject, () => {
     assert.exists(revokedJoin);
     const revokedSocket = createSocket();
     const remainerSocket = createSocket();
-    state.ctx.acceptWebSocket(revokedSocket, [
-      getUserSocketTag(revoked.profile.userId),
-      getSessionSocketTag(revoked.sessionId),
-    ]);
-    state.ctx.acceptWebSocket(remainerSocket, [
-      getUserSocketTag(remainer.profile.userId),
-      getSessionSocketTag(remainer.sessionId),
-    ]);
+    acceptConnectionSocket(state, revokedSocket, revoked);
+    acceptConnectionSocket(state, remainerSocket, remainer);
     fetchMock.mockClear();
 
     const leave = await callObject.closeSession(revoked.sessionId);
-
-    const appUrl = `${REALTIMEKIT_API_ORIGIN}/accounts/${CLOUDFLARE_ACCOUNT_ID}/realtime/kit/${credentials.appId}`;
 
     expect(revokedSocket.close).toHaveBeenCalledExactlyOnceWith(1008, "Session revoked");
     expect(readFrames(remainerSocket)).toStrictEqual([
@@ -430,25 +413,12 @@ describe(CallObject, () => {
     const doorkeeperSocket = createSocket();
     const knockerSocket = createSocket();
     const bystanderSocket = createSocket();
-    state.ctx.acceptWebSocket(doorkeeperSocket, [
-      getUserSocketTag(doorkeeper.profile.userId),
-      getSessionSocketTag(doorkeeper.sessionId),
-    ]);
-    state.ctx.acceptWebSocket(knockerSocket, [
-      getUserSocketTag(knocker.profile.userId),
-      getSessionSocketTag(knocker.sessionId),
-    ]);
-    state.ctx.acceptWebSocket(bystanderSocket, [
-      getUserSocketTag(bystander.profile.userId),
-      getSessionSocketTag(bystander.sessionId),
-    ]);
+    acceptConnectionSocket(state, doorkeeperSocket, doorkeeper);
+    acceptConnectionSocket(state, knockerSocket, knocker);
+    acceptConnectionSocket(state, bystanderSocket, bystander);
 
-    await callObject.knockCall({
-      callSessionId,
-      doorkeeperUserId: doorkeeper.profile.userId,
-      knocker: knocker.profile,
-      sessionId: knocker.sessionId,
-    });
+    const knock = { callSessionId, doorkeeperUserId: doorkeeper.profile.userId, knocker: knocker.profile };
+    await callObject.knockCall({ ...knock, sessionId: knocker.sessionId });
     const knockerId: string = readFrames(doorkeeperSocket)[0].data.knocker.id;
     const knockingAccess = await callObject.readAccess({ sessionId: knocker.sessionId });
     await callObject.admitKnocker({ callSessionId, knockerId });
@@ -474,10 +444,7 @@ describe(CallObject, () => {
     const doorkeeper = createConnection();
     const knocker = createConnection();
     const doorkeeperSocket = createSocket();
-    state.ctx.acceptWebSocket(doorkeeperSocket, [
-      getUserSocketTag(doorkeeper.profile.userId),
-      getSessionSocketTag(doorkeeper.sessionId),
-    ]);
+    acceptConnectionSocket(state, doorkeeperSocket, doorkeeper);
 
     const knock = { callSessionId, doorkeeperUserId: doorkeeper.profile.userId, knocker: knocker.profile };
     await callObject.knockCall({ ...knock, sessionId: knocker.sessionId });
@@ -496,21 +463,11 @@ describe(CallObject, () => {
     const knocker = createConnection();
     const doorkeeperSocket = createSocket();
     const knockerSocket = createSocket();
-    state.ctx.acceptWebSocket(doorkeeperSocket, [
-      getUserSocketTag(doorkeeper.profile.userId),
-      getSessionSocketTag(doorkeeper.sessionId),
-    ]);
-    state.ctx.acceptWebSocket(knockerSocket, [
-      getUserSocketTag(knocker.profile.userId),
-      getSessionSocketTag(knocker.sessionId),
-    ]);
+    acceptConnectionSocket(state, doorkeeperSocket, doorkeeper);
+    acceptConnectionSocket(state, knockerSocket, knocker);
 
-    await callObject.knockCall({
-      callSessionId,
-      doorkeeperUserId: doorkeeper.profile.userId,
-      knocker: knocker.profile,
-      sessionId: knocker.sessionId,
-    });
+    const knock = { callSessionId, doorkeeperUserId: doorkeeper.profile.userId, knocker: knocker.profile };
+    await callObject.knockCall({ ...knock, sessionId: knocker.sessionId });
     const knockerId: string = readFrames(doorkeeperSocket)[0].data.knocker.id;
     await callObject.dismissKnocker({ callSessionId, knockerId });
 
@@ -534,16 +491,9 @@ describe(CallObject, () => {
     const doorkeeper = createConnection();
     const knocker = createConnection();
     const doorkeeperSocket = createSocket();
-    state.ctx.acceptWebSocket(doorkeeperSocket, [
-      getUserSocketTag(doorkeeper.profile.userId),
-      getSessionSocketTag(doorkeeper.sessionId),
-    ]);
-    await callObject.knockCall({
-      callSessionId,
-      doorkeeperUserId: doorkeeper.profile.userId,
-      knocker: knocker.profile,
-      sessionId: knocker.sessionId,
-    });
+    acceptConnectionSocket(state, doorkeeperSocket, doorkeeper);
+    const knock = { callSessionId, doorkeeperUserId: doorkeeper.profile.userId, knocker: knocker.profile };
+    await callObject.knockCall({ ...knock, sessionId: knocker.sessionId });
     const knockerId: string = readFrames(doorkeeperSocket)[0].data.knocker.id;
     const admitted = await callObject.admitKnocker({ callSessionId, knockerId });
     const admittedAgain = await callObject.admitKnocker({ callSessionId, knockerId });
@@ -562,16 +512,9 @@ describe(CallObject, () => {
     const doorkeeper = createConnection();
     const knocker = createConnection();
     const doorkeeperSocket = createSocket();
-    state.ctx.acceptWebSocket(doorkeeperSocket, [
-      getUserSocketTag(doorkeeper.profile.userId),
-      getSessionSocketTag(doorkeeper.sessionId),
-    ]);
-    await callObject.knockCall({
-      callSessionId,
-      doorkeeperUserId: doorkeeper.profile.userId,
-      knocker: knocker.profile,
-      sessionId: knocker.sessionId,
-    });
+    acceptConnectionSocket(state, doorkeeperSocket, doorkeeper);
+    const knock = { callSessionId, doorkeeperUserId: doorkeeper.profile.userId, knocker: knocker.profile };
+    await callObject.knockCall({ ...knock, sessionId: knocker.sessionId });
     const knockerId: string = readFrames(doorkeeperSocket)[0].data.knocker.id;
     const dismissed = await callObject.dismissKnocker({ callSessionId, knockerId });
 
@@ -588,10 +531,7 @@ describe(CallObject, () => {
     const doorkeeper = createConnection();
     const knocker = createConnection();
     const doorkeeperSocket = createSocket();
-    state.ctx.acceptWebSocket(doorkeeperSocket, [
-      getUserSocketTag(doorkeeper.profile.userId),
-      getSessionSocketTag(doorkeeper.sessionId),
-    ]);
+    acceptConnectionSocket(state, doorkeeperSocket, doorkeeper);
     const knock = { callSessionId, doorkeeperUserId: doorkeeper.profile.userId, knocker: knocker.profile };
     await callObject.knockCall({ ...knock, sessionId: knocker.sessionId });
     const [{ data: first }] = readFrames(doorkeeperSocket);
@@ -612,10 +552,7 @@ describe(CallObject, () => {
     const knocker = createConnection();
     const knockerSocket = createSocket();
     const memberJoin = await joinConnection(callObject, member);
-    state.ctx.acceptWebSocket(knockerSocket, [
-      getUserSocketTag(knocker.profile.userId),
-      getSessionSocketTag(knocker.sessionId),
-    ]);
+    acceptConnectionSocket(state, knockerSocket, knocker);
     await callObject.knockCall({
       callSessionId,
       doorkeeperUserId: member.profile.userId,
@@ -671,14 +608,8 @@ describe(CallObject, () => {
     await joinConnection(callObject, participant);
     const userSocket = createSocket();
     const bystanderSocket = createSocket();
-    state.ctx.acceptWebSocket(userSocket, [
-      getUserSocketTag(participant.profile.userId),
-      getSessionSocketTag(participant.sessionId),
-    ]);
-    state.ctx.acceptWebSocket(bystanderSocket, [
-      getUserSocketTag(bystander.profile.userId),
-      getSessionSocketTag(bystander.sessionId),
-    ]);
+    acceptConnectionSocket(state, userSocket, participant);
+    acceptConnectionSocket(state, bystanderSocket, bystander);
     // The kick answers with no data, and the participant added back answers with the token it rejoins with
     fetchMock.mockResolvedValueOnce(respondWith(null)).mockResolvedValueOnce(respondWith({ id: "c", token: "d" }));
 
@@ -689,7 +620,6 @@ describe(CallObject, () => {
       userId: participant.profile.userId,
     });
 
-    const appUrl = `${REALTIMEKIT_API_ORIGIN}/accounts/${CLOUDFLARE_ACCOUNT_ID}/realtime/kit/${credentials.appId}`;
     const meetingUrl = `${appUrl}/meetings/${meetingId}`;
 
     expect(fetchMock.mock.calls.map(([input]) => input)).toStrictEqual([

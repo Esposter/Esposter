@@ -4,8 +4,9 @@ import type { ObjectInvocationHandles } from "#src/models/durableObject/ObjectIn
 import type { ObjectInvocation } from "@esposter/db";
 import type { ColumnTopic, TopicKind } from "@esposter/db-schema";
 
-import { RESERVED_CLOSE_CODES } from "#src/services/durableObject/constants";
+import { RESERVED_CLOSE_CODES, REVOKED_SESSION_PREFIX } from "#src/services/durableObject/constants";
 import { getObjectName } from "#src/services/durableObject/getObjectName";
+import { getRevokedSessionKey } from "#src/services/durableObject/getRevokedSessionKey";
 import { objectInvocationStorage } from "#src/services/durableObject/objectInvocationStorage";
 import { scopeColumnTopic } from "#src/services/durableObject/scopeColumnTopic";
 import { readSocketIdentity } from "#src/services/realtime/readSocketIdentity";
@@ -21,8 +22,6 @@ const SESSION_EXPIRES_AT_TAG_PREFIX = "sessionExpiresAt:";
 // A revoke is kept this long. An upgrade reaches the object within seconds of reading its session, so an hour outlasts
 // Every upgrade a revoke can overtake. A record older than that is pruned when the next revoke is recorded
 const REVOKED_SESSION_TTL_MS = Temporal.Duration.from({ hours: 1 }).total("milliseconds");
-const REVOKED_SESSION_PREFIX = "revokedSession:";
-const getRevokedSessionKey = (sessionId: string) => `${REVOKED_SESSION_PREFIX}${sessionId}`;
 // The three objects share one socket shape.
 // A socket is accepted under tags for its user, session and device, and one for its session's expiry, and hibernates
 // While no message is in flight. A socket whose session has expired is closed when a write next reaches it.
@@ -66,14 +65,12 @@ export abstract class RealtimeObject<
   ): Promise<ObjectInvocation<MethodResult<TRpc, TMethod>>> {
     // The method is named by a string at run time, so the object is read by name here.
     // The arguments each name takes are typed by TRpc.
-    // oxlint-disable typescript/no-unsafe-type-assertion -- limit: a string-named dispatch the types cannot express
-    /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- limit: string-named dispatch the types cannot
-       express */
+    /* oxlint-disable-next-line typescript/no-unsafe-type-assertion, selector-ban/no-restricted-syntax
+       -- limit: string-named dispatch the types cannot express */
     const target = this as unknown as Record<
       TMethod,
       (...args: MethodArgs<TRpc, TMethod>) => MethodResult<TRpc, TMethod>
     >;
-    // oxlint-enable typescript/no-unsafe-type-assertion
     return this.runInvocation(`"${method}"`, () => target[method](...args));
   }
   // A close the peer began is answered in kind, so the socket is released rather than left half open. A reserved code
@@ -84,7 +81,8 @@ export abstract class RealtimeObject<
     if (!RESERVED_CLOSE_CODES.has(code)) ws.close(code, reason);
   }
 
-  override webSocketError(ws: WebSocket) {
+  override webSocketError(ws: WebSocket, error: unknown) {
+    console.error("Socket errored", { error });
     ws.close(1011, "Socket error");
   }
   // A broadcast reaches every socket a tag names, or every socket when none is named, and
