@@ -2,6 +2,7 @@ import type { KeyframeStore } from "#src/models/KeyframeStore";
 import type { ObjectStore } from "#src/models/ObjectStore";
 import type { WrittenVersion } from "#src/models/WrittenVersion";
 
+import { PROMOTION_RATIO } from "#src/internal/services/constants";
 import { decodeVerifiedObject } from "#src/internal/services/decodeVerifiedObject";
 import { encodeObject } from "#src/internal/services/encodeObject";
 import { parseObject } from "#src/internal/services/parseObject";
@@ -128,7 +129,7 @@ export const createKeyframeStore = (objectStore: ObjectStore): KeyframeStore => 
         // Either failing promotes, which restores the margin for everything after it — so a document edited in
         // Small steps keeps one anchor for a long run, one rewritten wholesale promotes immediately, and a long
         // Run of cheap edits still cannot grow a segment past its budget
-        const isWithinPromotionRatio = delta.bytes.byteLength <= keyframeBytes.byteLength * (1 / 3);
+        const isWithinPromotionRatio = delta.bytes.byteLength <= keyframeBytes.byteLength * PROMOTION_RATIO;
         const isWithinSegmentBudget = anchor.anchoredBytes + delta.bytes.byteLength <= delta.keyframeStoredBytes;
         if (!isWithinPromotionRatio || !isWithinSegmentBudget) return writeObject(keyframeBytes, "");
         else return writeObject(delta.bytes, anchor.hash);

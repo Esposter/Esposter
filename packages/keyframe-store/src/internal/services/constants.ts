@@ -15,3 +15,6 @@ export const DELTA_FLAG = 1;
 // A content address is the raw SHA-256 of the plaintext — 32 bytes on the wire, 64 hex characters as a key
 export const HASH_BYTE_COUNT = 32;
 export const DELTA_HEADER_BYTE_COUNT: number = OBJECT_HEADER_BYTE_COUNT + HASH_BYTE_COUNT;
+// The share of a version's standalone size a delta may reach and still be kept. Past it the version has drifted far
+// From its anchor, and a keyframe of its own is the cheaper base for everything written after it
+export const PROMOTION_RATIO = 1 / 3;
