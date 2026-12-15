@@ -10,7 +10,7 @@ import { prettify } from "#src/util/text/prettify";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { sleepScene } from "vue-phaserjs";
 
-// A monster sent out to the field, whether it came from the party or replaced the one out: its tween, its "Go" line,
+// A monster sent out to the field, whether it came from the party or replaced the one out: its tween and its "Go" line.
 // Then the turn passes to whoever acts next
 export const createMonsterAppearState = <
   TStateName extends typeof StateName.BringOutMonster | typeof StateName.SwitchMonster,

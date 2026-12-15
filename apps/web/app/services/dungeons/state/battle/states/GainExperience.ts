@@ -1,6 +1,4 @@
-import type { Monster } from "#shared/models/dungeons/monster/Monster";
 import type { State } from "#src/models/dungeons/state/State";
-import type { SceneWithPlugins } from "vue-phaserjs";
 
 import { useEnemyActiveMonster } from "#src/composables/dungeons/scene/battle/monster/useEnemyActiveMonster";
 import { StateName } from "#src/models/dungeons/state/battle/StateName";
@@ -8,11 +6,11 @@ import { getExperienceGain } from "#src/services/dungeons/monster/getExperienceG
 import { levelUp } from "#src/services/dungeons/monster/levelUp";
 import { levelUpWhileReady } from "#src/services/dungeons/monster/levelUpWhileReady";
 import { battleStateMachine } from "#src/services/dungeons/scene/battle/battleStateMachine";
+import { gainExperienceForNonActiveMonsters } from "#src/services/dungeons/state/battle/states/gainExperienceForNonActiveMonsters";
 import { createPhaserSubscriptions } from "#src/services/phaser/createPhaserSubscriptions";
 import { sendPhaserCommand } from "#src/services/phaser/sendPhaserCommand";
 import { useBattleDialogStore } from "#src/store/dungeons/battle/dialog";
 import { useBattlePlayerStore } from "#src/store/dungeons/battle/player";
-import { usePlayerStore } from "#src/store/dungeons/player";
 import { useSettingsStore } from "#src/store/dungeons/settings/index";
 import { useExperienceBarStore } from "#src/store/dungeons/UI/experienceBar";
 import { getResultAsync, noop } from "@esposter/shared";
@@ -75,25 +73,4 @@ export const GainExperience: State<typeof StateName.GainExperience> = {
   onExit: () => {
     unsubscribeAll();
   },
-};
-
-const gainExperienceForNonActiveMonsters = async (scene: SceneWithPlugins, experienceGain: number) => {
-  const playerStore = usePlayerStore();
-  const { player } = storeToRefs(playerStore);
-  const battlePlayerStore = useBattlePlayerStore();
-  const { activeMonster } = storeToRefs(battlePlayerStore);
-  const battleDialogStore = useBattleDialogStore();
-  const { showMessages } = battleDialogStore;
-  const leveledUpNonActiveMonsters: Monster[] = [];
-
-  for (const nonActiveMonster of player.value.monsters.filter(({ id }) => id !== activeMonster.value.id)) {
-    nonActiveMonster.status.experience += experienceGain;
-    if (levelUpWhileReady(nonActiveMonster)) leveledUpNonActiveMonsters.push(nonActiveMonster);
-  }
-
-  if (leveledUpNonActiveMonsters.length > 0)
-    await showMessages(
-      scene,
-      leveledUpNonActiveMonsters.map(({ key, statistics }) => `${key} leveled up to ${statistics.level}!`),
-    );
 };

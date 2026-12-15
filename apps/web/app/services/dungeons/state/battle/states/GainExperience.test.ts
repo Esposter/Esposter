@@ -41,7 +41,7 @@ describe("gainExperience", () => {
     const dungeonsStore = useDungeonsStore();
     const { save } = storeToRefs(dungeonsStore);
     save.value = new Save();
-    // A level 5 player monster needs 125 experience for its next level, so each test sets how close it starts
+    // Each test sets how close the player monster starts to its next level
     playerMonster = new Monster(MonsterKey.Iguanignite);
     const monsterPartySceneStore = useMonsterPartySceneStore();
     const { monsters } = storeToRefs(monsterPartySceneStore);
