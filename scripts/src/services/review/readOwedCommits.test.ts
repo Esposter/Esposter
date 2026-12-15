@@ -18,7 +18,8 @@ describe(readOwedCommits, () => {
     const repositoryPath = getRepositoryPath();
     runGit(["init", "-q", "-b", "main"], repositoryPath);
     runGit([...COMMIT_ARGUMENTS, "commit", "-q", "--allow-empty", "-m", "a"], repositoryPath);
-    runGit([...COMMIT_ARGUMENTS, "commit", "-q", "--allow-empty", "-m", "a"], repositoryPath);
+    // Its message differs from the queue's first commit, which shares its parent, so the two are not one object
+    runGit([...COMMIT_ARGUMENTS, "commit", "-q", "--allow-empty", "-m", "b"], repositoryPath);
     runGit(["checkout", "-q", "-b", "queue", "HEAD~1"], repositoryPath);
     runGit([...COMMIT_ARGUMENTS, "commit", "-q", "--allow-empty", "-m", "a"], repositoryPath);
     runGit([...COMMIT_ARGUMENTS, "merge", "-q", "--no-ff", "-m", "a", "main"], repositoryPath);
