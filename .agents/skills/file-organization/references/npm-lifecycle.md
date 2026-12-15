@@ -31,7 +31,8 @@ A release whose tag holds a name npm has never seen stops in `finish` with `E404
 
 - Steps 2 to 4 are done in a worktree on a branch at the tag (`git worktree add -b <branch> <path> v<version>`), with `pnpm i --frozen-lockfile --ignore-scripts --filter "<name>..."`, then `@esposter/configuration` and the package built, so the version npm gets is the tagged code.
 - The publish is that one package's own: `pnpm publish --access public --no-git-checks --otp=<code>` from its folder. A `lerna publish from-package` there would hand-publish every name of the tag without provenance.
-- Step 7 re-runs the tag's failed `finish` (`gh run rerun <id> --failed`) instead of dispatching. lerna skips the hand-published name and publishes the rest with provenance. The new name's entry turns permanent at the next release.
+- Step 7 re-runs the tag's failed `finish` (`gh run rerun <id> --failed`) instead of dispatching, or dispatches `Release.yaml`, whose `check` finds the unfinished tag, so `version` and `push` skip and `finish` publishes the tag's packages. Either way lerna skips the hand-published name and publishes the rest with provenance. The new name's entry turns permanent at the next release, and until then the hand-published version carries no attestation.
+- The largest package can take a quarter of an hour or more to show in the packument after `finish` has logged it published, with its provenance entry already in the transparency log. Poll the registry rather than re-running the finish, which spends nothing but proves nothing sooner.
 
 ## A rename
 
