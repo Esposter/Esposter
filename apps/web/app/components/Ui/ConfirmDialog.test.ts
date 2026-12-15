@@ -56,16 +56,13 @@ describe("uiConfirmDialog", () => {
       expect(component.get("button[autofocus]").text()).toBe("Cancel");
     });
 
-    test.each([
-      { description: "Medium when no size is given", expected: UiDialogSize.Medium, props: {} },
-      { description: "the size it is given", expected: UiDialogSize.Large, props: { size: UiDialogSize.Large } },
-    ])("a named size sets the width, $description", async ({ expected, props }) => {
+    test("sets the Medium width", async () => {
       expect.hasAssertions();
 
-      const component = await mountDialog(props);
+      const component = await mountDialog();
       const dialogClasses = component.get("dialog").classes();
 
-      expect(getDialogSizeClasses(dialogClasses)).toStrictEqual([UiDialogSizeClassMap[expected]]);
+      expect(getDialogSizeClasses(dialogClasses)).toStrictEqual([UiDialogSizeClassMap[UiDialogSize.Medium]]);
     });
 
     test("the dialog stays locked while the delete is pending", async () => {

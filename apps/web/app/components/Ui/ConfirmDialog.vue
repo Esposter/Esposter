@@ -15,8 +15,6 @@ interface Props {
   confirmLabel: string;
   // What the reader types before the answer enables, for an act worth the pause: the name of what it destroys
   confirmName?: string | undefined;
-  // How wide the dialog stands, Medium when none is named
-  size?: UiDialogSize | undefined;
   title: string;
 }
 // A question before something that cannot be undone: what it acts on, Cancel, and the one destructive answer. An alert
@@ -24,7 +22,7 @@ interface Props {
 // Guarded one asks the name in
 defineSlots<{ default: () => VNode }>();
 const isOpen = defineModel<boolean>({ default: false });
-const { confirmName = "", size = UiDialogSize.Medium } = defineProps<Props>();
+const { confirmName = "" } = defineProps<Props>();
 const { answer, isPending } = useDialogAnswer(isOpen);
 const typedName = ref("");
 
@@ -34,7 +32,14 @@ watch(isOpen, (newIsOpen) => {
 </script>
 
 <template>
-  <UiDialog v-model="isOpen" :placement="UiDialogPlacement.Middle" :size :title is-size-fixed role="alertdialog">
+  <UiDialog
+    v-model="isOpen"
+    :placement="UiDialogPlacement.Middle"
+    :size="UiDialogSize.Medium"
+    :title
+    is-size-fixed
+    role="alertdialog"
+  >
     <slot />
     <template v-if="confirmName">
       <div px-2 py-1 flex gap-2 items-center ui-field>
