@@ -27,15 +27,11 @@ const goToComment = (value: string) => {
 </script>
 
 <template>
-  <UiAsyncBody
+  <PdfViewerSidebarList
     :empty-state="PDF_COMMENTS_EMPTY_STATE"
-    error=""
     :is-empty="comments?.length === 0 ? true : undefined"
     :is-pending="comments === undefined ? true : undefined"
   >
-    <template #loading>
-      <PdfViewerSidebarListSkeleton />
-    </template>
     <UiList :items="rows" label="Comments" @select="(value) => goToComment(value)" />
-  </UiAsyncBody>
+  </PdfViewerSidebarList>
 </template>

@@ -38,15 +38,11 @@ const runs = computed(() => {
 </script>
 
 <template>
-  <UiAsyncBody
+  <PdfViewerSidebarList
     :empty-state="PDF_OUTLINE_EMPTY_STATE"
-    error=""
     :is-empty="outline?.length === 0 ? true : undefined"
     :is-pending="outline === undefined ? true : undefined"
   >
-    <template #loading>
-      <PdfViewerSidebarListSkeleton />
-    </template>
     <template v-for="(run, index) of runs" :key="index">
       <UiList
         v-if="run.isFollowable"
@@ -72,5 +68,5 @@ const runs = computed(() => {
         </div>
       </div>
     </template>
-  </UiAsyncBody>
+  </PdfViewerSidebarList>
 </template>

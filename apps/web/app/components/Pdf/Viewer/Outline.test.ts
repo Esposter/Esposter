@@ -66,7 +66,7 @@ describe("pdfViewerOutline", () => {
 
       expect(rows).toStrictEqual(["a", "b"]);
       expect(indents[0]).toContain("0rem");
-      expect(indents[1]).toContain("1rem");
+      expect(indents[1]).toBe("padding-inline-start: 1rem;");
     });
 
     test("a document with no outline says so", () => {
