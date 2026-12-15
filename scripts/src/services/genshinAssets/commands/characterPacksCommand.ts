@@ -27,6 +27,7 @@ export const characterPacksCommand: SubCommandsDef[string] = defineCommand({
   meta: {
     description:
       "Publish the official character packs to both accounts, each file under its avatar id, and the index that lists them",
+    name: "character-packs",
   },
   run: async ({ args }) => {
     const files = await readCharacterPackFiles(args.directory);

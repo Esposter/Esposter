@@ -5,8 +5,8 @@ import { publishGameDataStep } from "#src/services/gameData/publishGameDataStep"
 import { buildCharacterPackIndex } from "#src/services/genshinAssets/characterPacks/buildCharacterPackIndex";
 import { pruneCharacterPacks } from "#src/services/genshinAssets/characterPacks/pruneCharacterPacks";
 import { publishCharacterPacks } from "#src/services/genshinAssets/characterPacks/publishCharacterPacks";
-import { characterPacksCommand } from "#src/services/genshinAssets/commands/characterPacksCommand";
-import { defineCommand, runCommand } from "citty";
+import { genshinAssetsCommand } from "#src/services/genshinAssets/commands/genshinAssetsCommand";
+import { runCommand } from "citty";
 import { GameDataset } from "genshin-world/definitions";
 import { describe, expect, test, vi } from "vitest";
 
@@ -51,9 +51,7 @@ vi.mock(import("#src/services/genshinAssets/characterPacks/buildCharacterPackInd
 }));
 
 const runCharacterPacks = (rawArgs: string[]) =>
-  runCommand(defineCommand({ subCommands: { "character-packs": characterPacksCommand } }), {
-    rawArgs: ["character-packs", ...rawArgs],
-  });
+  runCommand(genshinAssetsCommand, { rawArgs: ["character-packs", ...rawArgs] });
 
 describe("characterPacksCommand", () => {
   // The dry run states the index's avatars and bytes, and asks the game data step for its change without a request
