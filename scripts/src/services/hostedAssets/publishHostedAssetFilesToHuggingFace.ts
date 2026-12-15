@@ -7,6 +7,7 @@ import { formatHostedAssetLock } from "#src/services/hostedAssets/formatHostedAs
 import { getHostedAssetFilesScope } from "#src/services/hostedAssets/getHostedAssetFilesScope";
 import { getHostedAssetFilesSource } from "#src/services/hostedAssets/getHostedAssetFilesSource";
 import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
+import { getHostedAssetProductOrigins } from "#src/services/hostedAssets/getHostedAssetProductOrigins";
 import { storeHostedAssetsInHuggingFace } from "#src/services/hostedAssets/huggingFace/storeHostedAssetsInHuggingFace";
 import { mergeHostedAssetLock } from "#src/services/hostedAssets/mergeHostedAssetLock";
 import { planHostedAssetFiles } from "#src/services/hostedAssets/planHostedAssetFiles";
@@ -15,7 +16,7 @@ import { readHostedAssetSourceFolder } from "#src/services/hostedAssets/readHost
 import { readOtherHostedAssetLocks } from "#src/services/hostedAssets/readOtherHostedAssetLocks";
 import { readPublishedHostedAssetLock } from "#src/services/hostedAssets/readPublishedHostedAssetLock";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { getHuggingFaceOrigin } from "@esposter/db-schema";
+import { CloudflareEnvironment } from "@esposter/db-schema";
 
 // A files product held in a Hugging Face repository is published to that one repository, whatever the environment. A
 // Third party's store cannot be read off the lock, so even a lock that stays as it is lists the repository and stores
@@ -35,12 +36,8 @@ export const publishHostedAssetFilesToHuggingFace = async (
   const plan = planHostedAssetFiles(scope, files);
   const nextLock = mergeHostedAssetLock(product, currentLock, [scope], plan.lock);
   if (isDryRun) return formatHostedAssetFilesDryRun(product.name, currentLock, nextLock, plan.records);
-  const storedCount = await storeHostedAssetsInHuggingFace(
-    repository,
-    product.scopes,
-    getHuggingFaceOrigin(repository),
-    plan.records,
-  );
+  const origin = getHostedAssetProductOrigins(product)[CloudflareEnvironment.Production];
+  const storedCount = await storeHostedAssetsInHuggingFace(repository, product.scopes, origin, plan.records);
   if (formatHostedAssetLock(nextLock) !== formatHostedAssetLock(currentLock))
     await commitHostedAssetLock(product, [scope], plan.lock);
   return `${product.name}: ${plan.records.length} objects, ${storedCount} stored in ${repository}\n${await pruneHostedAssetProduct(product, false)}`;
