@@ -7,6 +7,9 @@ export const REVIEW_ISSUE_FINDING_CAP = 25;
 // The bullet a finding's line opens with in an issue body. The settle job reads a bullet over a code span back as a
 // Finding, so the body's writer and that reader both take the bullet from here.
 export const REVIEW_FINDING_BULLET = "- ";
+// The prefix of the run line an issue body carries, before the workflow run that opened or last rewrote it. The writer
+// And the reader that takes the run id back off it both take the prefix from here.
+export const REVIEW_RUN_LINE_PREFIX = "Run: ";
 // GitHub's limit on the jobs one matrix runs. The issues past it are not lost: they stay open, and the settle job
 // Takes them.
 export const REVIEW_FIX_MATRIX_CAP = 256;

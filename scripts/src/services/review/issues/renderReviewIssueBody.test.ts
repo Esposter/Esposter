@@ -1,4 +1,5 @@
 import { ReviewLane } from "#src/models/review/ReviewLane";
+import { REVIEW_RUN_LINE_PREFIX } from "#src/services/review/constants";
 import { getReviewIssueFindingLines } from "#src/services/review/issues/getReviewIssueFindingLines";
 import { renderReviewIssueBody } from "#src/services/review/issues/renderReviewIssueBody";
 import { describe, expect, test } from "vitest";
@@ -23,7 +24,7 @@ describe(renderReviewIssueBody, () => {
       }),
     ).toBe(`The automated review owes these findings until its settle job closes this issue.
 
-Run: 42
+${REVIEW_RUN_LINE_PREFIX}${runId}
 Range: \`1111111111111111..2222222222222222\`
 
 - \`a.ts:1\` (quality): a | b

@@ -1,6 +1,6 @@
 import type { ReviewIssueBodyInput } from "#src/models/review/ReviewIssueBodyInput";
 
-import { REVIEW_FINDING_BULLET } from "#src/services/review/constants";
+import { REVIEW_FINDING_BULLET, REVIEW_RUN_LINE_PREFIX } from "#src/services/review/constants";
 import { formatReviewFinding } from "#src/services/review/issues/formatReviewFinding";
 import { toSingleLine } from "#src/services/review/issues/toSingleLine";
 
@@ -15,7 +15,7 @@ export const renderReviewIssueBody = ({ base, end, items, runId }: ReviewIssueBo
   return [
     "The automated review owes these findings until its settle job closes this issue.",
     "",
-    `Run: ${runId}`,
+    `${REVIEW_RUN_LINE_PREFIX}${runId}`,
     `Range: \`${base}..${end}\``,
     "",
     ...itemLines,
