@@ -14,11 +14,11 @@ describe(deleteUserDirectories, () => {
     expect.hasAssertions();
 
     const bucket = getBucket();
-    await bucket.put(`${userId}/ProfileImage`, "");
-    await bucket.put(`${userId}2/ProfileImage`, "");
+    await bucket.put(`${userId}/a`, "");
+    await bucket.put(`${userId}2/a`, "");
 
     await deleteUserDirectories([bucket], userId);
 
-    await expect(listBlobNames(bucket, "")).resolves.toStrictEqual([`${userId}2/ProfileImage`]);
+    await expect(listBlobNames(bucket, "")).resolves.toStrictEqual([`${userId}2/a`]);
   });
 });
