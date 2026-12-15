@@ -60,8 +60,8 @@ catalog:
   "@modelcontextprotocol/sdk": ^1.32.2
   "@nuxt/fonts": ^1.2.2
   "@nuxt/image": ^2.2.1
-  # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to ranges, with the Renovate rule that holds the
-  # Aliases, once Nuxt 5 reaches `latest`: until then it ships only as nightly packages
+  # @TODO: https://github.com/nuxt/nuxt/releases/tag/v5.0.0 — back to ranges once Nuxt 5 reaches `latest`: until then
+  # It ships only as nightly packages
   "@nuxt/kit": npm:@nuxt/kit-nightly@5x
   "@nuxt/nitro-server": npm:@nuxt/nitro-server-nightly@5x
   "@nuxt/schema": npm:@nuxt/schema-nightly@5x
