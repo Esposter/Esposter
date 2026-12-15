@@ -14,9 +14,9 @@ export const listenCommand: SubCommandsDef[string] = defineCommand({
   },
   run: async () => {
     const scores = await listenToMusic(DerivedAssetComponent.Login, LOGIN_MUSIC_SCREEN);
-    for (const { id, score } of scores)
+    for (const { control, duration, id, score, sourceIds } of scores)
       console.log(
-        `segment ${id}: pitch agreement ${score.pitchAgreement.toFixed(3)}, distance ${score.distance.toFixed(1)} dB (${LISTEN_BAND_CENTRES.map((centre, band) => `${centre} Hz ${(score.bandDistances[band] ?? 0).toFixed(1)}`).join(", ")})`,
+        `segment ${id} against ${sourceIds.join(", ")} (${duration.toFixed(3)} s), pitch agreement ${score.pitchAgreement.toFixed(6)}, distance ${score.distance.toFixed(3)} dB (${LISTEN_BAND_CENTRES.map((centre, band) => `${centre} Hz ${(score.bandDistances[band] ?? 0).toFixed(1)}`).join(", ")}), reference delayed 250 ms ${control.pitchAgreement.toFixed(6)} / ${control.distance.toFixed(3)} dB`,
       );
     await writeParityMusicScores(LOGIN_MUSIC_SCREEN, scores);
   },

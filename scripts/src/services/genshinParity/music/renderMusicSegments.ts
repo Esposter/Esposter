@@ -1,4 +1,5 @@
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
+import type { GameMusicSegment } from "#src/models/genshinParity/music/GameMusicSegment";
 import type { MusicVoice } from "genshin-engine";
 
 import { readGameMusicSegments } from "#src/services/genshinParity/music/readGameMusicSegments";
@@ -17,17 +18,18 @@ export const renderMusicSegments = async (
   screen: string,
   isLayered = true,
   segmentVoicesMap: ReadonlyMap<number, MusicVoice[]> = new Map(),
-): Promise<{ game: Float32Array; id: number; index: number; ours: Float32Array }[]> => {
+): Promise<(GameMusicSegment & { ours: Float32Array })[]> => {
   const games = await readGameMusicSegments(component);
   const { close, page } = await openParityPage({ height: UNDRAWN_PAGE_SIZE, screen, width: UNDRAWN_PAGE_SIZE });
   return withFinalizerAsync(
     async () => {
-      const renders: { game: Float32Array; id: number; index: number; ours: Float32Array }[] = [];
-      for (const { game, id, index } of games) {
+      const renders: (GameMusicSegment & { ours: Float32Array })[] = [];
+      for (const segment of games) {
+        const { index } = segment;
         /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: the one parity page
            renders one segment at a time, on the renderer every render shares */
         const ours = await renderMusicOnPage(page, index, isLayered, segmentVoicesMap.get(index));
-        renders.push({ game, id, index, ours });
+        renders.push({ ...segment, ours });
       }
       return renders;
     },

@@ -18,10 +18,11 @@ export const scheduleMusicRecording = (
   { recordingLevel, recordings, release, tuning }: Instrument,
   { duration, pitch, velocity }: MusicNote,
   time: number,
-): void => {
+): boolean => {
+  if (recordingLevel === 0) return false;
   const recording = selectMusicSample(recordings, pitch, velocity);
   const buffer = recording && recordingBufferMap.get(recording.file);
-  if (!recording || !buffer) return;
+  if (!recording || !buffer) return false;
   const end = time + duration;
   const source = new AudioBufferSourceNode(context, {
     buffer,
@@ -36,4 +37,5 @@ export const scheduleMusicRecording = (
   });
   source.start(time);
   source.stop(end + release * RELEASE_TIME_CONSTANTS);
+  return true;
 };

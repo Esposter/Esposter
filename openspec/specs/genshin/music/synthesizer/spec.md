@@ -40,7 +40,7 @@ The player and offline renderer SHALL seed noise by voice position in the segmen
 
 - **WHEN** two voices play the same instrument simultaneously
 - **THEN** their rumble and high-frequency noise use different phases
-- **AND** notes in one voice share the same loop clock
+- **AND** notes in one voice share the same loop clock, with a reproducible pitch offset for notes accompanied by a recording
 
 ### Requirement: Player schedules ahead of the clock
 
@@ -51,6 +51,12 @@ The player SHALL schedule the notes due in the next two seconds every half secon
 - **WHEN** the player is running
 - **THEN** notes due in the next two seconds are scheduled every half second
 - **AND** the playlist loops
+
+#### Scenario: A timer wakes beyond its lookahead
+
+- **GIVEN** a running audio clock and a delayed timer
+- **WHEN** the clock has passed the last scheduled window
+- **THEN** the player skips missed attacks and keeps the remaining notes on the original timeline
 
 #### Scenario: Playback restarts while notes remain scheduled
 

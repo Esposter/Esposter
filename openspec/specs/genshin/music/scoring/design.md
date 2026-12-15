@@ -2,6 +2,8 @@
 
 Every render of the login's music is scored against the game's decoded segment. The score is the measure every music step is fitted and approved against, and it is run by the `listen` command of `genshin:parity` `scripts/src/services/genshinParity/commands/listenCommand.ts`. The latest numbers are the committed snapshot `scripts/src/services/genshinParity/shared/ParityMusicScores.snapshot.md`, which `listen` rewrites, so this page holds the measures and their reading, not the readings.
 
+The report names the trimmed segment's source ids and duration. It recomputes the quarter-second delay control with the same spectrogram, audible frames and floor as the render. The reference length stays fixed. Pitch is shown to six decimals and mean error to three so a small regression remains visible.
+
 ## The measures
 
 The reference defines the scoring interval. Each audible frame after the render ends contributes silence to both pitch and level comparisons. Extra audio beyond the reference is outside this score.
@@ -33,6 +35,8 @@ The original player at `8cfe01fa52` and the revised player used the same notes a
 
 ## Rules the score holds
 
+- **The instant attack needed a new balance.** At `5856caca3b` the second segment scored 0.877033 and 5.305 dB. Once immediate attacks reached their peak consistently, leaving both layers at full level gave 0.862290 and 5.270 dB. With pitch-spread noise under the recordings, reducing the immediate oscillator layer by 10 dB gave 0.876744 and 5.250 dB. An 11 dB reduction gave 0.877239 and 5.279 dB and preserved pitch agreement. The first segment keeps its original voicing. Spreading noise on purely synthetic notes raised its error to 5.223 dB. Tapering the upper harmonics reduced error to 5.031 dB but dropped pitch to 0.892546.
+- **The scheduler was also checked across a full loop.** In Edge an `OfflineAudioContext` ran the live scheduler with one-second clock advances and all 21 recordings, then two seconds of the next loop. Compared with rendering the second segment alone at its playback gain, waveform correlation rose from 0.958520 to 0.99999975 at 48 kHz and from 0.993148 to 0.999314 at 22,050 Hz. Both gains were within 0.003 dB of their settings. The first 10.014-second rest was silent. The second included the preceding release at about 0.000088 RMS. This checks scheduling and gain independently of resemblance to a source.
 - **The recordings' solve applies the pitch regression rule.** A mix that loses the base's pitch agreement is tried again at a lower share (see [sampled instruments](../../sampled-instruments/design.md), and `scripts/src/services/genshinAssets/music/solveSampledVoices.ts`).
 - **The band measure is a proxy for the score.** Solved in the score's own bands, the solve's distance came within a few tenths of a decibel of what `listen` then measured.
 
@@ -40,7 +44,7 @@ The original player at `8cfe01fa52` and the revised player used the same notes a
 
 The parity commands read three further measures from the same frames.
 
-- **The noise read back** (`genshin:parity noise`) estimates noise from the reference and render using the published notes. The [instrument fit](../voices/design.md) precedes pruning. The reference estimate does not reproduce the stored values. For the first segment's first voice at 63 Hz the stored value is 0.0170, the reference estimate 0.0717 and the rendered estimate 0.0323. At 125 Hz these are 0.0240, 0.0000 and 0.0604. Comparing the render directly with stored levels cannot isolate a player defect.
+- **The noise read back** (`genshin:parity noise`) estimates noise from the reference and render using the published notes. The command reports each voice's retained note count and identifies the measurement before live gain. The [instrument fit](../voices/design.md) precedes pruning. The reference estimate does not reproduce the stored values. For the first segment's first voice at 63 Hz the stored value is 0.0170, the reference estimate 0.0717 and the rendered estimate 0.0323. At 125 Hz these are 0.0240, 0.0000 and 0.0604. Comparing the render directly with stored levels cannot isolate a player defect.
 - **The attacks** (`genshin:parity attacks`) count how often each octave band's level jumps by the attack threshold from one frame to the next, in our render and in the game's (`computeAttackShares`) `scripts/src/services/genshinParity/commands/attacksCommand.ts`, `scripts/src/services/genshinParity/music/computeAttackShares.ts`. The listening score cannot hear this `scripts/src/services/genshinParity/music/scoreMusicSegment.ts`: a band's mean gap reads a note that dies too soon and the next one striking over it the same as two notes ringing. The attacks measure what the ear reports, scattered single notes rather than a smooth line.
 - **The decay** (`genshin:parity decay`) `scripts/src/services/genshinParity/commands/decayCommand.ts` reads each band's gap by how long before it the last note began, so a band ringing over the game's shows by a note's age.
 

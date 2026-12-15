@@ -9,10 +9,9 @@ import { createInstrumentWave } from "#src/audio/createInstrumentWave";
 import { createNoiseBuffer } from "#src/audio/createNoiseBuffer";
 import { scheduleMusicExpression } from "#src/audio/scheduleMusicExpression";
 import { scheduleMusicNote } from "#src/audio/scheduleMusicNote";
-import { scheduleMusicRecording } from "#src/audio/scheduleMusicRecording";
 
 // A piece of music played live from the start of its playlist: every half second, the notes due within the next two
-// Seconds of the audio clock are scheduled, so a timer the page delays never leaves a gap. A context still
+// Seconds of the audio clock are scheduled. A timer delayed past that window skips missed attacks. A context still
 // Suspended holds its clock, so the music starts from its beginning once the context resumes. Each time a segment
 // Plays, its notes play through a gain of their own carrying its expression, so a note ringing on past its
 // Segment's end keeps the level it ended at, then through its volume in the game's mix, and every segment's gain feeds
@@ -57,13 +56,15 @@ export const createMusicPlayer = (
     output = undefined;
     startSegmentOutputMap.clear();
   };
-  const schedule = (): void => {
+  const schedule = (elapsed = context.currentTime - origin): void => {
     if (!output) return;
-    const until = context.currentTime - origin + MUSIC_LOOKAHEAD_SECONDS;
+    const until = elapsed + MUSIC_LOOKAHEAD_SECONDS;
     // A suspended context holds its clock. Keep the pending window intact until the clock advances.
     if (until <= scheduledUntil) return;
+    // Web Audio starts every overdue source immediately. Resume on the beat after a background tab wakes.
+    const from = Math.max(scheduledUntil, elapsed);
     const nextStartSegmentOutputMap = new Map<number, GainNode>();
-    for (const scheduledSegment of collectMusicSegments(music, scheduledUntil, until)) {
+    for (const scheduledSegment of collectMusicSegments(music, from, until)) {
       let segmentOutput = startSegmentOutputMap.get(scheduledSegment.start);
       if (!segmentOutput) {
         segmentOutput = new GainNode(context);
@@ -77,10 +78,18 @@ export const createMusicPlayer = (
           .connect(output);
       }
       nextStartSegmentOutputMap.set(scheduledSegment.start, segmentOutput);
-      for (const { note, time, voice, voiceIndex } of collectMusicNotes(scheduledSegment, scheduledUntil, until)) {
+      for (const { note, time, voice, voiceIndex } of collectMusicNotes(scheduledSegment, from, until)) {
         const sound = getSound(voice.instrument, voiceIndex);
-        scheduleMusicNote(context, segmentOutput, sound.wave, sound.noiseBuffer, voice.instrument, note, origin + time);
-        scheduleMusicRecording(context, segmentOutput, recordingBufferMap, voice.instrument, note, origin + time);
+        scheduleMusicNote(
+          context,
+          segmentOutput,
+          sound.wave,
+          sound.noiseBuffer,
+          voice.instrument,
+          note,
+          origin + time,
+          recordingBufferMap,
+        );
       }
     }
     startSegmentOutputMap = nextStartSegmentOutputMap;
@@ -99,7 +108,7 @@ export const createMusicPlayer = (
       output.connect(destination);
       origin = context.currentTime;
       scheduledUntil = 0;
-      schedule();
+      schedule(0);
       timer = setInterval(schedule, MUSIC_SCHEDULE_INTERVAL_MS);
     },
     stop,

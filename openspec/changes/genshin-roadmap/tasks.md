@@ -55,7 +55,7 @@ The References sought are the items below that name a clip or still file (a `.mk
 ### Login scene passes
 
 - [ ] **Inventory: the login's settings named.** The Inventory step of [the recreation passes](../genshin-recreation-passes/design.md)' login steps.
-- [ ] **Check the live login mix.** Compare the player with the offline render at device sample rates, including both track gains, rests, wraparound and a delayed scheduler tick. Check that late audio unlock and leaving the screen cannot replay a stale formation or leave an audio context open.
+- [ ] **Check the live login mix.** The [full loop](../../specs/genshin/music/scoring/design.md#what-a-score-is-worth) covers both gains, rests and wraparound at 22,050 and 48,000 Hz. The scheduler test covers a late tick. Check a real output device at 44,100 Hz through the music and effects buses, including unlock during a glide and the loading hand-off.
 - [ ] **Validate the original formation sound independently.** Repeat the [two windows and time shifts](../../specs/genshin/sound-effects/design.md#formation-evidence) on a separate authorized take with a music-only control. Report residual and onset errors for each impact. The opening sound score covers a different event. Keep the [piece mapping](../genshin-assets-effects-audio/tasks.md) open while the onset evidence is ambiguous.
 - [ ] **Audio: the login's music, its noise, its ringing and the first piece's bass.** The open measures are the [music](../../specs/genshin/music/README.md) page's Not yet section, and the rules are on [sampled instruments](../../specs/genshin/sampled-instruments/design.md).
 - [ ] **Layout: the towers that stand off.** The Layout step of [the recreation passes](../genshin-recreation-passes/design.md)' login steps.

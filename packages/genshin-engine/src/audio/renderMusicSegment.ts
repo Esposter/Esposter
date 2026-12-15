@@ -4,7 +4,6 @@ import { createInstrumentWave } from "#src/audio/createInstrumentWave";
 import { createNoiseBuffer } from "#src/audio/createNoiseBuffer";
 import { scheduleMusicExpression } from "#src/audio/scheduleMusicExpression";
 import { scheduleMusicNote } from "#src/audio/scheduleMusicNote";
-import { scheduleMusicRecording } from "#src/audio/scheduleMusicRecording";
 
 // One segment of a piece rendered offline as one channel, through the same notes and expression the live player
 // Schedules, for a score to compare against the sound it recreates, so at that sound's level rather than through the
@@ -29,10 +28,8 @@ export const renderMusicSegment = (
   for (const [voiceIndex, { instrument, notes }] of (segment?.voices ?? []).entries()) {
     const wave = createInstrumentWave(context, instrument);
     const noiseBuffer = createNoiseBuffer(context, instrument.noiseBands, voiceIndex);
-    for (const note of notes) {
-      scheduleMusicNote(context, output, wave, noiseBuffer, instrument, note, note.start);
-      scheduleMusicRecording(context, output, recordingBufferMap, instrument, note, note.start);
-    }
+    for (const note of notes)
+      scheduleMusicNote(context, output, wave, noiseBuffer, instrument, note, note.start, recordingBufferMap);
   }
   return context.startRendering();
 };

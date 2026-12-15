@@ -1,3 +1,4 @@
+import { MUSIC_SCHEDULE_INTERVAL_MS } from "#src/audio/constants";
 import { createMusicPlayer } from "#src/audio/createMusicPlayer";
 import { scheduleMusicNote } from "#src/audio/scheduleMusicNote";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -18,6 +19,19 @@ const createGainNodeStub = (onConnect: (node: object) => unknown, onDisconnect: 
   };
 
 describe(createMusicPlayer, () => {
+  const instrument = {
+    attack: 0,
+    decay: 1,
+    harmonics: [1],
+    level: 1,
+    noiseBands: [],
+    recordingLevel: 0,
+    recordings: [],
+    release: 1,
+    sustain: 1,
+    tuning: 0,
+  };
+
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.useRealTimers();
@@ -53,6 +67,32 @@ describe(createMusicPlayer, () => {
     expect(disconnected).toStrictEqual(connected);
   });
 
+  test("a stalled timer skips missed attacks and resumes on the playlist clock", () => {
+    expect.hasAssertions();
+
+    vi.useFakeTimers();
+    vi.stubGlobal(
+      "GainNode",
+      createGainNodeStub(
+        () => undefined,
+        () => undefined,
+      ),
+    );
+    const clock = { createPeriodicWave: () => ({}), currentTime: 10 };
+    const voice = { instrument: { ...instrument }, notes: [{ duration: 0.25, pitch: 60, start: 0, velocity: 1 }] };
+    const player = createMusicPlayer(
+      clock as unknown as AudioContext,
+      { isLooping: true, order: [0], segments: [{ duration: 1, expression: [], voices: [voice], volume: 0 }] },
+      new Map(),
+    );
+    player.start();
+    clock.currentTime += 4.5;
+    vi.advanceTimersByTime(MUSIC_SCHEDULE_INTERVAL_MS);
+    player.stop();
+
+    expect(vi.mocked(scheduleMusicNote).mock.calls.map((call) => call[6])).toStrictEqual([10, 11, 15, 16]);
+  });
+
   test("preparing a second instrument takes no time from either opening note", () => {
     expect.hasAssertions();
 
@@ -75,18 +115,7 @@ describe(createMusicPlayer, () => {
       },
     } as unknown as AudioContext;
     const voices = [0, 1].map((pitch) => ({
-      instrument: {
-        attack: 0,
-        decay: 1,
-        harmonics: [1],
-        level: 1,
-        noiseBands: [],
-        recordingLevel: 0,
-        recordings: [],
-        release: 1,
-        sustain: 1,
-        tuning: 0,
-      },
+      instrument: { ...instrument },
       notes: [{ duration: 1, pitch, start: 0, velocity: 1 }],
     }));
     const player = createMusicPlayer(

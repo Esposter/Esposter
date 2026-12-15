@@ -45,10 +45,10 @@ export const noiseCommand: SubCommandsDef[string] = defineCommand({
         );
         return fitVoiceNoises(spectrogram, voiceNotesList).levels;
       });
-      console.log(`segment ${id}: band, shipped, read from the game, read from ours`);
-      for (const [voice, { instrument }] of voices.entries())
+      console.log(`segment ${id} at source level before live gain, band / stored / reference / rendered`);
+      for (const [voice, { instrument, notes }] of voices.entries())
         console.log(
-          `  voice ${voice}: ${LISTEN_BAND_CENTRES.map((centre, band) => `${centre} Hz ${(instrument.noiseBands[band] ?? 0).toFixed(4)} ${(gameLevels?.[voice]?.[band] ?? 0).toFixed(4)} ${(ourLevels?.[voice]?.[band] ?? 0).toFixed(4)}`).join(", ")}`,
+          `  voice ${voice} (${notes.length} retained notes) ${LISTEN_BAND_CENTRES.map((centre, band) => `${centre} Hz ${(instrument.noiseBands[band] ?? 0).toFixed(4)} ${(gameLevels?.[voice]?.[band] ?? 0).toFixed(4)} ${(ourLevels?.[voice]?.[band] ?? 0).toFixed(4)}`).join(", ")}`,
         );
     }
   },
