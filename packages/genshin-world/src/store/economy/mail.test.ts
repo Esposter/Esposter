@@ -39,6 +39,22 @@ const createHeld = (id: number): MailSave => ({
   isRead: false,
 });
 
+// A mailbox whose birthday read is still in flight, on a session that has become ready
+const startLoadInFlight = () => {
+  const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
+  const birthdayMailRowsRead = Promise.withResolvers<BirthdayMailRows>();
+  readBirthdayMailRowsMock.mockReturnValueOnce(birthdayMailRowsRead.promise);
+  readMailRowsMock.mockResolvedValueOnce(new Map());
+  readMailMaxCountMock.mockResolvedValueOnce(100);
+  readMailTextMock.mockResolvedValueOnce({});
+  const worldSessionStore = startTestWorldSession();
+  const worldMailStore = useWorldMailStore();
+  worldMailStore.start([], undefined);
+  worldSessionStore.markWorldReady();
+
+  return { birthdayMailRowsRead, consoleError, worldMailStore, worldSessionStore };
+};
+
 describe(useWorldMailStore, () => {
   const MORA_COUNT = 5;
   const MATERIAL_ID = 900_001;
@@ -147,16 +163,7 @@ describe(useWorldMailStore, () => {
   test("a load in flight when the session stops ends quietly, without reading the stopped session", async () => {
     expect.hasAssertions();
 
-    const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
-    const birthdayMailRowsRead = Promise.withResolvers<BirthdayMailRows>();
-    readBirthdayMailRowsMock.mockReturnValueOnce(birthdayMailRowsRead.promise);
-    readMailRowsMock.mockResolvedValueOnce(new Map());
-    readMailMaxCountMock.mockResolvedValueOnce(100);
-    readMailTextMock.mockResolvedValueOnce({});
-    const worldSessionStore = startTestWorldSession();
-    const worldMailStore = useWorldMailStore();
-    worldMailStore.start([], undefined);
-    worldSessionStore.markWorldReady();
+    const { birthdayMailRowsRead, consoleError, worldMailStore, worldSessionStore } = startLoadInFlight();
     // The Session page stops the session before the mailbox, as it unmounts
     worldSessionStore.stop();
     worldMailStore.stop();
@@ -175,16 +182,7 @@ describe(useWorldMailStore, () => {
   test("a read that fails after the session stops is dropped without a log", async () => {
     expect.hasAssertions();
 
-    const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
-    const birthdayMailRowsRead = Promise.withResolvers<BirthdayMailRows>();
-    readBirthdayMailRowsMock.mockReturnValueOnce(birthdayMailRowsRead.promise);
-    readMailRowsMock.mockResolvedValueOnce(new Map());
-    readMailMaxCountMock.mockResolvedValueOnce(100);
-    readMailTextMock.mockResolvedValueOnce({});
-    const worldSessionStore = startTestWorldSession();
-    const worldMailStore = useWorldMailStore();
-    worldMailStore.start([], undefined);
-    worldSessionStore.markWorldReady();
+    const { birthdayMailRowsRead, consoleError, worldMailStore, worldSessionStore } = startLoadInFlight();
     worldSessionStore.stop();
     worldMailStore.stop();
     birthdayMailRowsRead.reject(new Error(" "));
