@@ -25,8 +25,8 @@ export const createMockAuthSession = async (
           email: v7(),
           emailVerified: true,
           id: v7(),
-          image: v7(),
-          name: v7(),
+          image: "image",
+          name: "name",
           updatedAt: createdAt,
         })
         .returning(),

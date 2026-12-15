@@ -38,7 +38,7 @@ const getAnswer = ({ error, ok, value }: Outcome) =>
   ok ? transformer.stringify(value) : `error: ${error instanceof Error ? error.message : String(error)}`;
 
 // Calls one procedure through a caller built on a context of its own, so the response's topics header is its own
-const callProcedure = async (
+const callProcedure = (
   createCaller: RawCallerFactory,
   router: AnyRouter,
   context: Context,

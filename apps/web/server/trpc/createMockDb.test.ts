@@ -17,7 +17,7 @@ const seedMockDb = async () => {
 
 // A file's contexts share one database, so the default user and session are written once, by the first context it makes
 let seededDatabase: Promise<Context["db"]> | undefined;
-export const createMockDb = async () => {
+export const createMockDb = () => {
   seededDatabase ??= seedMockDb();
   return seededDatabase;
 };

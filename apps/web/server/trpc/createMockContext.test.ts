@@ -10,7 +10,7 @@ import { describe } from "vitest";
 export const createMockContext = async (authSession: AuthSession | null = getMockSession()): Promise<Context> => ({
   db: await createMockDb(),
   headers: new Headers(),
-  ipAddress: "::1",
+  ipAddress: "a",
   responseHeaders: new Headers(),
   session: authSession?.session ?? null,
   user: authSession?.user ?? null,
