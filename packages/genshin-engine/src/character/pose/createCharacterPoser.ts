@@ -1,4 +1,5 @@
 import type { CharacterBoneNameMap } from "#src/models/character/CharacterBoneNameMap";
+import type { CharacterPoseInput } from "#src/models/character/CharacterPoseInput";
 import type { Locomotion } from "#src/models/locomotion/Locomotion";
 import type { LocomotionPhase } from "#src/models/locomotion/LocomotionPhase";
 import type { SkinnedMesh } from "three";
@@ -64,7 +65,7 @@ const getCrossfadeWeight = (stateSeconds: number): number => {
 // Drives a model's standard bones from its body's state, once per frame. The pose is written in each bone's rest frame,
 // So a model whose bones rest turned, as the game's do, holds the same pose as a PMX model whose rests are the
 // Identity, and each arm's rest is taken raised to the T, so a model resting in an A-pose holds the same pose as one in
-// The T. the name map gives each standard bone its model's own bone, and a bone the model lacks is skipped. A state's
+// The T. The name map gives each standard bone its model's own bone, and a bone the model lacks is skipped. A state's
 // Pose cross-fades from the pose the bones held when the state began. The rotations and the targets are allocated once,
 // And the frame writes the bones in place, so no frame allocates a quaternion
 export const createCharacterPoser = (
@@ -100,6 +101,8 @@ export const createCharacterPoser = (
   }
   const rotations = createCharacterPoseRotations();
   const fromRotations = createCharacterPoseRotations();
+  // The input the pose is drawn from, held here and written in place each frame
+  const poseInput: CharacterPoseInput = { elapsed: 0, state: LocomotionState.Idle, stridePhase: 0 };
   let elapsed = 0;
   let previousState: LocomotionState | undefined;
   let stridePhase = 0;
@@ -113,7 +116,10 @@ export const createCharacterPoser = (
       const gait = POSE_GAITS[state];
       if (gait)
         stridePhase = advanceStridePhase(stridePhase, getGaitSpeed(state, locomotion), gait.strideMetres, delta);
-      computeCharacterPose({ elapsed, state, stridePhase }, rotations);
+      poseInput.elapsed = elapsed;
+      poseInput.state = state;
+      poseInput.stridePhase = stridePhase;
+      computeCharacterPose(poseInput, rotations);
       const weight = getCrossfadeWeight(stateSeconds);
       for (const { bone, name, rest, restParentInverse, target } of posedBones) {
         if (checkIsRotationControlled?.(bone)) continue;
