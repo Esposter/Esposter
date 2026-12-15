@@ -1,7 +1,13 @@
 // @vitest-environment nuxt
+import type { VueWrapper } from "@vue/test-utils";
+
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PageBuilderBackgroundLayers from "#src/components/PageBuilder/StylePanel/BackgroundLayers.vue";
 import { describe, expect, test, vi } from "vitest";
+
+// The layer's button, found by its text
+const getButton = (component: VueWrapper, text: string) =>
+  component.findAll("button").find((button) => button.text() === text);
 
 describe("pageBuilderBackgroundLayers", () => {
   const TEST_LAYERS = "url(a), linear-gradient(red, blue)";
@@ -15,8 +21,7 @@ describe("pageBuilderBackgroundLayers", () => {
       attrs: { "onUpdate:modelValue": onUpdateModelValue },
       props: { modelValue: TEST_LAYERS },
     });
-    const removeButton = component.findAll("button").find((button) => button.text() === "Remove");
-    await removeButton?.trigger("click");
+    await getButton(component, "Remove")?.trigger("click");
 
     expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith(TEST_GRADIENT);
   });
@@ -28,8 +33,7 @@ describe("pageBuilderBackgroundLayers", () => {
     const component = await mountSuspendedInHost(PageBuilderBackgroundLayers, { props: { modelValue: TEST_LAYERS } });
     const [, secondLayerInput] = component.findAll("input");
     await secondLayerInput?.setValue("{");
-    const removeButton = component.findAll("button").find((button) => button.text() === "Remove");
-    await removeButton?.trigger("click");
+    await getButton(component, "Remove")?.trigger("click");
 
     expect(component.get("input").element.value).toBe("{");
   });
@@ -42,8 +46,7 @@ describe("pageBuilderBackgroundLayers", () => {
       attrs: { "onUpdate:modelValue": onUpdateModelValue },
       props: { modelValue: TEST_GRADIENT },
     });
-    const addButton = component.findAll("button").find((button) => button.text() === "Add a layer");
-    await addButton?.trigger("click");
+    await getButton(component, "Add a layer")?.trigger("click");
 
     expect(onUpdateModelValue).not.toHaveBeenCalled();
   });

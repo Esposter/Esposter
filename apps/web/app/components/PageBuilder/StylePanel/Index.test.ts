@@ -1,6 +1,7 @@
 // @vitest-environment nuxt
 import type { NodeStyle } from "#shared/models/pageBuilder/NodeStyle";
 import type { SectionNode } from "#shared/models/pageBuilder/SectionNode";
+import type { WebpageNode } from "#shared/models/pageBuilder/WebpageNode";
 
 import { ButtonTarget } from "#shared/models/pageBuilder/ButtonTarget";
 import { HtmlTag } from "#shared/models/pageBuilder/HtmlTag";
@@ -34,6 +35,15 @@ const createSection = (id: string, style: NodeStyle): SectionNode => ({
   props: { children: [], elementId: "", id, style, tag: HtmlTag.Section },
   type: WebpageNodeType.Section,
 });
+// The page holds the content, and the editor has the node selected in it
+const setUpSelection = (content: WebpageNode[], selectedNodeId: string) => {
+  const pageBuilderDocumentStore = usePageBuilderDocumentStore();
+  const { setDocument } = pageBuilderDocumentStore;
+  setDocument(TEST_ID, webpageKind, { content, root: TEST_ROOT });
+  const pageBuilderCanvasStore = usePageBuilderCanvasStore();
+  const { setSelectedNodeId } = pageBuilderCanvasStore;
+  setSelectedNodeId(TEST_ID, selectedNodeId);
+};
 
 describe("pageBuilderStylePanel", () => {
   afterEach(() => {
@@ -122,47 +132,32 @@ describe("pageBuilderStylePanel", () => {
   test("a refused draft is not shown on the node selected after it", async () => {
     expect.hasAssertions();
 
+    setUpSelection(
+      [createTestImageNode(TEST_URL, TEST_OTHER_ID), createTestImageNode(TEST_URL, TEST_THIRD_ID)],
+      TEST_OTHER_ID,
+    );
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
-    const pageBuilderDocumentStore = usePageBuilderDocumentStore();
-    const { setDocument } = pageBuilderDocumentStore;
-    setDocument(TEST_ID, webpageKind, {
-      content: [createTestImageNode(TEST_URL, TEST_OTHER_ID), createTestImageNode(TEST_URL, TEST_THIRD_ID)],
-      root: TEST_ROOT,
-    });
-    setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
 
     const component = await mountSuspendedInHost(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
-    const getWidthInput = () => {
-      const forId = component
-        .findAll("label")
-        .find((label) => label.text() === "width")
-        ?.attributes("for");
-      return component.get(`input[id="${forId}"]`);
-    };
-    await getWidthInput().setValue("10px}");
+    await getFieldInput(component, "width").setValue("10px}");
 
     setSelectedNodeId(TEST_ID, TEST_THIRD_ID);
     await nextTick();
 
-    expect((getWidthInput().element as HTMLInputElement).value).toBe("");
+    expect(getFieldInput(component, "width").element.value).toBe("");
   });
 
   test("a property the sectors lacked is set in its sector", async () => {
     expect.hasAssertions();
 
     vi.stubGlobal("CSS", { supports: () => true });
+    setUpSelection(
+      [createSection(TEST_OTHER_ID, { [StyleBreakpoint.Base]: { [StyleState.Default]: { display: "flex" } } })],
+      TEST_OTHER_ID,
+    );
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
-    const { getDocument, setDocument } = pageBuilderDocumentStore;
-    setDocument(TEST_ID, webpageKind, {
-      content: [
-        createSection(TEST_OTHER_ID, { [StyleBreakpoint.Base]: { [StyleState.Default]: { display: "flex" } } }),
-      ],
-      root: TEST_ROOT,
-    });
-    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
-    const { setSelectedNodeId } = pageBuilderCanvasStore;
-    setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
+    const { getDocument } = pageBuilderDocumentStore;
 
     const component = await mountSuspendedInHost(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
     await getFieldInput(component, "flex-wrap").setValue("wrap");
@@ -177,12 +172,9 @@ describe("pageBuilderStylePanel", () => {
     expect.hasAssertions();
 
     vi.stubGlobal("CSS", { supports: () => true });
+    setUpSelection([createButton(TEST_OTHER_ID)], TEST_OTHER_ID);
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
-    const { getDocument, setDocument } = pageBuilderDocumentStore;
-    setDocument(TEST_ID, webpageKind, { content: [createButton(TEST_OTHER_ID)], root: TEST_ROOT });
-    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
-    const { setSelectedNodeId } = pageBuilderCanvasStore;
-    setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
+    const { getDocument } = pageBuilderDocumentStore;
 
     const component = await mountSuspendedInHost(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
     await getFieldInput(component, "transform").setValue("rotate(10deg)");
@@ -197,15 +189,12 @@ describe("pageBuilderStylePanel", () => {
     expect.hasAssertions();
 
     vi.stubGlobal("CSS", { supports: () => false });
+    setUpSelection(
+      [createSection(TEST_OTHER_ID, { [StyleBreakpoint.Base]: { [StyleState.Default]: { "z-index": "2" } } })],
+      TEST_OTHER_ID,
+    );
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
-    const { getDocument, setDocument } = pageBuilderDocumentStore;
-    setDocument(TEST_ID, webpageKind, {
-      content: [createSection(TEST_OTHER_ID, { [StyleBreakpoint.Base]: { [StyleState.Default]: { "z-index": "2" } } })],
-      root: TEST_ROOT,
-    });
-    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
-    const { setSelectedNodeId } = pageBuilderCanvasStore;
-    setSelectedNodeId(TEST_ID, TEST_OTHER_ID);
+    const { getDocument } = pageBuilderDocumentStore;
 
     const component = await mountSuspendedInHost(PageBuilderStylePanel, { props: { resourceId: TEST_ID } });
     await getFieldInput(component, "z-index").setValue("2px");

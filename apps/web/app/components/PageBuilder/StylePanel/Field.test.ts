@@ -5,11 +5,15 @@ import { readOptions } from "#src/components/Ui/readOptions.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { STYLE_BORDER_WIDTH_UNITS } from "#src/services/pageBuilder/constants";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe("pageBuilderStylePanelField", () => {
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
+
+    beforeEach(() => {
+      vi.stubGlobal("CSS", { supports: () => true });
+    });
 
     afterEach(() => {
       vi.unstubAllGlobals();
@@ -18,7 +22,6 @@ describe("pageBuilderStylePanelField", () => {
     test("a supported value is saved", async () => {
       expect.hasAssertions();
 
-      vi.stubGlobal("CSS", { supports: () => true });
       const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
       const component = mountInHost(UiStyleField, {
         props: { label: "a", modelValue: "", "onUpdate:modelValue": onUpdateModelValue, property: "color" },
@@ -47,7 +50,6 @@ describe("pageBuilderStylePanelField", () => {
     test("the arrows step a length by one and Shift by ten, keeping its unit", async () => {
       expect.hasAssertions();
 
-      vi.stubGlobal("CSS", { supports: () => true });
       const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
       const component = mountInHost(UiStyleField, {
         props: { label: "a", modelValue: "10rem", "onUpdate:modelValue": onUpdateModelValue, property: "width" },
@@ -62,7 +64,6 @@ describe("pageBuilderStylePanelField", () => {
     test("the arrows step a decimal length without float noise", async () => {
       expect.hasAssertions();
 
-      vi.stubGlobal("CSS", { supports: () => true });
       const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
       const component = mountInHost(UiStyleField, {
         props: { label: "a", modelValue: "0.14rem", "onUpdate:modelValue": onUpdateModelValue, property: "width" },
@@ -76,7 +77,6 @@ describe("pageBuilderStylePanelField", () => {
     test("a length with no number has its unit select disabled until a number is typed", async () => {
       expect.hasAssertions();
 
-      vi.stubGlobal("CSS", { supports: () => true });
       const component = mountInHost(UiStyleField, { props: { label: "a", modelValue: "", property: "width" } });
 
       expect(component.get('[role="combobox"]').attributes("aria-disabled")).toBe("true");
@@ -89,7 +89,6 @@ describe("pageBuilderStylePanelField", () => {
     test("a cleared number keeps the length's unit for the next number", async () => {
       expect.hasAssertions();
 
-      vi.stubGlobal("CSS", { supports: () => true });
       const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
       const component = mountInHost(UiStyleField, {
         props: { label: "a", modelValue: "10rem", "onUpdate:modelValue": onUpdateModelValue, property: "width" },
@@ -104,7 +103,6 @@ describe("pageBuilderStylePanelField", () => {
     test("a style value with a brace is refused", async () => {
       expect.hasAssertions();
 
-      vi.stubGlobal("CSS", { supports: () => true });
       const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
       const component = mountInHost(UiStyleField, {
         props: { label: "a", modelValue: "red", "onUpdate:modelValue": onUpdateModelValue, property: "color" },
@@ -121,7 +119,6 @@ describe("pageBuilderStylePanelField", () => {
     test("a keyword cleared to empty keeps its text field focused", async () => {
       expect.hasAssertions();
 
-      vi.stubGlobal("CSS", { supports: () => true });
       const component = mountInHost(UiStyleField, {
         attachTo: document.body,
         props: { label: "a", modelValue: "auto", property: "width" },
