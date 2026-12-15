@@ -163,6 +163,7 @@ export const loadWitness = async (
     let part: Group | undefined;
     const matrix = new Matrix4().compose(new Vector3(...position), new Quaternion(...rotation), new Vector3(...scale));
     for (const submesh of nameSubmeshesMap.get(mesh) ?? []) {
+      // Past the list's end: toPointers drops a null material slot, so a renderer's list can run short of its submeshes
       const material =
         nameMaterialMap.get(materials[Number(SUBMESH_INDEX_REGEX.exec(submesh.name)?.groups?.index ?? 0)] ?? "") ??
         fallbackMaterial;
