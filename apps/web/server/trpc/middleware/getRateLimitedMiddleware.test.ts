@@ -7,7 +7,7 @@ import { createMockContext } from "#server/trpc/createMockContext.test";
 import { getMockSession } from "#server/trpc/getMockSession.test";
 import { createCallerFactory, publicProcedure, router } from "#server/trpc/index";
 import { getRateLimitedMiddleware } from "#server/trpc/middleware/getRateLimitedMiddleware";
-import { noop } from "@esposter/shared";
+import { ID_SEPARATOR, noop } from "@esposter/shared";
 import { env } from "cloudflare:workers";
 import { afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
@@ -70,7 +70,7 @@ describe(getRateLimitedMiddleware, () => {
 
     await expect(createTestCaller({ ...anonymousContext, ipAddress: "203.0.113.5" }).ping()).resolves.toBe(true);
 
-    expect(limit).toHaveBeenCalledExactlyOnceWith({ key: "ping|203.0.113.5" });
+    expect(limit).toHaveBeenCalledExactlyOnceWith({ key: `ping${ID_SEPARATOR}203.0.113.5` });
   });
 
   test("bypasses an anonymous caller with no resolvable address", async () => {
