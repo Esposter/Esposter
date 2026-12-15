@@ -9,7 +9,7 @@
 | `apps/web/app/services/resource/autosave/watchAutosave.ts`, `apps/web/app/services/resource/autosave/watchAutosave.test.ts` |
 | `apps/web/app/services/shared/getOnlineSubscribableContext.ts` |
 | `apps/web/app/services/resource/CreatableResourceType.ts` |
-| `apps/web/app/services/ui/ResolvedThemeMode.ts` |
+| `apps/web/app/models/ui/ResolvedThemeMode.ts` |
 | `apps/web/app/util/array`, `apps/web/app/util/console`, `apps/web/app/util/device`, `apps/web/app/util/dom`, `apps/web/app/util/file`, `apps/web/app/util/math`, `apps/web/app/util/router` | a type-only third-party import is the `util/types` escape, not a `services/` move |
 | `apps/web/app/util/text`, `apps/web/app/util/types`, `apps/web/app/util/vue` | a type-only third-party import is the `util/types` escape, not a `services/` move |
 | `apps/web/app/types` | ambient `.d.ts` only |
