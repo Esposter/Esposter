@@ -42,25 +42,24 @@ export const getLedgerCoverage = (
 
   return units.map((unit) => {
     const bareUnit = normalizeLedgerUnit(unit);
-    let date: string | undefined;
+    let date = "";
     let model = "";
-    let reopenDate: string | undefined;
+    let reopenDate = "";
     for (const index of mergeSortedIndexes(wideEventIndexes, unitEventIndexes.get(bareUnit) ?? [])) {
       const event = ledgerEvents[index];
-      if (event === undefined) continue;
+      if (!event) continue;
       if (event.type === LedgerEventType.Reopens) {
         reopenDate = event.date;
-        if (date === undefined || event.date >= date) date = undefined;
-      } else if (date === undefined || event.date >= date) {
+        if (event.date >= date) date = "";
+      } else if (event.date >= date) {
         date = event.date;
         ({ model } = event);
       }
     }
 
     if (checkIsForcedOpen(unit)) return { state: UnitState.Open, unit };
-    if (date !== undefined) return { date, model, state: UnitState.Swept, unit };
-    if (!sample || !isSampledClean || (reopenDate !== undefined && reopenDate >= sample.date))
-      return { state: UnitState.Open, unit };
+    if (date) return { date, model, state: UnitState.Swept, unit };
+    if (!sample || !isSampledClean || reopenDate >= sample.date) return { state: UnitState.Open, unit };
 
     changedPaths ??= readChangedPaths(sample.date);
     const touched = changedPaths;

@@ -31,6 +31,6 @@ export const getTouchedLedgerSample = (
     .toSorted(([firstIndex], [secondIndex]) => firstIndex - secondIndex)
     .flatMap(([index, ledgers]) => {
       const cluster = clusters[index];
-      return cluster === undefined ? [] : [{ ledgers: [...ledgers], unit: normalizeLedgerUnit(cluster.unit) }];
+      return cluster ? [{ ledgers: [...ledgers], unit: normalizeLedgerUnit(cluster.unit) }] : [];
     });
 };

@@ -6,7 +6,7 @@ import { getChangedPathSetsByDate } from "#src/services/sweeps/ledgerCoverage/ge
 // Committed, which is when it reached the tree a sample read
 export const readChangedPathSets = (dates: readonly string[]): Map<string, ReadonlySet<string>> => {
   const [earliest] = dates.toSorted();
-  if (earliest === undefined) return new Map();
+  if (!earliest) return new Map();
 
   const commits = runGit(["log", `--since=${earliest}T00:00:00`, "--format=%x00%cs", "--name-only", "--no-renames"])
     .split("\0")

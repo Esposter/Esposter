@@ -8,6 +8,6 @@ const SAMPLED_CELL = "sampled";
 // Model, `sampled` for a unit a clean sample covers, and the open dash
 export const formatUnitCoverage = ({ date, model, state }: UnitCoverage): string => {
   if (state === UnitState.Sampled) return SAMPLED_CELL;
-  if (state === UnitState.Open || date === undefined) return OPEN_CELL;
+  if (state === UnitState.Open || !date) return OPEN_CELL;
   return model ? `${date}${SWEPT_CELL_SEPARATOR}${model}` : date;
 };

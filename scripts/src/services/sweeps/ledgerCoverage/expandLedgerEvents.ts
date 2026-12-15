@@ -23,7 +23,7 @@ export const expandLedgerEvents = (
       return [];
 
     const files = questionFiles[event.ledger];
-    if (files === undefined || event.type === LedgerEventType.Sampled || event.unit === undefined) return [event];
+    if (!files || event.type === LedgerEventType.Sampled || event.unit === undefined) return [event];
     // A trailer from before the first day of paths names a unit of the retired list and covers no file
     if (!event.namesPaths) return [];
 

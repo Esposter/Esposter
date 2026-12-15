@@ -15,7 +15,7 @@ export const getChangedPathSetsByDate = (
   let commitIndex = 0;
   for (const date of [...new Set(dates)].toSorted().toReversed()) {
     let commit = sortedCommits[commitIndex];
-    while (commit !== undefined && commit.date >= date) {
+    while (commit && commit.date >= date) {
       for (const path of getChangedPathSet(commit.paths)) running.add(path);
       commitIndex++;
       commit = sortedCommits[commitIndex];

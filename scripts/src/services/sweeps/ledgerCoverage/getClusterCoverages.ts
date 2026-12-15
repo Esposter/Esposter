@@ -27,7 +27,7 @@ export const getClusterCoverages = (
         .toSorted((firstIndex, secondIndex) => firstIndex - secondIndex)
         .flatMap((index) => {
           const cluster = clusters[index];
-          return cluster === undefined ? [] : [{ state: UnitState.Open, unit: cluster.unit }];
+          return cluster ? [{ state: UnitState.Open, unit: cluster.unit }] : [];
         }),
     };
   });

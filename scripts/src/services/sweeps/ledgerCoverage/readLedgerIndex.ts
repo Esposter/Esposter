@@ -14,7 +14,7 @@ export const readLedgerIndex = (): LedgerIndexRow[] =>
     .split("\n")
     .flatMap((line) => {
       const groups = INDEX_ROW_REGEX.exec(line)?.groups;
-      if (groups === undefined) return [];
+      if (!groups) return [];
 
       return [{ ledger: groups.ledger ?? "", pathspecs: getBacktickedTokens(groups.scope ?? "") }];
     });
