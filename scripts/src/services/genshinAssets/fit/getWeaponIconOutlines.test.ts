@@ -22,25 +22,21 @@ describe(getWeaponIconOutlines, () => {
     onTestFinished(async () => {
       await rm(directory, { force: true, recursive: true });
     });
+    const writeIcon = async (icon: string, pixels: Buffer) => {
+      await writeFile(
+        join(directory, `${icon}${PNG_EXTENSION}`),
+        await sharp(pixels, { raw: { channels: 4, height: iconHeight, width: iconWidth } })
+          .png()
+          .toBuffer(),
+      );
+    };
     // The painted icon's left half is whole and its right half clear. The clear icon is all clear, and the missing
     // Icon is not in the folder at all
     const painted = Buffer.alloc(iconWidth * iconHeight * 4);
     for (let y = 0; y < iconHeight; y++)
       for (let x = 0; x < iconWidth / 2; x++) painted[(y * iconWidth + x) * 4 + 3] = 255;
-    await writeFile(
-      join(directory, `${paintedIcon}${PNG_EXTENSION}`),
-      await sharp(painted, { raw: { channels: 4, height: iconHeight, width: iconWidth } })
-        .png()
-        .toBuffer(),
-    );
-    await writeFile(
-      join(directory, `${clearIcon}${PNG_EXTENSION}`),
-      await sharp(Buffer.alloc(iconWidth * iconHeight * 4), {
-        raw: { channels: 4, height: iconHeight, width: iconWidth },
-      })
-        .png()
-        .toBuffer(),
-    );
+    await writeIcon(paintedIcon, painted);
+    await writeIcon(clearIcon, Buffer.alloc(iconWidth * iconHeight * 4));
     const rows = [
       { icon: paintedIcon, id: paintedId },
       { icon: clearIcon, id: clearId },
