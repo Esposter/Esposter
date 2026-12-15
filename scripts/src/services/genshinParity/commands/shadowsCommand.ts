@@ -1,7 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
-import { formatDirection } from "#src/services/genshinParity/commands/formatDirection";
 import { witnessArg } from "#src/services/genshinParity/commands/witnessArg";
+import { formatDirection } from "#src/services/genshinParity/shared/formatDirection";
 import { solveReferenceShadows } from "#src/services/genshinParity/witness/solveReferenceShadows";
 import { defineCommand } from "citty";
 import { MathUtils, Vector3 } from "three";
