@@ -16,14 +16,14 @@ import { describe, expect, test } from "vitest";
 
 describe(bindPositionedArrowEnd, () => {
   const rectangleBinding = { connectionPointIndex: 2, elementId: POSITIONED_RECTANGLE.id };
+  const rectangleArrowDocument: PositionedDocument = { elements: [POSITIONED_RECTANGLE, POSITIONED_FREE_ARROW] };
 
   test("an arrow bound to a missing shape is refused", () => {
     expect.hasAssertions();
 
     const missingShapeId = v7();
     const binding = { ...rectangleBinding, elementId: missingShapeId };
-    const document: PositionedDocument = { elements: [POSITIONED_RECTANGLE, POSITIONED_FREE_ARROW] };
-    const operations = bindPositionedArrowEnd(document, 1, ArrowEndKey.Start, binding);
+    const operations = bindPositionedArrowEnd(rectangleArrowDocument, 1, ArrowEndKey.Start, binding);
     const boundArrow = { ...POSITIONED_FREE_ARROW, start: { ...POSITIONED_FREE_ARROW.start, binding } };
     const { error } = positionedDocumentSchema.safeParse({ elements: [POSITIONED_RECTANGLE, boundArrow] });
 
@@ -44,13 +44,12 @@ describe(bindPositionedArrowEnd, () => {
     expect(error?.issues.map(({ path }) => path)).toStrictEqual([["elements", 1, "end", "binding"]]);
   });
 
-  test.each([-1, 1.5, CONNECTION_POINT_COUNT])(
+  test.each([-1, 0.1, CONNECTION_POINT_COUNT])(
     "a binding to connection point %s, which the shape does not have, is refused",
     (connectionPointIndex) => {
       expect.hasAssertions();
 
-      const document: PositionedDocument = { elements: [POSITIONED_RECTANGLE, POSITIONED_FREE_ARROW] };
-      const operations = bindPositionedArrowEnd(document, 1, ArrowEndKey.Start, {
+      const operations = bindPositionedArrowEnd(rectangleArrowDocument, 1, ArrowEndKey.Start, {
         ...rectangleBinding,
         connectionPointIndex,
       });
@@ -62,9 +61,8 @@ describe(bindPositionedArrowEnd, () => {
   test("binding a free arrow end moves the end onto the shape's connection point", () => {
     expect.hasAssertions();
 
-    const document: PositionedDocument = { elements: [POSITIONED_RECTANGLE, POSITIONED_FREE_ARROW] };
-    const operations = bindPositionedArrowEnd(document, 1, ArrowEndKey.Start, rectangleBinding);
-    const boundDocument = applyPositionedEdit(document, operations);
+    const operations = bindPositionedArrowEnd(rectangleArrowDocument, 1, ArrowEndKey.Start, rectangleBinding);
+    const boundDocument = applyPositionedEdit(rectangleArrowDocument, operations);
 
     expect(boundDocument).toStrictEqual({
       elements: [
