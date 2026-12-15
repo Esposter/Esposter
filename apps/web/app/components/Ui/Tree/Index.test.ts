@@ -14,14 +14,7 @@ describe("uiTree", () => {
 
     const label = "label";
     const items: UiTreeItem[] = [
-      {
-        children: [
-          { children: [], id: "b", title: "b" },
-          { children: [], id: "c", title: "c" },
-        ],
-        id: "a",
-        title: "a",
-      },
+      { children: [{ children: [], id: "b", title: "b" }], id: "a", title: "a" },
       { children: [], id: "ba", title: "ba" },
     ];
 
