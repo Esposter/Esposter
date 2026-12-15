@@ -1,5 +1,3 @@
-/* oxlint-disable no-restricted-imports -- exception: this package cannot depend on shared-node (a published plugin or
-   the shared configuration), so its test keeps the operating system's temp folder */
 import { TEST_FILENAME } from "#src/services/fixtureConstants.test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";

@@ -1,5 +1,3 @@
-/* oxlint-disable no-restricted-imports -- exception: this package cannot depend on shared-node (a published plugin or
-   the shared configuration), so its test keeps the operating system's temp folder */
 /* oxlint-disable no-restricted-properties -- runtime: the script writes plain JSON with no date in it, so the shared
    reviver is not needed */
 import type { Server } from "node:http";

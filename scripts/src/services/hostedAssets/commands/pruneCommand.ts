@@ -12,7 +12,7 @@ export const pruneCommand: SubCommandsDef[string] = defineCommand({
   },
   meta: {
     description:
-      "Delete each object under the product's scopes that no live lock names, from both environments' buckets after fetching origin, or with --dry-run, count them. Both buckets are read, so a dry run needs both credentials",
+      "Delete each object under the product's scopes that no live lock names, from each environment's bucket, or from the Hugging Face repository a product is held in, after fetching origin, or with --dry-run, count them. A dry run reads each bucket and so needs both credentials, or the repository's token",
     name: "prune",
   },
   run: async ({ args }) => {

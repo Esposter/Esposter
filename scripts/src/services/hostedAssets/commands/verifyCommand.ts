@@ -10,7 +10,7 @@ export const verifyCommand: SubCommandsDef[string] = defineCommand({
   args: { product: { description: "The product whose lock is verified", required: true, type: "positional" } },
   meta: {
     description:
-      "Fetch every object a product's lock reaches from both environments' origins, anonymously, and check each hashes to its name, and that the lock on disk is the committed one",
+      "Fetch every object a product's lock reaches from each environment's origin, or from the repository's origin for a product held in one, anonymously, and check each hashes to its name, and that the lock on disk is the committed one",
     name: "verify",
   },
   run: async ({ args }) => {

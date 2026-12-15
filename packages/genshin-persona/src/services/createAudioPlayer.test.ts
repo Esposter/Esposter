@@ -1,5 +1,3 @@
-/* oxlint-disable no-restricted-imports -- exception: this package cannot depend on shared-node (a published plugin or
-   the shared configuration), so its test keeps the operating system's temp folder */
 import type { spawn as baseSpawn } from "node:child_process";
 
 import { PLAYER_FILE_PREFIX } from "#src/services/constants";

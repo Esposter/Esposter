@@ -19,11 +19,13 @@ const require = createRequire(import.meta.url);
 // And the operating system's own temp folder is left to other programs
 const TEMP_ROOT_MESSAGE =
   "Make a temporary folder with `createTempDirectory` or `createTempDirectorySync` from `@esposter/shared-node/cache`, or name a path under its `TEMP_ROOT`: every temporary file of the workspace lives in that one folder, so none is left behind in the operating system's temp folder. A package that cannot depend on `@esposter/shared-node`, a published plugin or the shared configuration, keeps `tmpdir` under a file directive of the `exception` kind.";
+const TEMP_ROOT_IMPORT_PATHS: RestrictedImportPath[] = [
+  { importNames: ["tmpdir"], message: TEMP_ROOT_MESSAGE, name: "node:os" },
+  { importNames: ["tmpdir"], message: TEMP_ROOT_MESSAGE, name: "os" },
+];
 // Banned in every tree, the child process ones aside: the Vuetify 0 bans hold everywhere but the UI library and the
 // Packages
 export const OTHER_RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
-  { importNames: ["tmpdir"], message: TEMP_ROOT_MESSAGE, name: "node:os" },
-  { importNames: ["tmpdir"], message: TEMP_ROOT_MESSAGE, name: "os" },
   { importNames: ["randomUUID"], message: createIdMintMessage("randomUUID"), name: "crypto" },
   { importNames: ["randomUUID"], message: createIdMintMessage("randomUUID"), name: "node:crypto" },
   { importNames: ["v4"], message: createIdMintMessage("v4"), name: "uuid" },
@@ -80,6 +82,14 @@ const CHILD_PROCESS_IMPORT_PATHS: RestrictedImportPath[] = [
   { allowTypeImports: true, message: CHILD_PROCESS_MESSAGE, name: "node:child_process" },
 ];
 export const RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
+  ...OTHER_RESTRICTED_IMPORT_PATHS,
+  ...TEMP_ROOT_IMPORT_PATHS,
+  ...CHILD_PROCESS_IMPORT_PATHS,
+];
+// For the trees that cannot depend on `@esposter/shared-node`, which the temp root and the hidden-window wrappers need:
+// A package the shared one is built with, and the Nuxt configuration that loads before any package is built. They keep
+// The operating system's temp folder, and every other ban holds
+export const INDEPENDENT_RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
   ...OTHER_RESTRICTED_IMPORT_PATHS,
   ...CHILD_PROCESS_IMPORT_PATHS,
 ];

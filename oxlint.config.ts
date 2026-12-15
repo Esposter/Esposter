@@ -10,6 +10,7 @@ import {
 import { HOOKS_MODULE_FILES } from "#oxlint/hooksModules";
 import {
   APP_RESTRICTED_IMPORT_PATHS,
+  INDEPENDENT_RESTRICTED_IMPORT_PATHS,
   MOD_IMPORT_PATTERN,
   OTHER_RESTRICTED_IMPORT_PATHS,
   PACKAGE_IMPORT_PATTERNS,
@@ -103,7 +104,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
         "no-restricted-imports": [
           "error",
           {
-            paths: [...RESTRICTED_IMPORT_PATHS, VUETIFY_IMPORT_PATH],
+            paths: [...INDEPENDENT_RESTRICTED_IMPORT_PATHS, VUETIFY_IMPORT_PATH],
             patterns: [VUETIFY_IMPORT_PATTERN, ...WEB_LOADER_IMPORT_PATTERNS],
           },
         ],
@@ -290,6 +291,17 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
       },
     },
     {
+      // The shared configuration is a dependency of `@esposter/shared-node`, so it cannot import that package's temp
+      // Root
+      files: ["packages/configuration/**/*.ts"],
+      rules: {
+        "no-restricted-imports": [
+          "error",
+          { paths: INDEPENDENT_RESTRICTED_IMPORT_PATHS, patterns: PACKAGE_IMPORT_PATTERNS },
+        ],
+      },
+    },
+    {
       // The built source of genshin-world may not import the parity page's `#parity/*`. Its tests and fixtures are
       // Never built, so they keep the import. The excluded suffixes are the ones the barrel generator and the
       // Declaration program leave out (`NON_SOURCE_SUFFIXES` in `packages/configuration/src/services/constants.ts`),
@@ -344,7 +356,12 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
       // Relative-specifier ban
       files: HOOKS_MODULE_FILES,
       rules: {
-        "no-restricted-imports": ["error", { paths: RESTRICTED_IMPORT_PATHS, patterns: [MOD_IMPORT_PATTERN] }],
+        // A bundled plugin installs as a pinned snapshot with no workspace dependency, so it cannot import the temp
+        // Root
+        "no-restricted-imports": [
+          "error",
+          { paths: INDEPENDENT_RESTRICTED_IMPORT_PATHS, patterns: [MOD_IMPORT_PATTERN] },
+        ],
         // Asking whether an async hook fits the engine's `On` overloads costs this rule tens of seconds over these
         // Trees alone, where tsrs checks the program in under a second. See
         // `openspec/specs/architecture/lint-toolchain/design.md`

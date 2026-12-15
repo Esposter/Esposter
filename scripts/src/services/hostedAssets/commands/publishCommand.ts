@@ -12,7 +12,7 @@ export const publishCommand: SubCommandsDef[string] = defineCommand({
   },
   meta: {
     description:
-      "Publish a files product's folder to both environments and commit its lock, or with --dry-run, name each object that would be published",
+      "Publish a files product's folder to both environments' buckets, or to the Hugging Face repository a product is held in, and commit its lock, or with --dry-run, name each object that would be published",
     name: "publish",
   },
   run: async ({ args }) => {

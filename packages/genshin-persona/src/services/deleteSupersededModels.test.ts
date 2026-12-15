@@ -1,5 +1,3 @@
-/* oxlint-disable no-restricted-imports -- exception: this package cannot depend on shared-node (a published plugin or
-   the shared configuration), so its test keeps the operating system's temp folder */
 import { VOICE_MODEL_ID } from "#src/services/constants";
 import { TEST_FILENAME } from "#src/services/constants.test";
 import { deleteSupersededModels } from "#src/services/deleteSupersededModels";

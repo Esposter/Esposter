@@ -1,5 +1,3 @@
-/* oxlint-disable no-restricted-imports -- runtime: the Nuxt configuration tree loads before any workspace library is
-   built, so its test keeps the operating system's temp folder */
 import { createAttributifyTemplate } from "#configuration/attributifyTypes/createAttributifyTemplate";
 import { SIBLING_DIRECTORY_SUFFIX, TEMP_DIRECTORY_PREFIX, TEST_FILENAME } from "#modules/constants.test";
 import unoConfig from "#uno.config";
