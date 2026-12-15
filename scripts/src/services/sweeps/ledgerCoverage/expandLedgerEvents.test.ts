@@ -14,6 +14,7 @@ const getEvent = (fields: Partial<LedgerEvent>): LedgerEvent => ({
   ...fields,
 });
 const getUnits = (events: LedgerEvent[]) => events.map(({ unit }) => unit);
+const readSweptFiles = () => new Set(["a/x.ts"]);
 
 describe(expandLedgerEvents, () => {
   const expansion: LedgerEventExpansion = {
@@ -24,7 +25,6 @@ describe(expandLedgerEvents, () => {
     ]),
     questionFiles: { q: ["a/x.ts"] },
   };
-  const readSweptFiles = () => new Set(["a/x.ts"]);
 
   test("a trailer naming a folder and a file dates each file of the question under them once", () => {
     expect.hasAssertions();
@@ -35,8 +35,10 @@ describe(expandLedgerEvents, () => {
 
   test("a folder sweep dates the files present when it ran and a folder reopen reaches the current files", () => {
     expect.hasAssertions();
+
     const scope = { ...expansion, questionFiles: { q: ["a/x.ts", "a/y.ts"] } };
     const events = [getEvent({ unit: "a" }), getEvent({ type: LedgerEventType.Reopens, unit: "a" })];
+
     expect(expandLedgerEvents(events, scope, readSweptFiles).map(({ type, unit }) => ({ type, unit }))).toStrictEqual([
       { type: LedgerEventType.Ledger, unit: "a/x.ts" },
       { type: LedgerEventType.Reopens, unit: "a/x.ts" },
@@ -46,6 +48,7 @@ describe(expandLedgerEvents, () => {
 
   test("an exact file can carry a verdict to a renamed path absent from the historical tree", () => {
     expect.hasAssertions();
+
     const scope = { ...expansion, questionFiles: { q: ["a/x.ts", "a/y.ts"] } };
 
     expect(getUnits(expandLedgerEvents([getEvent({ unit: "a, a/y.ts" })], scope, readSweptFiles))).toStrictEqual([

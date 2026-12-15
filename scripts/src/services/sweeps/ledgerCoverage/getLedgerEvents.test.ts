@@ -24,6 +24,7 @@ describe(getLedgerEvents, () => {
 
   test("keeps the recording commit for an ordinary sweep and the original day for a carried sweep", () => {
     expect.hasAssertions();
+
     const commit = "a";
     const ordinary = `Ledger: a${TRAILER_VALUE_SEPARATOR}b`;
     const carried = `${ordinary}${TRAILER_VALUE_SEPARATOR}${EPOCH_DATE}${SWEPT_CELL_SEPARATOR}model`;

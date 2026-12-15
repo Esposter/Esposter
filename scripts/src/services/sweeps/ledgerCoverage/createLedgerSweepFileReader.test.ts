@@ -10,6 +10,7 @@ vi.mock(import("#src/services/shared/runGit"), () => ({ runGit: vi.fn<typeof run
 describe(createLedgerSweepFileReader, () => {
   test("resolves a carried day to its historical tree and shares the listing with an exact commit", () => {
     expect.hasAssertions();
+
     const oldCommit = "a";
     const newCommit = "b";
     const history = `${DAY_AFTER_EPOCH_DATE}${FIELD_SEPARATOR}${newCommit}${RECORD_SEPARATOR}${EPOCH_DATE}${FIELD_SEPARATOR}${oldCommit}${RECORD_SEPARATOR}`;
