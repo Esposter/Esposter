@@ -6,7 +6,7 @@ import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 
 import { englishNameText } from "#parity/englishNameText";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { useWorldOfferings } from "#src/composables/useWorldOfferings";
+import { useWorldOfferings } from "#src/composables/world/session/useWorldOfferings";
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { computeBagObtainEvents } from "#src/services/achievement/computeBagObtainEvents";

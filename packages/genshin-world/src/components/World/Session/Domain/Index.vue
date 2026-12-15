@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DomainScreen from "#src/components/Domain/Screen/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { storeToRefs } from "pinia";

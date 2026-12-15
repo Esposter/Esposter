@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ForgeScreen from "#src/components/Forge/Screen/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldForgeStore } from "#src/store/economy/forge";
 import { useWorldCombatStore } from "#src/store/encounters/combat";

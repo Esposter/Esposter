@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ShopScreen from "#src/components/Shop/Screen/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";

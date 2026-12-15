@@ -6,7 +6,7 @@ import type { WorldSessionContext } from "#src/models/world/WorldSessionContext"
 import type { WorldStaticTables } from "#src/models/world/WorldStaticTables";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { useWorldTrounceBlossoms } from "#src/composables/useWorldTrounceBlossoms";
+import { useWorldTrounceBlossoms } from "#src/composables/world/session/useWorldTrounceBlossoms";
 import { EnemyType } from "#src/models/enemy/EnemyType";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";

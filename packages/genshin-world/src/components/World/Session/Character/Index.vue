@@ -2,7 +2,7 @@
 import CharacterScene from "#src/components/Character/Scene/Index.vue";
 import CharacterScreen from "#src/components/Character/Screen/Index.vue";
 import CharacterTerms from "#src/components/Character/Terms/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldConstellationsStore } from "#src/store/progression/constellations";
 import { useWorldPartyStore } from "#src/store/progression/party";

@@ -1,7 +1,7 @@
 import type { GadgetRow } from "#src/models/gadget/GadgetRow";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 
-import { useWorldHomeRealm } from "#src/composables/useWorldHomeRealm";
+import { useWorldHomeRealm } from "#src/composables/world/session/useWorldHomeRealm";
 import { GadgetKind } from "#src/models/gadget/GadgetKind";
 import { HOME_POT_GADGET_ID, HOME_REALM_SPAWN } from "#src/services/home/constants";
 import { createPinia, setActivePinia } from "pinia";

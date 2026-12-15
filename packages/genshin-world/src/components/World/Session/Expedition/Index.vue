@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ExpeditionLoader from "#src/components/Expedition/Loader/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";

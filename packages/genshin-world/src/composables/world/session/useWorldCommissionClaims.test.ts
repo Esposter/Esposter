@@ -6,7 +6,7 @@ import type { EncounterPoints } from "#src/models/commission/EncounterPoints";
 import type { LongTermEncounterPoints } from "#src/models/commission/LongTermEncounterPoints";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 
-import { useWorldCommissionClaims } from "#src/composables/useWorldCommissionClaims";
+import { useWorldCommissionClaims } from "#src/composables/world/session/useWorldCommissionClaims";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKind";
 import { CommissionKind } from "#src/models/commission/CommissionKind";

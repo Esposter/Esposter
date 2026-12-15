@@ -5,7 +5,7 @@ import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { createMaterialData } from "#src/composables/createMaterialData.test";
 import { createTestCharacter } from "#src/composables/createTestCharacter.test";
-import { useWorldQuestRewards } from "#src/composables/useWorldQuestRewards";
+import { useWorldQuestRewards } from "#src/composables/world/session/useWorldQuestRewards";
 import { Currency } from "#src/models/inventory/Currency";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { readStatTables } from "#src/services/character/readStatTables";

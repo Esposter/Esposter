@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import HandbookScreen from "#src/components/Handbook/Screen/Index.vue";
-import { useWorldCommissionClaims } from "#src/composables/useWorldCommissionClaims";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldCommissionClaims } from "#src/composables/world/session/useWorldCommissionClaims";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { useWorldCommissionsStore } from "#src/store/progression/commissions";
 import { storeToRefs } from "pinia";

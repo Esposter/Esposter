@@ -1,7 +1,7 @@
 import type { Resident } from "#src/models/world/Resident";
 
 import { createMaterialData } from "#src/composables/createMaterialData.test";
-import { useWorldCardGame } from "#src/composables/useWorldCardGame";
+import { useWorldCardGame } from "#src/composables/world/session/useWorldCardGame";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { GCG_LUCKY_COIN_ITEM_ID } from "#src/services/shop/constants";
 import { useWorldSessionStore } from "#src/store/session/session";

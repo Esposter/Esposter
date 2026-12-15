@@ -35,7 +35,7 @@ flowchart TD
 - **The range spreads, then holds.** The radius grows at the spread speed from where the sight was turned on, and stops at the reach (`packages/genshin-world/src/services/elementalSight/stepElementalSight.ts`).
 - **A walk past the limit turns it off.** The check is on the ground from the point it was turned on. Standing still keeps it on (`packages/genshin-world/src/services/elementalSight/stepElementalSight.ts`). The wiki says it deactivates after moving a short distance (`{cache-root}/genshin-wiki/Page_Elemental_Sight.json` wikitext line 20).
 - **A press turns it off** at once, wherever the character stands (`packages/genshin-world/src/services/elementalSight/stepElementalSight.ts`).
-- **A screen over the world turns it off.** The menus, the map and a talk end the sight, which a press turns on again (`packages/genshin-world/src/composables/useWorldElementalSight.ts`, whose step the frame runs while the world is in play).
+- **A screen over the world turns it off.** The menus, the map and a talk end the sight, which a press turns on again (`packages/genshin-world/src/composables/world/session/useWorldElementalSight.ts`, whose step the frame runs while the world is in play).
 
 ## Decisions
 
@@ -53,24 +53,24 @@ flowchart TD
 
 ## Key files
 
-| File                                                                        | Role                                                                                          |
-| :-------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
-| `packages/genshin-engine/src/post/createSightNode.ts`                       | The mute, the highlight and the ring, over the scene's depth                                  |
-| `packages/genshin-engine/src/post/createSightUniforms.ts`                   | The origin, radius and strength the pass reads each frame                                     |
-| `packages/genshin-engine/src/post/createPostPipeline.ts`                    | The sight's pass, drawn after the fog and before the bloom                                    |
-| `packages/genshin-world/src/services/elementalSight/stepElementalSight.ts`  | The press, the spread and the walk that ends the sight                                        |
-| `packages/genshin-world/src/services/elementalSight/computeSightTrail.ts`   | The points a trail runs through from the character to its end, cut at the reach               |
-| `packages/genshin-world/src/services/elementalSight/writeSightTrails.ts`    | Each trail written as a white ribbon into the sight's scene                                   |
-| `packages/genshin-world/src/components/World/SightTrails/Index.vue`         | The ribbon mesh the trails are drawn on, in the sight's lit scene only                        |
-| `packages/genshin-world/src/services/elementalSight/computeSightElement.ts` | The element a target shows, from its aura or its innate element                               |
-| `packages/genshin-world/src/models/combat/ElementalState.ts`                | The aura a lit thing or enemy shows                                                           |
-| `packages/genshin-world/src/models/enemy/EnemyKindTraits.ts`                | An enemy's innate element, from its kind's traits                                             |
-| `packages/genshin-world/src/services/elementalSight/createSightProxy.ts`    | A stand-in sharing an instanced mesh's matrices                                               |
-| `packages/genshin-world/src/services/elementalSight/checkIsInSightReach.ts` | Whether a ground point lies within the range                                                  |
-| `packages/genshin-world/src/components/World/EnemyNameTags/Index.vue`       | The enemies' names over their heads, projected each frame                                     |
-| `packages/genshin-world/src/components/World/Windrise/Index.vue`            | The sight's scene and uniforms, written each frame from the screen                            |
-| `packages/genshin-world/src/components/World/Session/Index.vue`             | Holds the sight and the screens that end it                                                   |
-| `packages/genshin-world/src/composables/useWorldElementalSight.ts`          | The frame step that turns the sight on while the key is held in the world, and off outside it |
+| File                                                                             | Role                                                                                          |
+| :------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| `packages/genshin-engine/src/post/createSightNode.ts`                            | The mute, the highlight and the ring, over the scene's depth                                  |
+| `packages/genshin-engine/src/post/createSightUniforms.ts`                        | The origin, radius and strength the pass reads each frame                                     |
+| `packages/genshin-engine/src/post/createPostPipeline.ts`                         | The sight's pass, drawn after the fog and before the bloom                                    |
+| `packages/genshin-world/src/services/elementalSight/stepElementalSight.ts`       | The press, the spread and the walk that ends the sight                                        |
+| `packages/genshin-world/src/services/elementalSight/computeSightTrail.ts`        | The points a trail runs through from the character to its end, cut at the reach               |
+| `packages/genshin-world/src/services/elementalSight/writeSightTrails.ts`         | Each trail written as a white ribbon into the sight's scene                                   |
+| `packages/genshin-world/src/components/World/SightTrails/Index.vue`              | The ribbon mesh the trails are drawn on, in the sight's lit scene only                        |
+| `packages/genshin-world/src/services/elementalSight/computeSightElement.ts`      | The element a target shows, from its aura or its innate element                               |
+| `packages/genshin-world/src/models/combat/ElementalState.ts`                     | The aura a lit thing or enemy shows                                                           |
+| `packages/genshin-world/src/models/enemy/EnemyKindTraits.ts`                     | An enemy's innate element, from its kind's traits                                             |
+| `packages/genshin-world/src/services/elementalSight/createSightProxy.ts`         | A stand-in sharing an instanced mesh's matrices                                               |
+| `packages/genshin-world/src/services/elementalSight/checkIsInSightReach.ts`      | Whether a ground point lies within the range                                                  |
+| `packages/genshin-world/src/components/World/EnemyNameTags/Index.vue`            | The enemies' names over their heads, projected each frame                                     |
+| `packages/genshin-world/src/components/World/Windrise/Index.vue`                 | The sight's scene and uniforms, written each frame from the screen                            |
+| `packages/genshin-world/src/components/World/Session/Index.vue`                  | Holds the sight and the screens that end it                                                   |
+| `packages/genshin-world/src/composables/world/session/useWorldElementalSight.ts` | The frame step that turns the sight on while the key is held in the world, and off outside it |
 
 ## Sources
 

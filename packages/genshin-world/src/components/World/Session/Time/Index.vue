@@ -2,7 +2,7 @@
 import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
 
 import MenuTime from "#src/components/Menu/Time/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { useWorldWeatherStore } from "#src/store/world/weather";
 import { storeToRefs } from "pinia";
 

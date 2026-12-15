@@ -7,7 +7,7 @@ import type { Resident } from "#src/models/world/Resident";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
-import { useWorldTalks } from "#src/composables/useWorldTalks";
+import { useWorldTalks } from "#src/composables/world/session/useWorldTalks";
 import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { ScreenKind } from "#src/models/screen/ScreenKind";

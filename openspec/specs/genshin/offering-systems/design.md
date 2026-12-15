@@ -42,7 +42,7 @@ flowchart TD
 | `packages/genshin-world/src/models/offering/OfferingProgressSave.ts`           | The count held of each item and the level the save holds for an offering                                                       |
 | `packages/genshin-world/src/services/offering/countHeldItems.ts`               | The count of items an offering holds across every kind, which its progress is compared by                                      |
 | `packages/genshin-world/src/services/statue/statueRegionProgress.ts`           | A statue region's saved progress as the rule holds it, its Oculi held against its one Oculus                                   |
-| `packages/genshin-world/src/composables/useWorldOfferings.ts`                  | Offers the bag to an offering by its kind, keeps each offering's progress by its kind and drops what is left over at its point |
+| `packages/genshin-world/src/composables/world/session/useWorldOfferings.ts`    | Offers the bag to an offering by its kind, keeps each offering's progress by its kind and drops what is left over at its point |
 | `packages/genshin-world/src/components/World/FrostbearingTree/Index.vue`       | The tree's stand-in at its place                                                                                               |
 | `packages/genshin-world/src/models/offering/OfferingOffer.ts`                  | What an offer leaves: the bag, the wallet, the progress and the rewards left over                                              |
 | `packages/genshin-world/src/models/offering/OfferingReward.ts`                 | One item a level pays                                                                                                          |

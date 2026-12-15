@@ -1,7 +1,7 @@
 import type { GadgetRow } from "#src/models/gadget/GadgetRow";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 
-import { useWorldGadgets } from "#src/composables/useWorldGadgets";
+import { useWorldGadgets } from "#src/composables/world/session/useWorldGadgets";
 import { GadgetKind } from "#src/models/gadget/GadgetKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { RegionId } from "#src/models/shared/RegionId";

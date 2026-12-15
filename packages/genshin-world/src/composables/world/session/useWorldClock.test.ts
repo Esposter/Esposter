@@ -1,4 +1,4 @@
-import { useWorldClock } from "#src/composables/useWorldClock";
+import { useWorldClock } from "#src/composables/world/session/useWorldClock";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(useWorldClock, () => {

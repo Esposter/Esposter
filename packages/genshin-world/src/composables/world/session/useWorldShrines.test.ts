@@ -3,7 +3,7 @@ import type { ShrineKeySource } from "#src/models/puzzle/ShrineKeySource";
 import type { GameText } from "genshin-text";
 
 import { createMaterialData } from "#src/composables/createMaterialData.test";
-import { useWorldShrines } from "#src/composables/useWorldShrines";
+import { useWorldShrines } from "#src/composables/world/session/useWorldShrines";
 import { ChestKind } from "#src/models/chest/ChestKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { addInventoryItem } from "#src/services/inventory/addInventoryItem";

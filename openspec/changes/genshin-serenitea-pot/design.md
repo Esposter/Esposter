@@ -89,7 +89,7 @@ flowchart TD
 | File                                                                          | Role after the change                                                                                                            |
 | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/genshin-world/src/components/World/Session/Index.vue`               | Enters a realm's scene and returns to the world, carrying the realm's saved progress and plantings                               |
-| `packages/genshin-world/src/composables/useWorldHomeRealm.ts`                 | Holds the realm visit and the pot's point, sets the pot down from the gadget slot, toggles the realm and leaves it on a teleport |
+| `packages/genshin-world/src/composables/world/session/useWorldHomeRealm.ts`   | Holds the realm visit and the pot's point, sets the pot down from the gadget slot, toggles the realm and leaves it on a teleport |
 | `packages/genshin-world/src/models/world/BuildingKit.ts`                      | The kits a furnishing is drawn by                                                                                                |
 | `packages/genshin-world/src/models/inventory/Currency.ts`                     | Gains Realm Currency, once its game text name has a key                                                                          |
 | `packages/genshin-world/src/models/inventory/Inventory.ts`                    | Furnishings and blueprints, in the bag's Furnishings tab                                                                         |

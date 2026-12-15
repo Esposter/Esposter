@@ -8,7 +8,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { createTestCharacter } from "#src/composables/createTestCharacter.test";
 import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
 import { useEnemySpawns } from "#src/composables/useEnemySpawns";
-import { useWorldOutcrops } from "#src/composables/useWorldOutcrops";
+import { useWorldOutcrops } from "#src/composables/world/session/useWorldOutcrops";
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { Currency } from "#src/models/inventory/Currency";
 import { OutcropKind } from "#src/models/leyLine/OutcropKind";

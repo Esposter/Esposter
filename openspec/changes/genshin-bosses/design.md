@@ -64,7 +64,7 @@ packages/genshin-world/src/services/bosses/
 | `packages/genshin-world/src/store/encounters/enemyKindMoves.ts`                            | Holds each boss kind's moves, and counts a failed load up to three attempts for the camps waiting on it           |
 | `packages/genshin-world/src/services/enemy/stepEnemy.ts`                                   | Runs a boss's moves in turn from its moves argument, its states kept                                              |
 | `packages/genshin-world/src/services/enemy/computeEnemyRespawnTime.ts`                     | A boss back by its claim's time, not at once                                                                      |
-| `packages/genshin-world/src/composables/useWorldTrounceBlossoms.ts`                        | The blossoms by spawn: written on defeat, claimed at 40 resin, forgotten at respawn                               |
+| `packages/genshin-world/src/composables/world/session/useWorldTrounceBlossoms.ts`          | The blossoms by spawn: written on defeat, claimed at 40 resin, forgotten at respawn                               |
 | `packages/genshin-world/src/components/World/Enemies/Index.vue`                            | Holds a boss until its claim's time or a teleport, reports each respawn and each shield break                     |
 | `packages/genshin-world/src/services/enemy/computeEnemyDrops.ts`                           | Still nothing for a boss, its reward the blossom's                                                                |
 | `packages/genshin-world/src/services/enemy/EnemyKindTraitsMap.ts`                          | Each boss's poise type and immunities                                                                             |

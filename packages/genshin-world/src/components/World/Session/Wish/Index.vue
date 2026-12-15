@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import WishScreen from "#src/components/Wish/Screen/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { useWorldTrialsStore } from "#src/store/encounters/trials";
 import { useWorldConstellationsStore } from "#src/store/progression/constellations";

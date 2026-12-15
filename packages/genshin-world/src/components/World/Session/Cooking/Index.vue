@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ProcessingScreen from "#src/components/Cooking/Processing/Index.vue";
 import CookingScreen from "#src/components/Cooking/Screen/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldCombatStore } from "#src/store/encounters/combat";

@@ -3,7 +3,7 @@ import type { MinedOutcrop } from "#src/models/gathering/MinedOutcrop";
 import type { OreHit } from "#src/models/gathering/OreHit";
 import type { KitBody } from "#src/models/kit/KitBody";
 
-import { useMiningOutcrops } from "#src/composables/useMiningOutcrops";
+import { useMiningOutcrops } from "#src/composables/world/session/useMiningOutcrops";
 import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";

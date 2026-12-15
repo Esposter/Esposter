@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import CraftingScreen from "#src/components/Crafting/Screen/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { computeCraftingCrafters } from "#src/services/crafting/computeCraftingCrafters";
 import { useWorldCraftingStore } from "#src/store/economy/crafting";

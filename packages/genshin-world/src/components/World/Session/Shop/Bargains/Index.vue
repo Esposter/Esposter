@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import PaimonsBargainsScreen from "#src/components/PaimonsBargains/Screen/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { PAIMON_BARGAINS_SHOP_ID } from "#src/services/shop/constants";
 import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";

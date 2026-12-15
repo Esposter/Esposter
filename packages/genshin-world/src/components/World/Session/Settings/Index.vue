@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import MenuSettings from "#src/components/Menu/Settings/Index.vue";
-import { useWorldScreenContext } from "#src/composables/useWorldScreenContext";
+import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldSettingsStore } from "#src/store/session/settings";
 import { useWorldTablesStore } from "#src/store/session/tables";

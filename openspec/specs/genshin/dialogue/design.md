@@ -64,7 +64,7 @@ A resident's standing talk is the talk the game begins when the player presses F
 
 `genshin:text standing-talks` publishes every resident's standing talk as one record, `standingTalks/residents`, and their words in every language under `standingTalkText` (`scripts/src/services/genshinText/buildStandingTalks.ts`). The companions' favour talks (`standingTalks/favours`) and their Serenitea Pot talks (`standingTalks/potCompanions`, each with the Friendship Level it opens at, the [companionship](../companionship/design.md) page) are published beside them, with their words in the same chunks. A dialog with no words in the English text map, which marks one that only plays an action, is skipped, and the talk goes on from the line before it to the line after it (`skipWordlessTalkLines`, `scripts/src/services/genshinText/skipWordlessTalkLines.ts`). A talk where that cannot be done is left out and counted: a reply with no words, a wordless line that branches, or a talk with no words at all. Its resident then holds no talk the world can begin.
 
-The world reads both records as the session starts (`useWorldTalks`, `packages/genshin-world/src/composables/useWorldTalks.ts`; `packages/genshin-world/src/services/resident/readStandingTalks.ts`). It holds the talks of the quests in progress, the talks offering each quest not yet started, and the standing talks in one map by id, the quest's winning an id both share, and one text map of their words.
+The world reads both records as the session starts (`useWorldTalks`, `packages/genshin-world/src/composables/world/session/useWorldTalks.ts`; `packages/genshin-world/src/services/resident/readStandingTalks.ts`). It holds the talks of the quests in progress, the talks offering each quest not yet started, and the standing talks in one map by id, the quest's winning an id both share, and one text map of their words.
 
 ```mermaid
 flowchart TD
@@ -141,7 +141,7 @@ The reveal is timed off three lines of `{data-root}/genshin-parity/captures/yt-9
 | `scripts/src/services/genshinText/skipWordlessTalkLines.ts`                  | A talk with its wordless lines skipped, or none where that cannot be done                         |
 | `scripts/src/services/genshinText/buildStandingTalks.ts`                     | `genshin:text standing-talks`: the standing, favour and Serenitea Pot talks, and their words      |
 | `packages/genshin-world/src/services/resident/readStandingTalks.ts`          | The standing talks read from the hosted game data                                                 |
-| `packages/genshin-world/src/composables/useWorldTalks.ts`                    | The talks held by id, their words, a resident's prompt and the offers                             |
+| `packages/genshin-world/src/composables/world/session/useWorldTalks.ts`      | The talks held by id, their words, a resident's prompt and the offers                             |
 | `packages/genshin-world/src/services/dialogue/getTalkOffers.ts`              | The quest talks open to a talk's characters, each with its quest's mark                           |
 
 ## Notes
