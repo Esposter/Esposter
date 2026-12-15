@@ -57,6 +57,13 @@ For joints without an active rotation track, the drawn character SHALL take its 
 - **THEN** its legs and arms swing opposite each other
 - **AND** its stride keeps pace with the ground it crosses
 
+#### Scenario: The supporting foot stays planted
+
+- **GIVEN** a procedural rig with two complete legs under a shared pelvis and no clips
+- **WHEN** it travels straight on level ground in a steady gait
+- **THEN** the supporting ankle stays level and holds its ground during contact
+- **AND** if movement is blocked the stride stops advancing
+
 #### Scenario: Jumping, falling and gliding hold a stance
 
 - **GIVEN** the character jumps, falls or glides

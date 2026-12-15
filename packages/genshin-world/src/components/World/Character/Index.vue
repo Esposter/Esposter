@@ -177,7 +177,7 @@ let followCamera: FollowCamera | undefined;
 let poser: CharacterPoser | undefined;
 let clipPlayer: ReturnType<typeof createCharacterClipPlayer>;
 let posedMesh: SkinnedMesh | undefined;
-// Count only simulated time, so pausing or dropping a step also holds the stride, blend and blink.
+// Blend and blink follow simulated time. The gait follows the body's interpolated horizontal travel.
 let poseDelta = 0;
 let elapsed = 0;
 const { own } = useSceneOwned();
@@ -287,26 +287,29 @@ useSceneFrame(({ delta }) => {
   const skinnedMesh = skinnedMeshFinder.find();
   if (skinnedMesh !== posedMesh) {
     clipPlayer?.dispose();
+    poser?.dispose();
     posedMesh = skinnedMesh;
     clipPlayer = skinnedMesh && createCharacterClipPlayer(skinnedMesh);
     poser = skinnedMesh && createCharacterPoser(skinnedMesh);
   }
   // Read the phase after the fixed steps so a transition and its pose start on the same frame
   const { phase } = characterController;
-  clipPlayer?.update(phase, kitState, kitState.action ? kitContext.activeCombatant.kit : undefined, poseDelta);
-  poser?.update({
-    checkIsRotationControlled: clipPlayer?.checkIsRotationControlled,
-    delta: poseDelta,
-    locomotion: stepLocomotionCache?.stepLocomotion ?? locomotion,
-    phase,
-  });
-  elapsed += poseDelta;
-  if (skinnedMesh) applyBlink(skinnedMesh, elapsed);
+  const previousX = body.position.x;
+  const previousZ = body.position.z;
   body.position.lerpVectors(
     characterController.previousPosition,
     characterController.position,
     fixedStepLoop.getStepShare(),
   );
+  clipPlayer?.update(phase, kitState, kitState.action ? kitContext.activeCombatant.kit : undefined, poseDelta);
+  poser?.update({
+    checkIsRotationControlled: clipPlayer?.checkIsRotationControlled,
+    delta: poseDelta,
+    phase,
+    travelMetres: Math.hypot(body.position.x - previousX, body.position.z - previousZ),
+  });
+  elapsed += poseDelta;
+  if (skinnedMesh) applyBlink(skinnedMesh, elapsed);
   body.rotation.set(0, characterController.facing, 0);
   if (!isFollowing) return;
   pivot.copy(body.position);
@@ -316,6 +319,7 @@ useSceneFrame(({ delta }) => {
 // The effects are the screen's, and they stop with the character that steps them, so none outlives its unmount
 onBeforeUnmount(() => {
   clipPlayer?.dispose();
+  poser?.dispose();
   emit("clearKitEffects");
 });
 useCanvasPointerLock(renderer.domElement);

@@ -1,12 +1,10 @@
-import type { Locomotion } from "#src/models/locomotion/Locomotion";
-
-import { POSE_CHEST_BREATH_RADIANS } from "#src/character/pose/constants";
+import { POSE_CHEST_BREATH_RADIANS, POSE_GAITS } from "#src/character/pose/constants";
 import { createCharacterPoser } from "#src/character/pose/createCharacterPoser";
 import { expectRotation } from "#src/character/pose/expectRotation.test";
 import { MmdBoneName } from "#src/models/character/MmdBoneName";
 import { LocomotionState } from "#src/models/locomotion/LocomotionState";
 import { Bone, Quaternion, Skeleton, SkinnedMesh, Vector3 } from "three";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 // A chain of two bones, the upper's rest and the head's rest given by the caller, the head held on the upper
 const createChain = (upperRest: Quaternion, headRest: Quaternion, names: [string, string]): SkinnedMesh => {
@@ -47,33 +45,104 @@ const createArm = (armRest: Quaternion): SkinnedMesh => {
 const getWorldPosition = (mesh: SkinnedMesh, name: string): Vector3 =>
   mesh.skeleton.getBoneByName(name)?.getWorldPosition(new Vector3()) ?? new Vector3();
 
+const createLegRig = (length: number) => {
+  const center = new Bone();
+  center.name = MmdBoneName.Center;
+  center.position.y = 10;
+  const bones = [center];
+  for (const [leg, knee, ankle] of [
+    [MmdBoneName.LeftLeg, MmdBoneName.LeftKnee, MmdBoneName.LeftAnkle],
+    [MmdBoneName.RightLeg, MmdBoneName.RightKnee, MmdBoneName.RightAnkle],
+  ]) {
+    let parent = center;
+    for (const name of [leg, knee, ankle]) {
+      const bone = new Bone();
+      bone.name = name;
+      if (parent !== center) bone.position.y = -5;
+      parent.add(bone);
+      bones.push(bone);
+      parent = bone;
+    }
+  }
+  const mesh = new SkinnedMesh();
+  mesh.scale.setScalar(length / 10);
+  mesh.add(center);
+  mesh.bind(new Skeleton(bones));
+  return { center, mesh };
+};
+
 describe(createCharacterPoser, () => {
-  const LOCOMOTION: Locomotion = {
-    capsuleHeight: 2,
-    capsuleRadius: 0.5,
-    climbJumpHeight: 1,
-    climbJumpSeconds: 1,
-    climbSpeed: 1,
-    dashSeconds: 1,
-    dashSpeed: 1,
-    drownSeconds: 1,
-    glideForwardSpeed: 1,
-    glideMinHeight: 1,
-    glideSinkSpeed: 1,
-    gravity: 10,
-    jumpHeight: 1,
-    maxFallSpeed: 5,
-    maxWalkableSlope: 1,
-    plungeSpeed: 1,
-    runSpeed: 6,
-    sprintSpeed: 1,
-    stepHeight: 0.5,
-    swimDashSpeed: 1,
-    swimDepth: 1,
-    swimSpeed: 1,
-    walkSpeed: 1,
-  };
-  const update = { delta: 1, locomotion: LOCOMOTION, phase: { state: LocomotionState.Idle, stateSeconds: 1 } };
+  const update = { delta: 1, travelMetres: 0, phase: { state: LocomotionState.Idle, stateSeconds: 1 } };
+
+  test.each([
+    [LocomotionState.Walk, 1, 0.2, undefined],
+    // The short leg reaches 0.35 radians at the end of a quarter stride.
+    [LocomotionState.Walk, 0.6, 0.2, 4 * 0.6 * Math.sin(0.35)],
+    [LocomotionState.Run, 0.8, 0.14, undefined],
+    [LocomotionState.Sprint, 1.1, 0.12, undefined],
+  ] as const)(
+    "the supporting foot stays level and holds its ground along a %s stride on %f m legs",
+    (state, length, halfContact, shortenedStride) => {
+      expect.hasAssertions();
+
+      const { center, mesh } = createLegRig(length);
+      const poser = createCharacterPoser(mesh);
+      const gait = POSE_GAITS[state];
+      assert.isDefined(gait);
+      const phase = { state, stateSeconds: 1 };
+      const stride = shortenedStride ?? gait.strideMetres;
+      poser.update({ ...update, phase });
+
+      expect(getWorldPosition(mesh, MmdBoneName.RightAnkle).y).toBeCloseTo(0);
+      expect(getWorldPosition(mesh, MmdBoneName.LeftAnkle).y).toBeGreaterThan(0);
+
+      let previous = 0;
+      let drift = 0;
+      let lift = 0;
+      let tilt = 0;
+      for (let frame = -10; frame <= 10; frame++) {
+        const distance = (0.5 + (halfContact * frame) / 10) * stride;
+        const travelMetres = distance - previous;
+        mesh.position.z = distance;
+        poser.update({ ...update, phase, travelMetres, delta: 1 / 60 });
+        previous = distance;
+        const position = getWorldPosition(mesh, MmdBoneName.LeftAnkle);
+        drift = Math.max(drift, Math.abs(position.z - stride / 2));
+        lift = Math.max(lift, Math.abs(position.y));
+        tilt = Math.max(tilt, getWorldRotation(mesh, MmdBoneName.LeftAnkle).angleTo(new Quaternion()));
+      }
+
+      expect(drift).toBeLessThan(0.001);
+      expect(lift).toBeLessThan(0.001);
+      expect(tilt).toBeLessThan(0.001);
+
+      const planted = getWorldPosition(mesh, MmdBoneName.LeftAnkle);
+      poser.update({ ...update, phase });
+
+      expect(getWorldPosition(mesh, MmdBoneName.LeftAnkle).distanceTo(planted)).toBeLessThan(0.001);
+
+      poser.dispose();
+
+      expect(center.position.y).toBe(10);
+    },
+  );
+
+  test("a short sprinter can reach the whole swing without bringing the ankle up to the hip", () => {
+    expect.hasAssertions();
+
+    const { mesh } = createLegRig(0.5);
+    const poser = createCharacterPoser(mesh);
+    const phase = { state: LocomotionState.Sprint, stateSeconds: 1 };
+    let clearance = Infinity;
+    for (let frame = 0; frame < 320; frame++) {
+      poser.update({ delta: 1 / 60, phase, travelMetres: 0.01 });
+      const hip = getWorldPosition(mesh, MmdBoneName.RightLeg);
+      const foot = getWorldPosition(mesh, MmdBoneName.RightAnkle);
+      clearance = Math.min(clearance, hip.y - foot.y);
+    }
+
+    expect(clearance).toBeGreaterThan(0.001);
+  });
 
   test("a partial clip keeps its rotation while the other joints still move", () => {
     expect.hasAssertions();

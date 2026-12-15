@@ -26,12 +26,14 @@ export const POSE_CROSSFADE_SECONDS = 0.25;
 // The gaits: how far one full stride covers in metres, which sets its frequency from the state's speed, and how far its
 // Legs, knees, arms and elbows swing, in radians
 // Provisional: the strides and swings are read from a walk, a run and a sprint, not yet off the game's clips
-interface PoseGait {
+export interface PoseGait {
   armBendRadians: number;
   armSwingRadians: number;
   kneeBendRadians: number;
   leanRadians: number;
   legSwingRadians: number;
+  // Fraction of a cycle spent supporting the body, shortened for gaits with a flight phase
+  stanceShare: number;
   strideMetres: number;
 }
 const SPRINT_GAIT: PoseGait = {
@@ -40,6 +42,7 @@ const SPRINT_GAIT: PoseGait = {
   kneeBendRadians: 1.1,
   leanRadians: 0.2,
   legSwingRadians: 0.9,
+  stanceShare: 0.25,
   strideMetres: 3.2,
 };
 // A dash runs on the sprint's gait, at its own speed
@@ -51,6 +54,7 @@ export const POSE_GAITS: Partial<Record<LocomotionState, PoseGait>> = {
     kneeBendRadians: 0.9,
     leanRadians: 0.12,
     legSwingRadians: 0.7,
+    stanceShare: 0.3,
     strideMetres: 2.6,
   },
   [LocomotionState.Sprint]: SPRINT_GAIT,
@@ -60,6 +64,7 @@ export const POSE_GAITS: Partial<Record<LocomotionState, PoseGait>> = {
     kneeBendRadians: 0.4,
     leanRadians: 0,
     legSwingRadians: 0.35,
+    stanceShare: 0.5,
     strideMetres: 1.2,
   },
 };
