@@ -31,7 +31,7 @@ flowchart TD
 | Unfinished latest tag             | `Release.yaml` `check`                  | The next run finishes a failed or manual release's tag before anything new                          |
 | Commits since the latest tag      | `Release.yaml` `check`                  | A quiet night skips every job                                                                       |
 | One release at a time             | workflow `concurrency` (`release`)      | Nightly and dispatched runs share one group, so they never race onto the same tag                   |
-| Registry in sync                  | `pnpm release:sync`, the first gate     | A public package npm lacks at its version stops the release before anything is bumped or tagged     |
+| Registry in sync                  | `pnpm release:sync`, after the build    | A public package npm lacks at its version stops the release before anything is bumped or tagged     |
 | Gates before the version          | `pnpm release:gate`                     | A failed gate bumps, tags and publishes nothing                                                     |
 | Only a version bump reaches main  | `Release.yaml` `push`                   | The bundle must be a fast-forward that changes only versions and changelogs                         |
 | npm success before the public tag | `FinishRelease.yaml` `draft`, `publish` | The draft exists only after `packages`, and the release goes public only after its packages publish |

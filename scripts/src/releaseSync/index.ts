@@ -4,10 +4,10 @@ import { runCommand } from "#src/services/timing/runCommand";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { defineCommand } from "citty";
 
-// `pnpm release:sync` — the first gate of a release: the registry holds the version of every public package. It reads
-// The registry and nothing else, so it runs before any version is made, tagged or published, and a name npm has never
-// Seen stops the release there rather than halfway through the publish (the `file-organization` skill,
-// `references/npm-lifecycle.md`)
+// `pnpm release:sync` — the gate of a release that follows the build: the registry holds the version of every public
+// Package. It reads the registry and nothing else, but imports the built `@esposter/shared`, so it runs once the
+// Packages are built and before any version is made, tagged or published, and a name npm has never seen stops the
+// Release there rather than halfway through the publish (the `file-organization` skill, `references/npm-lifecycle.md`)
 await runCommand(
   defineCommand({
     meta: {

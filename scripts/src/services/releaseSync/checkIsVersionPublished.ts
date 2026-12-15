@@ -6,7 +6,7 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Before the publish, which is how a version that has landed reads as absent for a while
 export const checkIsVersionPublished = async (packageName: string, version: string): Promise<boolean> => {
   const response = await fetchResponse(
-    `${NPM_REGISTRY_URL}/${packageName.replace("/", "%2F")}/${version}?t=${Date.now()}`,
+    `${NPM_REGISTRY_URL}/${packageName.replaceAll("/", "%2F")}/${version}?t=${Date.now()}`,
   );
   if (response.status === 404) return false;
   else if (response.ok) return true;
