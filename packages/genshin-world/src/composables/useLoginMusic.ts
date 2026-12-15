@@ -4,6 +4,7 @@ import type { MaybeRefOrGetter } from "vue";
 
 import { VolumeSetting } from "#src/models/menu/VolumeSetting";
 import {
+  LOGIN_DOOR_CONTACT_BANDS,
   LOGIN_DOOR_FORMING_BANDS,
   LOGIN_DOOR_SOUND_DELAY_MS,
   LOGIN_EFFECTS_COMPRESSOR_OPTIONS,
@@ -52,35 +53,53 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
     musicBus.connect(context.destination);
     const doorSound = createSoundEffectBuffer(context, sounds.door);
     const formingNoise = createNoiseBuffer(context, LOGIN_DOOR_FORMING_BANDS);
+    const contact = createNoiseBuffer(context, LOGIN_DOOR_CONTACT_BANDS);
     const effectsBus = new DynamicsCompressorNode(context, LOGIN_EFFECTS_COMPRESSOR_OPTIONS);
     effectsBus.connect(new DynamicsCompressorNode(context, LOGIN_MASTER_LIMITER_OPTIONS)).connect(context.destination);
     const sfxBus = new GainNode(context, { gain: getStoredChannelGain(VolumeSetting.Sfx) });
     sfxBus.connect(effectsBus);
-    playDoorForming = (leftMs) => {
-      const source = scheduleLoginDoorForming(context, sfxBus, formingNoise, leftMs);
+    let pendingRise: number | undefined;
+    const startFormation = (leftMs: number) => {
+      const source = scheduleLoginDoorForming(context, sfxBus, formingNoise, contact, leftMs);
       formingEnded = getSourceEnded(source);
     };
+    // The scene keeps moving while autoplay holds the audio clock. Catch up only during the lead.
+    playDoorForming = (leftMs) => {
+      if (context.state === "running") startFormation(leftMs);
+      else pendingRise = performance.now() + leftMs;
+    };
+    context.onstatechange = () => {
+      if (context.state !== "running" || pendingRise === undefined) return;
+      const leftMs = pendingRise - performance.now();
+      pendingRise = undefined;
+      if (leftMs > 0) startFormation(leftMs);
+    };
     playDoorSound = () => {
+      pendingRise = undefined;
       const source = new AudioBufferSourceNode(context, { buffer: doorSound });
       source.connect(sfxBus);
       source.start(context.currentTime + LOGIN_DOOR_SOUND_DELAY_MS / 1000);
       doorEnded = getSourceEnded(source);
     };
-    if (context.state === "suspended")
-      for (const type of ["pointerdown", "keydown"] as const)
-        useEventListener(
-          window,
-          type,
-          getSynchronizedFunction(() => context.resume()),
-          { once: true },
-        );
+    const resume = getSynchronizedFunction(() => context.resume());
+    useEventListener(window, ["pointerdown", "keydown"], async () => {
+      if (context.state === "suspended") await resume();
+    });
     close = async () => {
       isClosed = true;
       player.current?.stop();
-      // The door's layer and sound outlast the hand-off to the loading screen, so the context closes once they have
-      // Ended
-      await Promise.all([formingEnded, doorEnded]);
-      await context.close();
+      // Let audible tails finish across the hand-off. A suspended clock cannot deliver an ended event.
+      context.onstatechange = null;
+      if (context.state === "running" && (formingEnded || doorEnded)) {
+        const suspended = new Promise<void>((resolve) => {
+          context.onstatechange = () => {
+            if (context.state !== "running") resolve();
+          };
+        });
+        await Promise.race([Promise.all([formingEnded, doorEnded]), suspended]);
+        context.onstatechange = null;
+      }
+      if (context.state !== "closed") await context.close();
     };
     const recordingBufferMap = await loadMusicRecordings(context, music, gameDataBaseUrl, (error) => {
       console.error(error);

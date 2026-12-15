@@ -1,7 +1,47 @@
+import LoginMusic from "#src/components/Login/Music/Index.vue";
+import { LOGIN_DOOR_FORMING_LEAD_MS } from "#src/services/login/constants";
 import { renderMusicSegment } from "genshin-engine";
-import { describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { render } from "vitest-browser-vue";
+import { userEvent } from "vitest/browser";
 
 describe("Login music", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  test.each([true, false])("an expired formation stays silent and releases its context, unlock %s", async (unlock) => {
+    expect.hasAssertions();
+
+    const context = new AudioContext();
+    await context.suspend();
+    vi.stubGlobal("AudioContext", new Proxy(AudioContext, { construct: () => context }));
+    const start = vi.spyOn(AudioBufferSourceNode.prototype, "start");
+    const screen = await render(LoginMusic, {
+      props: {
+        gameDataBaseUrl: "",
+        isDoorOpened: false,
+        music: { isLooping: false, order: [], segments: [] },
+        sounds: { door: { frameSeconds: 0.025, leftLevels: [], rightLevels: [], sharedLevels: [] } },
+      },
+    });
+    await screen.rerender({ doorFormingLeftMs: unlock ? 0 : LOGIN_DOOR_FORMING_LEAD_MS });
+    if (unlock) {
+      const changed = new Promise<void>((resolve) => {
+        context.addEventListener("statechange", () => resolve(), { once: true });
+      });
+      await userEvent.keyboard("{Enter}");
+      await changed;
+
+      expect(context.state).toBe("running");
+    }
+    await screen.unmount();
+
+    expect(start).not.toHaveBeenCalled();
+    await expect.poll(() => context.state).toBe("closed");
+  });
+
   test("an instant attack starts at full level anywhere on the audio clock", async () => {
     expect.hasAssertions();
 

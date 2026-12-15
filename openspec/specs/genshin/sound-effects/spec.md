@@ -109,6 +109,13 @@ The login's low layer SHALL start as the door begins to form, a fixed lead befor
 - **WHEN** the door begins to form
 - **THEN** the low layer fades in at the elapsed loop position and skips impacts already past. The remaining impacts, hold and release keep their times relative to the rise
 
+#### Scenario: Autoplay holds the audio clock
+
+- **GIVEN** the door starts to form while audio is suspended
+- **WHEN** playback unlocks
+- **THEN** the layer joins at the remaining lead or skips an expired rise
+- **AND** leaving the screen during suspension closes the context without waiting for silent sources
+
 #### Scenario: The layer waits with the forming on the download
 
 - **GIVEN** the door's forming is held by the download

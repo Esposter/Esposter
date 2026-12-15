@@ -20,6 +20,7 @@ export const scheduleLoginDoorForming = (
   context: BaseAudioContext,
   sfxBus: AudioNode,
   formingNoise: AudioBuffer | undefined,
+  contact: AudioBuffer | undefined,
   leftMs: number,
 ): AudioBufferSourceNode => {
   const source = new AudioBufferSourceNode(context, { buffer: formingNoise ?? null, loop: true });
@@ -36,6 +37,20 @@ export const scheduleLoginDoorForming = (
   // A short knock before the lift, one as it starts and one as the pieces settle. A late start skips
   // Missed accents. The bed carries the tail through the hand-off to the loading screen.
   const rise = now + leftMs / 1000;
+  // Reuse the air loop at different offsets for the swell and each short contact above a knock.
+  if (contact) {
+    const air = new AudioBufferSourceNode(context, { buffer: contact, loop: true });
+    const lift = new GainNode(context, { gain: 0 });
+    air.connect(lift).connect(envelope);
+    const crest = rise + IMPACT_SECONDS;
+    const airPeak = IMPACT_PEAK / 6;
+    lift.gain
+      .setValueAtTime((airPeak * elapsed) / (crest - startedAt), now)
+      .linearRampToValueAtTime(airPeak, crest)
+      .exponentialRampToValueAtTime(IMPACT_PEAK / 64, end);
+    air.start(now, elapsed + IMPACT_SECONDS);
+    air.stop(end);
+  }
   for (const at of [rise - 0.5, rise, rise + 0.4]) {
     if (at < now) continue;
     // A falling resonance gives each impact a distinct attack above the sustained noise.
@@ -50,6 +65,18 @@ export const scheduleLoginDoorForming = (
       .linearRampToValueAtTime(0, at + IMPACT_SECONDS);
     knock.start(at);
     knock.stop(at + IMPACT_SECONDS);
+    if (contact) {
+      const grit = new AudioBufferSourceNode(context, { buffer: contact, loop: true });
+      const burst = new GainNode(context, { gain: 0 });
+      grit.connect(burst).connect(sfxBus);
+      burst.gain
+        .setValueAtTime(0, at)
+        .linearRampToValueAtTime(IMPACT_PEAK / 4, at + FADE_SECONDS / 4)
+        .exponentialRampToValueAtTime(IMPACT_PEAK / 400, at + IMPACT_SECONDS / 2)
+        .linearRampToValueAtTime(0, at + IMPACT_SECONDS);
+      grit.start(at, at - startedAt);
+      grit.stop(at + IMPACT_SECONDS);
+    }
   }
   envelope.gain
     .setValueAtTime(0, now)

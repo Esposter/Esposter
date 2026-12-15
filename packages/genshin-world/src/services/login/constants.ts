@@ -2,6 +2,7 @@ import type { SurfaceDetail } from "genshin-engine";
 import type { Object3D } from "three";
 
 import { LoginStatusStep } from "#src/models/login/LoginStatusStep";
+import { MUSIC_NOISE_BAND_CENTRES } from "genshin-engine";
 import { TravelerGender } from "genshin-text";
 
 // The server the English recording's account is on (`yt-rBnfA4pXw6U`, 1080 high): the game names its servers from the
@@ -53,6 +54,11 @@ export const LOGIN_DOOR_SOUND_DELAY_MS = 320;
 export const LOGIN_DOOR_FORMING_LEVEL_DECIBELS = -28.5;
 export const LOGIN_DOOR_FORMING_BANDS = [0, -12, -24].map(
   (gain) => 10 ** ((LOGIN_DOOR_FORMING_LEVEL_DECIBELS + gain) / 20),
+);
+// Leave the bass to the rumble and knock. The texture above it loses half its power each octave.
+const CONTACT_LOW_HZ = 250;
+export const LOGIN_DOOR_CONTACT_BANDS = MUSIC_NOISE_BAND_CENTRES.map((centre) =>
+  centre < CONTACT_LOW_HZ ? 0 : Math.sqrt(CONTACT_LOW_HZ / centre),
 );
 export const LOGIN_DOOR_FORMING_ONSET_DECIBELS = -32;
 export const LOGIN_DOOR_FORMING_ATTACK_MS = 1000;

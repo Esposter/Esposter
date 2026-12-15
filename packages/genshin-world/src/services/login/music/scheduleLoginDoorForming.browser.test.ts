@@ -1,4 +1,8 @@
-import { LOGIN_DOOR_FORMING_BANDS, LOGIN_DOOR_FORMING_LEAD_MS } from "#src/services/login/constants";
+import {
+  LOGIN_DOOR_CONTACT_BANDS,
+  LOGIN_DOOR_FORMING_BANDS,
+  LOGIN_DOOR_FORMING_LEAD_MS,
+} from "#src/services/login/constants";
 import { scheduleLoginDoorForming } from "#src/services/login/music/scheduleLoginDoorForming";
 import { takeOne } from "@esposter/shared";
 import { createNoiseBuffer } from "genshin-engine";
@@ -7,7 +11,8 @@ import { describe, expect, test } from "vitest";
 const render = async (sampleRate: number, leftMs: number) => {
   const context = new OfflineAudioContext(1, 3 * sampleRate, sampleRate);
   const noise = createNoiseBuffer(context, LOGIN_DOOR_FORMING_BANDS);
-  scheduleLoginDoorForming(context, context.destination, noise, leftMs);
+  const contact = createNoiseBuffer(context, LOGIN_DOOR_CONTACT_BANDS);
+  scheduleLoginDoorForming(context, context.destination, noise, contact, leftMs);
   return (await context.startRendering()).getChannelData(0);
 };
 const getLevel = (samples: Float32Array) =>
