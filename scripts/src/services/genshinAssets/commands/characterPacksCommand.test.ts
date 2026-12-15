@@ -3,6 +3,7 @@ import type { CharacterPackIndex } from "genshin-world";
 
 import { publishGameDataStep } from "#src/services/gameData/publishGameDataStep";
 import { buildCharacterPackIndex } from "#src/services/genshinAssets/characterPacks/buildCharacterPackIndex";
+import { pruneCharacterPacks } from "#src/services/genshinAssets/characterPacks/pruneCharacterPacks";
 import { publishCharacterPacks } from "#src/services/genshinAssets/characterPacks/publishCharacterPacks";
 import { characterPacksCommand } from "#src/services/genshinAssets/commands/characterPacksCommand";
 import { defineCommand, runCommand } from "citty";
@@ -35,6 +36,11 @@ vi.mock(import("#src/services/genshinAssets/characterPacks/publishCharacterPacks
     Promise.resolve(),
   ),
 }));
+vi.mock(import("#src/services/genshinAssets/characterPacks/pruneCharacterPacks"), () => ({
+  pruneCharacterPacks: vi.fn<(files: CharacterPackFile[], createBucketClientMap: unknown) => Promise<void>>(() =>
+    Promise.resolve(),
+  ),
+}));
 vi.mock(import("#src/services/genshinAssets/characterPacks/readCharacterPackFiles"), () => ({
   readCharacterPackFiles: vi.fn<(directory: string) => Promise<CharacterPackFile[]>>(() => Promise.resolve(FILES)),
 }));
@@ -59,6 +65,7 @@ describe("characterPacksCommand", () => {
 
     expect(log).toHaveBeenCalledWith("character packs: 2 avatars, 12 bytes, 3 files");
     expect(vi.mocked(publishCharacterPacks)).not.toHaveBeenCalled();
+    expect(vi.mocked(pruneCharacterPacks)).not.toHaveBeenCalled();
     expect(vi.mocked(publishGameDataStep).mock.calls[0]?.[0]).toStrictEqual({
       isDryRun: true,
       publication: { indexes: {}, objects: { [`${GameDataset.CharacterPackIndex}/index`]: INDEX } },
@@ -77,5 +84,18 @@ describe("characterPacksCommand", () => {
       vi.mocked(publishGameDataStep).mock.invocationCallOrder[0] ?? 0,
     );
     expect(vi.mocked(buildCharacterPackIndex)).toHaveBeenCalledWith(FILES);
+  });
+
+  // The dropped files are deleted only after the index that stops naming them is published
+  test("a publish deletes the dropped files after it publishes the index", async () => {
+    expect.hasAssertions();
+
+    vi.spyOn(console, "log").mockReturnValue(undefined);
+    await runCharacterPacks([]);
+
+    expect(vi.mocked(pruneCharacterPacks).mock.invocationCallOrder[0]).toBeGreaterThan(
+      vi.mocked(publishGameDataStep).mock.invocationCallOrder[0] ?? Infinity,
+    );
+    expect(vi.mocked(pruneCharacterPacks).mock.calls[0]?.[0]).toStrictEqual(FILES);
   });
 });

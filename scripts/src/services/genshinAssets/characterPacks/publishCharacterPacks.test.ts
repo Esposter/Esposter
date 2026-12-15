@@ -28,7 +28,8 @@ describe(publishCharacterPacks, () => {
     rmSync(directory, { force: true, recursive: true });
   });
 
-  test("uploads every file and deletes the key a pack no longer holds in each environment, leaving other folders", async () => {
+  // The upload leaves a dropped key in place: the index still names it until the publish that drops it has committed
+  test("uploads every file to each environment and leaves the keys it does not upload in place", async () => {
     expect.hasAssertions();
 
     const bucketClientMap = createMemoryR2BucketClientMap();
@@ -45,6 +46,6 @@ describe(publishCharacterPacks, () => {
       Object.values(CloudflareEnvironment).map((environment) =>
         [...bucketClientMap[environment].store.keys()].toSorted(),
       ),
-    ).toStrictEqual([[heldKey, otherKey].toSorted(), [heldKey, otherKey].toSorted()]);
+    ).toStrictEqual([[droppedKey, heldKey, otherKey].toSorted(), [droppedKey, heldKey, otherKey].toSorted()]);
   });
 });

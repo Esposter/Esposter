@@ -25,7 +25,7 @@ flowchart LR
   INDEX --> LOCK
 ```
 
-Both accounts upload in parallel, and each file replaces the account's copy under the same name; once an account holds every file, a key under `characterPacks/` that the packs no longer hold is deleted from it. Before any upload, the index is built from the same listing, and a folder whose files disagree with its manifest stops the publish there. Once both accounts hold every file, the index is published to both through the game data publish step, which commits the lock, so no account lists a file it does not hold.
+Both accounts upload in parallel, and each file replaces the account's copy under the same name. Before any upload, the index is built from the same listing, and a folder whose files disagree with its manifest stops the publish there. Once both accounts hold every file, the index is published to both through the game data publish step, which commits the lock, so no account lists a file it does not hold. Only after that commit is a key under `characterPacks/` that the packs no longer hold deleted from each account, so a dropped file is removed once the index has stopped naming it, and a failed publish leaves the dropped copy for the next run to remove.
 
 ## The world reads the packs
 
@@ -57,6 +57,7 @@ The elemental loading screen is the scene's own load after the door, and the gam
 | `scripts/src/services/genshinAssets/commands/characterPacksCommand.ts`         | The `character-packs` command: the dry run, the counts and the publish                     |
 | `scripts/src/services/genshinAssets/characterPacks/readCharacterPackFiles.ts`  | Every file of every avatar folder, named by its object key                                 |
 | `scripts/src/services/genshinAssets/characterPacks/publishCharacterPacks.ts`   | Uploads every file to both accounts under its name                                         |
+| `scripts/src/services/genshinAssets/characterPacks/pruneCharacterPacks.ts`     | Deletes the keys the packs no longer hold, after the index that stops naming them commits  |
 | `scripts/src/services/genshinAssets/characterPacks/constants.ts`               | The packs' default folder and the key prefix they publish under                            |
 | `scripts/src/services/genshinAssets/characterPacks/buildCharacterPackIndex.ts` | The index of every avatar, built from the same listing the upload publishes                |
 | `scripts/src/services/genshinAssets/characterPacks/toCharacterPackAvatar.ts`   | One avatar's entry, refused unless its files match its manifest's bytes and sha256         |

@@ -4,6 +4,7 @@ import { createGameDataBucketClientMap } from "#src/services/gameData/createGame
 import { publishGameDataStep } from "#src/services/gameData/publishGameDataStep";
 import { buildCharacterPackIndex } from "#src/services/genshinAssets/characterPacks/buildCharacterPackIndex";
 import { CHARACTER_PACKS_DIRECTORY } from "#src/services/genshinAssets/characterPacks/constants";
+import { pruneCharacterPacks } from "#src/services/genshinAssets/characterPacks/pruneCharacterPacks";
 import { publishCharacterPacks } from "#src/services/genshinAssets/characterPacks/publishCharacterPacks";
 import { readCharacterPackFiles } from "#src/services/genshinAssets/characterPacks/readCharacterPackFiles";
 import { dryRunArgs } from "#src/services/shared/dryRunArgs";
@@ -35,7 +36,8 @@ export const characterPacksCommand: SubCommandsDef[string] = defineCommand({
     const bytes = indexFiles.reduce((total, { bytes: fileBytes }) => total + fileBytes, 0);
     const isDryRun = args["dry-run"];
     console.log(`character packs: ${index.avatars.length} avatars, ${bytes} bytes, ${indexFiles.length} files`);
-    // The files upload before the index names them, so no bucket lists a file it does not hold
+    // The files upload before the index names them, and the dropped files are deleted only after the index stops naming
+    // Them, so no bucket lists a file it does not hold
     if (!isDryRun) await publishCharacterPacks(files, createGameDataBucketClientMap);
     console.log(
       await publishGameDataStep({
@@ -44,5 +46,6 @@ export const characterPacksCommand: SubCommandsDef[string] = defineCommand({
         scopes: [GameDataset.CharacterPackIndex],
       }),
     );
+    if (!isDryRun) await pruneCharacterPacks(files, createGameDataBucketClientMap);
   },
 });
