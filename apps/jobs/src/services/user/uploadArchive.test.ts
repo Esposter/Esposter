@@ -36,9 +36,9 @@ describe(uploadArchive, () => {
   test("leaves no object when the archive fails after a part is sent", async () => {
     expect.hasAssertions();
 
-    await expect(uploadArchive(getBucket(), "a", failingArchive())).rejects.toThrowErrorMatchingInlineSnapshot(
+    await expect(uploadArchive(getBucket(), "b", failingArchive())).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Create, name: archive,  ]`,
     );
-    await expect(getBucket().get("a")).resolves.toBeNull();
+    await expect(getBucket().get("b")).resolves.toBeNull();
   });
 });
