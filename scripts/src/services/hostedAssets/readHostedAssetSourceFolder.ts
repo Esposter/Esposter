@@ -2,13 +2,12 @@ import type { HostedAssetSourceFile } from "#src/models/hostedAssets/HostedAsset
 
 import { assertHostedAssetSource } from "#src/services/hostedAssets/assertHostedAssetSource";
 import { MAX_CONCURRENT_OBJECT_BODIES } from "#src/services/hostedAssets/constants";
+import { toKey } from "#src/services/hostedAssets/toKey";
 import { InvalidOperationError, Operation, settleAll } from "@esposter/shared";
 import { getContentAddress } from "@esposter/shared-node/cache";
 import { readdir, readFile, stat } from "node:fs/promises";
-import { extname, join, relative, sep } from "node:path";
+import { extname, join } from "node:path";
 
-// A file's key under its folder, with `/` between segments whatever the platform's separator
-const toKey = (directory: string, path: string): string => relative(directory, path).split(sep).join("/");
 // Every file under a product's source folder, in path order.
 // A file of an unhosted extension is kept out before it is read.
 // It is code or an authoring source the product never publishes.
