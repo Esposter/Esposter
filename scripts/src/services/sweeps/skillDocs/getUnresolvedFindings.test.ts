@@ -52,8 +52,8 @@ describe(getUnresolvedFindings, () => {
   test("still reports a line naming its own skill", () => {
     expect.hasAssertions();
 
-    expect(getUnresolvedFindings([{ path, text: "the `a` skill's `references/a.md`" }], new Set([path]))).toHaveLength(
-      1,
+    expect(getUnresolvedFindings([{ path, text: "the `a` skill's `references/a.md`" }], new Set([path]))).toStrictEqual(
+      [{ detail: "-> a.md", path, type: SkillDocsFindingType.Unresolved }],
     );
   });
 });
