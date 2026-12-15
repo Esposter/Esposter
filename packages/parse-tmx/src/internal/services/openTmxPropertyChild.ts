@@ -2,7 +2,7 @@ import type { TMXAttributes } from "#src/internal/models/tmx/TMXAttributes";
 import type { TMXFrame } from "#src/internal/models/tmx/TMXFrame";
 import type { TMXPropertyParsed } from "#src/models/tmx/parsed/TMXPropertyParsed";
 
-import { AttributeKind } from "#src/internal/models/AttributeKind";
+import { AttributeKind } from "#src/internal/models/tmx/AttributeKind";
 import { TMXTagName } from "#src/internal/models/tmx/TMXTagName";
 import { parsePropertyType } from "#src/internal/services/parsePropertyType";
 import { readTmxAttributes } from "#src/internal/services/readTmxAttributes";

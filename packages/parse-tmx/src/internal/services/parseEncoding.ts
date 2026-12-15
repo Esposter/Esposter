@@ -1,4 +1,4 @@
-import { Encoding } from "#src/internal/models/Encoding";
+import { Encoding } from "#src/internal/models/tmx/Encoding";
 import { parseEnumAttribute } from "#src/internal/services/parseEnumAttribute";
 
 export const parseEncoding = (value: string | undefined): Encoding | undefined =>

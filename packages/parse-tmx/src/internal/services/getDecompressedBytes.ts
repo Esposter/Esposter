@@ -1,4 +1,4 @@
-import { Compression } from "#src/internal/models/Compression";
+import { Compression } from "#src/internal/models/tmx/Compression";
 
 // `Uint8Array<ArrayBuffer>` rather than a bare `Uint8Array`: `BlobPart` accepts a view over a real
 // `ArrayBuffer`, not one over the `ArrayBufferLike` a bare `Uint8Array` widens to, so `new Blob([bytes])`

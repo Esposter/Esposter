@@ -3,7 +3,7 @@ import type { TMXFrame } from "#src/internal/models/tmx/TMXFrame";
 import type { TMXGroupLayerParsed } from "#src/models/tmx/parsed/TMXGroupLayerParsed";
 import type { TMXLayerParsed } from "#src/models/tmx/parsed/TMXLayerParsed";
 
-import { AttributeKind } from "#src/internal/models/AttributeKind";
+import { AttributeKind } from "#src/internal/models/tmx/AttributeKind";
 import { TMXTagName } from "#src/internal/models/tmx/TMXTagName";
 import { readTmxAttributes } from "#src/internal/services/readTmxAttributes";
 

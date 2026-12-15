@@ -1,7 +1,7 @@
 import type { TMXAttributes } from "#src/internal/models/tmx/TMXAttributes";
 import type { TMXEmbeddedTilesetParsed } from "#src/models/tmx/parsed/TMXEmbeddedTilesetParsed";
 
-import { AttributeKind } from "#src/internal/models/AttributeKind";
+import { AttributeKind } from "#src/internal/models/tmx/AttributeKind";
 import { readTmxAttributes } from "#src/internal/services/readTmxAttributes";
 
 const embeddedTilesetAttributeKindMap = {

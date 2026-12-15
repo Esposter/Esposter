@@ -1,6 +1,6 @@
 import type { TMXFlipsParsed } from "#src/models/tmx/parsed/TMXFlipsParsed";
 
-import { Flipped } from "#src/internal/models/Flipped";
+import { Flipped } from "#src/internal/models/tmx/Flipped";
 
 export const parseFlips = (gid: number): TMXFlipsParsed => ({
   Diagonal: Boolean(gid & Flipped.Diagonally),

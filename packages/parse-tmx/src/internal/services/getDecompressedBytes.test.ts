@@ -1,4 +1,4 @@
-import { Compression } from "#src/internal/models/Compression";
+import { Compression } from "#src/internal/models/tmx/Compression";
 import { getDecompressedBytes } from "#src/internal/services/getDecompressedBytes";
 import { deflateSync, gzipSync } from "node:zlib";
 import { describe, expect, test } from "vitest";

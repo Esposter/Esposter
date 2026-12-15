@@ -1,7 +1,7 @@
 import type { TMXAttributes } from "#src/internal/models/tmx/TMXAttributes";
 import type { TMXFrame } from "#src/internal/models/tmx/TMXFrame";
 
-import { AttributeKind } from "#src/internal/models/AttributeKind";
+import { AttributeKind } from "#src/internal/models/tmx/AttributeKind";
 import { TMXTagName } from "#src/internal/models/tmx/TMXTagName";
 import { createTmxImage } from "#src/internal/services/createTmxImage";
 import { readTmxAttributes } from "#src/internal/services/readTmxAttributes";

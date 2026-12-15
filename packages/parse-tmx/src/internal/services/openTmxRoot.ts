@@ -2,7 +2,7 @@ import type { TMXAttributes } from "#src/internal/models/tmx/TMXAttributes";
 import type { TMXFrame } from "#src/internal/models/tmx/TMXFrame";
 import type { TMXReadContext } from "#src/internal/models/tmx/TMXReadContext";
 
-import { AttributeKind } from "#src/internal/models/AttributeKind";
+import { AttributeKind } from "#src/internal/models/tmx/AttributeKind";
 import { TMXTagName } from "#src/internal/models/tmx/TMXTagName";
 import { createEmbeddedTileset } from "#src/internal/services/createEmbeddedTileset";
 import { parseTmxTagName } from "#src/internal/services/parseTmxTagName";

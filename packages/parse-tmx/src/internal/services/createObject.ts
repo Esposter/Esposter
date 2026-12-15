@@ -1,7 +1,7 @@
 import type { TMXAttributes } from "#src/internal/models/tmx/TMXAttributes";
 import type { TMXObjectParsed } from "#src/models/tmx/parsed/TMXObjectParsed";
 
-import { AttributeKind } from "#src/internal/models/AttributeKind";
+import { AttributeKind } from "#src/internal/models/tmx/AttributeKind";
 import { parseFlips } from "#src/internal/services/parseFlips";
 import { parseTileId } from "#src/internal/services/parseTileId";
 import { readTmxAttributes } from "#src/internal/services/readTmxAttributes";

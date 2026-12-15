@@ -1,6 +1,6 @@
 import type { TMXAttributes } from "#src/internal/models/tmx/TMXAttributes";
 
-import { AttributeKind } from "#src/internal/models/AttributeKind";
+import { AttributeKind } from "#src/internal/models/tmx/AttributeKind";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
 type TMXAttributeValue<Kind extends AttributeKind> = Kind extends TMXNumberKind ? number : string;

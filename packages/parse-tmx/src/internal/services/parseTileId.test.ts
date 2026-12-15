@@ -1,4 +1,4 @@
-import { Flipped } from "#src/internal/models/Flipped";
+import { Flipped } from "#src/internal/models/tmx/Flipped";
 import { parseTileId } from "#src/internal/services/parseTileId";
 import { describe, expect, test } from "vitest";
 

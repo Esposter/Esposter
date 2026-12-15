@@ -1,7 +1,7 @@
 import type { TMXDataSource } from "#src/internal/models/tmx/TMXDataSource";
 
-import { Compression } from "#src/internal/models/Compression";
-import { Encoding } from "#src/internal/models/Encoding";
+import { Compression } from "#src/internal/models/tmx/Compression";
+import { Encoding } from "#src/internal/models/tmx/Encoding";
 import { decodeCsv } from "#src/internal/services/decodeCsv";
 import { getDecompressedBytes } from "#src/internal/services/getDecompressedBytes";
 import { unpackTileBytes } from "#src/internal/services/unpackTileBytes";

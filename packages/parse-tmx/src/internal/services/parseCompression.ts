@@ -1,4 +1,4 @@
-import { Compression } from "#src/internal/models/Compression";
+import { Compression } from "#src/internal/models/tmx/Compression";
 import { parseEnumAttribute } from "#src/internal/services/parseEnumAttribute";
 
 // Zstandard is the one Tiled compression the enum leaves out, since no browser ships a decompressor for it
