@@ -4,29 +4,33 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-const sourceWithBurstRadiusWrites = (first: string, second: string) => [
-  {
-    path: "bloom.go",
-    source: [
-      "package bloom",
-      "",
-      "type char struct {",
-      "\t*tmpl.Character",
-      "\tburstRadius float64",
-      "}",
-      "",
-      "func (c *char) Skill() {",
-      `\tc.burstRadius = ${first}`,
-      "}",
-      "",
-      "func (c *char) Burst() {",
-      `\tc.burstRadius = ${second}`,
-      "}",
-    ].join("\n"),
-  },
-];
-
 describe(evaluateGoConstants, () => {
+  const BLOOM_FILE = "bloom.go";
+  const BLOOM_PACKAGE_CLAUSE = "package bloom";
+  const ATTACK_FILE = "attack.go";
+  const NINGGUANG_PACKAGE_CLAUSE = "package ningguang";
+  const sourceWithBurstRadiusWrites = (first: string, second: string) => [
+    {
+      path: BLOOM_FILE,
+      source: [
+        BLOOM_PACKAGE_CLAUSE,
+        "",
+        "type char struct {",
+        "\t*tmpl.Character",
+        "\tburstRadius float64",
+        "}",
+        "",
+        "func (c *char) Skill() {",
+        `\tc.burstRadius = ${first}`,
+        "}",
+        "",
+        "func (c *char) Burst() {",
+        `\tc.burstRadius = ${second}`,
+        "}",
+      ].join("\n"),
+    },
+  ];
+
   test("gives a char field its one literal write, and none for a field the package's struct does not declare, a field written twice or one scaled by op=", () => {
     expect.hasAssertions();
 
@@ -109,9 +113,9 @@ describe(evaluateGoConstants, () => {
 
     const sources = [
       {
-        path: "bloom.go",
+        path: BLOOM_FILE,
         source: [
-          "package bloom",
+          BLOOM_PACKAGE_CLAUSE,
           "",
           "type char struct {",
           "\t*tmpl.Character",
@@ -151,16 +155,15 @@ describe(evaluateGoConstants, () => {
   test("reads Xiangling's attack.go as gcsim writes it, the frames her init sets one strike at a time", () => {
     expect.hasAssertions();
 
-    const name = "attack.go";
-    const source = readFileSync(join(GCSIM_FIXTURE_DIRECTORY, name), "utf8");
+    const source = readFileSync(join(GCSIM_FIXTURE_DIRECTORY, ATTACK_FILE), "utf8");
 
-    expect(evaluateGoConstants([{ path: name, source }])).toStrictEqual(
+    expect(evaluateGoConstants([{ path: ATTACK_FILE, source }])).toStrictEqual(
       new Map([
         [
           "attackFrames",
           {
             elementLines: { 0: 35, 1: 37, 2: 39, 3: 42, 4: 45 },
-            file: name,
+            file: ATTACK_FILE,
             line: 33,
             value: [
               { animationFrames: 20, hitmarkFrames: 12 },
@@ -175,7 +178,7 @@ describe(evaluateGoConstants, () => {
           "attackHitboxes",
           {
             elementLines: {},
-            file: name,
+            file: ATTACK_FILE,
             line: 18,
             value: [
               [[1.2, 3]],
@@ -196,13 +199,18 @@ describe(evaluateGoConstants, () => {
         ],
         [
           "attackHitlagHaltFrame",
-          { elementLines: {}, file: name, line: 17, value: [[0.03], [0.03], [0.03, 0], [0, 0, 0, 0.03], [0.09]] },
+          {
+            elementLines: {},
+            file: ATTACK_FILE,
+            line: 17,
+            value: [[0.03], [0.03], [0.03, 0], [0, 0, 0, 0.03], [0.09]],
+          },
         ],
         [
           "attackHitmarks",
-          { elementLines: {}, file: name, line: 16, value: [[12], [8], [11, 18], [5, 15, 24, 29], [21]] },
+          { elementLines: {}, file: ATTACK_FILE, line: 16, value: [[12], [8], [11, 18], [5, 15, 24, 29], [21]] },
         ],
-        ["normalHitNum", { elementLines: {}, file: name, line: 28, value: 5 }],
+        ["normalHitNum", { elementLines: {}, file: ATTACK_FILE, line: 28, value: 5 }],
       ]),
     );
   });
@@ -211,7 +219,7 @@ describe(evaluateGoConstants, () => {
     expect.hasAssertions();
 
     const source = [
-      "package ningguang",
+      NINGGUANG_PACKAGE_CLAUSE,
       "",
       "const (",
       "\tattackTypeLeft attackType = iota",
@@ -228,7 +236,7 @@ describe(evaluateGoConstants, () => {
       "",
     ].join("\n");
 
-    expect(evaluateGoConstants([{ path: "attack.go", source }]).get("attackFrames")?.value).toHaveProperty("1", {
+    expect(evaluateGoConstants([{ path: ATTACK_FILE, source }]).get("attackFrames")?.value).toHaveProperty("1", {
       animationFrames: 9,
     });
   });
@@ -237,7 +245,7 @@ describe(evaluateGoConstants, () => {
     expect.hasAssertions();
 
     const source = [
-      "package ningguang",
+      NINGGUANG_PACKAGE_CLAUSE,
       "",
       "var frames [][]int",
       "",
@@ -248,6 +256,6 @@ describe(evaluateGoConstants, () => {
       "",
     ].join("\n");
 
-    expect(evaluateGoConstants([{ path: "attack.go", source }]).get("frames")?.value).toStrictEqual([]);
+    expect(evaluateGoConstants([{ path: ATTACK_FILE, source }]).get("frames")?.value).toStrictEqual([]);
   });
 });
