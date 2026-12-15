@@ -1,20 +1,18 @@
 // @vitest-environment happy-dom
-import type { PDFDocumentProxy } from "pdfjs-dist";
 import type { PdfComment, PdfOutline } from "vue-pdfjs-headless";
 
 import { mountInHost } from "#shared/test/mountInHost.test";
 import { createPdfAnnotationsState } from "#src/components/Pdf/Viewer/createPdfAnnotationsState.test";
+import { createPdfDocument } from "#src/components/Pdf/Viewer/createPdfDocument.test";
 import { createPdfViewerState } from "#src/components/Pdf/Viewer/createPdfViewerState.test";
+import { setupIntersectionObserver } from "#src/components/Pdf/Viewer/setupIntersectionObserver.test";
 import PdfViewerSidebar from "#src/components/Pdf/Viewer/Sidebar.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { PdfSidebarTab } from "#src/models/pdf/PdfSidebarTab";
 import { UiStyles } from "#src/models/ui/UiStyle";
 import { flushPromises } from "@vue/test-utils";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
-// No card comes into view of the rail here, so no page is drawn and the document needs no page of its own
-const createDocument = (numPages: number) =>
-  ({ getPage: vi.fn<PDFDocumentProxy["getPage"]>(), numPages }) as unknown as PDFDocumentProxy;
 const mountSidebar = (
   outline: PdfOutline | undefined = [],
   comments: PdfComment[] | undefined = [],
@@ -24,7 +22,7 @@ const mountSidebar = (
     props: {
       annotations: createPdfAnnotationsState({ comments: shallowRef<PdfComment[] | undefined>(comments) }),
       onChoosePage,
-      pdfDocument: createDocument(1),
+      pdfDocument: createPdfDocument(1),
       tab: PdfSidebarTab.Outline,
       viewer: createPdfViewerState({ outline: shallowRef<PdfOutline | undefined>(outline) }),
     },
@@ -38,16 +36,7 @@ const chooseTab = async (component: ReturnType<typeof mountSidebar>, title: stri
 };
 
 describe("pdfViewerSidebar", () => {
-  beforeEach(() => {
-    vi.stubGlobal(
-      "IntersectionObserver",
-      class {
-        disconnect() {}
-        observe() {}
-        unobserve() {}
-      },
-    );
-  });
+  setupIntersectionObserver();
 
   afterEach(() => {
     vi.unstubAllGlobals();

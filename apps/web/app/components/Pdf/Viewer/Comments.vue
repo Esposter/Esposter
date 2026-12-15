@@ -2,6 +2,7 @@
 import type { PdfAnnotationsState, PdfViewerState } from "vue-pdfjs-headless";
 
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
+import { PDF_COMMENTS_EMPTY_STATE } from "#src/services/pdf/constants";
 
 interface Props {
   annotations: PdfAnnotationsState;
@@ -23,12 +24,11 @@ const goToComment = (value: string) => {
   const comment = comments.value?.[Number(value)];
   if (comment) viewer.goToPage(comment.pageNumber);
 };
-const emptyState = { description: "", meaning: UiIconMeaning.Comment, title: "This PDF has no comments" };
 </script>
 
 <template>
   <UiAsyncBody
-    :empty-state
+    :empty-state="PDF_COMMENTS_EMPTY_STATE"
     error=""
     :is-empty="comments?.length === 0 ? true : undefined"
     :is-pending="comments === undefined ? true : undefined"

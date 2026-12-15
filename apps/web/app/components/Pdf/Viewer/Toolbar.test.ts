@@ -67,6 +67,14 @@ const choosesFile = (file: File) => {
 
   return accepts;
 };
+// The import a reader makes from the menu: the picker takes the file, then the menu's item imports it
+const importFile = async (component: ReturnType<typeof mountToolbar>, file: File) => {
+  const accepts = choosesFile(file);
+  await getMenuItem(component, "Import annotations")?.trigger("click");
+  await flushPromises();
+
+  return accepts;
+};
 
 describe("pdfViewerToolbar", () => {
   beforeEach(() => {
@@ -177,9 +185,7 @@ describe("pdfViewerToolbar", () => {
 
       const annotations = createPdfAnnotationsState();
       const component = await openMenu(mountToolbar({ annotations }));
-      const accepts = choosesFile(new File(["a"], "a.xfdf"));
-      await getMenuItem(component, "Import annotations")?.trigger("click");
-      await flushPromises();
+      const accepts = await importFile(component, new File(["a"], "a.xfdf"));
 
       expect(accepts).toStrictEqual([expect.stringContaining(MimeType.Xfdf)]);
       expect(annotations.importXfdf).toHaveBeenCalledExactlyOnceWith("a");
@@ -190,9 +196,7 @@ describe("pdfViewerToolbar", () => {
 
       const annotations = createPdfAnnotationsState();
       const component = await openMenu(mountToolbar({ annotations }));
-      choosesFile(new File(["a"], "a.xfdf"));
-      await getMenuItem(component, "Import annotations")?.trigger("click");
-      await flushPromises();
+      await importFile(component, new File(["a"], "a.xfdf"));
       await openMenu(component);
       await getMenuItem(component, "Import annotations")?.trigger("click");
       await flushPromises();
@@ -209,9 +213,7 @@ describe("pdfViewerToolbar", () => {
       const alertStore = useAlertStore();
       const { alerts } = storeToRefs(alertStore);
       const component = await openMenu(mountToolbar({ annotations }));
-      choosesFile(new File(["a"], "a.xfdf"));
-      await getMenuItem(component, "Import annotations")?.trigger("click");
-      await flushPromises();
+      await importFile(component, new File(["a"], "a.xfdf"));
 
       expect(alerts.value.map(({ text }) => text)).toStrictEqual(["a.xfdf: a"]);
     });

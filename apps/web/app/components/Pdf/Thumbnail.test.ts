@@ -10,7 +10,7 @@ describe("pdfThumbnail", () => {
 
     const component = await mountSuspendedInHost(PdfThumbnail, { attachTo: document.body, props: { isFailed: true } });
 
-    expect(component.text()).toContain("The PDF could not be loaded.");
+    expect(component.text()).toBe("The PDF could not be loaded.");
     expect(component.find("canvas").isVisible()).toBe(false);
   });
 });

@@ -3,6 +3,7 @@ import type { PdfOutlineEntry } from "#src/services/pdf/flattenOutline";
 import type { PdfViewerState } from "vue-pdfjs-headless";
 
 import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
+import { PDF_OUTLINE_EMPTY_STATE } from "#src/services/pdf/constants";
 import { flattenOutline } from "#src/services/pdf/flattenOutline";
 
 interface Props {
@@ -34,12 +35,11 @@ const runs = computed(() => {
     })),
   }));
 });
-const emptyState = { description: "", meaning: UiIconMeaning.Bookmark, title: "This PDF has no outline" };
 </script>
 
 <template>
   <UiAsyncBody
-    :empty-state
+    :empty-state="PDF_OUTLINE_EMPTY_STATE"
     error=""
     :is-empty="outline?.length === 0 ? true : undefined"
     :is-pending="outline === undefined ? true : undefined"
