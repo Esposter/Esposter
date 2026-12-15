@@ -82,13 +82,13 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | vue-grid-layout-headless   | **/*.d.ts                     |    5571 |    5.4 |
 | hosted-assets              | **/*.d.ts                     |    4951 |    4.8 |
 | @esposter/configuration    | index.js                      |    4036 |    3.9 |
-| keyframe-store             | createKeyframeStore.js        |    3960 |    3.9 |
+| keyframe-store             | createKeyframeStore.js        |    4036 |    3.9 |
 | nuxt-security-module       | index.js                      |    3811 |    3.7 |
 | grid-engine-headless       | **/*.d.ts                     |    3743 |    3.7 |
 | trpc-msw                   | createTRPCMsw.js              |    3620 |    3.5 |
 | vue-pdfjs-headless         | index.d.ts                    |    3577 |    3.5 |
+| keyframe-store             | **/*.js                       |    3539 |    3.5 |
 | pitch-transcription        | **/*.d.ts                     |    3495 |    3.4 |
-| keyframe-store             | **/*.js                       |    3491 |    3.4 |
 | vue-editor-layout-headless | index.d.ts                    |    3477 |    3.4 |
 | trpc-msw                   | **/*.js                       |    3357 |    3.3 |
 | trpc-msw                   | **/*.d.ts                     |    3303 |    3.2 |
@@ -189,4 +189,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 184 files, 14889600 bytes, 14540.6 KiB, 14.20 MiB
+**Total:** 184 files, 14889724 bytes, 14540.7 KiB, 14.20 MiB
