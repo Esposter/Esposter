@@ -1,18 +1,18 @@
 // @vitest-environment nuxt
+import type { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import type { ResourceInResource } from "@esposter/db-schema";
 import type { VueWrapper } from "@vue/test-utils";
 import type { Mock } from "vitest";
 
-import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardEditorContent from "#src/components/Dashboard/Editor/Content.vue";
 import DashboardEditorSettings from "#src/components/Dashboard/Editor/Settings.vue";
-import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { stubElementAtPoint } from "#src/services/dashboard/grid/stubElementAtPoint.test";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
+import { loadDashboard } from "#src/services/dashboard/loadDashboard.test";
 import { TEST_TRPC_ERROR } from "#src/services/trpc/constants.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardStore } from "#src/store/dashboard/index";
@@ -43,24 +43,13 @@ describe("dashboardEditorSettings", () => {
     input: { content: Pick<Dashboard, "collision" | "compactType"> };
   }) => ResourceInResource;
   let saveResourceContent: Mock<SaveResourceContent>;
-  const loadDashboard = async (visuals: Visual[] = []) => {
-    Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
+  // The choices save through a spy, so a test reads what the save was asked to write
+  const loadSavedDashboard = async (visuals: Visual[] = []) => {
     saveResourceContent = vi.fn<SaveResourceContent>(() =>
       createResourceListItem({ contentVersion: 1, id: resourceId, resourceType: ResourceType.Dashboard }),
     );
-    trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Dashboard }),
-      favorite: null,
-      publication: null,
-    }));
-    trpcMsw.dashboard.readResourcePublication.query(() => undefined);
-    trpcMsw.dashboard.readResourceContent.query(() => new Dashboard({ visuals }));
     trpcMsw.dashboard.saveResourceContent.mutation(saveResourceContent);
-    const { readResource } = useReadOpenResource();
-    await readResource();
-    const dashboardStore = useDashboardStore();
-    const { loadContent } = dashboardStore;
-    await loadContent();
+    await loadDashboard(trpcMsw, resourceId, visuals);
   };
 
   // Stubbed once for the file: an `unstubAllGlobals` after each test would also unstub the fetch `setupMswTrpc` stubs
@@ -72,7 +61,7 @@ describe("dashboardEditorSettings", () => {
   test("choosing block overlap", async () => {
     expect.hasAssertions();
 
-    await loadDashboard([
+    await loadSavedDashboard([
       new Visual({ h: 2, type: VisualType.Card, w: 2, x: 0, y: 0 }),
       new Visual({ h: 2, type: VisualType.Card, w: 2, x: 2, y: 0 }),
     ]);
@@ -107,7 +96,7 @@ describe("dashboardEditorSettings", () => {
   test("choosing free placement", async () => {
     expect.hasAssertions();
 
-    await loadDashboard([new Visual({ h: 2, type: VisualType.Card, w: 2, x: 0, y: 2 })]);
+    await loadSavedDashboard([new Visual({ h: 2, type: VisualType.Card, w: 2, x: 0, y: 2 })]);
     const settings = await mountSuspendedInHost(DashboardEditorSettings);
     const editor = await mountSuspendedInHost(DashboardEditorContent);
     await flushPromises();
@@ -126,7 +115,7 @@ describe("dashboardEditorSettings", () => {
   test("a save the server refuses keeps the choice on the dashboard", async () => {
     expect.hasAssertions();
 
-    await loadDashboard();
+    await loadSavedDashboard();
     trpcMsw.dashboard.saveResourceContent.mutation(() => {
       throw TEST_TRPC_ERROR;
     });

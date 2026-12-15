@@ -3,13 +3,11 @@
 import type { ResourceInResource } from "@esposter/db-schema";
 import type { VueWrapper } from "@vue/test-utils";
 
-import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardEditorContent from "#src/components/Dashboard/Editor/Content.vue";
-import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import {
   DASHBOARD_EDITOR_ROW_HEIGHT,
   DASHBOARD_GRID_COMMANDS,
@@ -17,9 +15,9 @@ import {
 } from "#src/services/dashboard/constants";
 import { stubElementAtPoint } from "#src/services/dashboard/grid/stubElementAtPoint.test";
 import { stubGridWidth } from "#src/services/dashboard/grid/stubGridWidth.test";
+import { loadDashboard } from "#src/services/dashboard/loadDashboard.test";
 import { stubApexChartEngine } from "#src/services/styled/stubApexChartEngine.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { useCommandStore } from "#src/store/ui/command";
 import { ResourceType } from "@esposter/db-schema";
@@ -84,20 +82,12 @@ describe("dashboardEditorContent", () => {
 
   beforeEach(() => {
     stubApexChartEngine();
-    Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
-    trpcMsw.resource.readResource.query(() => ({ ...createResource(), favorite: null, publication: null }));
-    trpcMsw.dashboard.readResourcePublication.query(() => undefined);
     trpcMsw.dashboard.saveResourceContent.mutation(() => createResource(1));
   });
 
   // The editor draws its visuals off the loaded dashboard, and the page reads the row before any blade mounts
   const mountEditor = async (visuals: Visual[]) => {
-    trpcMsw.dashboard.readResourceContent.query(() => new Dashboard({ visuals }));
-    const { readResource } = useReadOpenResource();
-    await readResource();
-    const dashboardStore = useDashboardStore();
-    const { loadContent } = dashboardStore;
-    await loadContent();
+    await loadDashboard(trpcMsw, resourceId, visuals);
     // Attached to the body, where the confirm's dialog is drawn and where the tests read it
     const wrapper = await mountSuspendedInHost(DashboardEditorContent, { attachTo: document.body });
     await flushPromises();
