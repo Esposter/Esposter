@@ -10,7 +10,8 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Cannot start at no time
 export const toAbyssPeriod = (row: ExcelTowerScheduleRow): AbyssPeriod => {
   const firstSet = row.schedules.at(0);
-  if (firstSet === undefined || row.schedules.slice(1).some(({ floorList = [] }) => floorList.length > 0))
+  if (firstSet === undefined) throw new InvalidOperationError(Operation.Read, String(row.scheduleId), "has no sets");
+  if (row.schedules.slice(1).some(({ floorList = [] }) => floorList.length > 0))
     throw new InvalidOperationError(Operation.Read, String(row.scheduleId), "has more than one set of floors");
   if (firstSet.floorList === undefined || firstSet.openTime === undefined)
     throw new InvalidOperationError(

@@ -16,12 +16,11 @@ export const toAbyssStarCondition = (
     if (seconds === undefined)
       throw new InvalidOperationError(Operation.Read, String(levelId), "has no seconds for its time star");
     return { kind: AbyssStarConditionKind.LeftTime, threshold: seconds };
-  }
-  if (towerCondType === TOWER_COND_MONOLITH_HEALTH) {
+  } else if (towerCondType === TOWER_COND_MONOLITH_HEALTH) {
     const percent = argumentList.at(2);
     if (percent === undefined)
       throw new InvalidOperationError(Operation.Read, String(levelId), "has no percent for its monolith star");
     return { kind: AbyssStarConditionKind.MonolithHealth, threshold: percent };
-  }
-  throw new InvalidOperationError(Operation.Read, String(levelId), `has an unknown star condition ${towerCondType}`);
+  } else
+    throw new InvalidOperationError(Operation.Read, String(levelId), `has an unknown star condition ${towerCondType}`);
 };
