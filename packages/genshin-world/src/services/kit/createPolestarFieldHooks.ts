@@ -15,6 +15,7 @@ import { checkIsInKitField } from "#src/services/kit/effects/checkIsInKitField";
 import { shredPolestarEnemies } from "#src/services/kit/shredPolestarEnemies";
 import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 
+const POLESTAR_BUFF_ATTRIBUTES = [Attribute.CryoDamageBonus, Attribute.ElectroDamageBonus];
 // The Starlight Prism's hooks on its field, each closing over the count of its own field. A Cryo or Electro applied to
 // An enemy inside the field is a recorded hit. Each tick of the field's schedule, which counts whether or not the body
 // Stands inside it, the count becomes the one the buff reads and starts again, and while the body stands inside, its
@@ -51,7 +52,7 @@ export const createPolestarFieldHooks = (): Pick<KitField, "onEvent" | "onStep" 
           stacks: buffedHits,
         });
       const amount = getStellarConductElementalDamageBonus(buffedHits);
-      for (const attribute of [Attribute.CryoDamageBonus, Attribute.ElectroDamageBonus])
+      for (const attribute of POLESTAR_BUFF_ATTRIBUTES)
         buffKitMember(context.kitEffectState, context.activeCombatant.characterId, {
           amount,
           attribute,
