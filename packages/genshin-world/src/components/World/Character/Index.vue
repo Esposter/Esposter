@@ -295,8 +295,8 @@ useSceneFrame(({ delta }) => {
   const { phase } = characterController;
   clipPlayer?.update(phase, kitState, kitState.action ? kitContext.activeCombatant.kit : undefined, poseDelta);
   poser?.update({
-    delta: poseDelta,
     checkIsRotationControlled: clipPlayer?.checkIsRotationControlled,
+    delta: poseDelta,
     locomotion: stepLocomotionCache?.stepLocomotion ?? locomotion,
     phase,
   });
