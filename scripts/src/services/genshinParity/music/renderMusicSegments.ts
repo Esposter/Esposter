@@ -18,12 +18,12 @@ export const renderMusicSegments = async (
   screen: string,
   isLayered = true,
   segmentVoicesMap: ReadonlyMap<number, MusicVoice[]> = new Map(),
-): Promise<(GameMusicSegment & { ours: Float32Array })[]> => {
+): Promise<({ ours: Float32Array } & GameMusicSegment)[]> => {
   const games = await readGameMusicSegments(component);
   const { close, page } = await openParityPage({ height: UNDRAWN_PAGE_SIZE, screen, width: UNDRAWN_PAGE_SIZE });
   return withFinalizerAsync(
     async () => {
-      const renders: (GameMusicSegment & { ours: Float32Array })[] = [];
+      const renders: ({ ours: Float32Array } & GameMusicSegment)[] = [];
       for (const segment of games) {
         const { index } = segment;
         /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: the one parity page

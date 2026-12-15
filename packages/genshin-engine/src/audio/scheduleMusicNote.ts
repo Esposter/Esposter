@@ -7,7 +7,6 @@ import { scheduleMusicRecording } from "#src/audio/scheduleMusicRecording";
 // Let the recorded transient lead when both layers start at their peak. The login comparison keeps
 // The synthetic layer 11 dB down for these notes. A missing recording leaves the oscillator at full level.
 const INSTANT_ATTACK_SHARE = 10 ** (-11 / 20);
-
 // One note played at a time on the audio clock: an oscillator over its instrument's waveform at the note's pitch as
 // The instrument tunes it, and its instrument's noise, where it has any, from where the clock stands in its looped
 // Buffer, through a gain following the instrument's envelope. The envelope's value at the note's end is worked out

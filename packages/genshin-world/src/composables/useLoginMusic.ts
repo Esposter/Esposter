@@ -82,8 +82,8 @@ export const useLoginMusic = ({ doorFormingLeftMs, gameDataBaseUrl, isDoorOpened
       doorEnded = getSourceEnded(source);
     };
     const resume = getSynchronizedFunction(() => context.resume());
-    useEventListener(window, ["pointerdown", "keydown"], async () => {
-      if (context.state === "suspended") await resume();
+    useEventListener(window, ["pointerdown", "keydown"], () => {
+      if (context.state === "suspended") resume();
     });
     close = async () => {
       isClosed = true;

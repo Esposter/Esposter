@@ -89,18 +89,18 @@ const renderCharacter = (
     }),
   );
 
-const createHingeModel = (): Blob => {
-  // A two-joint hinge. The PMX uses UTF-8 names and byte indices, with no materials or physics.
-  const joint = (name: string, x: number, parent: number) =>
-    new Blob([
-      new Int32Array([name.length]),
-      name,
-      new Int32Array([0]),
-      new Float32Array([x, 0, 0]),
-      new Int8Array([parent]),
-      new Uint8Array(18),
-    ]);
-  return new Blob([
+const createHingeJoint = (name: string, x: number, parent: number) =>
+  new Blob([
+    new Int32Array([name.length]),
+    name,
+    new Int32Array([0]),
+    new Float32Array([x, 0, 0]),
+    new Int8Array([parent]),
+    new Uint8Array(18),
+  ]);
+// A two-joint hinge. The PMX uses UTF-8 names and byte indices, with no materials or physics.
+const createHingeModel = (): Blob =>
+  new Blob([
     "PMX ",
     new Float32Array([2]),
     new Uint8Array([8, 1, 0, 1, 1, 1, 1, 1, 1]),
@@ -110,11 +110,10 @@ const createHingeModel = (): Blob => {
     new Uint8Array([1, 0, 1]),
     new Float32Array([0.25, 1]),
     new Int32Array([0, 0, 0, 2]),
-    joint("root", 0, -1),
-    joint("pin", 1, 0),
+    createHingeJoint("root", 0, -1),
+    createHingeJoint("pin", 1, 0),
     new Int32Array(4),
   ]);
-};
 
 describe("worldCharacterScene", () => {
   const WALK_MS = 1000;

@@ -70,7 +70,7 @@ export const createLegSupport = (
   }
   const strides = new Map<PoseGait, number>();
   for (const gait of Object.values(POSE_GAITS)) {
-    const { stanceShare, kneeBendRadians, legSwingRadians, strideMetres } = gait;
+    const { kneeBendRadians, legSwingRadians, stanceShare, strideMetres } = gait;
     const contactLimit = (2 * Math.sin(legSwingRadians)) / stanceShare;
     // In swing the foot keeps travelling back until the smoothstep derivative 6t(1-t) matches body travel.
     // Bound that furthest offset by the reach even at full knee bend (shortest for equal segments).

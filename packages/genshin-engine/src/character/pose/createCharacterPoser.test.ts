@@ -72,7 +72,7 @@ const createLegRig = (length: number) => {
 };
 
 describe(createCharacterPoser, () => {
-  const update = { delta: 1, travelMetres: 0, phase: { state: LocomotionState.Idle, stateSeconds: 1 } };
+  const update = { delta: 1, phase: { state: LocomotionState.Idle, stateSeconds: 1 }, travelMetres: 0 };
 
   test.each([
     [LocomotionState.Walk, 1, 0.2, undefined],
@@ -104,7 +104,7 @@ describe(createCharacterPoser, () => {
         const distance = (0.5 + (halfContact * frame) / 10) * stride;
         const travelMetres = distance - previous;
         mesh.position.z = distance;
-        poser.update({ ...update, phase, travelMetres, delta: 1 / 60 });
+        poser.update({ ...update, delta: 1 / 60, phase, travelMetres });
         previous = distance;
         const position = getWorldPosition(mesh, MmdBoneName.LeftAnkle);
         drift = Math.max(drift, Math.abs(position.z - stride / 2));

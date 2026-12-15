@@ -5,7 +5,7 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { userEvent } from "vitest/browser";
 
-describe("Login music", () => {
+describe("login music", () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
@@ -25,21 +25,34 @@ describe("Login music", () => {
       music: { isLooping: false, order: [], segments: [] },
       sounds: { door: { frameSeconds: 0.025, leftLevels: [], rightLevels: [], sharedLevels: [] } },
     };
+    // Every state the context reaches, and the signals the test waits on rather than polls for
+    const states: AudioContextState[] = [];
+    const closed = new Promise<void>((resolve) => {
+      context.addEventListener("statechange", () => {
+        states.push(context.state);
+        if (context.state === "closed") resolve();
+      });
+    });
     const screen = await render(LoginMusic, { props });
     await screen.rerender({ doorFormingLeftMs: unlock ? 0 : LOGIN_DOOR_FORMING_LEAD_MS });
     if (unlock) {
       const changed = new Promise<void>((resolve) => {
-        context.addEventListener("statechange", () => resolve(), { once: true });
+        context.addEventListener(
+          "statechange",
+          () => {
+            resolve();
+          },
+          { once: true },
+        );
       });
       await userEvent.keyboard("{Enter}");
       await changed;
-
-      expect(context.state).toBe("running");
     }
     await screen.unmount();
+    await closed;
 
     expect(start).not.toHaveBeenCalled();
-    await expect.poll(() => context.state).toBe("closed");
+    expect(states).toStrictEqual(unlock ? ["running", "closed"] : ["closed"]);
   });
 
   test("an instant attack starts at full level anywhere on the audio clock", async () => {
@@ -82,6 +95,7 @@ describe("Login music", () => {
     const samples = buffer.getChannelData(0);
     for (const start of starts) {
       const frame = Math.round(start * rate);
+
       expect(Math.max(...samples.subarray(frame, frame + rate / 100))).toBeGreaterThan(0.98);
     }
   });
