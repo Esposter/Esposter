@@ -1,8 +1,8 @@
 import type { SubCommandsDef } from "citty";
 
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { readMeshBounds } from "#src/services/genshinAssets/bounds/readMeshBounds";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { formatMeasurement } from "#src/services/genshinAssets/shared/formatMeasurement";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
@@ -18,7 +18,7 @@ const AXES = [
 export const boundsCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose exported mesh to read: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose exported mesh to read: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

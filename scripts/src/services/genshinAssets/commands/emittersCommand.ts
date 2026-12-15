@@ -1,15 +1,15 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { formatEmitterSettings } from "#src/services/genshinAssets/particles/formatEmitterSettings";
 import { readComponentParticleSystems } from "#src/services/genshinAssets/particles/readComponentParticleSystems";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { defineCommand } from "citty";
 
 export const emittersCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose particle systems to read: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose particle systems to read: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

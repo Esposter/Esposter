@@ -1,16 +1,16 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { formatShaderListing } from "#src/services/genshinAssets/effects/formatShaderListing";
 import { listEffectShaders } from "#src/services/genshinAssets/effects/listEffectShaders";
 import { readExportedShaders } from "#src/services/genshinAssets/effects/readExportedShaders";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { defineCommand } from "citty";
 
 export const effectShadersCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose exported shaders to list: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose exported shaders to list: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

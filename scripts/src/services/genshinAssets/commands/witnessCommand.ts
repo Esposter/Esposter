@@ -1,7 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { writeWitnessLayout } from "#src/services/genshinAssets/scene/writeWitnessLayout";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { parseNames } from "#src/services/shared/parseNames";
 import { defineCommand } from "citty";
@@ -9,7 +9,7 @@ import { defineCommand } from "citty";
 export const witnessCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component to lay out: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component to lay out: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

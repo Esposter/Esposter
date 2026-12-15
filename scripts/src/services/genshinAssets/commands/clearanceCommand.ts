@@ -1,7 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { readPathClearance } from "#src/services/genshinAssets/scene/readPathClearance";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { parseNumbers } from "#src/services/shared/parseNumbers";
 import { defineCommand } from "citty";
@@ -9,7 +9,7 @@ import { defineCommand } from "citty";
 export const clearanceCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose witness layout to read: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose witness layout to read: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

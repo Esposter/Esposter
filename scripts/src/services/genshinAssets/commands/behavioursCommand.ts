@@ -1,8 +1,8 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { formatSerializedFields } from "#src/services/genshinAssets/scene/formatSerializedFields";
 import { readComponentBehaviours } from "#src/services/genshinAssets/scene/readComponentBehaviours";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { parseNumbers } from "#src/services/shared/parseNumbers";
 import { defineCommand } from "citty";
@@ -10,7 +10,7 @@ import { defineCommand } from "citty";
 export const behavioursCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose scripts to read: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose scripts to read: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

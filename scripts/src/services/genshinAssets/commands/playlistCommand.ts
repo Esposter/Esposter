@@ -1,7 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { extractComponentPlaylist } from "#src/services/genshinAssets/music/extractComponentPlaylist";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { formatSecondsThreeDecimals } from "#src/services/genshinAssets/shared/formatSecondsThreeDecimals";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { defineCommand } from "citty";
@@ -9,7 +9,7 @@ import { defineCommand } from "citty";
 export const playlistCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose music to export: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose music to export: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

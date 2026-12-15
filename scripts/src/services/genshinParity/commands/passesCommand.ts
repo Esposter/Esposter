@@ -1,7 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { ParityPass } from "#src/models/genshinParity/passes/ParityPass";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { checkIsReadingHeld } from "#src/services/genshinParity/passes/checkIsReadingHeld";
 import { findMovedFrozenPass } from "#src/services/genshinParity/passes/findMovedFrozenPass";
@@ -17,7 +17,7 @@ import { defineCommand } from "citty";
 export const passesCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose passes to run: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose passes to run: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

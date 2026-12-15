@@ -1,14 +1,14 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { writeAvatar } from "#src/services/genshinAssets/avatar/writeAvatar";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { defineCommand } from "citty";
 
 export const avatarCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component to write an avatar for: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component to write an avatar for: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

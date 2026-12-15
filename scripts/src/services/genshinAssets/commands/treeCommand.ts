@@ -1,13 +1,13 @@
 import type { SubCommandsDef } from "citty";
 
 import { SceneTreeFlag } from "#src/models/genshinAssets/scene/SceneTreeFlag";
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { findNodes } from "#src/services/genshinAssets/commands/findNodes";
 import { parseTreeDepth } from "#src/services/genshinAssets/commands/parseTreeDepth";
 import { pruneNode } from "#src/services/genshinAssets/commands/pruneNode";
 import { RegionCapitalMap } from "#src/services/genshinAssets/fit/RegionCapitalMap";
 import { composeSceneTree } from "#src/services/genshinAssets/scene/composeSceneTree";
 import { formatSceneTree } from "#src/services/genshinAssets/scene/formatSceneTree";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { readComponentLayout } from "#src/services/genshinAssets/shared/readComponentLayout";
 import { readComponentPlacements } from "#src/services/genshinAssets/shared/readComponentPlacements";
@@ -21,7 +21,7 @@ export const treeCommand: SubCommandsDef[string] = defineCommand({
   args: {
     block: { description: "Only the tops dumped from this block, such as 11790361", type: "string" },
     component: {
-      description: `The component whose layout dumps to print: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose layout dumps to print: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

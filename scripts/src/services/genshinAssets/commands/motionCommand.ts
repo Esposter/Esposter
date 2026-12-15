@@ -1,7 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { readClipMotions } from "#src/services/genshinAssets/motion/readClipMotions";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { formatRoundedValue } from "#src/services/genshinAssets/shared/formatRoundedValue";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { defineCommand } from "citty";
@@ -9,7 +9,7 @@ import { defineCommand } from "citty";
 export const motionCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose exported clips to read: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose exported clips to read: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

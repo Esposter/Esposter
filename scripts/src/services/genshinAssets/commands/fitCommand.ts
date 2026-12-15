@@ -1,8 +1,8 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { publishObjectsStep } from "#src/services/gameData/publishObjectsStep";
 import { DerivedAssetFitMap } from "#src/services/genshinAssets/fit/DerivedAssetFitMap";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { dryRunArgs } from "#src/services/shared/dryRunArgs";
 import { parseNames } from "#src/services/shared/parseNames";
@@ -12,7 +12,7 @@ import { defineCommand } from "citty";
 export const fitCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component to fit: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component to fit: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },
