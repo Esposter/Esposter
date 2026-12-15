@@ -27,10 +27,10 @@ flowchart TD
 
 ## Key files
 
-| File                                                             | Role after the change                         |
-| :--------------------------------------------------------------- | :-------------------------------------------- |
-| `packages/genshin-world/src/composables/useWorldOutcrops.ts`     | Offers a ley line blossom's claim on F        |
-| `packages/genshin-world/src/services/enemy/computeEnemyDrops.ts` | Its bands, which a claim's rolled drops share |
+| File                                                                       | Role after the change                         |
+| :------------------------------------------------------------------------- | :-------------------------------------------- |
+| `packages/genshin-world/src/composables/world/session/useWorldOutcrops.ts` | Offers a ley line blossom's claim on F        |
+| `packages/genshin-world/src/services/enemy/computeEnemyDrops.ts`           | Its bands, which a claim's rolled drops share |
 
 ## Sources
 
