@@ -6,7 +6,7 @@ Read when a workspace package is created, renamed or removed and npm has to lear
 
 Every public package carries one version, and the registry holds that same version for all of them. The local sync comes first and the remote second: the owner makes a new name's first publish and registers its trust before the nightly, or a dispatch of `Release.yaml`, can tag a version over it. What a tag over a name npm has never seen leaves behind, and how it is recovered, is owned by the section "A new name the nightly reached first".
 
-The sync check is step 3 of the sequence below: `pnpm exec lerna publish from-package --dry-run --yes` lists exactly the names whose version is not on npm, and an empty list is a synced registry. It runs in the sitting a package is created and again before any dispatch. A list longer than the one name being published is no reason to publish them all, since `lerna publish from-package` publishes every name it lists: the names go out singly with `pnpm publish`, as "A new name the nightly reached first" does.
+`pnpm release:sync` is the sync check, and the first gate of `release:gate`, so a release stops before it bumps anything while npm lacks a public package's version. Step 3 below is the same question asked for the names to publish: `pnpm exec lerna publish from-package --dry-run --yes` lists exactly the names whose version is not on npm, and an empty list is a synced registry. It runs in the sitting a package is created and again before any dispatch. A list longer than the one name being published is no reason to publish them all, since `lerna publish from-package` publishes every name it lists: the names go out singly with `pnpm publish`, as "A new name the nightly reached first" does.
 
 ## Before any write
 

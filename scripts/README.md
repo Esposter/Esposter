@@ -68,6 +68,7 @@ pnpm graph:gen
 pnpm outdated:dependencies
 pnpm realtimekit:provision
 pnpm recreation
+pnpm release:sync
 pnpm server-bundle:check
 pnpm update:node
 pnpm worker-secrets:check <worker> <file>

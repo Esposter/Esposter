@@ -98,6 +98,7 @@
     "wake-check:gaps": "node src/wakeCheck/index.ts",
     "graph:gen": "node src/dependencyGraph/index.ts",
     "outdated:dependencies": "node src/outdatedDependencies/index.ts",
+    "release:sync": "node src/releaseSync/index.ts",
     "realtimekit:provision": "node src/realtimeKit/provision/index.ts",
     "test": "vitest",
     "typecheck": "tsrs --fast",
