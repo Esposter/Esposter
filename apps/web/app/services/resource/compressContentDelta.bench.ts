@@ -1,10 +1,9 @@
 import { BENCH_DOCUMENT_BYTE_COUNTS } from "#shared/services/resource/constants.bench";
 import { createSheetDocument } from "#shared/services/resource/createSheetDocument.test";
 import { compressContentDelta } from "#src/services/resource/compressContentDelta";
-import { instantiateZstdEncoder } from "#src/services/resource/instantiateZstdEncoder";
+import { createZstdEncoder } from "#src/services/resource/createZstdEncoder.test";
 import { DEFAULT_COMPRESSION_LEVEL, getWindowLog } from "@esposter/shared";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
-import { readFile } from "node:fs/promises";
 import { constants, zstdCompressSync } from "node:zlib";
 import { describe, test } from "vitest";
 
@@ -16,8 +15,7 @@ const createDocument = (byteCount: number, editedIndex = -1) =>
 // Fast as the flags it was built with, so a regeneration that loses them drifts from `native` here
 describe(compressContentDelta, () => {
   test.for(BENCH_DOCUMENT_BYTE_COUNTS)("%i bytes", async (byteCount, { bench }) => {
-    const wasm = await readFile(new URL("../../generated/zstd/zstd.wasm", import.meta.url));
-    const zstdEncoder = await instantiateZstdEncoder(wasm);
+    const zstdEncoder = await createZstdEncoder();
     const baseline = createDocument(byteCount);
     const content = createDocument(byteCount, 0);
     await bench.compare(

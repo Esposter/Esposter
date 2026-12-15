@@ -30,22 +30,22 @@ describe(createBlueprintPortableFormat, () => {
   const resource = createResourceListItem({ id: resourceId, name: "a", resourceType: ResourceType.Blueprint });
   const savedManifest = { entries: [{ key: "a", name: "a", type: ResourceType.Note }], parameters: [] };
   const savedJson = JSON.stringify(savedManifest, null, 2);
+  const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
 
-  beforeEach(() => {
+  beforeEach(async () => {
     Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
     trpcMsw.resource.readResource.query(() => ({ ...resource, favorite: null, publication: null }));
     trpcMsw.blueprint.readResourceContent.query(() => savedManifest);
     trpcMsw.resource.saveResourceRevision.mutation(() => 1);
     trpcMsw.resource.readSnapshotHistory.query(() => []);
+    const { readResource } = useReadOpenResource();
+    await readResource();
   });
 
   // The file is the saved manifest, so it is what a deploy would create and never the text on screen
   test("exporting downloads the saved manifest", async () => {
     expect.hasAssertions();
 
-    const { readResource } = useReadOpenResource();
-    await readResource();
-    const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.export);
     await manifestFormat.export();
 
@@ -56,15 +56,12 @@ describe(createBlueprintPortableFormat, () => {
   test("unsaved editor text is not exported", async () => {
     expect.hasAssertions();
 
-    const { readResource } = useReadOpenResource();
-    await readResource();
     const blueprintStore = useBlueprintStore();
     const { loadContent } = blueprintStore;
     // The Editor reads the content before the owner can type, so the text is set over a loaded manifest
     await loadContent();
     const { manifestJson } = storeToRefs(blueprintStore);
     manifestJson.value = "{}";
-    const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.export);
     await manifestFormat.export();
 
@@ -75,11 +72,8 @@ describe(createBlueprintPortableFormat, () => {
   test("an invalid manifest file is refused and changes nothing", async () => {
     expect.hasAssertions();
 
-    const { readResource } = useReadOpenResource();
-    await readResource();
     const invalidFile = new File([JSON.stringify({ entries: [{ key: "a", name: "a", type: "a" }] })], "a.json");
     vi.mocked(showOpenFilePicker).mockResolvedValue([{ getFile: () => Promise.resolve(invalidFile) }] as never);
-    const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.import);
     await manifestFormat.import();
     await flushPromises();
@@ -96,12 +90,9 @@ describe(createBlueprintPortableFormat, () => {
   test("a manifest file over the limit is refused before it is read", async () => {
     expect.hasAssertions();
 
-    const { readResource } = useReadOpenResource();
-    await readResource();
     const oversizedFile = new File([new Uint8Array(MAX_FILE_REQUEST_SIZE + 1)], "a.json");
     const readFile = vi.spyOn(oversizedFile, "text");
     vi.mocked(showOpenFilePicker).mockResolvedValue([{ getFile: () => Promise.resolve(oversizedFile) }] as never);
-    const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.import);
     await manifestFormat.import();
     const blueprintStore = useBlueprintStore();
@@ -117,10 +108,8 @@ describe(createBlueprintPortableFormat, () => {
     expect.hasAssertions();
 
     const { readResource } = useReadOpenResource();
-    await readResource();
     const { promise: file, resolve: resolveFile } = Promise.withResolvers<File>();
     vi.mocked(showOpenFilePicker).mockResolvedValue([{ getFile: () => file }] as never);
-    const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.import);
     const importing = manifestFormat.import();
     await flushPromises();
@@ -143,9 +132,6 @@ describe(createBlueprintPortableFormat, () => {
   test("a manifest exported and imported again is unchanged", async () => {
     expect.hasAssertions();
 
-    const { readResource } = useReadOpenResource();
-    await readResource();
-    const [manifestFormat] = PortableFormatMap[ResourceType.Blueprint];
     assert.exists(manifestFormat?.export);
     assert.exists(manifestFormat.import);
     await manifestFormat.export();

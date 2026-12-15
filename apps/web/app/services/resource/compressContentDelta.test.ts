@@ -1,7 +1,6 @@
 import { compressContentDelta } from "#src/services/resource/compressContentDelta";
-import { instantiateZstdEncoder } from "#src/services/resource/instantiateZstdEncoder";
+import { createZstdEncoder } from "#src/services/resource/createZstdEncoder.test";
 import { getWindowLog } from "@esposter/shared";
-import { readFile } from "node:fs/promises";
 import { constants, zstdDecompressSync } from "node:zlib";
 import { describe, expect, test } from "vitest";
 
@@ -11,8 +10,7 @@ describe(compressContentDelta, () => {
   test("writes a delta the server's decoder reads against the same baseline", async () => {
     expect.hasAssertions();
 
-    const wasm = await readFile(new URL("../../generated/zstd/zstd.wasm", import.meta.url));
-    const zstdEncoder = await instantiateZstdEncoder(wasm);
+    const zstdEncoder = await createZstdEncoder();
     const baseline = new TextEncoder().encode(" ".repeat(2 ** 16));
     const content = new TextEncoder().encode(`${" ".repeat(2 ** 16)}a`);
     const delta = compressContentDelta(zstdEncoder, content, baseline);

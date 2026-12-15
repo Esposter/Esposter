@@ -45,11 +45,11 @@ export const createNoteMarkdownPortableFormat = (): PortableFormat => ({
       // A file over the app's file limit is refused before it is read, so no preview opens over the note for it
       if (!validateFileWithAlert(file)) return;
 
-      const doc = deserializeNoteMarkdown(await file.text());
-      if (!noteDocumentSchema.safeParse(doc).success)
+      const noteDocument = deserializeNoteMarkdown(await file.text());
+      if (!noteDocumentSchema.safeParse(noteDocument).success)
         throw new InvalidOperationError(Operation.Create, "note", "the file does not read as the content of a note");
 
-      openPreview(resourceId, doc);
+      openPreview(resourceId, noteDocument);
     });
   },
   label: "Markdown",
