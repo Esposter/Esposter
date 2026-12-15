@@ -7,6 +7,7 @@ import { readFreeStorageBytes } from "#src/services/imageStudio/readFreeStorageB
 import { readImageStudioPlan } from "#src/services/imageStudio/readImageStudioPlan";
 import { readImageStudioSessionFiles } from "#src/services/imageStudio/readImageStudioSessionFiles";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
+import { IMAGE_STUDIO_ORIGIN } from "@esposter/db-schema";
 import { getResultAsync, getSynchronizedFunction, noop } from "@esposter/shared";
 import {
   evictUnnamedHostedAssets,
@@ -18,9 +19,9 @@ import {
 // The model on this device: whether the device can run it, what of it is still to download, and whether the worker
 // Holds it. Its status is the one value the page shows
 export const useImageStudioModel = () => {
-  const origin = useRuntimeConfig().public.hostedAssets.baseUrl;
-  const preloadSet = getHostedAssetPreloadSet(origin, Object.values(imageStudioLock.objects));
-  const sessionFiles = readImageStudioSessionFiles(origin, imageStudioLock);
+  // The model is one copy in a Hugging Face repository for every environment, not the environment's hosted bucket
+  const preloadSet = getHostedAssetPreloadSet(IMAGE_STUDIO_ORIGIN, Object.values(imageStudioLock.objects));
+  const sessionFiles = readImageStudioSessionFiles(IMAGE_STUDIO_ORIGIN, imageStudioLock);
   const totalBytes = preloadSet.files.reduce((total, { bytes }) => total + bytes, 0);
   // Read on the client, since the browser's GPU is not there to read on the server
   const isWebGpuSupported = ref<boolean>();

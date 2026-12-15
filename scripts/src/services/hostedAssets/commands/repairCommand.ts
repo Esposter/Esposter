@@ -6,6 +6,7 @@ import { readHostedAssetProduct } from "#src/services/hostedAssets/readHostedAss
 import { readPublishedHostedAssetLock } from "#src/services/hostedAssets/readPublishedHostedAssetLock";
 import { repairHostedAssets } from "#src/services/hostedAssets/repairHostedAssets";
 import { dryRunArgs } from "#src/services/shared/dryRunArgs";
+import { InvalidOperationError, Operation } from "@esposter/shared";
 import { defineCommand } from "citty";
 
 export const repairCommand: SubCommandsDef[string] = defineCommand({
@@ -20,6 +21,12 @@ export const repairCommand: SubCommandsDef[string] = defineCommand({
   },
   run: async ({ args }) => {
     const product = readHostedAssetProduct(args.product);
+    if (product.huggingFaceRepository !== undefined)
+      throw new InvalidOperationError(
+        Operation.Read,
+        product.name,
+        "is held in one repository, so no other environment has a copy to repair from",
+      );
     console.log(
       await repairHostedAssets(
         product,

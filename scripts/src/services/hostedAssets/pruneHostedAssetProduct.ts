@@ -3,6 +3,7 @@ import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetPro
 import { createHostedAssetBucketClientMap } from "#src/services/hostedAssets/createHostedAssetBucketClientMap";
 import { fetchOrigin } from "#src/services/hostedAssets/fetchOrigin";
 import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
+import { pruneHuggingFaceRepository } from "#src/services/hostedAssets/huggingFace/pruneHuggingFaceRepository";
 import { pruneHostedAssets } from "#src/services/hostedAssets/pruneHostedAssets";
 import { readHostedAssetLock } from "#src/services/hostedAssets/readHostedAssetLock";
 import { readHostedAssetReachableObjects } from "#src/services/hostedAssets/readHostedAssetReachableObjects";
@@ -22,6 +23,15 @@ export const pruneHostedAssetProduct = async (product: HostedAssetProduct, isDry
     return `${product.name}: prune skipped, git fetch origin failed`;
   }
   const locks = readDeployedHostedAssetLocks(product, await readHostedAssetLock(getHostedAssetLockFilePath(product)));
+  if (product.huggingFaceRepository !== undefined) {
+    const count = await pruneHuggingFaceRepository({
+      isDryRun,
+      liveObjects: locks.flatMap(({ objects }) => Object.values(objects)),
+      repository: product.huggingFaceRepository,
+      scopes: product.scopes,
+    });
+    return `${product.name} ${product.huggingFaceRepository}: ${count} unnamed by a live lock, ${isDryRun ? 0 : count} deleted`;
+  }
   const bucketClientMap = createHostedAssetBucketClientMap(product.bucket);
   const lines = await Promise.all(
     Object.values(CloudflareEnvironment).map(async (environment) => {

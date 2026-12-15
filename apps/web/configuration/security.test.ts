@@ -9,6 +9,7 @@ import { describe, expect, test, vi } from "vitest";
 
 import { CloudflareEnvironment } from "../../../packages/db-schema/src/models/cloudflare/CloudflareEnvironment.ts";
 import { HostedAssetOriginMap } from "../../../packages/db-schema/src/services/storage/HostedAssetOriginMap.ts";
+import { IMAGE_STUDIO_ORIGIN } from "../../../packages/db-schema/src/services/storage/HuggingFaceRepository.ts";
 
 // Imports the security config fresh, so each read sees the environment its test stubbed
 const readSecurity = async () => {
@@ -23,6 +24,8 @@ describe("security", () => {
   const hostedOrigin = HostedAssetOriginMap[CloudflareEnvironment.Production];
   const hostedDevOrigin = HostedAssetOriginMap[CloudflareEnvironment.Development];
   const publicAssetsBaseUrl = "https://assets.esposter.com";
+  // The image studio's model: its repository's host and the storage host each large file redirects to
+  const imageStudioOrigins = [new URL(IMAGE_STUDIO_ORIGIN).origin, "https://*.cdn.hf.co"];
 
   // The app frames no page of its own by address: the page builder's canvas and the previews are `srcdoc` frames, which
   // Carry no response for either header to refuse
@@ -50,6 +53,7 @@ describe("security", () => {
         "https://*.realtime.cloudflare.com",
         "wss://*.realtime.cloudflare.com",
         hostedOrigin,
+        ...imageStudioOrigins,
       ]),
     );
     expect(contentSecurityPolicy?.["media-src"]).toStrictEqual(
@@ -80,6 +84,7 @@ describe("security", () => {
       "blob:",
       R2_ENDPOINT,
       hostedOrigin,
+      ...imageStudioOrigins,
       "https://*.realtime.cloudflare.com",
       "wss://*.realtime.cloudflare.com",
       CLOUDFLARE_INSIGHTS_URL,

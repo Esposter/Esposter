@@ -232,6 +232,9 @@ catalogs:
     '@hpcc-js/wasm-graphviz':
       specifier: ^1.32.1
       version: 1.32.1
+    '@huggingface/hub':
+      specifier: ^2.18.1
+      version: 2.18.1
     '@huggingface/tokenizers':
       specifier: ^0.2.0
       version: 0.2.0
@@ -2326,6 +2329,9 @@ importers:
       '@hpcc-js/wasm-graphviz':
         specifier: 'catalog:'
         version: 1.32.1
+      '@huggingface/hub':
+        specifier: 'catalog:'
+        version: 2.18.1
       '@huggingface/transformers':
         specifier: 'catalog:'
         version: 4.3.2(@types/node@26.6.12)(onnxruntime-common@1.31.1)
@@ -2974,9 +2980,20 @@ packages:
   '@hpcc-js/wasm-graphviz@1.32.1':
     resolution: {integrity: sha512-n3PfxUOhPbk1SDDuw1iMqI1+99B2AsYcn5i5kWJkvLgmEdjm00oe85pBQNr/7BlZQAaVBoeynuaUGD3+s2NVVg==}
 
+  '@huggingface/blake3-jit@0.0.2':
+    resolution: {integrity: sha512-Bq7B5qabyjrJfhBsl85Jd2QBtf+HzRD7h7A9GfN2lzrrsABhOa5evVPgzoCTxR7Ub0QFj7YDK1YkYRWBU25+2w==}
+
+  '@huggingface/hub@2.18.1':
+    resolution: {integrity: sha512-m0R7xWZCu5VNEpIp6Ni21rRvLo1jO3QYTfTbd5ap2HHt3NAkaIreWozFeXR//dWnrpJmgsKPzDO1tbeBWqRnug==}
+    engines: {node: '>=18'}
+    hasBin: true
+
   '@huggingface/jinja@0.5.13':
     resolution: {integrity: sha512-jM17MqFily1iyT/1LD3r5w8/CZiyapVB0+7vOw48PfVtzyKsXStmHE4jVTyDAD05Tqv3un1xrS9ILUU1ugQAYQ==}
     engines: {node: '>=18'}
+
+  '@huggingface/tasks@0.22.57':
+    resolution: {integrity: sha512-Ona20X9pCcfYN0qoWANxUtLDZXczpTkt0v9HXrDSBHbgHc4+zLZNgwihy+H05cLQkELBT1wiZyMjwm9a4hyioQ==}
 
   '@huggingface/tokenizers@0.2.0':
     resolution: {integrity: sha512-LidMHe1FpcSYH4vcSjXooda34pC0M8m1gmDOv7SQi6Iv+ib1zX7J3sHBCC9/3FPCkn2k1b55FneVqMRxrr99pg==}
@@ -2985,6 +3002,9 @@ packages:
     resolution: {integrity: sha512-V3+dqf3iWlRYJ9I9GreM3zGQd0lAXnnoPeddmkOQYWAEE4l/+Fi6p7tx/qVUJlKQgLXGim2W76rTOzz+eC0i7g==}
     peerDependencies:
       onnxruntime-common: '*'
+
+  '@huggingface/xetchunk-wasm@0.2.0':
+    resolution: {integrity: sha512-cmp7oAAWeCpZGrVQTP/LxDtJdzGMfpxwkEVsZsk5jZQ2FwP2njm8LnyobhnQvLpkSAcJJwUzFJC0PYS9ZsqeTg==}
 
   '@iconify-json/lucide@1.2.166':
     resolution: {integrity: sha512-PTGV6/FqmU+9aNHZJpsSnoNqFgOa65B3q2M4zdjWMyoVKi0FhxPev268OeK2jpWDLYM2cfdxIEsAVBYRDIt6Qg==}
@@ -7068,6 +7088,10 @@ packages:
     resolution: {integrity: sha512-aCj4O5wKyszjMmDT4tZj93kxyydN/K5zPWSCe6/0AV/AA1pqe5ZBIw0a2ZfPQV7lL5/yb5HsUreJ6UFAF1tEQw==}
     engines: {node: '>=18'}
 
+  cli-progress@3.12.0:
+    resolution: {integrity: sha512-tRkV3HJ1ASwm19THiiLIXLO7Im7wlTuKnvkYaTkyoAPefqjNg7W7DHKUlGRxy9vxDvbyCYQkQozvptuMkGCg8A==}
+    engines: {node: '>=4'}
+
   cli-spinners@3.4.0:
     resolution: {integrity: sha512-bXfOC4QcT1tKXGorxL3wbJm6XJPDqEnij2gQ2m7ESQuE+/z9YFIWnl/5RpTiKWbMq3EVKR4fRLJGn6DVfu0mpw==}
     engines: {node: '>=18.20'}
@@ -8009,6 +8033,9 @@ packages:
 
   fzf@0.5.2:
     resolution: {integrity: sha512-Tt4kuxLXFKHy8KT40zwsUPUkg1CrsgY25FxA2U/j/0WgEDCk3ddc/zLTCCcbSHX9FcKtLuVaDGtGE/STWC+j3Q==}
+
+  gearhash-jit@1.0.2:
+    resolution: {integrity: sha512-UhzJL4KXSdqAKepy/tZwmi2Rcy0YMmtiC4DQS4SURCuIWdh8ECZtnXK2ePRMLigfB61hRKdLK/Vgg2bSw73izQ==}
 
   generic-names@4.0.0:
     resolution: {integrity: sha512-ySFolZQfw9FoDb3ed9d80Cm9f0+r7qj+HJkWjeD9RBfpxEVTlVhol+gvaQB/78WbwYfbnNh8nWHHBSlg072y6A==}
@@ -12082,7 +12109,18 @@ snapshots:
 
   '@hpcc-js/wasm-graphviz@1.32.1': {}
 
+  '@huggingface/blake3-jit@0.0.2': {}
+
+  '@huggingface/hub@2.18.1':
+    dependencies:
+      '@huggingface/tasks': 0.22.57
+      '@huggingface/xetchunk-wasm': 0.2.0
+    optionalDependencies:
+      cli-progress: 3.12.0
+
   '@huggingface/jinja@0.5.13': {}
+
+  '@huggingface/tasks@0.22.57': {}
 
   '@huggingface/tokenizers@0.2.0': {}
 
@@ -12096,6 +12134,11 @@ snapshots:
       sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@types/node'
+
+  '@huggingface/xetchunk-wasm@0.2.0':
+    dependencies:
+      '@huggingface/blake3-jit': 0.0.2
+      gearhash-jit: 1.0.2
 
   '@iconify-json/lucide@1.2.166':
     dependencies:
@@ -16870,6 +16913,11 @@ snapshots:
     dependencies:
       restore-cursor: 5.1.0
 
+  cli-progress@3.12.0:
+    dependencies:
+      string-width: 4.2.3
+    optional: true
+
   cli-spinners@3.4.0: {}
 
   cli-width@4.1.0: {}
@@ -17711,6 +17759,8 @@ snapshots:
   fuzzysort@4.0.2: {}
 
   fzf@0.5.2: {}
+
+  gearhash-jit@1.0.2: {}
 
   generic-names@4.0.0:
     dependencies:

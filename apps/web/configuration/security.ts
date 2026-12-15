@@ -12,11 +12,15 @@ import { BASE_URL } from "#src/services/desmos/constants";
 import { createHash } from "node:crypto";
 
 import { CLOUDFLARE_ACCOUNT_ID } from "../../../packages/db-schema/src/services/cloudflare/constants.ts";
+import { IMAGE_STUDIO_ORIGIN } from "../../../packages/db-schema/src/services/storage/HuggingFaceRepository.ts";
 
 // R2's S3 endpoint for the account: a private object's presigned URL names it, so the browser's PUTs and GETs go there
 export const R2_ENDPOINT = `https://${CLOUDFLARE_ACCOUNT_ID}.r2.cloudflarestorage.com`;
 // The origin the game's engines load every hosted object from, in this environment
 const HOSTED_ASSET_ORIGIN = getHostedAssetOrigin();
+// Where the image studio's model comes from: its repository's host, and the storage host that host redirects each large
+// File to, since a fetch is checked against the policy at every hop. Its CDN is a regional subdomain
+const IMAGE_STUDIO_ORIGINS = [new URL(IMAGE_STUDIO_ORIGIN).origin, "https://*.cdn.hf.co"];
 
 export const security: NonNullable<NuxtConfig["security"]> = {
   headers: {
@@ -35,6 +39,8 @@ export const security: NonNullable<NuxtConfig["security"]> = {
         process.env.PUBLIC_ASSETS_BASE_URL,
         // The hosted bucket's custom domain, which serves the hosted objects to the game's loaders
         HOSTED_ASSET_ORIGIN,
+        // The image studio's model, one copy in a Hugging Face repository for every environment
+        ...IMAGE_STUDIO_ORIGINS,
         // RealtimeKit: its REST and signalling API, and the virtual background's models at its asset host
         "https://*.realtime.cloudflare.com",
         "wss://*.realtime.cloudflare.com",

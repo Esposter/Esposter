@@ -21,5 +21,10 @@ export const HOSTED_ASSET_CACHE_CONTROL = "public, max-age=31536000, immutable";
 // Object bodies a publish compresses and holds at once, a wave at a time, so the copies waiting for a connection
 // Stay bounded. The connections themselves are bounded by the R2 transport, not here
 export const MAX_CONCURRENT_OBJECT_BODIES = 16;
-// Fetches in flight at once against one account, which keeps a check's memory bounded by one wave of objects
-export const MAX_CONCURRENT_VERIFY_FETCHES = 16;
+// The bytes one commit to a Hugging Face repository holds in memory at once, so a publish commits a few times and never
+// Reads the whole product
+export const HUGGING_FACE_COMMIT_MAX_BYTES: number = 256 * MEBIBYTE;
+// Fetches in flight at once, which keeps a check's memory bounded by one wave of objects and leaves each wave of the
+// Largest objects a share of an ordinary connection it can finish inside the fetch timeout with: at sixteen, a 100 Mbps
+// Link left some of them over a minute and the check failed on a timeout, not on a hash
+export const MAX_CONCURRENT_VERIFY_FETCHES = 8;

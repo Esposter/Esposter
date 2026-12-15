@@ -3,11 +3,12 @@ import type { SubCommandsDef } from "citty";
 import { getHostedAssetFileKeys } from "#src/services/hostedAssets/getHostedAssetFileKeys";
 import { getHostedAssetFilesScope } from "#src/services/hostedAssets/getHostedAssetFilesScope";
 import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
+import { getHostedAssetProductOrigins } from "#src/services/hostedAssets/getHostedAssetProductOrigins";
 import { pullHostedAssetFiles } from "#src/services/hostedAssets/pullHostedAssetFiles";
 import { readHostedAssetLock } from "#src/services/hostedAssets/readHostedAssetLock";
 import { readHostedAssetProduct } from "#src/services/hostedAssets/readHostedAssetProduct";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { CloudflareEnvironment, HostedAssetOriginMap } from "@esposter/db-schema";
+import { CloudflareEnvironment } from "@esposter/db-schema";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { defineCommand } from "citty";
 
@@ -23,7 +24,7 @@ export const pullCommand: SubCommandsDef[string] = defineCommand({
   },
   meta: {
     description:
-      "Restore a files product's working copy from its objects on the dev hosted origin, one file by its key or every file with --all",
+      "Restore a files product's working copy from its objects on the dev origin it is served from, one file by its key or every file with --all",
     name: "pull",
   },
   run: async ({ args }) => {
@@ -34,7 +35,7 @@ export const pullCommand: SubCommandsDef[string] = defineCommand({
       throw new InvalidOperationError(Operation.Read, product.name, "needs a file key or --all");
     const keys = args.all ? getHostedAssetFileKeys(scope, lock) : [args.key ?? ""];
     const count = await pullHostedAssetFiles(
-      HostedAssetOriginMap[CloudflareEnvironment.Development],
+      getHostedAssetProductOrigins(product)[CloudflareEnvironment.Development],
       product,
       lock,
       keys,

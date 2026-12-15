@@ -10,6 +10,7 @@ import { getHostedAssetFilesSource } from "#src/services/hostedAssets/getHostedA
 import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
 import { planHostedAssetFiles } from "#src/services/hostedAssets/planHostedAssetFiles";
 import { pruneHostedAssetProduct } from "#src/services/hostedAssets/pruneHostedAssetProduct";
+import { publishHostedAssetFilesToHuggingFace } from "#src/services/hostedAssets/publishHostedAssetFilesToHuggingFace";
 import { publishHostedAssets } from "#src/services/hostedAssets/publishHostedAssets";
 import { readHostedAssetSourceFolder } from "#src/services/hostedAssets/readHostedAssetSourceFolder";
 import { readOtherHostedAssetLocks } from "#src/services/hostedAssets/readOtherHostedAssetLocks";
@@ -21,6 +22,8 @@ import { CloudflareEnvironment } from "@esposter/db-schema";
 // Both hold them, then what the product holds and no live lock names is pruned, so a superseded version never
 // Accumulates. A dry run stores nothing and needs no credential, and names each lock entry and object it would change
 export const publishHostedAssetFiles = async (product: HostedAssetProduct, isDryRun: boolean): Promise<string> => {
+  if (product.huggingFaceRepository !== undefined)
+    return publishHostedAssetFilesToHuggingFace(product, product.huggingFaceRepository, isDryRun);
   const { folder, unhostedExtensions } = getHostedAssetFilesSource(product);
   // A files product declares one scope, under which every object of its folder is stored, so the scope is checked
   // Before the folder is read

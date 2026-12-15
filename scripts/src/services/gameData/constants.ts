@@ -15,7 +15,7 @@ export const GAME_DATA_LOCK_REPOSITORY_PATH = "packages/genshin-world/src/genera
 // `GameDataKey`)
 export const GAME_DATA_PRODUCT_NAME = "GameData";
 // Genshin's game data as one product: its objects in the shared hosted bucket, each dataset a scope, named by its lock
-export const GAME_DATA_PRODUCT: HostedAssetProduct = {
+export const GAME_DATA_PRODUCT: Extract<HostedAssetProduct, { bucket: StorageBucket }> = {
   bucket: StorageBucket.PublicHostedAssets,
   lockRepositoryPath: GAME_DATA_LOCK_REPOSITORY_PATH,
   name: GAME_DATA_PRODUCT_NAME,

@@ -118,6 +118,7 @@
     "@esposter/shared": "workspace:*",
     "@esposter/shared-node": "workspace:*",
     "@hpcc-js/wasm-graphviz": "catalog:",
+    "@huggingface/hub": "catalog:",
     "@huggingface/transformers": "catalog:",
     "@oxlint/plugins": "catalog:",
     "@types/esquery": "catalog:",

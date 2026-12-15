@@ -3,7 +3,7 @@ import type { HostedAssetProduct } from "#src/models/hostedAssets/HostedAssetPro
 import { HostedAssetSourceKind } from "#src/models/hostedAssets/HostedAssetSourceKind";
 import { HOSTED_OBJECT_MAX_BYTES } from "#src/services/hostedAssets/constants";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { StorageBucket } from "@esposter/db-schema";
+import { IMAGE_STUDIO_REPOSITORY } from "@esposter/db-schema";
 import { CACHE_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 
@@ -72,9 +72,10 @@ export const CONVERT_CAP_BYTES: number = HOSTED_OBJECT_MAX_BYTES;
 // The lock the image studio's hosted files are committed under, from the repository root as git names it
 const IMAGE_STUDIO_LOCK_REPOSITORY_PATH = "apps/web/shared/generated/hostedAssets/imageStudioLock.json";
 // The image studio's files as one files product under its one scope: the ONNX Runtime Web wasm the runtime is joined
-// From, and the model's files once they are published under the same scope
+// From, and the model's files once they are published under the same scope. They are held in one Hugging Face
+// Repository for every environment, not in the buckets
 export const IMAGE_STUDIO_PRODUCT: HostedAssetProduct = {
-  bucket: StorageBucket.PublicHostedAssets,
+  huggingFaceRepository: IMAGE_STUDIO_REPOSITORY,
   lockRepositoryPath: IMAGE_STUDIO_LOCK_REPOSITORY_PATH,
   name: "image-studio",
   scopes: ["image-studio"],

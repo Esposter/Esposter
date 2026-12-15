@@ -20,6 +20,7 @@ import { useAlertStore } from "#src/store/alert";
 import { useImageStudioSettingsStore } from "#src/store/imageStudioSettings";
 import { useLayoutStore } from "#src/store/layout";
 import { createMockCache } from "@esposter/db-mock/cache";
+import { IMAGE_STUDIO_ORIGIN } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";
 import { getHostedAssetUrl, HOSTED_ASSETS_DOWNLOAD_CONCURRENCY } from "hosted-assets";
 import { GUIDANCE_SCALE } from "image-diffusion";
@@ -105,9 +106,9 @@ vi.mock(import("#src/services/imageStudio/getImageStudioClient"), () => ({
 
 type FetchSpy = Mock<(url: string, init?: RequestInit) => Promise<Response>>;
 
-// The origin is the one the app reads from its runtime config, so the test urls are the ones the page requests
+// The origin is the one the page reads the model from, so the test urls are the ones the page requests
 const urlOf = (key: keyof typeof imageStudioLock.objects) =>
-  getHostedAssetUrl(useRuntimeConfig().public.hostedAssets.baseUrl, imageStudioLock.objects[key]);
+  getHostedAssetUrl(IMAGE_STUDIO_ORIGIN, imageStudioLock.objects[key]);
 
 // The fetch answers the urls it is given, and holds every other request until that request is aborted
 const stubFetch = (answeredUrls: readonly string[]): FetchSpy => {
@@ -234,7 +235,7 @@ describe("imageStudio", () => {
   const holdFiles = () =>
     Promise.all(
       Object.values(imageStudioLock.objects).map((object) =>
-        cache.put(getHostedAssetUrl(useRuntimeConfig().public.hostedAssets.baseUrl, object), new Response()),
+        cache.put(getHostedAssetUrl(IMAGE_STUDIO_ORIGIN, object), new Response()),
       ),
     );
   // A visit that holds the model and has a prompt written, so only the form's own rules can hold a generation back
@@ -370,8 +371,9 @@ describe("imageStudio", () => {
     expect.hasAssertions();
 
     // Every file is answered, so the download completes and the model loads from the cache it is held in
-    const { baseUrl } = useRuntimeConfig().public.hostedAssets;
-    fetchSpy = stubFetch(Object.values(imageStudioLock.objects).map((object) => getHostedAssetUrl(baseUrl, object)));
+    fetchSpy = stubFetch(
+      Object.values(imageStudioLock.objects).map((object) => getHostedAssetUrl(IMAGE_STUDIO_ORIGIN, object)),
+    );
     const component = await mountImageStudio();
 
     expect(component.text()).toContain("to download");
