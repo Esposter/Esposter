@@ -42,7 +42,7 @@ flowchart TD
 | `packages/genshin-world/src/services/world/readRegionPalettes.ts`                | The palettes of the kits a region's buildings are built by                                   |
 | `packages/genshin-world/src/services/world/createPaletteReader.ts`               | A kit's palette record read by its key, a colour it leaves out reading as the kit's constant |
 | `packages/genshin-world/src/services/world/readLoadedRegion.ts`                  | A region as it loads in reach: its data, then its kits' palettes                             |
-| `packages/genshin-world/src/composables/useRegionData.ts`                        | A region's ground laid over Windrise's, read as it comes within reach                        |
+| `packages/genshin-world/src/composables/world/windrise/useRegionData.ts`         | A region's ground laid over Windrise's, read as it comes within reach                        |
 | `packages/genshin-world/src/components/World/Landmark/Building/Index.vue`        | A building drawn on the ground, one material per part                                        |
 | `packages/genshin-world/src/services/world/createWorldHeight.ts`                 | The world's one ground: Windrise's base, its plateaus, each piece its outline's surface      |
 | `packages/genshin-world/src/models/world/RegionGround.ts`                        | A region's ground: fitted hills, or plateaus where no fit has drawn                          |

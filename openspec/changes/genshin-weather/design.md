@@ -33,11 +33,11 @@ Not read: the fields of the `Volume_Md65_*` objects (raw, with no field names) a
 
 ## Key files
 
-| File                                                       | Role                                                                       |
-| :--------------------------------------------------------- | :------------------------------------------------------------------------- |
-| `packages/genshin-engine/src/atmosphere/constants.ts`      | The weather settings and looks still to be fitted                          |
-| `packages/genshin-world/src/data/catalogue.json`           | Each area's weathers, the wiki's until the game's are read                 |
-| `packages/genshin-world/src/composables/useAreaWeather.ts` | The turn through an area's weathers, each area's template's rows once read |
+| File                                                                      | Role                                                                       |
+| :------------------------------------------------------------------------ | :------------------------------------------------------------------------- |
+| `packages/genshin-engine/src/atmosphere/constants.ts`                     | The weather settings and looks still to be fitted                          |
+| `packages/genshin-world/src/data/catalogue.json`                          | Each area's weathers, the wiki's until the game's are read                 |
+| `packages/genshin-world/src/composables/world/windrise/useAreaWeather.ts` | The turn through an area's weathers, each area's template's rows once read |
 
 ## Sources
 

@@ -27,10 +27,10 @@ Nothing is built until the wiki's NPC pages are read; then, in order:
 
 ## Key files
 
-| File                                                                  | Role after the change                                      |
-| :-------------------------------------------------------------------- | :--------------------------------------------------------- |
-| `packages/genshin-world/src/services/resident/computeResidentSpot.ts` | The rule the generator's residents are placed by, built    |
-| `packages/genshin-world/src/composables/useResidentSpots.ts`          | The per-frame placement the residents are read from, built |
+| File                                                                        | Role after the change                                      |
+| :-------------------------------------------------------------------------- | :--------------------------------------------------------- |
+| `packages/genshin-world/src/services/resident/computeResidentSpot.ts`       | The rule the generator's residents are placed by, built    |
+| `packages/genshin-world/src/composables/world/windrise/useResidentSpots.ts` | The per-frame placement the residents are read from, built |
 
 ## Sources
 

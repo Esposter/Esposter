@@ -1,7 +1,7 @@
 import type { Camera, PerspectiveCamera } from "three";
 import type { SceneClock } from "vue-threejs-headless";
 
-import { useFloatingOrigin } from "#src/composables/useFloatingOrigin";
+import { useFloatingOrigin } from "#src/composables/world/windrise/useFloatingOrigin";
 import { ORIGIN_SHIFT_THRESHOLD } from "#src/services/constants";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";

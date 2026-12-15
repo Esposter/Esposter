@@ -45,12 +45,12 @@ Ritou's harbour, Inazuma City's main street, Tenshukaku from the plaza, the Gran
 
 ## Key files
 
-| File                                                           | Role after the change                                                          |
-| :------------------------------------------------------------- | :----------------------------------------------------------------------------- |
-| `packages/genshin-engine/src/noise/createSimplexNoise.ts`      | The detail noise each island's biome tunes                                     |
-| `packages/genshin-world/src/components/Menu/Time/Index.vue`    | The Time screen, which gains the weather control's one boolean                 |
-| `packages/genshin-world/src/composables/useAreaWeather.ts`     | Passes the control's boolean to the storm's lift in place of its fixed `false` |
-| `packages/genshin-world/src/services/world/getAreaWeathers.ts` | The lift, which the boolean restores for every Inazuma area at once            |
+| File                                                                      | Role after the change                                                          |
+| :------------------------------------------------------------------------ | :----------------------------------------------------------------------------- |
+| `packages/genshin-engine/src/noise/createSimplexNoise.ts`                 | The detail noise each island's biome tunes                                     |
+| `packages/genshin-world/src/components/Menu/Time/Index.vue`               | The Time screen, which gains the weather control's one boolean                 |
+| `packages/genshin-world/src/composables/world/windrise/useAreaWeather.ts` | Passes the control's boolean to the storm's lift in place of its fixed `false` |
+| `packages/genshin-world/src/services/world/getAreaWeathers.ts`            | The lift, which the boolean restores for every Inazuma area at once            |
 
 **Still to build, in order:**
 

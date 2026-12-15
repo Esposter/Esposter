@@ -74,7 +74,7 @@ Each `QualityTier` sets what the frame spends (`QualityTierSettingsMap`): the sh
 
 ### The tuning panel
 
-In a Vite development build, `useGenshinTuning` registers the look's uniforms with the development registry as variables in a **Look** group once the post pipeline is drawn, so the developer panel's Look tab sets them at once (`packages/genshin-world/src/composables/useGenshinTuning.ts`, `packages/genshin-world/src/services/tuning/createLookVariables.ts`). A browser driven by automation registers them too and mounts no panel, since a panel would cover and slow what it measures; a production build makes no registry, so it carries none of them. A slider writes the uniform, or regenerates the texture it drives, at once, so the look is tuned against reference screenshots rather than guessed. Nothing is saved: a value that looks right is copied into the region's constants.
+In a Vite development build, `useGenshinTuning` registers the look's uniforms with the development registry as variables in a **Look** group once the post pipeline is drawn, so the developer panel's Look tab sets them at once (`packages/genshin-world/src/composables/world/windrise/useGenshinTuning.ts`, `packages/genshin-world/src/services/tuning/createLookVariables.ts`). A browser driven by automation registers them too and mounts no panel, since a panel would cover and slow what it measures; a production build makes no registry, so it carries none of them. A slider writes the uniform, or regenerates the texture it drives, at once, so the look is tuned against reference screenshots rather than guessed. Nothing is saved: a value that looks right is copied into the region's constants.
 
 ## What it costs to run
 
@@ -88,39 +88,39 @@ In a Vite development build, `useGenshinTuning` registers the look's uniforms wi
 
 ## Key files
 
-| File                                                                    | Role                                                                                         |
-| :---------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- |
-| `packages/genshin-engine/src/nodes/createToonMaterial.ts`               | The environment material: ramp, rim, and whether it is outlined                              |
-| `packages/genshin-engine/src/models/nodes/ToonNodeMaterial.ts`          | The toon material with the emissive rim and the outline flag                                 |
-| `packages/genshin-engine/src/nodes/createRimNode.ts`                    | The rim: Fresnel on the lit side, tinted by the sky                                          |
-| `packages/genshin-engine/src/materials/computeRampValues.ts`            | The ramp's bytes, from dark through a narrow step to lit                                     |
-| `packages/genshin-engine/src/atmosphere/createSunLight.ts`              | The sun and its fading cascades, drawn only when flagged                                     |
-| `packages/genshin-engine/src/models/nodes/AnchoredCascadeShadowNode.ts` | The cascades fitted to a sphere about the anchor, snapped to a step of texels                |
-| `packages/genshin-engine/src/atmosphere/checkSunTurned.ts`              | Whether the sun has turned far enough to redraw its shadows                                  |
-| `packages/genshin-engine/src/terrain/checkTerrainTileCasts.ts`          | Which terrain rings cast into the shadow maps, by their reach                                |
-| `packages/genshin-world/src/composables/useSunShadow.ts`                | What turns the sun's cascades: the sun, the character's body and the enemies, and the anchor |
-| `packages/genshin-engine/src/renderer/createInstancedMesh.ts`           | An instanced mesh whose matrices are a storage buffer, uploaded when they change             |
-| `packages/genshin-engine/src/post/createGodraysLight.ts`                | The unlit sun whose one map the god rays march through                                       |
-| `packages/genshin-engine/src/post/createPostPipeline.ts`                | The frame after the scene: outlines, occlusion, god rays, fog, bloom, grade and AA           |
-| `packages/genshin-engine/src/post/createOcclusionNode.ts`               | The screen-space occlusion over the depth, the scene's and the witness's                     |
-| `packages/genshin-engine/src/post/createHeightFogNode.ts`               | The height fog integrated along each pixel's ray                                             |
-| `packages/genshin-engine/src/models/nodes/GameBloomNode.ts`             | The game's bloom: prefilter, four-level box and blur chain, and the weighted compose         |
-| `packages/genshin-engine/src/renderer/constants.ts`                     | The tone curve's contrast and exposure, the none every canvas passes, and the bloom's values |
-| `packages/genshin-engine/src/post/toneMapGenshinNode.ts`                | The game's tone curve, which the post pipeline ends on                                       |
-| `packages/genshin-world/src/services/tuning/createLookVariables.ts`     | The look's uniforms as development variables, in the panel's Look tab                        |
-| `packages/genshin-engine/src/post/toSceneColor.ts`                      | A measured display colour as the scene colour the tone curve shows as it                     |
-| `packages/genshin-engine/src/post/computeWhiteBalance.ts`               | The white balance the frame passes through before the tone curve                             |
-| `packages/genshin-engine/src/post/computeGradeLut.ts`                   | A region's grade as a cube of display colours                                                |
-| `packages/genshin-engine/src/renderer/QualityTierSettingsMap.ts`        | What each tier spends, and what none drops                                                   |
-| `packages/genshin-world/src/components/World/Windrise/Index.vue`        | The Windrise scene: its lights, look, ground, water, grass and landmarks                     |
-| `packages/genshin-world/src/services/windrise/constants.ts`             | Windrise's ramp, sun, fog, shadow reach and grade                                            |
-| `packages/genshin-world/src/composables/usePostPipeline.ts`             | The engine's chain, rebuilt on a new camera or tier                                          |
-| `packages/genshin-world/src/composables/useGenshinTuning.ts`            | Development's tuning panel over the look                                                     |
+| File                                                                        | Role                                                                                         |
+| :-------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------- |
+| `packages/genshin-engine/src/nodes/createToonMaterial.ts`                   | The environment material: ramp, rim, and whether it is outlined                              |
+| `packages/genshin-engine/src/models/nodes/ToonNodeMaterial.ts`              | The toon material with the emissive rim and the outline flag                                 |
+| `packages/genshin-engine/src/nodes/createRimNode.ts`                        | The rim: Fresnel on the lit side, tinted by the sky                                          |
+| `packages/genshin-engine/src/materials/computeRampValues.ts`                | The ramp's bytes, from dark through a narrow step to lit                                     |
+| `packages/genshin-engine/src/atmosphere/createSunLight.ts`                  | The sun and its fading cascades, drawn only when flagged                                     |
+| `packages/genshin-engine/src/models/nodes/AnchoredCascadeShadowNode.ts`     | The cascades fitted to a sphere about the anchor, snapped to a step of texels                |
+| `packages/genshin-engine/src/atmosphere/checkSunTurned.ts`                  | Whether the sun has turned far enough to redraw its shadows                                  |
+| `packages/genshin-engine/src/terrain/checkTerrainTileCasts.ts`              | Which terrain rings cast into the shadow maps, by their reach                                |
+| `packages/genshin-world/src/composables/useSunShadow.ts`                    | What turns the sun's cascades: the sun, the character's body and the enemies, and the anchor |
+| `packages/genshin-engine/src/renderer/createInstancedMesh.ts`               | An instanced mesh whose matrices are a storage buffer, uploaded when they change             |
+| `packages/genshin-engine/src/post/createGodraysLight.ts`                    | The unlit sun whose one map the god rays march through                                       |
+| `packages/genshin-engine/src/post/createPostPipeline.ts`                    | The frame after the scene: outlines, occlusion, god rays, fog, bloom, grade and AA           |
+| `packages/genshin-engine/src/post/createOcclusionNode.ts`                   | The screen-space occlusion over the depth, the scene's and the witness's                     |
+| `packages/genshin-engine/src/post/createHeightFogNode.ts`                   | The height fog integrated along each pixel's ray                                             |
+| `packages/genshin-engine/src/models/nodes/GameBloomNode.ts`                 | The game's bloom: prefilter, four-level box and blur chain, and the weighted compose         |
+| `packages/genshin-engine/src/renderer/constants.ts`                         | The tone curve's contrast and exposure, the none every canvas passes, and the bloom's values |
+| `packages/genshin-engine/src/post/toneMapGenshinNode.ts`                    | The game's tone curve, which the post pipeline ends on                                       |
+| `packages/genshin-world/src/services/tuning/createLookVariables.ts`         | The look's uniforms as development variables, in the panel's Look tab                        |
+| `packages/genshin-engine/src/post/toSceneColor.ts`                          | A measured display colour as the scene colour the tone curve shows as it                     |
+| `packages/genshin-engine/src/post/computeWhiteBalance.ts`                   | The white balance the frame passes through before the tone curve                             |
+| `packages/genshin-engine/src/post/computeGradeLut.ts`                       | A region's grade as a cube of display colours                                                |
+| `packages/genshin-engine/src/renderer/QualityTierSettingsMap.ts`            | What each tier spends, and what none drops                                                   |
+| `packages/genshin-world/src/components/World/Windrise/Index.vue`            | The Windrise scene: its lights, look, ground, water, grass and landmarks                     |
+| `packages/genshin-world/src/services/windrise/constants.ts`                 | Windrise's ramp, sun, fog, shadow reach and grade                                            |
+| `packages/genshin-world/src/composables/usePostPipeline.ts`                 | The engine's chain, rebuilt on a new camera or tier                                          |
+| `packages/genshin-world/src/composables/world/windrise/useGenshinTuning.ts` | Development's tuning panel over the look                                                     |
 
 ## Notes
 
 - **Characters are not styled here.** Character shading, with its face shadow map, hair highlights and material masks, is the character page's subject, not yet built. The environment material stays the one the world uses.
-- **The ramp is a small texture, not a TSL function.** A row of sixty-four bytes filtered linearly is as smooth as the function would be, costs one texel fetch, and is regenerated in place when the tuning panel moves the step (`packages/genshin-world/src/services/windrise/constants.ts` for its 64 bytes; `packages/genshin-engine/src/materials/createRampTexture.ts` for the linear filter; `packages/genshin-world/src/composables/useGenshinTuning.ts` for the regeneration).
+- **The ramp is a small texture, not a TSL function.** A row of sixty-four bytes filtered linearly is as smooth as the function would be, costs one texel fetch, and is regenerated in place when the tuning panel moves the step (`packages/genshin-world/src/services/windrise/constants.ts` for its 64 bytes; `packages/genshin-engine/src/materials/createRampTexture.ts` for the linear filter; `packages/genshin-world/src/composables/world/windrise/useGenshinTuning.ts` for the regeneration).
 - **The god rays' sun is not free.** It lights nothing, but three evaluates every light's shadow in every material that receives shadows. A light three can render a shadow for without any material reading it would remove that.
 
 ## Sources
@@ -139,7 +139,7 @@ In a Vite development build, `useGenshinTuning` registers the look's uniforms wi
 - [ ] **Over a valley nearly every ray reaches its most opacity, so the frame is veiled half in the sun's colour** — no source yet: no Windrise frame with the god rays drawn exists, since no scene draws them yet. NEEDS-RUN: a WorldScreen capture of Windrise once a scene hands the chain its sun.
 - [ ] **Windrise's daylit sky is brighter than the bloom threshold over most of its area** — no source yet: no measured share of a Windrise frame above the bloom threshold is on disk. NEEDS-RUN: the share of a Windrise capture's pixels above `GENSHIN_BLOOM_THRESHOLD` (`packages/genshin-engine/src/renderer/constants.ts`).
 - [ ] **The curve lifts the dark half of the range well above Khronos' PBR Neutral** — no source yet: no numeric comparison of the curve with PBR Neutral over the range is on disk. NEEDS-RUN: a script that evaluates the curve (the comment on `GENSHIN_TONE_MAPPING` in `packages/genshin-engine/src/renderer/constants.ts`) against PBR Neutral from zero to one and prints the lift at each tenth.
-- [ ] **The grade is authored as numbers against the region's reference screenshots, never sampled from their pixels** — no source yet: `packages/genshin-world/src/composables/useGenshinTuning.ts` (its `useGenshinTuning` declaration) says nothing of how the grade was set, and no Windrise grade record names the screenshots or says whether a pixel was sampled. STILL OPEN: searched that file and `packages/genshin-world/src/services/windrise/` for "by eye" and "sampled"; only the reference hour, in the comment on `WINDRISE_START_MINUTES` in `packages/genshin-world/src/services/windrise/constants.ts`, matches.
+- [ ] **The grade is authored as numbers against the region's reference screenshots, never sampled from their pixels** — no source yet: `packages/genshin-world/src/composables/world/windrise/useGenshinTuning.ts` (its `useGenshinTuning` declaration) says nothing of how the grade was set, and no Windrise grade record names the screenshots or says whether a pixel was sampled. STILL OPEN: searched that file and `packages/genshin-world/src/services/windrise/` for "by eye" and "sampled"; only the reference hour, in the comment on `WINDRISE_START_MINUTES` in `packages/genshin-world/src/services/windrise/constants.ts`, matches.
 - [ ] **An orbit's median frame falls to about the standing still's at the High tier, with far fewer draws, and a walk costs more draws** — no source yet: no WorldScreen trace giving a median frame and draw counts for an orbit and a standing camera is on disk; the stalls summary holds maxima only. NEEDS-RUN: a WorldScreen trace of an orbit and a standing camera at the High tier, printing each one's median frame and draw count.
 - [ ] **Every generator is benched at two scales or more** — contradicted by the bench files: `packages/genshin-engine/src/vegetation/computeScatterPoints.ts`, which runs once per finest tile, and the piece loop behind `createWorldHeight` (`packages/genshin-world/src/services/world/createTerrainPiecesHeight.ts`) have no `*.bench.ts` beside them, and no bench file under `packages/genshin-engine/src` or `packages/genshin-world/src` names either.
 - [ ] **What holds the cold orbit's slowest frames is the GPU's throughput, and the walk's main thread is the slower** — no source yet: no WorldScreen trace of queue-wait times for the cold orbit's slowest frames is on disk; `{data-root}/genshin-parity/stalls/WorldScreen-1600x900-scale1-trace.json` is a call profile that names "GPUQueue.submit" but no wait. NEEDS-RUN: a WorldScreen trace that records queue waits per frame for the cold orbit.

@@ -5,7 +5,7 @@ import type { PerspectiveCamera } from "three";
 import type { SceneClock } from "vue-threejs-headless";
 
 import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
-import { useRegionData } from "#src/composables/useRegionData";
+import { useRegionData } from "#src/composables/world/windrise/useRegionData";
 import { ChestKind } from "#src/models/chest/ChestKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { WorldLayer } from "#src/models/world/WorldLayer";

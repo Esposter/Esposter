@@ -4,7 +4,7 @@ import type { GameClock } from "genshin-engine";
 import type { Camera } from "three";
 import type { SceneClock } from "vue-threejs-headless";
 
-import { useResidentSpots } from "#src/composables/useResidentSpots";
+import { useResidentSpots } from "#src/composables/world/windrise/useResidentSpots";
 import { DAY_END_MINUTES, DAY_START_MINUTES } from "#src/services/resident/constants";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";

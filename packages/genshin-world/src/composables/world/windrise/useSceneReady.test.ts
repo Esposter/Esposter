@@ -1,6 +1,6 @@
 import type { PostPipeline } from "genshin-engine";
 
-import { useSceneReady } from "#src/composables/useSceneReady";
+import { useSceneReady } from "#src/composables/world/windrise/useSceneReady";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { describe, expect, test, vi } from "vitest";
 import { effectScope, ref, shallowRef } from "vue";
