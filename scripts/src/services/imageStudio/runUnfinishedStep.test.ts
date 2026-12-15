@@ -1,13 +1,13 @@
 import { getStepMarker } from "#src/services/imageStudio/getStepMarker";
 import { runUnfinishedStep } from "#src/services/imageStudio/runUnfinishedStep";
-import { setupTempDirectory } from "#src/services/imageStudio/setupTempDirectory.test";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test, vi } from "vitest";
 
 describe(runUnfinishedStep, () => {
-  const getDirectory = setupTempDirectory("run-unfinished-step-");
+  const getDirectory = setupTemporaryRoot("run-unfinished-step-");
   const getOutput = () => join(getDirectory(), TEST_FILENAME);
   const getMarker = () => getStepMarker(getOutput());
 

@@ -1,12 +1,12 @@
-import { setupTempDirectory } from "#src/services/imageStudio/setupTempDirectory.test";
 import { stageImageStudioModel } from "#src/services/imageStudio/stageImageStudioModel";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 describe(stageImageStudioModel, () => {
-  const getDirectory = setupTempDirectory("stage-image-studio-model-");
+  const getDirectory = setupTemporaryRoot("stage-image-studio-model-");
 
   test("the model folder holds the build and its notices, and nothing an earlier model left", async () => {
     expect.hasAssertions();

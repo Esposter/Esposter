@@ -1,6 +1,6 @@
 import { quantizeConvertBuild } from "#src/services/imageStudio/quantizeConvertBuild";
-import { setupTempDirectory } from "#src/services/imageStudio/setupTempDirectory.test";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -11,7 +11,7 @@ vi.mock(import("#src/services/imageStudio/runConvertStep"), () => ({
 }));
 
 describe(quantizeConvertBuild, () => {
-  const getDirectory = setupTempDirectory("quantize-convert-build-");
+  const getDirectory = setupTemporaryRoot("quantize-convert-build-");
 
   test("clears the shards an earlier run left in the build folder", async () => {
     expect.hasAssertions();
