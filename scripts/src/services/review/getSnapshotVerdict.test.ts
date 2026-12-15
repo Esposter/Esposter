@@ -1,8 +1,9 @@
+import { CODEX_REVIEW_AUTHOR } from "#src/services/review/constants";
 import { getSnapshotVerdict } from "#src/services/review/getSnapshotVerdict";
 import { describe, expect, test } from "vitest";
 
 describe(getSnapshotVerdict, () => {
-  const author = "chatgpt-codex-connector[bot]";
+  const author = CODEX_REVIEW_AUTHOR;
   const head = "a";
   const clean = { commit_sha: head, has_any_findings: false, has_unresolved_findings: false, status: "completed" };
   const summary = (review: object) => ({

@@ -17,7 +17,7 @@ describe(closeSettledIssue, () => {
       expect.hasAssertions();
 
       vi.mocked(runGit).mockReturnValue("0\n");
-      const issue = { body: "- `a:1`", createdAt: new Date(0), number: 1, title: "a" };
+      const issue = { body: "- `a`", createdAt: new Date(0), number: 1, title: "a" };
 
       expect(closeSettledIssue(issue, [{ index: 0, outcome, reason: "b" }])).toBe(false);
       expect(runGh).not.toHaveBeenCalled();
