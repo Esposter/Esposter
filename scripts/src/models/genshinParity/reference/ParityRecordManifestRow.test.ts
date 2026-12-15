@@ -1,4 +1,5 @@
 import { parityRecordManifestRowSchema } from "#src/models/genshinParity/reference/ParityRecordManifestRow";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test } from "vitest";
 
 describe("parityRecordManifestRowSchema", () => {
@@ -8,7 +9,7 @@ describe("parityRecordManifestRowSchema", () => {
     const HASH = "0".repeat(64);
     const result = parityRecordManifestRowSchema.safeParse({
       bytes: 1,
-      path: "../escape.json",
+      path: `../${TEST_FILENAME}`,
       sha256: HASH,
       sourceFormat: "json",
     });
