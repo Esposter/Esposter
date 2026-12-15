@@ -53,11 +53,11 @@ export const createCharacterClipPlayer = (mesh: SkinnedMesh) => {
   let outgoing: AnimationAction | undefined;
   let fadeLeft = 0;
   return {
+    checkIsRotationControlled: (bone: Bone) => controls(current, bone) || controls(outgoing, bone),
     dispose: () => {
       mixer.stopAllAction();
       mixer.uncacheRoot(mesh);
     },
-    checkIsRotationControlled: (bone: Bone) => controls(current, bone) || controls(outgoing, bone),
     update: (phase: LocomotionPhase, state: KitState, kit: Kit | undefined, delta: number): boolean => {
       if (state.action !== previousAction || kit !== previousKit) {
         previousAction = state.action;

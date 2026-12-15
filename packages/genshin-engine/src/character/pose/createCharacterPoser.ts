@@ -15,8 +15,8 @@ export interface CharacterPoser {
   update: (update: CharacterPoseUpdate) => void;
 }
 interface CharacterPoseUpdate {
-  delta: number;
   checkIsRotationControlled?: ((bone: Bone) => boolean) | undefined;
+  delta: number;
   locomotion: Locomotion;
   phase: LocomotionPhase;
 }
@@ -104,7 +104,7 @@ export const createCharacterPoser = (
   let previousState: LocomotionState | undefined;
   let stridePhase = 0;
   return {
-    update: ({ delta, checkIsRotationControlled, locomotion, phase: { state, stateSeconds } }) => {
+    update: ({ checkIsRotationControlled, delta, locomotion, phase: { state, stateSeconds } }) => {
       if (state !== previousState) {
         for (const { bone, name } of posedBones) fromRotations[name].copy(bone.quaternion);
         previousState = state;
