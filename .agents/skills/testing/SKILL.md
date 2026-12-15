@@ -9,6 +9,7 @@ description: Apply when writing .test.ts or .test-d.ts files, or deciding whethe
 
 - **A lint rule for constant scope** — an AST selector cannot ask the two whole-Program questions the exceptions turn on (a helper file, a binding read from a hoisted `vi.mock` factory or an awaited initialiser); `scripts/src/workspace/source/constantScope.test.ts` is the enforcer and asks both.
 - **`isolate: false`, per project or globally.** Its apparent gain belongs to the package that fails under it, for the reason isolation exists (`references/running-the-suite.md`).
+- **A lazy `await import(...)` inside a helper's hook, so a shared helper loads when collected alone.** The `typescript` skill's rule is a static top-level import, and a lazy one only hides what the helper depends on to get past a harness quirk. The duplication it would save is a few lines of hook across two suites, so a hook block whose helper cannot load on its own (a store that reaches Phaser or the Nuxt runtime at import) stays in its suites. Nothing enforces the loading beyond the run: a collected helper that cannot load fails its own file, and no lint rule can know what loads.
 - **A count target for tests** — a cap or quota per package measures how many tests exist, not whether a regression is caught. The keep test in `references/what-earns-a-test.md` is the only gate on a test.
 
 ## Deep dives
