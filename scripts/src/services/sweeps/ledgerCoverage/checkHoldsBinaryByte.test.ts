@@ -20,8 +20,8 @@ describe(checkHoldsBinaryByte, () => {
   // A file one byte longer than a chunk, the NUL in its last byte, so a check that read only the first chunk would
   // Miss it
   test.each([
-    ["a NUL past the first chunk", Buffer.concat([Buffer.alloc(CHUNK_BYTES, "a"), Buffer.from([BINARY_BYTE])]), true],
-    ["no NUL in the whole file", Buffer.alloc(CHUNK_BYTES + 1, "a"), false],
+    ["a NUL past the first chunk", Buffer.concat([Buffer.alloc(CHUNK_BYTES, " "), Buffer.from([BINARY_BYTE])]), true],
+    ["no NUL in the whole file", Buffer.alloc(CHUNK_BYTES + 1, " "), false],
   ])("finds %s", (_description, contents, expected) => {
     expect.hasAssertions();
 

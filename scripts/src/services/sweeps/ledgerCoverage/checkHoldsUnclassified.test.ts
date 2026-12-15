@@ -19,7 +19,7 @@ describe(checkHoldsUnclassified, () => {
 
     const overlay: KitOverlay = {
       "a.b": { cause: KitProvisionalCause.Unsourced, value: 0 },
-      "a.c": { source: KitSource.Gcsim, value: 1 },
+      "a.c": { source: KitSource.Gcsim, value: 0 },
     };
 
     expect(checkHoldsUnclassified(overlay)).toBe(false);
