@@ -1,3 +1,4 @@
+import type { PoseGait } from "#src/models/character/PoseGait";
 import type { Vector3Tuple } from "three";
 
 import { MmdBoneName } from "#src/models/character/MmdBoneName";
@@ -26,16 +27,6 @@ export const POSE_CROSSFADE_SECONDS = 0.25;
 // The gaits: how far one full stride covers in metres, which sets its frequency from the state's speed, and how far its
 // Legs, knees, arms and elbows swing, in radians
 // Provisional: the strides and swings are read from a walk, a run and a sprint, not yet off the game's clips
-export interface PoseGait {
-  armBendRadians: number;
-  armSwingRadians: number;
-  kneeBendRadians: number;
-  leanRadians: number;
-  legSwingRadians: number;
-  // Fraction of a cycle spent supporting the body, shortened for gaits with a flight phase
-  stanceShare: number;
-  strideMetres: number;
-}
 const SPRINT_GAIT: PoseGait = {
   armBendRadians: 1.1,
   armSwingRadians: 0.9,
