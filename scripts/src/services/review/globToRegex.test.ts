@@ -15,10 +15,10 @@ describe(globToRegex, () => {
   test("a trailing globstar takes everything under its directory", () => {
     expect.hasAssertions();
 
-    const regex = globToRegex("packages/genshin-persona/src/personaCards/**");
+    const regex = globToRegex("a/**");
 
-    expect(regex.test("packages/genshin-persona/src/personaCards/a/b.ts")).toBe(true);
-    expect(regex.test("packages/genshin-persona/src/personaCards")).toBe(false);
+    expect(regex.test("a/b.ts")).toBe(true);
+    expect(regex.test("a")).toBe(false);
   });
 
   test("a single star takes one path segment", () => {
