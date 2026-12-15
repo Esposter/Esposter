@@ -20,15 +20,14 @@ export const setMirrorCount = (kitEffectState: KitEffectState, characterId: numb
       status.stacks = 0;
       status.secondsRemaining = 0;
     }
-    for (const effect of kitEffectState.effects) {
+    for (const effect of kitEffectState.effects)
       if (
-        effect.kind === KitEffectKind.Infusion &&
-        effect.characterId === characterId &&
-        effect.element === Element.Dendro
+        (effect.kind === KitEffectKind.Infusion &&
+          effect.characterId === characterId &&
+          effect.element === Element.Dendro) ||
+        (effect.kind === KitEffectKind.Field && effect.id === MIRROR_DECAY_FIELD_ID)
       )
         effect.secondsRemaining = 0;
-      if (effect.kind === KitEffectKind.Field && effect.id === MIRROR_DECAY_FIELD_ID) effect.secondsRemaining = 0;
-    }
     return;
   }
   addKitStatus(kitEffectState, characterId, {
