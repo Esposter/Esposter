@@ -8,6 +8,7 @@ import { serializeNoteMarkdown } from "#shared/services/resource/note/serializeN
 import { importFile } from "#src/services/file/importFile";
 import { validateFileWithAlert } from "#src/services/file/validateFileWithAlert";
 import { NOTE_MARKDOWN_ACCEPT } from "#src/services/resource/constants";
+import { exportOpenResource } from "#src/services/resource/exportOpenResource";
 import { useResourceStore } from "#src/store/resource/index";
 import { useNoteStore } from "#src/store/resource/note/index";
 import { useNotePortableDialogStore } from "#src/store/resource/note/portableDialog";
@@ -19,17 +20,13 @@ import { downloadFile, InvalidOperationError, Operation } from "@esposter/shared
 // Note's dialogs mount, which replaces nothing until the reader confirms
 export const createNoteMarkdownPortableFormat = (): PortableFormat => ({
   export: async () => {
-    const resourceStore = useResourceStore();
-    const { currentResourceId, resource } = storeToRefs(resourceStore);
-    const resourceId = currentResourceId.value;
     const noteStore = useNoteStore();
     const { loadContent } = noteStore;
-    await loadContent();
-    if (currentResourceId.value !== resourceId || !resource.value) return;
-
-    const { note } = storeToRefs(noteStore);
-    const markdown = serializeNoteMarkdown(note.value.doc);
-    downloadFile(`${trimFileExtension(resource.value.name)}.md`, markdown, MimeType.Markdown);
+    await exportOpenResource(loadContent, (name) => {
+      const { note } = storeToRefs(noteStore);
+      const markdown = serializeNoteMarkdown(note.value.doc);
+      downloadFile(`${trimFileExtension(name)}.md`, markdown, MimeType.Markdown);
+    });
   },
   icon: "i-mdi:language-markdown",
   import: async () => {

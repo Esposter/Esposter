@@ -7,6 +7,7 @@ import { importFile } from "#src/services/file/importFile";
 import { validateFileWithAlert } from "#src/services/file/validateFileWithAlert";
 import { parseBlueprintManifest } from "#src/services/resource/blueprint/parseBlueprintManifest";
 import { stringifyBlueprintManifest } from "#src/services/resource/blueprint/stringifyBlueprintManifest";
+import { exportOpenResource } from "#src/services/resource/exportOpenResource";
 import { useBlueprintStore } from "#src/store/resource/blueprint/index";
 import { useResourceStore } from "#src/store/resource/index";
 import { useVersionHistoryStore } from "#src/store/resource/versionHistory";
@@ -18,20 +19,12 @@ import { downloadFile } from "@esposter/shared";
 // Only Save makes the saved manifest
 export const createBlueprintPortableFormat = (): PortableFormat => ({
   export: async () => {
-    const resourceStore = useResourceStore();
-    const { currentResourceId, resource } = storeToRefs(resourceStore);
-    const resourceId = currentResourceId.value;
     const blueprintStore = useBlueprintStore();
     const { loadContent } = blueprintStore;
-    await loadContent();
-    if (currentResourceId.value !== resourceId || !resource.value) return;
-
-    const { blueprint } = storeToRefs(blueprintStore);
-    downloadFile(
-      `${trimFileExtension(resource.value.name)}.json`,
-      stringifyBlueprintManifest(blueprint.value),
-      MimeType.Json,
-    );
+    await exportOpenResource(loadContent, (name) => {
+      const { blueprint } = storeToRefs(blueprintStore);
+      downloadFile(`${trimFileExtension(name)}.json`, stringifyBlueprintManifest(blueprint.value), MimeType.Json);
+    });
   },
   icon: "i-mdi:code-json",
   import: async () => {
