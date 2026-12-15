@@ -7,6 +7,7 @@ import type { parseCabMap as baseParseCabMap } from "#src/services/recreation/an
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { extractComponent } from "#src/services/genshinAssets/shared/extractComponent";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
+import { PROVENANCE_NAME } from "#src/services/provenance/constants";
 import { readProvenance } from "#src/services/provenance/readProvenance";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -117,6 +118,7 @@ describe(extractComponent, () => {
     const { assets } = getComponentDirectory(COMPONENT);
     mkdirSync(assets, { recursive: true });
     writeFileSync(join(assets, TEST_FILENAME), " ");
+    writeFileSync(join(EXTRACTED_ROOT, PROVENANCE_NAME), " ");
     // The run takes its copy of the meshes away, so the copy cannot be swapped in once the run has finished
     exportResolvedAssets.mockImplementationOnce((_assets, _types, directory) => {
       rmSync(directory, { force: true, recursive: true });
@@ -126,5 +128,7 @@ describe(extractComponent, () => {
     await expect(extractComponent(COMPONENT)).rejects.toHaveProperty("code", "ENOENT");
 
     expect(readFileSync(join(assets, TEST_FILENAME), "utf8")).toBe(" ");
+    // The stamp is still the previous export's, not one naming the run that failed to swap
+    expect(readFileSync(join(EXTRACTED_ROOT, PROVENANCE_NAME), "utf8")).toBe(" ");
   });
 });

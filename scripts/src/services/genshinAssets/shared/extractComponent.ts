@@ -65,7 +65,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
   // The export's three folders are built beside their live copies.
   // They are swapped in once the run has finished.
   // So a run that fails leaves the export it would have replaced in place.
-  return withStagedFolders(
+  const { report, sources } = await withStagedFolders(
     { assets: directory.assets, layout: directory.layout, world: directory.world },
     async (staged) => {
       const stagedDirectory = { ...directory, ...staged };
@@ -154,15 +154,8 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
       // A derived one was exported by its derivation, which read the placements from it.
       if (options.world) await exportWorld(options.world, stagedDirectory.world);
       const worldLines = world ? await extractWorld(world, stagedDirectory) : [];
-      // A derived world's names come from the asset-path index, so its stamp names the index's commit and SHA-256
-      await writeProvenance(directory.root, {
-        command: `extract ${component}`,
-        producerPaths: EXTRACT_PRODUCER_PATHS,
-        sources: derived ? [ASSET_PATH_INDEX_SOURCE] : [],
-        tools: [ANIMESTUDIO_TOOL],
-      });
       const unresolved = [...closure.unresolved, ...drawn.unresolved, ...sharedNames, ...sampled.unresolved];
-      return [
+      const summary = [
         `${closure.objects.length} objects reached from ${roots.length} roots, ${drawn.assets.length} meshes and materials, ${sampled.assets.length} textures`,
         ...(derived?.lines ?? []),
         ...worldLines,
@@ -170,6 +163,16 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
           ? [`${unresolved.length} unresolved:`, ...unresolved.map((line) => `  ${line}`)]
           : []),
       ].join("\n");
+      // A derived world's names come from the asset-path index, so its stamp names the index's commit and SHA-256
+      return { report: summary, sources: derived ? [ASSET_PATH_INDEX_SOURCE] : [] };
     },
   );
+  // The stamp is written once the swap has succeeded, so a swap that fails leaves the previous export's stamp beside it
+  await writeProvenance(directory.root, {
+    command: `extract ${component}`,
+    producerPaths: EXTRACT_PRODUCER_PATHS,
+    sources,
+    tools: [ANIMESTUDIO_TOOL],
+  });
+  return report;
 };
