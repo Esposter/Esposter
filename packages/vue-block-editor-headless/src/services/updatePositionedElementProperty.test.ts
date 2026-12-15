@@ -22,6 +22,7 @@ import { describe, expect, test } from "vitest";
 
 describe(updatePositionedElementProperty, () => {
   const POSITIONED_DOCUMENT: PositionedDocument = { elements: [POSITIONED_RECTANGLE, POSITIONED_ARROW] };
+  const altText = " ";
 
   test("setting a shape's fill replaces it and leaves the shape in place", () => {
     expect.hasAssertions();
@@ -46,16 +47,13 @@ describe(updatePositionedElementProperty, () => {
       y: 0,
     };
     const imageDocument: PositionedDocument = { elements: [image, POSITIONED_RECTANGLE] };
-    const operations = updatePositionedElementProperty(imageDocument, 0, {
-      property: "altText",
-      value: "Quarterly chart",
-    });
+    const operations = updatePositionedElementProperty(imageDocument, 0, { property: "altText", value: altText });
     const editedDocument = applyPositionedEdit(imageDocument, operations);
 
-    expect(editedDocument?.elements[0]).toStrictEqual({ ...image, altText: "Quarterly chart" });
-    expect(
-      updatePositionedElementProperty(imageDocument, 1, { property: "altText", value: "Quarterly chart" }),
-    ).toStrictEqual([]);
+    expect(editedDocument?.elements[0]).toStrictEqual({ ...image, altText });
+    expect(updatePositionedElementProperty(imageDocument, 1, { property: "altText", value: altText })).toStrictEqual(
+      [],
+    );
   });
 
   test("setting an arrow's route replaces its path kind", () => {

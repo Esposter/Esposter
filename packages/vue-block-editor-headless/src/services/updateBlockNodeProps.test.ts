@@ -11,13 +11,13 @@ describe(updateBlockNodeProps, () => {
 
     const { document } = applyPatches(
       TEST_DOCUMENT,
-      updateBlockNodeProps<HeadingNodeProps>("/content/0/props/children/0", { text: "x" }),
+      updateBlockNodeProps<HeadingNodeProps>("/content/0/props/children/0", { text: " " }),
     );
 
     expect(document.content).toStrictEqual([
       {
         props: {
-          children: [{ props: { id: TEST_HEADING_ID, text: "x" }, type: "heading" }],
+          children: [{ props: { id: TEST_HEADING_ID, text: " " }, type: "heading" }],
           id: TEST_SECTION_ID,
           title: "",
         },
