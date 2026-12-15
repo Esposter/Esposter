@@ -18,10 +18,12 @@ describe("build", () => {
   let precachedUrls: (string | undefined)[] = [];
 
   beforeAll(() => {
-    const { status, stderr } = spawnSync(process.execPath, [NUXT_BINARY, "build", FIXTURE_DIRECTORY], {
-      cwd: FIXTURE_DIRECTORY,
-      encoding: "utf8",
-    });
+    // Unhead still calls OXC with the deprecated experimentalRawTransfer option.
+    const { status, stderr } = spawnSync(
+      process.execPath,
+      ["--disable-warning=OXC_PARSER_EXPERIMENTAL_RAW_TRANSFER", NUXT_BINARY, "build", FIXTURE_DIRECTORY],
+      { cwd: FIXTURE_DIRECTORY, encoding: "utf8" },
+    );
     assert.strictEqual(stderr, "");
     assert.strictEqual(status, 0);
     serviceWorker = readFileSync(join(PUBLIC_DIRECTORY, "sw.js"), "utf8");

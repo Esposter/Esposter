@@ -4,5 +4,6 @@
  * out to whatever listened on the default port, so a running dev server answered with the real router and a suite
  * failed only while one was up. On this origin a missed request fails at once. */
 export const getNuxtEnvironmentOptions = (rootDirectory: string) => ({
-  nuxt: { rootDir: rootDirectory, url: "http://nuxt.test" },
+  // The autosave tests register temporary routes for mounting and leaving the editor.
+  nuxt: { overrides: { experimental: { staticRoutes: false } }, rootDir: rootDirectory, url: "http://nuxt.test" },
 });
