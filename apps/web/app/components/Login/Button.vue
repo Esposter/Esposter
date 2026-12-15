@@ -5,7 +5,7 @@ import { authClient } from "#src/services/auth/authClient";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useAlertStore } from "#src/store/alert";
 import { toTitleCase } from "#src/util/text/toTitleCase";
-import { getResultAsync, noop } from "@esposter/shared";
+import { getResultAsync, noop, RoutePath } from "@esposter/shared";
 
 defineProps<LoginButtonProps>();
 const { signIn } = authClient;
@@ -26,7 +26,7 @@ const isPending = ref(false);
       // Never starting at all, which nothing else would say — and the spinner has to clear on both paths
       await getResultAsync(() =>
         signIn.social(
-          { provider },
+          { callbackURL: RoutePath.Index, provider },
           {
             onError: ({ error }) => {
               createAlert(error.message, 'error');
