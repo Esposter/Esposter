@@ -15,7 +15,7 @@ describe(uploadArchive, () => {
   const chunkBytes = 6 * KIBIBYTE * KIBIBYTE;
   const failingArchive = async function* () {
     yield new Uint8Array(chunkBytes);
-    throw new InvalidOperationError(Operation.Create, "archive", "stopped after its first part");
+    throw new InvalidOperationError(Operation.Create, "archive", " ");
   };
   const { getBucket } = setupMockBucket(StorageBucket.UserAssets);
 
@@ -23,9 +23,9 @@ describe(uploadArchive, () => {
     expect.hasAssertions();
 
     const chunks = [1, 2].map((byte) => new Uint8Array(chunkBytes).fill(byte));
-    await uploadArchive(getBucket(), "archive.zip", toChunks(chunks));
+    await uploadArchive(getBucket(), "a", toChunks(chunks));
 
-    const archiveObject = await getBucket().get("archive.zip");
+    const archiveObject = await getBucket().get("a");
     assert.exists(archiveObject);
 
     // Compared as bytes in one native pass, since an element-wise equality over 12 MiB runs near the test's timeout
@@ -36,11 +36,9 @@ describe(uploadArchive, () => {
   test("leaves no object when the archive fails after a part is sent", async () => {
     expect.hasAssertions();
 
-    await expect(
-      uploadArchive(getBucket(), "abandoned.zip", failingArchive()),
-    ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Create, name: archive, stopped after its first part]`,
+    await expect(uploadArchive(getBucket(), "a", failingArchive())).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Create, name: archive,  ]`,
     );
-    await expect(getBucket().get("abandoned.zip")).resolves.toBeNull();
+    await expect(getBucket().get("a")).resolves.toBeNull();
   });
 });
