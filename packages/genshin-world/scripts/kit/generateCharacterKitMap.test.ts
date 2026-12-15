@@ -1,4 +1,4 @@
-import { CHARACTER_KIT_MAP_NAME, KIT_MODULE_DIRECTORY } from "#scripts/kit/constants";
+import { CHARACTER_KIT_MAP_DIRECTORY, CHARACTER_KIT_MAP_FILE_NAME, KIT_MODULE_DIRECTORY } from "#scripts/kit/constants";
 import { generateCharacterKitMap } from "#scripts/kit/generateCharacterKitMap";
 import formatterConfiguration from "@esposter/configuration/oxfmt";
 import { createTempDirectory } from "@esposter/shared-node/cache";
@@ -8,22 +8,22 @@ import { format } from "oxfmt";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 describe(generateCharacterKitMap, () => {
-  const MAP_FILE_NAME = `${CHARACTER_KIT_MAP_NAME}.ts`;
   let packageDirectory: string;
+  let kitDirectory: string;
 
   const createMap = async (): Promise<string> => {
-    const kitDirectory = join(packageDirectory, "src", KIT_MODULE_DIRECTORY);
     await mkdir(kitDirectory, { recursive: true });
     await writeFile(
       join(kitDirectory, "ayakaKit.ts"),
       "export const AYAKA_CHARACTER_ID = 10_000_002;\nexport const createAyakaKitBehaviour = () => {};\n",
     );
     await generateCharacterKitMap(packageDirectory);
-    return readFile(join(packageDirectory, "src", "generated", "characterKitMap", MAP_FILE_NAME), "utf8");
+    return readFile(join(packageDirectory, CHARACTER_KIT_MAP_DIRECTORY, CHARACTER_KIT_MAP_FILE_NAME), "utf8");
   };
 
   beforeEach(async () => {
     packageDirectory = await createTempDirectory("character-kit-map-");
+    kitDirectory = join(packageDirectory, "src", KIT_MODULE_DIRECTORY);
   });
 
   afterEach(async () => {
@@ -33,13 +33,13 @@ describe(generateCharacterKitMap, () => {
   test("leaves only the current map in its folder", async () => {
     expect.hasAssertions();
 
-    const generatedDirectory = join(packageDirectory, "src", "generated", "characterKitMap");
+    const generatedDirectory = join(packageDirectory, CHARACTER_KIT_MAP_DIRECTORY);
     await mkdir(generatedDirectory, { recursive: true });
     await writeFile(join(generatedDirectory, "CharacterIdCreateKitMap.ts"), "");
-    await mkdir(join(packageDirectory, "src", KIT_MODULE_DIRECTORY), { recursive: true });
+    await mkdir(kitDirectory, { recursive: true });
     await generateCharacterKitMap(packageDirectory);
 
-    await expect(readdir(generatedDirectory)).resolves.toStrictEqual([MAP_FILE_NAME]);
+    await expect(readdir(generatedDirectory)).resolves.toStrictEqual([CHARACTER_KIT_MAP_FILE_NAME]);
   });
 
   test("opens with a file-level oxlint directive, its reason beside it", async () => {
@@ -56,7 +56,7 @@ describe(generateCharacterKitMap, () => {
     expect.hasAssertions();
 
     const text = await createMap();
-    const { code, errors } = await format(MAP_FILE_NAME, text, formatterConfiguration);
+    const { code, errors } = await format(CHARACTER_KIT_MAP_FILE_NAME, text, formatterConfiguration);
 
     expect(errors).toStrictEqual([]);
     expect(code).toBe(text);
