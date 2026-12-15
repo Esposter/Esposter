@@ -26,7 +26,8 @@ export const createMockAuthSession = async (
           emailVerified: true,
           id: v7(),
           image: "image",
-          name: "name",
+          // Unique, since the user search matches by name and a shared one makes every mock user a hit
+          name: v7(),
           updatedAt: createdAt,
         })
         .returning(),
