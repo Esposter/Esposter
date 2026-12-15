@@ -2,6 +2,8 @@
 import type { VueWrapper } from "@vue/test-utils";
 
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
+import { createSurveyDocument } from "#src/components/Resource/Survey/Creator/createSurveyDocument.test";
+import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import ResourceSurveyCreatorTheme from "#src/components/Resource/Survey/Creator/Theme.vue";
 import { chooseFile } from "#src/components/Ui/chooseFile.test";
 import { chooseOption } from "#src/components/Ui/chooseOption.test";
@@ -41,7 +43,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { accentColor, backgroundImage: "" } } }));
+      load(createSurveyDocument({ accentColor, backgroundImage: "" }));
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
 
@@ -53,14 +55,11 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { accentColor, backgroundImage: "" } } }));
+      load(createSurveyDocument({ accentColor, backgroundImage: "" }));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
-      await component
-        .findAll("button")
-        .find((button) => button.text() === "Clear accent colour")
-        ?.trigger("click");
+      await getButtonByText(component, "Clear accent colour")?.trigger("click");
       await flushPromises();
 
       expect(surveyDocument.value.root.props.accentColor).toBe("");
@@ -71,7 +70,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
+      load(createSurveyDocument({ backgroundImage: "" }));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
@@ -85,7 +84,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
+      load(createSurveyDocument({ backgroundImage: "" }));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
@@ -125,7 +124,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
+      load(createSurveyDocument({ backgroundImage: "" }));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
       const { sweep, track } = useSurveyFiles();
       track(surveyDocument.value);
@@ -136,10 +135,7 @@ describe("resourceSurveyCreatorTheme", () => {
       const logoField = findFileField(component, "Logo");
       assert.exists(logoField);
       await chooseFile(logoField, new File(["a"], "a", { type: "image/png" }));
-      await component
-        .findAll("button")
-        .find((button) => button.text() === "Remove logo")
-        ?.trigger("click");
+      await getButtonByText(component, "Remove logo")?.trigger("click");
       await flushPromises();
       sweep(surveyDocument.value);
 
@@ -151,7 +147,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
+      load(createSurveyDocument({ backgroundImage: "" }));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
       const url = "b";
       uploadFile.mockResolvedValue(url);
@@ -169,14 +165,11 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "b" } } }));
+      load(createSurveyDocument({ backgroundImage: "b" }));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
-      await component
-        .findAll("button")
-        .find((button) => button.text() === "Remove background picture")
-        ?.trigger("click");
+      await getButtonByText(component, "Remove background picture")?.trigger("click");
       await flushPromises();
 
       expect(surveyDocument.value.root.props.backgroundImage).toBe("");
@@ -187,7 +180,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
+      load(createSurveyDocument({ backgroundImage: "" }));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
       const alertStore = useAlertStore();
       const { alerts } = storeToRefs(alertStore);
@@ -207,7 +200,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
+      load(createSurveyDocument({ backgroundImage: "" }));
       const { promise, resolve } = Promise.withResolvers<string>();
       uploadFile.mockReturnValueOnce(promise);
 
@@ -229,7 +222,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "a" } } }));
+      load(createSurveyDocument({ backgroundImage: "a" }));
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
 

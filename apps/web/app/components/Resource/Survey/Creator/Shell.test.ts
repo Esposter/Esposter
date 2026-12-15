@@ -1,5 +1,6 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
+import { getButtonByText } from "#src/components/Resource/Survey/Creator/getButtonByText.test";
 import ResourceSurveyCreatorShell from "#src/components/Resource/Survey/Creator/Shell.vue";
 import { SurveyEditorRegion } from "#src/models/resource/survey/SurveyEditorRegion";
 import { SurveyEditorSelectionKind } from "#src/models/resource/survey/SurveyEditorSelectionKind";
@@ -140,10 +141,7 @@ describe("resourceSurveyCreatorShell", () => {
     const component = await mountSuspendedInHost(ResourceSurveyCreatorShell);
     isPreview.value = true;
     await nextTick();
-    await component
-      .findAll("button")
-      .find((button) => button.text() === "Complete")
-      ?.trigger("click");
+    await getButtonByText(component, "Complete")?.trigger("click");
     await flushPromises();
 
     expect(component.find("table").exists()).toBe(true);
@@ -210,10 +208,7 @@ describe("resourceSurveyCreatorShell", () => {
     expect(inspectorSheet?.element.open).toBe(false);
 
     // The shell draws a button for each sheet, named by the region it opens
-    await component
-      .findAll("button")
-      .find((button) => button.text() === SurveyEditorRegionNameMap[SurveyEditorRegion.Inspector])
-      ?.trigger("click");
+    await getButtonByText(component, SurveyEditorRegionNameMap[SurveyEditorRegion.Inspector])?.trigger("click");
     await flushPromises();
 
     expect(inspectorSheet?.element.open).toBe(true);

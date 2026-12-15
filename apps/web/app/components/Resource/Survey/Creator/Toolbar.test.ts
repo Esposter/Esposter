@@ -1,5 +1,6 @@
 // @vitest-environment nuxt
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
+import { createSurveyDocument } from "#src/components/Resource/Survey/Creator/createSurveyDocument.test";
 import ResourceSurveyCreatorToolbar from "#src/components/Resource/Survey/Creator/Toolbar.vue";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { flushPromises } from "@vue/test-utils";
@@ -12,7 +13,7 @@ describe("resourceSurveyCreatorToolbar", () => {
 
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
-    load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
+    load(createSurveyDocument({ backgroundImage: "" }));
     const component = await mountSuspendedInHost(ResourceSurveyCreatorToolbar);
 
     expect(component.get('[aria-label="Undo"]').attributes("aria-disabled")).toBe("true");
@@ -47,7 +48,7 @@ describe("resourceSurveyCreatorToolbar", () => {
 
     const surveyCreatorStore = useSurveyCreatorStore();
     const { load } = surveyCreatorStore;
-    load(surveyDocumentSchema.parse({ content: [], root: { props: { backgroundImage: "" } } }));
+    load(createSurveyDocument({ backgroundImage: "" }));
     const component = await mountSuspendedInHost(ResourceSurveyCreatorToolbar);
 
     expect(component.find('[aria-label="Import"]').exists()).toBe(false);
