@@ -36,7 +36,11 @@ const createConnection = () => ({
 type Connection = ReturnType<typeof createConnection>;
 
 // Accepts a socket on the object under the tags its connection's user and session name, as its upgrade does
-const acceptConnectionSocket = (state: MockObjectState, socket: WebSocket, connection: Connection) => {
+const acceptConnectionSocket = (
+  state: MockObjectState,
+  socket: ReturnType<typeof createSocket>,
+  connection: Connection,
+) => {
   state.ctx.acceptWebSocket(socket, [
     getUserSocketTag(connection.profile.userId),
     getSessionSocketTag(connection.sessionId),
