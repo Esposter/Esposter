@@ -36,7 +36,7 @@ export const dataExportsInUser = sqliteTable(
       .references(() => usersInAuth.id, { onDelete: "cascade" }),
   },
   {
-    extraConfig: ({ dataExportStatus, userId }) => [
+    extraConfig: ({ dataExportStatus, requestedAt, userId }) => [
       // Bounds the work an account can start: a second request while one export is queued or building finds the first
       // One rather than inserting another row
       createIndex("dataExports", [userId], {
@@ -44,8 +44,9 @@ export const dataExportsInUser = sqliteTable(
         where: sql`${dataExportStatus} IN ('${sql.raw(DataExportStatus.Queued)}', '${sql.raw(DataExportStatus.Building)}')`,
       }),
       // The cascade from a user's deletion reads every export of that user, whatever its status, which the partial
-      // Index above cannot serve
-      createIndex("dataExports", [userId]),
+      // Index above cannot serve, and the settings page reads the latest of them, so the leading column serves the
+      // Cascade and the descending request time the page's order
+      createIndex("dataExports", [userId, sql`${requestedAt} DESC`]),
     ],
     schema: userSchema,
   },
