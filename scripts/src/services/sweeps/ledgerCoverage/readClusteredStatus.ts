@@ -10,9 +10,8 @@ import { readLedgerStatus } from "#src/services/sweeps/ledgerCoverage/readLedger
 import { statSync } from "node:fs";
 import { join } from "node:path";
 
-// Where the file-based questions stand, as the clusters a sample draws from: the files open for any question cut into
-// Clusters now, so a cluster holds only files still to read, and each question's open clusters. A file the working tree
-// No longer holds weighs nothing
+// Each file-based question's status and the clusters a sample draws from. A cluster holds only files still open for
+// A question. A file the working tree no longer holds weighs nothing
 export const readClusteredStatus = (): { clusters: FileCluster[]; statuses: LedgerCoverage[] } => {
   const { events, questionUnits } = readLedgerState();
   const statuses = readLedgerStatus(events, questionUnits);

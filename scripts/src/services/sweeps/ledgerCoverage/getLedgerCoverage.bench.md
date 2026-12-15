@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: afa0043b3a
+- Commit: 1f798b0fd6
 - Node: v26.15.0
 - OS: win32 10.0.26300 (x64)
 - CPU: AMD Ryzen 7 7730U with Radeon Graphics × 16
@@ -19,22 +19,22 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task                              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------------------------- | ------- | --------- | ------- | -------- | ------- |
-| open                              | 1.00×   | 0.2214    | ±6.13%  | 0.2620   | 10      |
-| swept                             | 0.19×   | 1.1694    | ±18.66% | 1.5567   | 10      |
-| sampled, with paths changed since | 0.094×  | 2.3502    | ±18.67% | 2.9527   | 10      |
+| open                              | 1.00×   | 0.3137    | ±15.75% | 0.4469   | 10      |
+| swept                             | 0.27×   | 1.1815    | ±16.25% | 1.6188   | 10      |
+| sampled, with paths changed since | 0.22×   | 1.4346    | ±26.36% | 2.4607   | 10      |
 
 ## getLedgerCoverage > 10000 cells
 
 | task                              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------------------------- | ------- | --------- | ------- | -------- | ------- |
-| open                              | 1.00×   | 5.0839    | ±11.79% | 6.1674   | 10      |
-| swept                             | 0.44×   | 11.5089   | ±10.78% | 14.7735  | 10      |
-| sampled, with paths changed since | 0.24×   | 21.1805   | ±19.30% | 30.9936  | 10      |
+| open                              | 1.00×   | 3.1515    | ±16.96% | 4.4410   | 10      |
+| swept                             | 0.48×   | 6.5253    | ±15.15% | 8.6593   | 10      |
+| sampled, with paths changed since | 0.2×    | 15.6591   | ±6.76%  | 18.3986  | 10      |
 
 ## getLedgerCoverage > 100000 cells
 
 | task                              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------------------------- | ------- | --------- | ------- | -------- | ------- |
-| open                              | 1.00×   | 41.3280   | ±16.64% | 55.1749  | 10      |
-| swept                             | 0.39×   | 105.3293  | ±14.55% | 141.3907 | 10      |
-| sampled, with paths changed since | 0.22×   | 183.7038  | ±20.26% | 293.0142 | 10      |
+| open                              | 1.00×   | 62.3936   | ±23.96% | 108.7987 | 10      |
+| swept                             | 0.34×   | 183.6920  | ±22.64% | 300.6575 | 10      |
+| sampled, with paths changed since | 0.28×   | 219.8931  | ±16.04% | 282.6379 | 10      |

@@ -22,9 +22,7 @@ const getLedgerEvent = (type: LedgerEventType, value: string, date: string, mode
 
   if (type === LedgerEventType.Sampled) {
     const defects = second?.split(SWEPT_CELL_SEPARATOR)[1];
-    return defects !== undefined && DEFECTS_REGEX.test(defects)
-      ? { date, defects: Number(defects), ledger, model, type }
-      : undefined;
+    return defects && DEFECTS_REGEX.test(defects) ? { date, defects: Number(defects), ledger, model, type } : undefined;
   }
 
   const unit = second === undefined ? undefined : normalizeLedgerUnit(second);
