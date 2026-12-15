@@ -10,6 +10,7 @@ description: Apply when writing any TypeScript in this project.
 - **Turning `typescript/consistent-type-imports` on for `.vue`** — oxlint skips the rule there, since it cannot tell from the script block whether the template uses an import as a value. The `.ts` half is on (`disallowTypeAnnotations` off, because `vi.mock(import(…))` is the sanctioned Vitest idiom), and a `.vue` file takes `import type` from vize's `script/consistent-type-imports`, which counts the template's uses.
 - **A raw non-printing byte in a literal** — it renders as nothing in a diff, a terminal or an editor, so no reader can tell it from an empty string or its neighbour; the `\uXXXX` escape wins (`scripts/src/workspace/source/controlCharacters.test.ts`, `references/non-printing-characters.md`).
 - **Writing the older API a newer one replaces, for compatibility** — the app supports the current release of each browser engine only, and a global one of them lacks is polyfilled rather than avoided (`openspec/specs/architecture/polyfills/design.md`).
+- **A lint ban on `array[index] ?? fallback` in tests, to force `takeOne`.** `takeOne` only erases the `| undefined` the index adds and throws on nothing, and five packages cannot reach `@esposter/shared`'s (`genshin-engine` keeps its own copy, and the published packages and the persona plugin carry none), so the ban is a roster of packages it must skip — the objection that rejected a one-function-per-file plugin (`file-organization` skill). The fallback after an index stays a reviewer's finding.
 
 ## Deep dives
 
