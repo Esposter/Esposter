@@ -9,4 +9,12 @@ describe(renderOutcomeTable, () => {
       ["| Finding | Outcome | Reason |", "| --- | --- | --- |", String.raw`| a \| b | fixed | c \| d |`].join("\n"),
     );
   });
+
+  test("joins a line break in a reason onto one line, so it cannot end the row", () => {
+    expect.hasAssertions();
+
+    expect(renderOutcomeTable([{ finding: "a", outcome: "fixed", reason: "b\nc" }])).toBe(
+      ["| Finding | Outcome | Reason |", "| --- | --- | --- |", "| a | fixed | b c |"].join("\n"),
+    );
+  });
 });
