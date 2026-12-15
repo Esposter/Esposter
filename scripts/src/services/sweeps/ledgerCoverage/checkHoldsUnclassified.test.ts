@@ -9,7 +9,7 @@ describe(checkHoldsUnclassified, () => {
   test("holds an overlay with an Unclassified entry", () => {
     expect.hasAssertions();
 
-    const overlay: KitOverlay = { "a.b": { cause: KitProvisionalCause.Unclassified, value: 0 } };
+    const overlay: KitOverlay = { a: { cause: KitProvisionalCause.Unclassified, value: 0 } };
 
     expect(checkHoldsUnclassified(overlay)).toBe(true);
   });
@@ -18,8 +18,8 @@ describe(checkHoldsUnclassified, () => {
     expect.hasAssertions();
 
     const overlay: KitOverlay = {
-      "a.b": { cause: KitProvisionalCause.Unsourced, value: 0 },
-      "a.c": { source: KitSource.Gcsim, value: 0 },
+      a: { cause: KitProvisionalCause.Unsourced, value: 0 },
+      b: { source: KitSource.Gcsim, value: 0 },
     };
 
     expect(checkHoldsUnclassified(overlay)).toBe(false);

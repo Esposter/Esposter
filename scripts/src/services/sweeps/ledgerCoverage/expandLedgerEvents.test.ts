@@ -2,11 +2,12 @@ import type { LedgerEvent } from "#src/models/sweeps/ledgerCoverage/LedgerEvent"
 import type { LedgerEventExpansion } from "#src/models/sweeps/ledgerCoverage/LedgerEventExpansion";
 
 import { LedgerEventType } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
+import { EPOCH_DATE } from "#src/services/shared/fixtureConstants.test";
 import { expandLedgerEvents } from "#src/services/sweeps/ledgerCoverage/expandLedgerEvents";
 import { describe, expect, test } from "vitest";
 
 const getEvent = (fields: Partial<LedgerEvent>): LedgerEvent => ({
-  date: new Date(0).toISOString().slice(0, "YYYY-MM-DD".length),
+  date: EPOCH_DATE,
   ledger: "q",
   model: "",
   namesPaths: true,

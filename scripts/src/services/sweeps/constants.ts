@@ -17,6 +17,11 @@ export const SKILLS_DIRECTORY: string = `${AGENT_DIRECTORY}/skills`;
  */
 export const SKILLS_LOCK_FILE = "skills-lock.json";
 /**
+ * Where every kit's design lives, relative to the repository root: one folder per kit under the kits spec, holding its
+ * `design.md`.
+ */
+export const KIT_DESIGNS_DIRECTORY = "openspec/specs/genshin/kits";
+/**
  * The `.claude` symlink to `.agents`, which a scan walking the tree leaves out as a pathspec: reading it throws rather
  * than returning bytes, and testing every tree entry for a directory costs a `stat` each just to catch this one.
  */

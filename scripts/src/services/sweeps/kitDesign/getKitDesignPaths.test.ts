@@ -1,4 +1,5 @@
-import { getKitDesignPaths, KIT_DESIGNS_DIRECTORY } from "#src/services/sweeps/kitDesign/getKitDesignPaths";
+import { KIT_DESIGNS_DIRECTORY } from "#src/services/sweeps/constants";
+import { getKitDesignPaths } from "#src/services/sweeps/kitDesign/getKitDesignPaths";
 import { describe, expect, test } from "vitest";
 
 const withFolders =
