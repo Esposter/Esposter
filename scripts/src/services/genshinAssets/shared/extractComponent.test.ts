@@ -5,7 +5,7 @@ import type { readSceneLayout as baseReadSceneLayout } from "#src/services/gensh
 import type { parseCabMap as baseParseCabMap } from "#src/services/recreation/animeStudio/parseCabMap";
 
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
-import { extractComponent } from "#src/services/genshinAssets/blocks/extractComponent";
+import { extractComponent } from "#src/services/genshinAssets/shared/extractComponent";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readProvenance } from "#src/services/provenance/readProvenance";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";

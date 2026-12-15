@@ -5,8 +5,6 @@ import { linkInstalledBlocks } from "#src/services/genshinAssets/blocks/linkInst
 import { mapShard } from "#src/services/genshinAssets/blocks/mapShard";
 import { mergeCabMaps } from "#src/services/genshinAssets/blocks/mergeCabMaps";
 import { partitionBlockFiles } from "#src/services/genshinAssets/blocks/partitionBlockFiles";
-import { placeCabMap } from "#src/services/genshinAssets/blocks/placeCabMap";
-import { writeAssetIndex } from "#src/services/genshinAssets/blocks/writeAssetIndex";
 import { writeMergedAssetMap } from "#src/services/genshinAssets/blocks/writeMergedAssetMap";
 import {
   ANIMESTUDIO_MAPS_DIRECTORY,
@@ -18,6 +16,8 @@ import {
   GENSHIN_ASSETS_PRODUCER_PATHS,
   INSTALLED_BLOCKS_DIRECTORY,
 } from "#src/services/genshinAssets/shared/constants";
+import { placeCabMap } from "#src/services/genshinAssets/shared/placeCabMap";
+import { writeAssetIndex } from "#src/services/genshinAssets/shared/writeAssetIndex";
 import { writeStampedFiles } from "#src/services/provenance/writeStampedFiles";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { readFile, rm, writeFile } from "node:fs/promises";

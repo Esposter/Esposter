@@ -1,7 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
-import { extractComponent } from "#src/services/genshinAssets/blocks/extractComponent";
 import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
+import { extractComponent } from "#src/services/genshinAssets/shared/extractComponent";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { defineCommand } from "citty";
 

@@ -1,12 +1,12 @@
 import type { BlockFile } from "#src/models/genshinAssets/shared/BlockFile";
 
 import { linkBlockFiles } from "#src/services/genshinAssets/blocks/linkBlockFiles";
-import { listBlockFiles } from "#src/services/genshinAssets/blocks/listBlockFiles";
 import {
   GAME_BLOCKS_DIRECTORY,
   GAME_PERSISTENT_BLOCKS_DIRECTORY,
   INSTALLED_BLOCKS_DIRECTORY,
 } from "#src/services/genshinAssets/shared/constants";
+import { listBlockFiles } from "#src/services/genshinAssets/shared/listBlockFiles";
 import { existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
 

@@ -1,4 +1,4 @@
-import { adoptCabMap } from "#src/services/genshinAssets/blocks/adoptCabMap";
+import { adoptCabMap } from "#src/services/genshinAssets/shared/adoptCabMap";
 import { checkIsVouchedBy } from "#src/services/provenance/checkIsVouchedBy";
 import { getSidecarPath } from "#src/services/provenance/getSidecarPath";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";

@@ -1,24 +1,24 @@
 import type { Provenance } from "#src/models/provenance/Provenance";
 
-import { buildAssetMap } from "#src/services/genshinAssets/blocks/buildAssetMap";
-import { placeCabMap } from "#src/services/genshinAssets/blocks/placeCabMap";
 import { mapCommand } from "#src/services/genshinAssets/commands/mapCommand";
+import { buildAssetMap } from "#src/services/genshinAssets/shared/buildAssetMap";
+import { placeCabMap } from "#src/services/genshinAssets/shared/placeCabMap";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";
 import { defineCommand, runCommand } from "citty";
 import { describe, expect, test, vi } from "vitest";
 
 vi.mock(import("node:fs"), async (importOriginal) => ({ ...(await importOriginal()), existsSync: () => true }));
-vi.mock(import("#src/services/genshinAssets/blocks/adoptCabMap"), () => ({
+vi.mock(import("#src/services/genshinAssets/shared/adoptCabMap"), () => ({
   adoptCabMap: vi.fn<() => Promise<boolean>>(() => Promise.resolve(false)),
 }));
-vi.mock(import("#src/services/genshinAssets/blocks/buildAssetMap"), () => ({
+vi.mock(import("#src/services/genshinAssets/shared/buildAssetMap"), () => ({
   buildAssetMap: vi.fn<(shardCount?: number) => Promise<void>>(() => Promise.resolve()),
 }));
-vi.mock(import("#src/services/genshinAssets/blocks/placeCabMap"), () => ({
+vi.mock(import("#src/services/genshinAssets/shared/placeCabMap"), () => ({
   placeCabMap: vi.fn<() => Promise<void>>(() => Promise.resolve()),
 }));
-vi.mock(import("#src/services/genshinAssets/blocks/writeAssetIndex"), () => ({
+vi.mock(import("#src/services/genshinAssets/shared/writeAssetIndex"), () => ({
   writeAssetIndex: vi.fn<() => Promise<number>>(() => Promise.resolve(0)),
 }));
 vi.mock(import("#src/services/genshinAssets/shared/readGameVersion"), () => ({

@@ -1,16 +1,16 @@
 import type { SubCommandsDef } from "citty";
 
-import { adoptCabMap } from "#src/services/genshinAssets/blocks/adoptCabMap";
-import { buildAssetMap } from "#src/services/genshinAssets/blocks/buildAssetMap";
-import { placeCabMap } from "#src/services/genshinAssets/blocks/placeCabMap";
-import { writeAssetIndex } from "#src/services/genshinAssets/blocks/writeAssetIndex";
+import { adoptCabMap } from "#src/services/genshinAssets/shared/adoptCabMap";
+import { buildAssetMap } from "#src/services/genshinAssets/shared/buildAssetMap";
 import {
   ANIMESTUDIO_CAB_MAP_PATH,
   ANIMESTUDIO_TOOL,
   ASSET_MAP_PATH,
   CAB_MAP_PATH,
 } from "#src/services/genshinAssets/shared/constants";
+import { placeCabMap } from "#src/services/genshinAssets/shared/placeCabMap";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
+import { writeAssetIndex } from "#src/services/genshinAssets/shared/writeAssetIndex";
 import { checkIsVouchedBy } from "#src/services/provenance/checkIsVouchedBy";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";
 import { parseNumbers } from "#src/services/shared/parseNumbers";

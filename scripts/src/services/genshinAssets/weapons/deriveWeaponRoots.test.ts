@@ -1,8 +1,8 @@
 import type { SceneObject } from "#src/models/genshinAssets/shared/SceneObject";
 import type { CabEntry } from "#src/models/recreation/animeStudio/CabEntry";
 
-import { walkAssetClosure } from "#src/services/genshinAssets/blocks/walkAssetClosure";
 import { toObjectKey } from "#src/services/genshinAssets/shared/toObjectKey";
+import { walkAssetClosure } from "#src/services/genshinAssets/shared/walkAssetClosure";
 import { deriveWeaponRoots } from "#src/services/genshinAssets/weapons/deriveWeaponRoots";
 import { describe, expect, test } from "vitest";
 

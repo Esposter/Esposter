@@ -1,6 +1,6 @@
-import { walkAssetClosure } from "#src/services/genshinAssets/blocks/walkAssetClosure";
 import { createSceneObject } from "#src/services/genshinAssets/shared/createSceneObject.test";
 import { toObjectKey } from "#src/services/genshinAssets/shared/toObjectKey";
+import { walkAssetClosure } from "#src/services/genshinAssets/shared/walkAssetClosure";
 import { describe, expect, test } from "vitest";
 
 describe(walkAssetClosure, () => {

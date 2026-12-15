@@ -5,7 +5,6 @@ import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStu
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { EXTRACT_PRODUCER_PATHS, GROUP_BY_TYPE } from "#src/services/genshinAssets/blocks/constants";
 import { exportResolvedAssets } from "#src/services/genshinAssets/blocks/exportResolvedAssets";
-import { walkAssetClosure } from "#src/services/genshinAssets/blocks/walkAssetClosure";
 import {
   ANIMESTUDIO_TOOL,
   CAB_MAP_PATH,
@@ -23,6 +22,7 @@ import { readSceneLayout } from "#src/services/genshinAssets/shared/readSceneLay
 import { resolveObjectPointer } from "#src/services/genshinAssets/shared/resolveObjectPointer";
 import { reviveSourcePathId } from "#src/services/genshinAssets/shared/reviveSourcePathId";
 import { toMaterialTextures } from "#src/services/genshinAssets/shared/toMaterialTextures";
+import { walkAssetClosure } from "#src/services/genshinAssets/shared/walkAssetClosure";
 import { getLandmarkMeshes } from "#src/services/genshinAssets/witness/getLandmarkMeshes";
 import { ASSET_PATH_INDEX_SOURCE, WORLD_JSON_NAME } from "#src/services/genshinAssets/world/constants";
 import { deriveCapitalWorld } from "#src/services/genshinAssets/world/deriveCapitalWorld";

@@ -1,7 +1,7 @@
 import type { CharacterPackFile } from "#src/models/genshinAssets/characterPacks/CharacterPackFile";
 
-import { listBlockFiles } from "#src/services/genshinAssets/blocks/listBlockFiles";
 import { CHARACTER_PACKS_PREFIX } from "#src/services/genshinAssets/characterPacks/constants";
+import { listBlockFiles } from "#src/services/genshinAssets/shared/listBlockFiles";
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 
