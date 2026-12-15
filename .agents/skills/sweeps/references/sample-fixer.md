@@ -25,6 +25,10 @@ A JSON file of units, each `{ "unit": …, "judgements": [...] }`: one unit and 
    A unit whose findings were all refuted still gets its trailers: they ride the next commit, or a trailer-only `git commit --allow-empty` record commit (`references/one-pass.md`).
 
 6. Before landing, typecheck every package whose types or templates you changed, with its own typecheck script,. The land's precheck regenerates a stale barrel itself. Format and lint the touched files and run only the touched tests (`running-checks` skill).
+   Three fixes the fixers got wrong in one sitting, each caught only by a check that was not run:
+   - **A fixture value collapsed to the canonical one** can make two cases the same case. Run that test file, and keep a value distinct where the cases tell them apart (`test-values` skill).
+   - **A helper hoisted out of two suites into its own `.test.ts`** is collected as a suite itself, so one that imports the Nuxt runtime or Phaser fails with `window is not defined` where the suites it served passed. Run the helper's own file as well.
+   - **A file moved into a `models` folder** must be a model by the layering check (`pnpm ai:sweep:folder-layering`): a value set is a const beside a same-named type, never a bare set or a map. And an archived change keeps the paths it was written with, whatever moved.
 7. Land with `pnpm ai:land` every three to five commits, and remove the worktree once everything has landed (`review-queue` skill).
 
 ## Output
