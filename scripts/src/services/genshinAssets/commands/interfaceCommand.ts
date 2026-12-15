@@ -1,15 +1,15 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { extractComponentInterface } from "#src/services/genshinAssets/interface/extractComponentInterface";
 import { formatInterfaceTree } from "#src/services/genshinAssets/interface/formatInterfaceTree";
+import { COMPONENT_NAMES } from "#src/services/genshinAssets/shared/constants";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { defineCommand } from "citty";
 
 export const interfaceCommand: SubCommandsDef[string] = defineCommand({
   args: {
     component: {
-      description: `The component whose interface to lay out: ${Object.values(DerivedAssetComponent).join(", ")}`,
+      description: `The component whose interface to lay out: ${COMPONENT_NAMES.join(", ")}`,
       required: true,
       type: "positional",
     },

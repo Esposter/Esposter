@@ -28,9 +28,6 @@ vi.mock(import("#src/services/provenance/readFileProvenance"), () => ({
   readFileProvenance: vi.fn<(file: string) => Promise<Provenance | undefined>>(() => Promise.resolve(undefined)),
 }));
 
-const runMap = (rawArgs: string[]) =>
-  runCommand(defineCommand({ subCommands: { map: mapCommand } }), { rawArgs: ["map", ...rawArgs] });
-
 describe("mapCommand", () => {
   test("the map is remade for another game version", async () => {
     expect.hasAssertions();
@@ -47,7 +44,7 @@ describe("mapCommand", () => {
       tools: [],
     });
 
-    await runMap([]);
+    await runCommand(defineCommand({ subCommands: { map: mapCommand } }), { rawArgs: ["map"] });
 
     expect(buildAssetMap).toHaveBeenCalledExactlyOnceWith(undefined);
     expect(placeCabMap).not.toHaveBeenCalled();
