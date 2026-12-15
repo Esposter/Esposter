@@ -5,6 +5,7 @@ import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import PostCommentUpdateRichTextEditor from "#src/components/Post/Comment/UpdateRichTextEditor.vue";
 import { createPost } from "#src/services/post/createPost.test";
 import { findButton } from "#src/services/shared/findButton.test";
+import { pasteText } from "#src/services/shared/pasteText.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -22,12 +23,7 @@ describe("postCommentUpdateRichTextEditor", () => {
     trpcMsw.post.updateComment.mutation(() => answer);
     const comment = createPost({ parentId: v7() });
     const component = await mountSuspendedInHost(PostCommentUpdateRichTextEditor, { props: { comment } });
-    const paste = new Event("paste", { bubbles: true, cancelable: true });
-    Object.defineProperty(paste, "clipboardData", {
-      value: { files: [], getData: (format: string) => (format === "text/plain" ? "a" : "") },
-    });
-    component.get(".ProseMirror").element.dispatchEvent(paste);
-    await flushPromises();
+    await pasteText(component, "a");
 
     expect(findButton(component, "Cancel").disabled).toBe(false);
 

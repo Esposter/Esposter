@@ -5,6 +5,7 @@ import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import MessageModelMessageEditor from "#src/components/Message/Model/Message/Editor.vue";
 import { createMessage } from "#src/services/message/message/createMessage.test";
 import { findButton } from "#src/services/shared/findButton.test";
+import { pasteText } from "#src/services/shared/pasteText.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
@@ -27,12 +28,7 @@ describe("messageModelMessageEditor", () => {
       attrs: { message, "onUpdate:update-mode": onUpdateMode },
     });
     await flushPromises();
-    const paste = new Event("paste", { bubbles: true, cancelable: true });
-    Object.defineProperty(paste, "clipboardData", {
-      value: { files: [], getData: (format: string) => (format === "text/plain" ? "edited" : "") },
-    });
-    component.get(".ProseMirror").element.dispatchEvent(paste);
-    await flushPromises();
+    await pasteText(component, "edited");
 
     expect(findButton(component, "Cancel").disabled).toBe(false);
 
