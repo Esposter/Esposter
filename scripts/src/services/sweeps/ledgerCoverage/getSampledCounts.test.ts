@@ -2,22 +2,23 @@ import type { LedgerFixerResult } from "#src/models/sweeps/ledgerCoverage/Ledger
 
 import { LedgerFindingKind } from "#src/models/sweeps/ledgerCoverage/LedgerFindingKind";
 import { LedgerFixerOutcome } from "#src/models/sweeps/ledgerCoverage/LedgerFixerOutcome";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { getSampledCounts } from "#src/services/sweeps/ledgerCoverage/getSampledCounts";
 import { describe, expect, test } from "vitest";
 
 const createResult = (kind: LedgerFindingKind, outcome: LedgerFixerOutcome): LedgerFixerResult => ({
   commit: "",
-  file: "a/x.ts",
+  file: TEST_FILENAME,
   kind,
   ledger: "naming",
   line: 1,
   outcome,
   reason: "a",
-  unit: "a/x.ts",
+  unit: TEST_FILENAME,
 });
 
 describe(getSampledCounts, () => {
-  const samples = [{ ledgers: ["naming"], unit: "a/x.ts" }];
+  const samples = [{ ledgers: ["naming"], unit: TEST_FILENAME }];
 
   test.each([
     ["a fixed defect", LedgerFindingKind.Defect, LedgerFixerOutcome.Fixed, 1],

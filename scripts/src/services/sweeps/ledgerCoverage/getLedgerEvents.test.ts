@@ -12,6 +12,7 @@ import { describe, expect, test } from "vitest";
 
 describe(getLedgerEvents, () => {
   const date = EPOCH_DATE;
+  const ledger = "a";
   const getRecord = (body: string) => `${date}${FIELD_SEPARATOR}${body}${RECORD_SEPARATOR}`;
 
   test("reads a sweep trailer as the ledger, the unit and the commit date", () => {
@@ -40,7 +41,7 @@ describe(getLedgerEvents, () => {
     expect.hasAssertions();
 
     expect(getLedgerEvents(getRecord(`${LedgerEventType.Reopens}: a\n`))).toStrictEqual([
-      { date, ledger: "a", model: "", type: LedgerEventType.Reopens, unit: undefined },
+      { date, ledger, model: "", type: LedgerEventType.Reopens, unit: undefined },
     ]);
   });
 
@@ -50,8 +51,8 @@ describe(getLedgerEvents, () => {
     const body = `${LedgerEventType.Ledger}: a${TRAILER_VALUE_SEPARATOR}\`b\`\n${LedgerEventType.Ledger}: a${TRAILER_VALUE_SEPARATOR}\`c\`\n`;
 
     expect(getLedgerEvents(getRecord(body))).toStrictEqual([
-      { date, ledger: "a", model: "", type: LedgerEventType.Ledger, unit: "b" },
-      { date, ledger: "a", model: "", type: LedgerEventType.Ledger, unit: "c" },
+      { date, ledger, model: "", type: LedgerEventType.Ledger, unit: "b" },
+      { date, ledger, model: "", type: LedgerEventType.Ledger, unit: "c" },
     ]);
   });
 
@@ -88,7 +89,7 @@ Co-Authored-By: Claude ${model} (d) <e>
 `;
 
     expect(getLedgerEvents(getRecord(body))).toStrictEqual([
-      { date: carriedDate, ledger: "a", model, type: LedgerEventType.Ledger, unit: "b" },
+      { date: carriedDate, ledger, model, type: LedgerEventType.Ledger, unit: "b" },
     ]);
   });
 
@@ -107,14 +108,7 @@ Co-Authored-By: Claude ${model} (d) <e>
     expect(
       getLedgerEvents(`${PATH_TRAILERS_FROM}${FIELD_SEPARATOR}${LedgerEventType.Reopens}: a\n${RECORD_SEPARATOR}`),
     ).toStrictEqual([
-      {
-        date: PATH_TRAILERS_FROM,
-        ledger: "a",
-        model: "",
-        namesPaths: true,
-        type: LedgerEventType.Reopens,
-        unit: undefined,
-      },
+      { date: PATH_TRAILERS_FROM, ledger, model: "", namesPaths: true, type: LedgerEventType.Reopens, unit: undefined },
     ]);
   });
 
@@ -139,7 +133,7 @@ Co-Authored-By: Claude ${model} (d) <e>
 `;
 
     expect(getLedgerEvents(getRecord(body))).toStrictEqual([
-      { date, defects: 0, ledger: "a", model: "", type: LedgerEventType.Sampled },
+      { date, defects: 0, ledger, model: "", type: LedgerEventType.Sampled },
     ]);
   });
 
