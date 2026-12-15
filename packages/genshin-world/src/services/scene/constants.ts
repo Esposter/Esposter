@@ -10,7 +10,7 @@ export const SURFACE_DETAIL_KEY = "surfaceDetail";
 export const IN_FAMILY_KEY = "inFamily";
 // How many samples a texture takes along a grazing line of sight, as the game's own sampler takes them: its recordings
 // Show the walkway's joints sharp down to the door, where a sampler taking one reads its texture's coarse levels and
-// Blurs them away, so our shade canvases and the witness's textures alike are read so
+// Blurs them away, so our shade canvases and the witness's textures alike are read so the walkway's joints stay sharp
 export const SCENE_TEXTURE_ANISOTROPY = 8;
 // A submesh of an exported mesh is its own OBJ group, named after the mesh with its index appended
 export const SUBMESH_INDEX_REGEX = /_(?<index>\d+)$/u;
