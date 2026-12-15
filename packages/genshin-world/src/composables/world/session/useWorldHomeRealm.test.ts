@@ -1,8 +1,7 @@
-import type { GadgetRow } from "#src/models/gadget/GadgetRow";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 
 import { useWorldHomeRealm } from "#src/composables/world/session/useWorldHomeRealm";
-import { GadgetKind } from "#src/models/gadget/GadgetKind";
+import { createGadgetRow } from "#src/services/gadget/createGadgetRow.test";
 import { HOME_POT_GADGET_ID, HOME_REALM_SPAWN } from "#src/services/home/constants";
 import { createPinia, setActivePinia } from "pinia";
 import { Object3D } from "three";
@@ -16,19 +15,14 @@ describe(useWorldHomeRealm, () => {
     setActivePinia(createPinia());
   });
 
-  const POT: GadgetRow = {
+  const POT = createGadgetRow({
     cooldownGroup: 0,
     cooldownOnFailSeconds: 0,
     cooldownSeconds: 0,
-    gatherItemId: 0,
     id: HOME_POT_GADGET_ID,
-    isEquipable: true,
-    kind: GadgetKind.Detector,
     maxCountByPlayer: 1,
     maxCountInScene: 1,
-    maxPoints: 0,
-    region: "",
-  };
+  });
   const standing = { position: { x: 3, y: 5, z: -4 }, yaw: 1 };
   // One step off the realm's spawn, which is the origin, so a teleport that jumped there would not pass
   const destination = { heightOffset: 0, point: { x: 1, z: 0 }, yaw: 0 };

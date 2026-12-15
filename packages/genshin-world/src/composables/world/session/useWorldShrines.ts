@@ -35,7 +35,7 @@ export const useWorldShrines = () => {
         !findShrineKeySource(worldTablesStore.shrineKeySources, shrine.region, inventory.value.items)
       )
         return [];
-      const name = worldTablesStore.gameText[GameTextKey.ShrineOfDepths] ?? "";
+      const name = worldTablesStore.gameText[GameTextKey.ShrineOfDepths];
       return [{ id, kind: InteractionKind.Open, name, position: { x, y: getGroundHeight(x, z), z } }];
     }),
   );

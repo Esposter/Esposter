@@ -1,11 +1,10 @@
-import type { GadgetRow } from "#src/models/gadget/GadgetRow";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 
 import { useWorldGadgets } from "#src/composables/world/session/useWorldGadgets";
-import { GadgetKind } from "#src/models/gadget/GadgetKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { QUICK_SWAP_HOLD_SECONDS } from "#src/services/gadget/constants";
+import { createGadgetRow } from "#src/services/gadget/createGadgetRow.test";
 import { readGadgetRows } from "#src/services/gadget/readGadgetRows";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { flushReads } from "#src/services/shared/flushReads.test";
@@ -19,19 +18,7 @@ vi.mock(import("#src/services/gadget/readGadgetRows"));
 
 describe(useWorldGadgets, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
-  const GADGET: GadgetRow = {
-    cooldownGroup: 3,
-    cooldownOnFailSeconds: 5,
-    cooldownSeconds: 30,
-    gatherItemId: 0,
-    id: 1001,
-    isEquipable: true,
-    kind: GadgetKind.Detector,
-    maxCountByPlayer: 0,
-    maxCountInScene: 0,
-    maxPoints: 0,
-    region: "",
-  };
+  const GADGET = createGadgetRow({ cooldownGroup: 3, cooldownOnFailSeconds: 5, id: 1001 });
   const position = { x: 0, z: 0 };
   // A press shorter than the quick swap's hold, held for one frame and released on the next
   const tap = (stepQuickUse: ReturnType<typeof useWorldGadgets>["stepQuickUse"]) => {
