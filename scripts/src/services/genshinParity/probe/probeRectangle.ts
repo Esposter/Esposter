@@ -14,7 +14,7 @@ import sharp from "sharp";
 // Sized to the reference, so the two rectangles lie over the same pixels. The rectangle must lie inside the reference
 export const probeRectangle = async (
   referenceId: string,
-  rect: ImageRegion,
+  rectangle: ImageRegion,
   side: ProbeSide,
 ): Promise<RectangleProbe> => {
   const reference = ParityReferenceMap[referenceId];
@@ -27,21 +27,21 @@ export const probeRectangle = async (
   const referencePath = await getReferencePath(referenceId);
   const { height, width } = await sharp(referencePath).metadata();
   const isInside =
-    [rect.x, rect.y, rect.width, rect.height].every((value) => Number.isInteger(value)) &&
-    rect.x >= 0 &&
-    rect.y >= 0 &&
-    rect.width >= 1 &&
-    rect.height >= 1 &&
-    rect.x + rect.width <= width &&
-    rect.y + rect.height <= height;
+    [rectangle.x, rectangle.y, rectangle.width, rectangle.height].every((value) => Number.isInteger(value)) &&
+    rectangle.x >= 0 &&
+    rectangle.y >= 0 &&
+    rectangle.width >= 1 &&
+    rectangle.height >= 1 &&
+    rectangle.x + rectangle.width <= width &&
+    rectangle.y + rectangle.height <= height;
   if (!isInside)
     throw new InvalidOperationError(
       Operation.Read,
       referenceId,
-      `${JSON.stringify(rect)} is not a whole rectangle inside its ${width}×${height}`,
+      `${JSON.stringify(rectangle)} is not a whole rectangle inside its ${width}×${height}`,
     );
-  const probe: RectangleProbe = { rect };
-  if (side !== ProbeSide.Ours) probe.reference = await readRectangleSide(sharp(referencePath), rect);
+  const probe: RectangleProbe = { rectangle };
+  if (side !== ProbeSide.Ours) probe.reference = await readRectangleSide(sharp(referencePath), rectangle);
   if (side !== ProbeSide.Reference) {
     const shotPath = getShotPath(reference.screen);
     if (!existsSync(shotPath))
@@ -50,7 +50,7 @@ export const probeRectangle = async (
         referenceId,
         `no shot of ${reference.screen} at ${shotPath}, so compare it first`,
       );
-    probe.ours = await readRectangleSide(sharp(shotPath).resize(width, height, { fit: "fill" }), rect);
+    probe.ours = await readRectangleSide(sharp(shotPath).resize(width, height, { fit: "fill" }), rectangle);
   }
   return probe;
 };
