@@ -4,9 +4,8 @@ What a component looks like rather than how it is composed: attributify props ov
 
 | Unit | Notes |
 | --- | --- |
-| `apps/web/app/components/App`, `apps/web/app/components/Nuxt`, `apps/web/app/layouts`, `apps/web/app/App.vue` | the chrome |
-| `apps/web/app/components/Message/Model/Room/Create`, `apps/web/app/components/Message/Model/Room/DirectMessage`, `apps/web/app/components/Message/Model/Room/Emoji`, `apps/web/app/components/Message/Model/Room/Invite`, `apps/web/app/components/Message/Model/Room/List`, `apps/web/app/components/Message/Model/Room/Role`, `apps/web/app/components/Message/Model/Room/Settings/LeftSideBar`, `apps/web/app/components/Message/Model/Room/Settings/Type/Attachments`, `apps/web/app/components/Message/Model/Room/Settings/Type/AuditLog`, `apps/web/app/components/Message/Model/Room/Settings/Type/Bans`, `apps/web/app/components/Message/Model/Room/Settings/Type/Emoji` | the settings panels that own a list and an editor |
-| `apps/web/app/components/Message/Model/Room/Settings/Type/Invite`, `apps/web/app/components/Message/Model/Room/Settings/Type/Member`, `apps/web/app/components/Message/Model/Room/Settings/Type/Overview`, `apps/web/app/components/Message/Model/Room/Settings/Type/Profile`, `apps/web/app/components/Message/Model/Room/Settings/Type/Role`, `apps/web/app/components/Message/Model/Room/Settings/Type/Webhook` | the settings panels that own a list and an editor |
+| `apps/web/app/components/App`, `apps/web/app/components/Nuxt`, `apps/web/app/layouts`, `apps/web/app/App.vue`, `apps/web/app/components/Login`, `apps/web/app/components/Transition` | the chrome |
+| `apps/web/app/components/Message/Model/Room/Create`, `apps/web/app/components/Message/Model/Room/DirectMessage`, `apps/web/app/components/Message/Model/Room/Emoji`, `apps/web/app/components/Message/Model/Room/Invite`, `apps/web/app/components/Message/Model/Room/List`, `apps/web/app/components/Message/Model/Room/Role`, `apps/web/app/components/Message/Model/Room/Settings/LeftSideBar`, `apps/web/app/components/Message/Model/Room/Settings/Type/Attachments`, `apps/web/app/components/Message/Model/Room/Settings/Type/AuditLog`, `apps/web/app/components/Message/Model/Room/Settings/Type/Bans`, `apps/web/app/components/Message/Model/Room/Settings/Type/Emoji`, `apps/web/app/components/Message/Model/Room/Settings/Type/Invite`, `apps/web/app/components/Message/Model/Room/Settings/Type/Member`, `apps/web/app/components/Message/Model/Room/Settings/Type/Overview`, `apps/web/app/components/Message/Model/Room/Settings/Type/Profile`, `apps/web/app/components/Message/Model/Room/Settings/Type/Role`, `apps/web/app/components/Message/Model/Room/Settings/Type/Webhook` | the settings panels that own a list and an editor |
 | `apps/web/app/components/Message/Model/Room/Settings/Type/WordFilter`, `apps/web/app/components/Message/Model/Room/Settings/Type/DetailPlaceholder.vue` | `Overview`, `Profile`, `AuditLog`, `WordFilter`, `Bans`, `Invite`, `Attachments` |
 | `apps/web/app/components/Message/Model/Room/Settings` | the dialog, its sidebar and the shared field |
 | `apps/web/app/components/Message/Model/Room` | `Create`, `DirectMessage`, `Emoji`, `Invite`, `List`, `Role` and the loose dialogs |
@@ -15,15 +14,9 @@ What a component looks like rather than how it is composed: attributify props ov
 | `apps/web/app/components/Message/Content` | `Header` and the room chrome |
 | `apps/web/app/components/Message/DraftsAndSent` | the three tabs and the schedule dialog |
 | `apps/web/app/components/Message/RightSideBar`, `apps/web/app/components/Message/Layout.client.vue` | the member list, followed threads and search |
-| `apps/web/app/components/Message/LeftSideBar` | the friend lists and the room column |
-| `apps/web/app/components/Message/Friends` | the friend lists and the room column |
-| `apps/web/app/components/Login` | the chrome |
-| `apps/web/app/components/Transition` | the chrome |
-| `apps/web/app/components/Resource/Blade`, `apps/web/app/components/Resource/Explorer`, `apps/web/app/components/Resource/Overview.vue` | `Survey`, `TodoList`, `Note`, `Program`, `Webpage`, `Email`, `Blueprint`; `Home`, `Search`, `Explorer`, `RecycleBin`, `Dashboard`; `Blade`, `Create`, `VersionHistory` and the loose dialogs |
-| `apps/web/app/components/Resource/Sheet/Column`, `apps/web/app/components/Resource/Sheet/EditDialog`, `apps/web/app/components/Resource/Sheet/ExportDialog`, `apps/web/app/components/Resource/Sheet/FindReplace` | the sheet editor's own chrome |
-| `apps/web/app/components/Resource/Sheet/Row`, `apps/web/app/components/Resource/Sheet/Toolbar` | the sheet editor's own chrome |
-| `apps/web/app/components/Resource/Sheet` | the sheet editor's own chrome |
-| `apps/web/app/components/Resource` | `Survey`, `TodoList`, `Note`, `Program`, `Webpage`, `Email`, `Blueprint`; `Home`, `Search`, `Explorer`, `RecycleBin`, `Dashboard`; `Blade`, `Create`, `VersionHistory` and the loose dialogs |
+| `apps/web/app/components/Message/LeftSideBar`, `apps/web/app/components/Message/Friends` | the friend lists and the room column |
+| `apps/web/app/components/Resource/Blade`, `apps/web/app/components/Resource/Explorer`, `apps/web/app/components/Resource/Overview.vue`, `apps/web/app/components/Resource` | `Survey`, `TodoList`, `Note`, `Program`, `Webpage`, `Email`, `Blueprint`; `Home`, `Search`, `Explorer`, `RecycleBin`, `Dashboard`; `Blade`, `Create`, `VersionHistory` and the loose dialogs |
+| `apps/web/app/components/Resource/Sheet/Column`, `apps/web/app/components/Resource/Sheet/EditDialog`, `apps/web/app/components/Resource/Sheet/ExportDialog`, `apps/web/app/components/Resource/Sheet/FindReplace`, `apps/web/app/components/Resource/Sheet/Row`, `apps/web/app/components/Resource/Sheet/Toolbar`, `apps/web/app/components/Resource/Sheet` | the sheet editor's own chrome |
 | `apps/web/app/components/Styled` | the shared shells |
 
 Notes on a tree several units share:

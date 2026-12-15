@@ -6,12 +6,10 @@ Each unit read against the `ui-library` skill, its design pass walked, and its s
 | --- | --- |
 | `apps/web/app/components/App`, `apps/web/app/components/Nuxt`, `apps/web/app/layouts`, `apps/web/app/App.vue` | the first page header: the breadcrumbs and the page overflow menu arrive here; `Dock/PageLink`, `ProductGroups` |
 | `apps/web/app/pages` | the gem and the globe are canvases and stay as they are; one neutral button per provider, told apart by its own mark; Home's resources gain a context menu |
-| `apps/web/app/components/Clicker` | the game canvases are untouched |
-| `apps/web/app/pages/clicker.vue` | the game canvases are untouched |
+| `apps/web/app/components/Clicker`, `apps/web/app/pages/clicker.vue` | the game canvases are untouched |
 | `apps/web/app/components/User` | the post cards on it are the posts unit's |
 | `apps/web/app/pages/user` | `IntroductionCard`, `ProfileCard`, `LinkedAccountsCard`, `SessionsCard`, `Settings`; the post cards on it are the posts unit's |
-| `apps/web/app/components/Visual` | the gem and the globe are canvases and stay as they are |
-| `apps/web/app/components/About` | the gem and the globe are canvases and stay as they are |
+| `apps/web/app/components/Visual`, `apps/web/app/components/About` | the gem and the globe are canvases and stay as they are |
 | `apps/web/app/components/Login` | one neutral button per provider, told apart by its own mark |
 | `apps/web/app/components/Resource/Blade`, `apps/web/app/components/Resource/Explorer`, `apps/web/app/components/Resource/Overview.vue` | the first page header: the breadcrumbs and the page overflow menu arrive here; `Survey`, `TodoList`, `Note`, `Program`, `Webpage`, `Email`, `Blueprint`; `Create`, `VersionHistory` and the loose dialogs; `pages/view` |
 | `apps/web/app/components/Resource` | `Survey`, `TodoList`, `Note`, `Program`, `Webpage`, `Email`, `Blueprint`; `Create`, `VersionHistory` and the loose dialogs; `pages/view` |
