@@ -10,7 +10,7 @@ import { FRAGILE_RESIN_ITEM_ID } from "#src/services/originalResin/constants";
 import { resinParam } from "#src/services/originalResin/constants.test";
 import { refillOriginalResinWithFragileResin } from "#src/services/originalResin/refillOriginalResinWithFragileResin";
 import { ItemCategory } from "genshin-interface";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 const material = (id: number, quantity: number, itemId: number): InventoryItem => ({
   definition: { category: ItemCategory.Material, id, name: "", rank: 0, rarity: 0, stackLimit: 2000 },
@@ -52,9 +52,8 @@ describe(computeBlossomClaimPrompt, () => {
 
     const restored = refillOriginalResinWithFragileResin(inventory, wallet, epoch, resinParam);
 
-    expect(restored).toBeDefined();
+    assert.exists(restored);
 
-    if (restored === undefined) return;
     const prompt = computeBlossomClaimPrompt(
       BlossomKind.LeyLine,
       0,
@@ -64,7 +63,12 @@ describe(computeBlossomClaimPrompt, () => {
       resinParam,
     );
 
-    expect(prompt.canRestore).toBe(false);
-    expect(prompt.offers).toContainEqual({ claimCount: 1, condensedResinCount: 0, resin: leyLinePrice });
+    expect(prompt).toStrictEqual({
+      canRestore: false,
+      offers: [
+        { claimCount: 1, condensedResinCount: 0, resin: leyLinePrice },
+        { claimCount: 2, condensedResinCount: 0, resin: leyLinePrice * 2 },
+      ],
+    });
   });
 });
