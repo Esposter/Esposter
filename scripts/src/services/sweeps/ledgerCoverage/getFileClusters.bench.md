@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: c2862dbb42
+- Commit: afa0043b3a
 - Node: v26.15.0
 - OS: win32 10.0.26300 (x64)
 - CPU: AMD Ryzen 7 7730U with Radeon Graphics × 16
@@ -17,18 +17,18 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## getFileClusters > 1000 files
 
-| task              | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
-| ----------------- | ------- | --------- | ------ | -------- | ------- |
-| cut into clusters | 1.00×   | 0.5365    | ±8.79% | 0.6554   | 10      |
+| task              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
+| ----------------- | ------- | --------- | ------- | -------- | ------- |
+| cut into clusters | 1.00×   | 0.3123    | ±18.28% | 0.4675   | 10      |
 
 ## getFileClusters > 10000 files
 
 | task              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ----------------- | ------- | --------- | ------- | -------- | ------- |
-| cut into clusters | 1.00×   | 4.0253    | ±13.28% | 5.3053   | 10      |
+| cut into clusters | 1.00×   | 3.1982    | ±26.61% | 5.2983   | 10      |
 
 ## getFileClusters > 100000 files
 
-| task              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ----------------- | ------- | --------- | ------- | -------- | ------- |
-| cut into clusters | 1.00×   | 33.7306   | ±25.82% | 57.7234  | 10      |
+| task              | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ----------------- | ------- | --------- | ------ | -------- | ------- |
+| cut into clusters | 1.00×   | 32.4163   | ±6.00% | 38.3375  | 10      |

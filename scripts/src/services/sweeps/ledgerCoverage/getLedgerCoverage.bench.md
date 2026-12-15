@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: fe3cfbb55e
+- Commit: afa0043b3a
 - Node: v26.15.0
 - OS: win32 10.0.26300 (x64)
 - CPU: AMD Ryzen 7 7730U with Radeon Graphics × 16
@@ -17,24 +17,24 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## getLedgerCoverage > 1000 cells
 
-| task                              | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
-| --------------------------------- | ------- | --------- | ------ | -------- | ------- |
-| open                              | 1.00×   | 0.3824    | ±4.92% | 0.4345   | 10      |
-| sampled, with paths changed since | 0.31×   | 1.2419    | ±9.08% | 1.4332   | 10      |
-| swept                             | 0.29×   | 1.3071    | ±9.29% | 1.4845   | 10      |
+| task                              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
+| --------------------------------- | ------- | --------- | ------- | -------- | ------- |
+| open                              | 1.00×   | 0.2214    | ±6.13%  | 0.2620   | 10      |
+| swept                             | 0.19×   | 1.1694    | ±18.66% | 1.5567   | 10      |
+| sampled, with paths changed since | 0.094×  | 2.3502    | ±18.67% | 2.9527   | 10      |
 
 ## getLedgerCoverage > 10000 cells
 
 | task                              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------------------------- | ------- | --------- | ------- | -------- | ------- |
-| open                              | 1.00×   | 4.8463    | ±5.49%  | 5.3087   | 10      |
-| swept                             | 0.48×   | 10.0134   | ±20.84% | 13.8518  | 10      |
-| sampled, with paths changed since | 0.3×    | 16.4267   | ±8.34%  | 20.0866  | 10      |
+| open                              | 1.00×   | 5.0839    | ±11.79% | 6.1674   | 10      |
+| swept                             | 0.44×   | 11.5089   | ±10.78% | 14.7735  | 10      |
+| sampled, with paths changed since | 0.24×   | 21.1805   | ±19.30% | 30.9936  | 10      |
 
 ## getLedgerCoverage > 100000 cells
 
 | task                              | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------------------------- | ------- | --------- | ------- | -------- | ------- |
-| open                              | 1.00×   | 29.6888   | ±14.15% | 40.0249  | 10      |
-| swept                             | 0.33×   | 90.8900   | ±6.75%  | 106.9358 | 10      |
-| sampled, with paths changed since | 0.17×   | 171.8566  | ±15.63% | 224.3903 | 10      |
+| open                              | 1.00×   | 41.3280   | ±16.64% | 55.1749  | 10      |
+| swept                             | 0.39×   | 105.3293  | ±14.55% | 141.3907 | 10      |
+| sampled, with paths changed since | 0.22×   | 183.7038  | ±20.26% | 293.0142 | 10      |
