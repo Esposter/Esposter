@@ -22,6 +22,13 @@ const writeGuestSave = (clicker: Clicker) => {
   localStorage.setItem(LocalStorageKey.ClickerStore, JSON.stringify(toClickerSave(clicker)));
 };
 
+const createCursorBuilding = (): Clicker["boughtBuildings"][number] => ({
+  ...BuildingMap[BuildingId.Cursor],
+  amount: 1,
+  id: BuildingId.Cursor,
+  producedValue: 0,
+});
+
 const rejectSavedGameRead = () => {
   throw TEST_TRPC_ERROR;
 };
@@ -75,12 +82,7 @@ describe(useReadClicker, () => {
     expect.hasAssertions();
 
     vi.useFakeTimers({ now: Temporal.Instant.fromEpochMilliseconds(0).add({ hours: 1 }), toFake: ["Date"] });
-    writeGuestSave(
-      createClicker({
-        boughtBuildings: [{ ...BuildingMap[BuildingId.Cursor], amount: 1, id: BuildingId.Cursor, producedValue: 0 }],
-        updatedAt: new Date(0),
-      }),
-    );
+    writeGuestSave(createClicker({ boughtBuildings: [createCursorBuilding()], updatedAt: new Date(0) }));
     await mountReadClicker();
     const offlineProgressStore = useOfflineProgressStore();
     const { awardedPoints } = storeToRefs(offlineProgressStore);
@@ -111,12 +113,7 @@ describe(useReadClicker, () => {
 
     const clickerStore = useClickerStore();
     const { clicker } = storeToRefs(clickerStore);
-    clicker.value.boughtBuildings.push({
-      ...BuildingMap[BuildingId.Cursor],
-      amount: 1,
-      id: BuildingId.Cursor,
-      producedValue: 0,
-    });
+    clicker.value.boughtBuildings.push(createCursorBuilding());
     await flushPromises();
 
     expect(isSaved).toBe(false);
@@ -144,12 +141,7 @@ describe(useReadClicker, () => {
     await flushPromises();
     const clickerStore = useClickerStore();
     const { clicker } = storeToRefs(clickerStore);
-    clicker.value.boughtBuildings.push({
-      ...BuildingMap[BuildingId.Cursor],
-      amount: 1,
-      id: BuildingId.Cursor,
-      producedValue: 0,
-    });
+    clicker.value.boughtBuildings.push(createCursorBuilding());
     await flushPromises();
 
     expect(readClicker).toHaveBeenCalledTimes(1);
