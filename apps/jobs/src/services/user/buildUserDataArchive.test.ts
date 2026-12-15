@@ -63,6 +63,11 @@ const getEntryText = (entries: ReturnType<typeof unzipSync>, entryName: string) 
 };
 const joinRoom = (roomId: string, ...userIds: string[]) =>
   mockDb.insert(usersToRoomsInMessage).values(userIds.map((userId) => ({ roomId, userId })));
+const createRoomObjectCall = (objectId: string, userId: string, method: string, after?: number) => ({
+  args: [{ after, limit: OBJECT_READ_PAGE_LIMIT, userId }],
+  method,
+  objectId,
+});
 
 describe(buildUserDataArchive, () => {
   let resetMockDb: () => Promise<void>;
@@ -118,6 +123,12 @@ describe(buildUserDataArchive, () => {
     await bucket.put(blobName, attachmentBytes);
   };
 
+  const insertRoomWithMember = async (userId: string, otherUserId: string) => {
+    const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
+    await joinRoom(room.id, userId, otherUserId);
+    return room;
+  };
+
   test("unzips to the entries the design lists, asking only the rooms the person is in for their own messages", async () => {
     expect.hasAssertions();
 
@@ -125,8 +136,7 @@ describe(buildUserDataArchive, () => {
     const blobName = `${v7()}.zip`;
 
     // A room the person is a member of, with their message and its attachment
-    const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
-    await joinRoom(room.id, userId, otherUserId);
+    const room = await insertRoomWithMember(userId, otherUserId);
     roomObjectReplies.set("exportUserMessages", () => [
       createRoomMessage({ files: [file], id: messageId, message, userId }),
     ]);
@@ -160,21 +170,9 @@ describe(buildUserDataArchive, () => {
     // The room the person is in is asked for their reactions, then for their messages twice: once to write them, and
     // Once more to write their attachments. The room they left is never asked
     expect(roomObjectCalls).toStrictEqual([
-      {
-        args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],
-        method: "exportUserReactions",
-        objectId: room.id,
-      },
-      {
-        args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],
-        method: "exportUserMessages",
-        objectId: room.id,
-      },
-      {
-        args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],
-        method: "exportUserMessages",
-        objectId: room.id,
-      },
+      createRoomObjectCall(room.id, userId, "exportUserReactions"),
+      createRoomObjectCall(room.id, userId, "exportUserMessages"),
+      createRoomObjectCall(room.id, userId, "exportUserMessages"),
     ]);
     expect(Object.keys(entries).toSorted()).toStrictEqual(
       [
@@ -211,8 +209,7 @@ describe(buildUserDataArchive, () => {
 
     const { otherUserId, userId } = await insertUserPair();
     const blobName = `${v7()}.zip`;
-    const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
-    await joinRoom(room.id, userId, otherUserId);
+    const room = await insertRoomWithMember(userId, otherUserId);
     const pagedMessages = Array.from({ length: OBJECT_READ_PAGE_LIMIT + 1 }, (_value, index) => `${message}${index}`);
     // The room's ids run from one, so a page's last id is its size. The room answers each page as the ids after the
     // Cursor it is sent, up to the limit
@@ -232,31 +229,11 @@ describe(buildUserDataArchive, () => {
     // The reactions are asked first, then the messages are read in two pages, the first from no cursor and the second
     // From the last id of the first, and the attachments are read through the same two pages again
     expect(roomObjectCalls).toStrictEqual([
-      {
-        args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],
-        method: "exportUserReactions",
-        objectId: room.id,
-      },
-      {
-        args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],
-        method: "exportUserMessages",
-        objectId: room.id,
-      },
-      {
-        args: [{ after: OBJECT_READ_PAGE_LIMIT, limit: OBJECT_READ_PAGE_LIMIT, userId }],
-        method: "exportUserMessages",
-        objectId: room.id,
-      },
-      {
-        args: [{ after: undefined, limit: OBJECT_READ_PAGE_LIMIT, userId }],
-        method: "exportUserMessages",
-        objectId: room.id,
-      },
-      {
-        args: [{ after: OBJECT_READ_PAGE_LIMIT, limit: OBJECT_READ_PAGE_LIMIT, userId }],
-        method: "exportUserMessages",
-        objectId: room.id,
-      },
+      createRoomObjectCall(room.id, userId, "exportUserReactions"),
+      createRoomObjectCall(room.id, userId, "exportUserMessages"),
+      createRoomObjectCall(room.id, userId, "exportUserMessages", OBJECT_READ_PAGE_LIMIT),
+      createRoomObjectCall(room.id, userId, "exportUserMessages"),
+      createRoomObjectCall(room.id, userId, "exportUserMessages", OBJECT_READ_PAGE_LIMIT),
     ]);
     expect(messages.map(({ message: text }) => text)).toStrictEqual(pagedMessages);
   });
