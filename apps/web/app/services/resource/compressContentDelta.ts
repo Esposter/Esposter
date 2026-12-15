@@ -9,7 +9,14 @@ export const compressContentDelta = (
   content: Uint8Array,
   baseline: Uint8Array,
 ): Uint8Array<ArrayBuffer> => {
-  const { compressWithDictionary, free, malloc, memory, ZSTD_compressBound, ZSTD_isError } = zstdEncoder;
+  const {
+    compressWithDictionary,
+    free,
+    malloc,
+    memory,
+    ZSTD_compressBound,
+    ZSTD_isError: checkIsZstdError,
+  } = zstdEncoder;
   const capacity = ZSTD_compressBound(content.byteLength);
   const sourcePointer = malloc(content.byteLength);
   const dictionaryPointer = malloc(baseline.byteLength);
@@ -28,9 +35,7 @@ export const compressContentDelta = (
     getWindowLog(baseline.byteLength, content.byteLength),
   );
   // An error is a code in the size's place, so it is read before the size is used as a length.
-  // `ZSTD_isError` is zstd's own export, a predicate rather than an error constructor.
-  // oxlint-disable-next-line unicorn/throw-new-error -- runtime: a predicate, not an error constructor
-  const delta = ZSTD_isError(size) ? undefined : new Uint8Array(memory.buffer, destinationPointer, size).slice();
+  const delta = checkIsZstdError(size) ? undefined : new Uint8Array(memory.buffer, destinationPointer, size).slice();
   free(sourcePointer);
   free(dictionaryPointer);
   free(destinationPointer);
