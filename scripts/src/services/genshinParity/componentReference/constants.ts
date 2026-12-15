@@ -6,14 +6,16 @@ import { join } from "node:path";
 export const COMPONENTS_SEGMENT = "/src/components/";
 // The genshin packages are the ones whose names start with this; a package with a components folder is a screen root
 export const GENSHIN_PACKAGE_PREFIX = "genshin-";
-// The ledger a component owed a reference is recorded in, one row per component folder
+// The ledger a component owed a reference is recorded in, one row per unit naming each component folder it covers
 export const COMPONENT_REFERENCE_LEDGER_PATH: string = join(
   REPOSITORY_ROOT,
   LEDGER_DIRECTORY,
   "component-reference.md",
 );
-// A row's first cell, a backticked folder
-export const LEDGER_ROW_REGEX = /^\| `(?<folder>[^`]+)`/gmu;
+// A row's first cell, opening with a backticked folder; the cell may name several, comma separated
+export const LEDGER_ROW_REGEX = /^\|(?<unit>\s*`[^|\n]*)\|/gmu;
+// A backticked folder inside a unit cell
+export const LEDGER_FOLDER_REGEX = /`(?<folder>[^`]+)`/gu;
 // A component's own path, as a spec names it
 export const COMPONENT_PATH_REGEX = /packages\/[\w.@/-]+\/src\/components\/[\w./-]+\.vue/gu;
 // A reference a spec line names: a recording or capture, the game's own extracted UI or text, or a wiki page
