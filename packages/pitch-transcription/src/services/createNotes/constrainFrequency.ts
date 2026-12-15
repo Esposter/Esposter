@@ -1,4 +1,4 @@
-import { toPitchIndex } from "#src/services/constrainFrequency/toPitchIndex";
+import { toPitchIndex } from "#src/services/createNotes/constrainFrequency/toPitchIndex";
 
 // A copy of the readings with every pitch outside the range zeroed: from the highest frequency's pitch up, and below
 // The lowest's, each rounded to its nearest key as the model repository rounds it. With no range nothing is zeroed, so

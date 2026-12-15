@@ -3,8 +3,8 @@ import type { NoteCreationOptions } from "#src/models/NoteCreationOptions";
 import type { NoteEvent } from "#src/models/NoteEvent";
 
 import { ENERGY_TOLERANCE, FRAME_THRESHOLD, MIDI_OFFSET, MIN_NOTE_LENGTH, ONSET_THRESHOLD } from "#src/constants";
-import { clearPitch } from "#src/services/clearPitch";
-import { constrainFrequency } from "#src/services/constrainFrequency";
+import { clearPitch } from "#src/services/createNotes/clearPitch";
+import { constrainFrequency } from "#src/services/createNotes/constrainFrequency";
 import { getMeanReading } from "#src/services/createNotes/getMeanReading";
 import { findOnsetPeaks } from "#src/services/findOnsetPeaks";
 import { inferOnsets } from "#src/services/inferOnsets";
