@@ -47,15 +47,15 @@ export const createLegSupport = (
     const lowerRest = Math.atan2(-lower.z, -lower.y);
     legs.push((gait, cycle, stride, controlled) => {
       if (controlled && (controlled(thigh) || controlled(shin) || controlled(foot))) return 0;
-      // At midstance the ankle passes directly under the hip. Hold its forward position through support, then
-      // Ease it forward one stride during swing with matching velocities at lift and landing.
+      // At midstance the ankle passes directly under the hip. Hold its forward position through support.
+      // Then ease it forward one stride during swing with matching velocities at lift and landing.
       const phase = (cycle + offset) % 1;
       const half = gait.stanceShare / 2;
       const swing = MathUtils.clamp((phase - half) / (1 - gait.stanceShare), 0, 1);
       const forward = stride * (MathUtils.smoothstep(swing, 0, 1) - phase);
       const bend = gait.kneeBendRadians * Math.sin(Math.PI * swing) ** 2;
-      // The bent leg has a known reach and a known angle to the thigh. Invert its forward projection
-      // And cancel both joint turns at the ankle so the sole keeps its rest orientation.
+      // The bent leg has a known reach and a known angle to the thigh.
+      // Invert its forward projection, and cancel both joint turns at the ankle so the sole keeps its rest orientation.
       const down = upperLength + lowerLength * Math.cos(bend);
       const back = lowerLength * Math.sin(bend);
       const reach = Math.hypot(down, back);
