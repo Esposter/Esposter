@@ -55,10 +55,10 @@ export const useSettingsSceneStore = defineStore("dungeons/settings/scene", () =
   // The one place a value is saved: only the cursor's own value cell calls it, so an option with no cells cannot write
   const saveSelectedValue = () => {
     const option = selectedSettingsOption.value;
-    const value = settingsOptionGrid.value;
-    if (!checkIsSettingsOptionWithValue(option) || !checkIsSettingCellValue(value)) return;
+    const settingCellValue = settingsOptionGrid.value;
+    if (!checkIsSettingsOptionWithValue(option) || !checkIsSettingCellValue(settingCellValue)) return;
 
-    setSettings(option, value);
+    setSettings(option, settingCellValue);
   };
 
   const moveSettingsRow = (direction: Direction) => {
