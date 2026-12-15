@@ -1,8 +1,8 @@
 import type { SubCommandsDef } from "citty";
 
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
-import { formatSecondsThreeDecimals } from "#src/services/genshinAssets/commands/formatSecondsThreeDecimals";
 import { extractComponentPlaylist } from "#src/services/genshinAssets/music/extractComponentPlaylist";
+import { formatSecondsThreeDecimals } from "#src/services/genshinAssets/shared/formatSecondsThreeDecimals";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { defineCommand } from "citty";
 

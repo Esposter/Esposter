@@ -3,7 +3,7 @@ import type { SubCommandsDef } from "citty";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { readMeshBounds } from "#src/services/genshinAssets/bounds/readMeshBounds";
-import { formatMeasurement } from "#src/services/genshinAssets/commands/formatMeasurement";
+import { formatMeasurement } from "#src/services/genshinAssets/shared/formatMeasurement";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { parseDerivedAssetComponent } from "#src/services/genshinAssets/shared/parseDerivedAssetComponent";
 import { defineCommand } from "citty";
