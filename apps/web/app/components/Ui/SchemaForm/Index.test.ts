@@ -160,7 +160,7 @@ describe("uiSchemaForm", () => {
       await secondItemInput.setValue("a");
       await flushPromises();
 
-      expect(onUpdateModelValue.mock.calls).toStrictEqual([[{ items: [{ name: "" }, { name: "a" }] }]]);
+      expect(onUpdateModelValue).toHaveBeenCalledExactlyOnceWith({ items: [{ name: "" }, { name: "a" }] });
     });
 
     test("shows the Zod schema's issue on the field at its path once the field is changed", async () => {
@@ -175,7 +175,7 @@ describe("uiSchemaForm", () => {
       });
       await flushPromises();
 
-      expect(component.text()).not.toContain(message);
+      expect(component.text()).toBe("Name");
 
       await component.get("input").setValue(" ");
       await flushPromises();
@@ -203,49 +203,28 @@ describe("uiSchemaForm", () => {
       expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ nested: { name: "a" } }]);
     });
 
-    test("adds an array item at the end", async () => {
+    test.each([
+      { expected: [{}], items: [], label: "Add Items", title: "adds an array item at the end" },
+      {
+        expected: [{ name: " " }, { name: "" }],
+        items: [{ name: "" }, { name: " " }],
+        label: "Move Items 1 down",
+        title: "moves an array item down",
+      },
+      { expected: [], items: [{ name: "" }], label: "Remove Items 1", title: "removes an array item" },
+    ])("$title", async ({ expected, items, label }) => {
       expect.hasAssertions();
 
       const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
       const component = await mountSuspendedInHost(UiSchemaForm, {
         attrs: { "onUpdate:modelValue": onUpdateModelValue },
-        props: { modelValue: { items: [] }, schema: arraySchema },
+        props: { modelValue: { items }, schema: arraySchema },
       });
       await flushPromises();
-      await component.get('button[aria-label="Add Items"]').trigger("click");
+      await component.get(`button[aria-label="${label}"]`).trigger("click");
       await flushPromises();
 
-      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ items: [{}] }]);
-    });
-
-    test("moves an array item down", async () => {
-      expect.hasAssertions();
-
-      const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
-      const component = await mountSuspendedInHost(UiSchemaForm, {
-        attrs: { "onUpdate:modelValue": onUpdateModelValue },
-        props: { modelValue: { items: [{ name: "" }, { name: " " }] }, schema: arraySchema },
-      });
-      await flushPromises();
-      await component.get('button[aria-label="Move Items 1 down"]').trigger("click");
-      await flushPromises();
-
-      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ items: [{ name: " " }, { name: "" }] }]);
-    });
-
-    test("removes an array item", async () => {
-      expect.hasAssertions();
-
-      const onUpdateModelValue = vi.fn<(modelValue: unknown) => void>();
-      const component = await mountSuspendedInHost(UiSchemaForm, {
-        attrs: { "onUpdate:modelValue": onUpdateModelValue },
-        props: { modelValue: { items: [{ name: "" }] }, schema: arraySchema },
-      });
-      await flushPromises();
-      await component.get('button[aria-label="Remove Items 1"]').trigger("click");
-      await flushPromises();
-
-      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ items: [] }]);
+      expect(onUpdateModelValue.mock.lastCall).toStrictEqual([{ items: expected }]);
     });
   });
 });
