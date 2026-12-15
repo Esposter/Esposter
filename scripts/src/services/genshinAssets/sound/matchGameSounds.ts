@@ -11,6 +11,7 @@ import { findSoundStart } from "#src/services/genshinAssets/sound/findSoundStart
 import { fitSoundSets } from "#src/services/genshinAssets/sound/fitSoundSets";
 import { readGameSoundBandPowers } from "#src/services/genshinAssets/sound/readGameSoundBandPowers";
 import { readAudioSamples } from "#src/services/genshinParity/shared/readAudioSamples";
+import { takeOne } from "@esposter/shared";
 
 // How long before the window the level of what already plays (the music, an ambience) is read, to be taken out of it
 const BASELINE_SECONDS = 0.25;
@@ -31,7 +32,7 @@ export const matchGameSounds = async (
   const frameSeconds = SOUND_HOP_LENGTH / SOUND_SAMPLE_RATE;
   const [recordingSamples, soundBandPowersMap] = await Promise.all([
     readAudioSamples(recordingPath, SOUND_SAMPLE_RATE),
-    readGameSoundBandPowers(pattern, () => true),
+    readGameSoundBandPowers(pattern),
   ]);
   const recording = computeSoundBandPowers(recordingSamples);
   const fromFrame = Math.round(fromSeconds / frameSeconds);
@@ -42,7 +43,7 @@ export const matchGameSounds = async (
   );
   const baseline = SOUND_MATCH_BAND_CENTRES.map(
     (_centre, band) =>
-      baselineFrames.reduce((sum, bands) => sum + (bands[band] ?? 0), 0) / Math.max(baselineFrames.length, 1),
+      baselineFrames.reduce((sum, bands) => sum + takeOne(bands, band), 0) / Math.max(baselineFrames.length, 1),
   );
   const window = recording
     .slice(fromFrame, toFrame)

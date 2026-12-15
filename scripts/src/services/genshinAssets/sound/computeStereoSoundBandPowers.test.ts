@@ -1,5 +1,6 @@
 import { SOUND_SAMPLE_RATE } from "#src/services/genshinAssets/shared/constants";
 import { computeStereoSoundBandPowers } from "#src/services/genshinAssets/sound/computeStereoSoundBandPowers";
+import { takeOne } from "@esposter/shared";
 import { getSoundEffectBandBins, SOUND_EFFECT_FRAME_LENGTH } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
@@ -21,9 +22,9 @@ describe(computeStereoSoundBandPowers, () => {
     const { left, right, shared } = computeStereoSoundBandPowers(tone, tone);
     const middle = Math.floor(shared.length / 2);
 
-    expect(shared[middle]?.[band]).toBeCloseTo(0.5, 2);
-    expect(left[middle]?.[band]).toBeCloseTo(0, 6);
-    expect(right[middle]?.[band]).toBeCloseTo(0, 6);
+    expect(takeOne(takeOne(shared, middle), band)).toBeCloseTo(0.5, 2);
+    expect(takeOne(takeOne(left, middle), band)).toBeCloseTo(0, 6);
+    expect(takeOne(takeOne(right, middle), band)).toBeCloseTo(0, 6);
   });
 
   test("reads a tone a quarter turn apart in each channel as each channel's own", () => {
@@ -32,8 +33,8 @@ describe(computeStereoSoundBandPowers, () => {
     const { left, right, shared } = computeStereoSoundBandPowers(createTone(0), createTone(Math.PI / 2));
     const middle = Math.floor(shared.length / 2);
 
-    expect(shared[middle]?.[band]).toBeCloseTo(0, 2);
-    expect(left[middle]?.[band]).toBeCloseTo(0.5, 2);
-    expect(right[middle]?.[band]).toBeCloseTo(0.5, 2);
+    expect(takeOne(takeOne(shared, middle), band)).toBeCloseTo(0, 2);
+    expect(takeOne(takeOne(left, middle), band)).toBeCloseTo(0.5, 2);
+    expect(takeOne(takeOne(right, middle), band)).toBeCloseTo(0.5, 2);
   });
 });

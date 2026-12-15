@@ -17,7 +17,7 @@ describe(computeSoundBandPowers, () => {
     );
     const powers = computeSoundBandPowers(samples);
     const band = SOUND_MATCH_BAND_CENTRES.indexOf(frequency);
-    const middle = powers[Math.floor(powers.length / 2)] ?? [];
+    const middle = takeOne(powers, Math.floor(powers.length / 2));
 
     expect(middle[band]).toBeCloseTo(0.5, 3);
     expect(middle.filter((_power, index) => index !== band).every((power) => power < 1e-4)).toBe(true);
