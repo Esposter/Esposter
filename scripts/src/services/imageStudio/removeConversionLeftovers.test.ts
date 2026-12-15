@@ -1,3 +1,4 @@
+import { getStepMarker } from "#src/services/imageStudio/getStepMarker";
 import { removeConversionLeftovers } from "#src/services/imageStudio/removeConversionLeftovers";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { createTempDirectory } from "@esposter/shared-node/cache";
@@ -21,7 +22,7 @@ describe(removeConversionLeftovers, () => {
 
     const output = join(directory, "output");
     await mkdir(output);
-    await writeFile(`${output}.complete`, "");
+    await writeFile(getStepMarker(output), "");
     await writeFile(join(directory, TEST_FILENAME), "");
 
     await removeConversionLeftovers([output]);

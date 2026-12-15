@@ -1,3 +1,4 @@
+import { getStepMarker } from "#src/services/imageStudio/getStepMarker";
 import { existsSync } from "node:fs";
 import { rm, writeFile } from "node:fs/promises";
 
@@ -9,7 +10,7 @@ export const runUnfinishedStep = async (
   isFresh: boolean,
   run: () => Promise<unknown>,
 ): Promise<void> => {
-  const marker = `${output}.complete`;
+  const marker = getStepMarker(output);
   if (!isFresh && existsSync(marker)) return;
 
   await rm(marker, { force: true });

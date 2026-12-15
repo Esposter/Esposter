@@ -1,3 +1,4 @@
+import { getStepMarker } from "#src/services/imageStudio/getStepMarker";
 import { runUnfinishedStep } from "#src/services/imageStudio/runUnfinishedStep";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { createTempDirectory } from "@esposter/shared-node/cache";
@@ -9,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 describe(runUnfinishedStep, () => {
   let directory = "";
   const getOutput = () => join(directory, TEST_FILENAME);
-  const getMarker = () => `${getOutput()}.complete`;
+  const getMarker = () => getStepMarker(getOutput());
 
   beforeEach(async () => {
     directory = await createTempDirectory("run-unfinished-step-");
