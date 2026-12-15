@@ -33,7 +33,7 @@ describe(writeMergedAssetMap, () => {
     rmSync(directory, { force: true, recursive: true });
   });
 
-  test("merges shard files that are each read when the merge reaches it, not before", async () => {
+  test("merges the shards' entries into one map, in the order the shards are given", async () => {
     expect.hasAssertions();
 
     const [first, second] = [join(directory, "a.json"), join(directory, "b.json")];

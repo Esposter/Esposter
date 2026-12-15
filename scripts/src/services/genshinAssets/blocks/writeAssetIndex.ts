@@ -1,14 +1,14 @@
 import { SOURCE_PREFIX } from "#src/services/genshinAssets/blocks/constants";
 import { parseValue } from "#src/services/genshinAssets/blocks/parseValue";
+import { readFileLines } from "#src/services/genshinAssets/blocks/readFileLines";
 import {
   ASSET_INDEX_PATH,
   ASSET_MAP_PATH,
   INSTALLED_BLOCKS_DIRECTORY,
 } from "#src/services/genshinAssets/shared/constants";
 import { once } from "node:events";
-import { createReadStream, createWriteStream } from "node:fs";
+import { createWriteStream } from "node:fs";
 import { relative } from "node:path";
-import { createInterface } from "node:readline";
 
 const NAME_PREFIX = '"Name": "';
 const OFFSET_PREFIX = '"Offset": ';
@@ -19,7 +19,7 @@ const TYPE_PREFIX = '"Type": "';
 // Can open it, a path ID as its source text, since 64 bits are past what a number holds exactly, and the offset of the
 // Serialized file holding the asset in its block, the entry's last field, by which the CAB map names that file
 export const writeAssetIndex = async (): Promise<number> => {
-  const lines = createInterface({ crlfDelay: Infinity, input: createReadStream(ASSET_MAP_PATH, "utf8") });
+  const lines = readFileLines(ASSET_MAP_PATH);
   const output = createWriteStream(ASSET_INDEX_PATH, "utf8");
   let name = "";
   let block = "";
@@ -34,7 +34,10 @@ export const writeAssetIndex = async (): Promise<number> => {
     else if (line.startsWith(PATH_ID_PREFIX)) pathId = line.slice(PATH_ID_PREFIX.length).replace(/,$/u, "");
     else if (line.startsWith(TYPE_PREFIX)) type = parseValue(line, TYPE_PREFIX);
     else if (line.startsWith(OFFSET_PREFIX)) {
-      output.write(`${name}\t${type}\t${block}\t${pathId}\t${line.slice(OFFSET_PREFIX.length).replace(/,$/u, "")}\n`);
+      if (
+        !output.write(`${name}\t${type}\t${block}\t${pathId}\t${line.slice(OFFSET_PREFIX.length).replace(/,$/u, "")}\n`)
+      )
+        await once(output, "drain");
       count++;
     }
   }
