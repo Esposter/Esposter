@@ -5,9 +5,9 @@ import { fetchOrigin } from "#src/services/hostedAssets/fetchOrigin";
 import { getHostedAssetLockFilePath } from "#src/services/hostedAssets/getHostedAssetLockFilePath";
 import { pruneHuggingFaceRepository } from "#src/services/hostedAssets/huggingFace/pruneHuggingFaceRepository";
 import { pruneHostedAssets } from "#src/services/hostedAssets/pruneHostedAssets";
+import { readDeployedHostedAssetLocks } from "#src/services/hostedAssets/readDeployedHostedAssetLocks";
 import { readHostedAssetLock } from "#src/services/hostedAssets/readHostedAssetLock";
 import { readHostedAssetReachableObjects } from "#src/services/hostedAssets/readHostedAssetReachableObjects";
-import { readDeployedHostedAssetLocks } from "#src/services/hostedAssets/readLiveHostedAssetLocks";
 import { CloudflareEnvironment } from "@esposter/db-schema";
 
 // Deletes what a product's scopes hold and no live lock names, at once and with no retention window. The live locks are
