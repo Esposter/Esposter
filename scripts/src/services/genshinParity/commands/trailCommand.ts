@@ -18,10 +18,10 @@ export const trailCommand: SubCommandsDef[string] = defineCommand({
     name: "trail",
   },
   run: async ({ args }) => {
-    const rect = readRegionArgs(args);
-    const measure = await measureClipTrail(args.clip, rect);
+    const region = readRegionArgs(args);
+    const measure = await measureClipTrail(args.clip, region);
     if (!measure) throw new InvalidOperationError(Operation.Read, args.clip, "draws no trail in its region");
-    const measurementPath = await writeTrailMeasure(args.clip, rect, measure);
+    const measurementPath = await writeTrailMeasure(args.clip, region, measure);
     console.log(
       `width ${measure.width} px, colour ${measure.colour.join(", ")}, frames ${measure.frames.join("-")}, fade ${measure.fadeSeconds ?? "none"} s, written to ${measurementPath}`,
     );

@@ -1,6 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
-import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
+import { screenArgs } from "#src/services/genshinParity/commands/screenArgs";
+import { witnessArg } from "#src/services/genshinParity/commands/witnessArg";
 import { viewScene } from "#src/services/genshinParity/page/viewScene";
 import { CAMERA_POSE_AXES } from "#src/services/genshinParity/shared/constants";
 import { parseNumbers } from "#src/services/shared/parseNumbers";
@@ -9,19 +10,14 @@ import { defineCommand } from "citty";
 
 export const viewCommand: SubCommandsDef[string] = defineCommand({
   args: {
-    screen: { description: "A scene's screen with a fixture on the parity page", required: true, type: "positional" },
+    screen: { ...screenArgs.screen, description: "A scene's screen with a fixture on the parity page" },
     camera: {
       description:
         "The eye in three's axes, then heading, pitch and vertical field of view in degrees: x,y,z,yaw,pitch,fov",
       required: true,
       type: "string",
     },
-    witness: {
-      description: "The component whose exports stand beside our parts",
-      required: true,
-      options: Object.values(DerivedAssetComponent),
-      type: "enum",
-    },
+    witness: { ...witnessArg, description: "The component whose exports stand beside our parts" },
     alone: { description: "Draw without the fog, clouds and cloud sea", type: "boolean" },
     offsets: { description: 'Families moved off their places, as JSON: {"Towers":[0,0,-155]}', type: "string" },
     scales: { description: 'Families\' parts scaled about their own places, as JSON: {"Towers":2}', type: "string" },

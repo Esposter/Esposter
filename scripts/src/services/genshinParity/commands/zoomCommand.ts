@@ -2,6 +2,7 @@ import type { SubCommandsDef } from "citty";
 
 import { regionArgs } from "#src/services/genshinParity/commands/regionArgs";
 import { zoomImage } from "#src/services/genshinParity/image/zoomImage";
+import { parseNames } from "#src/services/shared/parseNames";
 import { defineCommand } from "citty";
 
 export const zoomCommand: SubCommandsDef[string] = defineCommand({
@@ -18,7 +19,7 @@ export const zoomCommand: SubCommandsDef[string] = defineCommand({
   },
   run: ({ args }) =>
     zoomImage(
-      [args.image, ...(args.with?.split(",") ?? [])],
+      [args.image, ...(args.with === undefined ? [] : parseNames(args.with, "with"))],
       Number(args.x),
       Number(args.y),
       Number(args.width),

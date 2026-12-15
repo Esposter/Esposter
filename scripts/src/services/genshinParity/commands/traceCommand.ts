@@ -1,5 +1,6 @@
 import type { SubCommandsDef } from "citty";
 
+import { readRegionArgs } from "#src/services/genshinParity/commands/readRegionArgs";
 import { regionArgs } from "#src/services/genshinParity/commands/regionArgs";
 import { traceImage } from "#src/services/genshinParity/shared/traceImage";
 import { writeTracedPath } from "#src/services/genshinParity/shared/writeTracedPath";
@@ -50,12 +51,13 @@ export const traceCommand: SubCommandsDef[string] = defineCommand({
     if (into !== undefined && key === undefined)
       throw new InvalidOperationError(Operation.Create, into, "takes a --key for the entry it writes");
     const scale = Number(args.scale);
+    const region = readRegionArgs(args);
     const path = await traceImage(
       args.source,
-      Number(args.x),
-      Number(args.y),
-      Number(args.width),
-      Number(args.height),
+      region.x,
+      region.y,
+      region.width,
+      region.height,
       scale,
       Number(args.inkShare),
     );
