@@ -88,15 +88,16 @@ describe(useWorldRecordsStore, () => {
   const gameDataBaseUrl = "a";
   // The recipes the crafting screen and the bag both read, held as the one array the reader resolved
   const recipes: CraftingRecipe[] = [];
+  const price: PaimonsBargainsRotation["characterPrice"] = { buyLimit: 1, costs: [], refresh: ShopRefresh.Monthly };
   // A rotation with nothing in it, which the test only needs the read of
   const rotation: PaimonsBargainsRotation = {
     blackcliffWeaponIds: [],
     characterGoodIds: [],
     characterPairs: [],
-    characterPrice: { buyLimit: 1, costs: [], refresh: ShopRefresh.Monthly },
+    characterPrice: price,
     royalWeaponIds: [],
     weaponGoodIds: [],
-    weaponPrice: { buyLimit: 1, costs: [], refresh: ShopRefresh.Monthly },
+    weaponPrice: price,
   };
 
   afterEach(() => {
@@ -173,56 +174,40 @@ describe(useWorldRecordsStore, () => {
     expect(records.value.craftingRecipes).not.toBe(recipes);
   });
 
-  test("reads the dishes as the bag opens", async () => {
+  test.each([
+    { read: readDishes, screenKind: ScreenKind.Inventory, title: "reads the dishes as the bag opens" },
+    {
+      read: readForgeRecipes,
+      screenKind: ScreenKind.Forge,
+      title: "reads the blacksmith's recipes as the forge opens",
+    },
+    {
+      read: readCookingTalents,
+      screenKind: ScreenKind.Cooking,
+      title: "reads the cooks' talents as the cooking screen opens",
+    },
+    {
+      read: readProcessingRecipes,
+      screenKind: ScreenKind.Processing,
+      title: "reads the processings as the processing screen opens",
+    },
+    { read: readShopGoodMap, screenKind: ScreenKind.Shop, title: "reads the shop goods as a shop opens" },
+    {
+      read: readDomainChallengeLevels,
+      screenKind: ScreenKind.Domain,
+      title: "reads the domains' challenge levels as the domain screen opens",
+    },
+  ])("$title", async ({ read, screenKind }) => {
     expect.hasAssertions();
 
     startTestWorldSession({ gameDataBaseUrl });
     startRecords();
     const worldScreenStore = useWorldScreenStore();
-    worldScreenStore.screenKind = ScreenKind.Inventory;
+    worldScreenStore.screenKind = screenKind;
     await nextTick();
     await flushReads();
 
-    expect(readDishes).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
-  });
-
-  test("reads the blacksmith's recipes as the forge opens", async () => {
-    expect.hasAssertions();
-
-    startTestWorldSession({ gameDataBaseUrl });
-    startRecords();
-    const worldScreenStore = useWorldScreenStore();
-    worldScreenStore.screenKind = ScreenKind.Forge;
-    await nextTick();
-    await flushReads();
-
-    expect(readForgeRecipes).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
-  });
-
-  test("reads the cooks' talents as the cooking screen opens", async () => {
-    expect.hasAssertions();
-
-    startTestWorldSession({ gameDataBaseUrl });
-    startRecords();
-    const worldScreenStore = useWorldScreenStore();
-    worldScreenStore.screenKind = ScreenKind.Cooking;
-    await nextTick();
-    await flushReads();
-
-    expect(readCookingTalents).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
-  });
-
-  test("reads the processings as the processing screen opens", async () => {
-    expect.hasAssertions();
-
-    startTestWorldSession({ gameDataBaseUrl });
-    startRecords();
-    const worldScreenStore = useWorldScreenStore();
-    worldScreenStore.screenKind = ScreenKind.Processing;
-    await nextTick();
-    await flushReads();
-
-    expect(readProcessingRecipes).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
+    expect(read).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
   });
 
   test("reads the wish schedule and the character trials as the wish screen opens", async () => {
@@ -239,19 +224,6 @@ describe(useWorldRecordsStore, () => {
     expect(readCharacterTrials).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
   });
 
-  test("reads the shop goods as a shop opens", async () => {
-    expect.hasAssertions();
-
-    startTestWorldSession({ gameDataBaseUrl });
-    startRecords();
-    const worldScreenStore = useWorldScreenStore();
-    worldScreenStore.screenKind = ScreenKind.Shop;
-    await nextTick();
-    await flushReads();
-
-    expect(readShopGoodMap).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
-  });
-
   test("reads Paimon's Bargains' rotation as its screen opens", async () => {
     expect.hasAssertions();
 
@@ -264,19 +236,6 @@ describe(useWorldRecordsStore, () => {
     await flushReads();
 
     expect(readPaimonsBargainsRotation).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
-  });
-
-  test("reads the domains' challenge levels as the domain screen opens", async () => {
-    expect.hasAssertions();
-
-    startTestWorldSession({ gameDataBaseUrl });
-    startRecords();
-    const worldScreenStore = useWorldScreenStore();
-    worldScreenStore.screenKind = ScreenKind.Domain;
-    await nextTick();
-    await flushReads();
-
-    expect(readDomainChallengeLevels).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
   });
 
   test("closes a screen sharing a record whose read fails, not only the screen that started the read", async () => {

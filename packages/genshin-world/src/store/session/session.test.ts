@@ -71,10 +71,7 @@ describe(useWorldSessionStore, () => {
   test("stops clean, so a second session starts from nothing", () => {
     expect.hasAssertions();
 
-    const worldSessionStore = startTestWorldSession(
-      {},
-      { inventory: { ...EMPTY_INVENTORY, nextId: 1 }, wallet: EMPTY_WALLET },
-    );
+    const worldSessionStore = startTestWorldSession({}, { inventory: SAVED_INVENTORY, wallet: EMPTY_WALLET });
     const worldTablesStore = useWorldTablesStore();
     const onBagChange = vi.fn<(inventory: Inventory) => void>();
     worldSessionStore.events.on("bagChange", onBagChange);
