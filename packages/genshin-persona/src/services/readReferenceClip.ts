@@ -5,18 +5,11 @@ import type { VoiceLanguage } from "#src/models/VoiceLanguage";
 import { MAX_REFERENCE_SECONDS, VOICE_SAMPLE_RATE } from "#src/services/constants";
 import { cutReferenceClip } from "#src/services/cutReferenceClip";
 import { getReferencePath } from "#src/services/getReferencePath";
+import { readLongestStoryStem } from "#src/services/readLongestStoryStem";
 import { readWikiReferenceClip } from "#src/services/readWikiReferenceClip";
-import { readWikiStoryLines } from "#src/services/readWikiStoryLines";
 import { resampleClip } from "#src/services/resampleClip";
 import { existsSync, readFileSync } from "node:fs";
 
-// A character the reference selection could not measure is spoken from the longest story line the wiki lists —
-// Spoken, never silent; a stem is the same in every dub, so the English page names it
-const readLongestStoryStem = async (name: string) => {
-  const lines = await readWikiStoryLines(name);
-  const [longest] = lines.toSorted((firstLine, secondLine) => secondLine.text.length - firstLine.text.length);
-  return longest?.stem ?? "";
-};
 // One character's reference in one dub, fetched from the wiki the first time it is needed and cached in the state
 // Directory after — never committed — then decoded, cut to the character's own voice, brought to the engine's rate
 // And trimmed to what it conditions on. Nothing for a line the wiki no longer holds under that name
