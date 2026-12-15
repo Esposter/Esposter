@@ -45,9 +45,10 @@ describe(takeResourceRevision, () => {
   const serializedContent = JSON.stringify({ items: [] });
   // Content that shares nothing with the empty list, so a version holding it promotes to a keyframe of its own
   // Rather than anchoring to the one before it
-  const rewrittenSerializedContent = JSON.stringify({
-    items: Array.from({ length: 20 }, (_value, index) => ({ id: v7(), name: `${name} ${index}` })),
-  });
+  const rewrittenItems = Array.from({ length: 20 }, (_value, index) => ({ id: v7(), name: `${name} ${index}` }));
+  const rewrittenSerializedContent = JSON.stringify({ items: rewrittenItems });
+  // The rewritten list plus one item, close enough to it that a version holding this anchors to the one before it
+  const editedSerializedContent = JSON.stringify({ items: [...rewrittenItems, { id: v7(), name: `${name} edited` }] });
   const { maxAgeMs, maxRetained } = SnapshotChannelDefinitionMap[SnapshotChannel.Revisions];
   const readResourceVersion = (version: number) =>
     mockContext.db.query.resourceVersionsInResource.findFirst({
@@ -209,6 +210,36 @@ describe(takeResourceRevision, () => {
       blobNames: [getSnapshotObjectBlobName(resource.id, evictedVersion.hash)],
       storageBucket: StorageBucket.ResourceAssets,
     });
+  });
+
+  // A keyframe outlives its own row for as long as a delta decodes against it, so shedding the keyframe's row frees
+  // Nothing the surviving delta still needs: the delta's base is what keeps the object out of the deletion path
+  test("keeps the keyframe of an evicted row while a surviving delta names it as its base", async () => {
+    expect.hasAssertions();
+
+    await seedContentBlob(resource.id, rewrittenSerializedContent);
+    await takeResourceRevision(ctx, resource, SnapshotReason.BeforeImport);
+    await seedContentBlob(resource.id, editedSerializedContent);
+    await takeResourceRevision(ctx, resource, SnapshotReason.BeforeImport);
+    const keyframeVersion = await readResourceVersion(1);
+    const deltaVersion = await readResourceVersion(2);
+    assert.exists(keyframeVersion);
+    assert.exists(deltaVersion);
+
+    expect(deltaVersion.baseHash).toBe(keyframeVersion.hash);
+
+    // Content sharing nothing with the keyframe promotes to a keyframe of its own, so the delta is the only
+    // Surviving row that names the keyframe once the take past the ceiling sheds version 1
+    await seedContentBlob(resource.id, serializedContent);
+    await mockContext.db
+      .update(resourcesInResource)
+      .set({ revisionVersion: maxRetained })
+      .where(eq(resourcesInResource.id, resource.id));
+    await takeResourceRevision(ctx, resource, SnapshotReason.BeforeImport);
+
+    await expect(readResourceVersion(1)).resolves.toBeUndefined();
+    await expect(readResourceVersion(2)).resolves.toBeDefined();
+    expect(QueueJobMessagesMap.size).toBe(0);
   });
 
   // Nothing sweeps, so a resource nobody edits must still lose a revision on time: every read treats one past its age
