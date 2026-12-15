@@ -91,7 +91,7 @@ catalog:
   "@trpc/client": ^11.36.15
   "@trpc/server": ^11.36.15
   "@tsdown/css": ^0.23.10
-  "@tsrs/win32-x64": ^7.1.0-rc.4
+  "@tsrs/win32-x64": ^7.1.0-rc.5
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
   "@types/node": ^26.6.12
@@ -113,14 +113,14 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.911.0
-  "@vizejs/nuxt": ^0.911.0
-  "@vizejs/unplugin": ^0.911.0
-  "@vizejs/vite-plugin": ^0.911.0
+  "@vizejs/native": ^0.912.0
+  "@vizejs/nuxt": ^0.912.0
+  "@vizejs/unplugin": ^0.912.0
+  "@vizejs/vite-plugin": ^0.912.0
   "@vue/compiler-core": ^3.6.0-rc.19
   "@vue/server-renderer": ^3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
-  "@vuetify/v0": ^1.4.0
+  "@vuetify/v0": ^1.5.0
   "@vueuse/core": ^15.1.0
   "@vueuse/nuxt": ^15.1.0
   "@vueuse/router": ^15.1.0
@@ -147,7 +147,7 @@ catalog:
   lowlight: ^3.3.0
   marked: ^18.4.2
   mime-db: ^1.54.0
-  miniflare: 5.20261208.1
+  miniflare: 5.20261210.0
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
@@ -183,16 +183,16 @@ catalog:
   three-mesh-bvh: ^0.10.1
   tinybench: ^6.2.5
   tsdown: ^0.23.10
-  tsrs: ^7.1.0-rc.4
+  tsrs: ^7.1.0-rc.5
   type-fest: ^6.0.3
   unicode-emoji-json: ^0.9.0
   unocss: ^66.14.0
   uuid: ^14.0.3
-  vite: ^8.4.3
+  vite: ^8.4.4
   vite-plus: ^1.10.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.911.0
+  vize: ^0.912.0
   vue: ^3.6.0-rc.19
   vue-router: ^5.7.1
   web-push: ^4.0.0
@@ -228,7 +228,7 @@ nodeOptions: --max-old-space-size=8192 --trace-warnings
 overrides:
   # node-gyp, pacote and skills still declare tar 7, below the patched 8.0.2 of the advisories Dependabot lists:
   # Drop once no lockfile package resolves below 8.0.2
-  "tar@<8.0.2": ^8.1.8
+  "tar@<8.0.2": ^8.1.9
   # `css-select` 5 and 6 (cheerio under mjml, and svgo) still ask for css-what 6 and 7, below the patched 8.1.0 of
   # GHSA-9j36-46c5-8qff; 8 drops only the CJS build, which Node requires as ESM: drop once no lockfile package resolves
   # below 8.1.0
