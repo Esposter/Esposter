@@ -1,7 +1,7 @@
 # Shared
 
-| Unit                             | Notes                                                               |
-| -------------------------------- | ------------------------------------------------------------------- |
+| Unit | Notes |
+| --- | --- |
 | `apps/web/app/components/Styled` | a `*Props.ts` beside its component is colocation, not a stray model |
 
 Notes on a tree several units share:

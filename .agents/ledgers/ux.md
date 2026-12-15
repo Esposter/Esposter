@@ -8,15 +8,15 @@ wrong only from a seat in front of it — so this ledger is the only thing that 
 
 ## Rules
 
-| Rule                                                                       | Owner              |
-| -------------------------------------------------------------------------- | ------------------ |
-| Point-of-need entry point beside the management one                        | `ux` skill         |
-| Settings panels configure and manage; creation forms move to dialogs       | `ux` skill         |
-| One dialog shared by every surface that creates the same thing             | `ux` skill         |
-| Standing controls are never displaced by a transient value                 | `ux` skill         |
-| Reference-product wording, layout and interaction where the domain matches | `ux` skill         |
-| A management surface exists only where its actions can succeed             | `ux` skill         |
-| A button whose write waits on the server says so through `is-pending`      | `ui-library` skill |
+| Rule | Owner |
+| --- | --- |
+| Point-of-need entry point beside the management one | `ux` skill |
+| Settings panels configure and manage; creation forms move to dialogs | `ux` skill |
+| One dialog shared by every surface that creates the same thing | `ux` skill |
+| Standing controls are never displaced by a transient value | `ux` skill |
+| Reference-product wording, layout and interaction where the domain matches | `ux` skill |
+| A management surface exists only where its actions can succeed | `ux` skill |
+| A button whose write waits on the server says so through `is-pending` | `ui-library` skill |
 
 ## What a pass asks of each unit
 

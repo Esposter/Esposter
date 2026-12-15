@@ -1,13 +1,13 @@
 # Comments
 
-| Unit                                                                  | Notes                                                                                               |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `packages/db/src/services/message`                                    | moderation, threads, mentions                                                                       |
-| `apps/jobs/src/handlers`, `apps/jobs/src/models`                      | the densest prose in the package                                                                    |
-| `apps/realtime/src/services/topic`, `apps/realtime/src/services/user` | plus `models`                                                                                       |
-| `packages/keyframe-store`                                             | the stored-object and delta prose                                                                   |
-| `apps/web/configuration`                                              | CSP labels, Nuxt config prose                                                                       |
-| `.github`                                                             | the densest rationale prose outside `apps/web`; `github-actions` for what a step's comment may keep |
+| Unit | Notes |
+| --- | --- |
+| `packages/db/src/services/message` | moderation, threads, mentions |
+| `apps/jobs/src/handlers`, `apps/jobs/src/models` | the densest prose in the package |
+| `apps/realtime/src/services/topic`, `apps/realtime/src/services/user` | plus `models` |
+| `packages/keyframe-store` | the stored-object and delta prose |
+| `apps/web/configuration` | CSP labels, Nuxt config prose |
+| `.github` | the densest rationale prose outside `apps/web`; `github-actions` for what a step's comment may keep |
 
 Notes on a tree several units share:
 

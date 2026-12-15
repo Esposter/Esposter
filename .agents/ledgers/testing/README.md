@@ -6,12 +6,12 @@ files changed since.
 
 ## Rules
 
-| Rule                                                       | Owner                                            |
-| ---------------------------------------------------------- | ------------------------------------------------ |
-| A test earns its line or is deleted; fixtures written once | `testing` — "What to Test"                       |
-| Mock cleanup follows how the mock was created              | `testing` — `references/mock-cleanup.md`         |
-| `expect.hasAssertions()` and no polling                    | `testing` — "Assertions"                         |
-| The cheapest environment that runs the file (`app` only)   | this ledger — "The environment a suite declares" |
+| Rule | Owner |
+| --- | --- |
+| A test earns its line or is deleted; fixtures written once | `testing` — "What to Test" |
+| Mock cleanup follows how the mock was created | `testing` — `references/mock-cleanup.md` |
+| `expect.hasAssertions()` and no polling | `testing` — "Assertions" |
+| The cheapest environment that runs the file (`app` only) | this ledger — "The environment a suite declares" |
 
 Enforced rather than swept, so not in this table:
 

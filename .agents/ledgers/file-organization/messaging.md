@@ -1,7 +1,7 @@
 # Messaging
 
-| Unit                                         | Notes                                                          |
-| -------------------------------------------- | -------------------------------------------------------------- |
+| Unit | Notes |
+| --- | --- |
 | `apps/web/app/components/Message/Model/User` | `FileRenderer`, `Settings`, `RoomCategory`, `Status`, `Member` |
 
 Notes on a tree several units share:

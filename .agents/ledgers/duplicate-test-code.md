@@ -4,10 +4,10 @@ The setup that test, type-test and bench files repeat across suites, carried acr
 
 ## Rules
 
-| Rule                                                                                                                                   | Owner                                         |
-| -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Rule | Owner |
+| --- | --- |
 | A helper two suites share is a `.test.ts`, a hook block two suites copy is a `setup*` fixture, and a table of cases is one `test.each` | `testing` — `references/test-helper-files.md` |
-| A fixture object two readers write is one `describe`-scope `const` or a `base*` spread, never a copy                                   | `test-values` — `references/shared-data.md`   |
+| A fixture object two readers write is one `describe`-scope `const` or a `base*` spread, never a copy | `test-values` — `references/shared-data.md` |
 
 The finder's gate holds production code to no clone (`scripts/src/workspace/source/duplicateCode.test.ts`). The test files leave that gate while this ledger drains them, so this sweep is the only reader of them.
 

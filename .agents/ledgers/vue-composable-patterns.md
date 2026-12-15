@@ -2,8 +2,8 @@
 
 Composable shape and, first, the primitives that already own a job: ordering overlapping async work, dirty-check saves, intervals, pan/zoom, read-or-insert, and whether a function is a composable at all or a service (`references/composables-and-services.md`). Rules: the `vue-composable-patterns` skill.
 
-| Unit                              | Notes                                                                             |
-| --------------------------------- | --------------------------------------------------------------------------------- |
+| Unit | Notes |
+| --- | --- |
 | `apps/web/app/composables/shared` | the primitives themselves — a counter here is the implementation, not a violation |
 
 Notes on a tree several units share:

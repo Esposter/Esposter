@@ -6,24 +6,24 @@ the two ways a bench quietly stops measuring what it names.
 
 ## Rules
 
-| Rule                                                                     | Owner                                     |
-| ------------------------------------------------------------------------ | ----------------------------------------- |
-| One `test()` per group, one `bench.compare()` inside it                  | `bench` — "Writing benchmarks"            |
-| `BENCHMARK_RUN_OPTIONS` last; a heavier group spreads its own counts     | `bench` — "Writing benchmarks"            |
-| Mutating ops rebuild the fixture in the task's `beforeEach`, every level | `bench` — "Writing benchmarks"            |
-| Read-only inputs hoisted to module scope, not rebuilt in the callback    | `bench` — "Writing benchmarks"            |
-| One test per scale; shape varied inside a group                          | `bench` — "Writing benchmarks"            |
-| The unit, never its `use*` composable wrapper                            | `bench` — "Writing benchmarks"            |
-| A switched-off bench ANDs `IS_ENABLED` into the gate it already has      | `bench` — "Running"                       |
-| The export-getter warning is answered in config, never in the code       | `bench` — "Writing benchmarks"            |
+| Rule | Owner |
+| --- | --- |
+| One `test()` per group, one `bench.compare()` inside it | `bench` — "Writing benchmarks" |
+| `BENCHMARK_RUN_OPTIONS` last; a heavier group spreads its own counts | `bench` — "Writing benchmarks" |
+| Mutating ops rebuild the fixture in the task's `beforeEach`, every level | `bench` — "Writing benchmarks" |
+| Read-only inputs hoisted to module scope, not rebuilt in the callback | `bench` — "Writing benchmarks" |
+| One test per scale; shape varied inside a group | `bench` — "Writing benchmarks" |
+| The unit, never its `use*` composable wrapper | `bench` — "Writing benchmarks" |
+| A switched-off bench ANDs `IS_ENABLED` into the gate it already has | `bench` — "Running" |
+| The export-getter warning is answered in config, never in the code | `bench` — "Writing benchmarks" |
 | Committed `*.bench.json` + `*.bench.md` beside the file, both up to date | `bench` — `references/report-pipeline.md` |
 
 ## Units
 
-| Unit                                                                                                                                                                                                                                                                      | Notes                                                                        |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `packages/keyframe-store`                                                                                                                                                                                                                                                 | one `test.for` per document size; every write task copies the seeded backend |
-| `apps/web/app/storeRefDestructure.test.ts`, `apps/web/app/templates.bench.json`, `apps/web/app/templates.bench.md`, `apps/web/app/templates.bench.ts`, `apps/web/app/templates.test.ts`, `apps/web/app/test`, `apps/web/app/walkElements.test.ts`, `apps/web/app/workers` | the template checks' parse, walk and generate costs                          |
+| Unit | Notes |
+| --- | --- |
+| `packages/keyframe-store` | one `test.for` per document size; every write task copies the seeded backend |
+| `apps/web/app/storeRefDestructure.test.ts`, `apps/web/app/templates.bench.json`, `apps/web/app/templates.bench.md`, `apps/web/app/templates.bench.ts`, `apps/web/app/templates.test.ts`, `apps/web/app/test`, `apps/web/app/walkElements.test.ts`, `apps/web/app/workers` | the template checks' parse, walk and generate costs |
 
 Notes on a tree several units share:
 

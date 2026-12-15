@@ -1,7 +1,7 @@
 # Server
 
-| Unit                                   | Notes                        |
-| -------------------------------------- | ---------------------------- |
+| Unit | Notes |
+| --- | --- |
 | `apps/web/server/trpc/routers/message` | the widest suite in the tree |
 
 Notes on a tree several units share:

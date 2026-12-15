@@ -12,8 +12,8 @@ grep -n -i 'poise\|cooldown\|gauge\|area\|element' $d/<folder>/design.md
 
 `pnpm ai:sweep:status` holds a kit open while its overlay still holds an `Unclassified` entry, whatever its trailer says.
 
-| Unit        | Notes                                                                    |
-| ----------- | ------------------------------------------------------------------------ |
+| Unit | Notes |
+| --- | --- |
 | `columbina` | her page's poise bullet names the deleted framework proposal's poise gap |
-| `lisa`      | discharge hitmarks, hold multipliers: roadmap's gcsim reader items       |
-| `tartaglia` | Melee Stance burst radius: roadmap's unread-shapes item                  |
+| `lisa` | discharge hitmarks, hold multipliers: roadmap's gcsim reader items |
+| `tartaglia` | Melee Stance burst radius: roadmap's unread-shapes item |

@@ -18,6 +18,9 @@ export const IGNORE_PATTERNS: string[] = [
   // Generated output is the writer's, formatted or not, and a format pass never rewrites it
   "**/generated/**",
   "CHANGELOG*.md",
+  // A ledger's note table pads every row to its widest key, which one long path list makes a megabyte of spaces, more
+  // Than an agent reads in one sitting
+  ".agents/ledgers/**",
 ];
 
 const oxfmtConfiguration: OxfmtConfig = defineConfig({

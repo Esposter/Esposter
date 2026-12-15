@@ -1,5 +1,5 @@
 # Shared
 
-| Unit                             | Notes             |
-| -------------------------------- | ----------------- |
+| Unit | Notes |
+| --- | --- |
 | `apps/web/app/components/Styled` | the shared shells |

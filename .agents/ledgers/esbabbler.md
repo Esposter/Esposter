@@ -2,8 +2,8 @@
 
 The messaging module's own rules — Discord parity, display names through the one resolver, `MessageTypeOperationPermissionMap`, and the rest of the `esbabbler` skill.
 
-| Unit                                                                                                                                                                        | Notes                                              |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Unit | Notes |
+| --- | --- |
 | `apps/web/server/services/message/moderation`, `apps/web/server/services/message/thread`, `apps/web/server/services/message/file`, `apps/web/server/services/message/emoji` | the `call` folder is the `esbabbler-call` ledger's |
 
 Notes on a tree several units share:

@@ -1,7 +1,7 @@
 # Packages
 
-| Unit                      | Notes                                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| Unit | Notes |
+| --- | --- |
 | `packages/keyframe-store` | the barrel is generated; `createKeyframeStore` sits at the root as the package's one entry point |
 
 Notes on a tree several units share:
