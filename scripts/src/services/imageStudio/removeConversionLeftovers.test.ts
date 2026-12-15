@@ -1,7 +1,7 @@
 import { removeConversionLeftovers } from "#src/services/imageStudio/removeConversionLeftovers";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -9,7 +9,7 @@ describe(removeConversionLeftovers, () => {
   let directory = "";
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "remove-conversion-leftovers-"));
+    directory = await createTempDirectory("remove-conversion-leftovers-");
   });
 
   afterEach(async () => {

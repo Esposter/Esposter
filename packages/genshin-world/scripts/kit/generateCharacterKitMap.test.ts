@@ -1,8 +1,8 @@
 import { CHARACTER_KIT_MAP_NAME, KIT_MODULE_DIRECTORY } from "#scripts/kit/constants";
 import { generateCharacterKitMap } from "#scripts/kit/generateCharacterKitMap";
 import formatterConfiguration from "@esposter/configuration/oxfmt";
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { format } from "oxfmt";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
@@ -23,7 +23,7 @@ describe(generateCharacterKitMap, () => {
   };
 
   beforeEach(async () => {
-    packageDirectory = await mkdtemp(join(tmpdir(), "character-kit-map-"));
+    packageDirectory = await createTempDirectory("character-kit-map-");
   });
 
   afterEach(async () => {

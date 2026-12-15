@@ -1,8 +1,8 @@
 import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { readLinkedDirectories } from "#src/services/sweeps/staleNames/readLinkedDirectories";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { mkdirSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -12,7 +12,7 @@ describe(readLinkedDirectories, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "readLinkedDirectories-test-"));
+    directory = createTempDirectorySync("readLinkedDirectories-test-");
   });
 
   afterEach(() => {

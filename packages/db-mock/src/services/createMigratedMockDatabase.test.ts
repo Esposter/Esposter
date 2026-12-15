@@ -6,9 +6,9 @@ import { getMigrationsDirectory } from "#src/services/getMigrationsDirectory";
 import { getTemplateDirectory } from "#src/services/getTemplateDirectory";
 import { getTemplateKey } from "#src/services/getTemplateKey";
 import { CloudflareDatabaseRole, usersInAuth } from "@esposter/db-schema";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { sqliteTable, text } from "drizzle-orm/sqlite-core";
-import { cp, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { v7 } from "uuid";
 import { afterAll, beforeAll, describe, expect, test, vi } from "vitest";
@@ -36,7 +36,7 @@ describe(createMigratedMockDatabase, () => {
     const coreMigrationsDirectory = getMigrationsDirectory(CloudflareDatabaseRole.Core);
     firstDatabase = await createMigratedMockDatabase(coreMigrationsDirectory);
     secondDatabase = await createMigratedMockDatabase(coreMigrationsDirectory);
-    fixtureMigrationsDirectory = await mkdtemp(join(tmpdir(), "db-mock-migrations-"));
+    fixtureMigrationsDirectory = await createTempDirectory("db-mock-migrations-");
     await mkdir(join(fixtureMigrationsDirectory, fixtureMigrationName), { recursive: true });
     await writeFile(
       join(fixtureMigrationsDirectory, fixtureMigrationName, "migration.sql"),

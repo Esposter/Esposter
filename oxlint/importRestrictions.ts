@@ -15,9 +15,15 @@ import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
+// Every temporary file and folder lives under one root, so a stray one is found and cleared by deleting that folder,
+// And the operating system's own temp folder is left to other programs
+const TEMP_ROOT_MESSAGE =
+  "Make a temporary folder with `createTempDirectory` or `createTempDirectorySync` from `@esposter/shared-node/cache`, or name a path under its `TEMP_ROOT`: every temporary file of the workspace lives in that one folder, so none is left behind in the operating system's temp folder. A package that cannot depend on `@esposter/shared-node`, a published plugin or the shared configuration, keeps `tmpdir` under a file directive of the `exception` kind.";
 // Banned in every tree, the child process ones aside: the Vuetify 0 bans hold everywhere but the UI library and the
 // Packages
 export const OTHER_RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
+  { importNames: ["tmpdir"], message: TEMP_ROOT_MESSAGE, name: "node:os" },
+  { importNames: ["tmpdir"], message: TEMP_ROOT_MESSAGE, name: "os" },
   { importNames: ["randomUUID"], message: createIdMintMessage("randomUUID"), name: "crypto" },
   { importNames: ["randomUUID"], message: createIdMintMessage("randomUUID"), name: "node:crypto" },
   { importNames: ["v4"], message: createIdMintMessage("v4"), name: "uuid" },

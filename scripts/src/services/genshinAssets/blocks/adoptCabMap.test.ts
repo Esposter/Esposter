@@ -4,8 +4,8 @@ import { getSidecarPath } from "#src/services/provenance/getSidecarPath";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";
 import { writeStampedFiles } from "#src/services/provenance/writeStampedFiles";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -38,7 +38,7 @@ describe(adoptCabMap, () => {
   };
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "adopt-cab-map-"));
+    directory = createTempDirectorySync("adopt-cab-map-");
     legacyPath = join(directory, "Maps", "gi_map.bin");
     cabMapPath = join(directory, "extracted", "maps", "gi_map.bin");
     tool = { name: TOOL_NAME, path: join(directory, TOOL_NAME) };

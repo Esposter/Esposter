@@ -1,7 +1,7 @@
 import { readWranglerConfiguration } from "#src/workers/services/readWranglerConfiguration";
 import { getResult, noop } from "@esposter/shared";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, onTestFinished, test } from "vitest";
 
@@ -12,7 +12,7 @@ describe(readWranglerConfiguration, () => {
   test("removes trailing commas and keeps a comma that sits inside a string", () => {
     expect.hasAssertions();
 
-    const directory = mkdtempSync(join(tmpdir(), TEMP_DIRECTORY_PREFIX));
+    const directory = createTempDirectorySync(TEMP_DIRECTORY_PREFIX);
     onTestFinished(() => {
       rmSync(directory, { force: true, recursive: true });
     });
@@ -26,7 +26,7 @@ describe(readWranglerConfiguration, () => {
   test("removes comments, and keeps a comment marker that sits inside a string", () => {
     expect.hasAssertions();
 
-    const directory = mkdtempSync(join(tmpdir(), TEMP_DIRECTORY_PREFIX));
+    const directory = createTempDirectorySync(TEMP_DIRECTORY_PREFIX);
     onTestFinished(() => {
       rmSync(directory, { force: true, recursive: true });
     });
@@ -41,7 +41,7 @@ describe(readWranglerConfiguration, () => {
   test("throws on a syntax error rather than returning the part of the file it read", () => {
     expect.hasAssertions();
 
-    const directory = mkdtempSync(join(tmpdir(), TEMP_DIRECTORY_PREFIX));
+    const directory = createTempDirectorySync(TEMP_DIRECTORY_PREFIX);
     onTestFinished(() => {
       rmSync(directory, { force: true, recursive: true });
     });

@@ -4,9 +4,9 @@ import type { exportBlockByName as baseExportBlockByName } from "#src/services/g
 import { exportSpritesByName } from "#src/services/genshinAssets/sprites/exportSpritesByName";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { InvalidOperationError, Operation } from "@esposter/shared";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -51,7 +51,7 @@ describe(exportSpritesByName, () => {
   let spriteDirectory = "";
 
   beforeEach(async () => {
-    getFixtureRoot.root = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    getFixtureRoot.root = await createTempDirectory(TEST_FILENAME);
     spriteDirectory = join(getFixtureRoot.root, "sprites");
     mkdirSync(spriteDirectory, { recursive: true });
   });

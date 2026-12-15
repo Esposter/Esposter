@@ -1,8 +1,8 @@
 import type { InstalledManifest } from "#src/models/dependencies/score/InstalledManifest";
 
 import { countModuleGraphLines } from "#src/services/dependencies/score/countModuleGraphLines";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -16,7 +16,7 @@ describe(countModuleGraphLines, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), TEST_PREFIX));
+    directory = createTempDirectorySync(TEST_PREFIX);
     // The entry reaches its child by an explicit path, an extensionless one and a minified copy, while the declarations
     // And the CJS build beside it are never reached
     writeFileSync(

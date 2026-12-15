@@ -1,5 +1,5 @@
 import { CloudflareCoreDatabaseIdMap, CloudflareEnvironment } from "@esposter/db-schema";
-import { tmpdir } from "node:os";
+import { TEMP_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 
 // The development database's id, which a dev server's local D1 file is keyed on: wrangler names the local file by the
@@ -16,7 +16,7 @@ export const IN_MEMORY_DATABASE_PATH = ":memory:";
 // Time, so every file paid the whole folder again. The migrated state is the same for every file, so the first one
 // Builds it once into a folder named by its key, and every file copies that folder into a persistence root of its own,
 // Where the migrator finds every migration already applied. A copy is the file's own, so no file's writes reach another
-export const TEMPLATE_ROOT: string = join(tmpdir(), "db-mock-templates");
+export const TEMPLATE_ROOT: string = join(TEMP_ROOT, "db-mock-templates");
 // A copy, a build and a removal are named by the process that made them, `<prefix>-<process id>-<random>`, so the
 // Reaper reads the process id back from the name and asks whether it still runs. A template is named by its key, and
 // No process owns one

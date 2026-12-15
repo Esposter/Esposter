@@ -15,11 +15,10 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 // The city areas file and the tool the stamp hashes are temporary ones, so no file of the repository's parity folder is
 // Read or written, and a machine with no install, CI's, stamps the same
 const { ANIMESTUDIO_TOOL_PATH, CITY_AREA_FILE_PATH } = await vi.hoisted(async () => {
-  const { mkdtempSync: makeDirectory } = await import("node:fs");
-  const { tmpdir: temporaryDirectory } = await import("node:os");
+  const { createTempDirectorySync } = await import("@esposter/shared-node/cache");
   const { join: joinPath } = await import("node:path");
   const { TEST_FILENAME: testFilename } = await import("#src/services/shared/fixtureConstants.test");
-  const directory = makeDirectory(joinPath(temporaryDirectory(), testFilename));
+  const directory = createTempDirectorySync(testFilename);
   return {
     ANIMESTUDIO_TOOL_PATH: joinPath(directory, "AnimeStudio.CLI"),
     CITY_AREA_FILE_PATH: joinPath(directory, "city-areas.json"),

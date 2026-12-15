@@ -4,9 +4,9 @@ import { lintDirectory } from "#src/services/oxlint/shared/lintDirectory.test";
 import { writeOxlintConfig } from "#src/services/oxlint/shared/writeOxlintConfig.test";
 import { APP_DIRECTORY, REPOSITORY_ROOT, VIZE_BINARY_PATH } from "#src/services/shared/constants";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -46,7 +46,7 @@ export const setupSelectorBanSuite = ({ entries, fixtures }: SetupSelectorBanSui
   let root = "";
 
   beforeAll(() => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), "selector-ban-")));
+    root = realpathSync(createTempDirectorySync("selector-ban-"));
     writeOxlintConfig(root, [SELECTOR_BAN_PLUGIN], ["selector-ban/no-restricted-syntax"]);
     const fixtureNamesMap = new Map(
       fixtures.map(({ filePath, name, source }) => {

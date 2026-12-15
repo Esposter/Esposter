@@ -1,8 +1,8 @@
 import { MAIN_BRANCH } from "#src/services/shared/constants";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { runGit } from "#src/services/shared/runGit";
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, vi } from "vitest";
 
@@ -37,7 +37,7 @@ export const setupFixtureRepository = (): {
   beforeAll(() => {
     vi.stubEnv("GIT_AUTHOR_DATE", EPOCH);
     vi.stubEnv("GIT_COMMITTER_DATE", EPOCH);
-    template = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    template = createTempDirectorySync(TEST_FILENAME);
     cwd = join(template, CLONE_DIRECTORY);
     runGit(["init", "--quiet", "--bare", "--initial-branch", MAIN_BRANCH, join(template, ORIGIN_DIRECTORY)]);
     runGit(["init", "--quiet", "--initial-branch", MAIN_BRANCH, cwd]);
@@ -57,7 +57,7 @@ export const setupFixtureRepository = (): {
   beforeEach(() => {
     vi.stubEnv("GIT_AUTHOR_DATE", EPOCH);
     vi.stubEnv("GIT_COMMITTER_DATE", EPOCH);
-    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    directory = createTempDirectorySync(TEST_FILENAME);
     cpSync(template, directory, { recursive: true });
     cwd = join(directory, CLONE_DIRECTORY);
     origin = join(directory, ORIGIN_DIRECTORY);

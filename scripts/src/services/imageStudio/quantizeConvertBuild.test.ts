@@ -1,8 +1,8 @@
 import { quantizeConvertBuild } from "#src/services/imageStudio/quantizeConvertBuild";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { existsSync } from "node:fs";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -14,7 +14,7 @@ describe(quantizeConvertBuild, () => {
   let directory = "";
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "quantize-convert-build-"));
+    directory = await createTempDirectory("quantize-convert-build-");
   });
 
   afterEach(async () => {

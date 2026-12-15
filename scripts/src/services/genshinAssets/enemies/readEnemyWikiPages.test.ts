@@ -1,9 +1,8 @@
 import { readEnemyWikiPages } from "#src/services/genshinAssets/enemies/readEnemyWikiPages";
 import { toWikiPageCachePath } from "#src/services/genshinAssets/enemies/toWikiPageCachePath";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 const createPageResponse = (title: null | string) => ({
@@ -16,7 +15,7 @@ describe(readEnemyWikiPages, () => {
   let cacheDirectory: string;
 
   beforeEach(async () => {
-    cacheDirectory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    cacheDirectory = await createTempDirectory(TEST_FILENAME);
   });
 
   afterEach(async () => {

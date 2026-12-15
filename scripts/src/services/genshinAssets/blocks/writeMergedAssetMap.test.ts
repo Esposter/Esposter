@@ -1,7 +1,7 @@
 import { writeMergedAssetMap } from "#src/services/genshinAssets/blocks/writeMergedAssetMap";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -26,7 +26,7 @@ describe(writeMergedAssetMap, () => {
   let directory: string;
 
   beforeAll(() => {
-    directory = mkdtempSync(join(tmpdir(), "asset-map-"));
+    directory = createTempDirectorySync("asset-map-");
   });
 
   afterAll(() => {

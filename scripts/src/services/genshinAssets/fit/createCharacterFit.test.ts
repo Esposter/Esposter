@@ -6,8 +6,8 @@ import { GENSHIN_ASSETS_PRODUCER_PATHS } from "#src/services/genshinAssets/share
 import { writeProvenance } from "#src/services/provenance/writeProvenance";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -54,7 +54,7 @@ describe(createCharacterFit, () => {
   let root = "";
 
   beforeEach(async () => {
-    root = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    root = await createTempDirectory(TEST_FILENAME);
     getFixtureRoot.root = root;
     await mkdir(join(root, "interface"), { recursive: true });
     await writeFile(join(root, "interface", "interface.json"), JSON.stringify({ ...INTERFACE_TREE, children: [] }));

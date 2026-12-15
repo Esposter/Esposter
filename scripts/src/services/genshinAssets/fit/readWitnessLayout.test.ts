@@ -10,9 +10,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The extracted folder is a temporary one for the test, so no layout of the repository's parity folder is read
 const { EXTRACTED_ROOT } = await vi.hoisted(async () => {
-  const { tmpdir } = await import("node:os");
+  const { TEMP_ROOT } = await import("@esposter/shared-node/cache");
   const { join: joinPath } = await import("node:path");
-  return { EXTRACTED_ROOT: joinPath(tmpdir(), "read-witness-layout-test") };
+  return { EXTRACTED_ROOT: joinPath(TEMP_ROOT, "read-witness-layout-test") };
 });
 
 const { readGameVersion } = vi.hoisted(() => ({ readGameVersion: vi.fn<() => Promise<string>>() }));

@@ -1,3 +1,5 @@
+/* oxlint-disable no-restricted-imports -- exception: this package cannot depend on shared-node (a published plugin or
+   the shared configuration), so its test keeps the operating system's temp folder */
 import type { TestSpecification, Vitest } from "vitest/node";
 
 import { DurationSequencer } from "#src/models/DurationSequencer";

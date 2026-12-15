@@ -5,8 +5,8 @@ import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { runGit } from "#src/services/shared/runGit";
 import { setupFixtureRepository } from "#src/services/shared/setupFixtureRepository.test";
 import { writeJsonFile } from "#src/services/shared/writeJsonFile";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -26,7 +26,7 @@ describe(readProducerStaleness, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "producer-stamp-"));
+    directory = createTempDirectorySync("producer-stamp-");
     mockedReadGameVersion.mockResolvedValue(INSTALL_VERSION);
   });
 

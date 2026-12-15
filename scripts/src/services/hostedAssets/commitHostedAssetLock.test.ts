@@ -7,9 +7,9 @@ import { readHostedAssetLock } from "#src/services/hostedAssets/readHostedAssetL
 import { writeHostedAssetLock } from "#src/services/hostedAssets/writeHostedAssetLock";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { StorageBucket } from "@esposter/db-schema";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { GameDataset } from "genshin-world/definitions";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -24,7 +24,7 @@ describe(commitHostedAssetLock, () => {
   let product: HostedAssetProduct;
 
   beforeEach(async () => {
-    lockPath = join(await mkdtemp(join(tmpdir(), "game-data-lock-")), "gameDataLock.json");
+    lockPath = join(await createTempDirectory("game-data-lock-"), "gameDataLock.json");
     product = {
       bucket: StorageBucket.PublicHostedAssets,
       lockRepositoryPath: TEST_FILENAME,

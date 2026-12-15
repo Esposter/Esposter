@@ -1,5 +1,5 @@
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe } from "vitest";
 
@@ -10,7 +10,7 @@ export const setupIndexFixture = (prefix: string, lines: string[]): (() => strin
   let indexPath = "";
 
   beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), prefix));
+    directory = await createTempDirectory(prefix);
     indexPath = join(directory, "index.tsv");
     await writeFile(indexPath, `${lines.join("\n")}\n`);
   });

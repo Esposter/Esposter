@@ -2,8 +2,8 @@ import type { PropKind } from "#src/models/genshinAssets/props/PropKind";
 
 import { PropShape } from "#src/models/genshinAssets/props/PropShape";
 import { fitPropKind } from "#src/services/genshinAssets/fit/fitPropKind";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -24,7 +24,7 @@ describe(fitPropKind, () => {
   let missingAssets: string;
 
   beforeAll(async () => {
-    assets = await mkdtemp(join(tmpdir(), "props-"));
+    assets = await createTempDirectory("props-");
     await mkdir(join(assets, "Mesh"));
     await writeFile(join(assets, "Mesh", "b.obj"), TETRAHEDRON_OBJ);
     missingAssets = join(assets, "missing");

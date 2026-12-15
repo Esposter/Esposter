@@ -11,9 +11,9 @@ import { getRecordWriter } from "#src/services/genshinParity/reference/recordTab
 import { writeManifestFile } from "#src/services/genshinParity/reference/writeManifestFile";
 import { PARITY_DIRECTORY } from "#src/services/genshinParity/shared/constants";
 import { InvalidOperationError, Operation, settleAll, withFinalizerAsync } from "@esposter/shared";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { openAsBlob, rmSync } from "node:fs";
-import { copyFile, mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { copyFile, rm } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 // Stores the record files named on the command line, each streamed from its own path and uploaded to the buckets that
@@ -43,7 +43,7 @@ export const packRecordPaths = async (
     getRecordWriter(recordPath);
     return { absolutePath, recordPath };
   });
-  const snapshotDirectory = isDryRun ? undefined : await mkdtemp(join(tmpdir(), "parity-records-"));
+  const snapshotDirectory = isDryRun ? undefined : await createTempDirectory("parity-records-");
   // An interrupt ends the process without running the finalizer, so the snapshot folder is removed on the way out
   const removeOnInterrupt = () => {
     if (snapshotDirectory !== undefined) rmSync(snapshotDirectory, { force: true, recursive: true });

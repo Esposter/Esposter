@@ -5,9 +5,8 @@ import { VerifyOutcome } from "#src/models/genshinParity/reference/VerifyOutcome
 import { REFERENCE_PACK_CONCURRENCY } from "#src/services/genshinParity/reference/constants";
 import { verifyReference } from "#src/services/genshinParity/reference/verifyReference";
 import { settleAll, withFinalizerAsync } from "@esposter/shared";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { rm } from "node:fs/promises";
 
 // Verifies every reference of a map with a recording source, each against the frame its source names, cut into one
 // Temporary folder that is removed after. A wiki reference has no recording to cut, so it is reported as not checkable;
@@ -17,7 +16,7 @@ export const verifyReferences = async (
   capturesDirectory: string,
   referencePath: (referenceId: string) => Promise<string | undefined>,
 ): Promise<ReferenceVerification[]> => {
-  const cutDirectory = await mkdtemp(join(tmpdir(), "parity-verify-"));
+  const cutDirectory = await createTempDirectory("parity-verify-");
   return withFinalizerAsync(
     async () => {
       const verifications = await settleAll(

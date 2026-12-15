@@ -1,8 +1,8 @@
 import type { AssetPlacement } from "#src/models/genshinAssets/shared/AssetPlacement";
 
 import { readLevelOfDetailParts } from "#src/services/genshinAssets/fit/readLevelOfDetailParts";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -22,7 +22,7 @@ describe(readLevelOfDetailParts, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "read-level-of-detail-parts-"));
+    directory = createTempDirectorySync("read-level-of-detail-parts-");
     for (const mesh of ["Tower_Lod0", "Tower_Lod1", "Tower_Lod2"]) writeFileSync(join(directory, `${mesh}.obj`), "");
   });
 

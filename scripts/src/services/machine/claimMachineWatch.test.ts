@@ -11,9 +11,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/machine/constants"), async (importOriginal) => {
   const { join } = await import("node:path");
-  const { tmpdir } = await import("node:os");
+  const { TEMP_ROOT } = await import("@esposter/shared-node/cache");
   const { SITE_NAME } = await import("@esposter/shared");
-  const directory = join(tmpdir(), `${SITE_NAME.toLowerCase()}-machine-watch-${process.pid}`);
+  const directory = join(TEMP_ROOT, `${SITE_NAME.toLowerCase()}-machine-watch-${process.pid}`);
   return {
     ...(await importOriginal<typeof import("#src/services/machine/constants")>()),
     MACHINE_LOCK_PATH: join(directory, "watcher.lock"),

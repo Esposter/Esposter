@@ -2,8 +2,8 @@ import type { ReviewRange } from "#src/models/review/ReviewRange";
 
 import { readOwedCommits } from "#src/services/review/readOwedCommits";
 import { runGit } from "#src/services/shared/runGit";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -13,7 +13,7 @@ describe(readOwedCommits, () => {
   let repositoryPath: string;
 
   beforeEach(async () => {
-    repositoryPath = await mkdtemp(join(tmpdir(), "owed-shas-"));
+    repositoryPath = await createTempDirectory("owed-shas-");
   });
 
   afterEach(async () => {

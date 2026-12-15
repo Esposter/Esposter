@@ -2,8 +2,8 @@ import { lintDirectory } from "#src/services/oxlint/shared/lintDirectory.test";
 import { writeOxlintConfig } from "#src/services/oxlint/shared/writeOxlintConfig.test";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -56,7 +56,7 @@ export const setupPluginSuite = ({
   let codes: string[] = [];
 
   beforeAll(() => {
-    directory = mkdtempSync(join(tmpdir(), TEMPORARY_DIRECTORY_PREFIX));
+    directory = createTempDirectorySync(TEMPORARY_DIRECTORY_PREFIX);
     writeOxlintConfig(directory, [join(PLUGINS_DIRECTORY, `${plugin}.ts`)], rules);
 
     for (const { name, source } of fixtures)

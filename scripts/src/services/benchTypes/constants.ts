@@ -1,7 +1,7 @@
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
+import { TEMP_ROOT } from "@esposter/shared-node/cache";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
 // The compiler that counts is the `tsrs` this repo typechecks with, never a copy of an older one: a count is a property
@@ -19,4 +19,4 @@ export const TYPE_BENCH_RESULT_SUFFIX = ".typebench.md";
 // The program a measurement writes beside its source, and removes once it has read the count
 export const TYPE_BENCH_PROGRAM_SUFFIX = ".typebench.program.ts";
 // A directory with nothing in it, named as `typeRoots` so a package's `types: []` loads no ambient declarations
-export const EMPTY_TYPE_ROOTS_DIRECTORY: string = join(tmpdir(), "type-bench-empty-type-roots");
+export const EMPTY_TYPE_ROOTS_DIRECTORY: string = join(TEMP_ROOT, "type-bench-empty-type-roots");

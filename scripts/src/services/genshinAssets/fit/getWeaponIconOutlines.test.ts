@@ -1,7 +1,7 @@
 import { getWeaponIconOutlines } from "#src/services/genshinAssets/fit/getWeaponIconOutlines";
 import { PNG_EXTENSION } from "#src/services/genshinAssets/shared/constants";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, onTestFinished, test } from "vitest";
@@ -18,7 +18,7 @@ describe(getWeaponIconOutlines, () => {
   test("a published icon record holds outlines and no pixel", async () => {
     expect.hasAssertions();
 
-    const directory = await mkdtemp(join(tmpdir(), "weapon-icons-"));
+    const directory = await createTempDirectory("weapon-icons-");
     onTestFinished(async () => {
       await rm(directory, { force: true, recursive: true });
     });

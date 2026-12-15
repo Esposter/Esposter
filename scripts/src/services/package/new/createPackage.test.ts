@@ -4,8 +4,8 @@ import { createPackage } from "#src/services/package/new/createPackage";
 import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readJsonFile } from "#src/workspace/readJsonFile.test";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { assert, describe, expect, onTestFinished, test } from "vitest";
 
@@ -27,7 +27,7 @@ const readRowCells = (root: string, path: string, packagePath: string): string[]
 describe(createPackage, () => {
   const FIXTURE_PATHS = [AGENTS_FILE, APP_MODULES_FILE, LERNA_FILE, README_FILE];
   const createFixtureRoot = (): string => {
-    const root = mkdtempSync(join(tmpdir(), "package-new-"));
+    const root = createTempDirectorySync("package-new-");
     onTestFinished(() => {
       rmSync(root, { force: true, recursive: true });
     });

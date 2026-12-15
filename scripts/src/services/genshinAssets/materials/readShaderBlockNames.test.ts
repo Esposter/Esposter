@@ -1,7 +1,7 @@
 import { readShaderBlockNames } from "#src/services/genshinAssets/materials/readShaderBlockNames";
 import { PROVENANCE_NAME } from "#src/services/provenance/constants";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -9,7 +9,7 @@ describe(readShaderBlockNames, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "shader-blocks-"));
+    directory = createTempDirectorySync("shader-blocks-");
   });
 
   afterEach(() => {

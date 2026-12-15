@@ -1,9 +1,8 @@
 import { checkIsMainAncestor } from "#src/services/review/checkIsMainAncestor";
 import { REMOTE_MAIN_REF, REMOTE_QUEUE_REF } from "#src/services/shared/constants";
 import { runGit } from "#src/services/shared/runGit";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { rm } from "node:fs/promises";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 describe(checkIsMainAncestor, () => {
@@ -12,7 +11,7 @@ describe(checkIsMainAncestor, () => {
   let repositoryPath: string;
 
   beforeEach(async () => {
-    repositoryPath = await mkdtemp(join(tmpdir(), "main-ancestor-"));
+    repositoryPath = await createTempDirectory("main-ancestor-");
   });
 
   afterEach(async () => {

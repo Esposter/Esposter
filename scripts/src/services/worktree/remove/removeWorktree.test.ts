@@ -3,8 +3,8 @@ import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { runGit } from "#src/services/shared/runGit";
 import { removeWorktree } from "#src/services/worktree/remove/removeWorktree";
 import { getResult, noop } from "@esposter/shared";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -12,7 +12,7 @@ describe(removeWorktree, () => {
   let repositoryRoot = "";
 
   beforeEach(() => {
-    repositoryRoot = mkdtempSync(join(tmpdir(), "remove-worktree-"));
+    repositoryRoot = createTempDirectorySync("remove-worktree-");
     runGit(["init", "--quiet"], repositoryRoot);
     runGit(
       ["-c", "user.name=test", "-c", "user.email=test@example.com", "commit", "--allow-empty", "--quiet", "-m", "init"],

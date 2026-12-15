@@ -1,6 +1,5 @@
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { SITE_NAME } from "@esposter/shared";
-import { tmpdir } from "node:os";
+import { CACHE_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 
 // The run's one output is a generated artifact and is committed as such
@@ -17,7 +16,7 @@ export const PERSONA_REFERENCE_MAP_PATH: string = join(
 );
 // The encoder and the engine download once, outside the repository: a model is a dependency, not an output
 export const MODELS_DIRECTORY: string =
-  process.env.VOICE_MATCH_MODELS_DIRECTORY ?? join(tmpdir(), `${SITE_NAME.toLowerCase()}-voice-match`, "models");
+  process.env.VOICE_MATCH_MODELS_DIRECTORY ?? join(CACHE_ROOT, "voice-match", "models");
 // What the speaker encoder expects
 export const MODEL_SAMPLE_RATE = 16_000;
 export const SPEAKER_MODEL_ID = "Xenova/wavlm-base-plus-sv";

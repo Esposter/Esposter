@@ -7,9 +7,9 @@ import { ensureAssetPathIndex } from "#src/services/genshinAssets/world/ensureAs
 import { fetchOk } from "#src/services/shared/fetchOk";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { publishFile } from "#src/services/shared/publishFile";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { existsSync } from "node:fs";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from "vitest";
 
@@ -23,7 +23,7 @@ describe(ensureAssetPathIndex, () => {
   let directory: string;
 
   beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    directory = await createTempDirectory(TEST_FILENAME);
   });
 
   afterEach(() => {

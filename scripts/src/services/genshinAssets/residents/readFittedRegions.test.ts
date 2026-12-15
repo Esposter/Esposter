@@ -7,9 +7,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The world package's data folder is a temporary one for the test, so no record of the repository is read or written
 const { WORLD_DATA_ROOT } = await vi.hoisted(async () => {
-  const { tmpdir } = await import("node:os");
+  const { TEMP_ROOT } = await import("@esposter/shared-node/cache");
   const { join: joinPath } = await import("node:path");
-  return { WORLD_DATA_ROOT: joinPath(tmpdir(), "read-fitted-regions-test") };
+  return { WORLD_DATA_ROOT: joinPath(TEMP_ROOT, "read-fitted-regions-test") };
 });
 
 const { readGameVersion } = vi.hoisted(() => ({ readGameVersion: vi.fn<() => Promise<string>>() }));

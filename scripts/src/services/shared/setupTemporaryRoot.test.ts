@@ -1,6 +1,5 @@
-import { mkdtempSync, realpathSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { realpathSync, rmSync } from "node:fs";
 import { afterEach, beforeEach, describe } from "vitest";
 
 // A temporary root each test writes into, removed after it, under its physical path: a formatter matches its ignore
@@ -11,7 +10,7 @@ export const setupTemporaryRoot = (prefix: string): (() => string) => {
   let root: string;
 
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), prefix)));
+    root = realpathSync(createTempDirectorySync(prefix));
   });
 
   afterEach(() => {

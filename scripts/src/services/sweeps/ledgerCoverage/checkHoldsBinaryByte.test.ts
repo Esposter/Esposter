@@ -1,8 +1,8 @@
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { BINARY_BYTE, CHUNK_BYTES } from "#src/services/sweeps/constants";
 import { checkHoldsBinaryByte } from "#src/services/sweeps/ledgerCoverage/checkHoldsBinaryByte";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -10,7 +10,7 @@ describe(checkHoldsBinaryByte, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "check-holds-binary-byte-"));
+    directory = createTempDirectorySync("check-holds-binary-byte-");
   });
 
   afterEach(() => {

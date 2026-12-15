@@ -1,7 +1,7 @@
 import { clearOwnedFolder } from "#src/services/shared/clearOwnedFolder";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -16,7 +16,7 @@ describe(clearOwnedFolder, () => {
   let root: string;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "clear-owned-folder-"));
+    root = createTempDirectorySync("clear-owned-folder-");
   });
 
   afterEach(() => {

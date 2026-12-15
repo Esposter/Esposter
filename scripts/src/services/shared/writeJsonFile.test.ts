@@ -1,7 +1,7 @@
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { writeJsonFile } from "#src/services/shared/writeJsonFile";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -10,7 +10,7 @@ describe(writeJsonFile, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "write-json-file-"));
+    directory = createTempDirectorySync("write-json-file-");
   });
 
   afterEach(() => {

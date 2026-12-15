@@ -1,7 +1,7 @@
 import { readContentAddressedObject } from "#src/services/cache/readContentAddressedObject";
+import { createTempDirectory } from "#src/services/dataRoot/createTempDirectory";
 import { existsSync } from "node:fs";
-import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -16,7 +16,7 @@ describe(readContentAddressedObject, () => {
   let directory: string;
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "content-cache-"));
+    directory = await createTempDirectory("content-cache-");
   });
 
   afterEach(async () => {

@@ -1,10 +1,10 @@
 import { measureCommand } from "#src/services/genshinAssets/commands/measureCommand";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { writeJsonFile } from "#src/services/shared/writeJsonFile";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { defineCommand, runCommand } from "citty";
 import { AVATAR_MANIFEST_FILE_NAME } from "genshin-world/sceneExport";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -12,7 +12,7 @@ describe("measureCommand", () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    directory = createTempDirectorySync(TEST_FILENAME);
   });
 
   afterEach(() => {

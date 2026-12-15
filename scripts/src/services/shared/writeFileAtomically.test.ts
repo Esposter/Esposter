@@ -1,6 +1,6 @@
 import { writeFileAtomically } from "#src/services/shared/writeFileAtomically";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -11,7 +11,7 @@ describe(writeFileAtomically, () => {
   let root: string;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), TEST_PREFIX));
+    root = createTempDirectorySync(TEST_PREFIX);
   });
 
   afterEach(() => {

@@ -4,9 +4,9 @@ import { FixtureReferenceStatus } from "#src/models/genshinParity/fixtures/Fixtu
 import { COMPONENT_FILE_NAME, FIXTURE_FILE_NAME } from "#src/services/genshinParity/fixtures/constants";
 import { listFixtureScreens } from "#src/services/genshinParity/fixtures/listFixtureScreens";
 import { DEFAULT_APPROVAL } from "#src/services/genshinParity/reference/constants";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { FIXTURE_IMAGE_NAME } from "genshin-interface/constants";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -22,7 +22,7 @@ describe(listFixtureScreens, () => {
   let componentsDirectory = "";
 
   beforeEach(async () => {
-    componentsDirectory = await mkdtemp(join(tmpdir(), "fixtures-"));
+    componentsDirectory = await createTempDirectory("fixtures-");
     await mkdir(join(componentsDirectory, SCREEN_DIRECTORY), { recursive: true });
     await writeFile(join(componentsDirectory, SCREEN_DIRECTORY, COMPONENT_FILE_NAME), "");
     await writeFile(

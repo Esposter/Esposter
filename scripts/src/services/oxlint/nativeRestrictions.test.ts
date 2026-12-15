@@ -1,9 +1,9 @@
 import { lintDirectory } from "#src/services/oxlint/shared/lintDirectory.test";
 import { OXLINT_BINARY_PATH, OXLINT_CONFIG_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
-import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { realpathSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -101,7 +101,7 @@ describe("nativeRestrictions", () => {
   let root = "";
 
   beforeAll(() => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), "native-restrictions-")));
+    root = realpathSync(createTempDirectorySync("native-restrictions-"));
     writeFileSync(
       join(root, OXLINT_CONFIG_FILENAME),
       JSON.stringify({

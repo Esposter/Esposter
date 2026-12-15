@@ -2,8 +2,8 @@ import type { MockInstance } from "vitest";
 
 import { printDirectoryFiles } from "#src/services/fleet/data/commands/printDirectoryFiles";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -19,7 +19,7 @@ describe(printDirectoryFiles, () => {
   const printed = (): string[] => info.mock.calls.map(([line]) => String(line));
 
   beforeEach(() => {
-    rootDirectory = mkdtempSync(join(tmpdir(), "print-directory-files-"));
+    rootDirectory = createTempDirectorySync("print-directory-files-");
     parityDirectory = join(rootDirectory, "parity");
     mkdirSync(join(parityDirectory, EXTRACTED), { recursive: true });
     mkdirSync(join(rootDirectory, TEST_FILENAME));

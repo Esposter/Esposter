@@ -1,6 +1,6 @@
 import { readDirectory } from "#src/services/fleet/data/readDirectory";
-import { mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -8,7 +8,7 @@ describe(readDirectory, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "read-directory-"));
+    directory = createTempDirectorySync("read-directory-");
   });
 
   afterEach(() => {

@@ -7,7 +7,7 @@ import { reviewBatch } from "#src/services/review/reviewBatch";
 import { forEachConcurrently } from "#src/services/shared/forEachConcurrently";
 import { runGit } from "#src/services/shared/runGit";
 import { getResult, getResultAsync, noop, takeOne, withFinalizerAsync } from "@esposter/shared";
-import { tmpdir } from "node:os";
+import { TEMP_ROOT } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 import { v7 } from "uuid";
 
@@ -40,7 +40,7 @@ export const reviewWindows = async (
     const known = directories.get(windowIndex);
     if (known !== undefined) return known;
 
-    const directory = join(tmpdir(), `review-${v7()}`);
+    const directory = join(TEMP_ROOT, `review-${v7()}`);
     runGit(["worktree", "add", "--detach", directory, end]);
     directories.set(windowIndex, directory);
     return directory;

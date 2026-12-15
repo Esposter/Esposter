@@ -13,8 +13,8 @@ import { exportBlockBySource } from "#src/services/genshinAssets/shared/exportBl
 import { parseCabMap } from "#src/services/recreation/animeStudio/parseCabMap";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
 import { InvalidOperationError, Operation, withFinalizerAsync } from "@esposter/shared";
-import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { readdir, readFile, rm } from "node:fs/promises";
 import { basename, join } from "node:path";
 
 // Unity's ShaderPropertyFlags.Gamma: a colour the shader reads as saved
@@ -36,7 +36,7 @@ export const readShaderColorNames = async (
     ),
   ]);
   const findFile = createBlockOffsetFileFinder(parseCabMap(cabMapBytes));
-  const directory = await mkdtemp(join(tmpdir(), "shader-properties-"));
+  const directory = await createTempDirectory("shader-properties-");
   return withFinalizerAsync(
     async () => {
       for (const shaderBlock of new Set(shaders.map(({ block }) => block)))

@@ -7,9 +7,9 @@ import { resolveFfmpeg } from "#src/services/recreation/video/resolveFfmpeg";
 import { runFfmpeg } from "#src/services/recreation/video/runFfmpeg";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { getResultAsync } from "@esposter/shared";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -35,7 +35,7 @@ describe.skipIf(ffmpegStatus !== 0)(verifyReferences, () => {
     verifyReferences(references, directory, (referenceId) => Promise.resolve(join(directory, `${referenceId}.png`)));
 
   beforeAll(async () => {
-    directory = mkdtempSync(join(tmpdir(), "a-"));
+    directory = createTempDirectorySync("a-");
     await runFfmpeg([
       "-f",
       "lavfi",

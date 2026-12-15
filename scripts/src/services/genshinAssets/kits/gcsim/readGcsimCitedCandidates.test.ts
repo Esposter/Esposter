@@ -9,6 +9,7 @@ import { readGcsimCharacter } from "#src/services/genshinAssets/kits/gcsim/readG
 import { readGcsimCitedCandidates } from "#src/services/genshinAssets/kits/gcsim/readGcsimCitedCandidates";
 import { classifyKitValue } from "#src/services/genshinAssets/kits/record/classifyKitValue";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import {
   AttackTag,
   Attribute,
@@ -17,8 +18,7 @@ import {
   expandKitOverlay,
   InternalCooldownTag,
 } from "genshin-world/definitions";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
@@ -90,7 +90,7 @@ describe("readGcsimCitedCandidates", () => {
   ]);
   const gcsim = readGcsimCharacter(FOLDER, new Map([...GO_FILES, [GCSIM_CONFIG_FILE, "name: aino\n"]]));
   const createGcsimDirectory = () => {
-    const directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    const directory = createTempDirectorySync(TEST_FILENAME);
     const folderDirectory = join(directory, "internal", "characters", FOLDER);
     mkdirSync(folderDirectory, { recursive: true });
     for (const [name, source] of GO_FILES) writeFileSync(join(folderDirectory, name), source);

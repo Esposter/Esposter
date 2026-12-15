@@ -7,9 +7,9 @@ import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { readRepositoryFile } from "#src/workspace/readRepositoryFile.test";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -52,7 +52,7 @@ describe("lintToolchain", () => {
   };
 
   beforeAll(() => {
-    outsideDirectory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    outsideDirectory = createTempDirectorySync(TEST_FILENAME);
     writeFileSync(join(outsideDirectory, `${TEST_FILENAME}.ts`), "export function a() {\n  return 0;\n}\n");
   });
 

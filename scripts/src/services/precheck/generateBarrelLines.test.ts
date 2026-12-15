@@ -2,8 +2,8 @@ import { generateBarrelLines } from "#src/services/precheck/generateBarrelLines"
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { ExportsGeneration } from "@esposter/configuration";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
@@ -12,7 +12,7 @@ describe(generateBarrelLines, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "generate-barrel-lines-"));
+    directory = createTempDirectorySync("generate-barrel-lines-");
   });
 
   afterEach(() => {

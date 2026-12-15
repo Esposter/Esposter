@@ -1,7 +1,7 @@
 import { cutSprites } from "#src/services/genshinAssets/sprites/cutSprites";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
@@ -22,7 +22,7 @@ describe(cutSprites, () => {
   let atlasPath = "";
 
   beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    directory = await createTempDirectory(TEST_FILENAME);
     atlasPath = join(directory, `${TEST_FILENAME}.png`);
     await sharp(ATLAS_PIXELS, { raw: { channels: 1, height: ATLAS_SIZE, width: ATLAS_SIZE } })
       .png()

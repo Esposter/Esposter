@@ -9,9 +9,9 @@ import { approveReference } from "#src/services/genshinParity/reference/approveR
 import { readReferenceManifest } from "#src/services/genshinParity/reference/readReferenceManifest";
 import { readScore } from "#src/services/genshinParity/reference/readScore";
 import { GENSHIN_WORLD_DIRECTORY } from "#src/services/genshinParity/shared/constants";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { getFixtureImageName } from "genshin-interface/getFixtureImageName";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -46,7 +46,7 @@ describe(approveReference, () => {
   let imagePath: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "approve-reference-test-"));
+    directory = createTempDirectorySync("approve-reference-test-");
     imagePath = join(directory, `${getFixtureImageName("")}.png`);
     vi.mocked(readReferenceManifest).mockResolvedValue([]);
     // The row's directory is the temporary folder, relative to the components folder the approve resolves it against

@@ -13,8 +13,8 @@ import { checkHasGameInstall } from "#src/services/genshinAssets/shared/checkHas
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { PROVENANCE_NAME, PROVENANCE_SIDECAR_SUFFIX } from "#src/services/provenance/constants";
 import { writeJsonFile } from "#src/services/shared/writeJsonFile";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -63,7 +63,7 @@ describe(syncPeer, () => {
   const printed = (): string[] => info.mock.calls.map(([line]) => String(line));
 
   beforeEach(() => {
-    localDirectory = mkdtempSync(join(tmpdir(), "sync-peer-"));
+    localDirectory = createTempDirectorySync("sync-peer-");
     info = vi.spyOn(console, "info").mockReturnValue(undefined);
     vi.mocked(readGameVersion).mockResolvedValue(INSTALL_VERSION);
     vi.mocked(checkHasGameInstall).mockReturnValue(true);

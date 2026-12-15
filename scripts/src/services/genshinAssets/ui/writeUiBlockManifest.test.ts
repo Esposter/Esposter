@@ -6,11 +6,9 @@ import { rmSync } from "node:fs";
 import { afterAll, describe, expect, test, vi } from "vitest";
 
 const { indexDirectory } = await vi.hoisted(async () => {
-  const { mkdtempSync } = await import("node:fs");
-  const { tmpdir } = await import("node:os");
-  const { join } = await import("node:path");
+  const { createTempDirectorySync } = await import("@esposter/shared-node/cache");
   const { TEST_FILENAME } = await import("#src/services/shared/fixtureConstants.test");
-  return { indexDirectory: mkdtempSync(join(tmpdir(), TEST_FILENAME)) };
+  return { indexDirectory: createTempDirectorySync(TEST_FILENAME) };
 });
 
 vi.mock(import("#src/services/genshinAssets/ui/constants"), async (importOriginal) => ({

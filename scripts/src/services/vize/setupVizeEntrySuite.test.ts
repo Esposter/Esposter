@@ -1,8 +1,8 @@
 import { REPOSITORY_ROOT, VITE_CONFIGURATION_FILE, VIZE_BINARY_PATH } from "#src/services/shared/constants";
 import { jsonDateParse } from "@esposter/shared";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
@@ -33,7 +33,7 @@ export const setupVizeEntrySuite = ({ directory, fixtures, messageStart }: Setup
   let violationsMap = new Map<string, number>();
 
   beforeAll(() => {
-    root = realpathSync(mkdtempSync(join(tmpdir(), "vize-entry-")));
+    root = realpathSync(createTempDirectorySync("vize-entry-"));
     const fixtureDirectory = join(root, directory);
     mkdirSync(fixtureDirectory, { recursive: true });
     writeFileSync(

@@ -1,8 +1,8 @@
 import { traceInk } from "#src/services/genshinParity/shared/traceImage";
 import { writeTracedPath } from "#src/services/genshinParity/shared/writeTracedPath";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
@@ -33,7 +33,7 @@ describe(writeTracedPath, () => {
   let mapPath = "";
 
   beforeAll(async () => {
-    directory = await mkdtemp(join(tmpdir(), "traced-path-"));
+    directory = await createTempDirectory("traced-path-");
     markPath = join(directory, "mark.png");
     mapPath = join(directory, "TracedMarks.ts");
     await sharp({ create: { background: "#fff", channels: 3, height: MARK_SIZE, width: MARK_SIZE } })

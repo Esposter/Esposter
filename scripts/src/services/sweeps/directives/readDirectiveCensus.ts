@@ -15,15 +15,16 @@ import { removeCopy } from "#src/services/sweeps/directives/removeCopy";
 import { tallyDirectives } from "#src/services/sweeps/directives/tallyDirectives";
 import { tallyFindings } from "#src/services/sweeps/directives/tallyFindings";
 import { withFinalizer } from "@esposter/shared";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { TEMP_ROOT } from "@esposter/shared-node/cache";
+import { mkdirSync, mkdtempSync } from "node:fs";
 import { join } from "node:path";
 
 // The census of the committed tree under the root: its directives, what each rule finds once they are removed.
 // The reasons that repeat, and what each off rule would find.
 // The copy it lints is built under the copy parent, and removed on exit whether the census finishes or fails.
-export const readDirectiveCensus = (root: string, copyParent: string = tmpdir()): CensusReport => {
+export const readDirectiveCensus = (root: string, copyParent: string = TEMP_ROOT): CensusReport => {
   const commit = runGit(["rev-parse", "HEAD"], root).trim();
+  mkdirSync(copyParent, { recursive: true });
   const base = mkdtempSync(join(copyParent, COPY_DIRECTORY_PREFIX));
   return withFinalizer(
     () => {

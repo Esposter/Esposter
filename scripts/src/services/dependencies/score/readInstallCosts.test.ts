@@ -2,8 +2,8 @@ import type { InstalledPackage } from "#src/models/dependencies/score/InstalledP
 
 import { readInstallCosts } from "#src/services/dependencies/score/readInstallCosts";
 import { NODE_MODULES_FOLDER } from "#src/services/shared/constants";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -11,7 +11,7 @@ describe(readInstallCosts, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "readInstallCosts-test-"));
+    directory = createTempDirectorySync("readInstallCosts-test-");
   });
 
   afterEach(() => {

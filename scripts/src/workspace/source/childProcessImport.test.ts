@@ -1,9 +1,9 @@
 import { OXLINT_BINARY_PATH, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -35,7 +35,7 @@ describe("childProcessImport", () => {
   let directory = "";
 
   beforeAll(() => {
-    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    directory = createTempDirectorySync(TEST_FILENAME);
     writeFileSync(join(directory, PROBE_FILENAME), PROBE_SOURCE);
 
     const { status, stderr, stdout } = spawnSync(

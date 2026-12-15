@@ -1,7 +1,7 @@
 import { copyTaskCache } from "#src/services/worktree/create/copyTaskCache";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
@@ -26,7 +26,7 @@ describe(copyTaskCache, () => {
   let root: string;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "copy-task-cache-"));
+    root = createTempDirectorySync("copy-task-cache-");
   });
 
   afterEach(() => {

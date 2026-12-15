@@ -2,9 +2,9 @@ import { buildCharacterPackIndex } from "#src/services/genshinAssets/characterPa
 import { CHARACTER_PACK_MANIFEST_NAME } from "#src/services/genshinAssets/characterPacks/constants";
 import { readCharacterPackFiles } from "#src/services/genshinAssets/characterPacks/readCharacterPackFiles";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { createHash } from "node:crypto";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -37,7 +37,7 @@ describe(buildCharacterPackIndex, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    directory = createTempDirectorySync(TEST_FILENAME);
   });
 
   afterEach(() => {

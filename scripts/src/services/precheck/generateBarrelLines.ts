@@ -5,8 +5,8 @@ import { readSourceBarrels } from "#src/services/precheck/readSourceBarrels";
 import { SOURCE_DIRECTORY_NAME } from "@esposter/configuration/constants";
 import { generateExports } from "@esposter/configuration/generate-exports";
 import { withFinalizer } from "@esposter/shared";
-import { cpSync, mkdtempSync, rmSync, statSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { cpSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const SOURCE_FILE_REGEX = /\.(?:ts|vue)$/u;
@@ -19,7 +19,7 @@ export const generateBarrelLines = (
   exportsGeneration: ExportsGeneration,
   excludedPaths: string[],
 ): BarrelLines => {
-  const copyDirectory = mkdtempSync(join(tmpdir(), "precheck-barrel-"));
+  const copyDirectory = createTempDirectorySync("precheck-barrel-");
   return withFinalizer(
     () => {
       cpSync(sourceDirectory, join(copyDirectory, SOURCE_DIRECTORY_NAME), {

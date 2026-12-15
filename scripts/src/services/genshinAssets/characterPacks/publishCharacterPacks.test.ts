@@ -5,8 +5,8 @@ import { CHARACTER_PACKS_PREFIX } from "#src/services/genshinAssets/characterPac
 import { publishCharacterPacks } from "#src/services/genshinAssets/characterPacks/publishCharacterPacks";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { CloudflareEnvironment } from "@esposter/db-schema";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -18,7 +18,7 @@ describe(publishCharacterPacks, () => {
   let files: CharacterPackFile[];
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "character-packs-"));
+    directory = createTempDirectorySync("character-packs-");
     const localPath = join(directory, TEST_FILENAME);
     writeFileSync(localPath, TEST_FILENAME);
     files = [{ avatarId: TEST_FILENAME, key: heldKey, localPath, path: TEST_FILENAME, size: 1 }];

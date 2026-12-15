@@ -18,10 +18,10 @@ import {
   POST_RANKING_EPOCH_MS,
   takeOne,
 } from "@esposter/shared";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { eq, getTableName, inArray, sql } from "drizzle-orm";
 import { migrate } from "drizzle-orm/d1/migrator";
-import { cp, mkdtemp, readdir, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { cp, readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { v7 } from "uuid";
 import { beforeAll, describe, expect, test } from "vitest";
@@ -228,7 +228,7 @@ describe(createDerivedTriggerSql, () => {
   test("the recompute corrects a drifted count, and the ranking migration after it does not abort", async () => {
     expect.hasAssertions();
 
-    const beforeMigrationsDirectory = await mkdtemp(join(tmpdir(), "derived-triggers-"));
+    const beforeMigrationsDirectory = await createTempDirectory("derived-triggers-");
     const beforeMigrationNames = (await readdir(coreMigrationsDirectory)).filter(
       (name) => name < DERIVED_TRIGGERS_MIGRATION_NAME,
     );

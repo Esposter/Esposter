@@ -1,8 +1,8 @@
 import { TASK_CACHE_DATABASE_NAME, TASK_CACHE_ROOT } from "#src/services/worktree/create/constants";
 import { readTaskCacheDirectory } from "#src/services/worktree/create/readTaskCacheDirectory";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -17,7 +17,7 @@ describe(readTaskCacheDirectory, () => {
   let checkout: string;
 
   beforeEach(() => {
-    checkout = mkdtempSync(join(tmpdir(), "read-task-cache-directory-"));
+    checkout = createTempDirectorySync("read-task-cache-directory-");
   });
 
   afterEach(() => {

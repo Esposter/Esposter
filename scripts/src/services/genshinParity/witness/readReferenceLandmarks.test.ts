@@ -5,8 +5,8 @@ import type { Page } from "playwright";
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { readReferenceLandmarks } from "#src/services/genshinParity/witness/readReferenceLandmarks";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -42,7 +42,7 @@ describe(readReferenceLandmarks, () => {
   let directory: string;
 
   beforeEach(async () => {
-    directory = mkdtempSync(join(tmpdir(), "parity-landmarks-"));
+    directory = createTempDirectorySync("parity-landmarks-");
     const referencePath = join(directory, TEST_FILENAME);
     await sharp({ create: { background: { b: 0, g: 0, r: 0 }, channels: 3, height: 2, width: 2 } })
       .png()

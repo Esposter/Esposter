@@ -7,13 +7,13 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/machine/constants"), async (importOriginal) => {
   const { createSocketPath } = await import("#src/services/machine/createSocketPath.test");
-  const { tmpdir } = await import("node:os");
+  const { createTempDirectorySync } = await import("@esposter/shared-node/cache");
   const socketPath = createSocketPath("with-install-lock");
   return {
     ...(await importOriginal<typeof import("#src/services/machine/constants")>()),
     INSTALL_LOCK_PATH: socketPath,
     INSTALL_LOCK_TAKEOVER_PATH: `${socketPath}.takeover`,
-    MACHINE_STATE_DIRECTORY: tmpdir(),
+    MACHINE_STATE_DIRECTORY: createTempDirectorySync("machine-state-"),
   };
 });
 

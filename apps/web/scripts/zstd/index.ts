@@ -12,16 +12,16 @@ import { downloadVerifiedFile } from "#scripts/zstd/services/downloadVerifiedFil
 import { extractArchive } from "#scripts/zstd/services/extractArchive";
 import { readZigRelease } from "#scripts/zstd/services/readZigRelease";
 import { withFinalizerAsync } from "@esposter/shared";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { execFileAsync } from "@esposter/shared-node/child-process";
-import { mkdir, mkdtemp, readdir, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import { basename, join } from "node:path";
 
 const readSourceFiles = async (directory: string) =>
   (await readdir(directory)).filter((name) => name.endsWith(".c")).map((name) => join(directory, name));
 // Builds the browser's zstd encoder from pinned upstream source. Run only to move the zstd version: the output is
 // Committed, so nothing else ever needs a compiler (openspec/specs/resource/delta-content-saves/design.md)
-const workDirectory = await mkdtemp(join(tmpdir(), "zstd-"));
+const workDirectory = await createTempDirectory("zstd-");
 await withFinalizerAsync(
   async () => {
     const zigRelease = await readZigRelease();

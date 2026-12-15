@@ -1,14 +1,14 @@
 import { TEST_FILENAME } from "#server/services/genshin/constants.test";
 import { SCENE_EXPORT_ASSETS_FOLDER } from "#server/services/genshin/sceneExport/constants";
 import { serveGenshinSceneExport } from "#server/services/genshin/sceneExport/serveGenshinSceneExport";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import {
   AVATAR_BINARY_FILE_NAME,
   AVATAR_MANIFEST_FILE_NAME,
   SCENE_EXPORT_INDEX_PATH,
   WITNESS_LAYOUT_FILE_NAME,
 } from "genshin-world/sceneExport";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -19,7 +19,7 @@ describe(serveGenshinSceneExport, () => {
   let directory = "";
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    directory = await createTempDirectory(TEST_FILENAME);
     const meshFolder = join(directory, TEST_FILENAME, SCENE_EXPORT_ASSETS_FOLDER, TEST_FILENAME);
     await mkdir(meshFolder, { recursive: true });
     await writeFile(join(directory, TEST_FILENAME, WITNESS_LAYOUT_FILE_NAME), "{}");

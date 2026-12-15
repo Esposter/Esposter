@@ -1,6 +1,6 @@
 import { readWorkerSecrets } from "#src/services/workerSecrets/readWorkerSecrets";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -8,7 +8,7 @@ describe(readWorkerSecrets, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "read-worker-secrets-"));
+    directory = createTempDirectorySync("read-worker-secrets-");
   });
 
   afterEach(() => {

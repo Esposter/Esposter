@@ -4,8 +4,8 @@ import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { readTsdownPackagePaths } from "#src/workspace/packages/readTsdownPackagePaths.test";
 import { DISTRIBUTION_DIRECTORY } from "@esposter/configuration/constants";
 import { SITE_NAME } from "@esposter/shared";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, win32 } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build } from "vite";
@@ -62,7 +62,7 @@ describe("unbundledBarrels", () => {
     async () => {
       expect.hasAssertions();
 
-      const directory = mkdtempSync(join(tmpdir(), "unbundled-barrels-"));
+      const directory = createTempDirectorySync("unbundled-barrels-");
       onTestFinished(() => {
         rmSync(directory, { force: true, recursive: true });
       });

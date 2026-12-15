@@ -1,8 +1,8 @@
 import { runUnfinishedStep } from "#src/services/imageStudio/runUnfinishedStep";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { existsSync } from "node:fs";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -12,7 +12,7 @@ describe(runUnfinishedStep, () => {
   const getMarker = () => `${getOutput()}.complete`;
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "run-unfinished-step-"));
+    directory = await createTempDirectory("run-unfinished-step-");
   });
 
   afterEach(async () => {

@@ -5,8 +5,8 @@ import { VerifyOutcome } from "#src/models/genshinParity/reference/VerifyOutcome
 import { verifyReference } from "#src/services/genshinParity/reference/verifyReference";
 import { verifyReferences } from "#src/services/genshinParity/reference/verifyReferences";
 import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -19,7 +19,7 @@ describe(verifyReference, () => {
   let corruptPath: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "a-"));
+    directory = createTempDirectorySync("a-");
     missingPath = join(directory, "a.webp");
     corruptPath = join(directory, "b.webp");
     writeFileSync(corruptPath, "a");

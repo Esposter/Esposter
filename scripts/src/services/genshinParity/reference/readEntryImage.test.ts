@@ -1,8 +1,8 @@
 import { packScratchImage } from "#src/services/genshinParity/reference/packScratchImage";
 import { readEntryImage } from "#src/services/genshinParity/reference/readEntryImage";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { copyFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
@@ -33,7 +33,7 @@ describe(readEntryImage, () => {
   };
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    directory = createTempDirectorySync(TEST_FILENAME);
     scratchPath = join(directory, "scratch.png");
     committedPath = join(directory, "committed.webp");
   });

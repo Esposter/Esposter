@@ -4,8 +4,8 @@ import { setupFixtureRepository } from "#src/services/shared/setupFixtureReposit
 import { formatProbeSection } from "#src/services/sweeps/directives/formatProbeSection";
 import { mirrorNodeModules } from "#src/services/sweeps/directives/mirrorNodeModules";
 import { readDirectiveCensus } from "#src/services/sweeps/directives/readDirectiveCensus";
-import { mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -27,7 +27,7 @@ describe(readDirectiveCensus, () => {
   };
 
   beforeEach(() => {
-    copyParent = realpathSync(mkdtempSync(join(tmpdir(), "directive-census-test-")));
+    copyParent = realpathSync(createTempDirectorySync("directive-census-test-"));
   });
 
   afterEach(() => {

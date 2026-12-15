@@ -1,14 +1,14 @@
 import { readWikiTalentPages } from "#src/services/genshinAssets/kits/wiki/readWikiTalentPages";
 import { fetchOk } from "#src/services/shared/fetchOk";
+import { TEMP_ROOT } from "@esposter/shared-node/cache";
 import { existsSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/shared/fetchOk"));
 
 describe(readWikiTalentPages, () => {
-  const cacheDirectory = join(tmpdir(), "read-wiki-talent-pages-test");
+  const cacheDirectory = join(TEMP_ROOT, "read-wiki-talent-pages-test");
 
   afterEach(() => {
     rmSync(cacheDirectory, { force: true, recursive: true });

@@ -1,7 +1,6 @@
 import { spawnGit } from "#src/services/shared/spawnGit";
-import { mkdtempSync, realpathSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { realpathSync, rmSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(spawnGit, () => {
@@ -9,7 +8,7 @@ describe(spawnGit, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = realpathSync(mkdtempSync(join(tmpdir(), "spawn-git-")));
+    directory = realpathSync(createTempDirectorySync("spawn-git-"));
   });
 
   afterEach(() => {

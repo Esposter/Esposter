@@ -2,16 +2,15 @@ import { readLastPush } from "#src/services/machine/readLastPush";
 import { REMOTE_QUEUE_REF } from "#src/services/shared/constants";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { runGit } from "#src/services/shared/runGit";
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 describe(readLastPush, () => {
   let repositoryRoot = "";
 
   beforeEach(() => {
-    repositoryRoot = mkdtempSync(join(tmpdir(), "read-last-push-"));
+    repositoryRoot = createTempDirectorySync("read-last-push-");
     runGit(["init", "--quiet"], repositoryRoot);
     runGit(["config", "user.name", "Jim"], repositoryRoot);
     runGit(["config", "user.email", "jim@example.com"], repositoryRoot);

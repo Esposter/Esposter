@@ -8,9 +8,9 @@ import { pullHostedAssetFiles } from "#src/services/hostedAssets/pullHostedAsset
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { CloudflareEnvironment, HostedAssetOriginMap } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { getHostedAssetUrl } from "hosted-assets";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -41,7 +41,7 @@ describe(pullHostedAssetFiles, () => {
   };
 
   beforeEach(async () => {
-    repositoryRoot = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    repositoryRoot = await createTempDirectory(TEST_FILENAME);
   });
 
   afterEach(async () => {

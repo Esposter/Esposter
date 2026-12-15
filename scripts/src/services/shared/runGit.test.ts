@@ -1,7 +1,7 @@
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { runGit } from "#src/services/shared/runGit";
-import { mkdtempSync, realpathSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { realpathSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -11,8 +11,8 @@ describe(runGit, () => {
 
   beforeEach(() => {
     // The temporary directory is resolved, since macOS reaches it through a symlink git answers past
-    directory = realpathSync(mkdtempSync(join(tmpdir(), TEST_FILENAME)));
-    otherDirectory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    directory = realpathSync(createTempDirectorySync(TEST_FILENAME));
+    otherDirectory = createTempDirectorySync(TEST_FILENAME);
     runGit(["init", "--quiet", directory]);
   });
 

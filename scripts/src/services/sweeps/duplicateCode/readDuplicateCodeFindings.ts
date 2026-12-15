@@ -14,10 +14,10 @@ import { getDuplicateCodeFindings } from "#src/services/sweeps/duplicateCode/get
 import { getPluginRoot } from "#src/services/sweeps/duplicateCode/getPluginRoot";
 import { toDuplicateCodeFragment } from "#src/services/sweeps/duplicateCode/toDuplicateCodeFragment";
 import { InvalidOperationError, jsonDateParse, Operation, withFinalizer } from "@esposter/shared";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
-import { tmpdir } from "node:os";
 import { join, resolve, sep } from "node:path";
 
 // The `jscpd` package is the Rust engine's launcher, with no JavaScript API, so the scan runs as its command line and
@@ -29,7 +29,7 @@ const JSCPD_LAUNCHER = createRequire(import.meta.url).resolve("jscpd/run-jscpd.j
 export const readDuplicateCodeFindings = (
   ignoredGlobs: string[] = DUPLICATE_CODE_IGNORED_GLOBS,
 ): DuplicateCodeFinding[] => {
-  const outputDirectory = mkdtempSync(join(tmpdir(), "duplicate-code-"));
+  const outputDirectory = createTempDirectorySync("duplicate-code-");
   const scopes = DUPLICATE_CODE_SCOPES.map((scope) => resolve(REPOSITORY_ROOT, scope).split(sep).join("/"));
   const result = spawnSync(
     process.execPath,

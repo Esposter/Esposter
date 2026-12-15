@@ -3,8 +3,8 @@ import type { TimingRun } from "#src/models/timing/TimingRun";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { TIMING_LOG_LENGTH } from "#src/services/timing/constants";
 import { recordTimingRun } from "#src/services/timing/recordTimingRun";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -22,7 +22,7 @@ describe(recordTimingRun, () => {
   let logPath = "";
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "timing-"));
+    directory = createTempDirectorySync("timing-");
     logPath = join(directory, `${COMMAND}.jsonl`);
   });
 

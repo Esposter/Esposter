@@ -1,9 +1,8 @@
 import { HOSTED_OBJECT_MAX_BYTES } from "#src/services/hostedAssets/constants";
 import { readHostedAssetSourceFolder } from "#src/services/hostedAssets/readHostedAssetSourceFolder";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { getContentAddress } from "@esposter/shared-node/cache";
-import { mkdir, mkdtemp, rm, symlink, truncate, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory, getContentAddress } from "@esposter/shared-node/cache";
+import { mkdir, rm, symlink, truncate, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -12,7 +11,7 @@ describe(readHostedAssetSourceFolder, () => {
   let repositoryRoot: string;
 
   beforeEach(async () => {
-    repositoryRoot = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    repositoryRoot = await createTempDirectory(TEST_FILENAME);
     await mkdir(join(repositoryRoot, folder));
   });
 

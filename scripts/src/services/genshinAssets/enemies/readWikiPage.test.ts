@@ -1,17 +1,16 @@
 import { readWikiPage } from "#src/services/genshinAssets/enemies/readWikiPage";
 import { toWikiPageCachePath } from "#src/services/genshinAssets/enemies/toWikiPageCachePath";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { createTempDirectory } from "@esposter/shared-node/cache";
 import { existsSync } from "node:fs";
-import { mkdtemp, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { rm } from "node:fs/promises";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe(readWikiPage, () => {
   let cacheDirectory: string;
 
   beforeEach(async () => {
-    cacheDirectory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    cacheDirectory = await createTempDirectory(TEST_FILENAME);
   });
 
   afterEach(async () => {

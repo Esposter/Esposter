@@ -3,10 +3,9 @@ import { mkdirSync, rmSync } from "node:fs";
 import { afterAll, afterEach, describe, expect, test, vi } from "vitest";
 
 const { directory, profilePath } = await vi.hoisted(async () => {
-  const { mkdtempSync } = await import("node:fs");
-  const { tmpdir } = await import("node:os");
+  const { createTempDirectorySync } = await import("@esposter/shared-node/cache");
   const { join } = await import("node:path");
-  const profileDirectory = mkdtempSync(join(tmpdir(), "machine-profile-"));
+  const profileDirectory = createTempDirectorySync("machine-profile-");
   return { directory: profileDirectory, profilePath: join(profileDirectory, "machine.json") };
 });
 

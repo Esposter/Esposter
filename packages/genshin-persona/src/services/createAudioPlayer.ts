@@ -1,3 +1,5 @@
+/* oxlint-disable no-restricted-imports -- runtime: a published plugin runs on a machine with no workspace folder, so it
+   keeps its player files in the operating system's temp folder */
 import type { AudioPlayer } from "#src/models/AudioPlayer";
 import type { SpawnOptions } from "node:child_process";
 

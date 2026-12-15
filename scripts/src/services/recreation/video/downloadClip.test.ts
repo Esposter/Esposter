@@ -3,8 +3,8 @@ import type { spawnSync as baseSpawnSync } from "@esposter/shared-node/child-pro
 import { downloadClip } from "#src/services/recreation/video/downloadClip";
 import { resolveFfmpeg } from "#src/services/recreation/video/resolveFfmpeg";
 import { resolveYtDlp } from "#src/services/recreation/video/resolveYtDlp";
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -38,7 +38,7 @@ describe(downloadClip, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "download-clip-test-"));
+    directory = createTempDirectorySync("download-clip-test-");
     vi.mocked(resolveFfmpeg).mockResolvedValue("ffmpeg");
     vi.mocked(resolveYtDlp).mockResolvedValue("yt-dlp");
     // The stand-in for yt-dlp: it writes the clip where its output template names it, and prints that path as the real

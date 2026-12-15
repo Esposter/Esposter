@@ -2,8 +2,8 @@ import { getSidecarPath } from "#src/services/provenance/getSidecarPath";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";
 import { writeStampedFiles } from "#src/services/provenance/writeStampedFiles";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { existsSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -22,7 +22,7 @@ describe(writeStampedFiles, () => {
   let file: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "stamped-files-"));
+    directory = createTempDirectorySync("stamped-files-");
     file = join(directory, "record.json");
     mockedReadGameVersion.mockResolvedValue(INSTALL_VERSION);
   });

@@ -1,7 +1,7 @@
 import { readExportedTerrainTiles } from "#src/services/genshinAssets/world/readExportedTerrainTiles";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -9,7 +9,7 @@ describe(readExportedTerrainTiles, () => {
   let meshDirectory: string;
 
   beforeEach(() => {
-    meshDirectory = mkdtempSync(join(tmpdir(), TEST_FILENAME));
+    meshDirectory = createTempDirectorySync(TEST_FILENAME);
   });
 
   afterEach(() => {

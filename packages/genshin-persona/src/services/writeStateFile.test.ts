@@ -1,3 +1,5 @@
+/* oxlint-disable no-restricted-imports -- exception: this package cannot depend on shared-node (a published plugin or
+   the shared configuration), so its test keeps the operating system's temp folder */
 import { TEST_FILENAME } from "#src/services/constants.test";
 import { writeStateFile } from "#src/services/writeStateFile";
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";

@@ -2,8 +2,8 @@ import type { SkinnedRenderer } from "#src/models/genshinAssets/avatar/SkinnedRe
 
 import { readSkinnedRenderers } from "#src/services/genshinAssets/avatar/readSkinnedRenderers";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -19,7 +19,7 @@ describe(readSkinnedRenderers, () => {
   let directory: string;
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), TEST_FILENAME));
+    directory = await createTempDirectory(TEST_FILENAME);
   });
 
   afterEach(async () => {

@@ -15,9 +15,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The AnimeStudio-facing steps are doubles, the rest of an extraction runs on the temporary folders the constants name
 const { EXTRACTION_ROOT } = await vi.hoisted(async () => {
-  const { tmpdir } = await import("node:os");
+  const { TEMP_ROOT } = await import("@esposter/shared-node/cache");
   const { join: joinPath } = await import("node:path");
-  return { EXTRACTION_ROOT: joinPath(tmpdir(), "extract-component-test") };
+  return { EXTRACTION_ROOT: joinPath(TEMP_ROOT, "extract-component-test") };
 });
 
 const { exportResolvedAssets, parseCabMap, readAssetBlocks, readGameVersion, readSceneLayout } = vi.hoisted(() => ({

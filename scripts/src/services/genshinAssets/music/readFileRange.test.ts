@@ -1,7 +1,7 @@
 import { readFileRange } from "#src/services/genshinAssets/music/readFileRange";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { rmSync, writeFileSync } from "node:fs";
 import { open } from "node:fs/promises";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -10,7 +10,7 @@ describe(readFileRange, () => {
   let path: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "read-file-range-"));
+    directory = createTempDirectorySync("read-file-range-");
     path = join(directory, "a");
     writeFileSync(path, Buffer.from([0, 1, 2, 3, 4, 5]));
   });

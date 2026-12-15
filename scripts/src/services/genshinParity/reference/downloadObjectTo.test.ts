@@ -1,7 +1,7 @@
 import { downloadObjectTo } from "#src/services/genshinParity/reference/downloadObjectTo";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { mkdtemp, readdir, rm } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -11,7 +11,7 @@ describe(downloadObjectTo, () => {
   let directory: string;
 
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "a-"));
+    directory = await createTempDirectory("a-");
   });
 
   afterEach(async () => {

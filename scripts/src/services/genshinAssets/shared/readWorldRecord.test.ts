@@ -8,11 +8,9 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 // The world package's data folder is a temporary one for the test, so no record of the repository is read or written
 const { WORLD_DATA_ROOT } = await vi.hoisted(async () => {
-  const { mkdtempSync } = await import("node:fs");
-  const { tmpdir } = await import("node:os");
-  const { join: joinPath } = await import("node:path");
+  const { createTempDirectorySync } = await import("@esposter/shared-node/cache");
   const { TEST_FILENAME } = await import("#src/services/shared/fixtureConstants.test");
-  return { WORLD_DATA_ROOT: mkdtempSync(joinPath(tmpdir(), TEST_FILENAME)) };
+  return { WORLD_DATA_ROOT: createTempDirectorySync(TEST_FILENAME) };
 });
 
 const { readGameVersion } = vi.hoisted(() => ({ readGameVersion: vi.fn<() => Promise<string>>() }));

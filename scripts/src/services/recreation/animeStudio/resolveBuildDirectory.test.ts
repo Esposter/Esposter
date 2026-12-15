@@ -1,6 +1,6 @@
 import { resolveBuildDirectory } from "#src/services/recreation/animeStudio/resolveBuildDirectory";
-import { mkdir, mkdtemp, realpath, rm, symlink } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { createTempDirectory } from "@esposter/shared-node/cache";
+import { mkdir, realpath, rm, symlink } from "node:fs/promises";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
@@ -9,7 +9,7 @@ describe(resolveBuildDirectory, () => {
   let realDirectory = "";
 
   beforeAll(async () => {
-    root = await mkdtemp(join(tmpdir(), "build-directory-"));
+    root = await createTempDirectory("build-directory-");
     await mkdir(join(root, "real"));
     await symlink(join(root, "real"), join(root, "link"));
     realDirectory = await realpath(join(root, "real"));

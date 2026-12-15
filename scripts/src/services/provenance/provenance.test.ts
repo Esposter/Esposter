@@ -7,9 +7,10 @@ import { writeProvenance } from "#src/services/provenance/writeProvenance";
 import { writeStampedFiles } from "#src/services/provenance/writeStampedFiles";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { runGit } from "#src/services/shared/runGit";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { createHash } from "node:crypto";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { platform, release, tmpdir, version } from "node:os";
+import { existsSync, rmSync, writeFileSync } from "node:fs";
+import { platform, release, version } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -33,7 +34,7 @@ describe(writeProvenance, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), "provenance-"));
+    directory = createTempDirectorySync("provenance-");
     mockedReadGameVersion.mockResolvedValue(INSTALL_VERSION);
   });
 
@@ -86,7 +87,7 @@ describe(readProvenance, () => {
   let directory: string;
 
   beforeEach(() => {
-    root = mkdtempSync(join(tmpdir(), "provenance-"));
+    root = createTempDirectorySync("provenance-");
     directory = join(root, EXPORT_NAME);
   });
 

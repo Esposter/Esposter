@@ -1,16 +1,7 @@
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { removeCopy } from "#src/services/sweeps/directives/removeCopy";
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  realpathSync,
-  rmSync,
-  symlinkSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
+import { createTempDirectorySync } from "@esposter/shared-node/cache";
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
@@ -18,7 +9,7 @@ describe(removeCopy, () => {
   let directory: string;
 
   beforeEach(() => {
-    directory = realpathSync(mkdtempSync(join(tmpdir(), "remove-copy-")));
+    directory = realpathSync(createTempDirectorySync("remove-copy-"));
   });
 
   afterEach(() => {
