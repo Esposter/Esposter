@@ -1,4 +1,5 @@
 import { computeWhiteBalance } from "#src/post/computeWhiteBalance";
+import { takeOne } from "#src/services/shared/takeOne";
 import { Matrix3, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
 
@@ -9,7 +10,7 @@ describe(computeWhiteBalance, () => {
     const identity = new Matrix3().elements;
 
     for (const [index, element] of computeWhiteBalance({ temperature: 0, tint: 0 }).elements.entries())
-      expect(element).toBeCloseTo(identity[index] ?? 0, 3);
+      expect(element).toBeCloseTo(takeOne(identity, index), 3);
   });
 
   test("takes a saturated blue's red under none once the white is cooled", () => {

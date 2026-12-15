@@ -3,12 +3,14 @@ import { getSpectralBin } from "#src/noise/getSpectralBin";
 import { synthesizeSpectralNoise } from "#src/noise/synthesizeSpectralNoise";
 import { transformFourierGrid } from "#src/noise/transformFourierGrid";
 import { createSeededRandom } from "#src/random/createSeededRandom";
-import { describe, expect, test } from "vitest";
+import { takeOne } from "#src/services/shared/takeOne";
+import { assert, describe, expect, test } from "vitest";
 
 describe(synthesizeSpectralNoise, () => {
   const size = 8;
   const binCount = SPECTRAL_RADIAL_BIN_COUNT * SPECTRAL_ANGULAR_BIN_COUNT;
-  const drawnBin = getSpectralBin(1, 0, size, size) ?? 0;
+  const drawnBin = getSpectralBin(1, 0, size, size);
+  assert.exists(drawnBin);
   const amplitudes = Array.from({ length: binCount }, (_amplitude, bin) => Number(bin === drawnBin));
 
   test("draws its power only in the bins its amplitudes name", () => {
@@ -26,7 +28,7 @@ describe(synthesizeSpectralNoise, () => {
         const bin = getSpectralBin(column, row, size, size);
         const index = row * size + column;
         if (bin !== undefined)
-          binPowers[bin] = (binPowers[bin] ?? 0) + (real[index] ?? 0) ** 2 + (imaginary[index] ?? 0) ** 2;
+          binPowers[bin] = takeOne(binPowers, bin) + takeOne(real, index) ** 2 + takeOne(imaginary, index) ** 2;
       }
 
     expect(binPowers.findIndex((power) => power > 1e-9)).toBe(drawnBin);
