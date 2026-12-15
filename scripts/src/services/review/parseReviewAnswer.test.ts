@@ -1,10 +1,11 @@
 import { reviewFindingsAnswerSchema } from "#src/models/review/ReviewFindingsAnswer";
 import { ReviewLane } from "#src/models/review/ReviewLane";
 import { parseReviewAnswer } from "#src/services/review/parseReviewAnswer";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test } from "vitest";
 
 describe(parseReviewAnswer, () => {
-  const FINDING = { file: "a.ts", lane: ReviewLane.Correctness, line: 3, summary: "wrong", trigger: "given 0" };
+  const FINDING = { file: TEST_FILENAME, lane: ReviewLane.Correctness, line: 3, summary: "a", trigger: "a" };
 
   test("reads the answer out of the envelope's result", () => {
     expect.hasAssertions();

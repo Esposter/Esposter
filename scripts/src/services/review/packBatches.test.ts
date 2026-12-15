@@ -1,6 +1,7 @@
 import type { ReviewFile } from "#src/models/review/ReviewFile";
 
 import { packBatches } from "#src/services/review/packBatches";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { describe, expect, test } from "vitest";
 
 describe(packBatches, () => {
@@ -12,9 +13,9 @@ describe(packBatches, () => {
     expect.hasAssertions();
 
     const files: ReviewFile[] = [
-      { characters: 1, lines: 1, path: "a" },
-      { characters: 1, lines: 1, path: "b" },
-      { characters: 1, lines: 1, path: "c" },
+      { characters: 1, lines: 1, path: TEST_FILENAME },
+      { characters: 1, lines: 1, path: TEST_FILENAME },
+      { characters: 1, lines: 1, path: TEST_FILENAME },
     ];
 
     expect(packBatches(files, FILE_CAP, LINE_CAP, CHARACTER_CAP)).toStrictEqual([files.slice(0, 2), files.slice(2)]);
@@ -24,8 +25,8 @@ describe(packBatches, () => {
     expect.hasAssertions();
 
     const files: ReviewFile[] = [
-      { characters: 1, lines: 6, path: "a" },
-      { characters: 1, lines: 6, path: "b" },
+      { characters: 1, lines: 6, path: TEST_FILENAME },
+      { characters: 1, lines: 6, path: TEST_FILENAME },
     ];
 
     expect(packBatches(files, FILE_CAP, LINE_CAP, CHARACTER_CAP)).toStrictEqual([[files[0]], [files[1]]]);
@@ -35,8 +36,8 @@ describe(packBatches, () => {
     expect.hasAssertions();
 
     const files: ReviewFile[] = [
-      { characters: 60, lines: 1, path: "a" },
-      { characters: 60, lines: 1, path: "b" },
+      { characters: 60, lines: 1, path: TEST_FILENAME },
+      { characters: 60, lines: 1, path: TEST_FILENAME },
     ];
 
     expect(packBatches(files, FILE_CAP, LINE_CAP, CHARACTER_CAP)).toStrictEqual([[files[0]], [files[1]]]);
@@ -46,10 +47,10 @@ describe(packBatches, () => {
     expect.hasAssertions();
 
     const files: ReviewFile[] = [
-      { characters: 1, lines: 1, path: "a" },
-      { characters: 1, lines: 50, path: "b" },
-      { characters: 500, lines: 1, path: "c" },
-      { characters: 1, lines: 1, path: "d" },
+      { characters: 1, lines: 1, path: TEST_FILENAME },
+      { characters: 1, lines: 11, path: TEST_FILENAME },
+      { characters: 101, lines: 1, path: TEST_FILENAME },
+      { characters: 1, lines: 1, path: TEST_FILENAME },
     ];
 
     expect(packBatches(files, FILE_CAP, LINE_CAP, CHARACTER_CAP)).toStrictEqual([

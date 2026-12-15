@@ -1,5 +1,6 @@
 import type { ChildProcess } from "node:child_process";
 
+import { TASKKILL_NOT_FOUND_STATUS } from "#src/services/review/constants";
 import { getResult, noop } from "@esposter/shared";
 import { spawnSync } from "@esposter/shared-node/child-process";
 
@@ -10,7 +11,8 @@ export const killTree = (child: ChildProcess): void => {
   const { pid } = child;
   if (pid === undefined) return;
   if (process.platform === "win32") {
-    spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
+    const { status } = spawnSync("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore" });
+    if (status !== 0 && status !== TASKKILL_NOT_FOUND_STATUS) console.error(`taskkill could not end process ${pid}`);
     return;
   }
   // The group's id is its leader's pid, negated to name the group rather than the process

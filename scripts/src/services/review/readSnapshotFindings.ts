@@ -23,12 +23,19 @@ const commentsSchema = z.array(
 );
 
 export const readSnapshotFindings = (number: number, head: string): ReviewFinding[] => {
-  const comments = commentsSchema
-    .parse(
-      jsonDateParse(
-        runGh(["api", `repos/{owner}/{repo}/pulls/${number}/comments?per_page=100`, "--paginate", "--slurp"]),
-      ),
-    )
+  const listed = commentsSchema.safeParse(
+    jsonDateParse(
+      runGh(["api", `repos/{owner}/{repo}/pulls/${number}/comments?per_page=100`, "--paginate", "--slurp"]),
+    ),
+  );
+  if (!listed.success)
+    throw new InvalidOperationError(
+      Operation.Read,
+      "snapshot findings",
+      `#${number} comments do not parse: ${listed.error.message}`,
+    );
+
+  const comments = listed.data
     .flat()
     .filter(
       (comment) => comment.user.login === CODEX_REVIEW_AUTHOR && comment.commit_id === head && !comment.in_reply_to_id,

@@ -1,28 +1,19 @@
 import { checkIsMainAncestor } from "#src/services/review/checkIsMainAncestor";
 import { REMOTE_MAIN_REF, REMOTE_QUEUE_REF } from "#src/services/shared/constants";
+import { COMMIT_ARGUMENTS } from "#src/services/shared/fixtureConstants.test";
 import { runGit } from "#src/services/shared/runGit";
-import { createTempDirectory } from "@esposter/shared-node/cache";
-import { rm } from "node:fs/promises";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
+import { describe, expect, test } from "vitest";
 
 describe(checkIsMainAncestor, () => {
-  const COMMIT_ARGUMENTS = ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false"];
-
-  let repositoryPath: string;
-
-  beforeEach(async () => {
-    repositoryPath = await createTempDirectory("main-ancestor-");
-  });
-
-  afterEach(async () => {
-    await rm(repositoryPath, { force: true, recursive: true });
-  });
+  const getRepositoryPath = setupTemporaryRoot("main-ancestor-");
 
   // `main` was released past the queue's base and then merged into the queue, so only the merge commit holds it: a
   // Queue commit before the merge does not, and a window ending there cannot move `main`
   test("holds main only from the queue commit that merged it in", () => {
     expect.hasAssertions();
 
+    const repositoryPath = getRepositoryPath();
     const readSha = (ref: string): string => runGit(["rev-parse", ref], repositoryPath).trim();
     runGit(["init", "-q", "-b", "queue"], repositoryPath);
     runGit([...COMMIT_ARGUMENTS, "commit", "-q", "--allow-empty", "-m", "base"], repositoryPath);

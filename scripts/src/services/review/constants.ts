@@ -98,3 +98,5 @@ export const EXCLUDED_PATH_PATTERNS: readonly string[] = [
   // The lockfile is pnpm's output, and a lockfile diff is never a change a reader can judge
   "pnpm-lock.yaml",
 ];
+// The status taskkill exits with when the process it is told to end is already gone, which the Unix branch's ESRCH is
+export const TASKKILL_NOT_FOUND_STATUS = 128;
