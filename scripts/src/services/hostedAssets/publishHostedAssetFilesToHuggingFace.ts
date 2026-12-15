@@ -24,8 +24,7 @@ import { CloudflareEnvironment } from "@esposter/db-schema";
 // Object is stored and read back, then the repository is pruned of what no deployed lock names. A dry run stores
 // Nothing and needs no credential
 export const publishHostedAssetFilesToHuggingFace = async (
-  product: HostedAssetProduct,
-  repository: string,
+  product: { huggingFaceRepository: string } & HostedAssetProduct,
   isDryRun: boolean,
 ): Promise<string> => {
   const { folder, unhostedExtensions } = getHostedAssetFilesSource(product);
@@ -37,8 +36,13 @@ export const publishHostedAssetFilesToHuggingFace = async (
   const nextLock = mergeHostedAssetLock(product, currentLock, [scope], plan.lock);
   if (isDryRun) return formatHostedAssetFilesDryRun(product.name, currentLock, nextLock, plan.records);
   const origin = getHostedAssetProductOrigins(product)[CloudflareEnvironment.Production];
-  const storedCount = await storeHostedAssetsInHuggingFace(repository, product.scopes, origin, plan.records);
+  const storedCount = await storeHostedAssetsInHuggingFace(
+    product.huggingFaceRepository,
+    product.scopes,
+    origin,
+    plan.records,
+  );
   if (formatHostedAssetLock(nextLock) !== formatHostedAssetLock(currentLock))
     await commitHostedAssetLock(product, [scope], plan.lock);
-  return `${product.name}: ${plan.records.length} objects, ${storedCount} stored in ${repository}\n${await pruneHostedAssetProduct(product, false)}`;
+  return `${product.name}: ${plan.records.length} objects, ${storedCount} stored in ${product.huggingFaceRepository}\n${await pruneHostedAssetProduct(product, false)}`;
 };
