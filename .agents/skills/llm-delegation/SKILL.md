@@ -37,11 +37,11 @@ There are two tiers and no middle one: `opus` thinks in the main session, and `h
 
 ## A reading pass is delegated by who decides the edit
 
-A pass over a whole tree is split by who decides each edit. A find recipe or an exact rename map decides it, and one `haiku` agent per leaf runs it. A reading decides it, and `haiku` readers take it, one per batch of units and in parallel; they report every call they could not settle, and the main session judges each diff before it lands (`references/reading-passes.md`).
+A whole-tree pass is split by who decides each edit, and the split and its reasons are `references/reading-passes.md`.
 
 ## Writing the delegation prompt
 
-The prompt is the agent's whole world: the spec with its judgement calls resolved, the skills it must load, a done-definition it can prove, git discipline, every command run in the foreground with its own limit (an agent that backgrounds a run and waits on it spawns one wait task per turn, which is how a session ends up with dozens), and a report-back contract with a length bound (`references/delegation-prompt.md`).
+The prompt is the agent's whole world, so it carries everything the agent needs to finish without asking (`references/delegation-prompt.md`).
 
 ## In automation — the tiers
 
