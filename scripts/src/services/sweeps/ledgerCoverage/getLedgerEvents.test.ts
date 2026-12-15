@@ -22,6 +22,19 @@ describe(getLedgerEvents, () => {
     );
   });
 
+  test("keeps the recording commit for an ordinary sweep and the original day for a carried sweep", () => {
+    expect.hasAssertions();
+    const commit = "a";
+    const ordinary = `Ledger: a${TRAILER_VALUE_SEPARATOR}b`;
+    const carried = `${ordinary}${TRAILER_VALUE_SEPARATOR}${EPOCH_DATE}${SWEPT_CELL_SEPARATOR}model`;
+    const record = `${PATH_TRAILERS_FROM}${FIELD_SEPARATOR}${ordinary}\n${carried}\n${FIELD_SEPARATOR}${commit}${RECORD_SEPARATOR}`;
+
+    expect(getLedgerEvents(record).map(({ date: sweepDate, sweepCommit }) => [sweepDate, sweepCommit])).toStrictEqual([
+      [PATH_TRAILERS_FROM, commit],
+      [EPOCH_DATE, undefined],
+    ]);
+  });
+
   test("reads a reopen naming a whole ledger", () => {
     expect.hasAssertions();
 

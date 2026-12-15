@@ -12,6 +12,8 @@ export interface LedgerEvent {
   model: string;
   // Whether the commit is from the first day trailers name paths, so the unit is a list of them
   namesPaths?: boolean;
+  // The tree an ordinary sweep read. A carried sweep has only the date of the original read.
+  sweepCommit?: string;
   type: LedgerEventType;
   // The unit with its backticks dropped; a reopen may name a whole ledger instead, and a sample never names one
   unit?: string | undefined;

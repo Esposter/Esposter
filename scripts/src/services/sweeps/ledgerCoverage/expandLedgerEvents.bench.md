@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: afa0043b3a
+- Commit: 0cb24a82f2
 - Node: v26.15.0
 - OS: win32 10.0.26300 (x64)
 - CPU: AMD Ryzen 7 7730U with Radeon Graphics × 16
@@ -19,16 +19,16 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task            | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------- | ------- | --------- | ------- | -------- | ------- |
-| folder trailers | 1.00×   | 0.2552    | ±56.38% | 0.7690   | 10      |
+| folder trailers | 1.00×   | 0.3351    | ±54.85% | 0.9812   | 10      |
 
 ## expandLedgerEvents > 10000 files
 
 | task            | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------- | ------- | --------- | ------- | -------- | ------- |
-| folder trailers | 1.00×   | 1.8870    | ±11.13% | 2.2702   | 10      |
+| folder trailers | 1.00×   | 2.1770    | ±19.03% | 3.1994   | 10      |
 
 ## expandLedgerEvents > 100000 files
 
 | task            | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | --------------- | ------- | --------- | ------- | -------- | ------- |
-| folder trailers | 1.00×   | 31.7037   | ±19.71% | 42.8707  | 10      |
+| folder trailers | 1.00×   | 33.2736   | ±13.26% | 44.4551  | 10      |

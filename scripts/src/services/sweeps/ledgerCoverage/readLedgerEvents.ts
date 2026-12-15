@@ -3,6 +3,7 @@ import type { LedgerEventExpansion } from "#src/models/sweeps/ledgerCoverage/Led
 
 import { LedgerEventTypes } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
 import { runGit } from "#src/services/shared/runGit";
+import { createLedgerSweepFileReader } from "#src/services/sweeps/ledgerCoverage/createLedgerSweepFileReader";
 import { expandLedgerEvents } from "#src/services/sweeps/ledgerCoverage/expandLedgerEvents";
 import { getLedgerEvents } from "#src/services/sweeps/ledgerCoverage/getLedgerEvents";
 import { readLedgerEventExpansion } from "#src/services/sweeps/ledgerCoverage/readLedgerEventExpansion";
@@ -25,11 +26,12 @@ export const readLedgerEvents = (
         "log",
         "--reverse",
         "--author-date-order",
-        "--format=%as%x1F%B%x1E",
+        "--format=%as%x1F%B%x1F%H%x1E",
         ...revisionRange,
         "--extended-regexp",
         `--grep=^(${LedgerEventTypes.join("|")}): `,
       ]),
     ),
     expansion,
+    createLedgerSweepFileReader(),
   );

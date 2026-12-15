@@ -16,7 +16,13 @@ const DEFECTS_REGEX = /^\d+$/u;
 // One trailer's value read as the event it records, or undefined for a value that records nothing: a sweep without its
 // Unit, a sample without its count, or a carried date that is not a date. A reopen without a unit names the whole
 // Ledger, which is the shape a rule change with no find recipe wants.
-const getLedgerEvent = (type: LedgerEventType, value: string, date: string, model: string): LedgerEvent | undefined => {
+const getLedgerEvent = (
+  type: LedgerEventType,
+  value: string,
+  date: string,
+  model: string,
+  commit: string,
+): LedgerEvent | undefined => {
   const [ledger = "", second, carried] = value.trim().split(TRAILER_VALUE_SEPARATOR);
   if (!ledger) return undefined;
 
@@ -28,7 +34,7 @@ const getLedgerEvent = (type: LedgerEventType, value: string, date: string, mode
   const unit = second === undefined ? undefined : normalizeLedgerUnit(second);
   if (type === LedgerEventType.Reopens) return { date, ledger, model, type, unit };
   if (unit === undefined) return undefined;
-  if (carried === undefined) return { date, ledger, model, type, unit };
+  if (carried === undefined) return { date, ledger, model, ...(commit && { sweepCommit: commit }), type, unit };
 
   const [carriedDate = "", carriedModel = ""] = carried.split(SWEPT_CELL_SEPARATOR);
   return CARRIED_DATE_REGEX.test(carriedDate)
@@ -39,11 +45,11 @@ const getLedgerEvent = (type: LedgerEventType, value: string, date: string, mode
 // Paragraph of its own above the co-author lines, which `git interpret-trailers` does not read. A trailer from the
 // First day of paths is marked, since its unit is a list of them.
 export const getLedgerEvents = (log: string): LedgerEvent[] =>
-  getGitRecords(log).flatMap(([date = "", body = ""]) => {
+  getGitRecords(log).flatMap(([date = "", body = "", commit = ""]) => {
     const model = CO_AUTHOR_MODEL_REGEX.exec(body)?.groups?.model ?? "";
     return Array.from(body.matchAll(TRAILER_REGEX), ({ groups }) => {
       const type = LedgerEventTypes.find((candidate) => candidate === groups?.type);
-      return type === undefined ? undefined : getLedgerEvent(type, groups?.value ?? "", date, model);
+      return type === undefined ? undefined : getLedgerEvent(type, groups?.value ?? "", date, model, commit);
     })
       .filter((event) => event !== undefined)
       .map((event) => (date >= PATH_TRAILERS_FROM ? { ...event, namesPaths: true } : event));

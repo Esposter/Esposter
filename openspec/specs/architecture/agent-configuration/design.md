@@ -74,6 +74,21 @@ Documentation is **public by default**. Everything explanatory lives in `openspe
 
 The test is whether a human would ever want to read it on GitHub. If the answer is yes, it is documentation and belongs under `openspec/`; a skill then links to that page instead of restating it, so one topic keeps one owner.
 
+## Sweep coverage
+
+A folder sweep dates the files that existed in the sweep's Git tree and still belong to the question. An ordinary trailer identifies that tree by its recording commit. A carried trailer supplies the original author's day, so coverage uses the newest first-parent commit whose author date is on or before that day. An exact file trailer can carry a verdict to a renamed path. A folder reopen reaches the currently tracked files in scope.
+
+```mermaid
+flowchart LR
+  TRAILER["Sweep or reopen trailer"] --> PATH{"How is coverage named?"}
+  PATH -->|"Folder sweep"| TREE["Historical Git tree"]
+  TREE --> SCOPE["Currently tracked files in scope"]
+  PATH -->|"Exact file or folder reopen"| SCOPE
+  SCOPE --> CELLS["File coverage"]
+```
+
+The status and sample commands read historical trees only for folder sweeps. Trailers that reach the same revision share one listing within the command.
+
 ## Vendored skills
 
 A third-party skill the repository depends on — Vuetify 0's, for the [UI library](../ui-library/design.md) — is copied into `.agents/skills/` by the skills installer and committed, so every checkout and every cloud session has it without an install step. The installer records what it copied in `skills-lock.json` at the repository root: the source, the path, the commit the copy came from and a `computedHash` of the copied folder. `pnpm dlx skills update <name> -p -y` refreshes a copy from its publisher and rewrites that record in the same run, so the copy and its hash always agree.
@@ -98,22 +113,24 @@ root `docs/` folder this layout exists to avoid. Point the skill at `.agents/` i
 
 ## Key files
 
-| Path                                                    | Role                                                                                                                                                                                                           |
-| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.agents`                                               | The agent tree — skills, workflows, ledgers, harness settings                                                                                                                                                  |
-| `.agents/settings.json`                                 | Checked-in harness settings — the marketplace a checkout declares for itself, the plugins it enables, the auto-update that re-pins them, the persona's status line, and the context size a session compacts at |
-| `scripts/src/services/sweeps/readVendoredSkillNames.ts` | Reads the lock file's skill names, which `readSweepFilePaths` and the skills ledger leave out                                                                                                                  |
-| `skills-lock.json`                                      | The skills installer's record of the vendored skills, which every agent-tree scan leaves out                                                                                                                   |
-| `oxfmt.config.ts`                                       | The root formatter config, which leaves each vendored skill's folder out, derived from the same lock                                                                                                           |
-| `scripts/src/workspace/agents/vendoredSkills.test.ts`   | Holds each vendored copy to the `computedHash` its lock records                                                                                                                                                |
-| `.claude`                                               | Symlink alias to `.agents` so Claude Code resolves its own paths                                                                                                                                               |
-| `.claude-plugin/marketplace.json`                       | The repository as a Claude Code plugin marketplace — the one vendor path the tool fixes at root                                                                                                                |
-| `AGENTS.md`                                             | Repo instruction file, the only one: Claude Code loads it where no `CLAUDE.md` exists                                                                                                                          |
-| `packages/configuration/src/services/constants.ts`      | `AGENT_DIRECTORY`, `AGENT_ALIAS_DIRECTORY` and `AGENT_WORKTREES_DIRECTORY`                                                                                                                                     |
-| `scripts/src/workspace/agents/agentDirectories.test.ts` | Pins the worktrees exclusion in `.gitignore`, which cannot import it                                                                                                                                           |
-| `scripts/src/workspace/docs/citations.test.ts`          | Fails on a cited repo path or skill name in the specs, the tree, a README or a source comment that resolves nowhere                                                                                            |
-| `scripts/src/workspace/docs/skillDocs.test.ts`          | Fails on every `ai:sweep:skill-docs` finding but the budget                                                                                                                                                    |
-| `scripts/src/workspace/docs/staleNames.test.ts`         | Fails on a backticked code name in the same trees, or in a source file's comment, that neither the code nor a dependency holds                                                                                 |
+| Path                                                                        | Role                                                                                                                                                                                                           |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.agents`                                                                   | The agent tree — skills, workflows, ledgers, harness settings                                                                                                                                                  |
+| `.agents/settings.json`                                                     | Checked-in harness settings — the marketplace a checkout declares for itself, the plugins it enables, the auto-update that re-pins them, the persona's status line, and the context size a session compacts at |
+| `scripts/src/services/sweeps/readVendoredSkillNames.ts`                     | Reads the lock file's skill names, which `readSweepFilePaths` and the skills ledger leave out                                                                                                                  |
+| `scripts/src/services/sweeps/ledgerCoverage/expandLedgerEvents.ts`          | Resolves coverage trailers to the files they reach                                                                                                                                                             |
+| `scripts/src/services/sweeps/ledgerCoverage/createLedgerSweepFileReader.ts` | Looks up the historical Git trees for folder sweeps                                                                                                                                                            |
+| `skills-lock.json`                                                          | The skills installer's record of the vendored skills, which every agent-tree scan leaves out                                                                                                                   |
+| `oxfmt.config.ts`                                                           | The root formatter config, which leaves each vendored skill's folder out, derived from the same lock                                                                                                           |
+| `scripts/src/workspace/agents/vendoredSkills.test.ts`                       | Holds each vendored copy to the `computedHash` its lock records                                                                                                                                                |
+| `.claude`                                                                   | Symlink alias to `.agents` so Claude Code resolves its own paths                                                                                                                                               |
+| `.claude-plugin/marketplace.json`                                           | The repository as a Claude Code plugin marketplace — the one vendor path the tool fixes at root                                                                                                                |
+| `AGENTS.md`                                                                 | Repo instruction file, the only one: Claude Code loads it where no `CLAUDE.md` exists                                                                                                                          |
+| `packages/configuration/src/services/constants.ts`                          | `AGENT_DIRECTORY`, `AGENT_ALIAS_DIRECTORY` and `AGENT_WORKTREES_DIRECTORY`                                                                                                                                     |
+| `scripts/src/workspace/agents/agentDirectories.test.ts`                     | Pins the worktrees exclusion in `.gitignore`, which cannot import it                                                                                                                                           |
+| `scripts/src/workspace/docs/citations.test.ts`                              | Fails on a cited repo path or skill name in the specs, the tree, a README or a source comment that resolves nowhere                                                                                            |
+| `scripts/src/workspace/docs/skillDocs.test.ts`                              | Fails on every `ai:sweep:skill-docs` finding but the budget                                                                                                                                                    |
+| `scripts/src/workspace/docs/staleNames.test.ts`                             | Fails on a backticked code name in the same trees, or in a source file's comment, that neither the code nor a dependency holds                                                                                 |
 
 ## Sources
 

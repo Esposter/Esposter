@@ -23,6 +23,7 @@ describe(expandLedgerEvents, () => {
     const pathFilesMap = new Map<string, string[]>(folders.map((folder) => [folder, []]));
     for (const file of files) pathFilesMap.get(file.slice(0, file.lastIndexOf("/")))?.push(file);
     const expansion: LedgerEventExpansion = { pathFilesMap, questionFiles: { [ledger]: files } };
+    const sweptFiles = new Set(files);
     const events: LedgerEvent[] = folders.map((unit) => ({
       date,
       ledger,
@@ -32,7 +33,7 @@ describe(expandLedgerEvents, () => {
       unit,
     }));
     await bench("folder trailers", () => {
-      expandLedgerEvents(events, expansion);
+      expandLedgerEvents(events, expansion, () => sweptFiles);
     }).run(BENCHMARK_RUN_OPTIONS);
   });
 });
