@@ -70,9 +70,10 @@ Run these commands from `apps/web/`:
 ```bash
 pnpm build            # production build
 pnpm dev              # start dev server (http://localhost:3000)
-pnpm preview          # preview production build locally
-pnpm start            # run the built Worker (.output) with wrangler dev, reading .env
+pnpm start            # run the built Worker (.output) with wrangler dev, reading .env and the dev server's local D1
 ```
+
+`pnpm start` opens the development database the dev server and `pnpm dev:seed` write, so build with `CLOUDFLARE_ENV=dev pnpm build` first: a plain build binds production's, an empty local file.
 
 ## <a name="license">⚖️ License</a>
 
