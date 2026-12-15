@@ -9,7 +9,7 @@ x-touches:
     "packages/genshin-world/src/composables/useWorldMap.ts",
     "packages/genshin-world/src/components/World/Session/**",
     "packages/genshin-world/src/components/Menu/**",
-    "packages/genshin-world/src/composables/world/session/useWorldQuestRewards.ts",
+    "packages/genshin-world/src/composables/useWorldQuestRewards.ts",
     "packages/genshin-world/src/models/save/**",
     "packages/genshin-world/src/services/save/**",
     "packages/genshin-world/src/services/adventureRank/**",
