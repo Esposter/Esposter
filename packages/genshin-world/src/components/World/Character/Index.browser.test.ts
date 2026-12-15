@@ -1,9 +1,13 @@
 import type { KitContext } from "#src/models/kit/KitContext";
 import type { InputState } from "genshin-engine";
 
+import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import WorldCharacterScene from "#src/components/World/Character/Index.vue";
 import { BodyType } from "#src/models/character/BodyType";
-import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { CHARACTER_MOTION_PATH, CHARACTER_TERMS_PATH, TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { createCharacterPackReader } from "#src/services/character/createCharacterPackReader";
+import { getCharacterPackCacheUrl } from "#src/services/character/getCharacterPackCacheUrl";
+import { readCharacterMesh } from "#src/services/character/readCharacterMesh";
 import { createParty } from "#src/services/party/createParty";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
@@ -13,11 +17,13 @@ import {
   createGrassTrail,
   createIdleInputState,
   createLandmarkCollider,
+  createLightUniforms,
   createStamina,
   LocomotionState,
   STAMINA_MAX,
 } from "genshin-engine";
-import { AnimationClip, Bone, Object3D, Skeleton, SkinnedMesh, Vector3, VectorKeyframeTrack } from "three";
+import { HOSTED_ASSETS_CACHE_NAME } from "hosted-assets";
+import { DataTexture, Object3D, Vector3 } from "three";
 import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { defineComponent, h } from "vue";
@@ -83,33 +89,96 @@ const renderCharacter = (
     }),
   );
 
+const createHingeModel = (): Blob => {
+  // A two-joint hinge. The PMX uses UTF-8 names and byte indices, with no materials or physics.
+  const joint = (name: string, x: number, parent: number) =>
+    new Blob([
+      new Int32Array([name.length]),
+      name,
+      new Int32Array([0]),
+      new Float32Array([x, 0, 0]),
+      new Int8Array([parent]),
+      new Uint8Array(18),
+    ]);
+  return new Blob([
+    "PMX ",
+    new Float32Array([2]),
+    new Uint8Array([8, 1, 0, 1, 1, 1, 1, 1, 1]),
+    // Four empty strings and one vertex at (2, 0, 0), weighted a quarter to the root and the rest to its child
+    new Int32Array([0, 0, 0, 0, 1]),
+    new Float32Array([2, 0, 0, 0, 1, 0, 0, 0]),
+    new Uint8Array([1, 0, 1]),
+    new Float32Array([0.25, 1]),
+    new Int32Array([0, 0, 0, 2]),
+    joint("root", 0, -1),
+    joint("pin", 1, 0),
+    new Int32Array(4),
+  ]);
+};
+
 describe("worldCharacterScene", () => {
   const WALK_MS = 1000;
   // The frames the follow camera takes its start in, before its eye is read off the body
   const SETTLE_MS = 500;
 
-  test("a model attached after mount plays its idle clip and releases it when detached", async () => {
+  test("a model attached after mount plays its idle clip and releases it when detached", async ({ onTestFinished }) => {
     expect.hasAssertions();
 
+    const turn = { position: [], rotation: [[0, 0, 1, 1]], scale: [] };
+    const motion = { Idle: { bones: { root: turn, "root/pin": turn }, duration: 1 } };
+    const pack = {
+      "hinge/test.pmx": createHingeModel(),
+      [`hinge/${CHARACTER_MOTION_PATH}`]: new Blob([JSON.stringify(motion)]),
+      [CHARACTER_TERMS_PATH]: new Blob(),
+    };
+    const avatarId = 1;
+    const cache = await caches.open(HOSTED_ASSETS_CACHE_NAME);
+    const files = await Promise.all(
+      Object.entries(pack).map(async ([path, blob]) => {
+        const sha256 = new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer())).toHex();
+        const url = getCharacterPackCacheUrl(GAME_DATA_LOCAL_BASE_URL, avatarId, path, sha256);
+        await cache.put(url, new Response(blob));
+        onTestFinished(async () => {
+          await cache.delete(url);
+        });
+        return { bytes: blob.size, path, sha256 };
+      }),
+    );
+    const reader = createCharacterPackReader(GAME_DATA_LOCAL_BASE_URL, { avatarId, files, name: "hinge" });
     const body = new Object3D();
     const screen = await renderCharacter(body, createIdleInputState(), false);
-    const mesh = new SkinnedMesh();
-    const bone = new Bone();
-    mesh.add(bone);
-    mesh.bind(new Skeleton([bone]));
-    mesh.animations = [
-      new AnimationClip(LocomotionState.Idle, 1, [new VectorKeyframeTrack(`${bone.uuid}.position`, [0], [1, 0, 0])]),
-    ];
+    const result = await readCharacterMesh(reader, {
+      characterId: avatarId,
+      gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
+      lightUniforms: createLightUniforms(),
+      rampTexture: new DataTexture(),
+    });
+    const mesh = result.match(
+      (value) => value,
+      (error) => {
+        throw error;
+      },
+    );
+    const vertex = () => {
+      mesh.updateMatrixWorld(true);
+      return mesh.getVertexPosition(0, new Vector3());
+    };
+
+    expect(vertex().x).toBeCloseTo(2);
+
     body.add(mesh);
 
     await sleep(SETTLE_MS);
 
-    expect(bone.position.x).toBe(1);
+    // Two quarter turns carry the vertex to (0, 2) under the root and (-1, 1) under the child
+    expect(vertex().x).toBeCloseTo(-0.75);
+    expect(vertex().y).toBeCloseTo(1.25);
 
     body.remove(mesh);
     await sleep(SETTLE_MS);
 
-    expect(bone.position.x).toBe(0);
+    expect(vertex().x).toBeCloseTo(2);
+    expect(vertex().y).toBeCloseTo(0);
 
     await screen.unmount();
   });

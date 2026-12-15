@@ -33,6 +33,8 @@ flowchart LR
 
 ## Optional motion for a field model
 
+The [field test](../../../../../packages/genshin-world/src/components/World/Character/Index.browser.test.ts) puts an original two-joint PMX fixture and a local motion file in the browser cache. A vertex at (2, 0) has a quarter of its weight on the root and the rest on the child at (1, 0). A quarter turn at each joint puts the vertex at (−0.75, 1.25) in model space. Detaching the mesh restores (2, 0). This checks the field path independently of the motion available in published packs.
+
 The pack index can list `motion.json` beside the chosen PMX file. Its contents follow `characterMotionRecordSchema`. Each clip has a positive duration in seconds and local bone tracks. The model's coordinate frame and units apply. A track uses a unique bone name or its slash-separated path from the skeleton root. An empty channel leaves that property alone. A single sample is constant. Longer channels span the duration evenly, including both endpoints. Rotations use normalized XYZW quaternions. The controller owns the mesh transform.
 
 For example, this synthetic joint moves one unit and returns in two seconds.
