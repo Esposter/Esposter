@@ -74,7 +74,6 @@ describe(measureCamera, () => {
   test("opens each reference's witness page on the run's parity page root", async () => {
     expect.hasAssertions();
 
-    openWitnessPage.mockClear();
     openWitnessPage.mockResolvedValue({
       checkIsScored: () => false,
       close: () => Promise.resolve(),
