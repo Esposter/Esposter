@@ -2,6 +2,7 @@ import type { SortItem } from "#shared/models/pagination/sorting/SortItem";
 import type { ResourceListItem } from "#shared/models/resource/ResourceListItem";
 
 import { ResourceListItemPropertyNames } from "#shared/models/resource/ResourceListItem";
+import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
 import { SortOrder } from "@esposter/db-schema";
 
 // One shared cadence for every edit-triggered autosave — injected by the autosave wrappers so call sites never restate
@@ -42,6 +43,12 @@ export const RETENTION_WARNING_PERCENTAGE = 70;
 export const RETENTION_ERROR_PERCENTAGE = 90;
 // How many cards the summary stands in with while the counts are on their way
 export const RESOURCE_SUMMARY_SKELETON_COUNT = 3;
+// What the summary shows when the filters match no resource
+export const RESOURCE_SUMMARY_EMPTY_STATE = {
+  description: "No resources match the current filters.",
+  meaning: UiIconMeaning.Summary,
+  title: "Nothing to summarize",
+};
 // The product's name wherever it is shown: its page, the launcher, the trail's root crumb and its palette heading
 export const RESOURCE_EXPLORER_DISPLAY_NAME = "Resource Explorer";
 // The action a restore's or a duplicate's toast offers to open the resource it made

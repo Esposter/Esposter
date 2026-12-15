@@ -2,8 +2,7 @@
 import type { ResourceTypeCount } from "#shared/models/resource/ResourceTypeCount";
 import type { ResourceType } from "@esposter/db-schema";
 
-import { UiIconMeaning } from "#src/models/ui/UiIconMeaning";
-import { RESOURCE_SUMMARY_SKELETON_COUNT } from "#src/services/resource/constants";
+import { RESOURCE_SUMMARY_EMPTY_STATE, RESOURCE_SUMMARY_SKELETON_COUNT } from "#src/services/resource/constants";
 
 interface Props {
   counts: ResourceTypeCount[];
@@ -13,11 +12,6 @@ interface Props {
 
 defineProps<Props>();
 const emit = defineEmits<{ retry: []; select: [type: ResourceType] }>();
-const emptyState = {
-  description: "No resources match the current filters.",
-  meaning: UiIconMeaning.Summary,
-  title: "Nothing to summarize",
-};
 </script>
 
 <!-- How the filtered list breaks down by type: a card per type, its count over its name, a column at a time so a wide
@@ -27,7 +21,7 @@ const emptyState = {
     <!-- Loading only while there is nothing to show: a filter change keeps the last read's cards while the next is out.
          The grouped count only returns types the filter actually matched, so an empty summary means an empty list -->
     <UiAsyncBody
-      :empty-state
+      :empty-state="RESOURCE_SUMMARY_EMPTY_STATE"
       :error
       :is-empty="counts.length === 0 ? true : undefined"
       :is-pending="isPending && counts.length === 0 ? true : undefined"
