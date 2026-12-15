@@ -18,14 +18,14 @@ describe("Login music", () => {
     await context.suspend();
     vi.stubGlobal("AudioContext", new Proxy(AudioContext, { construct: () => context }));
     const start = vi.spyOn(AudioBufferSourceNode.prototype, "start");
-    const screen = await render(LoginMusic, {
-      props: {
-        gameDataBaseUrl: "",
-        isDoorOpened: false,
-        music: { isLooping: false, order: [], segments: [] },
-        sounds: { door: { frameSeconds: 0.025, leftLevels: [], rightLevels: [], sharedLevels: [] } },
-      },
-    });
+    // Typed from the component, so the rerender below may name a prop the first render leaves out
+    const props: InstanceType<typeof LoginMusic>["$props"] = {
+      gameDataBaseUrl: "",
+      isDoorOpened: false,
+      music: { isLooping: false, order: [], segments: [] },
+      sounds: { door: { frameSeconds: 0.025, leftLevels: [], rightLevels: [], sharedLevels: [] } },
+    };
+    const screen = await render(LoginMusic, { props });
     await screen.rerender({ doorFormingLeftMs: unlock ? 0 : LOGIN_DOOR_FORMING_LEAD_MS });
     if (unlock) {
       const changed = new Promise<void>((resolve) => {

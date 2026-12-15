@@ -53,7 +53,7 @@ const createLegRig = (length: number) => {
   for (const [leg, knee, ankle] of [
     [MmdBoneName.LeftLeg, MmdBoneName.LeftKnee, MmdBoneName.LeftAnkle],
     [MmdBoneName.RightLeg, MmdBoneName.RightKnee, MmdBoneName.RightAnkle],
-  ]) {
+  ] as const) {
     let parent = center;
     for (const name of [leg, knee, ankle]) {
       const bone = new Bone();
