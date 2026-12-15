@@ -2,18 +2,20 @@
    module's own types, which the narrower double does not meet */
 import type { SceneWithPlugins } from "vue-phaserjs";
 
+import { Save } from "#shared/models/dungeons/data/Save";
 import { MonsterKey } from "#shared/models/dungeons/keys/MonsterKey";
 import { Monster } from "#shared/models/dungeons/monster/Monster";
 import { StateName } from "#src/models/dungeons/state/battle/StateName";
 import { getExperienceGain } from "#src/services/dungeons/monster/getExperienceGain";
 import { getLevelExperience } from "#src/services/dungeons/monster/getLevelExperience";
 import { GainExperience } from "#src/services/dungeons/state/battle/states/GainExperience";
-import { setupBattleState } from "#src/services/dungeons/state/battle/states/setupBattleState.test";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
 import { phaserEventEmitter } from "#src/services/phaser/phaserEventEmitter";
 import { useEnemyStore } from "#src/store/dungeons/battle/enemy";
+import { useDungeonsStore } from "#src/store/dungeons/index";
 import { useMonsterPartySceneStore } from "#src/store/dungeons/monsterParty/scene";
 import { waitForSynchronizedFunctions } from "@esposter/shared";
+import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const { setState, showMessages } = vi.hoisted(() => ({
@@ -34,9 +36,11 @@ describe("gainExperience", () => {
   const experienceGain = getExperienceGain(enemyMonster.statistics.baseExperience, enemyMonster.statistics.level);
   let playerMonster: Monster;
 
-  setupBattleState();
-
   beforeEach(() => {
+    setActivePinia(createPinia());
+    const dungeonsStore = useDungeonsStore();
+    const { save } = storeToRefs(dungeonsStore);
+    save.value = new Save();
     // Each test sets how close the player monster starts to its next level
     playerMonster = new Monster(MonsterKey.Iguanignite);
     const monsterPartySceneStore = useMonsterPartySceneStore();

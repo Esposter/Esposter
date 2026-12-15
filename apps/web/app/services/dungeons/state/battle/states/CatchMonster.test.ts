@@ -2,16 +2,18 @@
    module's own types, which the narrower double does not meet */
 import type { SceneWithPlugins } from "vue-phaserjs";
 
+import { Save } from "#shared/models/dungeons/data/Save";
 import { MonsterKey } from "#shared/models/dungeons/keys/MonsterKey";
 import { Monster } from "#shared/models/dungeons/monster/Monster";
 import { CaptureResult } from "#src/models/dungeons/item/CaptureResult";
 import { StateName } from "#src/models/dungeons/state/battle/StateName";
 import { createCaptureResult } from "#src/services/dungeons/item/createCaptureResult";
 import { CatchMonster } from "#src/services/dungeons/state/battle/states/CatchMonster";
-import { setupBattleState } from "#src/services/dungeons/state/battle/states/setupBattleState.test";
 import { createSceneWithPlugins } from "#src/services/phaser/createSceneWithPlugins.test";
 import { useEnemyStore } from "#src/store/dungeons/battle/enemy";
+import { useDungeonsStore } from "#src/store/dungeons/index";
 import { prettify } from "#src/util/text/prettify";
+import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const { setState, showMessages } = vi.hoisted(() => ({
@@ -40,9 +42,11 @@ describe("catchMonster", () => {
   const scene = createSceneWithPlugins();
   const wildMonsterName = prettify(MonsterKey.Iguanignite);
 
-  setupBattleState();
-
   beforeEach(() => {
+    setActivePinia(createPinia());
+    const dungeonsStore = useDungeonsStore();
+    const { save } = storeToRefs(dungeonsStore);
+    save.value = new Save();
     const enemyStore = useEnemyStore();
     const { activeMonster } = storeToRefs(enemyStore);
     activeMonster.value = new Monster(MonsterKey.Iguanignite);
