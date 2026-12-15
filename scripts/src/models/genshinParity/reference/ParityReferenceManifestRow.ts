@@ -1,6 +1,7 @@
 import type { ParityReferenceAttribution } from "#src/models/genshinParity/reference/ParityReferenceAttribution";
 import type { ParityReferenceManifestImage } from "#src/models/genshinParity/reference/ParityReferenceManifestImage";
 
+import { parityFolderPathSchema } from "#src/models/genshinParity/reference/ParityFolderPath";
 import { parityReferenceAttributionSchema } from "#src/models/genshinParity/reference/ParityReferenceAttribution";
 import { ParityReferenceKind } from "#src/models/genshinParity/reference/ParityReferenceKind";
 import { parityReferenceManifestImageSchema } from "#src/models/genshinParity/reference/ParityReferenceManifestImage";
@@ -28,13 +29,13 @@ export const parityReferenceManifestRowSchema: z.ZodType<ParityReferenceManifest
     attribution: parityReferenceAttributionSchema,
     capturedAt: z.iso.datetime(),
     clientBuild: z.string().min(1).optional(),
-    id: z.string().min(1),
+    id: parityFolderPathSchema,
     kind: z.enum(ParityReferenceKind),
     language: z
       .string()
       .regex(/^[a-z]{2,3}$/u)
       .optional(),
     plate: parityReferenceManifestImageSchema.optional(),
-    source: z.string().min(1).optional(),
+    source: parityFolderPathSchema.optional(),
     sourceFormat: sourceFormatSchema,
   });

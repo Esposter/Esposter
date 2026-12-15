@@ -15,7 +15,7 @@ describe("parityRecordManifestRowSchema", () => {
     });
 
     expect(result.error?.issues.map(({ message }) => message)).toStrictEqual([
-      "climbs out of the parity folder, so a record has no place to restore it to",
+      "climbs out of the parity folder, so it has no place inside it",
     ]);
   });
 });
