@@ -17,6 +17,7 @@ import { QUEUE_BRANCH } from "#src/services/shared/constants";
 export const watchQueueRun = async (): Promise<"fail" | "none" | "pass"> => {
   await runToolAsync("git", ["fetch", "-q", "origin", QUEUE_BRANCH]);
   const sha = (await runToolAsync("git", ["rev-parse", `origin/${QUEUE_BRANCH}`])).trim();
+  // The branch is read after the commit's run is waited for, so a run superseding it in that wait is seen
   let run = selectRunToWatch(await readCommitRun(sha), await readBranchRuns());
   let completedRun: CiCompletedRun | undefined;
   while (run) {
@@ -33,11 +34,14 @@ export const watchQueueRun = async (): Promise<"fail" | "none" | "pass"> => {
 
   const { conclusion, jobs } = completedRun;
   console.log(`CI run ${run.databaseId} for ${sha.slice(0, 10)}: ${conclusion}`);
-  const failedJobs = jobs.filter((job) => FAILED_JOB_CONCLUSIONS.includes(job.conclusion));
-  const failedLogs = await Promise.all(failedJobs.map(({ databaseId }) => readFailedJobLog(String(databaseId))));
-  for (const [index, { name }] of failedJobs.entries()) {
+  const failedJobLogs = await Promise.all(
+    jobs
+      .filter((job) => FAILED_JOB_CONCLUSIONS.includes(job.conclusion))
+      .map(async ({ databaseId, name }) => ({ log: await readFailedJobLog(String(databaseId)), name })),
+  );
+  for (const { log, name } of failedJobLogs) {
     console.log(`\n✖ ${name}`);
-    for (const line of getErrorLines(failedLogs[index] ?? "")) console.log(`  ${line}`);
+    for (const line of getErrorLines(log)) console.log(`  ${line}`);
   }
   return conclusion === "success" ? "pass" : "fail";
 };
