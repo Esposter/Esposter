@@ -55,7 +55,7 @@ const setup = async () => {
 const getTitles = (surface: Awaited<ReturnType<typeof setup>>) =>
   surface.contextMenu.contextMenu?.items.map(({ title }) => title);
 
-describe("useWhiteboardContextMenu", () => {
+describe(useWhiteboardContextMenu, () => {
   test("a menu from the keyboard keeps the selection and lists its commands", async () => {
     expect.hasAssertions();
 
@@ -65,7 +65,7 @@ describe("useWhiteboardContextMenu", () => {
     surface.onOpenContextMenu({ opener: document.createElement("div"), x: 0, y: 500 }, false);
 
     expect(surface.editor.selectedIds).toStrictEqual([WHITEBOARD_PROCESS_ID]);
-    expect(getTitles(surface)).toContain("Delete");
+    expect(getTitles(surface)).toStrictEqual(["Edit text", "Cut", "Copy", "Paste", "Duplicate", "Delete"]);
   });
 
   test("a menu from a pointer on empty canvas clears the selection and lists the canvas's commands", async () => {

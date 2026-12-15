@@ -357,7 +357,7 @@ describe(useWhiteboardKeyboard, () => {
 
   // The same key selects every element off a field, and is left to the field while one has focus.
   // The element selection stays where it was while the text is being edited.
-  test("select all while editing text selects the text", async () => {
+  test("select all while editing text leaves the element selection alone", async () => {
     expect.hasAssertions();
 
     const editState = ref(createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS, WHITEBOARD_ARROW] }));
