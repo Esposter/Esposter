@@ -6,9 +6,13 @@ report shape are `SKILL.md`'s; this page is everything after the table.
 
 ## The stop rule
 
-**A round whose confirmed findings are all `minor` is converged.** Fix every one of them, then stop: the rule ends the reviewing, never the fixing. Minor supply is effectively unbounded on any mature file, so "the round reported something" is a loop with no exit.
+**A review is a loop that reviews its own fixes, and it ends at a round that confirms nothing.** Round one reads the change. Every confirmed finding, whatever its severity, is fixed in that round. Round two reads **only what round one's fixes changed** — `git diff <the commit round one read>..HEAD`, plus one hop out of each seam a fix touched — and fixes what it confirms in turn. The loop repeats, and the review is converged for this change when a round over the last fix delta confirms no finding in either lane. The report names how many rounds it took.
 
-Another round is justified by a confirmed `critical`/`major`, or by a fix round that touched lines an earlier fix wrote. Re-reading the same window at the same depth to resample the same ranking is not: go one hop further out instead, or narrow the window so the reading is deeper per file.
+Why it ends: each round's window is the previous round's fix delta, which is smaller than the window before it, and a defect class that comes back is handed to an enforcer instead of being found a third time (`sweeps` skill, "Shrinking beats re-running"; `invariants` skill's ladder), so the supply a round can find falls. A round that finds as much as the one before is not converging, and a further round is not the answer: look for the cause the findings share, fix that at the highest rung that catches every instance, and split a window that is too wide to read properly.
+
+**Never re-read the window a round already read.** Resampling the same range at the same depth is what made minor findings look unbounded, and it finds the same ranking again. A later round goes one hop further out from the fixes or narrows to the files they touched, so the reading is deeper per file and never wider.
+
+The loop runs per chunk of a change (`AGENTS.md`, "Finishing a change"), so a round reads a diff one context can read properly.
 
 ## Fix, verify, commit
 

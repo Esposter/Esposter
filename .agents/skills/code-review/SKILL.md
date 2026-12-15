@@ -14,6 +14,7 @@ Never use the built-in `/review` command, the built-in `/simplify`, or a plugin 
 - **A removed export reported as owing a changelog line or a breaking-change marker.** Every package is experimental (`openspec/specs/architecture/monorepo-tooling/design.md`, Stability), so the reviewer never reports one.
 - **A finder and verifier fan-out run by a workflow script — rejected.** The old direction was one thread: the main session reads everything, and no agent judges a claim it did not form. Overturned: a window too wide for one reader is read by `haiku` subagents, one per batch, each returning candidates from its batch with the reviewer prompt (`scripts/src/services/review/getReviewerPrompt.ts`) and batch caps (`scripts/src/services/review/constants.ts`) of CI's review pool; the main session still judges every candidate itself, under "The trigger rule" and "Refute first", before anything is reported. A cold agent re-deriving a diff is paid per batch, not per candidate, so the main context keeps the findings and not the file dumps.
 - **Measuring candidate counts, per-lens ceilings or token estimates.** Nothing publishes them, and a prose number with no way to fail is one that fails silently and forever (`references/fixing-findings.md`, "Restated a number the code could publish").
+- **An all-`minor` round as the stop — rejected.** Minor findings looked unbounded only because a round re-read the window it had already read. A round over the previous round's fix delta shrinks, so a review ends at an empty round and a `minor` is fixed and its fix reviewed like any other (`references/fixing-findings.md`, "The stop rule").
 - **A review run over a backlog of already-merged work.** Each run costs a large share of a session's tokens and reads code that has since moved. Review what lands now; a merged path that needs a look is read directly, not by a review run over it.
 
 ## The two lanes
@@ -39,7 +40,7 @@ The conventions a finding cites live in the domain skills; **read the window's f
 2. **Read.** The diff, plus every file it touches, plus one hop out of anything load-bearing (the caller, the callee, the primitive it wraps). Generated files, lockfiles and binaries are skipped — **say so**, because "no finding against the snapshot" must never read as "the snapshot is clean".
 3. **Find, per lane.** Quality candidates and correctness candidates, kept apart. For a wide window, one `haiku` subagent per batch returns candidates from its batch (the Settled entry above); the main session reads each candidate's cited code before it counts.
 4. **Refute, then report.** Every correctness candidate goes through "The trigger rule" and "Refute first" on this page. Quality candidates skip this — they are settled by the code they name.
-5. **Report** the table (`references/reporting.md`), then fix (`references/fixing-findings.md`), then check and commit.
+5. **Report** the table (`references/reporting.md`), then fix (`references/fixing-findings.md`), then check and commit. **Then loop: the next round is step 1 over the fixes just committed**, and the review is done at a round that confirms nothing (`references/fixing-findings.md`, "The stop rule").
 
 ### The trigger rule
 
@@ -67,7 +68,7 @@ This is the whole of verification, and skipping it fails one way: the finding is
 
 ## After the table — `references/fixing-findings.md`
 
-**Deciding whether another round is owed, and applying the fixes**, is `references/fixing-findings.md`: the stop rule that makes an all-`minor` round converged, the verify-fix-check-commit sequence, the order of work (root cause → converge the call sites → docs and skills → then one check pass), and the regression checklist that is the block to paste into a delegated fix round.
+**Deciding whether another round is owed, and applying the fixes**, is `references/fixing-findings.md`: the stop rule (a review loops over its own fix delta until a round confirms nothing), the verify-fix-check-commit sequence, the order of work (root cause → converge the call sites → docs and skills → then one check pass), and the regression checklist that is the block to paste into a delegated fix round.
 
 ## The skill improves itself
 
