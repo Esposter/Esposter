@@ -21,6 +21,13 @@ A part of ours measured against the source's own part drawn beside it (its outli
 3. **No term of a later pass is worked while an earlier pass's gate is red**, however large its ceiling, and within the largest term the gap nearest the root goes first (`references/toolbox-audit.md`), since a later solve absorbs an earlier one's error and a ceiling measured over a wrong root is wrong too.
 4. **Re-price after each change.** A dominant term moving (the light, the haze) re-prices every term under it, which is why the small ones wait: a detail tuned under the old light is tuned again under the new one.
 
+## When to stop
+
+- Compare the current output with a control and the best correction the proposed method could make. Check the improvement on held-out cases and on what the user actually sees or hears. Report what the bound assumes and what it leaves unmeasured.
+- Stop that approach if the gain disappears outside the fit, falls within repeat variation, loses another required measure or would leave nearly all the error for a more important cause. Keep the original gates. Missing evidence leaves the question open.
+- Price external tools by the recurring cost of versions, weights, fixtures, runtime and upkeep. Try an offline check before adding a dependency. Distinguish a decision based on documented capabilities from a measured comparison.
+- Record results and the next discriminating test in the owning design. Defer a promising option with a concrete trigger if its inputs or maintenance cost prevent a useful test. Reject an approach that cannot answer the question and give the evidence. Limit the conclusion to the methods and cases examined.
+
 ## Why
 
 A small term polished first is paid twice: it moves the score by almost nothing while the dominant terms stand, and it is priced again the moment one of them changes.

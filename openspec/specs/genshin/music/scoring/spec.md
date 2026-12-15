@@ -60,12 +60,13 @@ A mix that loses pitch agreement SHALL count as a regression, whatever it gains 
 
 ### Requirement: No equaliser ships
 
-No fixed gain per octave band SHALL ship, since a band gain fitted to half a segment's frames and scored on the other half leaves about as much distance as none.
+The player SHALL omit fixed per-band equalisation. The held-out comparison checks whether any training gain transfers to the rest of each segment.
 
 #### Scenario: Equaliser fitted to half the frames
 
 - **WHEN** a band gain is fitted to half a segment's frames and scored on the other half
-- **THEN** it leaves about as much distance as no gain, so none ships
+- **THEN** compare the two directions of the split against the unchanged render for each segment
+- **AND** keep the original balance if the correction regresses either one
 
 ### Requirement: Attack shares count jumps between frames
 

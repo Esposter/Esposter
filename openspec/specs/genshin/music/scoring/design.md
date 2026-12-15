@@ -33,6 +33,21 @@ The login comparison uses `login/music` at digest prefix `060df2b9` against the 
 
 The original player at `8cfe01fa52` and the revised player used the same notes and scorer. The largest gain is in the 63 Hz band. The first segment's 8 kHz bias moved from −0.1 to +1.2 dB even as its mean absolute error fell. These are in-sample measurements. They establish neither a listening preference nor improvements on other tracks.
 
+## Limits of equalisation and loudness correction
+
+The login renders at `a105c1340f` used `renderMusicSegments` with the normal layers and the same spectrogram, audible reference frames and floored octave levels as `scoreMusicSegment`. The two segments had 1,767 and 1,662 audible frames respectively. The table gives mean absolute band errors in dB. Smaller is better.
+
+| Segment      | Current | Fixed EQ fitted and scored on all frames | Fixed EQ held out over time | Extra 0.5 s gain fitted on all bands | Extra 0.5 s gain held out across bands | Best possible common gain per frame |
+| ------------ | ------: | ---------------------------------------: | --------------------------: | -----------------------------------: | -------------------------------------: | ----------------------------------: |
+| `435559168`  |   5.046 |                                    4.909 |                       5.323 |                                4.447 |                                  4.953 |                               4.190 |
+| `1041996604` |   5.279 |                                    4.996 |                       5.141 |                                4.685 |                                  5.177 |                               4.392 |
+
+- `fitHeldOutEqualiser` fits each band on the first half of the audible frames and evaluates it on the second, then swaps the halves. A fixed equaliser worsens the first piece by 0.277 dB and helps the second by 0.138 dB.
+- `fitMusicExpression` adds one gain per window to the already shaped render. Use `getFrameSeconds` for the frame centres. Fit alternating bands and evaluate the complementary ones in both directions. Halving the window from 8 s through 0.0625 s gives the smallest held-out errors at 0.5 s for both pieces. At 0.0625 s those errors rise to 5.132 and 5.395 dB despite better training scores. The 0.5 s choice uses these same comparisons, so even its roughly 2% gain needs independent confirmation.
+- For the last column, give `fitBroadbandGain` all eight levels with their own floors one frame at a time and average its minimum distances. Even knowing every target frame leaves about 83% of the original error. This bound applies only to adding one dB offset across each frame's bands. It says nothing about the limit for changes to notes, timing or synthesis.
+
+These are estimates on band levels before interpolation or playback. Keep the existing expression and player. Revisit finer dynamics if an independent set of phrases shows a consistent benefit on the actual render, with pitch preserved and no audible pumping. Prioritize the input mismatch in the noise estimate below.
+
 ## Rules the score holds
 
 - **The instant attack needed a new balance.** At `5856caca3b` the second segment scored 0.877033 and 5.305 dB. Once immediate attacks reached their peak consistently, leaving both layers at full level gave 0.862290 and 5.270 dB. With pitch-spread noise under the recordings, reducing the immediate oscillator layer by 10 dB gave 0.876744 and 5.250 dB. An 11 dB reduction gave 0.877239 and 5.279 dB and preserved pitch agreement. The first segment keeps its original voicing. Spreading noise on purely synthetic notes raised its error to 5.223 dB. Tapering the upper harmonics reduced error to 5.031 dB but dropped pitch to 0.892546.
@@ -68,5 +83,4 @@ The parity commands read three further measures from the same frames.
 ## Open
 
 - [ ] **The game's noise reading reproduces what ships** — unresolved: the reference estimate disagrees with the stored values (under "The noise read back" above, 0.0170 stored against 0.0717 at 63 Hz, and 0.0240 against 0.0000 at 125 Hz); `pnpm -C scripts genshin:parity noise` must print each band's reading of the game beside what ships, the two agreeing.
-- [ ] **A band gain fitted to half a segment's frames leaves about as much distance as none** — no source yet: no half-frame fit run is recorded; `fitBandGain` (`scripts/src/services/genshinParity/music/fitBandGain.ts`) fitted on half a segment's frames and scored on the rest would show it.
 - [ ] **Solved in the score's own bands, the solve's distance came within a few tenths of a decibel of what `listen` measured** — no source yet: no solve-against-`listen` comparison is recorded; `pnpm -C scripts genshin:parity listen` printing the same render's distance beside the solve's would show it.

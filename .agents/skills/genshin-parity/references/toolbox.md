@@ -190,6 +190,7 @@ What each pass's tools stand on, and the runner that checks them in order.
 | Whether a recorded instrument keeps a voice's pitch  | `genshin:parity solos`: each instrument alone against the notes' own pitch classes, beside pure tones, with its best lag  |
 | What a band of the game's music holds                | `genshin:parity bands`: share, flatness, attack weight, on partials                                                       |
 | Whether our noise plays what it ships                | `genshin:parity noise`: the solve read back from our render and the game's                                                |
+| Whether a balance correction transfers               | `fitHeldOutEqualiser` across time and `fitMusicExpression` across bands on the rendered segments                          |
 | How close our music sounds                           | `genshin:parity listen`: pitch agreement, each band's gap and its sign                                                    |
 | Each segment's swells and fades                      | `genshin:parity expression`: one gain a window over every band, refitted against our render and written                   |
 | Whether ours rings longer than the game's            | `genshin:parity decay`: each band's signed gap by the time since the last note began                                      |

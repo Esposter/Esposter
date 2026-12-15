@@ -8,7 +8,7 @@ A note's velocity is fixed when it starts, and a swell moves under notes already
 
 ## How it is fitted
 
-- **The fit is after the instruments, against our render of them.** `genshin:parity expression` renders each segment as it ships, then fits each window's one gain over every band to the game's (`fitMusicExpression`) `scripts/src/services/genshinParity/commands/expressionCommand.ts`. The gains are solved exactly in the score's own measure `scripts/src/services/genshinParity/music/fitMusicExpression.ts`. A second run moves them little.
+- **The fit is after the instruments, against our render of them.** `genshin:parity expression` renders each segment as it ships, then fits each window's one gain over every band to the game's (`fitMusicExpression`) `scripts/src/services/genshinParity/commands/expressionCommand.ts`. The gains are solved exactly in the score's own measure `scripts/src/services/genshinParity/music/fitMusicExpression.ts`. A second run moves them little. The [held-out measurements](../scoring/design.md#limits-of-equalisation-and-loudness-correction) cover extra gains on the already shaped render.
 - **It is the largest gain of any step on the score.** It takes more distance off than any single voice or instrument step does, with pitch agreement unchanged.
 - **The gains are the music's loudness, not any band's balance.** Gains fitted to half the bands and scored on the others leave nearly the same distance, so the swell is a loudness shape over time, not a fixed equaliser.
 

@@ -11,7 +11,7 @@ Write one row per unknown before building, on the domain's toolbox page, under t
 - **The query that answers it**: a reader for exact data, a scanner for fieldless bytes, a solve or a fit for what is on screen.
 - **Its pass's measure and gate**: what reads this unknown at the reference's camera, and the noise it is gated at.
 - **What makes it separable**: the mask, the held values or the invariant under which only this unknown moves the number.
-- **The tool, or the gap.** A row with no tool is the next thing built.
+- **The tool, or the gap.** For a gap, name the input that would separate the unknown and apply the stopping rule in `references/gain-first.md`.
 
 An unknown split across kinds (a light whose colour is in a script's bytes but whose strength shows only on screen) is two rows.
 
@@ -20,7 +20,7 @@ An unknown split across kinds (a light whose colour is in a script's bytes but w
 1. **Read what exists.** Every command of the domain's tooling, each by its own `--help`, and the domain's toolbox page; never a memory of what the tools did last time.
 2. **Fill the table from the stalled problem.** A stalled round names its unknown by what kept moving: a pose that kept shifting while the arrangement never was checked is two unknowns tangled, and each gets its row.
 3. **Mark every gap.** A row whose answer is a search, a hand measurement repeated across sessions, the user's eye, or a guess, is a gap.
-4. **Build the gap nearest the root first.** Unknowns form a chain, the passes' order (`references/passes.md`), and a later unknown's solve absorbs an earlier one's error, so the earliest gap is closed before any later row is trusted.
+4. **For a gap worth pursuing, build and test the query nearest the root first.** Unknowns form a chain, the passes' order (`references/passes.md`), and a later unknown's solve absorbs an earlier one's error, so the earliest gap is closed before any later row is trusted.
 5. **Write the tool back into the table** in the commit that ships it, and delete what it supersedes.
 
 ## Where a tool lives

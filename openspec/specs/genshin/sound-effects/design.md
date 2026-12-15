@@ -32,7 +32,7 @@ flowchart TD
 
 ### Formation evidence
 
-The comparison uses `captures/yt-rBnfA4pXw6U-audio.webm`, a mixed recording of the English login. A mono Web Audio render at 48 kHz starts at 11.0 seconds with a full lead. The matcher subtracts the preceding quarter-second's mean power per octave from the recording, flooring at zero. The cosine compares band amplitudes from 31.5 Hz up on the fixed timeline. The residual uses `computeSoundSetResidual` with one gain across bands. Higher cosine and lower residual are better. Music remains in the reference. Neither value measures the isolated effect.
+The comparison uses `captures/yt-rBnfA4pXw6U-audio.webm`, a mixed recording of the English login. A mono Web Audio render at 48 kHz starts at 11.0 seconds with a full lead. The matcher subtracts the preceding quarter-second's mean power per octave from the recording, flooring at zero. The cosine compares band amplitudes from 31.5 Hz up on the fixed timeline. The residual uses `computeSoundSetResidual` with one gain across bands. Higher cosine and lower residual are better. Music remains in the reference. Neither value measures the isolated effect. The [decision on Demucs](../../../rejected/genshin/demucs-door-reference/design.md) explains why a separated remainder cannot settle this comparison.
 
 | Render                   | Cosine to 13.6 s | Residual to 13.6 s | Cosine to 13.9 s | Residual to 13.9 s |
 | ------------------------ | ---------------- | ------------------ | ---------------- | ------------------ |
