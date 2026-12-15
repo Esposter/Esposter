@@ -18,6 +18,14 @@ The scan lives in `scripts/src/services/sweeps/folderLayering/`, because a folde
 
 `mixed` and `misfiled` are decided by a file's own syntax, so the workspace suite `scripts/src/workspace/packages/folderLayering.test.ts` fails on every such folder the scan prints. It is the known backlog this ledger drains. `flat` is a candidate list and no suite holds it: whether a folder's files split by the one feature that consumes them is the sole-consumer judgement of the pass, and a folder of one feature's files is not nested further. Its cases are `getFolderLayeringFindings.test.ts`, which is what keeps "prove the scan can fail" proved.
 
+## Deciding a `flat` candidate
+
+A flat folder splits only where files have one consumer: a subfolder holds the files that a single other folder consumes
+alone, and it is made only for more than four of them, so it is more than a rename. The candidate is closed with no move
+where the folder is one feature whose files most of its siblings share, where its files are the package's public exports
+(no importer inside the package), or where each file is a command or handler the parent registers. A move renames paths,
+which opens each moved file as a new cell, so a split is made for a cluster, never for a file or two.
+
 ## Exclusions
 
 - A folder named `shared` is never flat: the skill keeps the shared bucket whole however large it grows.
