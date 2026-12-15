@@ -11,6 +11,7 @@ import { GcsimHitboxShape } from "#src/models/genshinAssets/kits/gcsim/GcsimHitb
 import { GcsimTalentType } from "#src/models/genshinAssets/kits/gcsim/GcsimTalentType";
 import { KitSource } from "#src/models/genshinAssets/kits/KitSource";
 import { KitProvisionalCause } from "#src/models/shared/KitProvisionalCause";
+import { GCSIM_CHARACTERS_PATH } from "#src/services/genshinAssets/kits/constants";
 import {
   GCSIM_NOELLE_FIXTURE_DIRECTORY,
   GCSIM_ROSARIA_FIXTURE_DIRECTORY,
@@ -72,6 +73,19 @@ describe(getGcsimKitCandidates, () => {
     weaponType: WeaponType.Sword,
   };
 
+  const ZERO_TALENT_GROUP_TABLES: KitTables = {
+    characterId: 0,
+    labelMap: new Map(),
+    name: "a",
+    talentGroupIdMap: {
+      [CombatTalent.ElementalBurst]: 0,
+      [CombatTalent.ElementalSkill]: 0,
+      [CombatTalent.NormalAttack]: 0,
+    },
+    talentMultiplierMap: {},
+    weaponType: WeaponType.Sword,
+  };
+
   test("reads a press's and a hold's hitmarks listed one for each burst state as no hits, the hold still read", () => {
     expect.hasAssertions();
 
@@ -95,18 +109,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Claymore,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Claymore };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(
@@ -138,18 +141,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Claymore,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Claymore };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(
@@ -187,18 +179,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Claymore,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Claymore };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(
@@ -236,25 +217,14 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Sword,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Sword };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(candidateMap.get("burst.hits.length")).toStrictEqual([
-      { provenance: { file: "internal/characters/jean/burst.go", line: 7, source: KitSource.Gcsim }, value: 1 },
+      { provenance: { file: `${GCSIM_CHARACTERS_PATH}/jean/burst.go`, line: 7, source: KitSource.Gcsim }, value: 1 },
     ]);
     expect(candidateMap.get("burst.hits.0.hitmarkFrames")).toStrictEqual([
-      { provenance: { file: "internal/characters/jean/burst.go", line: 9, source: KitSource.Gcsim }, value: 55 },
+      { provenance: { file: `${GCSIM_CHARACTERS_PATH}/jean/burst.go`, line: 9, source: KitSource.Gcsim }, value: 55 },
     ]);
   });
 
@@ -305,18 +275,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Sword,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Sword };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(candidateMap.get("burst.hits.0.area")?.map(({ value }) => value)).toStrictEqual([
@@ -388,18 +347,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Sword,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Sword };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(candidateMap.get("burst.hits.0.area")).toBeUndefined();
@@ -507,18 +455,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Catalyst,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Catalyst };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(candidateMap.get("skill.animationFrames")?.map(({ value }) => value)).toStrictEqual([50]);
@@ -545,18 +482,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Claymore,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Claymore };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(candidateMap.get("skill.animationFrames")?.map(({ value }) => value)).toStrictEqual([40]);
@@ -581,18 +507,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Catalyst,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Catalyst };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(candidateMap.get("burst.hits.length")?.map(({ value }) => value)).toStrictEqual([0]);
@@ -677,18 +592,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Catalyst,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Catalyst };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim, new Set(["frames.burstStart"]));
 
     expect(
@@ -725,18 +629,7 @@ describe(getGcsimKitCandidates, () => {
       ]),
       folder: "bennett",
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Claymore,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Claymore };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, fallback);
 
     expect([
@@ -800,18 +693,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Claymore,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Claymore };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(candidateMap.get("skillHolds.0.action.hits.0.area")).toBeUndefined();
@@ -1196,18 +1078,7 @@ describe(getGcsimKitCandidates, () => {
       talentParameterMap: new Map(),
       travelMap: new Map(),
     };
-    const tables: KitTables = {
-      characterId: 0,
-      labelMap: new Map(),
-      name: "a",
-      talentGroupIdMap: {
-        [CombatTalent.ElementalBurst]: 0,
-        [CombatTalent.ElementalSkill]: 0,
-        [CombatTalent.NormalAttack]: 0,
-      },
-      talentMultiplierMap: {},
-      weaponType: WeaponType.Polearm,
-    };
+    const tables: KitTables = { ...ZERO_TALENT_GROUP_TABLES, weaponType: WeaponType.Polearm };
     const candidateMap = getGcsimKitCandidates(gcsim, tables, gcsim);
 
     expect(

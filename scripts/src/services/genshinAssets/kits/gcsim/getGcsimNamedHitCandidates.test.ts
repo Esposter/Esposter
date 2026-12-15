@@ -8,7 +8,9 @@ import { GcsimHitboxShape } from "#src/models/genshinAssets/kits/gcsim/GcsimHitb
 import { GcsimTalentType } from "#src/models/genshinAssets/kits/gcsim/GcsimTalentType";
 import { KitSource } from "#src/models/genshinAssets/kits/KitSource";
 import { KitProvisionalCause } from "#src/models/shared/KitProvisionalCause";
+import { GCSIM_CHARACTERS_PATH } from "#src/services/genshinAssets/kits/constants";
 import { getGcsimNamedHitCandidates } from "#src/services/genshinAssets/kits/gcsim/getGcsimNamedHitCandidates";
+import { readNamedHitKey } from "#src/services/genshinAssets/kits/readNamedHitKey";
 import { getNamedHitKitCandidates } from "#src/services/genshinAssets/kits/record/getNamedHitKitCandidates";
 import { CombatTalent, Element, SKILL_TARGETING_AREA, WeaponType } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
@@ -152,7 +154,7 @@ describe(getGcsimNamedHitCandidates, () => {
 
     expect(readLunarReaction("attacks.AttackTagDirectLunarCharged")).toStrictEqual([
       {
-        provenance: { file: "internal/characters/amber/burst.go", line: 9, source: KitSource.Gcsim },
+        provenance: { file: `${GCSIM_CHARACTERS_PATH}/amber/burst.go`, line: 9, source: KitSource.Gcsim },
         value: "LunarCharged",
       },
     ]);
@@ -185,7 +187,7 @@ describe(getGcsimNamedHitCandidates, () => {
 
     expect(joined.get("hits.kick.0.multiplier")).toStrictEqual([
       {
-        provenance: { file: "internal/characters/amber/amber.go", line: 7, source: KitSource.Gcsim },
+        provenance: { file: `${GCSIM_CHARACTERS_PATH}/amber/amber.go`, line: 7, source: KitSource.Gcsim },
         value: { index: 1, proudSkillGroupId: BURST_PROUD_SKILL_GROUP_ID },
       },
     ]);
@@ -425,7 +427,11 @@ describe(getGcsimNamedHitCandidates, () => {
     );
 
     expect(
-      [4, 7].map((index) => namedHitCandidateMap.get(`${SKILL_PROUD_SKILL_GROUP_ID}|${index}`)?.queuedCalls.length),
+      [4, 7].map(
+        (index) =>
+          namedHitCandidateMap.get(readNamedHitKey({ index, proudSkillGroupId: SKILL_PROUD_SKILL_GROUP_ID }))
+            ?.queuedCalls.length,
+      ),
     ).toStrictEqual([1, 1]);
     expect(
       ["hits.plume.0.element", "hits.wing.0.element"].map((path) => joined.get(path)?.map(({ value }) => value)),
@@ -464,7 +470,7 @@ describe(getGcsimNamedHitCandidates, () => {
     };
 
     expect([...getGcsimNamedHitCandidates(claimedGcsim, claimedTables).keys()]).toStrictEqual([
-      `${BURST_PROUD_SKILL_GROUP_ID}|0`,
+      readNamedHitKey({ index: 0, proudSkillGroupId: BURST_PROUD_SKILL_GROUP_ID }),
     ]);
   });
 
