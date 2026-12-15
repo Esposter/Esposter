@@ -1,16 +1,15 @@
 import { FRAME } from "#src/store/session/constants.test";
 import { useWorldFrameStore } from "#src/store/session/frame";
+import { setupPinia } from "#src/store/session/setupPinia.test";
 import { useWorldShortcutWheelStore } from "#src/store/session/shortcutWheel";
 import { createIdleInputState, InputAction } from "genshin-engine";
-import { createPinia, setActivePinia, storeToRefs } from "pinia";
-import { beforeEach, describe, expect, test } from "vitest";
+import { storeToRefs } from "pinia";
+import { describe, expect, test } from "vitest";
 
 describe(useWorldShortcutWheelStore, () => {
   const HELD_ACTIONS = new Set([InputAction.OpenShortcutWheel]);
 
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   test("opens while its key is held in the world, and shuts when the key is let go", () => {
     expect.hasAssertions();

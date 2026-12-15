@@ -2,13 +2,11 @@ import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { PartyDownClaimOrder } from "#src/models/world/PartyDownClaimOrder";
 import { useWorldPartyDownStore } from "#src/store/session/partyDown";
 import { useWorldScreenStore } from "#src/store/session/screen";
-import { createPinia, setActivePinia } from "pinia";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { setupPinia } from "#src/store/session/setupPinia.test";
+import { describe, expect, test, vi } from "vitest";
 
 describe(useWorldPartyDownStore, () => {
-  beforeEach(() => {
-    setActivePinia(createPinia());
-  });
+  setupPinia();
 
   test("a claim is asked ahead of a later one, whatever order they were registered in, and the first to handle the fall ends the asking", () => {
     expect.hasAssertions();
