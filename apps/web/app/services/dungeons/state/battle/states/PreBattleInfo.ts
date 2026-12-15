@@ -1,6 +1,5 @@
 import type { State } from "#src/models/dungeons/state/State";
 
-import { useEnemyActiveMonster } from "#src/composables/dungeons/scene/battle/monster/useEnemyActiveMonster";
 import { StateName } from "#src/models/dungeons/state/battle/StateName";
 import { battleStateMachine } from "#src/services/dungeons/scene/battle/battleStateMachine";
 import { animateMonsterAppear } from "#src/services/dungeons/scene/battle/monster/animateMonsterAppear";
