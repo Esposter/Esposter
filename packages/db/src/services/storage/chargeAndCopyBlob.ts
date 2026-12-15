@@ -21,7 +21,11 @@ export const chargeAndCopyBlob = async (
 ): Promise<void> => {
   await chargeStorageLedgerEntry(db, userId, bucketName, destinationBlobName, contentLength);
   await getResultAsync(() => copyBlob(bucket, sourceBlobName, destinationBlobName)).match(noop, async (error) => {
-    await releaseStorageLedgerEntries(db, bucketName, [destinationBlobName]);
+    // A failed release must not replace the copy's own failure, which is the one the caller is told about
+    await getResultAsync(() => releaseStorageLedgerEntries(db, bucketName, [destinationBlobName])).match(
+      noop,
+      console.error,
+    );
     throw error;
   });
 };
