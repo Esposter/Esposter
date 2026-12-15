@@ -1,27 +1,11 @@
 import type { SpectralNoiseProfile } from "#src/models/noise/SpectralNoiseProfile";
 
+import { countUnder } from "#src/noise/countUnder";
 import { getSpectralBin } from "#src/noise/getSpectralBin";
+import { readQuantile } from "#src/noise/readQuantile";
 import { transformFourierGrid } from "#src/noise/transformFourierGrid";
 import { takeOne } from "#src/services/shared/takeOne";
 
-// How many of a band's values, sorted, stand under the value given, by halving
-const countUnder = (sorted: Float32Array, value: number): number => {
-  let [low, high] = [0, sorted.length];
-  while (low < high) {
-    const middle = (low + high) >> 1;
-    if (takeOne(sorted, middle) < value) low = middle + 1;
-    else high = middle;
-  }
-  return low;
-};
-// A share of the values a band holds read off its quantiles, linearly between the two either side
-const readQuantile = (quantiles: readonly number[], share: number): number => {
-  const position = share * (quantiles.length - 1);
-  const lower = Math.floor(position);
-  const low = quantiles[lower] ?? 0;
-  const high = quantiles[lower + 1] ?? low;
-  return low + (high - low) * (position - lower);
-};
 // A texture synthesized from its statistics (`SpectralNoiseProfile`), a field a channel, row after row: at every
 // Frequency a complex Gaussian drawn from the random stream given, part of an earlier channel's where the channel
 // Follows one, scaled by its bin's amplitude and turned back by the inverse transform (`transformFourierGrid`), which

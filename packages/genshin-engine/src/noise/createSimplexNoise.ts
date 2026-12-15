@@ -1,21 +1,12 @@
+import { getCornerContribution } from "#src/noise/getCornerContribution";
 import { createSeededRandom } from "#src/random/createSeededRandom";
 import { takeOne } from "#src/services/shared/takeOne";
 
 // Skewing a point onto the grid of triangles simplex noise sums over, and back
 const SKEW = (Math.sqrt(3) - 1) / 2;
 const UNSKEW = (3 - Math.sqrt(3)) / 6;
-// Eight gradients around the circle, one picked for each corner of the grid by the shuffled table
-const GRADIENTS_X = [1, -1, 1, -1, 1, -1, 0, 0];
-const GRADIENTS_Y = [1, 1, -1, -1, 0, 0, 1, -1];
 // Scales the sum of the three corners' contributions to about -1 to 1
 const NOISE_SCALE = 70;
-// One corner's share: a falloff of its distance, times its gradient's dot product with the offset to it
-const getCornerContribution = (gradientIndex: number, offsetX: number, offsetY: number): number => {
-  const falloff = 0.5 - offsetX * offsetX - offsetY * offsetY;
-  if (falloff < 0) return 0;
-  const gradient = gradientIndex & 7;
-  return falloff ** 4 * (takeOne(GRADIENTS_X, gradient) * offsetX + takeOne(GRADIENTS_Y, gradient) * offsetY);
-};
 // Two-dimensional simplex noise, Stefan Gustavson's formulation, over a table shuffled from a seed: a smooth value from
 // About -1 to 1 at every point, the same at a point for the same seed. The table is doubled, so a corner's lookup
 // Never wraps
