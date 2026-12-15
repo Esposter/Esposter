@@ -9,7 +9,6 @@ export const getVisualDepth = <TVisual extends { id: string; visuals?: TVisual[]
 ): number => {
   const list = findVisualList(visuals, id);
   if (!list) throw new NotFoundError("Visual", id);
-  else if (!list.group) return 0;
-
-  return getVisualDepth(visuals, list.group.id) + 1;
+  else if (list.group) return getVisualDepth(visuals, list.group.id) + 1;
+  else return 0;
 };
