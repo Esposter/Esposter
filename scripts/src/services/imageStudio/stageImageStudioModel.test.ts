@@ -1,24 +1,17 @@
+import { setupTempDirectory } from "#src/services/imageStudio/setupTempDirectory.test";
 import { stageImageStudioModel } from "#src/services/imageStudio/stageImageStudioModel";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { createTempDirectory } from "@esposter/shared-node/cache";
-import { mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(stageImageStudioModel, () => {
-  let directory = "";
-
-  beforeEach(async () => {
-    directory = await createTempDirectory("stage-image-studio-model-");
-  });
-
-  afterEach(async () => {
-    await rm(directory, { force: true, recursive: true });
-  });
+  const getDirectory = setupTempDirectory("stage-image-studio-model-");
 
   test("the model folder holds the build and its notices, and nothing an earlier model left", async () => {
     expect.hasAssertions();
 
+    const directory = getDirectory();
     const [buildDirectory, noticesDirectory, modelDirectory] = ["build", "notices", "model"].map((name) =>
       join(directory, name),
     ) as [string, string, string];

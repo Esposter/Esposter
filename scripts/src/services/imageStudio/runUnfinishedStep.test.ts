@@ -1,24 +1,15 @@
 import { getStepMarker } from "#src/services/imageStudio/getStepMarker";
 import { runUnfinishedStep } from "#src/services/imageStudio/runUnfinishedStep";
+import { setupTempDirectory } from "#src/services/imageStudio/setupTempDirectory.test";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { createTempDirectory } from "@esposter/shared-node/cache";
 import { existsSync } from "node:fs";
-import { rm } from "node:fs/promises";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe(runUnfinishedStep, () => {
-  let directory = "";
-  const getOutput = () => join(directory, TEST_FILENAME);
+  const getDirectory = setupTempDirectory("run-unfinished-step-");
+  const getOutput = () => join(getDirectory(), TEST_FILENAME);
   const getMarker = () => getStepMarker(getOutput());
-
-  beforeEach(async () => {
-    directory = await createTempDirectory("run-unfinished-step-");
-  });
-
-  afterEach(async () => {
-    await rm(directory, { force: true, recursive: true });
-  });
 
   test("a step with no marker runs and is marked finished", async () => {
     expect.hasAssertions();
