@@ -12,7 +12,8 @@ export const getDuplicateNoteFindings = (label: string, text: string): string[] 
   for (const line of lines.slice(headerIndex + 2)) {
     const note = NOTE_ROW_REGEX.exec(line)?.groups?.note?.trim();
     if (note === undefined) break;
-    noteCounts.set(note, (noteCounts.get(note) ?? 0) + 1);
+    // A row with no note shares nothing, and the stale-row check owns it
+    if (note) noteCounts.set(note, (noteCounts.get(note) ?? 0) + 1);
   }
   return [...noteCounts]
     .filter(([, count]) => count > 1)

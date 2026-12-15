@@ -7,7 +7,7 @@ describe(getDuplicateNoteFindings, () => {
     expect(
       getDuplicateNoteFindings(
         "q.md",
-        "| Unit | Notes |\n| --- | --- |\n| `a` | note |\n| `b` | note |\n| `c` | other |\n",
+        "| Unit | Notes |\n| --- | --- |\n| `a` | note |\n| `b` | note |\n| `c` | other |\n| `d` |  |\n| `e` |  |\n",
       ),
     ).toStrictEqual(['duplicate note in q.md: 2 rows carry "note", so one row names all their paths']);
   });
