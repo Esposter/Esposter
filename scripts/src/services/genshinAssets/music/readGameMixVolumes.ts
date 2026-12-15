@@ -1,7 +1,6 @@
 import type { SoundBankObject } from "#src/models/genshinAssets/music/SoundBankObject";
 import type { WwiseNode } from "#src/models/genshinAssets/music/WwiseNode";
 
-import { MixSoundBankObjectTypes } from "#src/models/genshinAssets/music/MixSoundBankObjectTypes";
 import { SoundBankObjectType } from "#src/models/genshinAssets/music/SoundBankObjectType";
 import { computeWwiseVolume } from "#src/services/genshinAssets/music/computeWwiseVolume";
 import { parseSoundBankObjects } from "#src/services/genshinAssets/music/parseSoundBankObjects";
@@ -10,6 +9,7 @@ import { parseWwiseNode } from "#src/services/genshinAssets/music/parseWwiseNode
 import { readGameSoundBanks } from "#src/services/genshinAssets/music/readGameSoundBanks";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
+const MIX_OBJECT_TYPES: ReadonlySet<SoundBankObjectType> = new Set(Object.values(SoundBankObjectType));
 const PLAYING_OBJECT_TYPES: ReadonlySet<SoundBankObjectType> = new Set([
   SoundBankObjectType.MusicTrack,
   SoundBankObjectType.Sound,
@@ -27,7 +27,7 @@ export const readGameMixVolumes = async (
   let parameterDefaults: Map<number, number> | undefined;
   for await (const bank of readGameSoundBanks()) {
     parameterDefaults ??= parseSoundBankParameterDefaults(bank);
-    for (const object of parseSoundBankObjects(bank, MixSoundBankObjectTypes)) {
+    for (const object of parseSoundBankObjects(bank, MIX_OBJECT_TYPES)) {
       if (objectMap.has(object.id)) continue;
       if (PLAYING_OBJECT_TYPES.has(object.type)) {
         const node = parseWwiseNode(object);
