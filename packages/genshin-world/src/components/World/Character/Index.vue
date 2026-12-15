@@ -296,7 +296,7 @@ useSceneFrame(({ delta }) => {
   clipPlayer?.update(phase, kitState, kitState.action ? kitContext.activeCombatant.kit : undefined, poseDelta);
   poser?.update({
     delta: poseDelta,
-    isRotationControlled: clipPlayer?.isRotationControlled,
+    checkIsRotationControlled: clipPlayer?.checkIsRotationControlled,
     locomotion: stepLocomotionCache?.stepLocomotion ?? locomotion,
     phase,
   });

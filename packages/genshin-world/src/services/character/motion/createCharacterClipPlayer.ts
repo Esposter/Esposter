@@ -57,7 +57,7 @@ export const createCharacterClipPlayer = (mesh: SkinnedMesh) => {
       mixer.stopAllAction();
       mixer.uncacheRoot(mesh);
     },
-    isRotationControlled: (bone: Bone) => controls(current, bone) || controls(outgoing, bone),
+    checkIsRotationControlled: (bone: Bone) => controls(current, bone) || controls(outgoing, bone),
     update: (phase: LocomotionPhase, state: KitState, kit: Kit | undefined, delta: number): boolean => {
       if (state.action !== previousAction || kit !== previousKit) {
         previousAction = state.action;

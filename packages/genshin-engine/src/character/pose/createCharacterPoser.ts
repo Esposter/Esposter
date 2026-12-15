@@ -16,7 +16,7 @@ export interface CharacterPoser {
 }
 interface CharacterPoseUpdate {
   delta: number;
-  isRotationControlled?: ((bone: Bone) => boolean) | undefined;
+  checkIsRotationControlled?: ((bone: Bone) => boolean) | undefined;
   locomotion: Locomotion;
   phase: LocomotionPhase;
 }
@@ -104,7 +104,7 @@ export const createCharacterPoser = (
   let previousState: LocomotionState | undefined;
   let stridePhase = 0;
   return {
-    update: ({ delta, isRotationControlled, locomotion, phase: { state, stateSeconds } }) => {
+    update: ({ delta, checkIsRotationControlled, locomotion, phase: { state, stateSeconds } }) => {
       if (state !== previousState) {
         for (const { bone, name } of posedBones) fromRotations[name].copy(bone.quaternion);
         previousState = state;
@@ -116,7 +116,7 @@ export const createCharacterPoser = (
       computeCharacterPose({ elapsed, state, stridePhase }, rotations);
       const weight = getCrossfadeWeight(stateSeconds);
       for (const { bone, name, rest, restParentInverse, target } of posedBones) {
-        if (isRotationControlled?.(bone)) continue;
+        if (checkIsRotationControlled?.(bone)) continue;
         target.copy(restParentInverse).multiply(rotations[name]).multiply(rest);
         bone.quaternion.copy(fromRotations[name]).slerp(target, weight);
       }

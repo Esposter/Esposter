@@ -81,7 +81,7 @@ describe(createCharacterPoser, () => {
     const mesh = createChain(new Quaternion(), new Quaternion(), [MmdBoneName.LeftArm, MmdBoneName.RightArm]);
     const poser = createCharacterPoser(mesh);
     const [left, right] = mesh.skeleton.bones;
-    poser.update({ ...update, isRotationControlled: (bone) => bone === left });
+    poser.update({ ...update, checkIsRotationControlled: (bone) => bone === left });
 
     expect(left?.quaternion.z).toBe(0);
     expect(right?.quaternion.z).not.toBe(0);

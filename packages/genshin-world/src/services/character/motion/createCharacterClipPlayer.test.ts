@@ -89,11 +89,11 @@ describe(createCharacterClipPlayer, () => {
     const walk = { state: LocomotionState.Walk, stateSeconds: 0 };
     player.update(walk, state, undefined, POSE_CROSSFADE_SECONDS / 2);
 
-    expect(mesh.skeleton.bones.map(player.isRotationControlled)).toStrictEqual([true, true]);
+    expect(mesh.skeleton.bones.map(player.checkIsRotationControlled)).toStrictEqual([true, true]);
 
     player.update(walk, state, undefined, POSE_CROSSFADE_SECONDS / 2);
 
-    expect(mesh.skeleton.bones.map(player.isRotationControlled)).toStrictEqual([true, false]);
+    expect(mesh.skeleton.bones.map(player.checkIsRotationControlled)).toStrictEqual([true, false]);
 
     player.dispose();
   });
