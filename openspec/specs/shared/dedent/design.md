@@ -25,8 +25,7 @@ flowchart TD
 
 ## Fixed behaviour
 
-The tag takes no options. A template cooks its escapes; a string call keeps them as typed. Both strip the common
-indentation and trim the result. An interpolated multi-line value is inserted as typed, not re-indented.
+The tag takes no options. What it answers for each call is `spec.md`'s requirements.
 
 ## Upstream
 
