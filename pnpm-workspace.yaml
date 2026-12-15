@@ -145,7 +145,7 @@ catalog:
   link-preview-js: ^6.0.1
   linkifyjs: ^4.4.0
   lowlight: ^3.3.0
-  marked: ^18.4.1
+  marked: ^18.4.2
   mime-db: ^1.54.0
   miniflare: 5.20261208.1
   minisearch: ^7.2.0
