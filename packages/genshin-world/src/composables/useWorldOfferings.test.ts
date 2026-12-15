@@ -30,15 +30,15 @@ const levels = await readFrostbearingTreeLevels(GAME_DATA_LOCAL_BASE_URL);
 
 describe(useWorldOfferings, () => {
   const frostbearingTreePlace: FrostbearingTreePlace = { id: "id", position: { x: 1, z: 2 } };
+  const offeringLevel = levels.find(({ items }) => items.length > 0);
+  assert.exists(offeringLevel);
+  const offeringItem = offeringLevel.items[0];
+  assert.exists(offeringItem);
+  const definition = getItemDefinition(offeringItem.itemId, englishNameText, materialDataMap);
 
   test("offers the bag as it stands once the tree's levels arrive, gains the levels' Adventure EXP and drops what the bag has no room for at the tree", async () => {
     expect.hasAssertions();
 
-    const offeringLevel = levels.find(({ items }) => items.length > 0);
-    assert.exists(offeringLevel);
-    const offeringItem = offeringLevel.items[0];
-    assert.exists(offeringItem);
-    const definition = getItemDefinition(offeringItem.itemId, englishNameText, materialDataMap);
     const worldSessionStore = startTestWorldSession(
       { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, materialDataMap, nameText: englishNameText },
       { inventory: { items: [], nextId: 0, quickSwapItemIds: [] }, wallet: EMPTY_WALLET },
@@ -112,11 +112,6 @@ describe(useWorldOfferings, () => {
   test("an offer whose levels arrive after its session has stopped offers nothing into the next session's bag", async () => {
     expect.hasAssertions();
 
-    const offeringLevel = levels.find(({ items }) => items.length > 0);
-    assert.exists(offeringLevel);
-    const offeringItem = offeringLevel.items[0];
-    assert.exists(offeringItem);
-    const definition = getItemDefinition(offeringItem.itemId, englishNameText, materialDataMap);
     const worldSessionStore = startTestWorldSession({
       gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
       materialDataMap,

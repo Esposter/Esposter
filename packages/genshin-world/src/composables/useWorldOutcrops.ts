@@ -99,6 +99,8 @@ export const useWorldOutcrops = ({
         [...placesMap.value].flatMap(([regionId, places]) => places.map(({ id }): [number, string] => [id, regionId])),
       ),
   );
+  // Every loaded region's places by their id, so a touch finds the place of each waiting outcrop without a scan
+  const placeOfId = computed(() => new Map(placements.value.map((place) => [place.id, place] as const)));
   // Each loaded region's kinds, read by the key its publish wrote once the region is entered, never at the world's
   // First screen. A region no city is named for, or no publish wrote, opens no kind
   const kindRulesMap = shallowRef<ReadonlyMap<string, OutcropKindRule[]>>(new Map());
@@ -181,7 +183,7 @@ export const useWorldOutcrops = ({
   const touchOutcropsNear = (x: number, z: number, random: () => number) => {
     for (const { placeId, stage } of outcrops.value) {
       if (stage !== OutcropStage.Waiting) continue;
-      const place = placements.value.find(({ id }) => id === placeId);
+      const place = placeOfId.value.get(placeId);
       const regionId = regionIdOfPlace.value.get(placeId);
       if (
         !place ||
