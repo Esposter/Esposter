@@ -19,9 +19,9 @@ vi.mock(import("#src/services/shared/getDb"), () => ({
 
 describe(writeSearchHistoryEntry, () => {
   const { getMockDatabase } = setupMockDb();
-  const message = "a";
+  const message = " ";
   const name = "name";
-  const otherMessage = "b";
+  const otherMessage = "";
 
   beforeAll(() => {
     mockDb = getMockDatabase().db;

@@ -6,6 +6,7 @@ import { writeOwnedRoomEntries } from "#src/services/user/writeOwnedRoomEntries"
 import { setupMockDb } from "@esposter/db-mock/vitest";
 import { clearMockBuckets, createUser, disposeMockBuckets, openMockBuckets } from "@esposter/db-mock/workers";
 import {
+  getRoomBlobPrefix,
   getRoomEmojiBlobName,
   roomEmojisInMessage,
   roomsInMessage,
@@ -60,7 +61,7 @@ describe(writeOwnedRoomEntries, () => {
     const messageAssetsBucket = getBucket(StorageBucket.MessageAssets);
     await messageAssetsBucket.put(getRoomEmojiBlobName(room.id, roomEmoji.id), attachmentBytes);
     const publicBucket = getBucket(StorageBucket.PublicUserAssets);
-    await publicBucket.put(`rooms/${room.id}/ProfileImage`, attachmentBytes);
+    await publicBucket.put(`${getRoomBlobPrefix(room.id)}ProfileImage`, attachmentBytes);
     const archive = createMockUserDataArchive();
 
     await writeOwnedRoomEntries(archive, userId);
