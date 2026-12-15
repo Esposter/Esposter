@@ -9,7 +9,7 @@ export const UNSETTLED_CONCLUSIONS: readonly string[] = ["cancelled", "skipped"]
 export const FAILED_JOB_CONCLUSIONS: readonly string[] = ["failure", "timed_out"];
 // The fields `gh run list --json` is asked for, matching `CiRun`
 export const CI_RUN_FIELDS = "conclusion,createdAt,databaseId,headSha,status,workflowName";
-// The runs read back from the branch to find the one that superseded the commit's own
+// The runs read back from the branch to find the one that superseded the commit's own run
 export const BRANCH_RUN_LIMIT = 10;
 // A push's run appears within seconds of the push. GitHub sends no event for it, so its creation is waited for in
 // Short steps, a bounded number of times
