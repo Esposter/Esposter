@@ -316,7 +316,7 @@ Check: <http://localhost:3000> answers.
 
 ```bash
 pnpm build
-pnpm -C apps/web preview
+pnpm start
 ```
 
 Deployment targets are in the [Nuxt deployment documentation](https://nuxt.com/docs/getting-started/deployment).
