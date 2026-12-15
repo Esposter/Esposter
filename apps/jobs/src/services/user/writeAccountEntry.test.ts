@@ -80,7 +80,7 @@ describe(writeAccountEntry, () => {
 
     expect(archive.addJsonEntry).toHaveBeenCalledExactlyOnceWith("account.json", expect.anything());
 
-    const [[, value]] = archive.addJsonEntry.mock.calls;
+    const [, value] = takeOne(archive.addJsonEntry.mock.calls);
     const account = value as AccountEntry;
 
     expect(account.user).toStrictEqual({
@@ -122,7 +122,7 @@ describe(writeAccountEntry, () => {
 
     expect(archive.addJsonEntry).toHaveBeenCalledExactlyOnceWith("account.json", expect.anything());
 
-    const [[, value]] = archive.addJsonEntry.mock.calls;
+    const [, value] = takeOne(archive.addJsonEntry.mock.calls);
 
     expect((value as AccountEntry).blocks).toStrictEqual([]);
   });

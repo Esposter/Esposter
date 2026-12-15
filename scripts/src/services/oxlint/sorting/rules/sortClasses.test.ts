@@ -16,7 +16,7 @@ describe("sortClasses", () => {
   private static zeta = 1;
   private static get eta() { return 1; }
   static {
-    OrderedClass.alpha = 3;
+    OrderedClass.alpha = OrderedClass.privateStatic();
   }
   label = "a";
   value = 1;
@@ -28,7 +28,7 @@ describe("sortClasses", () => {
   constructor() {}
   static staticMethod() {}
   protected static protectedStatic() {}
-  private static privateStatic() {}
+  private static privateStatic() { return OrderedClass.zeta + OrderedClass.eta; }
   method() {}
   read = () => [this.#secret, this.#hidden, this.#privateMethod()];
   protected protectedMethod() {}
@@ -43,7 +43,7 @@ describe("sortClasses", () => {
   protected protectedMethod() {}
   method() {}
   read = () => [this.#secret, this.#hidden, this.#privateMethod()];
-  private static privateStatic() {}
+  private static privateStatic() { return ReversedClass.zeta + ReversedClass.eta; }
   protected static protectedStatic() {}
   static staticMethod() {}
   constructor() {}
@@ -55,7 +55,7 @@ describe("sortClasses", () => {
   value = 1;
   label = "a";
   static {
-    ReversedClass.alpha = 3;
+    ReversedClass.alpha = ReversedClass.privateStatic();
   }
   private static get eta() { return 1; }
   private static zeta = 1;

@@ -17,4 +17,4 @@ export const HASH_BYTE_COUNT = 32;
 export const DELTA_HEADER_BYTE_COUNT: number = OBJECT_HEADER_BYTE_COUNT + HASH_BYTE_COUNT;
 // The share of a version's standalone size a delta may reach and still be kept. Past it the version has drifted far
 // From its anchor, and a keyframe of its own is the cheaper base for everything written after it
-export const PROMOTION_RATIO = 1 / 3;
+export const PROMOTION_RATIO: number = 1 / 3;
