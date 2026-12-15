@@ -39,6 +39,8 @@ const createSurveyDocument = (type: SurveyNodeType = SurveyNodeType.RadioGroup, 
   });
 
 describe("resourceSurveyCreatorProperties", () => {
+  const firstQuestionPointer = "/content/0/props/children/0";
+
   test("a form edit writes the props it changed", async () => {
     expect.hasAssertions();
 
@@ -47,7 +49,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyDocument());
     const { select } = useSurveyCreatorCommands();
-    select("/content/0/props/children/0");
+    select(firstQuestionPointer);
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     const question = takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0);
     const renamedProps = { ...question.props, name: "renamed" };
@@ -65,7 +67,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyDocument());
     const { select } = useSurveyCreatorCommands();
-    select("/content/0/props/children/0");
+    select(firstQuestionPointer);
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     const question = takeOne(takeOne(surveyDocument.value.content, 0).props.children, 0);
     const initialProps = { ...question.props };
@@ -82,7 +84,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyDocument(SurveyNodeType.Rating, { rateMin: 1 }));
     const { select } = useSurveyCreatorCommands();
-    select("/content/0/props/children/0");
+    select(firstQuestionPointer);
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     await openFirstStep(wrapper);
 
@@ -97,7 +99,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyDocument(SurveyNodeType.Rating, { rateMin: 1 }));
     const { select } = useSurveyCreatorCommands();
-    select("/content/0/props/children/0");
+    select(firstQuestionPointer);
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
     await openFirstStep(wrapper);
     await wrapper.get('[role="option"][data-id="0"]').trigger("click");
@@ -113,7 +115,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyDocument());
     const { select } = useSurveyCreatorCommands();
-    select("/content/0/props/children/0");
+    select(firstQuestionPointer);
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
     expect(getDrawnSpans(wrapper).filter((text) => text === "Choices")).toStrictEqual(["Choices"]);
@@ -127,7 +129,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyDocument(SurveyNodeType.Image));
     const { select } = useSurveyCreatorCommands();
-    select("/content/0/props/children/0");
+    select(firstQuestionPointer);
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
     expect(getDrawnSpans(wrapper)).toContain("Upload image");
@@ -141,7 +143,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyDocument(SurveyNodeType.ImagePicker));
     const { select } = useSurveyCreatorCommands();
-    select("/content/0/props/children/0");
+    select(firstQuestionPointer);
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
     expect(getDrawnSpans(wrapper).filter((text) => text === "Choices")).toStrictEqual(["Choices"]);
@@ -156,7 +158,7 @@ describe("resourceSurveyCreatorProperties", () => {
     const { load } = surveyCreatorStore;
     load(createSurveyDocument(SurveyNodeType.Text));
     const { select } = useSurveyCreatorCommands();
-    select("/content/0/props/children/0");
+    select(firstQuestionPointer);
     const wrapper = await mountSuspendedInHost(ResourceSurveyCreatorProperties);
 
     expect(getDrawnSpans(wrapper)).not.toContain("Upload image");

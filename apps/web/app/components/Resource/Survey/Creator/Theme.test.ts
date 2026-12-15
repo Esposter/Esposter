@@ -34,6 +34,8 @@ const findFileField = (component: VueWrapper, label: string) => {
 
 describe("resourceSurveyCreatorTheme", () => {
   const accentColor = "#00ff00";
+  const emptyRootProps = { backgroundImage: "" };
+  const picture = new File(["a"], "a", { type: "image/png" });
 
   describe.each(UiStyles)("%s", (uiStyle) => {
     setupUiStyle(uiStyle);
@@ -43,7 +45,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(createSurveyDocument({ accentColor, backgroundImage: "" }));
+      load(createSurveyDocument({ accentColor, ...emptyRootProps }));
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
 
@@ -55,7 +57,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(createSurveyDocument({ accentColor, backgroundImage: "" }));
+      load(createSurveyDocument({ accentColor, ...emptyRootProps }));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
@@ -70,7 +72,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(createSurveyDocument({ backgroundImage: "" }));
+      load(createSurveyDocument(emptyRootProps));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
@@ -84,7 +86,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(createSurveyDocument({ backgroundImage: "" }));
+      load(createSurveyDocument(emptyRootProps));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
@@ -104,7 +106,7 @@ describe("resourceSurveyCreatorTheme", () => {
           content: [],
           root: {
             props: {
-              backgroundImage: "",
+              ...emptyRootProps,
               isQuestionNumbersVisible: true,
               showProgressBar: SurveyProgressBarPlacement.Top,
             },
@@ -124,7 +126,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(createSurveyDocument({ backgroundImage: "" }));
+      load(createSurveyDocument(emptyRootProps));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
       const { sweep, track } = useSurveyFiles();
       track(surveyDocument.value);
@@ -134,7 +136,7 @@ describe("resourceSurveyCreatorTheme", () => {
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
       const logoField = findFileField(component, "Logo");
       assert.exists(logoField);
-      await chooseFile(logoField, new File(["a"], "a", { type: "image/png" }));
+      await chooseFile(logoField, picture);
       await getButtonByText(component, "Remove logo")?.trigger("click");
       await flushPromises();
       sweep(surveyDocument.value);
@@ -147,7 +149,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(createSurveyDocument({ backgroundImage: "" }));
+      load(createSurveyDocument(emptyRootProps));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
       const url = "b";
       uploadFile.mockResolvedValue(url);
@@ -155,7 +157,7 @@ describe("resourceSurveyCreatorTheme", () => {
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
       const field = findFileField(component, "Background picture");
       assert.exists(field);
-      await chooseFile(field, new File(["a"], "a", { type: "image/png" }));
+      await chooseFile(field, picture);
 
       expect(surveyDocument.value.root.props.backgroundImage).toBe(url);
     });
@@ -180,7 +182,7 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(createSurveyDocument({ backgroundImage: "" }));
+      load(createSurveyDocument(emptyRootProps));
       const { document: surveyDocument } = storeToRefs(surveyCreatorStore);
       const alertStore = useAlertStore();
       const { alerts } = storeToRefs(alertStore);
@@ -200,14 +202,14 @@ describe("resourceSurveyCreatorTheme", () => {
 
       const surveyCreatorStore = useSurveyCreatorStore();
       const { load } = surveyCreatorStore;
-      load(createSurveyDocument({ backgroundImage: "" }));
+      load(createSurveyDocument(emptyRootProps));
       const { promise, resolve } = Promise.withResolvers<string>();
       uploadFile.mockReturnValueOnce(promise);
 
       const component = await mountSuspendedInHost(ResourceSurveyCreatorTheme);
       const field = findFileField(component, label);
       assert.exists(field);
-      await chooseFile(field, new File(["a"], "a", { type: "image/png" }));
+      await chooseFile(field, picture);
 
       expect(field.get("button").attributes("aria-busy")).toBe("true");
 

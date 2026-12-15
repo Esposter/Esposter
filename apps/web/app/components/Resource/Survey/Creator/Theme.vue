@@ -3,7 +3,6 @@ import type { UiMenuItem } from "#src/models/ui/UiMenuItem";
 
 import { IMAGE_UPLOAD_MIME_TYPES } from "#shared/services/file/constants";
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
-import { UiButtonVariant } from "#src/models/ui/UiButtonVariant";
 import { useSurveyCreatorStore } from "#src/store/survey/creator";
 import { SurveyProgressBarPlacement } from "vue-survey-engine-headless";
 
@@ -14,7 +13,6 @@ const { uploadPicked } = useSurveyFiles();
 // Each picture's upload is a write of its own, so each field draws the pending state of its own upload
 const { checkIsPending, executeMutation } = useMutation();
 const rootProps = computed(() => surveyDocument.value.root.props);
-const themeStyle = useSurveyTheme(rootProps);
 // The logo is uploaded as it is picked, and its url written to the survey's root once the upload lands
 const onPickLogo = (files: File[]) =>
   executeMutation(() => uploadPicked(files, (logo) => updateRootProps({ logo })), {
@@ -84,22 +82,6 @@ const progressBarItems: UiMenuItem<SurveyProgressBarPlacement>[] = [
       />
     </div>
     <!-- The preview draws with the survey's own colours, so it shows what a respondent will see of them -->
-    <section
-      :style="themeStyle"
-      aria-label="Preview"
-      text-text
-      p-4
-      bg-background
-      flex
-      flex-col
-      gap-4
-      relative
-      isolate
-      ui-body
-    >
-      <ResourceSurveyBackgroundPicture :src="rootProps.backgroundImage" />
-      <p ui-heading>{{ rootProps.title }}</p>
-      <UiButton :variant="UiButtonVariant.Accent">Next</UiButton>
-    </section>
+    <ResourceSurveyCreatorThemePreview :root-props="rootProps" />
   </div>
 </template>
