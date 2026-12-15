@@ -13,7 +13,7 @@ import {
   MIN_DATA_TABLE_COLUMN_WIDTH,
 } from "#src/services/ui/constants";
 import { SortOrder } from "@esposter/db-schema";
-import { checkIsNestedInteraction } from "@esposter/shared";
+import { checkIsBlankText, checkIsNestedInteraction } from "@esposter/shared";
 
 interface Props {
   columns: UiDataTableColumn<T, TSortKey>[];
@@ -101,7 +101,7 @@ const emit = defineEmits<{ reorder: [ids: T["id"][]] }>();
 const getCellValue = (column: UiDataTableColumn<T, TSortKey>, item: T) =>
   column.getValue?.(item) ?? String(Reflect.get(item, column.key) ?? "");
 const searchedItems = computed(() => {
-  if (itemsLength !== undefined || !search) return items;
+  if (itemsLength !== undefined || checkIsBlankText(search)) return items;
   const lowerCaseSearch = search.toLocaleLowerCase();
   return items.filter((item) =>
     columns.some((column) => getCellValue(column, item).toLocaleLowerCase().includes(lowerCaseSearch)),

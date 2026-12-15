@@ -37,7 +37,7 @@ defineProps<Props>();
 </template>
 
 <style scoped>
-/* Fades in over the short motion, which reduced motion has already set to no time, so it appears at once for those who asked */
+/* Fades in over the short motion, which reduced motion has set to no time, so it appears at once for those who asked */
 .drag-ghost {
   transition: opacity var(--ui-motion-short);
 }

@@ -33,7 +33,10 @@ describe("uiEditDeleteMenu", () => {
       expect(items.map((item) => item.classes("text-error"))).toStrictEqual([false, true]);
     });
 
-    test("emits edit alone when Edit is picked from the keyboard", async () => {
+    test.each([
+      { isDeletePicked: false, onDeleteCalls: 0, onEditCalls: 1 },
+      { isDeletePicked: true, onDeleteCalls: 1, onEditCalls: 0 },
+    ])("emits only the item picked from the keyboard", async ({ isDeletePicked, onDeleteCalls, onEditCalls }) => {
       expect.hasAssertions();
 
       const onDelete = vi.fn<() => void>();
@@ -45,32 +48,15 @@ describe("uiEditDeleteMenu", () => {
 
       await component.get("button").trigger("keydown", { key: "ArrowDown" });
       await flushPromises();
+      if (isDeletePicked) {
+        await component.get('[role="menu"]').trigger("keydown", { key: "ArrowDown" });
+        await flushPromises();
+      }
       await component.get('[role="menu"]').trigger("keydown", { key: "Enter" });
       await flushPromises();
 
-      expect(onEdit).toHaveBeenCalledExactlyOnceWith();
-      expect(onDelete).not.toHaveBeenCalled();
-    });
-
-    test("emits delete alone when Delete is picked from the keyboard", async () => {
-      expect.hasAssertions();
-
-      const onDelete = vi.fn<() => void>();
-      const onEdit = vi.fn<() => void>();
-      const component = mountInHost(UiEditDeleteMenu, {
-        attachTo: document.body,
-        props: { deleteLabel, editLabel, label, onDelete, onEdit },
-      });
-
-      await component.get("button").trigger("keydown", { key: "ArrowDown" });
-      await flushPromises();
-      await component.get('[role="menu"]').trigger("keydown", { key: "ArrowDown" });
-      await flushPromises();
-      await component.get('[role="menu"]').trigger("keydown", { key: "Enter" });
-      await flushPromises();
-
-      expect(onDelete).toHaveBeenCalledExactlyOnceWith();
-      expect(onEdit).not.toHaveBeenCalled();
+      expect(onDelete).toHaveBeenCalledTimes(onDeleteCalls);
+      expect(onEdit).toHaveBeenCalledTimes(onEditCalls);
     });
   });
 });

@@ -160,34 +160,21 @@ describe("uiContextMenuHost", () => {
       ).toStrictEqual([]);
     });
 
-    test("runs the picked item, then closes with focus back on the element it opened over", async () => {
+    test.each([
+      { key: "Enter", renameCalls: 1 },
+      { key: "Escape", renameCalls: 0 },
+    ])("closes on $key with focus back on the element it opened over", async ({ key: pressedKey, renameCalls }) => {
       expect.hasAssertions();
 
       const { component, target } = await mountTarget();
       rightClick(target.element);
       await flushPromises();
-      await component.get('[role="menu"]').trigger("keydown", { key: "Enter" });
+      await component.get('[role="menu"]').trigger("keydown", { key: pressedKey });
       await flushPromises();
       const contextMenuStore = useContextMenuStore();
       const { contextMenu } = storeToRefs(contextMenuStore);
 
-      expect(rename).toHaveBeenCalledTimes(1);
-      expect(contextMenu.value).toBeUndefined();
-      expect(document.activeElement).toBe(target.element);
-    });
-
-    test("closes on Escape with focus back on the element it opened over", async () => {
-      expect.hasAssertions();
-
-      const { component, target } = await mountTarget();
-      rightClick(target.element);
-      await flushPromises();
-      await component.get('[role="menu"]').trigger("keydown", { key: "Escape" });
-      await flushPromises();
-      const contextMenuStore = useContextMenuStore();
-      const { contextMenu } = storeToRefs(contextMenuStore);
-
-      expect(rename).not.toHaveBeenCalled();
+      expect(rename).toHaveBeenCalledTimes(renameCalls);
       expect(contextMenu.value).toBeUndefined();
       expect(document.activeElement).toBe(target.element);
     });
