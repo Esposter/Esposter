@@ -1,3 +1,4 @@
+import { FRAME } from "#src/store/session/constants.test";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldShortcutWheelStore } from "#src/store/session/shortcutWheel";
 import { createIdleInputState, InputAction } from "genshin-engine";
@@ -5,8 +6,6 @@ import { createPinia, setActivePinia, storeToRefs } from "pinia";
 import { beforeEach, describe, expect, test } from "vitest";
 
 describe(useWorldShortcutWheelStore, () => {
-  // A frame of no time passing, which the wheel's step ignores
-  const FRAME = { delta: 0, elapsed: 0 };
   const HELD_ACTIONS = new Set([InputAction.OpenShortcutWheel]);
 
   beforeEach(() => {

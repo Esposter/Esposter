@@ -1,11 +1,10 @@
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
+import { FRAME } from "#src/store/session/constants.test";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test } from "vitest";
 
 describe(useWorldFrameStore, () => {
-  // A frame of no time passing, which the steps here ignore
-  const FRAME = { delta: 0, elapsed: 0 };
   let calls: string[];
 
   beforeEach(() => {
