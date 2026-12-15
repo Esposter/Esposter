@@ -7,6 +7,7 @@ import { getNoteExtensions } from "#shared/services/resource/note/getNoteExtensi
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceNoteEditor from "#src/components/Resource/Note/Editor.vue";
 import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
+import { pasteText } from "#src/services/shared/pasteText.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { getResourceFileBlobName, ResourceType } from "@esposter/db-schema";
 import { Editor } from "@tiptap/core";
@@ -69,10 +70,7 @@ describe("resourceNoteEditor", () => {
 
     uploadResourceFileMock.mockResolvedValue(assetUrl);
     const component = await mountSuspendedInHost(ResourceNoteEditor);
-    const paste = new Event("paste", { bubbles: true, cancelable: true });
-    Object.defineProperty(paste, "clipboardData", { value: { files: [file], getData: () => "" } });
-    component.get(".ProseMirror").element.dispatchEvent(paste);
-    await flushPromises();
+    await pasteText(component, "", [file]);
 
     expect(component.findAll(".ProseMirror img").map((image) => image.attributes("src"))).toStrictEqual([assetUrl]);
   });
