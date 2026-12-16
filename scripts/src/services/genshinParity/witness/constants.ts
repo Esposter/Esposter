@@ -1,8 +1,5 @@
 // The record each hour's stone light is published as, keyed by the hour
 export const STONE_LIGHT_KEY = "login/stoneLight";
-// The heights a stone pixel's bin is banded by, in metres up to each top: the haze thins with height, so a bin spanning
-// It would average the low stone it pales into the high stone it leaves
-export const STONE_HEIGHT_BANDS: readonly number[] = [-20, -10, -5, 0, 5, 10, 20, 40, Infinity];
 // The least pixels a bin is read over, under which its mean is mostly one texel
 export const MIN_BIN_COUNT = 30;
 // The ridge each unknown is held toward none by, as a share of the pixels, so a step or a light no bin reads stays at
@@ -43,5 +40,8 @@ export const CLOUD_BRIGHTNESS_RATIO = 1.4;
 export const MIN_DENOMINATOR = 1e-6;
 // The heights, in metres, a part's pixels are banded by, each pixel's band the count of these edges it passes
 export const HEIGHT_EDGES = [-20, -10, -5, 0, 5, 10, 20, 40];
+// The heights a stone pixel's bin is banded by, in metres up to each top: the haze thins with height, so a bin spanning
+// It would average the low stone it pales into the high stone it leaves
+export const STONE_HEIGHT_BANDS: readonly number[] = [...HEIGHT_EDGES, Infinity];
 // The depths the height bands' table splits each band by, in metres, coarse enough that each cell holds many pixels
 export const TABLE_DEPTH_EDGES = [20, 40, 80];

@@ -1,6 +1,7 @@
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { SetLights } from "#src/models/genshinParity/witness/SetLights";
 
+import { sceneSkySchema } from "#src/models/genshinParity/sky/SceneSky";
 import { computePixelPoint } from "#src/services/genshinParity/shared/computePixelPoint";
 import {
   CHANNELS,
@@ -12,6 +13,7 @@ import {
 import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { openWitnessPage } from "#src/services/genshinParity/shared/openWitnessPage";
 import { readFlipErrorMap } from "#src/services/genshinParity/shared/readFlipErrorMap";
+import { readPageFunction } from "#src/services/genshinParity/shared/readPageFunction";
 import { readRawRgb } from "#src/services/genshinParity/shared/readRawRgb";
 import { readWitnessFamilies } from "#src/services/genshinParity/shared/readWitnessFamilies";
 import { readWitnessGbuffer } from "#src/services/genshinParity/shared/readWitnessGbuffer";
@@ -26,7 +28,6 @@ import { Matrix4 } from "three";
 
 declare global {
   interface Window {
-    getSceneSky: () => { matrixWorld: number[]; projectionMatrixInverse: number[] };
     setSceneLights: SetLights;
   }
 }
@@ -68,7 +69,7 @@ export const rankReferenceGains = async (
       await setPageWitnessView(page, { families });
       const { direction } = await page.evaluate(() => window.setSceneLights({}), undefined);
       const { depth, families: layerFamilies, normal, part, width } = await readWitnessGbuffer(page);
-      const sky = await page.evaluate(() => window.getSceneSky());
+      const sky = await readPageFunction(page, "getSceneSky", sceneSkySchema);
       const matrices = {
         matrixWorld: new Matrix4().fromArray(sky.matrixWorld),
         projectionMatrixInverse: new Matrix4().fromArray(sky.projectionMatrixInverse),
