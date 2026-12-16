@@ -72,7 +72,14 @@ describe(mergeAssetMapLines, () => {
       String.raw`C:\game\blocks`,
     );
 
-    expect(merged).toContain(String.raw`      "Source": "C:\\game\\blocks\\00\\1.blk",`);
+    expect(merged).toStrictEqual([
+      "{",
+      '  "GameType": "GI",',
+      '  "AssetEntries": [',
+      ...createEntry("a", String.raw`C:\\game\\blocks\\00\\1.blk`, "    }"),
+      "  ]",
+      "}",
+    ]);
   });
 
   test("refuses a source outside its shard's blocks, which the index would read as another block", async () => {
