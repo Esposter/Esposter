@@ -22,13 +22,13 @@ vi.mock(import("#src/services/genshinParity/reference/compareScreen"), () => ({
 vi.mock(import("#src/services/genshinParity/page/startFreshPageServer"), () => ({
   startFreshPageServer: vi.fn<() => Promise<undefined>>(),
 }));
-// The committed image of login-door is the manifest's own file, which is on disk, so `compare --all` measures it
+// The committed image of each reference is the manifest's own file, which is on disk, so `compare --all` measures it
 vi.mock(import("#src/services/genshinParity/shared/getPlannedReferencePath"), () => ({
   getPlannedReferencePath: vi.fn<(referenceId: string) => Promise<string>>(() =>
     Promise.resolve(REFERENCE_MANIFEST_PATH),
   ),
 }));
-// The manifest holds login-door, whose image is measured from this path rather than fetched
+// The manifest holds references a and b, whose images are measured from this path rather than fetched
 vi.mock(import("#src/services/genshinParity/reference/readReferenceManifest"), () => ({
   readReferenceManifest: vi.fn<() => Promise<ParityReferenceManifestRow[]>>(() =>
     Promise.resolve([
