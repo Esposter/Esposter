@@ -1,5 +1,6 @@
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -22,7 +23,7 @@ vi.mock(import("#src/services/shared/constants"), async (importOriginal) => {
 describe(writeRegionData, () => {
   const INSTALL_VERSION = "a";
   const OTHER_VERSION = "b";
-  const RECORD = "regions/liyue.json";
+  const RECORD = `regions/${TEST_FILENAME}.json`;
   const RECORD_PATH = join(WORLD_DATA_ROOT, "data", RECORD);
   const DATA = { landmarks: [] };
 

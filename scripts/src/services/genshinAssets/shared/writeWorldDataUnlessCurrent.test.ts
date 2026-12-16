@@ -1,5 +1,6 @@
 import { writeWorldDataUnlessCurrent } from "#src/services/genshinAssets/shared/writeWorldDataUnlessCurrent";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";
+import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -22,7 +23,7 @@ vi.mock(import("#src/services/shared/constants"), async (importOriginal) => {
 describe(writeWorldDataUnlessCurrent, () => {
   const INSTALL_VERSION = "a";
   const OTHER_VERSION = "b";
-  const GROUND = "windrise/ground.json";
+  const GROUND = `regions/${TEST_FILENAME}.json`;
   const GROUND_PATH = join(WORLD_DATA_ROOT, "data", GROUND);
 
   afterEach(() => {

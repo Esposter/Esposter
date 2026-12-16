@@ -1,11 +1,13 @@
 import type { ExcelShopGoodsRow } from "#src/models/genshinAssets/shops/ExcelShopGoodsRow";
 
 import { checkIsFishingAssociationGood } from "#src/services/genshinAssets/shops/checkIsFishingAssociationGood";
+import { FISHING_ASSOCIATION_SHOPS, PAIMON_BARGAINS_SHOP_TYPE } from "#src/services/genshinAssets/shops/constants";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(checkIsFishingAssociationGood, () => {
-  const FISHING_SHOP_TYPE = 1065;
-  const OTHER_SHOP_TYPE = 1001;
+  const FISHING_SHOP_TYPE = takeOne(FISHING_ASSOCIATION_SHOPS, 0).shopType;
+  const OTHER_SHOP_TYPE = PAIMON_BARGAINS_SHOP_TYPE;
   const FISH_ID = 9001;
   const OTHER_FISH_ID = 9002;
   const createRow = (overrides: Partial<ExcelShopGoodsRow>): ExcelShopGoodsRow => ({
