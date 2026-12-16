@@ -33,5 +33,5 @@ export const unequipArtifactToBag = (
     options.itemRooms,
   );
   if (overflow) return { isBagFull: true };
-  return { character: unequipped, inventory: nextInventory, isBagFull: false };
+  else return { character: unequipped, inventory: nextInventory, isBagFull: false };
 };

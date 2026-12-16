@@ -6,12 +6,12 @@ import { ENEMY_RECOVERY_SECONDS, ENEMY_WINDUP_SECONDS } from "#src/services/enem
 export const ALGORITHM_OF_SEMI_INTRANSIENT_MATRIX_ENEMY_KIND =
   EnemyKindId.AlgorithmOfSemiIntransientMatrixOfOverseerNetwork;
 // The Algorithm of Semi-Intransient Matrix of Overseer Network's attacks from its wiki page, in the order the page
-// Lists Them, all Physical DMG. Laser Zone is used once, at the fight's start. Repulse, Reshape and Prospect follow its
-// Recovery From paralysis, Tracking Laser, Laser Barrage and Missile Blast follow a destroyed part that Electro does
-// Not hit in its Recovery state, and Overclocked Attack follows an invisible state held too long, none of which is run
-// Yet. Invisible State leaves parts that attack, so it is listed at its largest part hit, 50% ATK, and the parts are
-// Summons not run here. Each move's windup and recovery are the common enemies' and PROVISIONAL until measured, the
-// Wiki giving no timings
+// lists them, all Physical DMG. Laser Zone is used once, at the fight's start. Repulse, Reshape and Prospect follow
+// its recovery from paralysis, Tracking Laser, Laser Barrage and Missile Blast follow a destroyed part that Electro
+// does not hit in its Recovery state, and Overclocked Attack follows an invisible state held too long, none of which
+// is run yet. Invisible State leaves parts that attack, so it is listed at its largest part hit, 50% ATK, and the
+// parts are summons not run here. Each move's windup and recovery are the common enemies' and PROVISIONAL until
+// measured, the wiki giving no timings
 export const ALGORITHM_OF_SEMI_INTRANSIENT_MATRIX_MOVES: BossMove[] = [
   { atkPercent: 50, name: "Laser Zone", recoverySeconds: ENEMY_RECOVERY_SECONDS, windupSeconds: ENEMY_WINDUP_SECONDS },
   {
