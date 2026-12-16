@@ -13,8 +13,8 @@ const knipConfiguration: KnipConfig = {
       // The pre-commit hook runs its helper by path
       entry: [".githooks/*.ts"],
       // The composite action runs `wrangler` in a Worker app's directory, whose devDependency provides it
-      // The `typecheck` task is a `vp run` task with no root script of that name, so knip reads a recursive
-      // `pnpm -r --parallel typecheck`'s bare script name as a binary
+      // The `typecheck` tasks run `pnpm typecheck` in each project, and the root has no script of that name, so knip
+      // Reads the bare name as a binary
       ignoreBinaries: ["wrangler", "typecheck"],
       // The OpenSpec skill invokes this CLI with `pnpm exec`, which Knip does not trace from skill prose
       // Vitest resolves the bench reporter from a path string at the repo root, which Knip does not trace

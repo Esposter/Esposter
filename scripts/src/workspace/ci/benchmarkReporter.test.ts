@@ -1,7 +1,7 @@
 import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
-import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
+import { readWorkspacePackageDirectories } from "@esposter/configuration/read-workspace-package-directories";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";

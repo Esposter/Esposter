@@ -7,7 +7,7 @@ import { checkIsVersionPublished } from "#src/services/releaseSync/checkIsVersio
 import { PACKAGE_JSON_FILENAME } from "#src/services/shared/constants";
 import { forEachConcurrently } from "#src/services/shared/forEachConcurrently";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
-import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
+import { readWorkspacePackageDirectories } from "@esposter/configuration/read-workspace-package-directories";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 

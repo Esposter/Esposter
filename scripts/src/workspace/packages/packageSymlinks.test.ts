@@ -1,5 +1,5 @@
 import { NODE_MODULES_FOLDER, REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
+import { readWorkspacePackageDirectories } from "@esposter/configuration/read-workspace-package-directories";
 import { readdirSync, readlinkSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { describe, expect, test } from "vitest";

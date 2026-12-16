@@ -1,9 +1,9 @@
 import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { readJsonFile } from "#src/workspace/readJsonFile.test";
 import { readModuleRequests } from "#src/workspace/readModuleRequests.test";
 import { matchImportPattern } from "#src/workspace/source/matchImportPattern.test";
+import { readWorkspacePackageDirectories } from "@esposter/configuration/read-workspace-package-directories";
 import { getResult } from "@esposter/shared";
 import { existsSync, readFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";

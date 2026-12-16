@@ -22,9 +22,9 @@ A cached task SHALL replay its recorded outputs only when every file its command
 - **THEN** the command runs again
 - **AND** the new run is recorded
 
-### Requirement: A command is cached only when a replay is as good as a run
+### Requirement: A command whose result depends only on files the cache can see is a cached task
 
-A command SHALL run as a cached task only when its result depends solely on files the cache can see, it is slow enough that a replay saves real time, and it runs again on an unchanged tree, and every other command SHALL remain a plain script.
+A check or build whose result depends solely on files the cache can see SHALL run as a cached task, and a command run for its effect or for a fresh reading SHALL remain a plain script.
 
 #### Scenario: A command run for its effect is never replayed
 
@@ -68,21 +68,29 @@ An aggregate check SHALL run its leaves, and each cached leaf SHALL replay on it
 - **THEN** each leaf replays its own recorded result
 - **AND** the aggregate records no verdict that no leaf produced
 
-### Requirement: The workspace type check replays on an unchanged tree and runs again on a change
+### Requirement: Each project's type check is its own cached task, generated from the workspace
 
-The workspace type check SHALL replay its recorded verdict when nothing it read changed, and SHALL run again when a file it read changed or one it looks for appears.
+Each workspace project that declares a `typecheck` script SHALL have its own cached task, generated from the workspace's manifests, and the task SHALL replay when nothing it read changed and run again when a file it read changed or one it looks for appears.
 
-#### Scenario: The type check on an unchanged tree replays
+#### Scenario: A project's type check on an unchanged tree replays
 
-- **GIVEN** the workspace type check has a recorded run
+- **GIVEN** a project's type check has a recorded run
 - **WHEN** it runs on an unchanged tree
 - **THEN** it replays the recorded verdict
 
-#### Scenario: The type check runs again when a file it read changes
+#### Scenario: An edit reruns the projects that read it and replays the rest
 
-- **GIVEN** the workspace type check has a recorded run
-- **WHEN** a source file it read is edited
-- **THEN** the check runs again
+- **GIVEN** every project's type check has a recorded run
+- **WHEN** a source file one project exports to its dependents is edited
+- **THEN** that project and the projects that read the file run again
+- **AND** a project that never read it replays
+
+#### Scenario: A new project gains its task with no edit to the task config
+
+- **GIVEN** a workspace member is added under a glob the workspace file declares, with a `typecheck` script
+- **WHEN** the tasks are read
+- **THEN** the member has a cached `typecheck` task
+- **AND** the aggregate `typecheck` runs it
 
 ### Requirement: Files a command rewrites are outputs
 

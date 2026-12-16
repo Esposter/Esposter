@@ -1,9 +1,30 @@
 import type { RunTasks } from "#vite/models/RunTasks";
 
-import { OXLINT_COMMAND, ROOT_TSBUILDINFO_PATH } from "#vite/services/constants";
-import { createTask } from "#vite/services/createTask";
+import { OXLINT_COMMAND, PACKAGES_DIRECTORY, ROOT_TSBUILDINFO_PATH } from "#vite/services/constants";
+import { createTask, TRACED_CACHE } from "#vite/services/createTask";
+import { readScriptTasks } from "#vite/services/readScriptTasks";
+import { readWorkspaceProjects } from "#vite/services/readWorkspaceProjects";
+
+// Each project's own `typecheck` script is a task of its own, so an edit rechecks the projects whose reads it changed
+// And the rest replay. What a project reads of its siblings is traced, not declared, so a new project or a new
+// Dependency needs no edit here. No leaf is ordered after a build: CI hands the checks the packages' builds as an
+// Artifact, and a leaf that ran them would rebuild every library on a branch the remote cache holds none for
+const getTypecheckTask = () => ({ cache: TRACED_CACHE });
+const projects = readWorkspaceProjects();
+const packageTypecheckTasks = readScriptTasks(
+  "typecheck",
+  projects.filter(({ workspace }) => workspace === PACKAGES_DIRECTORY),
+  getTypecheckTask,
+);
+const otherTypecheckTasks = readScriptTasks(
+  "typecheck",
+  projects.filter(({ workspace }) => workspace !== PACKAGES_DIRECTORY),
+  getTypecheckTask,
+);
 
 // The checks are cached leaves, each traced like a build: a tree no leaf's reads changed in replays its verdict.
+// A check that is one tool pass over the whole repository is one leaf. A script every project declares is one leaf per
+// Project, generated from the manifests, so the cache follows the workspace graph.
 // A file a leaf reads and rewrites, such as a generated declaration or a build info, is traced like any other.
 // Such a file is restored on a cache hit.
 // The aggregates over the leaves are uncached.
@@ -44,13 +65,15 @@ export const CHECK_TASKS: RunTasks = {
   typecheck: {
     cache: false,
     command: 'echo "every typecheck ran"',
-    dependsOn: ["typecheck:root", "typecheck:workspace"],
+    dependsOn: ["typecheck:root", ...[...packageTypecheckTasks, ...otherTypecheckTasks].map(([taskName]) => taskName)],
   },
-  // The packages' types are read from the `dist` the build writes, so the build is ordered first
+  ...Object.fromEntries([...packageTypecheckTasks, ...otherTypecheckTasks]),
+  // The libraries alone, which `release:gate` runs after `build:packages`: their types are read from the `dist` and the
+  // Barrels that build writes
   "typecheck:packages": {
-    ...createTask('pnpm -r --filter "./packages/*" --parallel typecheck'),
-    dependsOn: ["build:packages"],
+    cache: false,
+    command: 'echo "every packages typecheck ran"',
+    dependsOn: packageTypecheckTasks.map(([taskName]) => taskName),
   },
   "typecheck:root": createTask(`tsrs --fast --tsBuildInfoFile ${ROOT_TSBUILDINFO_PATH}`),
-  "typecheck:workspace": createTask("pnpm -r --parallel typecheck"),
 };

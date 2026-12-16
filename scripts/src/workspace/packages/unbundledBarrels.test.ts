@@ -1,8 +1,8 @@
 import { NODE_MODULES_FOLDER, REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
 import { readTsdownPackagePaths } from "#src/workspace/packages/readTsdownPackagePaths.test";
 import { DISTRIBUTION_DIRECTORY } from "@esposter/configuration/constants";
+import { readWorkspacePackageDirectories } from "@esposter/configuration/read-workspace-package-directories";
 import { SITE_NAME } from "@esposter/shared";
 import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";

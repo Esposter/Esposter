@@ -1,7 +1,5 @@
-import { PACKAGE_JSON_FILENAME } from "#src/services/shared/constants";
-import { getWorkspacePackagePath } from "#src/services/shared/getWorkspacePackagePath";
-import { parseWorkspacePackageGlobs } from "@esposter/configuration";
-import { WORKSPACE_FILE } from "@esposter/configuration/constants";
+import { WORKSPACE_FILE } from "#src/services/constants";
+import { parseWorkspacePackageGlobs } from "#src/services/parseWorkspacePackageGlobs";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -18,9 +16,8 @@ export const readWorkspacePackageDirectories = (root: string): string[] =>
     const workspaceDirectory = glob.slice(0, -GLOB_SUFFIX.length);
     return readdirSync(resolve(root, workspaceDirectory), { withFileTypes: true })
       .filter(
-        (entry) =>
-          entry.isDirectory() && existsSync(resolve(root, workspaceDirectory, entry.name, PACKAGE_JSON_FILENAME)),
+        (entry) => entry.isDirectory() && existsSync(resolve(root, workspaceDirectory, entry.name, "package.json")),
       )
-      .map((entry) => getWorkspacePackagePath(workspaceDirectory, entry.name))
+      .map((entry) => `${workspaceDirectory}/${entry.name}`)
       .toSorted();
   });

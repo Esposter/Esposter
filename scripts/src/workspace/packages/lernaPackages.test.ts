@@ -1,9 +1,9 @@
 import { LERNA_FILE } from "#src/services/package/new/constants";
 import { PACKAGE_JSON_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
-import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
 import { parseWorkspacePackageGlobs } from "@esposter/configuration";
 import { WORKSPACE_FILE } from "@esposter/configuration/constants";
+import { readWorkspacePackageDirectories } from "@esposter/configuration/read-workspace-package-directories";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";

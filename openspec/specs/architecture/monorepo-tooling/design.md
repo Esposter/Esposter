@@ -43,7 +43,7 @@ Every package's `typecheck` is `tsrs`, the Rust port of the TypeScript 7 checker
 
 The trade is memory for wall-clock: the Go state shares the Node process, so peak RSS is several times a stock run's while the JS heap stays lower. Diagnostics from a classic-API run are the Go compiler's, not stock TypeScript's, so an error's wording may differ from what the same code reports under the `typescript` version the catalog names.
 
-**One solution build over the packages is not adopted.** Each package's `typecheck` stays its own process, run in parallel by pnpm, as `apps/web` is the one place a solution file is used. Why, and what brings the question back, are in the [deferred record](../../../rejected/architecture/typecheck-project-graph/design.md).
+**One solution build over the packages is not adopted.** Each package's `typecheck` stays its own process, a cached `typecheck:<directory>` task that `vp run` generates from the manifest ([Vite+](../vite-plus/design.md)), as `apps/web` is the one place a solution file is used. Why, and what brings the question back, are in the [deferred record](../../../rejected/architecture/typecheck-project-graph/design.md).
 
 `tsrs` is unaffected either way — it ships its own native binaries as optional dependencies and declares no `typescript` dependency, so the typecheck and the type-aware lint pass, both `tsrs` binaries, neither gain nor lose from the override.
 
@@ -58,7 +58,6 @@ Common patterns:
 ```bash
 pnpm -r build
 pnpm -r --parallel lint
-pnpm -r --parallel typecheck
 pnpm -r --filter "./packages/*" build
 pnpm --filter "@esposter/web..." build
 pnpm -C apps/web build
@@ -67,9 +66,9 @@ pnpm -C apps/web build
 Guidelines:
 
 - Tests are the exception: `test`/`coverage` run through one root `vitest.config.ts` `projects` config (a single `vitest run`), not a recursive fan-out, so the whole suite shares one run, one coverage report, and one `--shard` axis.
-- A recursive script is invoked bare (`pnpm -r --parallel lint`), never through `run`, which `packageScripts.test.ts` enforces. `lint` and `typecheck` are `vp run` tasks with no root script of the same name, so knip reads a recursive script's bare name as a binary; both sit in knip's `ignoreBinaries` instead.
+- A recursive script is invoked bare (`pnpm -r --parallel lint`), never through `run`, which `packageScripts.test.ts` enforces. `lint` and `typecheck` are `vp run` tasks with no root script of the same name, so knip reads a task's `pnpm typecheck` or a recursive script's bare name as a binary; both sit in knip's `ignoreBinaries` instead.
 - Knip follows imports, so a file only a script command launches is reached by nothing until its package names it: `scripts` and `apps/web` list their launch files as entries (`src/**/index.ts`, `scripts/*/index.ts`), and a new launch file in those folders needs no config change.
-- Use `--parallel` for independent checks such as linting and typechecking. Never for `build` — `--parallel` is what discards the topological order, and a package would build against a sibling's `dist` that is mid-write or absent.
+- Use `--parallel` for independent checks such as linting. Never for `build` — `--parallel` is what discards the topological order, and a package would build against a sibling's `dist` that is mid-write or absent.
 - Output interleaving is settled by environment, not by the scripts. `pnpm -r` runs the graph's independent packages concurrently regardless of `--parallel`, so a failure's stack arrives spliced with another package's output; `aggregate-output` buffers each package into a contiguous block instead. A watched terminal wants the live interleaved default, a log read after the fact wants the blocks, and both run the identical script — so `PNPM_CONFIG_AGGREGATE_OUTPUT` is set by environment and no script carries the flag. It is set once, by `setup-project-dependencies` into "GITHUB_ENV", rather than by a workflow-level `env` block per workflow: every job that runs pnpm sets its toolchain up through that action, where a workflow `env` reached only the two workflows that remembered it and left the fan-outs inside `build-app` and the review workflow interleaved. pnpm reads its settings from `PNPM_CONFIG_<SETTING>`; the npm-style `npm_config_*` spelling is not read. `--stream` is not the counterpart to it and never needs passing: it has been the default since pnpm 12, and `--stream`, `--no-stream` and no flag at all produce identical output.
 - Use filters instead of Lerna scopes/ignores, and only where a filter says something a path cannot: a set, or a dependency closure. One project is `pnpm -C <directory> <script>`.
 - `build:packages` — a task of the root `vite.config.ts`, run as `vp run build:packages` — and the app build are different sets rather than a sequence: the libraries are what CI caches and hands to the checks. `pnpm build` derives its one selector instead of naming anything — `--filter "@esposter/web..."`, the app and everything it imports, topologically, so the app builds last and the script knows no library by name. There is no `build:<app>` script: one app is `pnpm -C apps/<app> build` at the call site, and a root script that only delegates there is a second definition of the same line, one per app, that says nothing the flag does not. The app build has no task either: caching it is rejected in [Vite+](../vite-plus/design.md), so the call site is all there is.

@@ -33,6 +33,7 @@ const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationNode()
       "./oxfmt": "./oxfmt/oxfmtConfiguration.ts",
       "./read-exports-generation": "./src/services/readExportsGeneration.ts",
       "./read-package-manifest": "./src/services/readPackageManifest.ts",
+      "./read-workspace-package-directories": "./src/services/readWorkspacePackageDirectories.ts",
       "./types/global.d.ts": "./types/global.d.ts",
       "./vitest/*": "./vitest/*",
     },

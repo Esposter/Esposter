@@ -1,11 +1,40 @@
 import type { RunTasks } from "#vite/models/RunTasks";
 
-import { PACKAGE_REWRITTEN_PATTERNS, PACKAGES_DIRECTORY, PARITY_BUILD_PATTERN } from "#vite/services/constants";
+import {
+  BUILD_HOOK_GENERATED_PATTERNS,
+  PACKAGE_BUILD_WRITTEN_PATTERNS,
+  PACKAGE_REWRITTEN_PATTERNS,
+  PACKAGES_DIRECTORY,
+  PARITY_BUILD_PATTERN,
+} from "#vite/services/constants";
 import { createBuildCache } from "#vite/services/createBuildCache";
-import { getBuildTaskName } from "#vite/services/getBuildTaskName";
-import { readPackageBuildTasks } from "#vite/services/readPackageBuildTasks";
+import { getScriptTaskName } from "#vite/services/getScriptTaskName";
+import { readScriptTasks } from "#vite/services/readScriptTasks";
+import { readWorkspaceProjects } from "#vite/services/readWorkspaceProjects";
 
-const packageBuildTasks = readPackageBuildTasks();
+// The libraries alone: the app's build is uncached, since its output directory is absent from a fresh checkout and a
+// Recorded run could never replay there
+const packageProjects = readWorkspaceProjects().filter(({ workspace }) => workspace === PACKAGES_DIRECTORY);
+// Each package with a build script is a task of its own, ordered after the builds of the workspace packages it
+// Depends on, so an edit rebuilds that package and the ones downstream while the rest replay
+const buildTaskNameMap = new Map(
+  packageProjects.map(({ directory, manifest }) => [manifest.name, getScriptTaskName("build", directory)]),
+);
+const packageBuildTasks = readScriptTasks("build", packageProjects, (project) => ({
+  cache: createBuildCache(
+    project.directory,
+    [...PACKAGE_REWRITTEN_PATTERNS, ...BUILD_HOOK_GENERATED_PATTERNS],
+    [...PACKAGE_BUILD_WRITTEN_PATTERNS, ...BUILD_HOOK_GENERATED_PATTERNS],
+  ),
+  dependsOn: [
+    project.manifest.dependencies,
+    project.manifest.devDependencies,
+    project.manifest.optionalDependencies,
+    project.manifest.peerDependencies,
+  ]
+    .flatMap((dependencies) => Object.keys(dependencies ?? {}))
+    .flatMap((dependencyName) => buildTaskNameMap.get(dependencyName) ?? []),
+}));
 
 export const BUILD_TASKS: RunTasks = {
   ...Object.fromEntries(packageBuildTasks),
@@ -21,6 +50,6 @@ export const BUILD_TASKS: RunTasks = {
     cache: createBuildCache("genshin-world", PACKAGE_REWRITTEN_PATTERNS, [PARITY_BUILD_PATTERN]),
     command: "pnpm build:parity",
     cwd: `${PACKAGES_DIRECTORY}/genshin-world`,
-    dependsOn: [getBuildTaskName("genshin-world")],
+    dependsOn: [getScriptTaskName("build", "genshin-world")],
   },
 };

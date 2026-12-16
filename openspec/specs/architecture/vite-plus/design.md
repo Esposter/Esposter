@@ -4,7 +4,7 @@
 
 ## The task cache
 
-The library builds and the whole-repository checks run as tasks of the root `vite.config.ts`, which composes them from the modules in `vite/` — `format:check`, `lint`, `typecheck`, and one `build:<directory>` per package, which `build:packages` orders, and `build:parity` for the parity page — under `vp run`, which traces every file a task and its child processes open, probe or list, and replays the recorded run only when each still matches. A task replays only when every file its command read still matches the recorded run, and otherwise runs the command under the tracer again and records the new one:
+The library builds and the checks run as tasks of the root `vite.config.ts`, which composes them from the modules in `vite/` — `format:check`, `lint`, `typecheck`, one `build:<directory>` per package, which `build:packages` orders, one `typecheck:<directory>` per project, and `build:parity` for the parity page — under `vp run`, which traces every file a task and its child processes open, probe or list, and replays the recorded run only when each still matches. A task replays only when every file its command read still matches the recorded run, and otherwise runs the command under the tracer again and records the new one:
 
 ```mermaid
 flowchart TD
@@ -16,18 +16,38 @@ flowchart TD
 
 How CI carries the cache and why a hit needs the install are in [monorepo tooling](../monorepo-tooling/design.md) under `## CI job shape`. Tasks are cached by default, so no `--cache` flag is written; it exists to cache a plain script. The same tasks cache locally, natively on a Windows host: an unchanged `vp run build:packages` replays in seconds where it builds in a minute.
 
-**A cached command is a task, never a script.** A script carries no cache settings, and a task may not share a script's name, so a script that needs caching moves into a task under its own name and the script is deleted — `build:packages`, `lint` and `typecheck` are `vp run <name>`, and so are the leaves those aggregates run (`lint:oxlint`, `typecheck:workspace` and the rest, each with its own command). The aggregates stay uncached, since one with no inputs of its own would replay a verdict no leaf produced, so the cache lives on the leaves. Every leaf is cached, `typecheck:workspace` included: its check reads and writes across `apps/web/.nuxt`, and `vp` traces what it read, so it replays only when nothing it read changed. A task that writes nothing anyone reads keeps no outputs, so its replay restores nothing and is the verdict alone.
+**A cached command is a task, never a script.** A script carries no cache settings, and a task may not share a script's name, so a script that needs caching moves into a task under its own name and the script is deleted — `build:packages`, `lint` and `typecheck` are `vp run <name>`, and so are the leaves those aggregates run (`lint:oxlint`, `typecheck:web` and the rest, each with its own command). The aggregates stay uncached, since one with no inputs of its own would replay a verdict no leaf produced, so the cache lives on the leaves. Every leaf is cached, `typecheck:web` included: its check reads and writes across `apps/web/.nuxt`, and `vp` traces what it read, so it replays only when nothing it read changed. A task that writes nothing anyone reads keeps no outputs, so its replay restores nothing and is the verdict alone.
 
-**A command earns a task only when a replay is as good as a run, and a run costs enough to skip.** Three things hold together: the command's result depends on nothing but files the tracer sees, it is slow enough that a hit saves a job real time, and something runs it again on a tree that has not changed — a rerun, a re-push, a second workflow on the same commit. Everything else stays a script, which is the default rather than a task waiting to be promoted:
+**Every check and build is a cached task; a script stays a script only for its effect or a fresh reading, and the app build is the one build below that cannot replay.** A task costs one entry in a map the tracer keeps right, and a replay is as good as a run whenever the command's result depends on nothing but files the tracer sees, so the cost is never weighed command by command. A command stays a plain script when it is:
 
-- **A command run for its effect or a fresh reading** — `dev`, `release`, the `lint:fix` passes, and `bench:ci`, whose whole job is measuring again, so a replay would hand back an old measurement.
-- **A command reading what the tracer cannot see** — the network, a git remote, the clock.
+- **Run for its effect or a fresh reading** — `dev`, `release`, the `lint:fix` passes, and `bench:ci`, whose whole job is measuring again, so a replay would hand back an old measurement.
+- **Reading what the tracer cannot see** — the network, a git remote, the clock.
 
-**Rejected: keeping `format:check` a script.** A hit still pays the install, so caching looks like it saves little. It is a task because the check reruns on an unchanged tree (a rerun, a re-push), where a hit restores the verdict and a pass runs the formatter over the whole workspace. Do not move it back to a script.
+`format:check` is a task by this rule, and a check that pays the install on a hit still saves its pass. Do not move it back to a script.
 
 **Rejected: caching the app build.** A replay of `build:app` would have to restore the app's build output directory, which the build itself creates. A fresh CI checkout lacks it, while the recorded run's listing of `apps/web` names it, so the listing misses, and no sampled CI run replayed. Carrying the output would restore and save a large directory on every run, most of them a new commit that rebuilds anyway, to save only a rerun of an unchanged tree. The app build is therefore the call site `pnpm -C apps/web build`, uncached in CI, and not a task.
 
+**Rejected: one `typecheck` task over every package.** It was `pnpm -r --parallel typecheck` as one leaf, so any edit anywhere missed the whole verdict and every package checked again, though a leaf package's edit reaches only itself and what reads it. Per-project leaves replay the rest.
+
+**Rejected: generating `test` and `bench` leaves.** The generator would take either script name, but nothing it could cache qualifies. Every package's `test` is `vitest` in watch mode, which never ends, and the suite runs as one root run over the projects. `bench` measures again by design, and the browser suites need a browser and run on the nightly. A script that is a one-shot, repeatable check of traced files gains its leaves by being passed to `readScriptTasks` and nothing else.
+
 **Rejected: caching the test and coverage shards with the task cache.** No shard replayed in a measured run, because a test's inputs are the whole app, so every commit changes them. The cost was a second task layer to keep.
+
+**A script every project declares is one generated task per project.** `build` and `typecheck` are declared by almost every package, so no task for them is written by hand. `readWorkspaceProjects` lists the members `pnpm-workspace.yaml` declares, through the reader the workspace tests use, and `readScriptTasks` makes one `<script>:<directory>` task of each member that declares the script, run as `pnpm <script>` in the member's folder. The flags a member needs stay in its own manifest. A new package, app or script folder gains its tasks by declaring the script, and nothing under `vite/` changes.
+
+```mermaid
+flowchart TD
+  W["pnpm-workspace.yaml globs"] --> P["readWorkspaceProjects: every member and its manifest"]
+  P --> S["readScriptTasks: one task per member declaring the script"]
+  S --> B["build:&lt;directory&gt;, ordered after its dependencies' builds"]
+  S --> T["typecheck:&lt;directory&gt;"]
+  B --> A["build:packages"]
+  T --> Z["typecheck"]
+```
+
+The cache follows the workspace graph without a graph written for it. A build is ordered after the builds of the workspace packages its manifest names, so an edit rebuilds the package and everything downstream. A typecheck is ordered after nothing, since it is keyed on what it read: a typecheck that reads a sibling's source misses when that source changes, and one that never touched it replays. A typecheck leaf is no build's dependent because CI hands the checks the package builds as an artifact, and a leaf that ran them would rebuild every library on a branch the remote cache holds none for. A check that is one tool pass over the whole repository, such as the oxlint pass, stays one task, since splitting a pass that needs the whole program only repeats it. `scripts/src/workspace/ci/runTasks.test.ts` holds the generated sets to the manifests, and the one thing a task name can collide on, two folders of one name, throws when the config loads.
+
+A run of many leaves takes `vp`'s concurrency limit, four tasks at a time, where `pnpm -r --parallel` started every package at once. The bound is the machine-efficiency design's; whether it changes a cold run's wall time has not been measured.
 
 **A file a task reads and rewrites is traced, not subtracted.** `vp` caches a task that reads and rewrites a file, and a replay restores that file from the task's outputs, so a check carries no list of the files it rewrites: each project's build info is read and written like any other file. The root check keeps its build info under `node_modules/.cache` rather than beside the root tsconfig, since every package build lists the workspace root and a new file there would miss them all. A package build still subtracts what its own build writes, such as `dist` and its barrels, since those are its outputs and no input of it. pnpm's own install and run state is subtracted from every task, since no build's result depends on it and the dependencies themselves are traced file by file. That listing misses a temporary pnpm writes into the workspace root and removes before the run ends, which is why the run state's pattern names the root and not a package. A test pinning the list would restate the config, so none exists.
 
@@ -61,13 +81,13 @@ Every TypeScript script runs under plain `node`: every source file is erasable (
 
 ## Key files
 
-| File                                          | Role                                                                                   |
-| :-------------------------------------------- | :------------------------------------------------------------------------------------- |
-| `vite.config.ts`                              | composes the formatter, linter and `run` settings; the tasks themselves are in `vite/` |
-| `vite/*Tasks.ts`, `vite/services/`            | each cached build and check; a build subtracts the files it writes                     |
-| `pnpm-workspace.yaml`                         | the `vite-plus` catalog entry and the overrides that leave one copy of each tool       |
-| `.github/actions/run-cached-task/action.yaml` | restores the task cache, runs the task, saves the cache when it executed               |
-| `scripts/src/updateNode/index.ts`             | pins node through `vp env pin` and cleans through `vp env clean`                       |
+| File                                          | Role                                                                                                                               |
+| :-------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
+| `vite.config.ts`                              | composes the formatter, linter and `run` settings; the tasks themselves are in `vite/`                                             |
+| `vite/*Tasks.ts`, `vite/services/`            | the hand-written checks, and the per-project build and typecheck tasks generated by `readScriptTasks` from `readWorkspaceProjects` |
+| `pnpm-workspace.yaml`                         | the `vite-plus` catalog entry and the overrides that leave one copy of each tool                                                   |
+| `.github/actions/run-cached-task/action.yaml` | restores the task cache, runs the task, saves the cache when it executed                                                           |
+| `scripts/src/updateNode/index.ts`             | pins node through `vp env pin` and cleans through `vp env clean`                                                                   |
 
 ## Sources
 

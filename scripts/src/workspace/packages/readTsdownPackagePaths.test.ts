@@ -1,5 +1,5 @@
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { readWorkspacePackageDirectories } from "#src/services/shared/readWorkspacePackageDirectories";
+import { readWorkspacePackageDirectories } from "@esposter/configuration/read-workspace-package-directories";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe } from "vitest";
