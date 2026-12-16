@@ -7,14 +7,13 @@ import { CLIP_LENGTH } from "#src/services/genshinAssets/music/constants";
 import { readCurves } from "#src/services/genshinAssets/music/readCurves";
 import { readProperties } from "#src/services/genshinAssets/music/readProperties";
 import { skipAuxiliary } from "#src/services/genshinAssets/music/skipAuxiliary";
+import { skipEffects } from "#src/services/genshinAssets/music/skipEffects";
 import { skipPositioning } from "#src/services/genshinAssets/music/skipPositioning";
 import { skipRangedProperties } from "#src/services/genshinAssets/music/skipRangedProperties";
 import { skipSource } from "#src/services/genshinAssets/music/skipSource";
 import { skipStateChunk } from "#src/services/genshinAssets/music/skipStateChunk";
 import { exhaustiveGuard } from "@esposter/shared";
 
-// A node's effect in its slot: its index, its id, whether it is a share set and whether it is rendered
-const EFFECT_LENGTH = 7;
 // A bus's duck: the bus it ducks, the volume, its fades, its curve and the property it ducks
 const DUCK_LENGTH = 18;
 // What a sound bank's node or bus says of how loud it plays, read as Wwise lays it out at bank version 134 (after
@@ -41,8 +40,7 @@ export const parseWwiseNode = ({ data, type }: SoundBankObject): WwiseNode => {
       // Its limits and channel configuration, its recovery time and its largest duck
       reader.skip(16);
       reader.skip(reader.readUInt32() * DUCK_LENGTH);
-      const effectCount = reader.readUInt8();
-      if (effectCount > 0) reader.skip(1 + effectCount * EFFECT_LENGTH);
+      skipEffects(reader);
       // Its mixer plugin and whether that is a share set, then whether it overrides its attachments
       reader.skip(6);
       return { busId: 0, curves: readCurves(reader), parentId, properties, sourceIds };
@@ -71,8 +69,7 @@ export const parseWwiseNode = ({ data, type }: SoundBankObject): WwiseNode => {
       exhaustiveGuard(type);
   }
   reader.skip(1);
-  const effectCount = reader.readUInt8();
-  if (effectCount > 0) reader.skip(1 + effectCount * EFFECT_LENGTH);
+  skipEffects(reader);
   reader.skip(1);
   const busId = reader.readUInt32();
   const parentId = reader.readUInt32();
