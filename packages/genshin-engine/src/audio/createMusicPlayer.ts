@@ -24,6 +24,15 @@ export const createMusicPlayer = (
   destination: AudioNode = context.destination,
 ): MusicPlayer => {
   let output: GainNode | undefined;
+  const instrumentWaveMap = new Map<Instrument, PeriodicWave>();
+  const getWave = (instrument: Instrument) => {
+    let wave = instrumentWaveMap.get(instrument);
+    if (!wave) {
+      wave = createInstrumentWave(context, instrument);
+      instrumentWaveMap.set(instrument, wave);
+    }
+    return wave;
+  };
   const instrumentSoundMap = new Map<
     Instrument,
     Map<number, { noiseBuffer?: AudioBuffer | undefined; wave: PeriodicWave }>
@@ -36,10 +45,7 @@ export const createMusicPlayer = (
     }
     let sound = sounds.get(voiceIndex);
     if (!sound) {
-      sound = {
-        noiseBuffer: createNoiseBuffer(context, instrument.noiseBands, voiceIndex),
-        wave: createInstrumentWave(context, instrument),
-      };
+      sound = { noiseBuffer: createNoiseBuffer(context, instrument.noiseBands, voiceIndex), wave: getWave(instrument) };
       sounds.set(voiceIndex, sound);
     }
     return sound;
