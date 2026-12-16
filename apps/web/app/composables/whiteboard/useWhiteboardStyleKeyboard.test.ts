@@ -2,12 +2,12 @@
 import type { WhiteboardEditState } from "#src/models/whiteboard/WhiteboardEditState";
 import type { ArrowElement, ImageElement, TextElement } from "vue-block-editor-headless";
 
+import { createMountedSurface } from "#src/composables/shared/createMountedSurface.test";
 import { useWhiteboardStyleKeyboard } from "#src/composables/whiteboard/useWhiteboardStyleKeyboard";
 import { createWhiteboardEditState, pressKey, WHITEBOARD_ARROW } from "#src/services/whiteboard/constants.test";
 import { createProcessShape } from "#src/services/whiteboard/createProcessShape.test";
 import { undoWhiteboardEdit } from "#src/services/whiteboard/edit/undoWhiteboardEdit";
 import { useWhiteboardStyleClipboardStore } from "#src/store/resource/whiteboard/styleClipboard";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 import {
@@ -24,14 +24,7 @@ import {
 
 // The style keys mounted as a surface, so their commands are bound for as long as the mount lasts
 const mountStyleKeyboard = (editState: Ref<WhiteboardEditState>, selectedIds: Ref<string[]>) =>
-  mountSuspended(
-    defineComponent({
-      render: () => h("div"),
-      setup: () => {
-        useWhiteboardStyleKeyboard(editState, selectedIds, ref(false));
-      },
-    }),
-  );
+  createMountedSurface(() => useWhiteboardStyleKeyboard(editState, selectedIds, ref(false)));
 
 const createArrow = (id: string, start: ArrowElement["start"], end: ArrowElement["end"]): ArrowElement => ({
   ...WHITEBOARD_ARROW,

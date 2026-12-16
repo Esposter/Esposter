@@ -6,7 +6,7 @@ import { MAX_WHITEBOARD_HISTORY_SIZE } from "#src/services/resource/whiteboard/c
 import { WHITEBOARD_DUPLICATE_OFFSET } from "#src/services/whiteboard/edit/constants";
 import { createHistory } from "@esposter/shared";
 import { v7 } from "uuid";
-import { describe } from "vitest";
+import { describe, onTestFinished } from "vitest";
 import {
   ArrowheadKind,
   ArrowPathKind,
@@ -81,6 +81,17 @@ export const createWhiteboardShape = (
   width: number,
   height: number,
 ): ShapeElement => ({ ...WHITEBOARD_PROCESS, height, id, width, x, y });
+
+// A field of a tag appended to the page and focused, removed when the test ends, so a key typed into it is text
+export const focusField = (tagName: string) => {
+  const element = document.createElement(tagName);
+  document.body.append(element);
+  onTestFinished(() => {
+    element.remove();
+  });
+  element.focus();
+  return element;
+};
 
 // The event is dispatched on its target, so the target it reports is the element the key was pressed in
 export const pressKey = (init: KeyboardEventInit, target: EventTarget = document.body): KeyboardEvent => {

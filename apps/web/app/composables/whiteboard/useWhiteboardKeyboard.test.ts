@@ -6,6 +6,7 @@ import { useWhiteboardKeyboard } from "#src/composables/whiteboard/useWhiteboard
 import { GestureTool } from "#src/models/whiteboard/GestureTool";
 import {
   createWhiteboardEditState,
+  focusField,
   pressKey,
   WHITEBOARD_ARROW,
   WHITEBOARD_ARROW_ID,
@@ -210,12 +211,7 @@ describe(useWhiteboardKeyboard, () => {
   test("a key typed into a text field is no whiteboard key", async () => {
     expect.hasAssertions();
 
-    const input = document.createElement("input");
-    document.body.append(input);
-    onTestFinished(() => {
-      input.remove();
-    });
-    input.focus();
+    focusField("input");
     const editState = ref(createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS] }));
     const selectedIds = ref([WHITEBOARD_PROCESS_ID]);
     const deletingIds = ref<string[]>([]);
@@ -269,12 +265,7 @@ describe(useWhiteboardKeyboard, () => {
   test("a shortcut typed into a text field is text", async () => {
     expect.hasAssertions();
 
-    const textarea = document.createElement("textarea");
-    document.body.append(textarea);
-    onTestFinished(() => {
-      textarea.remove();
-    });
-    textarea.focus();
+    focusField("textarea");
     const editState = ref(createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS] }));
     const selectedIds = ref<string[]>([WHITEBOARD_PROCESS_ID]);
     const deletingIds = ref<string[]>([]);
@@ -323,12 +314,7 @@ describe(useWhiteboardKeyboard, () => {
   test("q typed into a text edit is not a lock", async () => {
     expect.hasAssertions();
 
-    const textarea = document.createElement("textarea");
-    document.body.append(textarea);
-    onTestFinished(() => {
-      textarea.remove();
-    });
-    textarea.focus();
+    focusField("textarea");
     const editState = ref(createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS] }));
     const selectedIds = ref([WHITEBOARD_PROCESS_ID]);
     const deletingIds = ref<string[]>([]);

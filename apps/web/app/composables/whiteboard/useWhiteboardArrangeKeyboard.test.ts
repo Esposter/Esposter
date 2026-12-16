@@ -1,10 +1,10 @@
 // @vitest-environment nuxt
 import type { WhiteboardEditState } from "#src/models/whiteboard/WhiteboardEditState";
 
+import { createMountedSurface } from "#src/composables/shared/createMountedSurface.test";
 import { useWhiteboardArrangeKeyboard } from "#src/composables/whiteboard/useWhiteboardArrangeKeyboard";
 import { createWhiteboardEditState, pressKey } from "#src/services/whiteboard/constants.test";
 import { createProcessShape } from "#src/services/whiteboard/createProcessShape.test";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
 
@@ -13,15 +13,7 @@ const mountArrangeKeyboard = (
   editState: Ref<WhiteboardEditState>,
   selectedIds: Ref<string[]>,
   isDeleteOpen: Ref<boolean> = ref(false),
-) =>
-  mountSuspended(
-    defineComponent({
-      render: () => h("div"),
-      setup: () => {
-        useWhiteboardArrangeKeyboard(editState, selectedIds, isDeleteOpen);
-      },
-    }),
-  );
+) => createMountedSurface(() => useWhiteboardArrangeKeyboard(editState, selectedIds, isDeleteOpen));
 
 describe(useWhiteboardArrangeKeyboard, () => {
   const FIRST_ID = v7();

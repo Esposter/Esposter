@@ -1,28 +1,21 @@
 // @vitest-environment nuxt
+import { createMountedSurface } from "#src/composables/shared/createMountedSurface.test";
 import { useWhiteboardViewportKeyboard } from "#src/composables/whiteboard/useWhiteboardViewportKeyboard";
 import {
   createWhiteboardEditState,
+  focusField,
   pressKey,
   WHITEBOARD_PROCESS,
   WHITEBOARD_PROCESS_ID,
 } from "#src/services/whiteboard/constants.test";
 import { useWhiteboardEditorStore } from "#src/store/resource/whiteboard/editor";
 import { useWhiteboardStore } from "#src/store/resource/whiteboard/index";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { v7 } from "uuid";
-import { describe, expect, onTestFinished, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 // The viewport keyboard mounted as a surface, so its commands and key listeners are bound for as long as the mount
 // Lasts
-const mountViewportKeyboard = () =>
-  mountSuspended(
-    defineComponent({
-      render: () => h("div"),
-      setup: () => {
-        useWhiteboardViewportKeyboard();
-      },
-    }),
-  );
+const mountViewportKeyboard = () => createMountedSurface(useWhiteboardViewportKeyboard);
 
 describe(useWhiteboardViewportKeyboard, () => {
   // A canvas 400 units square, so a 100-unit process fits it at full size
@@ -131,12 +124,7 @@ describe(useWhiteboardViewportKeyboard, () => {
   ])("$title", async ({ isPanning, tagName }) => {
     expect.hasAssertions();
 
-    const element = document.createElement(tagName);
-    document.body.append(element);
-    onTestFinished(() => {
-      element.remove();
-    });
-    element.focus();
+    const element = focusField(tagName);
     const whiteboardEditorStore = useWhiteboardEditorStore();
     const { isSpaceHeld } = storeToRefs(whiteboardEditorStore);
     await mountViewportKeyboard();
