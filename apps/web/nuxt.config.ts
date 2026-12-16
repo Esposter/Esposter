@@ -9,6 +9,7 @@ import { fonts } from "#configuration/fonts";
 import { ignore } from "#configuration/ignore";
 import { image } from "#configuration/image";
 import { imports } from "#configuration/imports";
+import { moduleCompatibilityHooks } from "#configuration/moduleCompatibility";
 import { modules } from "#configuration/modules";
 import { nitro } from "#configuration/nitro";
 import { ogImage } from "#configuration/ogImage";
@@ -33,7 +34,7 @@ export default defineNuxtConfig({
   devtools,
   experimental,
   fonts,
-  hooks: { ...typescriptHooks, ...viteHooks },
+  hooks: { ...moduleCompatibilityHooks, ...typescriptHooks, ...viteHooks },
   ignore,
   image,
   imports,

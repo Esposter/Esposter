@@ -57,7 +57,7 @@ These **pre-release packages sit in production paths**:
 
 | Package                       | Role                  | Why it's accepted                                                                                         |
 | ----------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------- |
-| `nuxt` (nightly, 5.x)         | Framework             | Nuxt 5 runs on Nitro 3 and h3 2, which the app moved to ahead of release rather than in one jump after it |
+| `nuxt` (alpha, 5.x)           | Framework             | Nuxt 5 runs on Nitro 3 and h3 2, which the app moved to ahead of release rather than in one jump after it |
 | `nitro` (3.x rc)              | Server runtime        | Nuxt 5's own runtime, built against its rc; it brings its own `unstorage` 2 beta, which nothing pins      |
 | `drizzle-orm` / `drizzle-kit` | Core ORM + migrations | v1 API is stable in practice and the schema/query migration is complete                                   |
 
