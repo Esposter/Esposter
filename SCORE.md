@@ -9,7 +9,7 @@
 | Code Quality         | 10 / 10 | Guard clauses, `neverthrow` over `try`/`catch`, every `@TODO` tracked             |
 | Testing              | 10 / 10 | Several thousand test files; only Phaser store gaps remain                        |
 | Security             | 9 / 10  | CSP trade-offs documented                                                         |
-| Dependencies         | 8 / 10  | Nuxt 5 and Nitro 3 nightlies and the Drizzle RC in production                     |
+| Dependencies         | 8 / 10  | Nuxt 5 alpha, Nitro 3 RC and the Drizzle RC in production                         |
 | Styling              | 9 / 10  | Attributify enforced; one UI library, one palette; no app visual regression tests |
 | CI / CD              | 10 / 10 | Cached reusable build; SHA-pinned actions; least-privilege; CodeQL on `main`      |
 | Bundle & Performance | 9 / 10  | Vite auto-splits; exact bundle-size record; app bundle ungated                    |
