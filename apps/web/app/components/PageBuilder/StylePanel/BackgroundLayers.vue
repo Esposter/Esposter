@@ -1,12 +1,10 @@
 <script setup lang="ts">
+import type { BackgroundLayer } from "#src/models/pageBuilder/BackgroundLayer";
+
 import { splitBackgroundLayers } from "#src/services/pageBuilder/splitBackgroundLayers";
 import { checkIsBlankText } from "@esposter/shared";
 import { v7 } from "uuid";
 
-interface Layer {
-  id: string;
-  value: string;
-}
 interface Props {
   // The background the node inherits while it sets no layer, shown as a note in place of the empty list
   placeholder?: string | undefined;
@@ -16,7 +14,8 @@ const modelValue = defineModel<string>({ required: true });
 defineProps<Props>();
 // Each layer is keyed by its own id rather than its place, so removing one keeps the unsaved draft of the layers after
 // It
-const toLayers = (value: string): Layer[] => splitBackgroundLayers(value).map((layer) => ({ id: v7(), value: layer }));
+const toLayers = (value: string): BackgroundLayer[] =>
+  splitBackgroundLayers(value).map((layer) => ({ id: v7(), value: layer }));
 // An added layer stays in the list until it holds a value, since an empty one joins to nothing
 const layers = ref(toLayers(modelValue.value));
 const joinLayers = () =>

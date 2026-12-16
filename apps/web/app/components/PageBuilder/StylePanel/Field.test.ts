@@ -129,8 +129,6 @@ describe("pageBuilderStylePanelField", () => {
       await input.setValue("");
 
       expect(document.activeElement).toBe(input.element);
-
-      component.unmount();
     });
 
     test("a border's width offers every length unit but the percentage", async () => {
