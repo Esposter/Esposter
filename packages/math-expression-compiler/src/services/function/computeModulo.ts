@@ -13,10 +13,10 @@ export const computeModulo = (dividend: number, divisor: number): number => {
     // A zero residue is zero of either sign, so it is returned as the positive zero
     if (remainder === 0) return 0;
     // The remainder takes the dividend's sign, so it moves to the divisor's sign where the two differ
-    return Math.sign(remainder) === Math.sign(divisor) ? remainder : remainder + divisor;
+    else return Math.sign(remainder) === Math.sign(divisor) ? remainder : remainder + divisor;
   }
 
   const quotient = dividend / divisor;
   if (checkIsNearlyEqual(quotient, Math.round(quotient))) return 0;
-  return dividend - divisor * Math.floor(quotient);
+  else return dividend - divisor * Math.floor(quotient);
 };

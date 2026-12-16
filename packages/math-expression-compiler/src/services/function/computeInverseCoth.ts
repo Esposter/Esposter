@@ -3,6 +3,6 @@
 export const computeInverseCoth = (value: number): number => {
   const magnitude = Math.abs(value);
   if (magnitude < 1) return Number.NaN;
-  if (magnitude === 1) return value * Number.POSITIVE_INFINITY;
-  return Math.sign(value) * 0.5 * Math.log1p(2 / (magnitude - 1));
+  else if (magnitude === 1) return value * Number.POSITIVE_INFINITY;
+  else return Math.sign(value) * 0.5 * Math.log1p(2 / (magnitude - 1));
 };
