@@ -46,8 +46,8 @@ export const openWitnessPage = async (
     requestedWidth: width,
   });
   const height = Math.round((pageWidth / referenceWidth) * referenceHeight);
-  // The reference is read at its own size by `readReferenceImage`, which owns why a WebP's shrink is left to the
-  // Resize
+  // The reference is resized to the page's size by `readReferenceImage`, which owns why a WebP's shrink is left to
+  // The resize
   const image = await readReferenceImage(referencePath, pageWidth, height);
   const { close, page } = await openParityPage({
     height,
