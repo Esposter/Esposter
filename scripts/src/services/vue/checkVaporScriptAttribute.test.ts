@@ -1,7 +1,7 @@
 import { checkVaporScriptAttribute } from "#src/services/vue/checkVaporScriptAttribute";
 import { describe, expect, test } from "vitest";
 
-describe("checkVaporScriptAttribute", () => {
+describe(checkVaporScriptAttribute, () => {
   test("a script block that names vapor is found", () => {
     expect.hasAssertions();
 

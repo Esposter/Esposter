@@ -1,7 +1,7 @@
 import { findVaporMarkedFiles } from "#src/services/vue/findVaporMarkedFiles";
 import { describe, expect, test } from "vitest";
 
-describe("findVaporMarkedFiles", () => {
+describe(findVaporMarkedFiles, () => {
   test("a component that names vapor on its script block fails the scan", () => {
     expect.hasAssertions();
 
