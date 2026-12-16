@@ -4,23 +4,23 @@ import { describe, expect, test } from "vitest";
 describe(getStaleNames, () => {
   const path = "";
   const sourceNames = new Set(["a", "aB", "b"]);
+  const staleName = { name: "aC", path };
 
-  // The whole reason this scan exists: a scan that reports nothing reads exactly like a current tree, so the
-  // First thing it owes is a planted violation it does report
+  // The whole reason this scan exists: a scan that reports nothing reads exactly like a current tree, so the first
+  // thing it owes is a planted violation it does report
   test("reports a code name the source no longer holds", () => {
     expect.hasAssertions();
 
-    expect(getStaleNames([{ path, text: "`aC`" }], sourceNames)).toStrictEqual([{ name: "aC", path }]);
+    expect(getStaleNames([{ path, text: "`aC`" }], sourceNames)).toStrictEqual([staleName]);
   });
 
   test("reports a name once per page", () => {
     expect.hasAssertions();
 
-    expect(getStaleNames([{ path, text: "`aC` `aC`" }], sourceNames)).toStrictEqual([{ name: "aC", path }]);
+    expect(getStaleNames([{ path, text: "`aC` `aC`" }], sourceNames)).toStrictEqual([staleName]);
   });
 
-  // A placeholder word inside a longer word is not a placeholder: substring matching suppressed every real name
-  // Spelling one — and a stale name that reads as English is the one nobody notices
+  // A placeholder word inside a longer word is not a placeholder, so a stale name that reads as English is reported
   test.each(["readBare", "readFooter"])("reports %s, whose word merely spells a placeholder", (name) => {
     expect.hasAssertions();
 
@@ -30,14 +30,14 @@ describe(getStaleNames, () => {
   test("reports the callee of a cited call", () => {
     expect.hasAssertions();
 
-    expect(getStaleNames([{ path, text: "`aC(a)`" }], sourceNames)).toStrictEqual([{ name: "aC", path }]);
+    expect(getStaleNames([{ path, text: "`aC(a)`" }], sourceNames)).toStrictEqual([staleName]);
   });
 
   test("reports every bound name of a cited destructure", () => {
     expect.hasAssertions();
 
     expect(getStaleNames([{ path, text: "`{ aB, aC, aD }`" }], sourceNames)).toStrictEqual([
-      { name: "aC", path },
+      staleName,
       { name: "aD", path },
     ]);
   });

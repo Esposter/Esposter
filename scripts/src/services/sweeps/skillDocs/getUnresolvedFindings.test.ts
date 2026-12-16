@@ -5,12 +5,13 @@ import { describe, expect, test } from "vitest";
 describe(getUnresolvedFindings, () => {
   const path = ".agents/skills/a/SKILL.md";
   const target = ".agents/skills/a/references/a.md";
+  const unresolvedFinding = { detail: "-> a.md", path, type: SkillDocsFindingType.Unresolved };
 
   test("reports a citation resolving to no file", () => {
     expect.hasAssertions();
 
     expect(getUnresolvedFindings([{ path, text: "`references/a.md`" }], new Set([path]))).toStrictEqual([
-      { detail: "-> a.md", path, type: SkillDocsFindingType.Unresolved },
+      unresolvedFinding,
     ]);
   });
 
@@ -46,14 +47,14 @@ describe(getUnresolvedFindings, () => {
         ],
         new Set([path]),
       ),
-    ).toStrictEqual([{ detail: "-> a.md", path, type: SkillDocsFindingType.Unresolved }]);
+    ).toStrictEqual([unresolvedFinding]);
   });
 
   test("still reports a line naming its own skill", () => {
     expect.hasAssertions();
 
     expect(getUnresolvedFindings([{ path, text: "the `a` skill's `references/a.md`" }], new Set([path]))).toStrictEqual(
-      [{ detail: "-> a.md", path, type: SkillDocsFindingType.Unresolved }],
+      [unresolvedFinding],
     );
   });
 });

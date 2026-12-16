@@ -5,12 +5,17 @@ import { describe, expect, test } from "vitest";
 describe(getUnindexedFindings, () => {
   const skillPath = ".agents/skills/a/SKILL.md";
   const pagePath = ".agents/skills/a/references/a.md";
+  const unindexedFinding = {
+    detail: "no SKILL.md index line names it",
+    path: pagePath,
+    type: SkillDocsFindingType.Unindexed,
+  };
 
   test("reports a page its own SKILL.md never names", () => {
     expect.hasAssertions();
 
     expect(getUnindexedFindings([{ path: skillPath, text: "" }], [{ path: pagePath, text: "" }])).toStrictEqual([
-      { detail: "no SKILL.md index line names it", path: pagePath, type: SkillDocsFindingType.Unindexed },
+      unindexedFinding,
     ]);
   });
 
@@ -39,9 +44,7 @@ describe(getUnindexedFindings, () => {
         [{ path: skillPath, text: "- **A rule** (`references/a.md`)." }],
         [{ path: pagePath, text: "" }],
       ),
-    ).toStrictEqual([
-      { detail: "no SKILL.md index line names it", path: pagePath, type: SkillDocsFindingType.Unindexed },
-    ]);
+    ).toStrictEqual([unindexedFinding]);
   });
 
   // A rule table's cell citing the page beside its rule says no more about when to read it than prose does
@@ -53,9 +56,7 @@ describe(getUnindexedFindings, () => {
         [{ path: skillPath, text: "| A rule | `a` (`references/a.md`) — a |" }],
         [{ path: pagePath, text: "" }],
       ),
-    ).toStrictEqual([
-      { detail: "no SKILL.md index line names it", path: pagePath, type: SkillDocsFindingType.Unindexed },
-    ]);
+    ).toStrictEqual([unindexedFinding]);
   });
 
   // The index line has to be in the page's own skill; another skill naming the same filename is not coverage
@@ -70,8 +71,6 @@ describe(getUnindexedFindings, () => {
         ],
         [{ path: pagePath, text: "" }],
       ),
-    ).toStrictEqual([
-      { detail: "no SKILL.md index line names it", path: pagePath, type: SkillDocsFindingType.Unindexed },
-    ]);
+    ).toStrictEqual([unindexedFinding]);
   });
 });
