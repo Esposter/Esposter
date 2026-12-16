@@ -1,3 +1,4 @@
+import D1WritePermissionGroup from "#src/cloudflare/constants/D1WritePermissionGroup";
 import { tokenAdminProvider } from "#src/cloudflare/providers/tokenAdminProvider";
 import { getAccountTokenPermissionGroupId } from "#src/cloudflare/services/getAccountTokenPermissionGroupId";
 import { getAccountWideResources } from "#src/cloudflare/services/getAccountWideResources";
@@ -18,7 +19,7 @@ export const tokEsposterInfra: cloudflare.AccountToken = new cloudflare.AccountT
         effect: "allow",
         permissionGroups: [
           "Account Settings Read",
-          "D1 Write",
+          D1WritePermissionGroup,
           "Queues Write",
           "Workers R2 Storage Write",
           "Workers Scripts Write",

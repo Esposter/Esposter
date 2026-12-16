@@ -1,3 +1,4 @@
+import D1WritePermissionGroup from "#src/cloudflare/constants/D1WritePermissionGroup";
 import { tokenAdminProvider } from "#src/cloudflare/providers/tokenAdminProvider";
 import { getAccountTokenPermissionGroupId } from "#src/cloudflare/services/getAccountTokenPermissionGroupId";
 import { getAccountWideResources } from "#src/cloudflare/services/getAccountWideResources";
@@ -17,7 +18,7 @@ export const tokEsposterRemoteCache: cloudflare.AccountToken = new cloudflare.Ac
         effect: "allow",
         permissionGroups: [
           "Account Settings Read",
-          "D1 Write",
+          D1WritePermissionGroup,
           "Workers R2 Storage Write",
           "Workers Scripts Write",
         ].map((name) => ({ id: getAccountTokenPermissionGroupId(name) })),

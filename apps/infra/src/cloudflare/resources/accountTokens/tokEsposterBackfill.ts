@@ -1,3 +1,4 @@
+import D1WritePermissionGroup from "#src/cloudflare/constants/D1WritePermissionGroup";
 import { tokenAdminProvider } from "#src/cloudflare/providers/tokenAdminProvider";
 import { getAccountTokenPermissionGroupId } from "#src/cloudflare/services/getAccountTokenPermissionGroupId";
 import { getAccountWideResources } from "#src/cloudflare/services/getAccountWideResources";
@@ -14,7 +15,7 @@ export const tokEsposterBackfill: cloudflare.AccountToken = new cloudflare.Accou
     policies: [
       {
         effect: "allow",
-        permissionGroups: [{ id: getAccountTokenPermissionGroupId("D1 Write") }],
+        permissionGroups: [{ id: getAccountTokenPermissionGroupId(D1WritePermissionGroup) }],
         resources: JSON.stringify(getAccountWideResources()),
       },
     ],
