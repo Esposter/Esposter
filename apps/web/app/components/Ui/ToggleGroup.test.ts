@@ -92,10 +92,7 @@ describe("uiToggleGroup", () => {
       const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
       const component = mountInHost(UiToggleGroup<string>, {
         props: {
-          items: [
-            { title: "a", value: "a" },
-            { isDisabled: true, title: "b", value: "b" },
-          ],
+          items: [items[0], { ...items[1], isDisabled: true }],
           label,
           modelValue: "a",
           "onUpdate:modelValue": onUpdateModelValue,
@@ -114,14 +111,7 @@ describe("uiToggleGroup", () => {
 
       const description = "a";
       const component = mountInHost(UiToggleGroup<string>, {
-        props: {
-          items: [
-            { title: "a", value: "a" },
-            { description, isDisabled: true, title: "b", value: "b" },
-          ],
-          label,
-          modelValue: "a",
-        },
+        props: { items: [items[0], { ...items[1], description, isDisabled: true }], label, modelValue: "a" },
       });
       await flushPromises();
       const second = component.findAll('[role="radio"]')[1];
