@@ -12,7 +12,7 @@ import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKin
 import { CommissionKind } from "#src/models/commission/CommissionKind";
 import { Currency } from "#src/models/inventory/Currency";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
-import { LONG_TERM_MAJOR_VERSION, LONG_TERM_RESIN_COST } from "#src/services/commission/constants";
+import { COMMISSIONS_PER_DAY, LONG_TERM_MAJOR_VERSION, LONG_TERM_RESIN_COST } from "#src/services/commission/constants";
 import { createEmptyBands } from "#src/services/commission/createEmptyBands.test";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { resinParam } from "#src/services/originalResin/constants.test";
@@ -245,7 +245,10 @@ describe(useWorldCommissionClaims, () => {
 
     const { claims, commissionDay, wallet } = createClaims({
       ...baseClaims,
-      day: { ...dayWith(FINISH_PROGRESS), claimedCommissionIds: [1, 2, 3, 4] },
+      day: {
+        ...dayWith(FINISH_PROGRESS),
+        claimedCommissionIds: Array.from({ length: COMMISSIONS_PER_DAY }, (_value, index) => index + 1),
+      },
     });
     claims.claimKatheryneBonus();
 

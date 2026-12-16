@@ -34,7 +34,7 @@ describe(useMiningOutcrops, () => {
   // The region is placed directly rather than read, so the composable requests none of the game data
   const setup = (savedMinedOutcrops: MinedOutcrop[] = []) => {
     const now = { value: drawDay1.add({ hours: 6 }) };
-    startTestWorldSession({ gameDataBaseUrl: "https://example.test", getWorldNow: () => now.value });
+    startTestWorldSession({ gameDataBaseUrl: "", getWorldNow: () => now.value });
     startTestAdventureRank(30);
     const worldPickupsStore = useWorldPickupsStore();
     const breakOre = vi.spyOn(worldPickupsStore, "breakOre").mockImplementation(() => {});
