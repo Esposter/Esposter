@@ -5,7 +5,7 @@ import { describe, expect, test } from "vitest";
 import { shallowRef } from "vue";
 
 const READ_COUNT = 1000;
-const NAME_TEXT: Readonly<Record<string, string>> = { "1": "a" };
+const NAME_TEXT: Readonly<Record<string, string>> = { "1": " " };
 const worldSessionStore = startTestWorldSession({ nameText: NAME_TEXT });
 const worldTablesStore = useWorldTablesStore();
 // What a read is counted by: the length of the string or array it finds, so the compiler keeps each read; the

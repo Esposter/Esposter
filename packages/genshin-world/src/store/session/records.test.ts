@@ -85,7 +85,7 @@ const startRecords = () => {
 };
 
 describe(useWorldRecordsStore, () => {
-  const gameDataBaseUrl = "a";
+  const gameDataBaseUrl = " ";
   // The recipes the crafting screen and the bag both read, held as the one array the reader resolved
   const recipes: CraftingRecipe[] = [];
   const price: PaimonsBargainsRotation["characterPrice"] = { buyLimit: 1, costs: [], refresh: ShopRefresh.Monthly };

@@ -8,8 +8,8 @@ import { beforeEach, describe, expect, test } from "vitest";
 import { computed } from "vue";
 
 describe(useWorldSaveStore, () => {
-  const ADVENTURE_EXP = 5;
-  const TRAVELER_NAME = "Aether";
+  const ADVENTURE_EXP = -1;
+  const TRAVELER_NAME = " ";
 
   beforeEach(() => {
     setActivePinia(createPinia());
