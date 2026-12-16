@@ -15,8 +15,10 @@ export const readLocalization = async (language: string): Promise<ResolvedLocali
   const gameLanguage = getCanonicalLanguage(language);
   if (!gameLanguage || gameLanguage === DEFAULT_LANGUAGE) return english;
 
-  const gameText = await GameLanguageGameTextLoaderMap[gameLanguage]();
-  const localization = await readPersonaModule<Localization>(LOCALIZATIONS_DIRECTORY, gameLanguage);
+  const [gameText, localization] = await Promise.all([
+    GameLanguageGameTextLoaderMap[gameLanguage](),
+    readPersonaModule<Localization>(LOCALIZATIONS_DIRECTORY, gameLanguage),
+  ]);
   return localization
     ? { ...localization, gameText, strings: { ...english.strings, ...localization.strings } }
     : { ...english, gameText };
