@@ -6,7 +6,7 @@ import { createPdfAnnotationsState } from "#src/components/Pdf/Viewer/createPdfA
 import { createPdfDocument } from "#src/components/Pdf/Viewer/createPdfDocument.test";
 import { createPdfViewerState } from "#src/components/Pdf/Viewer/createPdfViewerState.test";
 import { setupIntersectionObserver } from "#src/components/Pdf/Viewer/setupIntersectionObserver.test";
-import PdfViewerSidebar from "#src/components/Pdf/Viewer/Sidebar.vue";
+import PdfViewerSidebar from "#src/components/Pdf/Viewer/Sidebar/Index.vue";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import { PdfSidebarTab } from "#src/models/pdf/PdfSidebarTab";
 import { UiStyles } from "#src/models/ui/UiStyle";
