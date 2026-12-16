@@ -1,10 +1,10 @@
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { TASK_CACHE_DATABASE_NAME, TASK_CACHE_ROOT } from "#src/services/worktree/create/constants";
 import { readTaskCacheDirectory } from "#src/services/worktree/create/readTaskCacheDirectory";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { createTempDirectorySync } from "@esposter/shared-node/cache";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 // A version folder of the checkout's task cache, holding a database when asked to
 const createVersionFolder = (checkout: string, version: string, hasDatabase: boolean): void => {
@@ -14,33 +14,25 @@ const createVersionFolder = (checkout: string, version: string, hasDatabase: boo
 };
 
 describe(readTaskCacheDirectory, () => {
-  let checkout: string;
-
-  beforeEach(() => {
-    checkout = createTempDirectorySync("read-task-cache-directory-");
-  });
-
-  afterEach(() => {
-    rmSync(checkout, { force: true, recursive: true });
-  });
+  const getCheckout = setupTemporaryRoot("read-task-cache-directory-");
 
   test("takes the newest version folder that holds a database, which is the format the installed vp writes", () => {
     expect.hasAssertions();
 
-    createVersionFolder(checkout, "v23", true);
-    createVersionFolder(checkout, "v24", true);
-    createVersionFolder(checkout, "v25", false);
+    createVersionFolder(getCheckout(), "v23", true);
+    createVersionFolder(getCheckout(), "v24", true);
+    createVersionFolder(getCheckout(), "v25", false);
 
-    expect(readTaskCacheDirectory(checkout)).toBe(join(checkout, TASK_CACHE_ROOT, "v24"));
+    expect(readTaskCacheDirectory(getCheckout())).toBe(join(getCheckout(), TASK_CACHE_ROOT, "v24"));
   });
 
   test("throws when no version folder holds a database", () => {
     expect.hasAssertions();
 
-    createVersionFolder(checkout, "v24", false);
+    createVersionFolder(getCheckout(), "v24", false);
 
-    expect(() => readTaskCacheDirectory(checkout)).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, checkout, "its task cache holds no version folder with a database").message}]`,
+    expect(() => readTaskCacheDirectory(getCheckout())).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, getCheckout(), "its task cache holds no version folder with a database").message}]`,
     );
   });
 });

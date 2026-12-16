@@ -1,10 +1,10 @@
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { copyTaskCache } from "#src/services/worktree/create/copyTaskCache";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { createTempDirectorySync } from "@esposter/shared-node/cache";
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(copyTaskCache, () => {
   const ARCHIVE_UUID = "5d3c2b1a-0f9e-4d8c-8b7a-6f5e4d3c2b1a";
@@ -23,21 +23,13 @@ describe(copyTaskCache, () => {
     for (const archive of archives) writeFileSync(join(directory, archive), "archive");
   };
 
-  let root: string;
-
-  beforeEach(() => {
-    root = createTempDirectorySync("copy-task-cache-");
-  });
-
-  afterEach(() => {
-    rmSync(root, { force: true, recursive: true });
-  });
+  const getRoot = setupTemporaryRoot("copy-task-cache-");
 
   test("refuses a copy whose database names an archive its source no longer holds", async () => {
     expect.hasAssertions();
 
-    const source = join(root, "source");
-    const destination = join(root, "destination");
+    const source = join(getRoot(), "source");
+    const destination = join(getRoot(), "destination");
     createCache(source, []);
     mkdirSync(destination);
 
@@ -49,8 +41,8 @@ describe(copyTaskCache, () => {
   test("copies the database and each archive beside it", async () => {
     expect.hasAssertions();
 
-    const source = join(root, "source");
-    const destination = join(root, "destination");
+    const source = join(getRoot(), "source");
+    const destination = join(getRoot(), "destination");
     createCache(source, [ARCHIVE_NAME]);
     mkdirSync(destination);
 
