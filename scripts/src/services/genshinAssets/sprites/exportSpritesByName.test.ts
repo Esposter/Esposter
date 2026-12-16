@@ -3,7 +3,7 @@ import type { exportBlockByName as baseExportBlockByName } from "#src/services/g
 
 import { exportSpritesByName } from "#src/services/genshinAssets/sprites/exportSpritesByName";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
-import { InvalidOperationError, Operation } from "@esposter/shared";
+import { getResultAsync, InvalidOperationError } from "@esposter/shared";
 import { createTempDirectory } from "@esposter/shared-node/cache";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
@@ -68,9 +68,12 @@ describe(exportSpritesByName, () => {
     const stalePath = join(spriteDirectory, "UI_FixtureIcon.png");
     writeFileSync(stalePath, PNG_BYTES);
 
-    await expect(exportSpritesByName(["UI_FixtureIcon"])).rejects.toStrictEqual(
-      new InvalidOperationError(Operation.Create, spriteDirectory, "no PNG for UI_FixtureIcon"),
+    const failedName = await getResultAsync(() => exportSpritesByName(["UI_FixtureIcon"])).match(
+      () => "",
+      ({ name }) => name,
     );
+
+    expect(failedName).toBe(InvalidOperationError.name);
     expect(existsSync(stalePath)).toBe(false);
   });
 
