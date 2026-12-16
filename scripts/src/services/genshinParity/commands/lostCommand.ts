@@ -1,20 +1,17 @@
 import type { SubCommandsDef } from "citty";
 
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
+import { writePlanImage } from "#src/services/genshinParity/commands/writePlanImage";
 import { carryLossToPlan } from "#src/services/genshinParity/passes/carryLossToPlan";
 import { compareFamilyColour } from "#src/services/genshinParity/passes/compareFamilyColour";
 import { LOST_FULL } from "#src/services/genshinParity/passes/constants";
 import { measureFamilyTargets } from "#src/services/genshinParity/passes/measureFamilyTargets";
-import { PLANS_DIRECTORY } from "#src/services/genshinParity/shared/constants";
 import { computeLabelSimilarity } from "#src/services/genshinParity/witness/computeLabelSimilarity";
 import { parseNumbers } from "#src/services/shared/parseNumbers";
 import { toByte } from "#src/services/shared/toByte";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { defineCommand } from "citty";
 import { WitnessTarget } from "genshin-world/sceneExport";
-import { mkdir } from "node:fs/promises";
-import { join } from "node:path";
-import sharp from "sharp";
 
 // A plan's axes by the letters a command line names them with
 const AXES = ["x", "y", "z"];
@@ -128,11 +125,7 @@ export const lostCommand: SubCommandsDef[string] = defineCommand({
           const share = count > 0 ? (plan.losses[cell] ?? 0) / count / LOST_FULL : 0;
           pixels.set([toByte(share), toByte(share - 1), toByte(share - 1)], cell * 3);
         }
-        await mkdir(PLANS_DIRECTORY, { recursive: true });
-        const imagePath = join(PLANS_DIRECTORY, `${referenceId}.${args.family}.lost.png`);
-        await sharp(pixels, { raw: { channels: 3, height: plan.height, width: plan.width } })
-          .png()
-          .toFile(imagePath);
+        const imagePath = await writePlanImage(`${referenceId}.${args.family}.lost`, pixels, plan.width, plan.height);
         return {
           notes: [
             `${referenceId} ${args.family}: ${(totalLoss / Math.max(totalCount, 1)).toFixed(4)} lost a pixel over ${totalCount} pixels, ${plan.width}×${plan.height} cells: ${imagePath}`,

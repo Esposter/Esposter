@@ -3,6 +3,7 @@ import type { Music } from "genshin-engine";
 
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { readWorldData } from "#src/services/genshinAssets/shared/readWorldData";
+import { formatBands } from "#src/services/genshinParity/commands/formatBands";
 import { computeAudibleFrames } from "#src/services/genshinParity/music/computeAudibleFrames";
 import { computeBandLevels } from "#src/services/genshinParity/music/computeBandLevels";
 import { computeChroma } from "#src/services/genshinParity/music/computeChroma";
@@ -11,11 +12,7 @@ import { computeGapsByOnsetAge } from "#src/services/genshinParity/music/compute
 import { formatOnsetAgeSpan } from "#src/services/genshinParity/music/formatOnsetAgeSpan";
 import { getFrameSeconds } from "#src/services/genshinParity/music/getFrameSeconds";
 import { renderMusicSegments } from "#src/services/genshinParity/music/renderMusicSegments";
-import {
-  LISTEN_BAND_CENTRES,
-  LISTEN_SAMPLE_RATE,
-  LOGIN_MUSIC_SCREEN,
-} from "#src/services/genshinParity/shared/constants";
+import { LISTEN_SAMPLE_RATE, LOGIN_MUSIC_SCREEN } from "#src/services/genshinParity/shared/constants";
 import { defineCommand } from "citty";
 
 export const decayCommand: SubCommandsDef[string] = defineCommand({
@@ -40,9 +37,7 @@ export const decayCommand: SubCommandsDef[string] = defineCommand({
         frameTimes,
         onsets,
       ).entries())
-        console.log(
-          `  ${formatOnsetAgeSpan(span)}, ${share.toFixed(2)}: ${LISTEN_BAND_CENTRES.map((centre, band) => `${centre} Hz ${(bandGaps[band] ?? 0).toFixed(1)}`).join(", ")}`,
-        );
+        console.log(`  ${formatOnsetAgeSpan(span)}, ${share.toFixed(2)}: ${formatBands(bandGaps)}`);
     }
   },
 });

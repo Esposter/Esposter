@@ -11,11 +11,12 @@ import { solveSampledVoices } from "#src/services/genshinAssets/music/solveSampl
 import { writeLayeredRecordings } from "#src/services/genshinAssets/music/writeLayeredRecordings";
 import { SAMPLED_VOICE_REPORTED_COUNT } from "#src/services/genshinAssets/shared/constants";
 import { readWorldData } from "#src/services/genshinAssets/shared/readWorldData";
+import { formatBands } from "#src/services/genshinParity/commands/formatBands";
 import { formatEqualiser } from "#src/services/genshinParity/commands/formatEqualiser";
 import { fitHeldOutEqualiser } from "#src/services/genshinParity/music/fitHeldOutEqualiser";
 import { formatOnsetAgeSpan } from "#src/services/genshinParity/music/formatOnsetAgeSpan";
 import { renderMusicSegments } from "#src/services/genshinParity/music/renderMusicSegments";
-import { LISTEN_BAND_CENTRES, LOGIN_MUSIC_SCREEN } from "#src/services/genshinParity/shared/constants";
+import { LOGIN_MUSIC_SCREEN } from "#src/services/genshinParity/shared/constants";
 import { defineCommand } from "citty";
 
 export const instrumentsCommand: SubCommandsDef[string] = defineCommand({
@@ -67,15 +68,12 @@ export const instrumentsCommand: SubCommandsDef[string] = defineCommand({
       if (!best) continue;
       // Every mix kept holds the synthesizer's pitch agreement, so the best ships if it is nearer the game's bands
       if (best.shaped.score.distance < baseline.score.distance) segmentSolutionMap.set(render.index, best);
-      console.log(
-        `  the best's equaliser: ${LISTEN_BAND_CENTRES.map((centre, band) => `${centre} Hz ${(fitHeldOutEqualiser(best.shaped.bandLevelsList).gains[band] ?? 0).toFixed(1)}`).join(", ")}`,
-      );
-      console.log(
-        `  the best's band biases: ${LISTEN_BAND_CENTRES.map((centre, band) => `${centre} Hz ${(best.shaped.score.bandBiases[band] ?? 0).toFixed(1)}`).join(", ")}`,
-      );
+      const bestEqualiser = fitHeldOutEqualiser(best.shaped.bandLevelsList);
+      console.log(`  the best's equaliser: ${formatBands(bestEqualiser.gains)}`);
+      console.log(`  the best's band biases: ${formatBands(best.shaped.score.bandBiases)}`);
       for (const [span, { bandGaps, share }] of best.onsetAgeGaps.entries())
         console.log(
-          `  its gaps ${formatOnsetAgeSpan(span)} after a note began, ${share.toFixed(2)} of frames: ${LISTEN_BAND_CENTRES.map((centre, band) => `${centre} Hz ${(bandGaps[band] ?? 0).toFixed(1)}`).join(", ")}`,
+          `  its gaps ${formatOnsetAgeSpan(span)} after a note began, ${share.toFixed(2)} of frames: ${formatBands(bandGaps)}`,
         );
     }
     for (const path of await writeLayeredRecordings(music, segmentSolutionMap)) console.log(path);

@@ -1,16 +1,13 @@
 import type { SubCommandsDef } from "citty";
 
 import { witnessArg } from "#src/services/genshinParity/commands/witnessArg";
-import { PLANS_DIRECTORY } from "#src/services/genshinParity/shared/constants";
+import { writePlanImage } from "#src/services/genshinParity/commands/writePlanImage";
 import { readWitnessPlan } from "#src/services/genshinParity/witness/readWitnessPlan";
 import { BYTE } from "#src/services/shared/constants";
 import { parseNumbers } from "#src/services/shared/parseNumbers";
 import { toSrgb } from "#src/services/shared/toSrgb";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { defineCommand } from "citty";
-import { mkdir } from "node:fs/promises";
-import { join } from "node:path";
-import sharp from "sharp";
 
 export const planCommand: SubCommandsDef[string] = defineCommand({
   args: {
@@ -48,12 +45,7 @@ export const planCommand: SubCommandsDef[string] = defineCommand({
     for (let pixel = 0; pixel < width * height; pixel++)
       for (let channel = 0; channel < 3; channel++)
         pixels[pixel * 3 + channel] = Math.round(toSrgb(Math.min(albedo[pixel * 4 + channel] ?? 0, 1)) * BYTE);
-    await mkdir(PLANS_DIRECTORY, { recursive: true });
-    const name = `${args.reference}.${args.family}`;
-    const imagePath = join(PLANS_DIRECTORY, `${name}.png`);
-    await sharp(pixels, { raw: { channels: 3, height, width } })
-      .png()
-      .toFile(imagePath);
+    const imagePath = await writePlanImage(`${args.reference}.${args.family}`, pixels, width, height);
     console.log(`${width}×${height} over ${size.map((metres) => metres.toFixed(2)).join(" by ")} metres: ${imagePath}`);
   },
 });
