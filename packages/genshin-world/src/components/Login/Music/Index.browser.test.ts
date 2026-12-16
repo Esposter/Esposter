@@ -25,9 +25,9 @@ describe("login music", () => {
       music: { isLooping: false, order: [], segments: [] },
       sounds: { door: { frameSeconds: 0.025, leftLevels: [], rightLevels: [], sharedLevels: [] } },
     };
-    // Every state the context reaches, and the signals the test waits on rather than polls for. A `statechange` that
-    // Reports the state the context already holds, such as the one a `suspend()` of a suspended context queues, is no
-    // Change and is not recorded
+    // Every state the context reaches, and the signals the test waits on rather than polls for. A
+    // `statechange` that reports the state the context already holds, such as the one queued by a
+    // `suspend()` of a suspended context, is no change and is not recorded
     const states: AudioContextState[] = [];
     let state = context.state;
     const closed = new Promise<void>((resolve) => {
