@@ -3,25 +3,25 @@ import { classifyComparisonFailure } from "#src/services/genshinParity/reference
 import { describe, expect, test } from "vitest";
 
 describe(classifyComparisonFailure, () => {
-  test("relaunches and continues on a page, context or browser that has been closed", () => {
+  test.each([
+    {
+      message: "page.evaluate: Target page, context or browser has been closed",
+      recovery: ComparisonFailureRecovery.RelaunchAndContinue,
+      title: "relaunches and continues on a page, context or browser that has been closed",
+    },
+    {
+      message: "Target crashed",
+      recovery: ComparisonFailureRecovery.RelaunchAndContinue,
+      title: "relaunches and continues on a page that crashed",
+    },
+    {
+      message: "ENOENT: no such file or directory",
+      recovery: ComparisonFailureRecovery.MissingInput,
+      title: "keeps the browser for a failure of the reference's own input",
+    },
+  ])("$title", ({ message, recovery }) => {
     expect.hasAssertions();
 
-    expect(classifyComparisonFailure("page.evaluate: Target page, context or browser has been closed")).toStrictEqual(
-      ComparisonFailureRecovery.RelaunchAndContinue,
-    );
-  });
-
-  test("relaunches and continues on a page that crashed", () => {
-    expect.hasAssertions();
-
-    expect(classifyComparisonFailure("Target crashed")).toStrictEqual(ComparisonFailureRecovery.RelaunchAndContinue);
-  });
-
-  test("keeps the browser for a failure of the reference's own input", () => {
-    expect.hasAssertions();
-
-    expect(classifyComparisonFailure("ENOENT: no such file or directory")).toStrictEqual(
-      ComparisonFailureRecovery.MissingInput,
-    );
+    expect(classifyComparisonFailure(message)).toStrictEqual(recovery);
   });
 });

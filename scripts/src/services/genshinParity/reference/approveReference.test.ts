@@ -57,14 +57,12 @@ describe(approveReference, () => {
 
   afterEach(() => {
     rmSync(directory, { force: true, recursive: true });
+    vi.restoreAllMocks();
     vi.resetAllMocks();
   });
 
-  // Each suite run writes the image as its settled frame, as `-u` does, before it exits
-  test("puts back the image it found when a run after an earlier written one exits non-zero", async () => {
-    expect.hasAssertions();
-
-    writeFileSync(imagePath, "a");
+  // A run that writes the image and exits 0, then a run that writes another and exits 1, as a refused approve does
+  const arrangeRefusedRun = () => {
     vi.mocked(spawnSync)
       .mockImplementationOnce(() => {
         writeFileSync(imagePath, "b");
@@ -74,6 +72,14 @@ describe(approveReference, () => {
         writeFileSync(imagePath, "c");
         return { status: 1 } as never;
       });
+  };
+
+  // Each suite run writes the image as its settled frame, as `-u` does, before it exits
+  test("puts back the image it found when a run after an earlier written one exits non-zero", async () => {
+    expect.hasAssertions();
+
+    writeFileSync(imagePath, "a");
+    arrangeRefusedRun();
 
     await expect(approveReference(referenceId)).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Update, name: ArchiveScreen, the visual suite exited 1]`,
@@ -84,15 +90,7 @@ describe(approveReference, () => {
   test("removes the image a refused approve wrote when there was none before", async () => {
     expect.hasAssertions();
 
-    vi.mocked(spawnSync)
-      .mockImplementationOnce(() => {
-        writeFileSync(imagePath, "b");
-        return { status: 0 } as never;
-      })
-      .mockImplementationOnce(() => {
-        writeFileSync(imagePath, "c");
-        return { status: 1 } as never;
-      });
+    arrangeRefusedRun();
 
     await expect(approveReference(referenceId)).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Update, name: ArchiveScreen, the visual suite exited 1]`,
@@ -113,31 +111,18 @@ describe(approveReference, () => {
     });
   };
 
-  test("compare clears the bar", async () => {
+  test.each([
+    { meanDifference: 0, status: ApprovalStatus.WithinBar, title: "compare clears the bar" },
+    { meanDifference: 50, status: ApprovalStatus.OverBar, title: "compare does not clear the bar" },
+  ])("$title", async ({ meanDifference, status }) => {
     expect.hasAssertions();
 
-    arrangeSubscreen(0);
+    arrangeSubscreen(meanDifference);
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
 
     await approveReference("character-artifacts", "artifacts");
 
     expect(readFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "utf8")).toBe("a");
-    expect(log).toHaveBeenCalledWith(expect.stringContaining(ApprovalStatus.WithinBar));
-
-    log.mockRestore();
-  });
-
-  test("compare does not clear the bar", async () => {
-    expect.hasAssertions();
-
-    arrangeSubscreen(50);
-    const log = vi.spyOn(console, "log").mockReturnValue(undefined);
-
-    await approveReference("character-artifacts", "artifacts");
-
-    expect(readFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "utf8")).toBe("a");
-    expect(log).toHaveBeenCalledWith(expect.stringContaining(ApprovalStatus.OverBar));
-
-    log.mockRestore();
+    expect(log).toHaveBeenCalledWith(expect.stringContaining(status));
   });
 });
