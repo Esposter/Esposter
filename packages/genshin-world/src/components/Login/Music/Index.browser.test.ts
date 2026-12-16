@@ -25,28 +25,29 @@ describe("login music", () => {
       music: { isLooping: false, order: [], segments: [] },
       sounds: { door: { frameSeconds: 0.025, leftLevels: [], rightLevels: [], sharedLevels: [] } },
     };
-    // Every state the context reaches, and the signals the test waits on rather than polls for
+    // Every state the context reaches, and the signals the test waits on rather than polls for. A `statechange` that
+    // Reports the state the context already holds, such as the one a `suspend()` of a suspended context queues, is no
+    // Change and is not recorded
     const states: AudioContextState[] = [];
+    let state = context.state;
     const closed = new Promise<void>((resolve) => {
       context.addEventListener("statechange", () => {
-        states.push(context.state);
-        if (context.state === "closed") resolve();
+        if (context.state === state) return;
+        state = context.state;
+        states.push(state);
+        if (state === "closed") resolve();
       });
     });
     const screen = await render(LoginMusic, { props });
     await screen.rerender({ doorFormingLeftMs: unlock ? 0 : LOGIN_DOOR_FORMING_LEAD_MS });
     if (unlock) {
-      const changed = new Promise<void>((resolve) => {
-        context.addEventListener(
-          "statechange",
-          () => {
-            resolve();
-          },
-          { once: true },
-        );
+      const running = new Promise<void>((resolve) => {
+        context.addEventListener("statechange", () => {
+          if (context.state === "running") resolve();
+        });
       });
       await userEvent.keyboard("{Enter}");
-      await changed;
+      await running;
     }
     await screen.unmount();
     await closed;
