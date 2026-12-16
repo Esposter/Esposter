@@ -1,12 +1,9 @@
 import type { AnimeStudioOptions } from "#src/models/recreation/animeStudio/AnimeStudioOptions";
 
-import { getUtilityClampedCommand } from "#src/services/machine/getUtilityClampedCommand";
-import { assertAnimeStudioReady } from "#src/services/recreation/animeStudio/assertAnimeStudioReady";
-import { getAnimeStudioArgs } from "#src/services/recreation/animeStudio/getAnimeStudioArgs";
 import { judgeAnimeStudioRun } from "#src/services/recreation/animeStudio/judgeAnimeStudioRun";
+import { prepareAnimeStudioRun } from "#src/services/recreation/animeStudio/prepareAnimeStudioRun";
 import { spawn } from "@esposter/shared-node/child-process";
 import { constants, setPriority } from "node:os";
-import { dirname } from "node:path";
 
 // Runs AnimeStudio as `runAnimeStudio` does, with the same verdict on its run, but without blocking, so the shards of
 // A map run as processes of their own at once. Each run's output is held until it exits, which a map's warnings
@@ -18,16 +15,9 @@ export const runAnimeStudioAsync = async (
   options: AnimeStudioOptions,
   { belowNormal }: { belowNormal: boolean },
 ): Promise<void> => {
-  assertAnimeStudioReady(options);
-  const { args: spawnArgs, command } = getUtilityClampedCommand(
-    options.executablePath,
-    getAnimeStudioArgs(args, options.game),
-  );
+  const { args: spawnArgs, command, cwd } = prepareAnimeStudioRun(args, options);
   await new Promise<void>((resolve, reject) => {
-    const child = spawn(command, spawnArgs, {
-      cwd: dirname(options.executablePath),
-      stdio: ["ignore", "pipe", "pipe"],
-    });
+    const child = spawn(command, spawnArgs, { cwd, stdio: ["ignore", "pipe", "pipe"] });
     if (belowNormal && process.platform !== "darwin" && child.pid !== undefined)
       setPriority(child.pid, constants.priority.PRIORITY_BELOW_NORMAL);
     const stdoutChunks: Buffer[] = [];

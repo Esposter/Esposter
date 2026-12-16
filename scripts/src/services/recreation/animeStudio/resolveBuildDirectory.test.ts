@@ -1,26 +1,19 @@
 import { resolveBuildDirectory } from "#src/services/recreation/animeStudio/resolveBuildDirectory";
-import { createTempDirectory } from "@esposter/shared-node/cache";
-import { mkdir, realpath, rm, symlink } from "node:fs/promises";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
+import { mkdir, realpath, symlink } from "node:fs/promises";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 describe(resolveBuildDirectory, () => {
-  let root = "";
-  let realDirectory = "";
+  const getRoot = setupTemporaryRoot("build-directory-");
 
-  beforeAll(async () => {
-    root = await createTempDirectory("build-directory-");
+  test("names a directory reached through a symlink by its real path, creating it first", async () => {
+    expect.hasAssertions();
+
+    const root = getRoot();
     await mkdir(join(root, "real"));
     await symlink(join(root, "real"), join(root, "link"));
-    realDirectory = await realpath(join(root, "real"));
-  });
-
-  afterAll(async () => {
-    await rm(root, { force: true, recursive: true });
-  });
-
-  test("names a directory reached through a symlink by its real path, creating it first", () => {
-    expect.hasAssertions();
+    const realDirectory = await realpath(join(root, "real"));
 
     expect(resolveBuildDirectory(join(root, "link", "tools"))).toBe(join(realDirectory, "tools"));
   });

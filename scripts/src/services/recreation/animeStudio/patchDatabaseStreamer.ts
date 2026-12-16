@@ -1,25 +1,10 @@
-import { replaceCounted } from "#src/services/recreation/animeStudio/replaceCounted";
-import { readFileSync, writeFileSync } from "node:fs";
+import { patchFile } from "#src/services/recreation/animeStudio/patchFile";
 import { join } from "node:path";
 
-// One exact edit: the search must occur `expected` times at the pinned commit, so a bumped commit fails here
-type StreamerEdit = [search: string, replacement: string, expected: number];
 // The database decoder reads a Genshin clip's lowest importance tier through a streamer, which the managed reader
 // Passes as null, while the clip's bulk is appended to the database, where the decoder never reads it. The bulk is
 // Kept apart and passed as the streamer, copied aligned as the other inputs are. A clip with no bulk, and the MHY and
 // ZZZ readers, still pass null
-const patchFile = (path: string, edits: StreamerEdit[]): void => {
-  const source = readFileSync(path, "utf8");
-  // The tree's text is CRLF where it is checked out with git's text=auto, so the edits match LF and the file keeps its
-  // Own line endings
-  const lineEnding = source.includes("\r\n") ? "\r\n" : "\n";
-  const patched = edits.reduce(
-    (text, [search, replacement, expected]) => replaceCounted(text, path, search, replacement, expected),
-    source.replaceAll("\r\n", "\n"),
-  );
-  writeFileSync(path, patched.replaceAll("\n", lineEnding));
-};
-
 export const patchDatabaseStreamer = (animeStudioDirectory: string): void => {
   patchFile(join(animeStudioDirectory, "AnimeStudio.Utility", "ACL", "ACL.cs"), [
     [
