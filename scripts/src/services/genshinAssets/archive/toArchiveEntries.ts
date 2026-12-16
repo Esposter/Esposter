@@ -13,5 +13,5 @@ export const toArchiveEntries = (
     const descriptionTextId = String(descriptionTextMapHash);
     const nameTextId = String(nameTextMapHash);
     if (descriptionTextMapHash === undefined || !englishTextMap.get(descriptionTextId)) return { id, nameTextId };
-    return { descriptionTextId, id, nameTextId };
+    else return { descriptionTextId, id, nameTextId };
   });

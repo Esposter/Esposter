@@ -24,6 +24,6 @@ export const toBookCandidates = (
     const nameTextMapHash = nameTextMapHashMap.get(materialId);
     const bodyId = documentMap.get(materialId)?.PLOJOMIPJGH[0];
     if (isDisuse || nameTextMapHash === undefined || bodyId === undefined || !bodyTextIds.has(bodyId)) return [];
-    return [{ bodyId, id, materialId, nameTextMapHash, sortOrder }];
+    else return [{ bodyId, id, materialId, nameTextMapHash, sortOrder }];
   });
 };
