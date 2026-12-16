@@ -3,6 +3,33 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.24.0](https://github.com/Esposter/Esposter/compare/v4.23.0...v4.24.0) (2026-12-16)
+
+### Bug Fixes
+
+* **auth:** return social sign-ins to the home page ([3d46d2a](https://github.com/Esposter/Esposter/commit/3d46d2a85f473b0ec277de8eb1041d5668fead35))
+* **dungeons:** PlayerAttack throws when entered without a chosen attack instead of returning silently ([b4cafd1](https://github.com/Esposter/Esposter/commit/b4cafd18b0dfed051928df158bfeb53e8c1d27a3))
+* **resource:** show the tag pill as unset for blank text, and move the summary empty state out of the component ([896f4c6](https://github.com/Esposter/Esposter/commit/896f4c66359b215f958bf4f943e43e7a4f1331a2))
+* **resource:** the zstd predicate is aliased to a checkIs name, so the throw-new-error rule has nothing to flag ([d9a8486](https://github.com/Esposter/Esposter/commit/d9a848675d4176f82ed454a16b33b4902fb82d3a))
+* **test:** adapt the Nuxt fixtures to the current toolchain ([0fe2e58](https://github.com/Esposter/Esposter/commit/0fe2e58cdb4a8ba2f423bc8e992f0c564037de10))
+* **ui:** treat a blank table search as no search, fold keyboard and context menu tests ([adf9cf8](https://github.com/Esposter/Esposter/commit/adf9cf8035717e540a9abd3b08c746dab8e3c55e))
+* **web:** a mock user keeps a unique name, so a name search finds only the one it asks for ([b348fac](https://github.com/Esposter/Esposter/commit/b348fac42ee15534778a01de6ef64c092d3cbab2))
+* **web:** pnpm start reads the dev server's local D1, and the preview alias goes ([341f67f](https://github.com/Esposter/Esposter/commit/341f67faa4535a46d912a9ac89808df1c5a6c075))
+* **web:** register wake checks when the test caller loads ([47a807d](https://github.com/Esposter/Esposter/commit/47a807dfae1d1bad482c8f1bb70980d343e09b32))
+
+### Features
+
+* **image-studio:** the model is served from one public Hugging Face repository ([33d2b70](https://github.com/Esposter/Esposter/commit/33d2b70189dbe92c14b21c9cb93b07365fad4d1b))
+
+### Performance Improvements
+
+* **db-schema:** the data export index leads with the user and orders by the request time ([ea3ab81](https://github.com/Esposter/Esposter/commit/ea3ab81a352a6d295318a0255101f0d7c4208394))
+
+### Reverts
+
+* Revert "test(web): the battle-state suites share one Pinia and save setup hook" ([34fbfb9](https://github.com/Esposter/Esposter/commit/34fbfb9fd1b6dda3861f53bda297a67168df4865))
+* Revert "test(web): the world player and scene suites share one teleport recorder hook" ([420e063](https://github.com/Esposter/Esposter/commit/420e063f3b8075e1cd44cf871f53e3c6f76a20b6))
+
 # [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
 
 ### Bug Fixes

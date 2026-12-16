@@ -3,6 +3,89 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.24.0](https://github.com/Esposter/Esposter/compare/v4.23.0...v4.24.0) (2026-12-16)
+
+### Bug Fixes
+
+* **auth:** return social sign-ins to the home page ([3d46d2a](https://github.com/Esposter/Esposter/commit/3d46d2a85f473b0ec277de8eb1041d5668fead35))
+* **ci:** refresh Nuxt for Nitro context and generated types ([dbbf67a](https://github.com/Esposter/Esposter/commit/dbbf67ad1534bce274f6726f3d2c86b020b7bc21))
+* **ci:** resolve declaration and test fixture diagnostics ([cf1ebde](https://github.com/Esposter/Esposter/commit/cf1ebde07d184108551c342ddf89671e29b87ef2))
+* **deps:** drop the Renovate rule the nightly alias TODO names ([3189653](https://github.com/Esposter/Esposter/commit/318965364c969324c9b5e4b52c18dea0875eeb77))
+* **dungeons:** PlayerAttack throws when entered without a chosen attack instead of returning silently ([b4cafd1](https://github.com/Esposter/Esposter/commit/b4cafd18b0dfed051928df158bfeb53e8c1d27a3))
+* **genshin-assets:** a dropped character pack file is deleted after the index that stops naming it commits ([736198c](https://github.com/Esposter/Esposter/commit/736198c7c66908cb39d47b3e5af840b6b3ef8f3a))
+* **genshin-assets:** the provenance stamp is written after the folders swap in ([6e5b821](https://github.com/Esposter/Esposter/commit/6e5b821a6610d5b7cb699f0ea5127ee8fab1e111))
+* **genshin-engine:** plant procedural feet using rig reach and actual travel ([208a077](https://github.com/Esposter/Esposter/commit/208a07795ff2857c1b39f1103c32e4dd8c16042e))
+* **genshin-engine:** reword wrapped pose comments so no line opens mid-clause ([0308306](https://github.com/Esposter/Esposter/commit/03083062cf2cec373a6fb733b7a38a16a0a32ab0))
+* **genshin-engine:** separate voice noise and spread synthetic harmonic phases ([b5b6917](https://github.com/Esposter/Esposter/commit/b5b691732371a741d65abdde9601fac231425982))
+* **genshin-engine:** the music player's lint errors that held the full suite red ([55ec001](https://github.com/Esposter/Esposter/commit/55ec001198fe1c68a91a073e87ab0d12ab2a6914))
+* **genshin-engine:** tie the shared noise phase to its band centre constant ([bde4b94](https://github.com/Esposter/Esposter/commit/bde4b94b06c22ead7c26c080c76a05502a20589a))
+* **genshin-parity:** the component reference ledger reads every folder a unit row names ([1913602](https://github.com/Esposter/Esposter/commit/19136023de1db75efe594301a79f2914f0cf9e25))
+* **genshin-world:** bind supplied cycle names and advance poses with the controller ([8cfe01f](https://github.com/Esposter/Esposter/commit/8cfe01fa52f206c288ed4f5636f6d231f4508554))
+* **genshin-world:** keep untracked joints moving and isolate broken motion clips ([48765b3](https://github.com/Esposter/Esposter/commit/48765b375f2bbc0c98ed6a7634314820a8e3cdc9))
+* **genshin-world:** layer the formation swell and release blocked login audio ([9df951a](https://github.com/Esposter/Esposter/commit/9df951a82064cecd04950e5b7c6690ed40911ad0))
+* **genshin-world:** the clip player casts with Boolean, not a double negation ([e4ecb55](https://github.com/Esposter/Esposter/commit/e4ecb55ad65a5c377d97fa74307b48a0791f8b4c))
+* **genshin-world:** the login music test waits for the running state rather than the first statechange ([8c3c1a7](https://github.com/Esposter/Esposter/commit/8c3c1a7c0155f72f64a9ed9ed706a2dc94da9ebf))
+* **genshin-world:** the login music test's comment reflows so no prose word opens a continuation line ([9d16d9a](https://github.com/Esposter/Esposter/commit/9d16d9a4e60badea722a86d34e4e4ec7586387a1))
+* **genshin-world:** the motion reader's clip record no longer shadows the motion it resolves, and its comment sits against the code ([0cce1a0](https://github.com/Esposter/Esposter/commit/0cce1a037b94f5f001a0b5bd713f50fc208c7cb4))
+* **genshin-world:** the unbound-track warning checks each set's size explicitly ([dac3485](https://github.com/Esposter/Esposter/commit/dac3485b01fc04bfdc1b9b87ccfe05f862ee48e8))
+* **genshinAssets:** the asset index waits on the output's drain, and reads the asset map through the shared line reader ([734ab2a](https://github.com/Esposter/Esposter/commit/734ab2a838581b4998a2e63d9be25befaac39d1c))
+* **genshin:** restore instant attacks, rebalance layered music and report listening controls ([024ad9c](https://github.com/Esposter/Esposter/commit/024ad9c41600b66d08bfdb041df689c75b4ac2a6))
+* **genshin:** the leg rig's bone names and the login music's rerender props typecheck ([e354104](https://github.com/Esposter/Esposter/commit/e354104b3cb2c918bf55ffbc3a9e49620a0de2b9))
+* **genshin:** the login audio and pose suites meet the lint rules the last commits missed ([882b8ff](https://github.com/Esposter/Esposter/commit/882b8ff7f2828c31dd0663ad34695e85483f910c))
+* **hostedAssets:** the prune imports readDeployedHostedAssetLocks from the file that now holds it ([912211f](https://github.com/Esposter/Esposter/commit/912211fdbd9c968ee34141662aae8f673e7a448c))
+* **lint:** align historical ledger fixtures with workspace rules ([efee15e](https://github.com/Esposter/Esposter/commit/efee15ea378d880bb8b82d6a0ff09a5685e80878))
+* **lint:** keep character poser options in key order ([1f798b0](https://github.com/Esposter/Esposter/commit/1f798b0fd6058c013afab1950c81c93a9b6f5951))
+* **lint:** name the bone rotation predicate as a check ([acd1dbd](https://github.com/Esposter/Esposter/commit/acd1dbdaf3da0a575a44af0c267226acca95e5fd))
+* **lint:** order the renamed rotation check in TypeScript ([da5480e](https://github.com/Esposter/Esposter/commit/da5480ec3f03825898bc97279b1c209ccff4831a))
+* **persona:** the longest-stem reader states its return type, as isolated declarations require ([2237ea9](https://github.com/Esposter/Esposter/commit/2237ea904bb0a550e643be0415cb432fdf29d97f))
+* **precheck:** a note table row with no note is not a note two rows share ([56e6099](https://github.com/Esposter/Esposter/commit/56e60997e83fd85da73c21b3c16f51c8b44d6079))
+* **realtime:** log socket errors, and move the call and revoke helpers out of the object files ([f26b655](https://github.com/Esposter/Esposter/commit/f26b6558fce4cb848d04e0b86fdc282125f38e37))
+* **realtime:** the call test's socket helper takes the socket the test creates ([6f4e294](https://github.com/Esposter/Esposter/commit/6f4e29474bafac000bd0283b52b6ff6a3a8de3b7))
+* **release:** the registry sync runs after the build, and escapes every slash ([33573b7](https://github.com/Esposter/Esposter/commit/33573b7f7a71b5fa336d4a01b206385fdd49db79))
+* **resource:** show the tag pill as unset for blank text, and move the summary empty state out of the component ([896f4c6](https://github.com/Esposter/Esposter/commit/896f4c66359b215f958bf4f943e43e7a4f1331a2))
+* **resource:** the zstd predicate is aliased to a checkIs name, so the throw-new-error rule has nothing to flag ([d9a8486](https://github.com/Esposter/Esposter/commit/d9a848675d4176f82ed454a16b33b4902fb82d3a))
+* **review:** a line break in an outcome reason no longer ends its table row ([20af399](https://github.com/Esposter/Esposter/commit/20af3994b35a64a538322e02a258c6c11b50c0a9))
+* **review:** report a failed taskkill and parse snapshot findings as the sibling readers do ([597bc05](https://github.com/Esposter/Esposter/commit/597bc05acdda843042a2c251de10ec9fd8de566c))
+* **scripts:** a reference's id and source refuse a path that climbs out of the parity folder, as a record's path does ([31082d2](https://github.com/Esposter/Esposter/commit/31082d20739a66051a30c3be56f0843c6bd4e38d))
+* **scripts:** name the character packs command in its meta, and test it through the assets root ([479cfe8](https://github.com/Esposter/Esposter/commit/479cfe8ca5024d2150a9d6502a2dba0478cb840f))
+* **scripts:** report a row with no sets as having no sets, and chain the star condition branches ([81c731b](https://github.com/Esposter/Esposter/commit/81c731b405ac609888785909ce3eb4b918a03cc5))
+* **storage:** keep a failed charge release from replacing the copy's failure ([a36d40d](https://github.com/Esposter/Esposter/commit/a36d40de1a61eef863b77bb898afecf5ba73ab2c))
+* **sweeps:** a carried trailer's path rule follows its carried date, not the commit's ([ecf10e3](https://github.com/Esposter/Esposter/commit/ecf10e384df10efc1cc8fa5f4fd032452b57f6fa))
+* **sweeps:** avoid building seeded coverage for a touched draw ([8216ae6](https://github.com/Esposter/Esposter/commit/8216ae629075d2131e0a2d31e75e42e1e28ffdb2))
+* **sweeps:** date folder coverage against the historical tree ([2492027](https://github.com/Esposter/Esposter/commit/2492027fcbfed8d51e2a6e58dcea8e9e571d9b75))
+* **sweeps:** the clean-sample date is the latest by date, the same sample getLedgerCoverage reads ([5e7c4fb](https://github.com/Esposter/Esposter/commit/5e7c4fba98dd38b4289edf9252cc817f759ebfae))
+* **sweeps:** the dir — a, b unit grammar has a reader in docs/content, so its expansion and constants are restored ([a2f7d7c](https://github.com/Esposter/Esposter/commit/a2f7d7c806ac23ec09b9530d220714e8fb52d1e6))
+* **test:** adapt the Nuxt fixtures to the current toolchain ([0fe2e58](https://github.com/Esposter/Esposter/commit/0fe2e58cdb4a8ba2f423bc8e992f0c564037de10))
+* the workspace task reader and its test satisfy the lint and constant-scope checks ([90d8d0e](https://github.com/Esposter/Esposter/commit/90d8d0e45f289fac0f475a820821c0e30e9944e5))
+* **ui:** treat a blank table search as no search, fold keyboard and context menu tests ([adf9cf8](https://github.com/Esposter/Esposter/commit/adf9cf8035717e540a9abd3b08c746dab8e3c55e))
+* **web:** a mock user keeps a unique name, so a name search finds only the one it asks for ([b348fac](https://github.com/Esposter/Esposter/commit/b348fac42ee15534778a01de6ef64c092d3cbab2))
+* **web:** pnpm start reads the dev server's local D1, and the preview alias goes ([341f67f](https://github.com/Esposter/Esposter/commit/341f67faa4535a46d912a9ac89808df1c5a6c075))
+* **web:** register wake checks when the test caller loads ([47a807d](https://github.com/Esposter/Esposter/commit/47a807dfae1d1bad482c8f1bb70980d343e09b32))
+
+### Features
+
+* **genshin-world:** give door formation a timed rumble and distinct impacts ([581d7b4](https://github.com/Esposter/Esposter/commit/581d7b41d5d639549896c737eb412b102d6953f5))
+* **hosted-assets:** a files product's publish prunes what no deployed lock names, and a pack publish drops the keys a pack no longer holds ([afa0043](https://github.com/Esposter/Esposter/commit/afa0043b3ab1b726fd455a1aa030a80f53193021))
+* **image-studio:** the model is served from one public Hugging Face repository ([33d2b70](https://github.com/Esposter/Esposter/commit/33d2b70189dbe92c14b21c9cb93b07365fad4d1b))
+* **lint:** a hook calling vi.clearAllMocks is refused ([fcc365d](https://github.com/Esposter/Esposter/commit/fcc365d94aaf2d8d8c38a3f621b59e24383960ee))
+* **release:** the first gate checks that npm holds every public package's version ([354858f](https://github.com/Esposter/Esposter/commit/354858fe33040d6c09d1708c13fd190cdfcc95de))
+* **sweeps:** a file is the cell of every file-based question, and the sample cuts clusters at draw time ([7704aaa](https://github.com/Esposter/Esposter/commit/7704aaa00be65f9459b75797a9cd1c0f6b2ba2c7))
+* **sweeps:** a question's status rolls up to the folders still holding open or sampled files ([d41fef2](https://github.com/Esposter/Esposter/commit/d41fef21077af160f607bb035135349de8b5ffd0))
+
+### Performance Improvements
+
+* **db-schema:** the data export index leads with the user and orders by the request time ([ea3ab81](https://github.com/Esposter/Esposter/commit/ea3ab81a352a6d295318a0255101f0d7c4208394))
+* **review:** the owed commits and their paths come from one git log, and the first settler reuses the first fetch ([1ede0fb](https://github.com/Esposter/Esposter/commit/1ede0fb08089666ca668240cef2cbac4a213a435))
+* **sweeps:** the ledger state reader leaves out every ledger's units, so the clustered status reads no ledger listing ([4830996](https://github.com/Esposter/Esposter/commit/48309961920fd9622e58e2254342498c40c47e17))
+* **sweeps:** the status reads the history once and looks changed paths up in a set, 13x faster ([f83dc19](https://github.com/Esposter/Esposter/commit/f83dc1986883e3fa911bb1ecde3634cf27180f2b))
+* **sweeps:** the status reads the tree once, groups events by ledger once and sorts with the ordinal compare ([e6b423f](https://github.com/Esposter/Esposter/commit/e6b423f2e906062b0bbabff6090e1a530a428cb7))
+
+### Reverts
+
+* Revert "refactor(scripts): the mix's object type set is a model beside SoundBankObjectType" ([83199e0](https://github.com/Esposter/Esposter/commit/83199e00e0b15fb94ea4ed83ec601a92f341db2c))
+* Revert "test(web): the battle-state suites share one Pinia and save setup hook" ([34fbfb9](https://github.com/Esposter/Esposter/commit/34fbfb9fd1b6dda3861f53bda297a67168df4865))
+* Revert "test(web): the world player and scene suites share one teleport recorder hook" ([420e063](https://github.com/Esposter/Esposter/commit/420e063f3b8075e1cd44cf871f53e3c6f76a20b6))
+
 # [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
 
 ### Bug Fixes

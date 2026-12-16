@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.24.0](https://github.com/Esposter/Esposter/compare/v4.23.0...v4.24.0) (2026-12-16)
+
+### Bug Fixes
+
+* **ci:** resolve declaration and test fixture diagnostics ([cf1ebde](https://github.com/Esposter/Esposter/commit/cf1ebde07d184108551c342ddf89671e29b87ef2))
+* **realtime:** log socket errors, and move the call and revoke helpers out of the object files ([f26b655](https://github.com/Esposter/Esposter/commit/f26b6558fce4cb848d04e0b86fdc282125f38e37))
+
 # [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
 
 ### Bug Fixes

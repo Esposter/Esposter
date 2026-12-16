@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.24.0](https://github.com/Esposter/Esposter/compare/v4.23.0...v4.24.0) (2026-12-16)
+
+### Bug Fixes
+
+* **ci:** resolve declaration and test fixture diagnostics ([cf1ebde](https://github.com/Esposter/Esposter/commit/cf1ebde07d184108551c342ddf89671e29b87ef2))
+* **genshin-engine:** plant procedural feet using rig reach and actual travel ([208a077](https://github.com/Esposter/Esposter/commit/208a07795ff2857c1b39f1103c32e4dd8c16042e))
+* **genshin-world:** bind supplied cycle names and advance poses with the controller ([8cfe01f](https://github.com/Esposter/Esposter/commit/8cfe01fa52f206c288ed4f5636f6d231f4508554))
+* **genshin-world:** keep untracked joints moving and isolate broken motion clips ([48765b3](https://github.com/Esposter/Esposter/commit/48765b375f2bbc0c98ed6a7634314820a8e3cdc9))
+* **genshin-world:** layer the formation swell and release blocked login audio ([9df951a](https://github.com/Esposter/Esposter/commit/9df951a82064cecd04950e5b7c6690ed40911ad0))
+* **genshin-world:** the clip player casts with Boolean, not a double negation ([e4ecb55](https://github.com/Esposter/Esposter/commit/e4ecb55ad65a5c377d97fa74307b48a0791f8b4c))
+* **genshin-world:** the login music test waits for the running state rather than the first statechange ([8c3c1a7](https://github.com/Esposter/Esposter/commit/8c3c1a7c0155f72f64a9ed9ed706a2dc94da9ebf))
+* **genshin-world:** the login music test's comment reflows so no prose word opens a continuation line ([9d16d9a](https://github.com/Esposter/Esposter/commit/9d16d9a4e60badea722a86d34e4e4ec7586387a1))
+* **genshin-world:** the motion reader's clip record no longer shadows the motion it resolves, and its comment sits against the code ([0cce1a0](https://github.com/Esposter/Esposter/commit/0cce1a037b94f5f001a0b5bd713f50fc208c7cb4))
+* **genshin-world:** the unbound-track warning checks each set's size explicitly ([dac3485](https://github.com/Esposter/Esposter/commit/dac3485b01fc04bfdc1b9b87ccfe05f862ee48e8))
+* **genshin:** restore instant attacks, rebalance layered music and report listening controls ([024ad9c](https://github.com/Esposter/Esposter/commit/024ad9c41600b66d08bfdb041df689c75b4ac2a6))
+* **genshin:** the leg rig's bone names and the login music's rerender props typecheck ([e354104](https://github.com/Esposter/Esposter/commit/e354104b3cb2c918bf55ffbc3a9e49620a0de2b9))
+* **genshin:** the login audio and pose suites meet the lint rules the last commits missed ([882b8ff](https://github.com/Esposter/Esposter/commit/882b8ff7f2828c31dd0663ad34695e85483f910c))
+* **lint:** keep character poser options in key order ([1f798b0](https://github.com/Esposter/Esposter/commit/1f798b0fd6058c013afab1950c81c93a9b6f5951))
+* **lint:** name the bone rotation predicate as a check ([acd1dbd](https://github.com/Esposter/Esposter/commit/acd1dbdaf3da0a575a44af0c267226acca95e5fd))
+* **lint:** order the renamed rotation check in TypeScript ([da5480e](https://github.com/Esposter/Esposter/commit/da5480ec3f03825898bc97279b1c209ccff4831a))
+
+### Features
+
+* **genshin-world:** give door formation a timed rumble and distinct impacts ([581d7b4](https://github.com/Esposter/Esposter/commit/581d7b41d5d639549896c737eb412b102d6953f5))
+
 # [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
 
 ### Bug Fixes

@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.24.0](https://github.com/Esposter/Esposter/compare/v4.23.0...v4.24.0) (2026-12-16)
+
+### Bug Fixes
+
+* **genshin-engine:** plant procedural feet using rig reach and actual travel ([208a077](https://github.com/Esposter/Esposter/commit/208a07795ff2857c1b39f1103c32e4dd8c16042e))
+* **genshin-engine:** reword wrapped pose comments so no line opens mid-clause ([0308306](https://github.com/Esposter/Esposter/commit/03083062cf2cec373a6fb733b7a38a16a0a32ab0))
+* **genshin-engine:** separate voice noise and spread synthetic harmonic phases ([b5b6917](https://github.com/Esposter/Esposter/commit/b5b691732371a741d65abdde9601fac231425982))
+* **genshin-engine:** the music player's lint errors that held the full suite red ([55ec001](https://github.com/Esposter/Esposter/commit/55ec001198fe1c68a91a073e87ab0d12ab2a6914))
+* **genshin-engine:** tie the shared noise phase to its band centre constant ([bde4b94](https://github.com/Esposter/Esposter/commit/bde4b94b06c22ead7c26c080c76a05502a20589a))
+* **genshin-world:** keep untracked joints moving and isolate broken motion clips ([48765b3](https://github.com/Esposter/Esposter/commit/48765b375f2bbc0c98ed6a7634314820a8e3cdc9))
+* **genshin:** restore instant attacks, rebalance layered music and report listening controls ([024ad9c](https://github.com/Esposter/Esposter/commit/024ad9c41600b66d08bfdb041df689c75b4ac2a6))
+* **genshin:** the leg rig's bone names and the login music's rerender props typecheck ([e354104](https://github.com/Esposter/Esposter/commit/e354104b3cb2c918bf55ffbc3a9e49620a0de2b9))
+* **genshin:** the login audio and pose suites meet the lint rules the last commits missed ([882b8ff](https://github.com/Esposter/Esposter/commit/882b8ff7f2828c31dd0663ad34695e85483f910c))
+* **lint:** name the bone rotation predicate as a check ([acd1dbd](https://github.com/Esposter/Esposter/commit/acd1dbdaf3da0a575a44af0c267226acca95e5fd))
+* **lint:** order the renamed rotation check in TypeScript ([da5480e](https://github.com/Esposter/Esposter/commit/da5480ec3f03825898bc97279b1c209ccff4831a))
+
 # [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
 
 ### Bug Fixes
