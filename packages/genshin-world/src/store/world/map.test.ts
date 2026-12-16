@@ -56,14 +56,14 @@ vi.mock(import("#src/services/world/readRegionData"));
 vi.mock(import("#src/services/world/readRegionLandmarks"));
 
 const createQuest = (questId: number): Quest => ({
-  descriptionTextId: "a",
+  descriptionTextId: "",
   id: String(questId),
   kind: QuestKind.World,
   mainId: String(questId),
   offerTalkIds: [],
   parentQuestIds: [],
   rewards: [],
-  steps: [{ id: "0", objectives: [{ count: 1, kind: QuestObjectiveKind.Defeat, targetIds: ["1"] }], textId: "a" }],
+  steps: [{ id: "0", objectives: [{ count: 1, kind: QuestObjectiveKind.Defeat, targetIds: ["1"] }], textId: "" }],
   talks: [],
   titleTextId: "a",
 });
@@ -209,7 +209,7 @@ describe(useWorldMapStore, () => {
       },
     ],
   };
-  const catalogue = { regions: [{ areas: [], id: REGION_ID, name: "a" }] };
+  const catalogue = { regions: [{ areas: [], id: REGION_ID, name: "" }] };
   const worldOverrides = { catalogue, gameDataBaseUrl: GAME_DATA_BASE_URL, getWorldNow: () => epoch };
   // The character stands at the origin, where a revived team is jumped to the nearest unlocked waypoint from
   const CHARACTER_BODY = { position: { x: 0, z: 0 } };
@@ -569,7 +569,7 @@ describe(useWorldMapStore, () => {
 
     // The unlock table lists the waypoint's point and a quest step names it, so the waypoint is hidden until that step
     // Is reached
-    vi.mocked(readOpenWorldTransPointUnlocks).mockResolvedValue([{ pointId: TRANS_POINT_ID, sceneId: 3 }]);
+    vi.mocked(readOpenWorldTransPointUnlocks).mockResolvedValue([{ pointId: TRANS_POINT_ID, sceneId: 0 }]);
     const { lockedJumpLandmarks } = createWorldMap(new Set());
     const worldQuestsStore = useWorldQuestsStore();
     worldQuestsStore.quests = [createInteractQuest(TRANS_POINT_ID)];
