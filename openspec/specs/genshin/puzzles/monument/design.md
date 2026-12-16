@@ -31,6 +31,4 @@ flowchart TD
 
 ## Open
 
-Whether a Swirl lights a Pyro monument, and whether auras decay on each step, as the game does is open in the [spec](spec.md).
-
 - [ ] **A timed monument goes out `ELEMENTAL_MONUMENT_LIT_SECONDS` after it was last lit** — no source yet: a recording of a timed monument going out, which would settle the provisional `ELEMENTAL_MONUMENT_LIT_SECONDS`.
