@@ -12,6 +12,7 @@ import {
   SUBMESH_INDEX_REGEX,
 } from "#src/services/scene/constants";
 import { createWitnessMaterial } from "#src/services/scene/createWitnessMaterial";
+import { getNamedGroup } from "#src/services/scene/getNamedGroup";
 import { readObjFaceVertices } from "#src/services/scene/readObjFaceVertices";
 import { splitRigidPieces } from "#src/services/scene/splitRigidPieces";
 import { InvalidOperationError, Operation } from "@esposter/shared";
@@ -140,15 +141,6 @@ export const loadWitness = async (
     }),
   );
   const witness = new Group();
-  const getFamilyGroup = (family: string): Group => {
-    // Only its children: the root's own name is empty too, which `getObjectByName` would match for the unnamed family
-    const familyGroup = witness.children.find(({ name }) => name === family);
-    if (familyGroup instanceof Group) return familyGroup;
-    const group = new Group();
-    group.name = family;
-    witness.add(group);
-    return group;
-  };
   // Each instanced mesh's placements, by its family, submesh and material
   const instanceGroupMap = new Map<
     string,
@@ -173,16 +165,7 @@ export const loadWitness = async (
         drawn.receiveShadow = true;
         part ??= new Group();
         if (submesh.piece === undefined) part.add(drawn);
-        else {
-          const pieceName = String(submesh.piece);
-          let piece = part.children.find(({ name }) => name === pieceName);
-          if (!piece) {
-            piece = new Group();
-            piece.name = pieceName;
-            part.add(piece);
-          }
-          piece.add(drawn);
-        }
+        else getNamedGroup(part, String(submesh.piece)).add(drawn);
         continue;
       }
       const key = `${family}/${submesh.geometry.uuid}/${material.uuid}`;
@@ -193,7 +176,7 @@ export const loadWitness = async (
     if (part === undefined) continue;
     part.name = mesh;
     part.applyMatrix4(matrix);
-    getFamilyGroup(family).add(part);
+    getNamedGroup(witness, family).add(part);
   }
   const instancedMeshes = Array.from(
     instanceGroupMap.values(),
@@ -206,7 +189,7 @@ export const loadWitness = async (
       instancedMesh.castShadow = true;
       instancedMesh.receiveShadow = true;
       instancedMesh.matrixAutoUpdate = false;
-      getFamilyGroup(family).add(instancedMesh);
+      getNamedGroup(witness, family).add(instancedMesh);
       return instancedMesh;
     },
   );
