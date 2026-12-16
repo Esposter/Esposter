@@ -33,14 +33,10 @@ export const SwitchAttempt: State<typeof StateName.SwitchAttempt> = {
 
     subscribe("switchMonster", async (monster) => {
       // A fainted active monster has already played its death tween, so don't replay it.
-      if (checkIsMonsterFainted(activeMonster.value)) {
-        switchActiveMonster(monster.id);
-        await battleStateMachine.setState(StateName.BringOutMonster);
-      } else {
-        await animateMonsterDeath(false);
-        switchActiveMonster(monster.id);
-        await battleStateMachine.setState(StateName.SwitchMonster);
-      }
+      const isActiveMonsterFainted = checkIsMonsterFainted(activeMonster.value);
+      if (!isActiveMonsterFainted) await animateMonsterDeath(false);
+      switchActiveMonster(monster.id);
+      await battleStateMachine.setState(isActiveMonsterFainted ? StateName.BringOutMonster : StateName.SwitchMonster);
     });
     subscribe("unswitchMonster", () => battleStateMachine.setState(StateName.PlayerInput));
 
