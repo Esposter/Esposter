@@ -8,14 +8,15 @@ import { describe, expect, test } from "vitest";
 // The tasks `vite.config.ts` generates from the workspace's manifests, which `openspec/specs/architecture/vite-plus`
 // Describes. The expected sets come from the manifests read here, so a project the generator stopped covering fails
 const { default: configuration } = await import(pathToFileURL(join(REPOSITORY_ROOT, "vite.config.ts")).href);
-const tasks = configuration.run.tasks;
-const projects = readWorkspacePackageDirectories(REPOSITORY_ROOT).map((path) => ({
-  directory: basename(path),
-  path,
-  scripts: readPackageManifest(join(REPOSITORY_ROOT, path)).scripts ?? {},
-}));
 
 describe("runTasks", () => {
+  const tasks = configuration.run.tasks;
+  const projects = readWorkspacePackageDirectories(REPOSITORY_ROOT).map((path) => ({
+    directory: basename(path),
+    path,
+    scripts: readPackageManifest(join(REPOSITORY_ROOT, path)).scripts ?? {},
+  }));
+
   test("every project with a typecheck script has a cached leaf, which the typecheck aggregate runs", () => {
     expect.hasAssertions();
 

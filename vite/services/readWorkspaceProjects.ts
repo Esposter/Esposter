@@ -19,6 +19,9 @@ export const readWorkspaceProjects = (): WorkspaceProject[] => {
   // A task is named by its folder alone, so two folders of one name would be one task
   const directories = projects.map(({ directory }) => directory);
   const duplicate = directories.find((directory, index) => directories.indexOf(directory) !== index);
-  if (duplicate) throw new Error(`Two workspace projects are both named ${duplicate}`);
+  if (duplicate)
+    /* oxlint-disable-next-line error-handling/no-bare-error -- runtime: this config loads before the packages
+       build, so it cannot import `@esposter/shared`'s error */
+    throw new Error(`Two workspace projects are both named ${duplicate}`);
   return projects;
 };
