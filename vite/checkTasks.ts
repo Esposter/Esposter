@@ -21,7 +21,7 @@ const otherTypecheckTasks = readScriptTasks(
   projects.filter(({ workspace }) => workspace !== PACKAGES_DIRECTORY),
   getTypecheckTask,
 );
-
+const typecheckTasks = [...packageTypecheckTasks, ...otherTypecheckTasks];
 // The checks are cached leaves, each traced like a build: a tree no leaf's reads changed in replays its verdict.
 // A check that is one tool pass over the whole repository is one leaf. A script every project declares is one leaf per
 // Project, generated from the manifests, so the cache follows the workspace graph.
@@ -65,9 +65,9 @@ export const CHECK_TASKS: RunTasks = {
   typecheck: {
     cache: false,
     command: 'echo "every typecheck ran"',
-    dependsOn: ["typecheck:root", ...[...packageTypecheckTasks, ...otherTypecheckTasks].map(([taskName]) => taskName)],
+    dependsOn: ["typecheck:root", ...typecheckTasks.map(([taskName]) => taskName)],
   },
-  ...Object.fromEntries([...packageTypecheckTasks, ...otherTypecheckTasks]),
+  ...Object.fromEntries(typecheckTasks),
   // The libraries alone, which `release:gate` runs after `build:packages`: their types are read from the `dist` and the
   // Barrels that build writes
   "typecheck:packages": {
