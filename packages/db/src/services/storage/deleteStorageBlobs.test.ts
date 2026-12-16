@@ -1,11 +1,11 @@
-import type { UndeletableR2Bucket } from "#src/models/storage/UndeletableR2Bucket";
-import type { Database, ResourceInResource } from "@esposter/db-schema";
+import type { ResourceInResource } from "@esposter/db-schema";
 
 import { createUser } from "#src/services/message/createUser.test";
 import { getRowsPerStatement } from "#src/services/shared/getRowsPerStatement";
+import { createFailingBucket } from "#src/services/storage/createFailingBucket.test";
 import { deleteStorageBlobs } from "#src/services/storage/deleteStorageBlobs";
 import { listBlobNames } from "#src/services/storage/listBlobNames";
-import { createMockDb } from "@esposter/db-mock";
+import { setupStorageLedger } from "#src/services/storage/setupStorageLedger.test";
 import { setupMockBucket } from "@esposter/db-mock/vitest";
 import { MAX_CONCURRENT_BLOB_DELETIONS, StorageBucket, storageLedgerInStorage, usersInAuth } from "@esposter/db-schema";
 import { chunk } from "@esposter/shared";
@@ -13,7 +13,6 @@ import { v7 } from "uuid";
 import { beforeAll, describe, expect, test } from "vitest";
 
 describe(deleteStorageBlobs, () => {
-  let db: Database;
   const userId = v7();
   const resourceId: ResourceInResource["id"] = v7();
   const countedBytes = 1;
@@ -21,30 +20,16 @@ describe(deleteStorageBlobs, () => {
   const heldBlobName = `${resourceId}/1`;
   const otherHeldBlobName = `${resourceId}/2`;
   const blobNames = [removedBlobName, heldBlobName, otherHeldBlobName];
-  const readStorageBytesUsed = async () =>
-    (await db.query.usersInAuth.findFirst({ columns: { storageBytesUsed: true }, where: { id: { eq: userId } } }))
-      ?.storageBytesUsed;
   const { getBucket } = setupMockBucket(StorageBucket.ResourceAssets);
+  const getDb = setupStorageLedger(getBucket, userId, blobNames);
+  const readStorageBytesUsed = async () =>
+    (await getDb().query.usersInAuth.findFirst({ columns: { storageBytesUsed: true }, where: { id: { eq: userId } } }))
+      ?.storageBytesUsed;
 
   beforeAll(async () => {
-    db = (await createMockDb()).db;
-    await db.insert(usersInAuth).values(createUser(userId, new Date(0), "name"));
-    const bucket = getBucket();
-    await Promise.all(blobNames.map((blobName) => bucket.put(blobName, "")));
-    await db
-      .insert(storageLedgerInStorage)
-      .values(
-        blobNames.map((blobName) => ({
-          blobName,
-          countedBytes,
-          declaredBytes: countedBytes,
-          expiresAt: new Date(0),
-          reconciledAt: new Date(0),
-          storageBucket: StorageBucket.ResourceAssets,
-          userId,
-        })),
-      );
-    await db.update(usersInAuth).set({ storageBytesUsed: countedBytes * blobNames.length });
+    await getDb()
+      .update(usersInAuth)
+      .set({ storageBytesUsed: countedBytes * blobNames.length });
   });
 
   // A delete cut short after its first name: the wave fails with one blob gone and two still stored. Only the blob that
@@ -54,25 +39,15 @@ describe(deleteStorageBlobs, () => {
 
     const bucket = getBucket();
     const deleteError = new Error(" ");
-    const failingBucket = new Proxy(bucket, {
-      get: (target, property) => {
-        if (property === "delete")
-          return async (blobNamesToDelete: string[]) => {
-            await target.delete(blobNamesToDelete.slice(0, 1));
-            throw deleteError;
-          };
-        const value: unknown = Reflect.get(target, property, target);
-        return typeof value === "function" ? value.bind(target) : value;
-      },
-    }) as unknown as UndeletableR2Bucket;
+    const failingBucket = createFailingBucket(bucket, deleteError);
 
     await expect(
-      deleteStorageBlobs(db, failingBucket, StorageBucket.ResourceAssets, blobNames, () => Promise.resolve()),
+      deleteStorageBlobs(getDb(), failingBucket, StorageBucket.ResourceAssets, blobNames, () => Promise.resolve()),
     ).rejects.toBe(deleteError);
 
     await expect(listBlobNames(bucket, resourceId)).resolves.toStrictEqual([heldBlobName, otherHeldBlobName]);
 
-    const storageLedgerEntries = await db.query.storageLedgerInStorage.findMany({ columns: { blobName: true } });
+    const storageLedgerEntries = await getDb().query.storageLedgerInStorage.findMany({ columns: { blobName: true } });
 
     expect(storageLedgerEntries.map(({ blobName }) => blobName).toSorted()).toStrictEqual([
       heldBlobName,
@@ -93,11 +68,13 @@ describe(deleteStorageBlobs, () => {
       (_value, index) => `${otherResourceId}/${index}`,
     );
     const bucket = getBucket();
-    await db.insert(usersInAuth).values(createUser(otherUserId, new Date(0), "other"));
+    await getDb()
+      .insert(usersInAuth)
+      .values(createUser(otherUserId, new Date(0), "other"));
     await Promise.all(otherBlobNames.map((blobName) => bucket.put(blobName, "")));
     await Promise.all(
       chunk(otherBlobNames, getRowsPerStatement(storageLedgerInStorage)).map((blobNamesChunk) =>
-        db
+        getDb()
           .insert(storageLedgerInStorage)
           .values(
             blobNamesChunk.map((blobName) => ({
@@ -112,13 +89,15 @@ describe(deleteStorageBlobs, () => {
           ),
       ),
     );
-    await db.update(usersInAuth).set({ storageBytesUsed: countedBytes * otherBlobNames.length });
+    await getDb()
+      .update(usersInAuth)
+      .set({ storageBytesUsed: countedBytes * otherBlobNames.length });
     const announcedBytesUsed: (number | undefined)[] = [];
 
-    await deleteStorageBlobs(db, bucket, StorageBucket.ResourceAssets, otherBlobNames, async (userIds) => {
+    await deleteStorageBlobs(getDb(), bucket, StorageBucket.ResourceAssets, otherBlobNames, async (userIds) => {
       expect(userIds).toStrictEqual([otherUserId]);
 
-      const row = await db.query.usersInAuth.findFirst({
+      const row = await getDb().query.usersInAuth.findFirst({
         columns: { storageBytesUsed: true },
         where: { id: { eq: otherUserId } },
       });
