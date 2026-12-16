@@ -1,6 +1,6 @@
 {
   "name": "@esposter/shared",
-  "version": "4.23.0",
+  "version": "4.24.0",
   "description": "Shared TypeScript types, utilities and error classes.",
   "keywords": [
     "error-handling",

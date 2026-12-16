@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.24.0](https://github.com/Esposter/Esposter/compare/v4.23.0...v4.24.0) (2026-12-16)
+
+### Bug Fixes
+
+* **persona:** the longest-stem reader states its return type, as isolated declarations require ([2237ea9](https://github.com/Esposter/Esposter/commit/2237ea904bb0a550e643be0415cb432fdf29d97f))
+
 # [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
 
 ### Bug Fixes

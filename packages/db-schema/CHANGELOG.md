@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.24.0](https://github.com/Esposter/Esposter/compare/v4.23.0...v4.24.0) (2026-12-16)
+
+### Features
+
+* **image-studio:** the model is served from one public Hugging Face repository ([33d2b70](https://github.com/Esposter/Esposter/commit/33d2b70189dbe92c14b21c9cb93b07365fad4d1b))
+
+### Performance Improvements
+
+* **db-schema:** the data export index leads with the user and orders by the request time ([ea3ab81](https://github.com/Esposter/Esposter/commit/ea3ab81a352a6d295318a0255101f0d7c4208394))
+
 # [4.23.0](https://github.com/Esposter/Esposter/compare/v4.22.0...v4.23.0) (2026-12-14)
 
 ### Bug Fixes

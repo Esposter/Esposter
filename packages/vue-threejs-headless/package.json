@@ -1,6 +1,6 @@
 {
   "name": "vue-threejs-headless",
-  "version": "4.23.0",
+  "version": "4.24.0",
   "description": "Headless Vue components and composables over three.js: a canvas, its render loop, and the attach and dispose of each scene piece's objects, with no styling of its own.",
   "keywords": [
     "headless",
