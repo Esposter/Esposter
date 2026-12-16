@@ -1,3 +1,4 @@
+import type { TMXGroupLayerShared } from "#src/internal/models/tmx/shared/TMXGroupLayerShared";
 import type { TMXAttributes } from "#src/internal/models/tmx/TMXAttributes";
 import type { TMXFrame } from "#src/internal/models/tmx/TMXFrame";
 import type { TMXGroupLayerParsed } from "#src/models/tmx/parsed/TMXGroupLayerParsed";
@@ -18,7 +19,7 @@ const groupAttributeKindMap = {
   parallaxy: AttributeKind.Number,
   tintcolor: AttributeKind.String,
   visible: AttributeKind.Number,
-} as const;
+} as const satisfies Record<Exclude<keyof TMXGroupLayerShared, "type">, AttributeKind>;
 const layerAttributeKindMap = {
   ...groupAttributeKindMap,
   color: AttributeKind.String,
@@ -28,7 +29,10 @@ const layerAttributeKindMap = {
   width: AttributeKind.Number,
   x: AttributeKind.Number,
   y: AttributeKind.Number,
-} as const;
+} as const satisfies Record<
+  Exclude<keyof TMXLayerParsed, "chunks" | "data" | "flips" | "image" | "objects" | "properties" | "type">,
+  AttributeKind
+>;
 // A layer or group joins the list its parent keeps, in the order the document gives them, which is the draw order
 export const openTmxLayer = (
   layers: (TMXGroupLayerParsed | TMXLayerParsed)[],

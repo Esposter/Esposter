@@ -1,5 +1,6 @@
 import type { TMXAttributes } from "#src/internal/models/tmx/TMXAttributes";
 import type { TMXFrame } from "#src/internal/models/tmx/TMXFrame";
+import type { TMXLayerChildParent } from "#src/internal/models/tmx/TMXLayerChildParent";
 import type { TMXReadContext } from "#src/internal/models/tmx/TMXReadContext";
 
 import { TMXTagName } from "#src/internal/models/tmx/TMXTagName";
@@ -9,17 +10,6 @@ import { openTmxDataChild } from "#src/internal/services/openTmxDataChild";
 import { openTmxLayer } from "#src/internal/services/openTmxLayer";
 import { openTmxProperties } from "#src/internal/services/openTmxProperties";
 
-type TMXLayerChildParent = Extract<
-  TMXFrame,
-  {
-    tag:
-      | typeof TMXTagName.Chunk
-      | typeof TMXTagName.Data
-      | typeof TMXTagName.Group
-      | typeof TMXTagName.ImageLayer
-      | typeof TMXTagName.Layer;
-  }
->;
 // A group holds layers, an image layer its image and a tile layer its data, and each holds its properties
 export const openTmxLayerChild = (
   parent: TMXLayerChildParent,
