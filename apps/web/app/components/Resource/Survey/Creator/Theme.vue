@@ -82,6 +82,6 @@ const progressBarItems: UiMenuItem<SurveyProgressBarPlacement>[] = [
       />
     </div>
     <!-- The preview draws with the survey's own colours, so it shows what a respondent will see of them -->
-    <ResourceSurveyCreatorThemePreview :root-props="rootProps" />
+    <ResourceSurveyCreatorThemePreview :root-props />
   </div>
 </template>
