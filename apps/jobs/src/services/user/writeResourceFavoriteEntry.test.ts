@@ -1,10 +1,10 @@
 import type { Database } from "@esposter/db-schema";
 
 import { createMockUserDataArchive } from "#src/services/user/createMockUserDataArchive.test";
+import { createResourceOwnedByOtherUser } from "#src/services/user/createResourceOwnedByOtherUser.test";
 import { writeResourceFavoriteEntry } from "#src/services/user/writeResourceFavoriteEntry";
 import { setupMockDb } from "@esposter/db-mock/vitest";
-import { createUser } from "@esposter/db-mock/workers";
-import { resourceFavoritesInResource, resourcesInResource, ResourceType, usersInAuth } from "@esposter/db-schema";
+import { resourceFavoritesInResource } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { v7 } from "uuid";
 import { beforeAll, describe, expect, test, vi } from "vitest";
@@ -30,13 +30,7 @@ describe(writeResourceFavoriteEntry, () => {
 
     const userId = v7();
     const otherUserId = v7();
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
-    const resource = takeOne(
-      await mockDb
-        .insert(resourcesInResource)
-        .values({ name, resourceType: ResourceType.Blueprint, userId: otherUserId })
-        .returning(),
-    );
+    const resource = await createResourceOwnedByOtherUser(mockDb, name, userId, otherUserId);
     const resourceFavorite = takeOne(
       await mockDb.insert(resourceFavoritesInResource).values({ resourceId: resource.id, userId }).returning(),
     );

@@ -1,10 +1,10 @@
 import type { Database } from "@esposter/db-schema";
 
 import { createMockUserDataArchive } from "#src/services/user/createMockUserDataArchive.test";
+import { createRoomOwnedByOtherUser } from "#src/services/user/createRoomOwnedByOtherUser.test";
 import { writeThreadFollowEntry } from "#src/services/user/writeThreadFollowEntry";
 import { setupMockDb } from "@esposter/db-mock/vitest";
-import { createUser } from "@esposter/db-mock/workers";
-import { roomsInMessage, threadFollowsInMessage, usersInAuth } from "@esposter/db-schema";
+import { threadFollowsInMessage } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
 import { v7 } from "uuid";
 import { beforeAll, describe, expect, test, vi } from "vitest";
@@ -31,8 +31,7 @@ describe(writeThreadFollowEntry, () => {
 
     const userId = v7();
     const otherUserId = v7();
-    await mockDb.insert(usersInAuth).values([createUser(userId), createUser(otherUserId)]);
-    const room = takeOne(await mockDb.insert(roomsInMessage).values({ name, userId: otherUserId }).returning());
+    const room = await createRoomOwnedByOtherUser(mockDb, name, userId, otherUserId);
     // The person's unfollow is a decision they made, so its row stays; the other person's follow of the same thread is
     // Not theirs
     const threadFollow = takeOne(

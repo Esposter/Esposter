@@ -30,6 +30,14 @@ describe(writeResourceEntries, () => {
   const { getMockDatabase } = setupMockDb();
   const name = "name";
 
+  const insertResource = async (userId: string) =>
+    takeOne(
+      await mockDb
+        .insert(resourcesInResource)
+        .values({ name, resourceType: ResourceType.Blueprint, userId })
+        .returning(),
+    );
+
   beforeAll(async () => {
     mockDb = getMockDatabase().db;
     await openMockBuckets([StorageBucket.ResourceAssets]);
@@ -48,18 +56,8 @@ describe(writeResourceEntries, () => {
 
     const userId = v7();
     await mockDb.insert(usersInAuth).values(createUser(userId));
-    const publishedResource = takeOne(
-      await mockDb
-        .insert(resourcesInResource)
-        .values({ name, resourceType: ResourceType.Blueprint, userId })
-        .returning(),
-    );
-    const unpublishedResource = takeOne(
-      await mockDb
-        .insert(resourcesInResource)
-        .values({ name, resourceType: ResourceType.Blueprint, userId })
-        .returning(),
-    );
+    const publishedResource = await insertResource(userId);
+    const unpublishedResource = await insertResource(userId);
     const resourcePublication = takeOne(
       await mockDb
         .insert(resourcePublicationsInResource)
@@ -88,12 +86,7 @@ describe(writeResourceEntries, () => {
 
     const userId = v7();
     await mockDb.insert(usersInAuth).values(createUser(userId));
-    const resource = takeOne(
-      await mockDb
-        .insert(resourcesInResource)
-        .values({ name, resourceType: ResourceType.Blueprint, userId })
-        .returning(),
-    );
+    const resource = await insertResource(userId);
     const archive = createMockUserDataArchive();
 
     await writeResourceEntries(archive, userId);
@@ -114,24 +107,9 @@ describe(writeResourceEntries, () => {
 
     const userId = v7();
     await mockDb.insert(usersInAuth).values(createUser(userId));
-    const linkingResource = takeOne(
-      await mockDb
-        .insert(resourcesInResource)
-        .values({ name, resourceType: ResourceType.Blueprint, userId })
-        .returning(),
-    );
-    const linkedResource = takeOne(
-      await mockDb
-        .insert(resourcesInResource)
-        .values({ name, resourceType: ResourceType.Blueprint, userId })
-        .returning(),
-    );
-    const unlinkedResource = takeOne(
-      await mockDb
-        .insert(resourcesInResource)
-        .values({ name, resourceType: ResourceType.Blueprint, userId })
-        .returning(),
-    );
+    const linkingResource = await insertResource(userId);
+    const linkedResource = await insertResource(userId);
+    const unlinkedResource = await insertResource(userId);
     await mockDb
       .insert(resourceLinksInResource)
       .values({ resourceLinkType: ResourceLinkType.Email, sourceId: linkingResource.id, targetId: linkedResource.id });
