@@ -1,6 +1,7 @@
 import type { AnimalCodexRow } from "#src/models/genshinAssets/enemies/AnimalCodexRow";
 import type { ExcelMonsterDescribeRow } from "#src/models/genshinAssets/enemies/ExcelMonsterDescribeRow";
 import type { MonsterRow } from "#src/models/genshinAssets/enemies/MonsterRow";
+import type { ExcelTowerLevelRow } from "#src/models/genshinAssets/spiralAbyss/ExcelTowerLevelRow";
 import type { ImaginariumStage } from "genshin-world";
 
 import { readPublishedGameData } from "#src/services/gameData/readPublishedGameData";
@@ -22,6 +23,7 @@ import { toLevelCurves } from "#src/services/genshinAssets/enemies/toLevelCurves
 import { MONDSTADT_BOUNTY_TARGET_NAMES } from "#src/services/genshinAssets/reputation/constants";
 import { readMonsterNames } from "#src/services/genshinAssets/reputation/readMonsterNames";
 import { toBountyTargetIds } from "#src/services/genshinAssets/reputation/toBountyTargetIds";
+import { TOWER_LEVEL_TABLE_NAME } from "#src/services/genshinAssets/spiralAbyss/constants";
 import { readAbyssDescribeIds } from "#src/services/genshinAssets/spiralAbyss/readAbyssDescribeIds";
 import { readAbyssFloors } from "#src/services/genshinAssets/spiralAbyss/readAbyssFloors";
 import { toAbyssEnemyKinds } from "#src/services/genshinAssets/spiralAbyss/toAbyssEnemyKinds";
@@ -40,12 +42,13 @@ export const buildEnemyKinds = async (): Promise<Record<string, unknown>> => {
   const monsterDescribeRows = readExcelTable<ExcelMonsterDescribeRow>(MONSTER_DESCRIBE_TABLE_NAME);
   const monsterCurveRows = readMonsterCurveRows();
   const animalCodexRows = readExcelTable<AnimalCodexRow>(ANIMAL_CODEX_TABLE_NAME);
+  const towerLevelRows = readExcelTable<ExcelTowerLevelRow>(TOWER_LEVEL_TABLE_NAME);
   const monsterNames = readMonsterNames();
   const bountyKindIds = Object.values(MONDSTADT_BOUNTY_TARGET_NAMES).flatMap((names) =>
     toBountyTargetIds(names, monsterNames),
   );
   const abyssEnemyKindIds = Object.values(
-    toAbyssEnemyKinds(readAbyssDescribeIds(readAbyssFloors(), animalCodexRows), monsterRows),
+    toAbyssEnemyKinds(readAbyssDescribeIds(readAbyssFloors(towerLevelRows), animalCodexRows), monsterRows),
   );
   // The monsters the published Imaginarium stages fight, which the stages record names by monster id
   const stageEnemyKindIds = (

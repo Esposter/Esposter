@@ -36,7 +36,7 @@ import { GameDataset } from "genshin-world/definitions";
 // Monster describe a chamber lists, the base variant of it, the kind it is fought as
 export const buildSpiralAbyss = (): Record<string, unknown> => {
   const levelRows = readExcelTable<ExcelTowerLevelRow>(TOWER_LEVEL_TABLE_NAME);
-  const floors = readAbyssFloors();
+  const floors = readAbyssFloors(levelRows);
   const floorRewards = readExcelTable<ExcelTowerRewardRow>(TOWER_REWARD_TABLE_NAME)
     .map((row) => toAbyssFloorReward(row))
     .toSorted(
