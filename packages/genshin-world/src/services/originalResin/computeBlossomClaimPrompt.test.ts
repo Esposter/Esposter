@@ -4,16 +4,16 @@ import { Currency } from "#src/models/inventory/Currency";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
 import { CONDENSED_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { BlossomClaimResinMap } from "#src/services/originalResin/BlossomClaimResinMap";
 import { computeBlossomClaimPrompt } from "#src/services/originalResin/computeBlossomClaimPrompt";
 import { FRAGILE_RESIN_ITEM_ID } from "#src/services/originalResin/constants";
 import { resinParam } from "#src/services/originalResin/constants.test";
 import { refillOriginalResinWithFragileResin } from "#src/services/originalResin/refillOriginalResinWithFragileResin";
-import { ItemCategory } from "genshin-interface";
 import { assert, describe, expect, test } from "vitest";
 
 const material = (id: number, quantity: number, itemId: number): InventoryItem => ({
-  definition: { category: ItemCategory.Material, id, name: "", rank: 0, rarity: 0, stackLimit: 2000 },
+  definition: createMaterialDefinition(id, 2000),
   id: itemId,
   quantity,
 });

@@ -10,6 +10,7 @@ import {
 // A weekly boss's first claims in the week, `weeklyBossClaimsMade`, are the cheap ones.
 // Every claim after them costs the full price.
 export const computeBlossomClaimResin = (kind: BlossomKind, weeklyBossClaimsMade: number): number => {
-  if (kind !== BlossomKind.WeeklyBoss) return BlossomClaimResinMap[kind];
-  return weeklyBossClaimsMade < WEEKLY_BOSS_CHEAP_CLAIMS ? WEEKLY_BOSS_CHEAP_RESIN : WEEKLY_BOSS_RESIN;
+  if (kind === BlossomKind.WeeklyBoss)
+    return weeklyBossClaimsMade < WEEKLY_BOSS_CHEAP_CLAIMS ? WEEKLY_BOSS_CHEAP_RESIN : WEEKLY_BOSS_RESIN;
+  else return BlossomClaimResinMap[kind];
 };

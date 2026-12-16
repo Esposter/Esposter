@@ -6,6 +6,7 @@ import { MaterialType } from "#src/models/inventory/MaterialType";
 import { CONDENSED_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 import { ADVENTURE_EXP_ITEM_ID } from "#src/services/forging/constants";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { claimResinReward } from "#src/services/originalResin/claimResinReward";
 import { ADVENTURE_EXP_PER_RESIN } from "#src/services/originalResin/constants";
 import { resinParam } from "#src/services/originalResin/constants.test";
@@ -38,14 +39,7 @@ describe(claimResinReward, () => {
     ],
   ]);
   const condensedResinItem: InventoryItem = {
-    definition: {
-      category: ItemCategory.Material,
-      id: CONDENSED_RESIN_ITEM_ID,
-      name: "",
-      rank: 0,
-      rarity: 0,
-      stackLimit: 5,
-    },
+    definition: createMaterialDefinition(CONDENSED_RESIN_ITEM_ID, 5),
     id: 0,
     quantity: 1,
   };

@@ -2,23 +2,16 @@ import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 
 import { Currency } from "#src/models/inventory/Currency";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
+import { createMaterialDefinition } from "#src/services/inventory/createMaterialDefinition.test";
 import { FRAGILE_RESIN_ITEM_ID, FRAGILE_RESIN_RESTORE } from "#src/services/originalResin/constants";
 import { resinParam } from "#src/services/originalResin/constants.test";
 import { refillOriginalResinWithFragileResin } from "#src/services/originalResin/refillOriginalResinWithFragileResin";
-import { ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
 describe(refillOriginalResinWithFragileResin, () => {
   const epoch = Temporal.Instant.fromEpochMilliseconds(0);
   const fragileResinItem: InventoryItem = {
-    definition: {
-      category: ItemCategory.Material,
-      id: FRAGILE_RESIN_ITEM_ID,
-      name: "",
-      rank: 0,
-      rarity: 0,
-      stackLimit: 2,
-    },
+    definition: createMaterialDefinition(FRAGILE_RESIN_ITEM_ID, 2),
     id: 1,
     quantity: 2,
   };
