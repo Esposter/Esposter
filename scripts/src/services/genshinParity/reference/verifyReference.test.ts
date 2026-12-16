@@ -3,7 +3,6 @@ import type { ParityReference } from "#src/models/genshinParity/shared/ParityRef
 
 import { VerifyOutcome } from "#src/models/genshinParity/reference/VerifyOutcome";
 import { verifyReference } from "#src/services/genshinParity/reference/verifyReference";
-import { verifyReferences } from "#src/services/genshinParity/reference/verifyReferences";
 import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
 import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { rmSync, writeFileSync } from "node:fs";
@@ -52,20 +51,5 @@ describe(verifyReference, () => {
 
     expect(verification.outcome).toBe(VerifyOutcome.Fail);
     expect(verification.message).toMatch(/^could not be checked: /u);
-  });
-
-  test("gives every other reference its verdict when one reference's check throws", async () => {
-    expect.hasAssertions();
-
-    expect(
-      (
-        await verifyReferences({ a: REFERENCE, b: REFERENCE }, directory, (referenceId) =>
-          Promise.resolve(referenceId === "a" ? corruptPath : missingPath),
-        )
-      ).map(({ id, outcome }) => ({ id, outcome })),
-    ).toStrictEqual([
-      { id: "a", outcome: VerifyOutcome.Fail },
-      { id: "b", outcome: VerifyOutcome.Fail },
-    ]);
   });
 });

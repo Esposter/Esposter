@@ -9,9 +9,9 @@ import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { getResultAsync } from "@esposter/shared";
 import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
-import { rmSync } from "node:fs";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
 
 // The check runs FFmpeg on a synthetic video, so it is skipped where the FFmpeg that `runFfmpeg` resolves cannot run
 const ffmpegStatus = (await getResultAsync(resolveFfmpeg)).match(
@@ -104,6 +104,41 @@ describe.skipIf(ffmpegStatus !== 0)(verifyReferences, () => {
     ).toStrictEqual([
       { id: "d", outcome: VerifyOutcome.Skipped },
       { id: "e", outcome: VerifyOutcome.NotCheckable },
+    ]);
+  });
+});
+
+// These checks return before any frame is cut, so they need no FFmpeg
+describe(verifyReferences, () => {
+  let directory: string;
+  let corruptPath: string;
+  let missingPath: string;
+
+  beforeEach(() => {
+    directory = createTempDirectorySync("a-");
+    missingPath = join(directory, "a.webp");
+    corruptPath = join(directory, "b.webp");
+    writeFileSync(corruptPath, "a");
+  });
+
+  afterEach(() => {
+    rmSync(directory, { force: true, recursive: true });
+  });
+
+  test("gives every other reference its verdict when one reference's check throws", async () => {
+    expect.hasAssertions();
+
+    const reference: ParityReference = { screen: "a", source: "a.mp4 at 1s" };
+
+    expect(
+      (
+        await verifyReferences({ a: reference, b: reference }, directory, (referenceId) =>
+          Promise.resolve(referenceId === "a" ? corruptPath : missingPath),
+        )
+      ).map(({ id, outcome }) => ({ id, outcome })),
+    ).toStrictEqual([
+      { id: "a", outcome: VerifyOutcome.Fail },
+      { id: "b", outcome: VerifyOutcome.Fail },
     ]);
   });
 });
