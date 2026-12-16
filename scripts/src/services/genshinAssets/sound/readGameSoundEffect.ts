@@ -10,15 +10,26 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Pattern names in both its channels, laid at its offset at `SOUND_SAMPLE_RATE` at the volume the game's mix plays its
 // Source at (`readGameMixVolumes`, every bus up to the master's) and the sounds summed; the buses' filters and dynamics
 // Are the player's
+// The decoded channels of each sound in `ids`, by id, read one after another as the game's packages decode them
+const readIdChannels = async (
+  pattern: string,
+  ids: ReadonlySet<number>,
+): Promise<Map<number, [Float32Array, Float32Array]>> => {
+  const idChannelsMap = new Map<number, [Float32Array, Float32Array]>();
+  for await (const { id, path } of decodeGameSounds(pattern, (soundId) => ids.has(soundId), SOUND_DIRECTORY))
+    idChannelsMap.set(id, await readStereoSamples(path, SOUND_SAMPLE_RATE));
+  return idChannelsMap;
+};
+
 export const readGameSoundEffect = async (
   pattern: string,
   sounds: readonly SoundStart[],
 ): Promise<[Float32Array, Float32Array]> => {
   const ids = new Set(sounds.map(({ id }) => id));
-  const idChannelsMap = new Map<number, [Float32Array, Float32Array]>();
-  for await (const { id, path } of decodeGameSounds(pattern, (soundId) => ids.has(soundId), SOUND_DIRECTORY))
-    idChannelsMap.set(id, await readStereoSamples(path, SOUND_SAMPLE_RATE));
-  const mixVolumes = await readGameMixVolumes((_id, { sourceIds }) => sourceIds.some((sourceId) => ids.has(sourceId)));
+  const [idChannelsMap, mixVolumes] = await Promise.all([
+    readIdChannels(pattern, ids),
+    readGameMixVolumes((_id, { sourceIds }) => sourceIds.some((sourceId) => ids.has(sourceId))),
+  ]);
   const placed = sounds.map(({ id, offsetSeconds }) => {
     const channels = idChannelsMap.get(id);
     if (!channels) throw new InvalidOperationError(Operation.Read, pattern, `holds no sound ${id}`);

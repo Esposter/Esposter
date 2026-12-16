@@ -1,20 +1,20 @@
-import {
-  SOUND_FRAME_LENGTH,
-  SOUND_MATCH_BAND_CENTRES,
-  SOUND_SAMPLE_RATE,
-} from "#src/services/genshinAssets/shared/constants";
+import { SOUND_MATCH_BAND_CENTRES, SOUND_SAMPLE_RATE } from "#src/services/genshinAssets/shared/constants";
 import { computeSoundBandPowers } from "#src/services/genshinAssets/sound/computeSoundBandPowers";
 import { takeOne } from "@esposter/shared";
+import { SOUND_EFFECT_FRAME_LENGTH } from "genshin-engine";
 import { describe, expect, test } from "vitest";
+
+const createTone = (frequency: number): Float32Array =>
+  Float32Array.from({ length: SOUND_SAMPLE_RATE }, (_value, index) =>
+    Math.sin((2 * Math.PI * frequency * index) / SOUND_SAMPLE_RATE),
+  );
 
 describe(computeSoundBandPowers, () => {
   test("reads a tone's variance in its own octave band alone", () => {
     expect.hasAssertions();
 
     const frequency = 1000;
-    const samples = Float32Array.from({ length: SOUND_SAMPLE_RATE }, (_value, index) =>
-      Math.sin((2 * Math.PI * frequency * index) / SOUND_SAMPLE_RATE),
-    );
+    const samples = createTone(frequency);
     const powers = computeSoundBandPowers(samples);
     const band = SOUND_MATCH_BAND_CENTRES.indexOf(frequency);
     const middle = takeOne(powers, Math.floor(powers.length / 2));
@@ -27,10 +27,7 @@ describe(computeSoundBandPowers, () => {
     expect.hasAssertions();
 
     // The centre of a frame's first bin, the lowest frequency its window resolves
-    const frequency = SOUND_SAMPLE_RATE / SOUND_FRAME_LENGTH;
-    const samples = Float32Array.from({ length: SOUND_SAMPLE_RATE }, (_value, index) =>
-      Math.sin((2 * Math.PI * frequency * index) / SOUND_SAMPLE_RATE),
-    );
+    const samples = createTone(SOUND_SAMPLE_RATE / SOUND_EFFECT_FRAME_LENGTH);
     const powers = computeSoundBandPowers(samples);
     const middle = takeOne(powers, Math.floor(powers.length / 2));
 

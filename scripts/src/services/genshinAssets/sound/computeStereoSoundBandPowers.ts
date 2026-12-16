@@ -1,11 +1,9 @@
 import type { StereoSoundBandPowers } from "#src/models/genshinAssets/sound/StereoSoundBandPowers";
 
-import { SOUND_HOP_LENGTH, SOUND_SAMPLE_RATE } from "#src/services/genshinAssets/shared/constants";
+import { SOUND_HOP_LENGTH, SOUND_POWER_SCALE, SOUND_SAMPLE_RATE } from "#src/services/genshinAssets/shared/constants";
 import { transformFrame } from "#src/services/genshinAssets/sound/transformFrame";
 import { getSoundEffectBandBins, SOUND_EFFECT_FRAME_LENGTH } from "genshin-engine";
 
-// A Hann window's power over its samples, three eighths, and a real signal's spectrum mirrored
-const POWER_SCALE = 2 / (SOUND_EFFECT_FRAME_LENGTH * SOUND_EFFECT_FRAME_LENGTH * (3 / 8));
 // Two channels' powers in each band of `SOUND_EFFECT_BAND_EDGES` every `hopLength` samples, a Hann window's band of
 // Bins over the window's own power so a power is its noise's variance, split as the engine plays them
 // (`computeSoundEffectSamples`): the channels' cross power is what they share, no less than none and no more than
@@ -31,20 +29,20 @@ export const computeStereoSoundBandPowers = (
       let rightPower = 0;
       let crossPower = 0;
       for (let bin = lowBin; bin <= highBin; bin++) {
-        const [lr, li, rr, ri] = [
+        const [leftRealSample, leftImaginarySample, rightRealSample, rightImaginarySample] = [
           leftReal[bin] ?? 0,
           leftImaginary[bin] ?? 0,
           rightReal[bin] ?? 0,
           rightImaginary[bin] ?? 0,
         ];
-        leftPower += lr * lr + li * li;
-        rightPower += rr * rr + ri * ri;
-        crossPower += lr * rr + li * ri;
+        leftPower += leftRealSample * leftRealSample + leftImaginarySample * leftImaginarySample;
+        rightPower += rightRealSample * rightRealSample + rightImaginarySample * rightImaginarySample;
+        crossPower += leftRealSample * rightRealSample + leftImaginarySample * rightImaginarySample;
       }
       const shared = Math.min(Math.max(crossPower, 0), leftPower, rightPower);
-      leftBands.push((leftPower - shared) * POWER_SCALE);
-      rightBands.push((rightPower - shared) * POWER_SCALE);
-      sharedBands.push(shared * POWER_SCALE);
+      leftBands.push((leftPower - shared) * SOUND_POWER_SCALE);
+      rightBands.push((rightPower - shared) * SOUND_POWER_SCALE);
+      sharedBands.push(shared * SOUND_POWER_SCALE);
     }
     powers.left.push(leftBands);
     powers.right.push(rightBands);

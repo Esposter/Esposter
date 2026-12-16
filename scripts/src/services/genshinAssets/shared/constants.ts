@@ -27,7 +27,7 @@ import {
 import { PINNED_TOOL_DOWNLOAD_TIMEOUT_MS, WORLD_DATA_DIRECTORY } from "#src/services/shared/constants";
 import { MEBIBYTE } from "@esposter/shared";
 import { CACHE_ROOT, WINDOWS_ANIMESTUDIO_DIRECTORY } from "@esposter/shared-node/cache";
-import { MUSIC_NOISE_BAND_CENTRES } from "genshin-engine";
+import { MUSIC_NOISE_BAND_CENTRES, SOUND_EFFECT_FRAME_LENGTH } from "genshin-engine";
 import { GameDataset } from "genshin-world/definitions";
 import { dirname, join } from "node:path";
 
@@ -199,7 +199,8 @@ export const MUSIC_DIRECTORY: string = join(EXTRACTED_DIRECTORY, "music");
 export const SOUND_DIRECTORY: string = join(EXTRACTED_DIRECTORY, "sounds");
 // A sound effect's levels are read at the sounds' own rate in Hann windows of 2048 samples, 25 milliseconds apart
 export const SOUND_SAMPLE_RATE = 48_000;
-export const SOUND_FRAME_LENGTH = 2048;
+// A Hann window's power over its samples, three eighths, and a real signal's spectrum mirrored
+export const SOUND_POWER_SCALE = 2 / (SOUND_EFFECT_FRAME_LENGTH * SOUND_EFFECT_FRAME_LENGTH * (3 / 8));
 export const SOUND_HOP_LENGTH = 1200;
 // The octave bands a sound is matched by: the music's from 63 hertz up, and 31.5 hertz below them, which a frame's bins
 // 23 hertz apart read as their first bin alone
