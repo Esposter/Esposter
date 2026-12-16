@@ -15,8 +15,8 @@ import { getDeviceSocketTag, getKindTableTopic, getSessionSocketTag, getUserSock
 import { getResultAsync, noop } from "@esposter/shared";
 import { DurableObject } from "cloudflare:workers";
 
-// A revoked or expired session's sockets close with code 1008, the policy close for a credential the server does not
-// Accept
+// A revoked or expired session's sockets close with code 1008, the policy close for a credential the
+// Server does not accept
 const SESSION_ENDED_CLOSE_CODE = 1008;
 const SESSION_EXPIRES_AT_TAG_PREFIX = "sessionExpiresAt:";
 // A revoke is kept this long. An upgrade reaches the object within seconds of reading its session, so an hour outlasts
@@ -114,8 +114,8 @@ export abstract class RealtimeObject<
   // The synchronous work here is never interleaved with another event on the object
   protected onSocketAccepted(_server: WebSocket, _request: Request): void {}
   // Runs one invocation of the object, its entry or its alarm, under the scope its handles record into. Its reads come
-  // Back as The read set and its writes as the write set, which is published best-effort once the invocation settles,
-  // Whether it Succeeded or not
+  // Back as the read set and its writes as the write set, which is published best-effort once the invocation settles,
+  // Whether it succeeded or not
   protected runInvocation<TResult>(label: string, run: () => TResult): Promise<ObjectInvocation<Awaited<TResult>>> {
     const handles: ObjectInvocationHandles = new Map();
     let writeSet: Promise<ColumnTopic[]> | undefined;
@@ -146,9 +146,9 @@ export abstract class RealtimeObject<
     return true;
   }
   // The topics of an invocation's statements. The object's own tables name the object, since each object holds its own
-  // Rows, So a write in one object reaches no watch of another. The core's tables are shared, so they are named as they
-  // Are. A write Also publishes each table-wide topic of its own tables under the kind, `<kind>/*:<table>:*`, which
-  // Every object of the kind Publishes beside its own, so a read that the budget collapses across many objects' tables
+  // Rows, so a write in one object reaches no watch of another. The core's tables are shared, so they are named as they
+  // Are. A write also publishes each table-wide topic of its own tables under the kind, `<kind>/*:<table>:*`, which
+  // Every object of the kind publishes beside its own, so a read that the budget collapses across many objects' tables
   // Is woken by a write in any of them
   async #getTopics(
     handles: ObjectInvocationHandles,

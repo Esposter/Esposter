@@ -312,8 +312,8 @@ describe(CallObject, () => {
     );
   });
 
-  // A flag change answers with the row it wrote, at the version the database left it, and carries that row to the
-  // Others
+  // A flag change answers with the row it wrote, at the version the database left it, and carries that
+  // Row to the others
   test("a flag change answers with its row at the version it left, and carries that row to the others", async () => {
     expect.hasAssertions();
 

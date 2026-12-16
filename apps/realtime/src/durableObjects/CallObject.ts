@@ -92,8 +92,8 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     await this.removeConnection({ participantId: participant.id });
     return leave;
   }
-  // Answers the knocker's row as a tombstone, as an admission does. Only the removal that takes the live row tells the
-  // Knocker
+  // Answers the knocker's row as a tombstone, as an admission does. Only the removal that takes the live
+  // Row tells the knocker
   dismissKnocker({
     callSessionId,
     knockerId,
@@ -114,13 +114,13 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     await Promise.all(evicted.map(({ id }) => this.removeConnection({ participantId: id })));
     return leaves;
   }
-  // A socket is accepted only for a connection that is in the call or knocking on it, so the call's events reach no one
-  // Else
+  // A socket is accepted only for a connection that is in the call or knocking on it, so the call's events
+  // Reach no one else
   override async fetch(request: Request): Promise<Response> {
     const identity = readSocketIdentity(request.headers);
     if (identity && !this.#checkIsConnected(identity.sessionId))
       return new Response("Not in this call", { status: 403 });
-    return super.fetch(request);
+    else return super.fetch(request);
   }
 
   joinCall({
@@ -177,9 +177,9 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     return participant ? this.#removeParticipant(callSessionId, participant) : null;
   }
   // A connection a revoke is replacing is kicked by that revoke, and the kick is not its user leaving.
-  // The replacement is added under the same participant, so the participant stays in the call. The kick's webhook can
-  // Land after the replacement is added, so a leave from before the current connection was added is the kicked one's
-  // Too
+  // The replacement is added under the same participant, so the participant stays in the call. The kick's
+  // Webhook can land after the replacement is added, so a leave from before the current connection was added is
+  // The kicked one's too
   participantLeft({
     callSessionId,
     leftAt,
@@ -445,8 +445,8 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
     // A connection that is already in the call keeps its participant id, and a join after a leave is named afresh
     const participant: CallParticipant = { ...profile, id: this.#readParticipantBySession(sessionId)?.id ?? v7() };
     const credentials = getRealtimeKitCredentials();
-    // A deployment without RealtimeKit joins the call with no media server, as it did before any media server was set
-    // Up
+    // A deployment without RealtimeKit joins the call with no media server, as it did before any media
+    // Server was set up
     if (!credentials)
       return this.#addJoinedParticipant(callSessionId, sessionId, participant, { authToken: "", meetingId: "" });
 
@@ -493,8 +493,8 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       .where(and(eq(participants.userId, userId), getLiveRowWhere(participants)))
       .all();
   }
-  // A knocker's row as it stands, a tombstone included, for the answer to a let-in or a dismissal of a knock already
-  // Left
+  // A knocker's row as it stands, a tombstone included, for the answer to a let-in or a dismissal of
+  // A knock already left
   #readKnocker(knockerId: string) {
     return this.db.select(knockerColumns).from(knockers).where(eq(knockers.id, knockerId)).get();
   }
@@ -684,8 +684,8 @@ export class CallObject extends RealtimeObject<CallEvent, CallObjectRpc> impleme
       );
     }
   }
-  // Writes one of a participant's flags, and broadcasts the row it left for the event only when a live participant was
-  // Updated
+  // Writes one of a participant's flags, and broadcasts the row it left for the event only when a
+  // Live participant was updated
   #updateFlag(
     where: SQL,
     values: ParticipantFlags,

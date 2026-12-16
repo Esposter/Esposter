@@ -32,8 +32,8 @@ export class TopicObject extends DurableObject implements TopicObjectRpc {
     );
     await Promise.all(woken.map(([key]) => this.#invalidate(key.slice(TOPIC_SUBSCRIBER_KEY_PREFIX.length))));
   }
-  // `columns` is what the write changed: a publish names the columns it changed, and one with none reaches every
-  // Subscriber
+  // `columns` is what the write changed: a publish names the columns it changed, and one with
+  // None reaches every subscriber
   async publish(columns?: string[]): Promise<void> {
     const publishedAt = Date.now();
     await this.ctx.storage.put(TOPIC_PUBLISHED_AT_KEY, publishedAt);

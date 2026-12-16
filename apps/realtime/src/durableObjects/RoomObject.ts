@@ -291,8 +291,8 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     await this.#tombstoneMessages([message], getSendOptions(actor));
     return message;
   }
-  // A cancel leaves the row as a tombstone and answers with it, so the client confirms the entry it drew at that
-  // Version
+  // A cancel leaves the row as a tombstone and answers with it, so the client confirms the entry it
+  // Drew at that version
   async deleteScheduledMessage(id: string, actor: RoomActor): Promise<ScheduledRoomMessage | undefined> {
     const [tombstone] = this.db
       .update(scheduledMessagesInRoom)
@@ -537,8 +537,8 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     await this.#armAlarm();
     await this.#notifyUser(userId, (user) => user.removeRoomScheduledItems(this.#roomId));
   }
-  // The reaction as the room now holds it, with the actor taken off, so the actor's device is answered with the same
-  // Row
+  // The reaction as the room now holds it, with the actor taken off, so the actor's device is answered
+  // With the same row
   removeReaction(
     { emojiTag, messageId }: { emojiTag: string; messageId: number },
     actor: RoomActor,
@@ -987,9 +987,9 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
 
     return message;
   }
-  // The last reactor leaves the reaction with none rather than deleting its row. The row keeps the version the removal
-  // Raised, so a copy of the reaction from before the removal cannot put it back, and the next reactor continues its
-  // Count
+  // The last reactor leaves the reaction with none rather than deleting its row. The row keeps the version
+  // The removal raised, so a copy of the reaction from before the removal cannot put it back, and the next
+  // Reactor continues its count
   #removeReactor(reaction: RoomReaction, userId: string, sendOptions: SendOptions): RoomReaction | undefined {
     const { emojiTag, messageId } = reaction;
     return this.#setReactors(
@@ -1029,9 +1029,9 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
   }
   // The room-activity wave runs once per window: the room's lastMessageAt is written in D1.
   // Every member online hears of it, each through its own user object.
-  // The wave is taken before its write awaits, so a message sent meanwhile marks the room active again and owes its
-  // Own wave. A failed write is due again after a delay, unless that later wave already is; a failed member is logged,
-  // Never A reason to hold the others
+  // The wave is taken before its write awaits, so a message sent meanwhile marks the room active again and owes its own
+  // Wave. A failed write is due again after a delay, unless that later wave already is; a failed member is logged,
+  // Never a reason to hold the others
   async #sendDueActivity(now: Date): Promise<void> {
     const state = this.#readRoomState();
     if (!state?.bumpDueAt || state.bumpDueAt.getTime() > now.getTime()) return;
@@ -1128,8 +1128,8 @@ export class RoomObject extends RealtimeObject<RoomEvent, RoomObjectRpc> impleme
     const updatedMessage = this.#updateLiveMessage(id, { isPinned }, new Date());
     return this.#broadcastMessageUpdate(updatedMessage, getSendOptions(actor));
   }
-  // Writes a reaction's reactors and tells the room they changed, so every change to a reaction is broadcast the same
-  // Way
+  // Writes a reaction's reactors and tells the room they changed, so every change to a reaction is
+  // Broadcast the same way
   #setReactors(
     { emojiTag, messageId }: RoomReactionKey,
     userIds: string[],
