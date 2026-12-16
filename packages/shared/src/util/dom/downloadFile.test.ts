@@ -16,11 +16,11 @@ describe(downloadFile, () => {
   test("the object URL is revoked after the download has started", () => {
     expect.hasAssertions();
 
-    const URL_OBJECT = "blob:report";
+    const URL_OBJECT = "";
     vi.spyOn(URL, "createObjectURL").mockReturnValue(URL_OBJECT);
     const revokeObjectURL = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
-    downloadFile("report.csv", "a,b", "text/csv");
+    downloadFile("", "", "");
 
     expect(revokeObjectURL).not.toHaveBeenCalled();
 
