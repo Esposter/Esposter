@@ -10,7 +10,7 @@ describe(replaceEnemyCamps, () => {
     const standIn: EnemyCamp = {
       areaId: "",
       id: "",
-      members: [{ enemyKindId: 21010101, id: "", level: 0, patrol: [], position: { x: 0, z: 0 } }],
+      members: [{ enemyKindId: 0, id: "", level: 0, patrol: [], position: { x: 0, z: 0 } }],
     };
     const built: EnemyCamp = { areaId: "", id: "", members: [] };
 

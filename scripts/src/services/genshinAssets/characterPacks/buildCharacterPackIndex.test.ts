@@ -8,6 +8,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, test } from "vitest";
 
+// A file nested under a directory, and a flat file beside that directory, so the two coexist
+const BODY_PATH = `${TEST_FILENAME}/${TEST_FILENAME}`;
+const README_PATH = `${TEST_FILENAME}.txt`;
+
 const getSha256 = (content: string): string => createHash("sha256").update(content).digest("hex");
 
 // An avatar's folder as the owner's extraction leaves it: each file, then the manifest listing them by path, bytes and
@@ -34,36 +38,28 @@ const writePack = (
 describe(buildCharacterPackIndex, () => {
   const getDirectory = setupTemporaryRoot(TEST_FILENAME);
   const AVATAR_ID = "10000006";
-  const AVATAR_NAME = "丽莎";
+  const AVATAR_NAME = "a";
 
   test("index lists each avatar's files", async () => {
     expect.hasAssertions();
 
     writePack(getDirectory(), AVATAR_ID, AVATAR_NAME, [
-      { content: "body", path: "Texture/body.png" },
-      { content: "terms", path: "terms/readme.txt" },
+      { content: "body", path: BODY_PATH },
+      { content: "terms", path: README_PATH },
     ]);
-    writePack(getDirectory(), "10000007", "女主角", [{ content: "hair", path: "Texture/hair.png" }]);
+    writePack(getDirectory(), "10000007", "b", [{ content: "hair", path: TEST_FILENAME }]);
 
     await expect(buildCharacterPackIndex(await readCharacterPackFiles(getDirectory()))).resolves.toStrictEqual({
       avatars: [
         {
           avatarId: Number(AVATAR_ID),
           files: [
+            { bytes: 4, path: BODY_PATH, sha256: "230d8358dc8e8890b4c58deeb62912ee2f20357ae92a5cc861b98e68fe31acb5" },
+            { bytes: 5, path: README_PATH, sha256: "51d2361f4faea3bc8f9facdbc7d99abb555596a2e51f7b25fd3b41c93587e616" },
             {
-              bytes: 4,
-              path: "Texture/body.png",
-              sha256: "230d8358dc8e8890b4c58deeb62912ee2f20357ae92a5cc861b98e68fe31acb5",
-            },
-            {
-              bytes: 5,
-              path: "terms/readme.txt",
-              sha256: "51d2361f4faea3bc8f9facdbc7d99abb555596a2e51f7b25fd3b41c93587e616",
-            },
-            {
-              bytes: 277,
+              bytes: 248,
               path: CHARACTER_PACK_MANIFEST_NAME,
-              sha256: "22a1ff0450c8557848043171c3185dfe480d6d403ae59ab086fabfe3211ed0ac",
+              sha256: "c8dca8d711d401418a62a53a8f1e164b1d3a3f365fdff21a38c67612a9244482",
             },
           ],
           name: AVATAR_NAME,
@@ -73,16 +69,16 @@ describe(buildCharacterPackIndex, () => {
           files: [
             {
               bytes: 4,
-              path: "Texture/hair.png",
+              path: TEST_FILENAME,
               sha256: "4dc2159bba05da394c3b94c6f54354db1f1f43b321ac4bbdfc2f658237858c70",
             },
             {
-              bytes: 166,
+              bytes: 143,
               path: CHARACTER_PACK_MANIFEST_NAME,
-              sha256: "3ae9315555b2068757e6151feb1dd7d9188b8a3e70da09121052352bb4cd92d7",
+              sha256: "cfad6f638dcaed37b9acfc11c4339d2d98f00fd9362e07921f9e725374f92d74",
             },
           ],
-          name: "女主角",
+          name: "b",
         },
       ],
     });
@@ -92,7 +88,7 @@ describe(buildCharacterPackIndex, () => {
   test("an avatar whose manifest names none is indexed with an empty name", async () => {
     expect.hasAssertions();
 
-    writePack(getDirectory(), "10000026", undefined, [{ content: "body", path: "Texture/body.png" }]);
+    writePack(getDirectory(), "10000026", undefined, [{ content: "body", path: BODY_PATH }]);
 
     expect(
       (await buildCharacterPackIndex(await readCharacterPackFiles(getDirectory()))).avatars.map(({ name }) => name),
@@ -102,8 +98,8 @@ describe(buildCharacterPackIndex, () => {
   test("a file its manifest does not list is refused, so the index never leaves out what the upload publishes", async () => {
     expect.hasAssertions();
 
-    writePack(getDirectory(), AVATAR_ID, AVATAR_NAME, [{ content: "body", path: "Texture/body.png" }]);
-    writeFileSync(join(getDirectory(), AVATAR_ID, "Texture", "extra.png"), "");
+    writePack(getDirectory(), AVATAR_ID, AVATAR_NAME, [{ content: "body", path: BODY_PATH }]);
+    writeFileSync(join(getDirectory(), AVATAR_ID, README_PATH), "");
 
     await expect(
       buildCharacterPackIndex(await readCharacterPackFiles(getDirectory())),
@@ -115,13 +111,13 @@ describe(buildCharacterPackIndex, () => {
   test("a file whose content does not hash to its manifest's sha256 is refused, so the index never names other content", async () => {
     expect.hasAssertions();
 
-    mkdirSync(join(getDirectory(), AVATAR_ID, "Texture"), { recursive: true });
-    writeFileSync(join(getDirectory(), AVATAR_ID, "Texture", "body.png"), "body");
+    mkdirSync(join(getDirectory(), AVATAR_ID, TEST_FILENAME), { recursive: true });
+    writeFileSync(join(getDirectory(), AVATAR_ID, BODY_PATH), "body");
     writeFileSync(
       join(getDirectory(), AVATAR_ID, CHARACTER_PACK_MANIFEST_NAME),
       JSON.stringify({
         avatarId: AVATAR_ID,
-        files: [{ bytes: 4, path: "Texture/body.png", sha256: getSha256("other") }],
+        files: [{ bytes: 4, path: BODY_PATH, sha256: getSha256("other") }],
         name: AVATAR_NAME,
       }),
     );
@@ -129,7 +125,7 @@ describe(buildCharacterPackIndex, () => {
     await expect(
       buildCharacterPackIndex(await readCharacterPackFiles(getDirectory())),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: ${AVATAR_ID}/Texture/body.png, is listed by its manifest at a sha256 its bytes do not hash to]`,
+      `[InvalidOperationError: Invalid operation: Read, name: ${AVATAR_ID}/${BODY_PATH}, is listed by its manifest at a sha256 its bytes do not hash to]`,
     );
   });
 });
