@@ -11,7 +11,6 @@ import { Direction } from "grid-engine-headless";
 import { createPinia, setActivePinia } from "pinia";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-// The dungeons store imports Phaser, which cannot initialise under the test environment
 vi.mock(import("#src/store/dungeons/index"), () => import("#src/store/dungeons/useDungeonsStore.test"));
 
 describe(useSettingsSceneStore, () => {
