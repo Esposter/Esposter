@@ -16,5 +16,5 @@ export const encodeImageStudioPng = async (
   context.putImageData(new ImageData(new Uint8ClampedArray(image.pixels), image.width, image.height), 0, 0);
   const png = new Uint8Array(await (await canvas.convertToBlob({ type: MimeType.Png })).arrayBuffer());
   const pngWithSettings = writePngParameters(png, parameters);
-  return new Blob([new Uint8Array(pngWithSettings)], { type: MimeType.Png });
+  return new Blob([pngWithSettings], { type: MimeType.Png });
 };

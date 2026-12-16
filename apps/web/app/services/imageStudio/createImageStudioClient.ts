@@ -14,19 +14,19 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // The page side of the image studio worker. Each request takes an id, and the responses carrying that id reach its
 // Caller: progress reports while it runs, then the one response that settles it
 export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" | "postMessage">) => {
-  const listeners = new Map<number, (response: ImageStudioResponse) => void>();
+  const idListenerMap = new Map<number, (response: ImageStudioResponse) => void>();
   let lastId = 0;
   // The generation a cancel stops while one runs
   let generationId: number | undefined;
   let isStopped = false;
 
   worker.addEventListener("message", (event: MessageEvent<ImageStudioResponse>) => {
-    listeners.get(event.data.id)?.(event.data);
+    idListenerMap.get(event.data.id)?.(event.data);
   });
   // A worker that fails to start or dies answers nothing, so every request waiting on it is answered here
   worker.addEventListener("error", () => {
     isStopped = true;
-    for (const [id, listener] of listeners)
+    for (const [id, listener] of idListenerMap)
       listener({ errorMessage: IMAGE_WORKER_STOPPED_MESSAGE, id, type: ImageStudioResponseType.Error });
   });
 
@@ -43,10 +43,10 @@ export const createImageStudioClient = (worker: Pick<Worker, "addEventListener" 
     if (isStopped)
       return Promise.resolve({ errorMessage: IMAGE_WORKER_STOPPED_MESSAGE, id, type: ImageStudioResponseType.Error });
     const { promise, resolve } = Promise.withResolvers<ImageStudioResponse>();
-    listeners.set(id, (response) => {
+    idListenerMap.set(id, (response) => {
       if (response.type === ImageStudioResponseType.Progress) onProgress?.(response.step, response.steps);
       else {
-        listeners.delete(id);
+        idListenerMap.delete(id);
         resolve(response);
       }
     });

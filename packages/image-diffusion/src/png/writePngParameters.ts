@@ -3,7 +3,7 @@ import { createTextChunk } from "#src/png/createTextChunk";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // The generation's settings written into a PNG as text chunks straight after its IHDR, where a reader finds them first
-export const writePngParameters = (png: Uint8Array, parameters: Record<string, string>): Uint8Array => {
+export const writePngParameters = (png: Uint8Array, parameters: Record<string, string>): Uint8Array<ArrayBuffer> => {
   const headerType = new TextDecoder().decode(png.subarray(PNG_IHDR_TYPE_OFFSET, PNG_IHDR_TYPE_OFFSET + 4));
   if (headerType !== "IHDR")
     throw new InvalidOperationError(Operation.Create, writePngParameters.name, "its bytes are not a PNG");
