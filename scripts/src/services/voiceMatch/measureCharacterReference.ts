@@ -8,7 +8,6 @@ import { computeMeanEmbedding } from "#src/services/voiceMatch/computeMeanEmbedd
 import {
   CARRIER_TEXT,
   LIKENESS_DECIMALS,
-  MAX_EMBEDDED_SECONDS,
   MIN_PROFILE_CLIPS,
   MIN_REFERENCE_SECONDS,
   MIN_REFERENCE_SIGNAL_TO_NOISE_DB,
@@ -51,9 +50,7 @@ export const measureCharacterReference = async (
   // A run that scores silence scores nothing, so an engine with no rung left that speaks ends it
   if (!carrier) throw new InvalidOperationError(Operation.Read, "voice-match", `${name}: silence on every device rung`);
 
-  const carrierEmbedding = await embed(
-    resampleClip(carrier, MODEL_SAMPLE_RATE).samples.subarray(0, MODEL_SAMPLE_RATE * MAX_EMBEDDED_SECONDS),
-  );
+  const carrierEmbedding = await embed(resampleClip(carrier, MODEL_SAMPLE_RATE).samples);
   return {
     clipCount: candidates.length,
     reference: {
