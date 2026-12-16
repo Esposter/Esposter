@@ -7,7 +7,7 @@ describe(getStaleNames, () => {
   const staleName = { name: "aC", path };
 
   // The whole reason this scan exists: a scan that reports nothing reads exactly like a current tree, so the first
-  // thing it owes is a planted violation it does report
+  // Thing it owes is a planted violation it does report
   test("reports a code name the source no longer holds", () => {
     expect.hasAssertions();
 

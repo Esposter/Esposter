@@ -211,7 +211,7 @@ describe(useWhiteboardKeyboard, () => {
   test("a key typed into a text field is no whiteboard key", async () => {
     expect.hasAssertions();
 
-    focusField("input");
+    const input = focusField("input");
     const editState = ref(createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS] }));
     const selectedIds = ref([WHITEBOARD_PROCESS_ID]);
     const deletingIds = ref<string[]>([]);
@@ -265,7 +265,7 @@ describe(useWhiteboardKeyboard, () => {
   test("a shortcut typed into a text field is text", async () => {
     expect.hasAssertions();
 
-    focusField("textarea");
+    const textarea = focusField("textarea");
     const editState = ref(createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS] }));
     const selectedIds = ref<string[]>([WHITEBOARD_PROCESS_ID]);
     const deletingIds = ref<string[]>([]);
@@ -314,7 +314,7 @@ describe(useWhiteboardKeyboard, () => {
   test("q typed into a text edit is not a lock", async () => {
     expect.hasAssertions();
 
-    focusField("textarea");
+    const textarea = focusField("textarea");
     const editState = ref(createWhiteboardEditState({ elements: [WHITEBOARD_PROCESS] }));
     const selectedIds = ref([WHITEBOARD_PROCESS_ID]);
     const deletingIds = ref<string[]>([]);

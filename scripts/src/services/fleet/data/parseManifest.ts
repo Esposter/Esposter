@@ -5,7 +5,7 @@ import { checkIsContainedPath } from "#src/services/fleet/data/checkIsContainedP
 import { checkIsRecord, InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
 
 // A manifest a peer printed, checked as a map from directory to digest before any of it is trusted, with every
-// directory in it held inside the parity directory
+// Directory in it held inside the parity directory
 export const parseManifest = (text: string): Manifest => {
   const value: unknown = jsonDateParse(text);
   if (!checkIsRecord(value))

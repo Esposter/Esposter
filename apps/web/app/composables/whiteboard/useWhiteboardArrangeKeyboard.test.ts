@@ -13,7 +13,10 @@ const mountArrangeKeyboard = (
   editState: Ref<WhiteboardEditState>,
   selectedIds: Ref<string[]>,
   isDeleteOpen: Ref<boolean> = ref(false),
-) => createMountedSurface(() => useWhiteboardArrangeKeyboard(editState, selectedIds, isDeleteOpen));
+) =>
+  createMountedSurface(() => {
+    useWhiteboardArrangeKeyboard(editState, selectedIds, isDeleteOpen);
+  });
 
 describe(useWhiteboardArrangeKeyboard, () => {
   const FIRST_ID = v7();

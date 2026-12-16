@@ -24,7 +24,9 @@ import {
 
 // The style keys mounted as a surface, so their commands are bound for as long as the mount lasts
 const mountStyleKeyboard = (editState: Ref<WhiteboardEditState>, selectedIds: Ref<string[]>) =>
-  createMountedSurface(() => useWhiteboardStyleKeyboard(editState, selectedIds, ref(false)));
+  createMountedSurface(() => {
+    useWhiteboardStyleKeyboard(editState, selectedIds, ref(false));
+  });
 
 const createArrow = (id: string, start: ArrowElement["start"], end: ArrowElement["end"]): ArrowElement => ({
   ...WHITEBOARD_ARROW,
