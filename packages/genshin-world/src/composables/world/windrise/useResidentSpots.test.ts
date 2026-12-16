@@ -24,6 +24,17 @@ vi.mock(import("vue-threejs-headless"), async (importOriginal) => ({
   },
 }));
 
+const createRegionData = (resident: Resident): RegionData => ({
+  enemyCamps: [],
+  goToPlaces: [],
+  id: "id",
+  landmarks: [],
+  outcropPlaces: [],
+  residents: [resident],
+  rivers: [],
+  waterfalls: [],
+});
+
 describe(useResidentSpots, () => {
   beforeEach(() => {
     // A default camera looks down the negative z axis, so a resident at a positive z stands behind it, in no view
@@ -41,16 +52,7 @@ describe(useResidentSpots, () => {
       night: { position: { x: 1, z: 1 }, rotation: 0 },
       talkId: "talkId",
     };
-    const regionData: RegionData = {
-      enemyCamps: [],
-      goToPlaces: [],
-      id: "id",
-      landmarks: [],
-      outcropPlaces: [],
-      residents: [resident],
-      rivers: [],
-      waterfalls: [],
-    };
+    const regionData = createRegionData(resident);
     const regionDataMap = new Map([[regionData.id, regionData]]);
     const gameClock: GameClock = { minutes: DAY_START_MINUTES, minutesPerSecond: 0 };
     const { residentSpots } = useResidentSpots(regionDataMap, gameClock, new Vector3(), () => () => 0);
@@ -75,16 +77,7 @@ describe(useResidentSpots, () => {
       night: { position: { x: 1, z: -10 }, rotation: 0 },
       talkId: "talkId",
     };
-    const regionData: RegionData = {
-      enemyCamps: [],
-      goToPlaces: [],
-      id: "id",
-      landmarks: [],
-      outcropPlaces: [],
-      residents: [resident],
-      rivers: [],
-      waterfalls: [],
-    };
+    const regionData = createRegionData(resident);
     const regionDataMap = new Map([[regionData.id, regionData]]);
     const gameClock: GameClock = { minutes: DAY_START_MINUTES, minutesPerSecond: 0 };
     // The day spot is in view on the ground there is at first, so its change to night waits

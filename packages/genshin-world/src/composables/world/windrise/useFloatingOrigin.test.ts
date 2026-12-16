@@ -30,7 +30,7 @@ describe(useFloatingOrigin, () => {
     const worldGroup = useFloatingOrigin(origin);
     renderFrame(onBeforeRender);
 
-    expect(origin.x).toBeGreaterThan(0);
+    expect(origin.x).toBe(ORIGIN_SHIFT_THRESHOLD * 2);
     expect(camera.value.position.x + origin.x).toBe(ORIGIN_SHIFT_THRESHOLD * 2);
     expect(worldGroup.position.x).toBe(-origin.x);
   });

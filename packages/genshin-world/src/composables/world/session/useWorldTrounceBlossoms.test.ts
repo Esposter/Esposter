@@ -91,6 +91,18 @@ describe(useWorldTrounceBlossoms, () => {
   });
 
   // The session as it stands at the epoch, with the given context and a wallet to pay and spend from
+  const createTrounceOptions = () => ({
+    emitGrant: () => {},
+    enemyKindMap: new Map(),
+    savedState: createTrounceSave(),
+  });
+  const startClaimableBlossom = (blossom: TrounceBlossom) => {
+    startTestWorldGround();
+    startTestWorldFriendship([{ exp: 0, level: 1 }]);
+    const trounce = useWorldTrounceBlossoms(createTrounceOptions());
+    trounce.trounceBlossoms.value = new Map<string, TrounceBlossom>([[SPAWN_KEY, blossom]]);
+    return trounce;
+  };
   const startEpochSession = (
     overrides: Partial<WorldSessionContext & WorldStaticTables> = {},
     wallet: Wallet = { ...EMPTY_WALLET },
@@ -139,11 +151,7 @@ describe(useWorldTrounceBlossoms, () => {
     const { events } = startEpochSession();
     startTestWorldGround();
     startTestWorldFriendship();
-    const { lastTeleportAts } = useWorldTrounceBlossoms({
-      emitGrant: () => {},
-      enemyKindMap: new Map(),
-      savedState: createTrounceSave(),
-    });
+    const { lastTeleportAts } = useWorldTrounceBlossoms(createTrounceOptions());
     events.emit("teleport", { heightOffset: 0, point: { x: -2390, z: -1560 }, yaw: 0 });
     events.emit("teleport", { heightOffset: 0, point: OUTSIDE_EVERY_AREA, yaw: 0 });
 
@@ -158,11 +166,7 @@ describe(useWorldTrounceBlossoms, () => {
     startEpochSession({ getWorldNow: () => teleportedAt });
     startTestWorldGround();
     startTestWorldFriendship();
-    const { lastTeleportAts, trounceBlossoms } = useWorldTrounceBlossoms({
-      emitGrant: () => {},
-      enemyKindMap: new Map(),
-      savedState: createTrounceSave(),
-    });
+    const { lastTeleportAts, trounceBlossoms } = useWorldTrounceBlossoms(createTrounceOptions());
     trounceBlossoms.value = new Map<string, TrounceBlossom>([[SPAWN_KEY, createNormalBoss()]]);
     const checkIsBossRespawned = () =>
       checkIsEnemyRespawned(
@@ -189,11 +193,7 @@ describe(useWorldTrounceBlossoms, () => {
     startTestWorldSession({ catalogue, getWorldNow: clock.getWorldNow, worldNow: clock.worldNow });
     startTestWorldGround();
     startTestWorldFriendship();
-    const { trounceBlossomInteractables, trounceBlossoms } = useWorldTrounceBlossoms({
-      emitGrant: () => {},
-      enemyKindMap: new Map(),
-      savedState: createTrounceSave(),
-    });
+    const { trounceBlossomInteractables, trounceBlossoms } = useWorldTrounceBlossoms(createTrounceOptions());
     trounceBlossoms.value = new Map<string, TrounceBlossom>([
       [SPAWN_KEY, { claimedAts: [epoch], kind: BlossomKind.WeeklyBoss, place: { x: 1, z: 2 } }],
     ]);
@@ -224,14 +224,7 @@ describe(useWorldTrounceBlossoms, () => {
     vi.spyOn(worldAdventureRankStore, "gainWorldAdventureExp").mockImplementation((amount) => {
       adventureExp.value += amount;
     });
-    startTestWorldGround();
-    startTestWorldFriendship([{ exp: 0, level: 1 }]);
-    const { chooseTrounceBlossomClaim, openTrounceBlossomClaim, trounceBlossoms } = useWorldTrounceBlossoms({
-      emitGrant: () => {},
-      enemyKindMap: new Map(),
-      savedState: createTrounceSave(),
-    });
-    trounceBlossoms.value = new Map<string, TrounceBlossom>([[SPAWN_KEY, createNormalBoss()]]);
+    const { chooseTrounceBlossomClaim, openTrounceBlossomClaim } = startClaimableBlossom(createNormalBoss());
     await flushReads();
 
     openTrounceBlossomClaim(SPAWN_KEY, epoch);
@@ -256,14 +249,7 @@ describe(useWorldTrounceBlossoms, () => {
       adventureRankRewardsClaimed: [],
       worldLevelAdjustment: savedState.worldLevelAdjustment,
     });
-    startTestWorldGround();
-    startTestWorldFriendship([{ exp: 0, level: 1 }]);
-    const { chooseTrounceBlossomClaim, openTrounceBlossomClaim, trounceBlossoms } = useWorldTrounceBlossoms({
-      emitGrant: () => {},
-      enemyKindMap: new Map(),
-      savedState: createTrounceSave(),
-    });
-    trounceBlossoms.value = new Map<string, TrounceBlossom>([[SPAWN_KEY, createNormalBoss()]]);
+    const { chooseTrounceBlossomClaim, openTrounceBlossomClaim } = startClaimableBlossom(createNormalBoss());
     openTrounceBlossomClaim(SPAWN_KEY, epoch);
     chooseTrounceBlossomClaim(epoch, 0, () => 0);
 
@@ -304,16 +290,11 @@ describe(useWorldTrounceBlossoms, () => {
       adventureExp.value += amount;
     });
     const { inventory, wallet } = storeToRefs(worldSessionStore);
-    startTestWorldGround();
-    startTestWorldFriendship([{ exp: 0, level: 1 }]);
-    const { chooseTrounceBlossomClaim, openTrounceBlossomClaim, trounceBlossoms } = useWorldTrounceBlossoms({
-      emitGrant: () => {},
-      enemyKindMap: new Map(),
-      savedState: createTrounceSave(),
+    const { chooseTrounceBlossomClaim, openTrounceBlossomClaim } = startClaimableBlossom({
+      claimedAts: [],
+      kind: BlossomKind.WeeklyBoss,
+      place: { x: 1, z: 2 },
     });
-    trounceBlossoms.value = new Map<string, TrounceBlossom>([
-      [SPAWN_KEY, { claimedAts: [], kind: BlossomKind.WeeklyBoss, place: { x: 1, z: 2 } }],
-    ]);
     openTrounceBlossomClaim(SPAWN_KEY, epoch);
     chooseTrounceBlossomClaim(epoch, WORLD_LEVEL, () => 0);
 
