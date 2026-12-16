@@ -1,18 +1,16 @@
 // @vitest-environment nuxt
 import type { Dataset } from "#shared/models/dataset/Dataset";
 
-import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
 import { createResourceListItem } from "#shared/services/resource/list/createResourceListItem.test";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import DashboardVisualPreviewActionsMenu from "#src/components/Dashboard/Visual/Preview/ActionsMenu.vue";
-import { useReadOpenResource } from "#src/composables/resource/useReadOpenResource";
 import { createBoundVisual } from "#src/services/dashboard/createBoundVisual.test";
+import { loadDashboard } from "#src/services/dashboard/loadDashboard.test";
 import { openVisualMenu } from "#src/services/dashboard/openVisualMenu.test";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useDashboardDialogStore } from "#src/store/dashboard/dialog";
-import { useDashboardStore } from "#src/store/dashboard/index";
 import { useVisualStore } from "#src/store/dashboard/visual";
 import { ResourceType } from "@esposter/db-schema";
 import { takeOne } from "@esposter/shared";
@@ -36,30 +34,18 @@ describe("dashboardVisualPreviewActionsMenu", () => {
   const { trpcMsw } = setupMswTrpc();
   const resourceId = v7();
   const dataset: Dataset = { columns: [], rows: [] };
-  const loadDashboard = async (visuals: Visual[]) => {
-    Object.assign(useRouter().currentRoute.value.params, { id: resourceId });
-    trpcMsw.resource.readResource.query(() => ({
-      ...createResourceListItem({ id: resourceId, resourceType: ResourceType.Dashboard }),
-      favorite: null,
-      publication: null,
-    }));
-    trpcMsw.dashboard.readResourcePublication.query(() => undefined);
-    trpcMsw.dashboard.readResourceContent.query(() => new Dashboard({ visuals }));
+  const loadMenuDashboard = async (visuals: Visual[]) => {
     trpcMsw.dashboard.saveResourceContent.mutation(() =>
       createResourceListItem({ contentVersion: 1, id: resourceId, resourceType: ResourceType.Dashboard }),
     );
-    const { readResource } = useReadOpenResource();
-    await readResource();
-    const dashboardStore = useDashboardStore();
-    const { loadContent } = dashboardStore;
-    await loadContent();
+    await loadDashboard(trpcMsw, resourceId, visuals);
   };
 
   test("opening a visual's menu", async () => {
     expect.hasAssertions();
 
     const table = createBoundVisual({ type: VisualType.Table });
-    await loadDashboard([table]);
+    await loadMenuDashboard([table]);
     const menu = await mountMenu(table, dataset);
     const items = await openVisualMenu(menu);
 
@@ -76,7 +62,7 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     expect.hasAssertions();
 
     const chart = new Visual({ type: VisualType.Bar });
-    await loadDashboard([chart]);
+    await loadMenuDashboard([chart]);
     const menu = await mountMenu(chart);
     const items = await openVisualMenu(menu);
 
@@ -87,7 +73,7 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     expect.hasAssertions();
 
     const bound = createBoundVisual({ type: VisualType.Card });
-    await loadDashboard([bound]);
+    await loadMenuDashboard([bound]);
     const menu = await mountMenu(bound, dataset);
     const items = await openVisualMenu(menu);
 
@@ -103,7 +89,7 @@ describe("dashboardVisualPreviewActionsMenu", () => {
   test("fit height to content saves the flag onto its visual", async () => {
     expect.hasAssertions();
 
-    await loadDashboard([new Visual({ type: VisualType.Table })]);
+    await loadMenuDashboard([new Visual({ type: VisualType.Table })]);
     const visualStore = useVisualStore();
     const { visuals } = storeToRefs(visualStore);
     const table = takeOne(visuals.value);
@@ -121,7 +107,7 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     expect.hasAssertions();
 
     const table = new Visual({ type: VisualType.Table });
-    await loadDashboard([table]);
+    await loadMenuDashboard([table]);
     const menu = await mountMenu(table);
     const dashboardDialogStore = useDashboardDialogStore();
     const { deletingVisualId } = storeToRefs(dashboardDialogStore);
@@ -143,7 +129,7 @@ describe("dashboardVisualPreviewActionsMenu", () => {
     expect.hasAssertions();
 
     const group = new Visual({ type: VisualType.Group, visuals: [] });
-    await loadDashboard([group]);
+    await loadMenuDashboard([group]);
     const menu = await mountMenu(group);
     const items = await openVisualMenu(menu);
 
@@ -162,7 +148,7 @@ describe("dashboardVisualPreviewActionsMenu", () => {
 
     const card = new Visual({ type: VisualType.Card });
     const group = new Visual({ type: VisualType.Group, visuals: [], x: 4 });
-    await loadDashboard([card, group]);
+    await loadMenuDashboard([card, group]);
     const cardMenu = await mountMenu(card);
     const cardItems = await openVisualMenu(cardMenu);
     const groupMenu = await mountMenu(group);
