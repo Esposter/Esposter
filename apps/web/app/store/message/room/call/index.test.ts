@@ -410,7 +410,7 @@ describe(useCallStore, () => {
     expect(isLeaving.value).toBe(false);
   });
 
-  // A leave still taking its socket down is the one a join would close, so a room join waits for it
+  // A leave still taking its socket down is the one a join would close, so a room join is refused rather than sent
   test("does not join a room call while a leave is still taking its socket down", async () => {
     expect.hasAssertions();
 

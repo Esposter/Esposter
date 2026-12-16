@@ -127,7 +127,7 @@ export const useCallStore = defineStore("message/room/call", () => {
 
     createErrorAlert(error);
   };
-  // Set while a leave is out, so a join that starts meanwhile waits for the socket the leave is taking down
+  // Set while a leave is out, so a join that starts meanwhile is refused rather than opening over the socket being taken down
   const isLeaving = ref(false);
   const joinCall = async (id: string) => {
     if (activeCallSessionId.value) return activeCallSessionId.value;
