@@ -1,8 +1,9 @@
 import { tokEsposterInfra } from "#src/cloudflare/resources/accountTokens/tokEsposterInfra";
 import * as cloudflare from "@pulumi/cloudflare";
 
-// The provider every Cloudflare resource the program declares is made under. Its token is the infra token's value, so
-// The program holds no credential of its own, and the infra token is created before this provider is configured
+// The provider the program's Cloudflare resources are made under, except the account tokens, which the token admin
+// Provider makes. Its token is the infra token's value, so the program holds no credential of its own, and the infra
+// Token is created before this provider is configured
 export const cloudflareProvider: cloudflare.Provider = new cloudflare.Provider(
   "cloudflare",
   { apiToken: tokEsposterInfra.value },
