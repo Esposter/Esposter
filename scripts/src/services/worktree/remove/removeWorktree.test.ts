@@ -29,7 +29,7 @@ describe(removeWorktree, () => {
   test("prunes the record of a worktree whose folder is already gone, before it names the missing folder", () => {
     expect.hasAssertions();
 
-    const worktreePath = join(repositoryRoot, "gone");
+    const worktreePath = join(repositoryRoot, TEST_FILENAME);
     runGit(["worktree", "add", "--detach", worktreePath], repositoryRoot);
     rmSync(worktreePath, { force: true, recursive: true });
 
