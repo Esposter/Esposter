@@ -24,7 +24,7 @@ import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { computeCameraRotation } from "#src/services/scene/computeCameraRotation";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
 import { computed } from "vue";
-import { SceneCanvas, ScenePerspectiveCamera } from "vue-threejs-headless";
+import { SceneCanvas, ScenePerspectiveCamera, SceneRenderMode } from "vue-threejs-headless";
 
 type CharacterProps = InstanceType<typeof WorldCharacter>["$props"];
 // The world on its canvas: the camera and the character the player walks, and the free camera the tuning panel moves.
@@ -136,7 +136,7 @@ const cameraRotation = computed(() => cameraPose && computeCameraRotation(camera
     :create-renderer="createSceneRenderer"
     has-shadows
     :pixel-ratio="canvasDpr"
-    :render-mode="isPaused ? 'manual' : 'always'"
+    :render-mode="isPaused ? SceneRenderMode.Manual : SceneRenderMode.Always"
     @error="(error) => emit('error', error)"
   >
     <WorldSessionLoop
