@@ -40,7 +40,7 @@ export const writeLayeredRecordings = async (
       const { library, regions } = cataloguedInstrument;
       for (const [region, seconds] of selectShippedRecordings(regions, notes, instrument)) {
         const { gain, highKey, highVelocity, keyCenter, lowKey, lowVelocity, offset, path, tune } = region;
-        const file = `${`${library}-${path.replace(/\.\w+$/u, "")}`.toLowerCase().replaceAll(/[^\da-z]+/gu, "-")}.ogg`;
+        const file = `${`${library}-${path.replace(/\.\w+$/u, "")}-${offset}`.toLowerCase().replaceAll(/[^\da-z]+/gu, "-")}.ogg`;
         instrument.recordings.push({ file, gain, highKey, highVelocity, keyCenter, lowKey, lowVelocity, tune });
         const sourcePath = await fetchSampleFile(library, path);
         fileRecordingMap.set(file, {
