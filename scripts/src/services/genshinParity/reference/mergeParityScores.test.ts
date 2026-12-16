@@ -2,7 +2,11 @@ import type { LayerScore } from "#src/models/genshinParity/reference/LayerScore"
 import type { ParityScore } from "#src/models/genshinParity/reference/ParityScore";
 
 import { ParityReportRun } from "#src/models/genshinParity/reference/ParityReportRun";
-import { PARITY_SCORES_FORMAT_PATH } from "#src/services/genshinParity/reference/constants";
+import {
+  PARITY_SCORES_FORMAT_PATH,
+  PARITY_SCORES_HEADER,
+  PARITY_SCORES_LAYER_HEADER,
+} from "#src/services/genshinParity/reference/constants";
 import { mergeParityScores } from "#src/services/genshinParity/reference/mergeParityScores";
 import { formatText } from "#src/services/shared/formatText";
 import { describe, expect, test } from "vitest";
@@ -43,33 +47,16 @@ const formatReport = (lines: readonly string[]): string =>
   formatText(PARITY_SCORES_FORMAT_PATH, `${lines.join("\n")}\n`);
 
 describe(mergeParityScores, () => {
-  // The committed report's header, three reference rows, a scene among them, and its layers.
-  // The writer writes them unpadded, and the formatter pads them into the committed file's own table.
-  // So the tests read the report as it is committed
+  // The committed report: the writer's own header and layer header, its reference rows and one layer row. The writer
+  // writes the rows unpadded, and the formatter pads the whole into the committed file's table, so the tests read the
+  // report as it is committed
   const REPORT_LINES = [
-    "# Parity scores",
-    "",
-    "Every reference's last `pnpm -C scripts genshin:parity compare`, which rewrites its own row (`--all` rewrites them",
-    "all). The mean difference, the tone and FLIP's perceptual error run from 0 (identical) up; the shape is the share of",
-    "the reference's edges the shot shares, 1 identical. Commit it with the change that moved it, as a bench's report is",
-    "committed.",
-    "",
-    "| Reference | Screen | Mean difference | Shape | Tone | FLIP |",
-    "| :-- | :-- | --: | --: | --: | --: |",
+    ...PARITY_SCORES_HEADER,
     "| `archive-screen` | `ArchiveScreen` | 10.91% | 0.875 | 2.38% | 0.3637 |",
     "| `character-artifacts` | `CharacterScreen` | 2.88% | 0.924 | 0.91% | 0.1226 |",
     "| `character-artifacts-tabs` | `CharacterScreen` | 0.88% | 0.976 | 0.32% | 0.0474 |",
     "| `court-of-fontaine-location` | `WorldScreen` | 31.74% | 0.202 | 27.65% | 0.8417 |",
-    "",
-    "## Layers",
-    "",
-    "Each scene's shot scored again over each family of its parts, as the witness's part target lays them at the",
-    "reference's view, and over the sky, within the region its row above scores, so its frame is that row: its share of",
-    "the region, the CIELab distance between its mean colour and the reference's, and its tone and FLIP, so a family",
-    "drawn away from the reference shows on its own row.",
-    "",
-    "| Layer | Coverage | Colour | Tone | FLIP |",
-    "| :-- | --: | --: | --: | --: |",
+    ...PARITY_SCORES_LAYER_HEADER,
     "| `court-of-fontaine-location/frame` | 100.0% | 24.06 | 27.65% | 0.8417 |",
   ];
   const REPORT_IDS = [

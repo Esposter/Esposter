@@ -1,4 +1,5 @@
 import { readLineSigmas } from "#src/services/genshinParity/reference/readLineSigmas";
+import { computeMedian } from "#src/services/recreation/statistics/computeMedian";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import sharp from "sharp";
 
@@ -26,8 +27,5 @@ export const measureFrameSoftness = async (frame: Buffer): Promise<number> => {
   const sharpest = sigmas
     .toSorted((firstSigma, secondSigma) => firstSigma - secondSigma)
     .slice(0, Math.ceil(sigmas.length * SHARPEST_SHARE));
-  const middle = Math.floor(sharpest.length / 2);
-  return sharpest.length % 2 === 0
-    ? ((sharpest[middle - 1] ?? 0) + (sharpest[middle] ?? 0)) / 2
-    : (sharpest[middle] ?? 0);
+  return computeMedian(sharpest);
 };

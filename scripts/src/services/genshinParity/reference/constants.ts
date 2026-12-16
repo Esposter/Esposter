@@ -30,6 +30,30 @@ export const PARITY_SCORES_FORMAT_PATH: string = relative(
   REPOSITORY_ROOT,
   join(PARITY_SHARED_DIRECTORY, `${PARITY_SCORES_NAME}.md`),
 ).replaceAll("\\", "/");
+// The committed report's header, the lines above its layers, and the layers' own table header
+export const PARITY_SCORES_HEADER: readonly string[] = [
+  "# Parity scores",
+  "",
+  "Every reference's last `pnpm -C scripts genshin:parity compare`, which rewrites its own row (`--all` rewrites them",
+  "all). The mean difference, the tone and FLIP's perceptual error run from 0 (identical) up; the shape is the share of",
+  "the reference's edges the shot shares, 1 identical. Commit it with the change that moved it, as a bench's report is",
+  "committed.",
+  "",
+  "| Reference | Screen | Mean difference | Shape | Tone | FLIP |",
+  "| :-------- | :----- | --------------: | ----: | ---: | ---: |",
+];
+export const PARITY_SCORES_LAYER_HEADER: readonly string[] = [
+  "",
+  "## Layers",
+  "",
+  "Each scene's shot scored again over each family of its parts, as the witness's part target lays them at the",
+  "reference's view, and over the sky, within the region its row above scores, so its frame is that row: its share of",
+  "the region, the CIELab distance between its mean colour and the reference's, and its tone and FLIP, so a family",
+  "drawn away from the reference shows on its own row.",
+  "",
+  "| Layer | Coverage | Colour | Tone | FLIP |",
+  "| :---- | -------: | -----: | ---: | ---: |",
+];
 // The conversion a frame is cut with, its colour tags set to unknown so a browser does not colour-manage the cut
 export const RECORDING_FRAME_FILTER =
   "format=rgb24,setparams=color_primaries=unknown:color_trc=unknown:colorspace=unknown";

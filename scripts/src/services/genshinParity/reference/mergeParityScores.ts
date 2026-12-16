@@ -2,7 +2,11 @@ import type { ParityScore } from "#src/models/genshinParity/reference/ParityScor
 import type { ParityReference } from "#src/models/genshinParity/shared/ParityReference";
 
 import { ParityReportRun } from "#src/models/genshinParity/reference/ParityReportRun";
-import { PARITY_SCORES_FORMAT_PATH } from "#src/services/genshinParity/reference/constants";
+import {
+  PARITY_SCORES_FORMAT_PATH,
+  PARITY_SCORES_HEADER,
+  PARITY_SCORES_LAYER_HEADER,
+} from "#src/services/genshinParity/reference/constants";
 import { placeNewIds } from "#src/services/genshinParity/reference/placeNewIds";
 import { readRowKey } from "#src/services/genshinParity/reference/readRowKey";
 import { toLayerRow } from "#src/services/genshinParity/reference/toLayerRow";
@@ -10,29 +14,6 @@ import { toPendingRow } from "#src/services/genshinParity/reference/toPendingRow
 import { toRow } from "#src/services/genshinParity/reference/toRow";
 import { formatText } from "#src/services/shared/formatText";
 
-const HEADER = [
-  "# Parity scores",
-  "",
-  "Every reference's last `pnpm -C scripts genshin:parity compare`, which rewrites its own row (`--all` rewrites them",
-  "all). The mean difference, the tone and FLIP's perceptual error run from 0 (identical) up; the shape is the share of",
-  "the reference's edges the shot shares, 1 identical. Commit it with the change that moved it, as a bench's report is",
-  "committed.",
-  "",
-  "| Reference | Screen | Mean difference | Shape | Tone | FLIP |",
-  "| :-------- | :----- | --------------: | ----: | ---: | ---: |",
-];
-const LAYER_HEADER = [
-  "",
-  "## Layers",
-  "",
-  "Each scene's shot scored again over each family of its parts, as the witness's part target lays them at the",
-  "reference's view, and over the sky, within the region its row above scores, so its frame is that row: its share of",
-  "the region, the CIELab distance between its mean colour and the reference's, and its tone and FLIP, so a family",
-  "drawn away from the reference shows on its own row.",
-  "",
-  "| Layer | Coverage | Colour | Tone | FLIP |",
-  "| :---- | -------: | -----: | ---: | ---: |",
-];
 const LAYER_SEPARATOR = "/";
 // The report merged from its lines as they were and the given scores, the one merge both writers (`compare` and
 // `approve`) use. A scored reference's row and layers are rewritten, a full run writes a pending screen's row with its
@@ -82,8 +63,8 @@ export const mergeParityScores = (
     if (isFullRun && checkIsPending(referenceId)) return [];
     return [...rowMap].flatMap(([key, line]) => (key.startsWith(`${referenceId}${LAYER_SEPARATOR}`) ? [line] : []));
   });
-  const layerLines = layerRows.length > 0 ? [...LAYER_HEADER, ...layerRows] : [];
+  const layerLines = layerRows.length > 0 ? [...PARITY_SCORES_LAYER_HEADER, ...layerRows] : [];
   // The text the formatter commits for this report, so a write formats to itself and a diff shows only the rows that
   // Moved
-  return formatText(PARITY_SCORES_FORMAT_PATH, `${[...HEADER, ...rows, ...layerLines].join("\n")}\n`);
+  return formatText(PARITY_SCORES_FORMAT_PATH, `${[...PARITY_SCORES_HEADER, ...rows, ...layerLines].join("\n")}\n`);
 };
