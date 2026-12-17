@@ -18,7 +18,7 @@ const DIRECTORIES = [NAMECARD_ART_DIRECTORY, NAMECARD_ICON_DIRECTORY];
 // The namecards' art and icons the asset index names, each a PNG under its name in one of two folders.
 // When both folders already hold exactly those names the directory is left as it is, so a rerun costs nothing.
 // Otherwise the whole directory is cleaned, a folder that matched included, and both are exported block by block
-// then checked for every name the index holds.
+// Then checked for every name the index holds.
 // An index naming no namecard is refused before any folder is touched.
 export const exportNamecards = async (): Promise<string> => {
   const assets = await readIndexedAssets(checkNamecardAsset, GENSHIN_ANIMESTUDIO_OPTIONS);

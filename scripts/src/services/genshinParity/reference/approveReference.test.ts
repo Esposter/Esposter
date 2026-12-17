@@ -111,12 +111,7 @@ describe(approveReference, () => {
     });
   };
 
-  test.each([
-    { meanDifference: 0, status: ApprovalStatus.WithinBar, title: "compare clears the bar" },
-    { meanDifference: 50, status: ApprovalStatus.OverBar, title: "compare does not clear the bar" },
-  ])("$title", async ({ meanDifference, status }) => {
-    expect.hasAssertions();
-
+  const expectApprovalStatus = async (meanDifference: number, status: ApprovalStatus) => {
     arrangeSubscreen(meanDifference);
     const log = vi.spyOn(console, "log").mockReturnValue(undefined);
 
@@ -124,5 +119,17 @@ describe(approveReference, () => {
 
     expect(readFileSync(join(directory, `${getFixtureImageName("artifacts")}.png`), "utf8")).toBe("a");
     expect(log).toHaveBeenCalledWith(expect.stringContaining(status));
+  };
+
+  test("compare clears the bar", async () => {
+    expect.hasAssertions();
+
+    await expectApprovalStatus(0, ApprovalStatus.WithinBar);
+  });
+
+  test("compare does not clear the bar", async () => {
+    expect.hasAssertions();
+
+    await expectApprovalStatus(50, ApprovalStatus.OverBar);
   });
 });

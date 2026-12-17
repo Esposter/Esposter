@@ -48,8 +48,8 @@ const formatReport = (lines: readonly string[]): string =>
 
 describe(mergeParityScores, () => {
   // The committed report: the writer's own header and layer header, its reference rows and one layer row. The writer
-  // writes the rows unpadded, and the formatter pads the whole into the committed file's table, so the tests read the
-  // report as it is committed
+  // Writes the rows unpadded, and the formatter pads the whole into the committed file's table, so the tests read the
+  // Report as it is committed
   const REPORT_LINES = [
     ...PARITY_SCORES_HEADER,
     "| `archive-screen` | `ArchiveScreen` | 10.91% | 0.875 | 2.38% | 0.3637 |",

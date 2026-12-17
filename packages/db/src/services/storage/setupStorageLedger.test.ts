@@ -10,7 +10,7 @@ import { beforeAll, describe } from "vitest";
 const COUNTED_BYTES = 1;
 
 // A database holding the user and a ledger row for each of the blobs, stored in the bucket, seeded before the suite's
-// first test. The database is created by that hook, so the suite reads it through the getter returned
+// First test. The database is created by that hook, so the suite reads it through the getter returned
 export const setupStorageLedger = (
   getBucket: () => R2Bucket,
   userId: UserInAuth["id"],

@@ -23,10 +23,10 @@ export const measureFrameSoftness = async (frame: Buffer): Promise<number> => {
   }
   if (sigmas.length === 0)
     throw new InvalidOperationError(Operation.Read, "frame", "no interface edge to measure the capture's blur from");
-  sigmas.sort((firstSigma, secondSigma) => firstSigma - secondSigma);
+  const sortedSigmas = sigmas.toSorted((firstSigma, secondSigma) => firstSigma - secondSigma);
   const sharpestCount = Math.ceil(sigmas.length * SHARPEST_SHARE);
   const middle = Math.floor(sharpestCount / 2);
   return sharpestCount % 2 === 0
-    ? (takeOne(sigmas, middle - 1) + takeOne(sigmas, middle)) / 2
-    : takeOne(sigmas, middle);
+    ? (takeOne(sortedSigmas, middle - 1) + takeOne(sortedSigmas, middle)) / 2
+    : takeOne(sortedSigmas, middle);
 };

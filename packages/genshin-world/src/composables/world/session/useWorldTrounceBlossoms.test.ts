@@ -57,6 +57,8 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const catalogue = await readCatalogue(GAME_DATA_LOCAL_BASE_URL);
 const createTrounceSave = () => ({ lastTeleportAts: new Map(), trounceBlossoms: new Map() });
 
+const createTrounceOptions = () => ({ emitGrant: () => {}, enemyKindMap: new Map(), savedState: createTrounceSave() });
+
 describe(useWorldTrounceBlossoms, () => {
   const SPAWN_KEY = "id";
   // The map fixture's player stands in the Sea of Clouds, and the far point is past every area's outline
@@ -90,11 +92,6 @@ describe(useWorldTrounceBlossoms, () => {
     uniqueDropId: UNIQUE_DROP_ID,
   });
 
-  const createTrounceOptions = () => ({
-    emitGrant: () => {},
-    enemyKindMap: new Map(),
-    savedState: createTrounceSave(),
-  });
   const startClaimableBlossom = (blossom: TrounceBlossom) => {
     startTestWorldGround();
     startTestWorldFriendship([{ exp: 0, level: 1 }]);

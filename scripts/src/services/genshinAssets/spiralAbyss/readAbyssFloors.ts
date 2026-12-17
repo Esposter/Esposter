@@ -7,7 +7,7 @@ import { toAbyssFloor } from "#src/services/genshinAssets/spiralAbyss/toAbyssFlo
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 
 // The Spiral Abyss's floors with their chambers, read from the tower's floor table against the level rows given, in
-// ascending order of the floor's id
+// Ascending order of the floor's id
 export const readAbyssFloors = (levelRows: ExcelTowerLevelRow[]): AbyssFloor[] =>
   readExcelTable<ExcelTowerFloorRow>(TOWER_FLOOR_TABLE_NAME)
     .map((row) =>

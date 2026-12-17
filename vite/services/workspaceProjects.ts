@@ -26,4 +26,4 @@ const readWorkspaceProjects = (): WorkspaceProject[] => {
   return projects;
 };
 
-export const WORKSPACE_PROJECTS = readWorkspaceProjects();
+export const WORKSPACE_PROJECTS: WorkspaceProject[] = readWorkspaceProjects();

@@ -4,9 +4,9 @@ import { createVoiceClip } from "#src/services/createVoiceClip.test";
 import { getFrameEnergiesDb } from "#src/services/getFrameEnergiesDb";
 import { describe, expect, test } from "vitest";
 
-describe(checkIsAudible, () => {
-  const getEnergiesDb = (getSample: (index: number) => number) => getFrameEnergiesDb(createVoiceClip(getSample));
+const getEnergiesDb = (getSample: (index: number) => number) => getFrameEnergiesDb(createVoiceClip(getSample));
 
+describe(checkIsAudible, () => {
   // A tenth of a second, half of it for the burst
   test.each([
     {
