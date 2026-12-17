@@ -57,7 +57,7 @@ catalog:
   "@lerna-lite/cli": ^5.9.2
   "@lerna-lite/publish": ^5.9.2
   "@lezer/highlight": ^1.2.5
-  "@modelcontextprotocol/sdk": ^1.32.2
+  "@modelcontextprotocol/sdk": ^1.32.3
   "@nuxt/fonts": ^1.2.2
   "@nuxt/image": ^2.2.1
   "@nuxt/kit": ^5.0.0-alpha.0
