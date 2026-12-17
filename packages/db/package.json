@@ -1,6 +1,6 @@
 {
   "name": "@esposter/db",
-  "version": "4.24.0",
+  "version": "4.24.1",
   "private": true,
   "description": "Server-side helpers over D1 and R2: blob reads and writes, and the message, moderation, notification, resource and RBAC services.",
   "homepage": "https://github.com/Esposter/Esposter/blob/main/packages/db#readme",
