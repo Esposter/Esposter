@@ -145,7 +145,7 @@ catalog:
   lowlight: ^3.3.0
   marked: ^18.4.2
   mime-db: ^1.54.0
-  miniflare: 5.20261210.0
+  miniflare: 5.20261210.1
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
@@ -193,7 +193,7 @@ catalog:
   vue: ^3.6.0-rc.19
   vue-router: ^5.7.1
   web-push: ^4.0.0
-  wrangler: ^4.173.1
+  wrangler: ^4.175.0
   write-excel-file: ^4.1.17
   yaml: ^2.9.1
   zod: ^4.6.7
