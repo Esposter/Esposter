@@ -1,6 +1,6 @@
 {
   "name": "grid-engine-headless",
-  "version": "4.24.0",
+  "version": "4.24.1",
   "description": "A headless grid movement engine: tile collision, characters on integer tiles that step in four directions, and typed events, with no rendering and no Phaser.",
   "keywords": [
     "collision",

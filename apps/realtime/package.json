@@ -1,6 +1,6 @@
 {
   "name": "@esposter/realtime",
-  "version": "4.24.0",
+  "version": "4.24.1",
   "private": true,
   "description": "Cloudflare Worker exporting the Durable Object classes RoomObject, CallObject, TopicObject and UserObject, the live state and sockets of rooms, calls, topics and users; its fetch answers 404.",
   "homepage": "https://github.com/Esposter/Esposter/blob/main/apps/realtime#readme",

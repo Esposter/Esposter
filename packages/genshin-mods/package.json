@@ -1,6 +1,6 @@
 {
   "name": "genshin-mods",
-  "version": "4.24.0",
+  "version": "4.24.1",
   "description": "A Claude Code plugin of mods, most shown in one band above the prompt, and guards on delegation, disk scans and whole-index git commands.",
   "keywords": [
     "claude-code",
