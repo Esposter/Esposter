@@ -17,8 +17,7 @@ const { getReferencePath } = vi.hoisted(() => ({
 
 vi.mock(import("#src/services/genshinParity/shared/getReferencePath"), () => ({ getReferencePath }));
 
-// The mock narrows Inazuma's map to keepEaveLeft, where the production map holds the keep's four landmarks;
-// HouseFrontLeft is named by the reference but waits on a mesh
+// The mock exposes only the keep eave landmark. The reference also names the house front, which needs a mesh.
 vi.mock(import("#src/services/genshinAssets/witness/DerivedAssetLandmarkMap"), async (importOriginal) => ({
   DerivedAssetLandmarkMap: {
     ...(await importOriginal()).DerivedAssetLandmarkMap,
