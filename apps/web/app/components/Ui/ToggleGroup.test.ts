@@ -3,6 +3,7 @@ import { mountInHost } from "#shared/test/mountInHost.test";
 import { setupUiStyle } from "#src/components/Ui/setupUiStyle.test";
 import UiToggleGroup from "#src/components/Ui/ToggleGroup.vue";
 import { UiStyles } from "#src/models/ui/UiStyle";
+import { takeOne } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 
@@ -92,7 +93,7 @@ describe("uiToggleGroup", () => {
       const onUpdateModelValue = vi.fn<(modelValue: string) => void>();
       const component = mountInHost(UiToggleGroup<string>, {
         props: {
-          items: [items[0], { ...items[1], isDisabled: true }],
+          items: [takeOne(items, 0), { ...takeOne(items, 1), isDisabled: true }],
           label,
           modelValue: "a",
           "onUpdate:modelValue": onUpdateModelValue,
@@ -111,7 +112,11 @@ describe("uiToggleGroup", () => {
 
       const description = "a";
       const component = mountInHost(UiToggleGroup<string>, {
-        props: { items: [items[0], { ...items[1], description, isDisabled: true }], label, modelValue: "a" },
+        props: {
+          items: [takeOne(items, 0), { ...takeOne(items, 1), description, isDisabled: true }],
+          label,
+          modelValue: "a",
+        },
       });
       await flushPromises();
       const second = component.findAll('[role="radio"]')[1];
