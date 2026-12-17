@@ -17,7 +17,7 @@ const configuration: { vue: VueOptions } & UserConfig = {
   ...defineConfig({
     fmt: oxfmtConfiguration,
     lint: oxlintConfiguration,
-    run: { tasks: { ...BUILD_TASKS, ...CHECK_TASKS } },
+    run: { bail: false, tasks: { ...BUILD_TASKS, ...CHECK_TASKS } },
   }),
   vue: VUE_OPTIONS,
 };

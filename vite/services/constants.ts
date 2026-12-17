@@ -30,9 +30,8 @@ export const ROOT_TSBUILDINFO_PATH = "node_modules/.cache/tsrs/root.tsbuildinfo"
 export const PACKAGE_BUILD_WRITTEN_PATTERNS: string[] = ["dist/**", "src/components/index.ts", "src/index.ts"];
 // The parity page's production build, written into the world package by `build:parity`
 export const PARITY_BUILD_PATTERN = "parity-build/**";
-// The files a package's build rewrites, or another task writes into the package, relative to the package.
-// The package's build writes its barrels, so both are rewritten.
-// A task that reads a file it also rewrites is one `vp` refuses to cache.
+// Files a build writes or that appear in its directory listings, relative to the package.
+// Excluding them from its inputs keeps a fresh checkout eligible for replay.
 export const PACKAGE_REWRITTEN_PATTERNS: string[] = [
   ...PACKAGE_BUILD_WRITTEN_PATTERNS,
   // A tool's own cache, which a build writes into the package's `node_modules` and nothing reads back as an input

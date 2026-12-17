@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 // Every member `pnpm-workspace.yaml` declares, so a project added under any of its globs gains its tasks with no
 // Edit here. A folder with no manifest is no member and the reader skips it: a deleted package's restored output
-export const readWorkspaceProjects = (): WorkspaceProject[] => {
+const readWorkspaceProjects = (): WorkspaceProject[] => {
   const root = fileURLToPath(ROOT_URL);
   const projects = readWorkspacePackageDirectories(root).map((path) => ({
     directory: basename(path),
@@ -25,3 +25,5 @@ export const readWorkspaceProjects = (): WorkspaceProject[] => {
     throw new Error(`Two workspace projects are both named ${duplicate}`);
   return projects;
 };
+
+export const WORKSPACE_PROJECTS = readWorkspaceProjects();

@@ -38,4 +38,20 @@ describe("runTasks", () => {
     expect(taskNames.filter((taskName) => !tasks[taskName]?.cache)).toStrictEqual([]);
     expect(tasks["build:packages"].dependsOn).toStrictEqual(taskNames);
   });
+
+  test("a workspace task restores build outputs under the package it builds", () => {
+    expect.hasAssertions();
+
+    expect(tasks["build:db-schema"].cache.output).toStrictEqual(
+      expect.arrayContaining([
+        { base: "workspace", pattern: "packages/db-schema/dist/**" },
+        { base: "workspace", pattern: "packages/db-schema/src/index.ts" },
+        { base: "workspace", pattern: "packages/db-schema/src/generated/schema.ts" },
+      ]),
+    );
+    expect(tasks["build:parity"].cache.output).toContainEqual({
+      base: "workspace",
+      pattern: "packages/genshin-world/parity-build/**",
+    });
+  });
 });

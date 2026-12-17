@@ -3,22 +3,21 @@ import type { RunTasks } from "#vite/models/RunTasks";
 import { OXLINT_COMMAND, PACKAGES_DIRECTORY, ROOT_TSBUILDINFO_PATH } from "#vite/services/constants";
 import { createTask, TRACED_CACHE } from "#vite/services/createTask";
 import { readScriptTasks } from "#vite/services/readScriptTasks";
-import { readWorkspaceProjects } from "#vite/services/readWorkspaceProjects";
+import { WORKSPACE_PROJECTS } from "#vite/services/workspaceProjects";
 
 // Each project's own `typecheck` script is a task of its own, so an edit rechecks the projects whose reads it changed
 // And the rest replay. What a project reads of its siblings is traced, not declared, so a new project or a new
 // Dependency needs no edit here. No leaf is ordered after a build: CI hands the checks the packages' builds as an
 // Artifact, and a leaf that ran them would rebuild every library on a branch the remote cache holds none for
 const getTypecheckTask = () => ({ cache: TRACED_CACHE });
-const projects = readWorkspaceProjects();
 const packageTypecheckTasks = readScriptTasks(
   "typecheck",
-  projects.filter(({ workspace }) => workspace === PACKAGES_DIRECTORY),
+  WORKSPACE_PROJECTS.filter(({ workspace }) => workspace === PACKAGES_DIRECTORY),
   getTypecheckTask,
 );
 const otherTypecheckTasks = readScriptTasks(
   "typecheck",
-  projects.filter(({ workspace }) => workspace !== PACKAGES_DIRECTORY),
+  WORKSPACE_PROJECTS.filter(({ workspace }) => workspace !== PACKAGES_DIRECTORY),
   getTypecheckTask,
 );
 const typecheckTasks = [...packageTypecheckTasks, ...otherTypecheckTasks];
@@ -29,8 +28,7 @@ const typecheckTasks = [...packageTypecheckTasks, ...otherTypecheckTasks];
 // Such a file is restored on a cache hit.
 // The aggregates over the leaves are uncached.
 // So an aggregate with no inputs of its own never replays a verdict no leaf produced.
-// Every leaf runs even after one fails, since `dependsOn` runs them all where `&&` stops at the first.
-// A red check hides none.
+// The workspace runner lets independent leaves finish after a failure and skips tasks whose prerequisites failed.
 export const CHECK_TASKS: RunTasks = {
   "format:check": {
     cache: false,

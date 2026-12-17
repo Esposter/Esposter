@@ -68,6 +68,13 @@ An aggregate check SHALL run its leaves, and each cached leaf SHALL replay on it
 - **THEN** each leaf replays its own recorded result
 - **AND** the aggregate records no verdict that no leaf produced
 
+#### Scenario: Independent tasks finish after a task fails
+
+- **GIVEN** a run schedules a failing task, an independent task and a dependent of the failing task
+- **WHEN** the first task fails
+- **THEN** the independent task finishes and the dependent is skipped
+- **AND** the run exits with the failure
+
 ### Requirement: Each project's type check is its own cached task, generated from the workspace
 
 Each workspace project that declares a `typecheck` script SHALL have its own cached task, generated from the workspace's manifests, and the task SHALL replay when nothing it read changed and run again when a file it read changed or one it looks for appears.
