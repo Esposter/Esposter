@@ -491,8 +491,8 @@ catalogs:
       specifier: ^3.3.1
       version: 3.3.1
     knip:
-      specifier: ^6.56.0
-      version: 6.56.0
+      specifier: ^6.56.2
+      version: 6.56.2
     link-preview-js:
       specifier: ^6.0.1
       version: 6.0.1
@@ -724,7 +724,7 @@ importers:
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       knip:
         specifier: 'catalog:'
-        version: 6.56.0(@clack/prompts@1.9.0)
+        version: 6.56.2(@clack/prompts@1.9.0)
       oxfmt:
         specifier: 'catalog:'
         version: 0.83.0(vite-plus@1.11.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.66.0)(terser@5.51.4)(yaml@2.9.1))
@@ -8483,8 +8483,8 @@ packages:
     resolution: {integrity: sha512-dhG34DXATL5hSxJbIexCft8FChFXtmskoZYnoPWjXQuebWYCNkVeV3KkGegCK9CP1oswI/vQibS2GY7Em/sJJA==}
     engines: {node: '>= 8'}
 
-  knip@6.56.0:
-    resolution: {integrity: sha512-G4J4elDW07P/LHRQosNL2UZghTN+0sjYYaY0dg8e6+gbqhoddguY0oLv0gz4Eb3oUhX0cHTs2N51AInFqD0Ehg==}
+  knip@6.56.2:
+    resolution: {integrity: sha512-N20BDG8LLMj8x6KdNuEmzvXvYyJO/iEeCjNwcbt4SZ4Elx3ziWPrwqwtVpoXCssAi5sqdoM+8GD3FRZyPqLjJw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -10373,9 +10373,9 @@ packages:
     resolution: {integrity: sha512-dOESqjYr96iWYylGObzd39EuNTa5VJxyvVAEm5Jnh7KGo75V43Hk1odPQkNDyXNmUR6k+gEiDVXnjB8HJ3crXw==}
     engines: {node: '>=12'}
 
-  strip-json-comments@5.1.0:
-    resolution: {integrity: sha512-ErcwpJBYr8EfX/Br7JauOIGXoRE92w0hVtuS9j92UFgbATxA+WRSIZksSUDzEeItfWB/0QCEprTZT55RSINUHQ==}
-    engines: {node: '>=22'}
+  strip-json-comments@5.0.3:
+    resolution: {integrity: sha512-1tB5mhVo7U+ETBKNf92xT4hrQa3pm0MZ0PQvuDnWgAAGHDsfp4lPSpiS6psrSiet87wyGPh9ft6wmhOMQ0hDiw==}
+    engines: {node: '>=14.16'}
 
   strip-literal@4.0.0:
     resolution: {integrity: sha512-PaqAvfUZKBwc/SLmNZtHmzK+v19Z4O4eS3cKPeGvbIv/U3pnyEq4Tuw3/4v/FwfM8VQaEawsyCcOQ0P+kpwWWw==}
@@ -18237,7 +18237,7 @@ snapshots:
 
   klona@2.0.6: {}
 
-  knip@6.56.0(@clack/prompts@1.9.0):
+  knip@6.56.2(@clack/prompts@1.9.0):
     dependencies:
       formatly: 0.12.3(@clack/prompts@1.9.0)
       get-tsconfig: 4.14.7
@@ -18247,7 +18247,7 @@ snapshots:
       oxc-resolver: 11.25.0
       picomatch: 4.0.7
       smol-toml: 1.9.1
-      strip-json-comments: 5.1.0
+      strip-json-comments: 5.0.3
       unbash: 6.0.6
       yaml: 2.9.1
     transitivePeerDependencies:
@@ -20994,7 +20994,7 @@ snapshots:
 
   strip-final-newline@3.0.0: {}
 
-  strip-json-comments@5.1.0: {}
+  strip-json-comments@5.0.3: {}
 
   strip-literal@4.0.0:
     dependencies:

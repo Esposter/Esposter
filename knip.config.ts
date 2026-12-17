@@ -1,5 +1,7 @@
 import type { KnipConfig } from "knip";
 
+import { WORKSPACE_PROJECTS } from "#vite/services/workspaceProjects";
+
 const knipConfiguration: KnipConfig = {
   ignoreBinaries: ["pwsh"],
   ignoreIssues: {
@@ -121,5 +123,14 @@ const knipConfiguration: KnipConfig = {
     },
   },
 };
+
+// Knip skips ignored default entries. The manifest names each generated public barrel even before a build writes it.
+const workspaces = (knipConfiguration.workspaces ??= {});
+for (const { manifest, path } of WORKSPACE_PROJECTS) {
+  const rootExport = manifest.exports?.["."];
+  if (typeof rootExport !== "object" || rootExport.source !== "./src/index.ts") continue;
+  const workspace = (workspaces[path] ??= {});
+  workspace.entry ??= [rootExport.source.slice(2)];
+}
 
 export default knipConfiguration;
