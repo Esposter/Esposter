@@ -4,4 +4,4 @@ Running `vp migrate` to move the repository onto Vite+'s own project layout, its
 
 ## Why not
 
-It is ruled out on three counts, any one enough. It migrates a monorepo only from the workspace root, rewriting the shared package-manager configuration and the lockfile at once. It rewrites `vite` imports to `vite-plus` in config entry files and `vitest` imports to `vite-plus/test` in every package that does not declare `@nuxt/test-utils`. And it merges every tool's config into one generated `vite.config.ts`, where this repository keeps each tool's settings in a module of its own. It has no documented meta-framework handling either.
+The tool operates on the whole monorepo and can rewrite the shared dependency resolution, imports, and tool configs. The workspace uses plain Vite, keeps the lint and format configs available to standalone tools, and already runs its test commands through Vite+. The migration would change those integration choices. [Vite+ migration rules](https://viteplus.dev/guide/migrate-rules)

@@ -14,7 +14,7 @@ flowchart TD
   X --> C["record what it read and wrote"]
 ```
 
-How CI carries the cache and why a hit needs the install are in [monorepo tooling](../monorepo-tooling/design.md) under `## CI job shape`. Tasks are cached by default, so no `--cache` flag is written; it exists to cache a plain script. The same tasks cache locally, natively on a Windows host: an unchanged `vp run build:packages` replays in seconds where it builds in a minute.
+How CI carries the cache and why a hit needs the install are in [monorepo tooling](../monorepo-tooling/design.md) under `## CI job shape`. Tasks are cached by default, so no `--cache` flag is written; it exists to cache a plain script. The same tasks cache locally, natively on a Windows host: an unchanged `vp run build:packages` replays in seconds where it builds in a minute. CI supplies the [remote cache endpoint](../ci-caches/design.md), and developer runs use the local cache by default.
 
 **A cached command is a task, never a script.** A script carries no cache settings, and a task may not share a script's name, so a script that needs caching moves into a task under its own name and the script is deleted — `build:packages`, `lint` and `typecheck` are `vp run <name>`, and so are the leaves those aggregates run (`lint:oxlint`, `typecheck:web` and the rest, each with its own command). The aggregates stay uncached, since one with no inputs of its own would replay a verdict no leaf produced, so the cache lives on the leaves. Every leaf is cached, `typecheck:web` included: its check reads and writes across `apps/web/.nuxt`, and `vp` traces what it read, so it replays only when nothing it read changed. A task that writes nothing anyone reads keeps no outputs, so its replay restores nothing and is the verdict alone.
 
@@ -63,7 +63,7 @@ Every TypeScript script runs under plain `node`: every source file is erasable (
 
 ## One copy of every tool
 
-`vite-plus` is a root dev dependency, and it depends on exact versions of Oxlint, Oxfmt, the Oxlint plugin API, tsrs and Vitest with its subpackages, each behind the catalog, and aliases `vite` to its own core build. Root `overrides` point every one of those at `catalog:`, and its `vite` takes the workspace's global `vite` override like every other dependent, so the lockfile resolves one version of each tool and `vp` runs on plain Vite. The catalog stays the one statement of every version and Renovate keeps bumping it. The cost is running the `vp` CLI a minor or two ahead of the tools it was released against; a release that starts depending on its core build's internals fails the cached tasks loudly, and the fix is narrowing the `vite` override to leave `vite-plus` out.
+`vite-plus` is a root dev dependency, and it depends on exact versions of Oxlint, Oxfmt, the Oxlint plugin API, tsrs and Vitest with its subpackages, each behind the catalog, and aliases `vite` to its own core build. Root `overrides` point every one of those at `catalog:`, and its `vite` takes the workspace's global `vite` override like every other dependent, so the lockfile resolves one version of each tool. The catalog owns the tool versions, which can move separately from the CLI version. The workspace verifies the Vite+ commands it uses against that resolution.
 
 ## One config, composed from a module per tool
 
@@ -76,11 +76,6 @@ Every TypeScript script runs under plain `node`: every source file is erasable (
 ## The test runner
 
 `vp test` invokes the catalog's Vitest with the root and package `vitest.config.ts` files. Test APIs still resolve through the packages' Vitest imports, and Nuxt's project uses `defineVitestProject`. Root test scripts run once. Package test and browser development scripts select watch mode, and a targeted `pnpm test <paths> --run` exits after one run. CI uses the same runner for [selection and sharding](../affected-tests/design.md), [coverage merge](../monorepo-tooling/design.md#ci-job-shape), browser tests and benchmark smoke runs.
-
-## What `vp` does not own
-
-- **`vp dev`, `vp build` and `vp migrate` for the app** — [deferred](../../../deferred/architecture/vite-plus-app-commands/design.md) while Nuxt owns the module graph.
-- **A remote cache for developer machines** — upstream marks sharing with them work in progress. CI shares its task cache through a [remote cache](../ci-caches/design.md) already, and a developer's `vp run` stays on its local cache because the repository sets no endpoint in `vite.config.ts`.
 
 ## Key files
 
