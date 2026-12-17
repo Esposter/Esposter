@@ -2,6 +2,10 @@
 
 Open work only. What was decided against is in [deferred](../../deferred/); read it before adding an item.
 
+## Build tooling
+
+- [ ] **Isolate the Rolldown 1.5.1 warning in the Nuxt SSR build.** Esposter builds with 1.5.0. With 1.5.1 the generated SSR entry re-exports from Vue Router and the build fails on `INEFFECTIVE_CHUNK_OPTIMIZATION`. A two-page Nuxt app built on both versions with the same Vue Router version, Cloudflare preset and entry import map disabled. Reduce Esposter's SSR chunk graph until the two Rolldown versions differ on a small fixture. A Nuxt-only fixture would locate the integration case. A standalone Rolldown fixture with the same inputs would let Rolldown maintainers evaluate the bundler's behavior. The [existing diagnostic](https://github.com/rolldown/rolldown/pull/12028) describes why the warning fires.
+
 ## Sweeps
 
 - [ ] **Group persona services by feature.** The second cluster sample found the flat `packages/genshin-persona/src/services` directory spans about two hundred modules. Move one feature at a time, update its imports and source links, and verify its targeted plugin tests before taking up the next feature.

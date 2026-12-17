@@ -73,7 +73,7 @@ The clone holds the whole history without file contents: the diff needs both tre
 - **The last green nightly as the base.** Rejected: the selection grows with every commit since it, so the saving would decay through the day.
 - **A path filter skipping docs-only commits.** Rejected: a rule that adds no coverage, since an empty selection already runs nothing.
 - **Caching each project's test result in Vite+'s task cache.** Rejected: a cache replays a whole command, and the biggest projects read most of the workspace, so their inputs change on most pushes. It reopens if they are split into tasks with narrower inputs.
-- **Vite+'s `vp test` as the runner** is [deferred](../../../deferred/architecture/vite-plus-test-runner/design.md) behind its own blockers.
+- **Vite+'s `vp test` as the runner** is [deferred](../../../deferred/architecture/vite-plus-test-runner/design.md).
 
 ## Notes
 

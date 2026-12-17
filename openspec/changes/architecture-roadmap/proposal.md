@@ -2,7 +2,7 @@
 
 ## Why
 
-Open work for the architecture area, the mechanisms that span packages: today, the repo-wide sweep tooling's unit-cell grammar, where a ledger row's "the rest" is meant to name only the files no other row holds, and the coverage code does not yet subtract those rows. The ledger rows that rely on it overlap as a result.
+Open work for the build and repository tooling shared across packages.
 
 ## What Changes
 
