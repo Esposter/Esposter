@@ -94,9 +94,9 @@ A CI run SHALL upload task outputs to the remote cache only on a push to the def
 - **WHEN** the task has executed
 - **THEN** its outputs and log are uploaded under the run's OIDC token
 
-#### Scenario: a run on another branch reads without uploading
+#### Scenario: Other runs read without uploading
 
-- **GIVEN** a run on a Renovate or pull request branch
+- **GIVEN** a run other than a push to the default branch
 - **WHEN** a task misses its local and remote caches
 - **THEN** the task executes and nothing is uploaded
 - **AND** no upload token is requested

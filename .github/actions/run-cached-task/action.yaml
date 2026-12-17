@@ -18,6 +18,6 @@ runs:
       shell: bash
       env:
         TASK: ${{ inputs.task }}
-        VP_REMOTE_CACHE: ${{ inputs.save == 'true' && github.ref_name == github.event.repository.default_branch && 'read-write' || 'read' }}
+        VP_REMOTE_CACHE: ${{ inputs.save == 'true' && github.event_name == 'push' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && 'read-write' || 'read' }}
         VP_REMOTE_CACHE_URL: https://vp-cache.esposter.com/projects/cache
       run: pnpm exec vp run "$TASK"

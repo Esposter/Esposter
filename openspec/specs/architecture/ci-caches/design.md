@@ -27,7 +27,7 @@ The module cache holds Vitest's persisted transforms, and what it saves is the s
 
 ## The task cache
 
-`vp run` replays a task from its own local cache, and on a local miss asks a remote cache server whether another run already executed it. The question carries the task's fingerprint, the operating system and the CPU architecture, so a hit means the same inputs on the same platform, whichever runner and branch produced it. A hit downloads the task's outputs and log into the local cache and replays them. The composite action `run-cached-task` is the one place CI runs `vp run`, and it names the server's endpoint and the mode.
+`vp run` replays a task from its own local cache, and on a local miss asks a remote cache server whether another run already executed it. The question carries the task's fingerprint, the operating system and the CPU architecture, so a hit means the same inputs on the same platform, whichever runner and branch produced it. A hit downloads the task's outputs and log into the local cache and replays them. The composite action `run-cached-task` is where CI configures the remote task cache, including the server endpoint and mode.
 
 ```mermaid
 flowchart TD
@@ -54,7 +54,7 @@ The server's operator CLI lives in the upstream repository, cloned to a scratch 
 
 ## What the regression test checks
 
-`scripts/src/workspace/ci/ciCaches.test.ts` scans every workflow and composite action. It fails if a file uses the combined cache action, which saves on every run, if a cache save step lacks the default-branch condition, or if a step moves the `vp` task cache directory through the Actions cache. It also reads the action's mode, which must be `read-write` only for a caller that saves on the default branch. It names the file, so a new save added without the condition fails the workspace suite.
+`scripts/src/workspace/ci/ciCaches.test.ts` scans every workflow and composite action. It fails if a file uses the combined cache action, which saves on every run, if a cache save step lacks the default-branch condition, or if a step moves the `vp` task cache directory through the Actions cache. It also reads the action's mode, which must be `read-write` only for a caller that saves during a push to the default branch. It names the file, so a new save added without the condition fails the workspace suite.
 
 ## Key files
 
