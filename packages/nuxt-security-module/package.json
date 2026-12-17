@@ -53,8 +53,8 @@
   },
   "scripts": {
     "build": "tsdown",
-    "bench": "vitest bench --run",
-    "test": "vitest",
+    "bench": "vp test bench --run",
+    "test": "vp test watch",
     "typecheck": "tsrs --fast"
   },
   "dependencies": {

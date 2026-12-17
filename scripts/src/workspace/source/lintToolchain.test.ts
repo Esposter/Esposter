@@ -3,6 +3,7 @@ import type { DependencyField } from "#src/models/shared/DependencyField";
 import { DEPENDENCY_FIELDS } from "#src/models/shared/DependencyField";
 import { OXLINT_BINARY_PATH, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { getStandaloneOxcEnvironment } from "#src/services/shared/getStandaloneOxcEnvironment";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readSweepFilePaths } from "#src/services/sweeps/readSweepFilePaths";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
@@ -39,7 +40,7 @@ describe("lintToolchain", () => {
           HOOKS_MODULE_PATH,
           join(outsideDirectory, `${TEST_FILENAME}.ts`),
         ],
-        { cwd: REPOSITORY_ROOT, encoding: "utf8" },
+        { cwd: REPOSITORY_ROOT, encoding: "utf8", env: getStandaloneOxcEnvironment() },
       );
       const { diagnostics } = parseMachineJson<{ diagnostics: { code: string; filename: string; message: string }[] }>(
         stdout,

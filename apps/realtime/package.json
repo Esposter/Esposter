@@ -18,11 +18,11 @@
     "#src/*": "./src/*.ts"
   },
   "scripts": {
-    "bench": "vitest bench --run",
+    "bench": "vp test bench --run",
     "build": "wrangler deploy --dry-run --outdir dist --env prod",
     "dev": "wrangler dev --env dev --env-file .env",
     "deploy:worker": "wrangler deploy",
-    "test": "vitest",
+    "test": "vp test watch",
     "typecheck": "tsrs --fast"
   },
   "dependencies": {

@@ -35,7 +35,7 @@
     "access": "public"
   },
   "scripts": {
-    "test": "vitest",
+    "test": "vp test watch",
     "validate": "claude plugin validate ."
   }
 }

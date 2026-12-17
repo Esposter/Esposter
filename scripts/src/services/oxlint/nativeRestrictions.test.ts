@@ -1,5 +1,6 @@
 import { lintDirectory } from "#src/services/oxlint/shared/lintDirectory.test";
 import { OXLINT_BINARY_PATH, OXLINT_CONFIG_FILENAME, REPOSITORY_ROOT } from "#src/services/shared/constants";
+import { getStandaloneOxcEnvironment } from "#src/services/shared/getStandaloneOxcEnvironment";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
 import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
@@ -55,7 +56,7 @@ const getSpecifier = (glob: string) => glob.replaceAll("**", "a/b").replaceAll("
 const { status, stderr, stdout } = spawnSync(
   process.execPath,
   [OXLINT_BINARY_PATH, "--config", join(REPOSITORY_ROOT, "oxlint.config.ts"), "--print-config"],
-  { cwd: REPOSITORY_ROOT, encoding: "utf8" },
+  { cwd: REPOSITORY_ROOT, encoding: "utf8", env: getStandaloneOxcEnvironment() },
 );
 if (!stdout)
   throw new InvalidOperationError(Operation.Read, "oxlint.config.ts", `no config (status ${status}): ${stderr}`);

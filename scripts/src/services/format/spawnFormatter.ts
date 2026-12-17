@@ -8,6 +8,7 @@ import {
   OXFMT_BINARY_RELATIVE_PATH,
   OXFMT_CONFIGURATION_FILE,
 } from "#src/services/shared/constants";
+import { getStandaloneOxcEnvironment } from "#src/services/shared/getStandaloneOxcEnvironment";
 import { timedOutError } from "#src/services/shared/timedOutError";
 import { spawnSync } from "@esposter/shared-node/child-process";
 import { join } from "node:path";
@@ -37,7 +38,15 @@ export const spawnFormatter = (
       join(repositoryRoot, OXFMT_CONFIGURATION_FILE),
       ...args,
     ],
-    { cwd: repositoryRoot, encoding: "utf8", input, killSignal: "SIGKILL", maxBuffer: MAX_BUFFER_BYTES, timeout },
+    {
+      cwd: repositoryRoot,
+      encoding: "utf8",
+      env: getStandaloneOxcEnvironment(),
+      input,
+      killSignal: "SIGKILL",
+      maxBuffer: MAX_BUFFER_BYTES,
+      timeout,
+    },
   );
   if (checkIsTimedOut(result.error)) throw timedOutError(operation, name, timeout, command);
   return result;

@@ -124,9 +124,15 @@ const knipConfiguration: KnipConfig = {
   },
 };
 
-// Knip skips ignored default entries. The manifest names each generated public barrel even before a build writes it.
 const workspaces = (knipConfiguration.workspaces ??= {});
 for (const { manifest, path } of WORKSPACE_PROJECTS) {
+  // Knip's Vitest plugin discovers the default config but reads --config only from a direct Vitest command.
+  const browserConfig = / --config (?<path>\S+)/u.exec(manifest.scripts?.["test:browser:ci"] ?? "")?.groups?.path;
+  if (browserConfig) {
+    const workspace = (workspaces[path] ??= {});
+    workspace.vitest ??= { config: ["vitest.config.ts", browserConfig] };
+  }
+  // Knip skips ignored default entries. The manifest names each generated public barrel before a build writes it.
   const rootExport = manifest.exports?.["."];
   if (typeof rootExport !== "object" || rootExport.source !== "./src/index.ts") continue;
   const workspace = (workspaces[path] ??= {});

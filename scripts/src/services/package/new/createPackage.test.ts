@@ -92,7 +92,7 @@ describe(createPackage, () => {
 
     expect(manifest.dependencies).toStrictEqual({ "@nuxt/kit": "catalog:", "@nuxt/schema": "catalog:" });
     expect(manifest.peerDependencies).toStrictEqual({ nitro: "catalog:", nuxt: "catalog:" });
-    expect(manifest.scripts).toStrictEqual({ build: "tsdown", test: "vitest", typecheck: "tsrs --fast" });
+    expect(manifest.scripts).toStrictEqual({ build: "tsdown", test: "vp test watch", typecheck: "tsrs --fast" });
     expect(readFileSync(join(root, packageDirectory, "tsdown.config.ts"), "utf8"))
       .toBe(`import type { UserConfig } from "tsdown";
 

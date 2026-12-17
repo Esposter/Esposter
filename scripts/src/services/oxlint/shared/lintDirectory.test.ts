@@ -1,4 +1,5 @@
 import { OXLINT_BINARY_PATH, OXLINT_CONFIG_FILENAME } from "#src/services/shared/constants";
+import { getStandaloneOxcEnvironment } from "#src/services/shared/getStandaloneOxcEnvironment";
 import { spawnSync } from "@esposter/shared-node/child-process";
 import { join } from "node:path";
 import { describe } from "vitest";
@@ -15,7 +16,7 @@ export const lintDirectory = (directory: string, flags: string[]) =>
       "--disable-nested-config",
       directory,
     ],
-    { cwd: directory, encoding: "utf8" },
+    { cwd: directory, encoding: "utf8", env: getStandaloneOxcEnvironment() },
   );
 
 describe.todo("lintDirectory");

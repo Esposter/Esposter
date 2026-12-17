@@ -9,6 +9,8 @@
 # command line skips a worktree's files as ignored under the main checkout's config, and its `format()` applies no
 # ignore patterns
 set -e
+# The hook passes the standalone Oxfmt config, even when a Vite+ command invokes Git.
+unset VP_VERSION
 export GIT_LITERAL_PATHSPECS=1
 export OXFMT_UNSUPPORTED_MESSAGE="Unsupported file type for stdin-filepath"
 STAGED_FILE=$(mktemp)

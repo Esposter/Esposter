@@ -62,7 +62,7 @@ jobs:
 
       - name: 📦 Setup Packages
         uses: ./.github/actions/setup-packages
-      # `bench:ci`, not `bench`: one root `vitest bench --run` over every project's `*.bench.ts` in one process,
+      # `bench:ci`, not `bench`: one root `vp test bench --run` over every project's `*.bench.ts` in one process,
       # where `pnpm bench` is each member's own run in turn, and a smoke run, so each bench executes once and no
       # report is written. Unsharded because a smoke test gains nothing from splitting but repeated setup.
       #

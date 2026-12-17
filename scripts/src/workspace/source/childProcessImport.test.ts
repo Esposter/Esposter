@@ -1,5 +1,6 @@
 import { OXLINT_BINARY_PATH, REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { getStandaloneOxcEnvironment } from "#src/services/shared/getStandaloneOxcEnvironment";
 import { InvalidOperationError, jsonDateParse, Operation } from "@esposter/shared";
 import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
@@ -48,7 +49,7 @@ describe("childProcessImport", () => {
         "--disable-nested-config",
         join(directory, PROBE_FILENAME),
       ],
-      { encoding: "utf8" },
+      { encoding: "utf8", env: getStandaloneOxcEnvironment() },
     );
     if (!stdout)
       throw new InvalidOperationError(

@@ -4,6 +4,7 @@ import {
   OXFMT_CONFIGURATION_PATH,
   REPOSITORY_ROOT,
 } from "#src/services/shared/constants";
+import { getStandaloneOxcEnvironment } from "#src/services/shared/getStandaloneOxcEnvironment";
 import { execFileSync } from "@esposter/shared-node/child-process";
 
 // Formats a generated or edited file the way the pre-commit hook would, under the repository's own configuration.
@@ -13,5 +14,11 @@ export const formatText = (relativePath: string, text: string): string =>
   execFileSync(
     process.execPath,
     [OXFMT_BINARY_PATH, `--config=${OXFMT_CONFIGURATION_PATH}`, `--stdin-filepath=${relativePath}`],
-    { cwd: REPOSITORY_ROOT, encoding: "utf8", input: text, maxBuffer: MAX_BUFFER_BYTES },
+    {
+      cwd: REPOSITORY_ROOT,
+      encoding: "utf8",
+      env: getStandaloneOxcEnvironment(),
+      input: text,
+      maxBuffer: MAX_BUFFER_BYTES,
+    },
   );

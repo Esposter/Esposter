@@ -153,7 +153,7 @@ jobs:
           BASE: ${{ steps.base.outputs.base }}
         run: |
           mkdir -p .vitest
-          pnpm exec vitest list --filesOnly --changed "$BASE" --json=.vitest/listed.json
+          pnpm exec vp test list --filesOnly --changed "$BASE" --json=.vitest/listed.json
           jq -r --arg root "$PWD/" '[.[].file | ltrimstr($root)] | unique | .[]' .vitest/listed.json > .vitest/selection.txt
       # One shard per this many files, up to eight. A selection that needs all eight runs every file instead of passing
       # a list that long on a command line
@@ -242,8 +242,8 @@ jobs:
       # `default` beside `blob`, on purpose (openspec/specs/architecture/monorepo-tooling/design.md → ## CI job shape).
       # The timings reporter writes this shard's durations into `.vitest/timings/`, which the upload below sends on to
       # `coverage-merge`, where they are merged into `.vitest/timings.json`
-      # With a selection the shard runs its share of those files, and without one its share of every file. Vitest is run
-      # itself rather than through a package script, whose one shell string would not hold a long list
+      # A shard runs its share of the selection or of the full suite. Pass the file array directly to vp so a long
+      # list does not have to fit in the single shell string pnpm uses for package scripts.
       - name: 🧪 Test
         env:
           BASE: ${{ needs.select.outputs.base }}
@@ -253,7 +253,7 @@ jobs:
           [ -z "$BASE" ] || arguments+=(--coverage.changed="$BASE" --passWithNoTests)
           files=()
           [ ! -f .vitest/selection.txt ] || mapfile -t files < .vitest/selection.txt
-          pnpm exec vitest run --coverage "${arguments[@]}" "${files[@]}"
+          pnpm exec vp test run --coverage "${arguments[@]}" "${files[@]}"
 
       - name: 📤 Upload blob report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -41,7 +41,7 @@
   "scripts": {
     "ai:unocss:generate": "node scripts/unocss/index.ts",
     "analyze": "nuxt analyze",
-    "bench": "vitest bench --run",
+    "bench": "vp test bench --run",
     "build": "nuxt build",
     "cleanup": "nuxt cleanup",
     "deploy:worker": "wrangler deploy",
@@ -54,7 +54,7 @@
     "postinstall": "nuxt prepare",
     "pwsh": "pwsh -ExecutionPolicy Unrestricted",
     "start": "cd .output/server && wrangler dev --config wrangler.json --env-file ../../.env --persist-to ../../.wrangler/state",
-    "test": "vp run -w build:packages && vitest",
+    "test": "vp run -w build:packages && vp test watch",
     "tiled:gen": "node scripts/tiled/index.ts",
     "typecheck": "nuxt prepare && tsrs -b --fast --runExternalCode",
     "zstd:gen": "node scripts/zstd/index.ts"

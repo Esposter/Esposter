@@ -46,9 +46,9 @@
     "access": "public"
   },
   "scripts": {
-    "bench": "vitest bench --run",
+    "bench": "vp test bench --run",
     "build": "tsdown",
-    "test": "vitest",
+    "test": "vp test watch",
     "typecheck": "tsrs --fast"
   },
   "dependencies": {

@@ -8,7 +8,7 @@ A push runs the tests its changes can reach, using Vitest's own `--changed` agai
 flowchart TD
   PUSH["push"] --> BASE["Select Tests: the nearest ancestor<br/>whose Merge Coverage succeeded"]
   BASE -->|none found| WHOLE["every file, the most shards"]
-  BASE -->|found| LIST["vitest list --changed base"]
+  BASE -->|found| LIST["vp test list --changed base"]
   LIST -->|no file| NONE["no shard starts"]
   LIST -->|some files| SHARDS["as many shards as the files need,<br/>split by recorded duration"]
   WHOLE --> MERGE["Merge Coverage"]
@@ -73,7 +73,6 @@ The clone holds the whole history without file contents: the diff needs both tre
 - **The last green nightly as the base.** Rejected: the selection grows with every commit since it, so the saving would decay through the day.
 - **A path filter skipping docs-only commits.** Rejected: a rule that adds no coverage, since an empty selection already runs nothing.
 - **Caching each project's test result in Vite+'s task cache.** Rejected: a cache replays a whole command, and the biggest projects read most of the workspace, so their inputs change on most pushes. It reopens if they are split into tasks with narrower inputs.
-- **Vite+'s `vp test` as the runner** is [deferred](../../../deferred/architecture/vite-plus-test-runner/design.md).
 
 ## Notes
 

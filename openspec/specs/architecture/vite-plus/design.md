@@ -1,6 +1,6 @@
 # Vite+
 
-[Vite+](https://viteplus.dev) is the Vite team's toolchain behind one `vp` entry point: a cached task runner, a runtime and package-manager manager, and built-in commands over Vite, Vitest, Oxlint, Oxfmt, Rolldown and tsdown. This repository takes the jobs nothing else here did well — **a task cache keyed on what a command read, the runtime install, and one config every lint and format reader shares** — and leaves the test runner and the app's own commands where they are. Every tool keeps running from the binary the catalog installs.
+[Vite+](https://viteplus.dev) provides the traced task runner, runtime setup, shared lint and format configuration, and the `vp test` entry point for the catalog's Vitest. Nuxt owns the app's dev server, build and module graph.
 
 ## The task cache
 
@@ -29,7 +29,7 @@ How CI carries the cache and why a hit needs the install are in [monorepo toolin
 
 **Rejected: one `typecheck` task over every package.** It was `pnpm -r --parallel typecheck` as one leaf, so any edit anywhere missed the whole verdict and every package checked again, though a leaf package's edit reaches only itself and what reads it. Per-project leaves replay the rest.
 
-**Rejected: generating `test` and `bench` leaves.** The generator would take either script name, but nothing it could cache qualifies. Every package's `test` is `vitest` in watch mode, which never ends, and the suite runs as one root run over the projects. `bench` measures again by design, and the browser suites need a browser and run on the nightly. A script that is a one-shot, repeatable check of traced files gains its leaves by being passed to `readScriptTasks` and nothing else.
+**Rejected: generating `test` and `bench` leaves.** Package test scripts use `vp test watch`, and the root suite runs over the projects in one process. Benchmarks measure again by design, and the browser suites need a browser and run on the nightly. A one-shot check of traced files gains its leaves through `readScriptTasks`.
 
 **Rejected: caching the test and coverage shards with the task cache.** No shard replayed in a measured run, because a test's inputs are the whole app, so every commit changes them. The cost was a second task layer to keep.
 
@@ -73,9 +73,12 @@ Every TypeScript script runs under plain `node`: every source file is erasable (
 
 `vp env` provisions node and pnpm from the two pins the repository already keeps, `.node-version` and `packageManager`, through shims that replace Corepack; `pnpm update:node` writes the pin and hands the install to it. The procedure is the `dependency-updates` skill's (`references/updating-node.md`). CI is untouched: `pnpm/setup` reads the same two pins.
 
+## The test runner
+
+`vp test` invokes the catalog's Vitest with the root and package `vitest.config.ts` files. Test APIs still resolve through the packages' Vitest imports, and Nuxt's project uses `defineVitestProject`. Root test scripts run once. Package test and browser development scripts select watch mode, and a targeted `pnpm test <paths> --run` exits after one run. CI uses the same runner for [selection and sharding](../affected-tests/design.md), [coverage merge](../monorepo-tooling/design.md#ci-job-shape), browser tests and benchmark smoke runs.
+
 ## What `vp` does not own
 
-- **`vp test` as the runner** — [deferred](../../../deferred/architecture/vite-plus-test-runner/design.md), which records the compatibility checks and what would justify a CI switch.
 - **`vp dev`, `vp build` and `vp migrate` for the app** — [deferred](../../../deferred/architecture/vite-plus-app-commands/design.md) while Nuxt owns the module graph.
 - **A remote cache for developer machines** — upstream marks sharing with them work in progress. CI shares its task cache through a [remote cache](../ci-caches/design.md) already, and a developer's `vp run` stays on its local cache because the repository sets no endpoint in `vite.config.ts`.
 

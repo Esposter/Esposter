@@ -45,7 +45,7 @@
     "access": "public"
   },
   "scripts": {
-    "test": "vitest",
+    "test": "vp test watch",
     "typecheck": "tsrs --fast"
   },
   "dependencies": {

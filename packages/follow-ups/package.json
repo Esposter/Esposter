@@ -18,7 +18,7 @@
     "#src/*": "./src/*.ts"
   },
   "scripts": {
-    "test": "vitest",
+    "test": "vp test watch",
     "typecheck": "tsrs --fast"
   },
   "engines": {

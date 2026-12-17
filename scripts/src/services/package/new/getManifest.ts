@@ -24,11 +24,11 @@ export const getManifest = (options: CreatePackageOptions, version: string): Rec
     license: "Apache-2.0",
     name: packageName,
     repository: { type: "git", url: `git+${GITHUB_REPOSITORY_URL}.git` },
+    scripts: { test: "vp test watch", typecheck: "tsrs --fast" },
     type: "module",
     version,
   };
-  if (checkIsPrivateKind(kind))
-    return { ...manifest, private: true, scripts: { test: "vitest", typecheck: "tsrs --fast" } };
+  if (checkIsPrivateKind(kind)) return { ...manifest, private: true };
 
   const isNuxtModule = kind === PackageKind.NuxtModule;
   return {
@@ -40,7 +40,7 @@ export const getManifest = (options: CreatePackageOptions, version: string): Rec
     files: ["dist"],
     keywords: [],
     publishConfig: { access: "public", exports: { ".": "./dist/index.js", "./package.json": "./package.json" } },
-    scripts: { build: "tsdown", test: "vitest", typecheck: "tsrs --fast" },
+    scripts: { build: "tsdown", ...manifest.scripts },
     sideEffects: false,
     types: "dist/index.d.ts",
     ...(isNuxtModule ? { dependencies: { [NUXT_KIT_PACKAGE_NAME]: "catalog:", "@nuxt/schema": "catalog:" } } : {}),

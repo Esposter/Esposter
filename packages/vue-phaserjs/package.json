@@ -47,7 +47,7 @@
   },
   "scripts": {
     "build": "tsdown",
-    "test": "vitest",
+    "test": "vp test watch",
     "typecheck": "tsrs --fast --runExternalCode"
   },
   "dependencies": {

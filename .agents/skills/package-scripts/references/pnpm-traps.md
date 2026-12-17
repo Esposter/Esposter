@@ -12,7 +12,7 @@ pnpm forwards the literal `--`, so trailing flags become post-`--` positionals a
 
 ## A caller runs the script, not the binary under it
 
-`pnpm exec <binary>` in a workflow is a second definition of an invocation the root manifest already owns, and it drifts silently — a workflow spelling out `vitest run --coverage` beside the `coverage` script is two definitions that disagree the first time either changes. Reach for `pnpm exec` only where no script owns the invocation; if a workflow needs a shape no script has, add the script (that is what `bench:ci` is).
+Workflows use the manifest's script when it owns the invocation. The coverage shards call `pnpm exec vp test` directly so the selected paths stay in an argument array even when they exceed a package script's shell-string limit. The merge job calls `pnpm coverage --merge-reports`.
 
 ## `pnpm run <script>` — the prefix is noise, except where it is not
 

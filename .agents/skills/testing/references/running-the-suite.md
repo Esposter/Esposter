@@ -26,11 +26,11 @@ The inflation is not marginal, so a duration read off the full run says nothing 
 
 Tests run on Windows: `apps/web/configuration/modules.ts` allowlists a minimal set of Nuxt modules under `process.env.VITEST`, so a test needing an excluded module adds it to that branch.
 
-Every runner reads the host: root `pnpm test`, `pnpm test:packages` and a package's own `pnpm test` all invoke vitest natively, so `process.platform` reads `win32` on a Windows host and a test gated on it selects the Windows case.
+Root `pnpm test`, `pnpm test:packages` and each package's `pnpm test` run Vitest through `vp test` on the host. A test gated on `process.platform` therefore selects the Windows case on Windows.
 
 ## Narrowing a run: `-t` and `-u`
 
-- **`-t "name"` is not a scope — pass paths as well.** A name filter picks which tests _execute_; every test file in range is still collected, transformed and imported first, so `-t` alone spends a full suite's startup to run a handful of assertions. Whenever a run is narrowed by name — a name filter such as `-t "parse"` on a package's tests is the common case — narrow it by path in the same command. The bundle-size record is checked by its own path, `pnpm -C scripts exec vitest run src/workspace/packages/bundleSizes.test.ts` (`references/bundle-size.md`).
+- **`-t "name"` is not a scope — pass paths as well.** A name filter picks which tests _execute_; every test file in range is still collected, transformed and imported first, so `-t` alone spends a full suite's startup to run a handful of assertions. Whenever a run is narrowed by name — a name filter such as `-t "parse"` on a package's tests is the common case — narrow it by path in the same command. The bundle-size record is checked by its own path, `pnpm -C scripts test src/workspace/packages/bundleSizes.test.ts --run` (`references/bundle-size.md`).
 
 ## Probing one test alone
 
@@ -42,5 +42,5 @@ Each entry under `testResults[].assertionResults` carries its `title` and `durat
 
 ## Scoping a local run
 
-- **`apps/web`'s test script builds the packages first.** Its `test` script is `vp run -w build:packages && vitest`, so every `pnpm test <paths> --run` there builds the workspace packages before vitest starts, which is the cost of a narrowed run in that package. A bare `vitest` skips the build and reads whatever stale output the packages hold, so it is never the substitute.
+- **`apps/web`'s test script builds the packages first.** Every `pnpm test <paths> --run` there runs `vp run -w build:packages` before Vitest starts. Use the package script so the suites read current build outputs.
 - **Never run the full suite locally** — `pnpm test <paths> --run` with the paths the change touched, and `-u` only when refreshing a snapshot on purpose. CI is the regression net and shards it across runners; a local run answers one question about one change. The scope is what the diff touched: the files changed, their direct consumers, and any suite whose snapshots the change moves — when unsure whether a distant suite is affected, name it in the same invocation rather than widening to everything, since a second path argument costs seconds and the full sweep costs the session.

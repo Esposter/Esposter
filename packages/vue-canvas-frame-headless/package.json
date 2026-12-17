@@ -44,9 +44,9 @@
   },
   "scripts": {
     "build": "tsdown",
-    "test": "vitest",
-    "test:browser": "vitest --config vitest.browser.config.ts",
-    "test:browser:ci": "vitest run --config vitest.browser.config.ts --exclude \"**/*.visual.ts\" --passWithNoTests --reporter=verbose",
+    "test": "vp test watch",
+    "test:browser": "vp test watch --config vitest.browser.config.ts",
+    "test:browser:ci": "vp test run --config vitest.browser.config.ts --exclude \"**/*.visual.ts\" --passWithNoTests --reporter=verbose",
     "typecheck": "tsrs --fast"
   },
   "devDependencies": {

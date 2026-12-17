@@ -77,7 +77,7 @@
     "ai:voice-match": "node src/voiceMatch/index.ts",
     "ai:worktree:create": "node src/worktree/create/index.ts",
     "ai:worktree:remove": "node src/worktree/remove/index.ts",
-    "bench": "vitest bench --run",
+    "bench": "vp test bench --run",
     "bench:types": "node src/benchTypes/index.ts",
     "crossOS": "node src/crossOS/index.ts",
     "derived:gen": "node src/derived/index.ts",
@@ -100,7 +100,7 @@
     "outdated:dependencies": "node src/outdatedDependencies/index.ts",
     "release:sync": "node src/releaseSync/index.ts",
     "realtimekit:provision": "node src/realtimeKit/provision/index.ts",
-    "test": "vitest",
+    "test": "vp test watch",
     "typecheck": "tsrs --fast",
     "update:node": "node src/updateNode/index.ts"
   },

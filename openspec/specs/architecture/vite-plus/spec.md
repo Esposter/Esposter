@@ -1,6 +1,6 @@
 ## Purpose
 
-What the task runner owns here — a traced task cache for the builds and the runtime and package-manager install — and what it deliberately does not, with every tool kept on the catalog's version and the framework owning the app build.
+Vite+ provides the traced task cache, runtime setup and Vitest entry point. The workspace catalog supplies the tool versions, and Nuxt owns the app build.
 
 ## Requirements
 
