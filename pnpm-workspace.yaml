@@ -41,7 +41,7 @@ catalog:
   "@codemirror/language": ^6.13.1
   "@codemirror/language-data": ^6.5.2
   "@codemirror/state": ^6.7.6
-  "@dxup/nuxt": ^0.5.11
+  "@dxup/nuxt": ^0.5.12
   "@dxup/unimport": ^0.1.2
   "@fission-ai/openspec": ^2.4.1
   "@fontsource/signika": ^5.3.1
