@@ -1,6 +1,5 @@
 import { readLineSigmas } from "#src/services/genshinParity/reference/readLineSigmas";
-import { computeMedian } from "#src/services/recreation/statistics/computeMedian";
-import { InvalidOperationError, Operation } from "@esposter/shared";
+import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import sharp from "sharp";
 
 // The share of the edges read that are sharpest, the lowest spreads, whose median is the capture's own blur
@@ -24,8 +23,10 @@ export const measureFrameSoftness = async (frame: Buffer): Promise<number> => {
   }
   if (sigmas.length === 0)
     throw new InvalidOperationError(Operation.Read, "frame", "no interface edge to measure the capture's blur from");
-  const sharpest = sigmas
-    .toSorted((firstSigma, secondSigma) => firstSigma - secondSigma)
-    .slice(0, Math.ceil(sigmas.length * SHARPEST_SHARE));
-  return computeMedian(sharpest);
+  sigmas.sort((firstSigma, secondSigma) => firstSigma - secondSigma);
+  const sharpestCount = Math.ceil(sigmas.length * SHARPEST_SHARE);
+  const middle = Math.floor(sharpestCount / 2);
+  return sharpestCount % 2 === 0
+    ? (takeOne(sigmas, middle - 1) + takeOne(sigmas, middle)) / 2
+    : takeOne(sigmas, middle);
 };

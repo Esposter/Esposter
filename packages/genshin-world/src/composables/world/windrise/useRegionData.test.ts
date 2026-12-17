@@ -141,7 +141,7 @@ describe(useRegionData, () => {
     expect({
       calls: vi
         .mocked(readRegionPlaces)
-        .mock.calls.filter(([, key]) => puzzleKeys.includes(key))
+        .mock.calls.filter(([, key]) => key.startsWith("puzzles/"))
         .map(([gameDataBaseUrl, key]) => [gameDataBaseUrl, key]),
       nearPlaces: regionPuzzlePlaceMap.get(NEAR_REGION_ID),
       noRecordPlaces: regionPuzzlePlaceMap.has(NO_RECORD_REGION_ID),
@@ -170,7 +170,7 @@ describe(useRegionData, () => {
     expect({
       calls: vi
         .mocked(readRegionPlaces)
-        .mock.calls.filter(([, key]) => materialSourceKeys.includes(key))
+        .mock.calls.filter(([, key]) => key.startsWith("materialSources/"))
         .map(([gameDataBaseUrl, key]) => [gameDataBaseUrl, key]),
       keys: [...regionMaterialSourceMap.keys()],
       nearPlaces: regionMaterialSourceMap.get(NEAR_REGION_ID),

@@ -6,12 +6,13 @@ import { verifyReferences } from "#src/services/genshinParity/reference/verifyRe
 import { resolveFfmpeg } from "#src/services/recreation/video/resolveFfmpeg";
 import { runFfmpeg } from "#src/services/recreation/video/runFfmpeg";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
+import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { getResultAsync } from "@esposter/shared";
 import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { spawnSync } from "@esposter/shared-node/child-process";
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "vitest";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 // The check runs FFmpeg on a synthetic video, so it is skipped where the FFmpeg that `runFfmpeg` resolves cannot run
 const ffmpegStatus = (await getResultAsync(resolveFfmpeg)).match(
@@ -110,24 +111,15 @@ describe.skipIf(ffmpegStatus !== 0)(verifyReferences, () => {
 
 // These checks return before any frame is cut, so they need no FFmpeg
 describe(verifyReferences, () => {
-  let directory: string;
-  let corruptPath: string;
-  let missingPath: string;
-
-  beforeEach(() => {
-    directory = createTempDirectorySync("a-");
-    missingPath = join(directory, "a.webp");
-    corruptPath = join(directory, "b.webp");
-    writeFileSync(corruptPath, "a");
-  });
-
-  afterEach(() => {
-    rmSync(directory, { force: true, recursive: true });
-  });
+  const getRoot = setupTemporaryRoot(TEST_FILENAME);
 
   test("gives every other reference its verdict when one reference's check throws", async () => {
     expect.hasAssertions();
 
+    const directory = getRoot();
+    const missingPath = join(directory, "a.webp");
+    const corruptPath = join(directory, "b.webp");
+    writeFileSync(corruptPath, "a");
     const reference: ParityReference = { screen: "a", source: "a.mp4 at 1s" };
 
     expect(

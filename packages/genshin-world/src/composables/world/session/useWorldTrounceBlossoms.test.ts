@@ -90,7 +90,6 @@ describe(useWorldTrounceBlossoms, () => {
     uniqueDropId: UNIQUE_DROP_ID,
   });
 
-  // The session as it stands at the epoch, with the given context and a wallet to pay and spend from
   const createTrounceOptions = () => ({
     emitGrant: () => {},
     enemyKindMap: new Map(),
@@ -103,6 +102,7 @@ describe(useWorldTrounceBlossoms, () => {
     trounce.trounceBlossoms.value = new Map<string, TrounceBlossom>([[SPAWN_KEY, blossom]]);
     return trounce;
   };
+  // The session as it stands at the epoch, with the given context and a wallet to pay and spend from
   const startEpochSession = (
     overrides: Partial<WorldSessionContext & WorldStaticTables> = {},
     wallet: Wallet = { ...EMPTY_WALLET },

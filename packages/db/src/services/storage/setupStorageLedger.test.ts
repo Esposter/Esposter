@@ -15,6 +15,7 @@ export const setupStorageLedger = (
   getBucket: () => R2Bucket,
   userId: UserInAuth["id"],
   blobNames: string[],
+  countedBytes = COUNTED_BYTES,
 ): (() => Database) => {
   let db: Database;
 
@@ -28,8 +29,8 @@ export const setupStorageLedger = (
       .values(
         blobNames.map((blobName) => ({
           blobName,
-          countedBytes: COUNTED_BYTES,
-          declaredBytes: COUNTED_BYTES,
+          countedBytes,
+          declaredBytes: countedBytes,
           expiresAt: new Date(0),
           reconciledAt: new Date(0),
           storageBucket: StorageBucket.ResourceAssets,

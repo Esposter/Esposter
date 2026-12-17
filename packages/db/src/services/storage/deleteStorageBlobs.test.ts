@@ -21,7 +21,7 @@ describe(deleteStorageBlobs, () => {
   const otherHeldBlobName = `${resourceId}/2`;
   const blobNames = [removedBlobName, heldBlobName, otherHeldBlobName];
   const { getBucket } = setupMockBucket(StorageBucket.ResourceAssets);
-  const getDb = setupStorageLedger(getBucket, userId, blobNames);
+  const getDb = setupStorageLedger(getBucket, userId, blobNames, countedBytes);
   const readStorageBytesUsed = async () =>
     (await getDb().query.usersInAuth.findFirst({ columns: { storageBytesUsed: true }, where: { id: { eq: userId } } }))
       ?.storageBytesUsed;

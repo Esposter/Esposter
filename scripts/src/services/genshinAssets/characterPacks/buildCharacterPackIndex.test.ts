@@ -8,10 +8,6 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, test } from "vitest";
 
-// A file nested under a directory, and a flat file beside that directory, so the two coexist
-const BODY_PATH = `${TEST_FILENAME}/${TEST_FILENAME}`;
-const README_PATH = `${TEST_FILENAME}.txt`;
-
 const getSha256 = (content: string): string => createHash("sha256").update(content).digest("hex");
 
 // An avatar's folder as the owner's extraction leaves it: each file, then the manifest listing them by path, bytes and
@@ -36,6 +32,9 @@ const writePack = (
 };
 
 describe(buildCharacterPackIndex, () => {
+  // A file nested under a directory, and a flat file beside that directory, so the two coexist
+  const BODY_PATH = `${TEST_FILENAME}/${TEST_FILENAME}`;
+  const README_PATH = `${TEST_FILENAME}.txt`;
   const getDirectory = setupTemporaryRoot(TEST_FILENAME);
   const AVATAR_ID = "10000006";
   const AVATAR_NAME = "a";
@@ -47,7 +46,8 @@ describe(buildCharacterPackIndex, () => {
       { content: "body", path: BODY_PATH },
       { content: "terms", path: README_PATH },
     ]);
-    writePack(getDirectory(), "10000007", "b", [{ content: "hair", path: TEST_FILENAME }]);
+    const localizedName = "女主角";
+    writePack(getDirectory(), "10000007", localizedName, [{ content: "hair", path: TEST_FILENAME }]);
 
     await expect(buildCharacterPackIndex(await readCharacterPackFiles(getDirectory()))).resolves.toStrictEqual({
       avatars: [
@@ -73,12 +73,12 @@ describe(buildCharacterPackIndex, () => {
               sha256: "4dc2159bba05da394c3b94c6f54354db1f1f43b321ac4bbdfc2f658237858c70",
             },
             {
-              bytes: 143,
+              bytes: 151,
               path: CHARACTER_PACK_MANIFEST_NAME,
-              sha256: "cfad6f638dcaed37b9acfc11c4339d2d98f00fd9362e07921f9e725374f92d74",
+              sha256: "db8d1707d30ffa08d287047195406cc26965e10a25203d7de419771f21844425",
             },
           ],
-          name: "b",
+          name: localizedName,
         },
       ],
     });

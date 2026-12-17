@@ -56,7 +56,9 @@ describe(mergeParityScores, () => {
     "| `character-artifacts` | `CharacterScreen` | 2.88% | 0.924 | 0.91% | 0.1226 |",
     "| `character-artifacts-tabs` | `CharacterScreen` | 0.88% | 0.976 | 0.32% | 0.0474 |",
     "| `court-of-fontaine-location` | `WorldScreen` | 31.74% | 0.202 | 27.65% | 0.8417 |",
-    ...PARITY_SCORES_LAYER_HEADER,
+    ...PARITY_SCORES_LAYER_HEADER.slice(0, -2),
+    "| Layer | Coverage | Colour | Tone | FLIP |",
+    "| :---- | -------: | -----: | ---: | ---: |",
     "| `court-of-fontaine-location/frame` | 100.0% | 24.06 | 27.65% | 0.8417 |",
   ];
   const REPORT_IDS = [
