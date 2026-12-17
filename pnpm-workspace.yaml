@@ -65,9 +65,9 @@ catalog:
   "@nuxt/schema": ^5.0.0-alpha.0
   "@nuxt/scripts": ^2.0.0-beta.19
   "@nuxt/test-utils": ^4.5.0
-  "@nuxtjs/seo": ^6.2.0
+  "@nuxtjs/seo": ^6.2.1
   "@oxlint/plugins": ^1.98.0
-  "@pinia/nuxt": ^1.0.3
+  "@pinia/nuxt": ^1.0.4
   "@pulumi/cloudflare": ^6.25.0
   "@pulumi/github": ^6.15.1
   "@pulumi/pulumi": ^3.280.0
@@ -111,10 +111,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.912.0
-  "@vizejs/nuxt": ^0.912.0
-  "@vizejs/unplugin": ^0.912.0
-  "@vizejs/vite-plugin": ^0.912.0
+  "@vizejs/native": ^0.915.0
+  "@vizejs/nuxt": ^0.915.0
+  "@vizejs/unplugin": ^0.915.0
+  "@vizejs/vite-plugin": ^0.915.0
   "@vue/compiler-core": ^3.6.0-rc.19
   "@vue/server-renderer": ^3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
@@ -145,7 +145,7 @@ catalog:
   lowlight: ^3.3.0
   marked: ^18.4.2
   mime-db: ^1.54.0
-  miniflare: 5.20261210.0
+  miniflare: 5.20261210.1
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
@@ -165,11 +165,11 @@ catalog:
   parse5: ^8.1.1
   pdfjs-dist: ^6.5.438
   phaser: ^4.3.0
-  pinia: ^4.1.0
+  pinia: ^4.1.1
   playwright: ^1.66.0
   publint: ^0.3.25
   re2js: ^2.11.0
-  read-excel-file: ^9.3.28
+  read-excel-file: ^9.3.29
   rolldown: ^1.5.0
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
@@ -186,14 +186,14 @@ catalog:
   unocss: ^66.14.0
   uuid: ^14.0.3
   vite: ^8.4.4
-  vite-plus: ^1.10.0
+  vite-plus: ^1.11.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.912.0
+  vize: ^0.915.0
   vue: ^3.6.0-rc.19
-  vue-router: ^5.7.1
+  vue-router: ^5.7.2
   web-push: ^4.0.0
-  wrangler: ^4.173.1
+  wrangler: ^4.175.0
   write-excel-file: ^4.1.17
   yaml: ^2.9.1
   zod: ^4.6.7
