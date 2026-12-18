@@ -62,7 +62,7 @@ The `Run:` line is what lets the settle job tell an issue a fixer may still be o
 
 The review is the only writer of `bundle-sizes.md`. A record commit is one file on `ai/queue`, built on the tip it sits on and committed under the review's identity with a `chore(bundle-sizes):` subject. Its body lists every row that moved, largest first, with its bytes before and after. A growth of a KiB or more is marked `(read)`, and so is every row added or removed, since those are the moves a reader checks first. The same lines go to the run's summary. The subject says whether the record only changed sizes (`the record follows the build`) or also added or removed a row (`rows added or removed, read the body`).
 
-A session never writes the record. A landing that moves a bundle leaves the record stale until a run's record step lands it, which is the first run whose build is not overtaken by another landing. Under a steady stream of landings that run may not come soon, so `main` waits while reviews go on, and a red on `ai/queue` lasts that long. `main` moves only to a current record: the record commit, or the tip the run checked, is the only end that holds one, and a window ending on anything else waits for a window that ends on one.
+A session never writes the record. A landing that moves a bundle leaves the record stale until a run's record step lands it, which is the first run whose build is not overtaken by another landing. Under a steady stream of landings that run may not come soon, so `main` waits while reviews go on. `main` moves only to a current record: the record commit, or the tip the run checked, is the only end that holds one, and a window ending on anything else waits for a window that ends on one.
 
 ### The fix job
 

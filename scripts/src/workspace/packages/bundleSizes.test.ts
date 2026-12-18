@@ -10,17 +10,21 @@ import { describe, expect, test } from "vitest";
  * in the diff, a shrink as plainly as a growth. This holds the record to a fresh build: it fails on any file that
  * grew, shrank, appeared or went, and the review of `ai/queue` writes the fix from its own build (`testing` skill). */
 describe("bundleSizes", () => {
-  const record = readFileSync(resolve(REPOSITORY_ROOT, BUNDLE_SIZES_FILENAME), "utf8");
   const bundleSizes = readBundleSizes(REPOSITORY_ROOT);
+  const { GITHUB_REF: githubRef } = process.env;
 
-  test("the record is the size of every built file", () => {
-    expect.hasAssertions();
+  test.runIf(githubRef === undefined || githubRef === "refs/heads/main")(
+    "the record is the size of every built file",
+    () => {
+      expect.hasAssertions();
 
-    expect(
-      renderBundleSizes(bundleSizes),
-      `${BUNDLE_SIZES_FILENAME} is not the built files' sizes: pnpm bundle-sizes:gen writes it from a fresh build`,
-    ).toBe(record);
-  });
+      const record = readFileSync(resolve(REPOSITORY_ROOT, BUNDLE_SIZES_FILENAME), "utf8");
+      expect(
+        renderBundleSizes(bundleSizes),
+        `${BUNDLE_SIZES_FILENAME} is not the built files' sizes: pnpm bundle-sizes:gen writes it from a fresh build`,
+      ).toBe(record);
+    },
+  );
 
   // The record's reach is the build's, so a build that found no package would pass the test above against nothing
   test("finds the built packages", () => {

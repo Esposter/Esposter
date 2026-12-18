@@ -8,7 +8,7 @@ flowchart LR
   READ --> ROLL["roll the modules of an unbundled package into one row per extension"]
   ROLL --> RENDER["render the table, formatted"]
   RENDER -->|"the review of ai/queue"| RECORD["bundle-sizes.md"]
-  RENDER -->|"workspace test"| GATE{"equal to the record?"}
+  RENDER -->|"local test or CI on main"| GATE{"equal to the record?"}
   RECORD --> GATE
 ```
 
@@ -40,5 +40,5 @@ flowchart LR
 
 ## Notes
 
-- The record reads `dist/`, so it is checked after the packages and the infra app are built, as the size tests were. A built package with no `dist` fails the read rather than dropping out of the record.
+- The record reads `dist/` after the packages and the infra app are built. The workspace test checks that the build produced packages on every branch. The exact comparison runs locally and in GitHub Actions on `main`, after review has had a chance to record changes. A built package with no `dist` fails the read rather than dropping out of the record.
 - A change that moves a bundle commits no record. The review of `ai/queue` writes it after the change lands, and its commit body lists every row that moved. The `build` skill's `references/dist-size.md` says what to read there before a size is accepted. `pnpm bundle-sizes:gen` writes the same record from a local build, for reading one locally; a session never commits its output.
