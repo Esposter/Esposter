@@ -1,11 +1,11 @@
 import type { GcgCardModule } from "#src/models/gcg/GcgCardModule";
 
-import { GcgDamageKind } from "#src/models/gcg/GcgDamageKind";
 import { GcgSkillKind } from "#src/models/gcg/GcgSkillKind";
 import { Element } from "#src/models/shared/Element";
 import { SWEEPING_TIME_ID } from "#src/services/gcg/cards/constants";
 import { checkIsGcgActiveHolder } from "#src/services/gcg/effects/checkIsGcgActiveHolder";
 import { createGcgElementCostReduction } from "#src/services/gcg/effects/createGcgElementCostReduction";
+import { createGcgInfusion } from "#src/services/gcg/effects/createGcgInfusion";
 
 const SWEEPING_TIME_BONUS = 2;
 const SWEEPING_TIME_ROUNDS = 2;
@@ -17,13 +17,7 @@ const sweepingTimeReduction = createGcgElementCostReduction(SWEEPING_TIME_ID, El
 // Included
 export const sweepingTime: GcgCardModule = {
   ...sweepingTimeReduction,
-  initialRounds: SWEEPING_TIME_ROUNDS,
-  modifyDamageDealt: (context, damage) => {
-    const converted = damage.damageType === GcgDamageKind.Physical ? { ...damage, damageType: Element.Geo } : damage;
-    return context.skill?.kind === GcgSkillKind.NormalAttack
-      ? { ...converted, value: converted.value + SWEEPING_TIME_BONUS }
-      : converted;
-  },
+  ...createGcgInfusion(Element.Geo, SWEEPING_TIME_ROUNDS, SWEEPING_TIME_BONUS),
   reduceCost: (context, subject, zoneCard) =>
     checkIsGcgActiveHolder(context) ? sweepingTimeReduction.reduceCost?.(context, subject, zoneCard) : undefined,
 };
