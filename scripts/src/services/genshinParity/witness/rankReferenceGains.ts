@@ -106,10 +106,11 @@ export const rankReferenceGains = async (
       // Its error is the exports' placement and the camera's pose, whatever the light
       const checkIsSilhouette = (pixel: number): boolean => {
         const [column, row] = [pixel % width, Math.floor(pixel / width)];
-        for (let rowOffset = -1; rowOffset <= 1; rowOffset++)
-          for (let columnOffset = -1; columnOffset <= 1; columnOffset++) {
-            const [neighbourColumn, neighbourRow] = [column + columnOffset, row + rowOffset];
-            if (neighbourColumn < 0 || neighbourRow < 0 || neighbourColumn >= width || neighbourRow >= height) continue;
+        const firstColumn = Math.max(0, column - 1);
+        const lastColumn = Math.min(width - 1, column + 1);
+        const lastRow = Math.min(height - 1, row + 1);
+        for (let neighbourRow = Math.max(0, row - 1); neighbourRow <= lastRow; neighbourRow++)
+          for (let neighbourColumn = firstColumn; neighbourColumn <= lastColumn; neighbourColumn++) {
             if (part[(neighbourRow * width + neighbourColumn) * 4] !== part[pixel * 4]) return true;
           }
         return false;
@@ -122,10 +123,11 @@ export const rankReferenceGains = async (
       const readSideError = (pixel: number): number => {
         const [column, row] = [pixel % width, Math.floor(pixel / width)];
         let [count, error] = [0, 0];
-        for (let rowOffset = -SIDE_RADIUS; rowOffset <= SIDE_RADIUS; rowOffset++)
-          for (let columnOffset = -SIDE_RADIUS; columnOffset <= SIDE_RADIUS; columnOffset++) {
-            const [neighbourColumn, neighbourRow] = [column + columnOffset, row + rowOffset];
-            if (neighbourColumn < 0 || neighbourRow < 0 || neighbourColumn >= width || neighbourRow >= height) continue;
+        const firstColumn = Math.max(0, column - SIDE_RADIUS);
+        const lastColumn = Math.min(width - 1, column + SIDE_RADIUS);
+        const lastRow = Math.min(height - 1, row + SIDE_RADIUS);
+        for (let neighbourRow = Math.max(0, row - SIDE_RADIUS); neighbourRow <= lastRow; neighbourRow++)
+          for (let neighbourColumn = firstColumn; neighbourColumn <= lastColumn; neighbourColumn++) {
             const neighbour = neighbourRow * width + neighbourColumn;
             if (silhouettes[neighbour] || !checkIsScored(neighbour, width)) continue;
             count++;

@@ -18,6 +18,7 @@ import { toGcsimAttackTag } from "#src/services/genshinAssets/kits/gcsim/toGcsim
 import { toGcsimElement } from "#src/services/genshinAssets/kits/gcsim/toGcsimElement";
 import { toGcsimInternalCooldownTag } from "#src/services/genshinAssets/kits/gcsim/toGcsimInternalCooldownTag";
 import { tokenizeGo } from "#src/services/genshinAssets/kits/gcsim/tokenizeGo";
+import { getOrCreate } from "@esposter/shared";
 import { Attribute } from "genshin-world/definitions";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -43,11 +44,15 @@ export const readGcsimCitedCandidates = (
   talentGroupIdMap: KitTables["talentGroupIdMap"],
 ): Map<string, KitCandidate[]> => {
   const candidateMap = new Map<string, KitCandidate[]>();
+  const sourceMap = new Map<string, { lines: string[]; source: string }>();
+  const tokenMap = new Map<string, ReturnType<typeof tokenizeGo>>();
   for (const [path, entry] of Object.entries(overlay)) {
     if (!("file" in entry) || entry.value === undefined) continue;
     const file = `${GCSIM_CHARACTERS_PATH}/${gcsim.folder}/${entry.file}`;
-    const source = readFileSync(join(gcsimDirectory, file), "utf8");
-    const lines = source.split("\n");
+    const { lines, source } = getOrCreate(sourceMap, file, () => {
+      const source = readFileSync(join(gcsimDirectory, file), "utf8");
+      return { lines: source.split("\n"), source };
+    });
     // An area is cited by the constructor on its line, whole, with the table cells it reads cited by their rows
     if (typeof entry.value === "object" && entry.value !== null && !Array.isArray(entry.value)) {
       const citedAreas = readCitedArea(
@@ -79,7 +84,7 @@ export const readGcsimCitedCandidates = (
       continue;
     }
     const value = readCitedValue(
-      { fileName: entry.file, gcsim, lines, tokens: tokenizeGo(source) },
+      { fileName: entry.file, gcsim, lines, tokens: getOrCreate(tokenMap, file, () => tokenizeGo(source)) },
       entry.line - 1,
       entry.value,
       entry.index,

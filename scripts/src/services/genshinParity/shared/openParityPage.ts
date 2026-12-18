@@ -23,6 +23,7 @@ import { trackRequestedFrames } from "#src/services/genshinParity/shared/trackRe
 import { waitForRequestedFrame } from "#src/services/genshinParity/shared/waitForRequestedFrame";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { getResultAsync, InvalidOperationError, noop, Operation } from "@esposter/shared";
+import { createSeededRandom } from "genshin-engine";
 import { WITNESS_LAYOUT_FILE_NAME } from "genshin-world/sceneExport";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -165,17 +166,8 @@ export const openParityPage = async ({
       // Steps fell, so each request is marked and a step waits for the mark (`waitForRequestedFrame`). A held clock's
       // Page also counts the frames it draws, which a capture pads to
       await page.addInitScript(trackRequestedFrames, Boolean(isFrameClockHeld));
-      // The page's random numbers are seeded, since a scene draws lightning and wildlife from them every frame, which
-      // A run's frames would otherwise differ by
-      await page.addInitScript((seed: number) => {
-        let state = seed;
-        window.Math.random = () => {
-          state = (state + 0x6d_2b_79_f5) >>> 0;
-          let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
-          mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed);
-          return ((mixed ^ (mixed >>> 14)) >>> 0) / 4_294_967_296;
-        };
-      }, PARITY_RANDOM_SEED);
+      // Run the engine's self-contained generator in the page before any scene reads Math.random
+      await page.addInitScript({ content: `Math.random = (${createSeededRandom.toString()})(${PARITY_RANDOM_SEED});` });
       // A held frame clock stands still through the load: the frames a page draws before it is ready move nothing their
       // Animations read, since the time each reads is `performance.now`, and the number of those frames depends on how
       // Long the page's workers take. The caller moves it on with each frame it steps (`parityStepFrameClock`), and the

@@ -17,10 +17,11 @@ export const blurPartField = (
     if (!checkIsPart(pixel)) continue;
     const [column, row] = [pixel % width, Math.floor(pixel / width)];
     let neighbourCount = 0;
-    for (let rowOffset = -radius; rowOffset <= radius; rowOffset++)
-      for (let columnOffset = -radius; columnOffset <= radius; columnOffset++) {
-        const [neighbourColumn, neighbourRow] = [column + columnOffset, row + rowOffset];
-        if (neighbourColumn < 0 || neighbourRow < 0 || neighbourColumn >= width || neighbourRow >= height) continue;
+    const firstColumn = Math.max(0, column - radius);
+    const lastColumn = Math.min(width - 1, column + radius);
+    const lastRow = Math.min(height - 1, row + radius);
+    for (let neighbourRow = Math.max(0, row - radius); neighbourRow <= lastRow; neighbourRow++)
+      for (let neighbourColumn = firstColumn; neighbourColumn <= lastColumn; neighbourColumn++) {
         const neighbour = neighbourRow * width + neighbourColumn;
         if (!checkIsPart(neighbour)) continue;
         neighbourCount++;
