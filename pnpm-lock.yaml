@@ -353,11 +353,11 @@ catalogs:
       specifier: ^3.35.2
       version: 3.35.2
     '@trpc/client':
-      specifier: ^11.36.15
-      version: 11.36.15
+      specifier: ^11.37.1
+      version: 11.37.1
     '@trpc/server':
-      specifier: ^11.36.15
-      version: 11.36.15
+      specifier: ^11.37.1
+      version: 11.37.1
     '@tsdown/css':
       specifier: ^0.23.10
       version: 0.23.10
@@ -969,10 +969,10 @@ importers:
         version: 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)(vue@3.6.0-rc.19(typescript@6.0.3))
       '@trpc/client':
         specifier: 'catalog:'
-        version: 11.36.15(@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
+        version: 11.37.1(@trpc/server@11.37.1(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
       '@trpc/server':
         specifier: 'catalog:'
-        version: 11.36.15(@types/ws@8.18.2)(typescript@6.0.3)
+        version: 11.37.1(@types/ws@8.18.2)(typescript@6.0.3)
       '@vuetify/v0':
         specifier: 'catalog:'
         version: 1.5.0(@floating-ui/dom@1.8.0)(@vue/devtools-api@8.2.1)(vue@3.6.0-rc.19(typescript@6.0.3))
@@ -1921,7 +1921,7 @@ importers:
         version: link:../shared-node
       '@trpc/server':
         specifier: 'catalog:'
-        version: 11.36.15(@types/ws@8.18.2)(typescript@6.0.3)
+        version: 11.37.1(@types/ws@8.18.2)(typescript@6.0.3)
       msw:
         specifier: 'catalog:'
         version: 3.0.11(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
@@ -1937,7 +1937,7 @@ importers:
         version: 1.1.0
       '@trpc/client':
         specifier: 'catalog:'
-        version: 11.36.15(@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
+        version: 11.37.1(@trpc/server@11.37.1(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -1967,10 +1967,10 @@ importers:
         version: 5.0.0-alpha.0(4acc8f0cbf47ad99bf6ddd5895c4a28e)
       '@trpc/client':
         specifier: 'catalog:'
-        version: 11.36.15(@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
+        version: 11.37.1(@trpc/server@11.37.1(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)
       '@trpc/server':
         specifier: 'catalog:'
-        version: 11.36.15(@types/ws@8.18.2)(typescript@6.0.3)
+        version: 11.37.1(@types/ws@8.18.2)(typescript@6.0.3)
       crossws:
         specifier: 'catalog:'
         version: 0.4.17(srvx@1.0.10)
@@ -5665,14 +5665,14 @@ packages:
       '@tiptap/pm': 3.35.2
       vue: ^3.0.0
 
-  '@trpc/client@11.36.15':
-    resolution: {integrity: sha512-2vtexava9PsC7GM/G7QXjDeSFnOxTD+tzJ6oSPw96TKyoyatO6mkvRsvNkVWCvQwuTZt03CZUY1eDaokTga33A==}
+  '@trpc/client@11.37.1':
+    resolution: {integrity: sha512-MyyC+9agQtrqXXEMKf4mOwsamzWCFZ3drKYbscJi6isNY/swFxlerHO4kkIHPBmT0woj8FbSxxdAO2IdqOngdg==}
     peerDependencies:
-      '@trpc/server': 11.36.15
+      '@trpc/server': 11.37.1
       typescript: '>=5.7.2'
 
-  '@trpc/server@11.36.15':
-    resolution: {integrity: sha512-DVkajQXJurSAmRZvMHje2FdHR31y90S9agENaDf3LTJDvQR5l9c2wVn/66mL/VTUnmWzw8yVVi93cyPr87q9rA==}
+  '@trpc/server@11.37.1':
+    resolution: {integrity: sha512-NbGpwdEl3DXhtZU51Eeliot6DgpGesuB5ZS62Hb0Jh99pUeFCL7hph1CBEtfl0gTjlCAIyX3Gz7zg+31/0oPwA==}
     peerDependencies:
       '@types/aws-lambda': '*'
       '@types/express': '*'
@@ -15191,12 +15191,12 @@ snapshots:
       '@tiptap/extension-bubble-menu': 3.35.2(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
       '@tiptap/extension-floating-menu': 3.35.2(@floating-ui/dom@1.8.0)(@tiptap/core@3.35.2(@tiptap/pm@3.35.2))(@tiptap/pm@3.35.2)
 
-  '@trpc/client@11.36.15(@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)':
+  '@trpc/client@11.37.1(@trpc/server@11.37.1(@types/ws@8.18.2)(typescript@6.0.3))(typescript@6.0.3)':
     dependencies:
-      '@trpc/server': 11.36.15(@types/ws@8.18.2)(typescript@6.0.3)
+      '@trpc/server': 11.37.1(@types/ws@8.18.2)(typescript@6.0.3)
       typescript: 6.0.3
 
-  '@trpc/server@11.36.15(@types/ws@8.18.2)(typescript@6.0.3)':
+  '@trpc/server@11.37.1(@types/ws@8.18.2)(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
     optionalDependencies:
