@@ -42,7 +42,7 @@ export const readDuplicateCodeFindings = (
       { windowsHide: true },
     ),
   ).match(
-    (report) => report,
+    (result) => result,
     (error) => {
       throw new InvalidOperationError(Operation.Read, "jscpd", error.message);
     },

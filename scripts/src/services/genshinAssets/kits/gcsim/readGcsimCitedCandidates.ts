@@ -50,8 +50,8 @@ export const readGcsimCitedCandidates = (
     if (!("file" in entry) || entry.value === undefined) continue;
     const file = `${GCSIM_CHARACTERS_PATH}/${gcsim.folder}/${entry.file}`;
     const { lines, source } = getOrCreate(sourceMap, file, () => {
-      const source = readFileSync(join(gcsimDirectory, file), "utf8");
-      return { lines: source.split("\n"), source };
+      const fileContents = readFileSync(join(gcsimDirectory, file), "utf8");
+      return { lines: fileContents.split("\n"), source: fileContents };
     });
     // An area is cited by the constructor on its line, whole, with the table cells it reads cited by their rows
     if (typeof entry.value === "object" && entry.value !== null && !Array.isArray(entry.value)) {

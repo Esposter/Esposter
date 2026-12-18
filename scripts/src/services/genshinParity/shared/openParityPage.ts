@@ -167,7 +167,7 @@ export const openParityPage = async ({
       // Page also counts the frames it draws, which a capture pads to
       await page.addInitScript(trackRequestedFrames, Boolean(isFrameClockHeld));
       // Run the engine's self-contained generator in the page before any scene reads Math.random
-      await page.addInitScript({ content: `Math.random = (${createSeededRandom.toString()})(${PARITY_RANDOM_SEED});` });
+      await page.addInitScript({ content: `Math.random = (${String(createSeededRandom)})(${PARITY_RANDOM_SEED});` });
       // A held frame clock stands still through the load: the frames a page draws before it is ready move nothing their
       // Animations read, since the time each reads is `performance.now`, and the number of those frames depends on how
       // Long the page's workers take. The caller moves it on with each frame it steps (`parityStepFrameClock`), and the

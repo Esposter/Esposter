@@ -110,9 +110,8 @@ export const rankReferenceGains = async (
         const lastColumn = Math.min(width - 1, column + 1);
         const lastRow = Math.min(height - 1, row + 1);
         for (let neighbourRow = Math.max(0, row - 1); neighbourRow <= lastRow; neighbourRow++)
-          for (let neighbourColumn = firstColumn; neighbourColumn <= lastColumn; neighbourColumn++) {
+          for (let neighbourColumn = firstColumn; neighbourColumn <= lastColumn; neighbourColumn++)
             if (part[(neighbourRow * width + neighbourColumn) * 4] !== part[pixel * 4]) return true;
-          }
         return false;
       };
       const silhouettes = Uint8Array.from({ length: width * height }, (_value, pixel) =>

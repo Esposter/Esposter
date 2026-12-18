@@ -57,8 +57,13 @@ describe("vite", () => {
     const log = { code: "INEFFECTIVE_CHUNK_OPTIMIZATION", message: "The chunk graph starts with a cycle" };
 
     nitroOnLog("warn", log, handler);
+
     expect(handler).toHaveBeenCalledExactlyOnceWith("warn", log);
-    expect(() => readOnLog()("warn", log, handler)).toThrowError(/INEFFECTIVE_CHUNK_OPTIMIZATION/u);
+    expect(() => {
+      readOnLog()("warn", log, handler);
+    }).toThrowErrorMatchingInlineSnapshot(
+      `[Error: A build warning outside TOLERATED_BUILD_WARNINGS fails the build: [INEFFECTIVE_CHUNK_OPTIMIZATION] The chunk graph starts with a cycle]`,
+    );
   });
 
   test.each([
