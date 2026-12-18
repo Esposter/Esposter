@@ -171,6 +171,17 @@ describe(getDuplicateCodeFindings, () => {
     ]);
   });
 
+  test("reports the shorter complete span when a clone ends partway through a line on one side", () => {
+    expect.hasAssertions();
+
+    const clone = createClone(1, 5);
+    clone.duplicationB.end.column = 5;
+
+    expect(
+      getDuplicateCodeFindings([clone], () => ["read();", "parse();", "validate();", "save();", "flush();"].join("\n")),
+    ).toStrictEqual([{ lines: 4, paths: ["a:1", "b:1"] }]);
+  });
+
   test("reads each file's plugin root once however many clones it is in", () => {
     expect.hasAssertions();
 

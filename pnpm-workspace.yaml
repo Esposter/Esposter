@@ -137,7 +137,7 @@ catalog:
   h3: ^2.1.1
   happy-dom: ^21.0.4
   imagetracerjs: ^1.2.6
-  jscpd: 5.4.3
+  jscpd: ^5.4.4
   jsonc-parser: ^3.3.1
   knip: ^6.56.2
   link-preview-js: ^6.0.1

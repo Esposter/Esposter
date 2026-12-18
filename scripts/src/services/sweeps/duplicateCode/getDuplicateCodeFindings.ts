@@ -74,7 +74,7 @@ export const getDuplicateCodeFindings = (
 
     const [fragmentA, fragmentB] = fragments;
     findings.push({
-      lines: fragmentA.endLine - fragmentA.startLine + 1,
+      lines: Math.min(fragmentA.endLine - fragmentA.startLine, fragmentB.endLine - fragmentB.startLine) + 1,
       paths: [getPath(fragmentA.sourceId, fragmentA.startLine), getPath(fragmentB.sourceId, fragmentB.startLine)],
     });
   }

@@ -79,5 +79,8 @@ export const readDuplicateCodeFindings = (
     duplicationA: toDuplicateCodeFragment(firstFile),
     duplicationB: toDuplicateCodeFragment(secondFile),
   }));
-  return getDuplicateCodeFindings(clones, (sourceId) => readFileSync(sourceId, "utf8"), getPluginRoot);
+  // The launcher counts partial lines at each edge. Apply the same minimum to the full lines the finder reports.
+  return getDuplicateCodeFindings(clones, (sourceId) => readFileSync(sourceId, "utf8"), getPluginRoot).filter(
+    ({ lines }) => lines >= MIN_DUPLICATE_LINES,
+  );
 };

@@ -9,11 +9,6 @@
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "allowedVersions": "<5.4.4",
-      "description": "The jscpd patch changes the minimum-line boundary and the duplicate-code gate reports new fragments shorter than five complete lines. Review how the gate counts its fragment boundaries before taking the patch.",
-      "matchPackageNames": ["jscpd"]
-    },
-    {
       "allowedVersions": "<1.5.1",
       "description": "Hold Rolldown while the Nuxt SSR chunk cycle is isolated. The patch emits INEFFECTIVE_CHUNK_OPTIMIZATION on Esposter's SSR graph, which the app treats as a build error.",
       "matchPackageNames": ["rolldown"]
