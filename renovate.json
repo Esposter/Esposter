@@ -9,11 +9,6 @@
   "osvVulnerabilityAlerts": true,
   "packageRules": [
     {
-      "allowedVersions": "<1.5.1",
-      "description": "Hold Rolldown while the Nuxt SSR chunk cycle is isolated. The patch emits INEFFECTIVE_CHUNK_OPTIMIZATION on Esposter's SSR graph, which the app treats as a build error.",
-      "matchPackageNames": ["rolldown"]
-    },
-    {
       "automerge": true,
       "description": "A minor or patch update merges on green as a pull request into `ai/queue`, with no person in the loop; a major opens a pull request that waits for one. The rules below that hold, group or disable a package take it out of this default.",
       "matchUpdateTypes": ["minor", "patch"]

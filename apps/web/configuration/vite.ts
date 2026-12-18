@@ -58,7 +58,16 @@ export const vite: NonNullable<NuxtConfig["vite"]> = {
     // Throws "Unexpected token ':'" and every page answers 500. mjml is pre-bundled into ESM for the Nitro environment,
     // And kept off the externals so that bundle is the one loaded
     nitro: {
-      build: { rolldownOptions: { onLog: failOnUntoleratedWarning } },
+      build: {
+        rolldownOptions: {
+          onLog: (level, log, handler) => {
+            // @TODO: https://github.com/rolldown/rolldown/issues/11040 — remove this exception once the generated
+            // SSR entry's Vue Router re-export no longer blocks Nitro's redundant chunk-load optimization
+            if (level === "warn" && log.code === "INEFFECTIVE_CHUNK_OPTIMIZATION") handler(level, log);
+            else failOnUntoleratedWarning(level, log, handler);
+          },
+        },
+      },
       optimizeDeps: { include: ["mjml"] },
       resolve: { noExternal: ["mjml"] },
     },

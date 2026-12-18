@@ -170,7 +170,7 @@ catalog:
   publint: ^0.3.25
   re2js: ^2.11.0
   read-excel-file: ^9.3.29
-  rolldown: 1.5.0
+  rolldown: ^1.5.1
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
   sharp: ^0.35.6
@@ -246,8 +246,6 @@ overrides:
   # Without it vite-plus's `vite` alias resolves its own core, `@voidzero-dev/vite-plus-core`, beside the catalog's vite.
   # Drop once vite-plus stops aliasing `vite` onto that core
   vite: "catalog:"
-  # Keep Vite on the tested SSR build version until the Rolldown roadmap item is resolved.
-  vite>rolldown: "catalog:"
   # vite-plus pins these exactly; without these the lockfile holds its copies beside the catalog's. Drop each once
   # vite-plus stops pinning it exactly
   vite-plus>@oxlint/plugins: "catalog:"

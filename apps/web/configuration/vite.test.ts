@@ -48,6 +48,19 @@ describe("vite", () => {
     );
   });
 
+  test("reports the chunk optimization warning in Nitro and rejects it in the client build", () => {
+    expect.hasAssertions();
+
+    const nitroOnLog = vite.environments?.nitro?.build?.rolldownOptions?.onLog;
+    assert.exists(nitroOnLog);
+    const handler = vi.fn<Parameters<typeof nitroOnLog>[2]>();
+    const log = { code: "INEFFECTIVE_CHUNK_OPTIMIZATION", message: "The chunk graph starts with a cycle" };
+
+    nitroOnLog("warn", log, handler);
+    expect(handler).toHaveBeenCalledExactlyOnceWith("warn", log);
+    expect(() => readOnLog()("warn", log, handler)).toThrowError(/INEFFECTIVE_CHUNK_OPTIMIZATION/u);
+  });
+
   test.each([
     ["a call background's svg", "assets/message/room/call/backgrounds/aurora.svg", false],
     ["an app's svg", "assets/icons/anime.svg", undefined],
