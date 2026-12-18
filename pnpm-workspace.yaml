@@ -86,8 +86,8 @@ catalog:
   "@tiptap/static-renderer": ^3.35.2
   "@tiptap/suggestion": ^3.35.2
   "@tiptap/vue-3": ^3.35.2
-  "@trpc/client": ^11.36.15
-  "@trpc/server": ^11.36.15
+  "@trpc/client": ^11.37.1
+  "@trpc/server": ^11.37.1
   "@tsdown/css": ^0.23.10
   "@tsrs/win32-x64": ^7.1.0-rc.5
   "@types/esquery": ^1.5.4
@@ -111,10 +111,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.916.0
-  "@vizejs/nuxt": ^0.916.0
-  "@vizejs/unplugin": ^0.916.0
-  "@vizejs/vite-plugin": ^0.916.0
+  "@vizejs/native": ^0.918.0
+  "@vizejs/nuxt": ^0.918.0
+  "@vizejs/unplugin": ^0.918.0
+  "@vizejs/vite-plugin": ^0.918.0
   "@vue/compiler-core": ^3.6.0-rc.19
   "@vue/server-renderer": ^3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
@@ -137,7 +137,7 @@ catalog:
   h3: ^2.1.1
   happy-dom: ^21.0.4
   imagetracerjs: ^1.2.6
-  jscpd: ^5.4.3
+  jscpd: 5.4.3
   jsonc-parser: ^3.3.1
   knip: ^6.56.2
   link-preview-js: ^6.0.1
@@ -145,7 +145,7 @@ catalog:
   lowlight: ^3.3.0
   marked: ^18.4.2
   mime-db: ^1.54.0
-  miniflare: 5.20261210.1
+  miniflare: 5.20261216.0
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
@@ -166,7 +166,7 @@ catalog:
   pdfjs-dist: ^6.5.438
   phaser: ^4.3.0
   pinia: ^4.1.1
-  playwright: ^1.66.0
+  playwright: ^1.66.1
   publint: ^0.3.25
   re2js: ^2.11.0
   read-excel-file: ^9.3.29
@@ -189,12 +189,12 @@ catalog:
   vite-plus: ^1.11.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.916.0
+  vize: ^0.918.0
   vue: ^3.6.0-rc.19
-  vue-router: ^5.7.2
+  vue-router: ^5.7.5
   web-push: ^4.0.0
-  wrangler: ^4.175.0
-  write-excel-file: ^4.1.17
+  wrangler: ^4.176.0
+  write-excel-file: ^4.1.18
   yaml: ^2.9.1
   zod: ^4.6.7
 
@@ -236,10 +236,10 @@ overrides:
   # Without it the lockfile resolves minimatch 10.2.6 through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
   # `mjml-cli` and four more, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
   # below 11.0.1
-  "minimatch@<11.0.1": ^11.0.13
+  "minimatch@<11.0.1": ^11.0.18
   # js-beautify, mjml-cli and three npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
-  "glob@<15": ^15.0.5
+  "glob@<15": ^15.0.8
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds 0.153, 0.155,
   # 0.157 and 0.161 copies beside the catalog's 0.162. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
   oxc-parser: "catalog:"
