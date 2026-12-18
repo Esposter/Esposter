@@ -19,6 +19,7 @@ describe("bundleSizes", () => {
       expect.hasAssertions();
 
       const record = readFileSync(resolve(REPOSITORY_ROOT, BUNDLE_SIZES_FILENAME), "utf8");
+
       expect(
         renderBundleSizes(bundleSizes),
         `${BUNDLE_SIZES_FILENAME} is not the built files' sizes: pnpm bundle-sizes:gen writes it from a fresh build`,
