@@ -679,9 +679,9 @@ overrides:
   vite-plus>@vitest/spy: ^5.1.2
   vite-plus>@vitest/utils: ^5.1.2
   vite-plus>vitest: ^5.1.2
-  '@vue/compiler-sfc': ^3.6.0-rc.19
-  '@vue/compiler-dom': ^3.6.0-rc.19
-  '@vue/shared': ^3.6.0-rc.19
+  '@vue/compiler-sfc': ^3.6.0-rc.20
+  '@vue/compiler-dom': ^3.6.0-rc.20
+  '@vue/shared': ^3.6.0-rc.20
   vue-threejs-headless>@vue/test-utils: https://pkg.pr.new/@vue/test-utils@bdda8a2
   genshin-world>@vue/test-utils: https://pkg.pr.new/@vue/test-utils@bdda8a2
   vitest-browser-vue>@vue/test-utils: https://pkg.pr.new/@vue/test-utils@bdda8a2
@@ -6396,7 +6396,7 @@ packages:
   '@vue/test-utils@2.6.0':
     resolution: {integrity: sha512-kTB6s2p34cA/xXSpt17G0enU9A3F3pdm+o5GZgE3WGXXXpXJ5SVBsRhgCJNCc+ekGAzY0T7Hjyo5yEfwencBlg==}
     peerDependencies:
-      '@vue/compiler-dom': ^3.6.0-rc.19
+      '@vue/compiler-dom': ^3.6.0-rc.20
       '@vue/server-renderer': 3.x
       vue: 3.x
     peerDependenciesMeta:
@@ -6407,7 +6407,7 @@ packages:
     resolution: {integrity: sha512-rwhfrR2zJjEqVYt+/U7JmjwKXWH74t++fyNtIRY+reNgJCfKbB0arr6QxMMx8KjVuOvH/CYpEWDrJW6tIqdN9w==, tarball: https://pkg.pr.new/@vue/test-utils@bdda8a2}
     version: 2.6.0
     peerDependencies:
-      '@vue/compiler-dom': ^3.6.0-rc.19
+      '@vue/compiler-dom': ^3.6.0-rc.20
       '@vue/server-renderer': 3.x
       vue: 3.x
     peerDependenciesMeta:
@@ -11091,7 +11091,7 @@ packages:
     resolution: {integrity: sha512-bOdyiLOAwf+f5Kzr65M3Ab72mNpLc1mSrS0G+Bq0isu0wxK8D4aYVQLW/jac1s5NRn0+nEYwqEH66PTEWxpu2g==}
     peerDependencies:
       '@pinia/colada': ^2.0.2
-      '@vue/compiler-sfc': ^3.6.0-rc.19
+      '@vue/compiler-sfc': ^3.6.0-rc.20
       pinia: ^3.0.4 || ^4.0.2
       vite: ^8.4.4
       vue: ^3.5.34 || ^3.6.0-0 || ^4.0.0-0
