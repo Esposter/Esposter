@@ -7,6 +7,7 @@ import type { PinnedTool } from "#src/models/shared/PinnedTool";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { SampleLibrary } from "#src/models/genshinAssets/shared/SampleLibrary";
+import { BLOCKS_DIRECTORY_NAME } from "#src/services/genshinAssets/blocks/constants";
 import { checkIsGameRunning } from "#src/services/genshinParity/shared/checkIsGameRunning";
 import {
   GAME_EXECUTABLE_NAME,
@@ -37,13 +38,13 @@ export const EXTRACTED_DIRECTORY: string = join(PARITY_DIRECTORY, "extracted");
 export const ASSET_MAP_NAME = "gi_map";
 // The asset map AnimeStudio writes, about a gigabyte of JSON, and the name, type and block of each entry pulled out of
 // It as tab separated lines, which a component's search reads in seconds
-export const ASSET_MAP_PATH: string = join(EXTRACTED_DIRECTORY, "maps", `${ASSET_MAP_NAME}.json`);
+export const ASSET_MAP_PATH: string = join(EXTRACTED_DIRECTORY, "maps", "assets.json");
 export const ASSET_INDEX_PATH: string = join(EXTRACTED_DIRECTORY, "maps", "index.tsv");
 // Where each shard of the map's blocks is run from while it is mapped: its symlinked blocks and its own asset map
 export const ASSET_MAP_SHARDS_DIRECTORY: string = join(dirname(ASSET_MAP_PATH), "shards");
 // The blocks as the game loads them, each a symlink to its hotfixed copy or its StreamingAssets one, written by the map
 // (`linkInstalledBlocks`) and the folder the map, the CAB map and every export open a block through
-export const INSTALLED_BLOCKS_DIRECTORY: string = join(dirname(ASSET_MAP_PATH), "blocks");
+export const INSTALLED_BLOCKS_DIRECTORY: string = join(dirname(ASSET_MAP_PATH), BLOCKS_DIRECTORY_NAME);
 // The environment variable that names AnimeStudio's command line in place of the one the build or the Windows unpack
 // Leaves
 export const ANIMESTUDIO_CLI_ENVIRONMENT_VARIABLE = "GENSHIN_ANIMESTUDIO_CLI";

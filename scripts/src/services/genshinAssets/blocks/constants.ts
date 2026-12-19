@@ -14,3 +14,4 @@ export const EXTRACT_PRODUCER_PATHS: string[] = [
 export const GROUP_BY_TYPE: string[] = ["--group_assets", AnimeStudioGroupType.ByType];
 
 export const SOURCE_PREFIX = '"Source": "';
+export const BLOCKS_DIRECTORY_NAME = "blocks";

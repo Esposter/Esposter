@@ -39,16 +39,14 @@ describe(writeMergedAssetMap, () => {
     const [first, second] = [join(directory, "a.json"), join(directory, "b.json")];
     writeFileSync(first, createShardText(join(directory, "c"), "a"));
     writeFileSync(second, createShardText(join(directory, "d"), "b"));
-    const blocksRoot = join(directory, "blocks");
     const output = join(directory, "e.json");
-    const source = `      "Source": ${JSON.stringify(join(blocksRoot, "00", "1.blk"))},`;
+    const source = '      "Source": "blocks/00/1.blk",';
 
     await writeMergedAssetMap(
       [
         { path: first, root: join(directory, "c") },
         { path: second, root: join(directory, "d") },
       ],
-      blocksRoot,
       output,
     );
 

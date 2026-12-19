@@ -55,7 +55,6 @@ export const buildAssetMap = async (shardCount?: number): Promise<void> => {
         path: join(getShardDirectory(index), `${getShardMapName(index)}.json`),
         root: join(getShardDirectory(index), "blocks"),
       })),
-      INSTALLED_BLOCKS_DIRECTORY,
       ASSET_MAP_PATH,
     );
     await rm(ASSET_MAP_SHARDS_DIRECTORY, { force: true, recursive: true });

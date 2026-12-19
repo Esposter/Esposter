@@ -1,13 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
-import { adoptCabMap } from "#src/services/genshinAssets/shared/adoptCabMap";
 import { buildAssetMap } from "#src/services/genshinAssets/shared/buildAssetMap";
-import {
-  ANIMESTUDIO_CAB_MAP_PATH,
-  ANIMESTUDIO_TOOL,
-  ASSET_MAP_PATH,
-  CAB_MAP_PATH,
-} from "#src/services/genshinAssets/shared/constants";
+import { ASSET_MAP_PATH, CAB_MAP_PATH } from "#src/services/genshinAssets/shared/constants";
 import { placeCabMap } from "#src/services/genshinAssets/shared/placeCabMap";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { writeAssetIndex } from "#src/services/genshinAssets/shared/writeAssetIndex";
@@ -44,8 +38,6 @@ export const mapCommand: SubCommandsDef[string] = defineCommand({
     if (shards !== undefined && (!Number.isInteger(shards) || shards < 1))
       throw new InvalidOperationError(Operation.Read, "shards", `${shards} is not a whole number of runs`);
     const gameVersion = await readGameVersion();
-    if (await adoptCabMap(ANIMESTUDIO_CAB_MAP_PATH, CAB_MAP_PATH, gameVersion, ANIMESTUDIO_TOOL))
-      console.log(`adopted ${ANIMESTUDIO_CAB_MAP_PATH} into ${CAB_MAP_PATH}`);
     if (
       existsSync(CAB_MAP_PATH) &&
       existsSync(ASSET_MAP_PATH) &&

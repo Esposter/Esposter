@@ -2,15 +2,17 @@ import type { Provenance } from "#src/models/provenance/Provenance";
 
 import { mapCommand } from "#src/services/genshinAssets/commands/mapCommand";
 import { buildAssetMap } from "#src/services/genshinAssets/shared/buildAssetMap";
+import { ASSET_MAP_PATH } from "#src/services/genshinAssets/shared/constants";
 import { placeCabMap } from "#src/services/genshinAssets/shared/placeCabMap";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";
 import { defineCommand, runCommand } from "citty";
-import { describe, expect, test, vi } from "vitest";
+import { existsSync } from "node:fs";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock(import("node:fs"), async (importOriginal) => ({ ...(await importOriginal()), existsSync: () => true }));
-vi.mock(import("#src/services/genshinAssets/shared/adoptCabMap"), () => ({
-  adoptCabMap: vi.fn<() => Promise<boolean>>(() => Promise.resolve(false)),
+vi.mock(import("node:fs"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  existsSync: vi.fn<typeof existsSync>(() => true),
 }));
 vi.mock(import("#src/services/genshinAssets/shared/buildAssetMap"), () => ({
   buildAssetMap: vi.fn<(shardCount?: number) => Promise<void>>(() => Promise.resolve()),
@@ -29,21 +31,38 @@ vi.mock(import("#src/services/provenance/readFileProvenance"), () => ({
 }));
 
 describe("mapCommand", () => {
+  const INSTALL_VERSION = "a";
+  const stamp: Provenance = {
+    command: "map",
+    gameVersion: INSTALL_VERSION,
+    operatingSystem: { platform: "", release: "", version: "" },
+    producer: { commit: "", isDirty: false, producerPaths: [] },
+    sources: [],
+    tools: [],
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(existsSync).mockReturnValue(true);
+    vi.mocked(readGameVersion).mockResolvedValue(INSTALL_VERSION);
+    vi.mocked(readFileProvenance).mockResolvedValue(stamp);
+  });
+
   test("the map is remade for another game version", async () => {
     expect.hasAssertions();
 
-    const INSTALL_VERSION = "a";
-    const STAMPED_VERSION = "b";
-    vi.mocked(readGameVersion).mockResolvedValue(INSTALL_VERSION);
-    vi.mocked(readFileProvenance).mockResolvedValue({
-      command: "",
-      gameVersion: STAMPED_VERSION,
-      operatingSystem: { platform: "", release: "", version: "" },
-      producer: { commit: "", isDirty: false, producerPaths: [] },
-      sources: [],
-      tools: [],
-    });
+    vi.mocked(readFileProvenance).mockResolvedValue({ ...stamp, gameVersion: "b" });
 
+    await runCommand(defineCommand({ subCommands: { map: mapCommand } }), { rawArgs: ["map"] });
+
+    expect(buildAssetMap).toHaveBeenCalledExactlyOnceWith(undefined);
+    expect(placeCabMap).not.toHaveBeenCalled();
+  });
+
+  test("rebuilds when the current asset map is missing", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(existsSync).mockImplementation((path) => path !== ASSET_MAP_PATH);
     await runCommand(defineCommand({ subCommands: { map: mapCommand } }), { rawArgs: ["map"] });
 
     expect(buildAssetMap).toHaveBeenCalledExactlyOnceWith(undefined);

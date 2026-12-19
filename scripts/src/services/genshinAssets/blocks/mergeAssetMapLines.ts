@@ -13,11 +13,7 @@ import { toEscaped } from "#src/services/genshinAssets/blocks/toEscaped";
 const ENTRIES_OPENING = '"AssetEntries": [';
 const ENTRIES_CLOSING = "]";
 
-export const mergeAssetMapLines = async function* (
-  shards: AssetMapLines[],
-  relativeBlocksPath: string,
-): AsyncGenerator<string> {
-  const to = toEscaped(relativeBlocksPath);
+export const mergeAssetMapLines = async function* (shards: AssetMapLines[]): AsyncGenerator<string> {
   const trailer: string[] = [];
   // The last entry read, held until the entry after it shows whether it takes a comma
   let previous: string[] | undefined;
@@ -41,7 +37,7 @@ export const mergeAssetMapLines = async function* (
     } else if (isInTrailer) {
       if (index === 0) trailer.push(line);
     } else if (entry) {
-      entry.push(trimmed.startsWith(SOURCE_PREFIX) ? rebaseSource(line, from, to, root) : line);
+      entry.push(trimmed.startsWith(SOURCE_PREFIX) ? rebaseSource(line, from, root) : line);
       if (trimmed.startsWith("}")) {
         if (previous) yield* closeEntry(previous, true);
         previous = entry;

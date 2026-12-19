@@ -19,12 +19,9 @@ const createShard = (entries: string[][]): string[] => [
   "  ]",
   "}",
 ];
-const merge = async (shards: { lines: string[]; root: string }[], blocksRoot: string): Promise<string[]> => {
+const merge = async (shards: { lines: string[]; root: string }[]): Promise<string[]> => {
   const merged: string[] = [];
-  for await (const line of mergeAssetMapLines(
-    shards.map(({ lines, root }) => ({ lines: Readable.from(lines), root })),
-    blocksRoot,
-  ))
+  for await (const line of mergeAssetMapLines(shards.map(({ lines, root }) => ({ lines: Readable.from(lines), root }))))
     merged.push(line);
   return merged;
 };
@@ -33,19 +30,16 @@ describe(mergeAssetMapLines, () => {
   test("joins the shards' entries under the first header, each source rebased to the installed blocks", async () => {
     expect.hasAssertions();
 
-    const merged = await merge(
-      [
-        {
-          lines: createShard([
-            createEntry("a", "/shards/0/blocks/00/1.blk", "    },"),
-            createEntry("b", "/shards/0/blocks/00/1.blk", "    }"),
-          ]),
-          root: "/shards/0/blocks",
-        },
-        { lines: createShard([createEntry("c", "/shards/1/blocks/01/2.blk", "    }")]), root: "/shards/1/blocks" },
-      ],
-      "blocks",
-    );
+    const merged = await merge([
+      {
+        lines: createShard([
+          createEntry("a", "/shards/0/blocks/00/1.blk", "    },"),
+          createEntry("b", "/shards/0/blocks/00/1.blk", "    }"),
+        ]),
+        root: "/shards/0/blocks",
+      },
+      { lines: createShard([createEntry("c", "/shards/1/blocks/01/2.blk", "    }")]), root: "/shards/1/blocks" },
+    ]);
 
     expect(merged).toStrictEqual([
       "{",
@@ -62,15 +56,12 @@ describe(mergeAssetMapLines, () => {
   test("rebases a Windows source, its backslashes escaped as AnimeStudio writes them", async () => {
     expect.hasAssertions();
 
-    const merged = await merge(
-      [
-        {
-          lines: createShard([createEntry("a", String.raw`C:\\shards\\0\\blocks\\00\\1.blk`, "    }")]),
-          root: String.raw`C:\shards\0\blocks`,
-        },
-      ],
-      "blocks",
-    );
+    const merged = await merge([
+      {
+        lines: createShard([createEntry("a", String.raw`C:\\shards\\0\\blocks\\00\\1.blk`, "    }")]),
+        root: String.raw`C:\shards\0\blocks`,
+      },
+    ]);
 
     expect(merged).toStrictEqual([
       "{",
@@ -86,10 +77,9 @@ describe(mergeAssetMapLines, () => {
     expect.hasAssertions();
 
     await expect(
-      merge(
-        [{ lines: createShard([createEntry("a", "/shards/0/blocks2/00/1.blk", "    }")]), root: "/shards/0/blocks" }],
-        "blocks",
-      ),
+      merge([
+        { lines: createShard([createEntry("a", "/shards/0/blocks2/00/1.blk", "    }")]), root: "/shards/0/blocks" },
+      ]),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: /shards/0/blocks, holds a source outside it: "Source": "/shards/0/blocks2/00/1.blk",]`,
     );

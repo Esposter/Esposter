@@ -22,6 +22,12 @@ Every path an export or a record holds SHALL resolve relative to the data root o
 - **WHEN** the asset index is rebuilt from that map
 - **THEN** each index row still names the same block relative to the blocks directory
 
+#### Scenario: An unsupported source leaves the current index intact
+
+- **GIVEN** an existing index and an asset map containing an absolute source path
+- **WHEN** the index is rebuilt from the map
+- **THEN** the rebuild fails and leaves the existing index intact
+
 #### Scenario: Every machine folder derives from its root
 
 - **GIVEN** the cache, parity, tools and fleet folders
