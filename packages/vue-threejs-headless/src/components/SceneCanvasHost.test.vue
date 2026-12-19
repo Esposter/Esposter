@@ -15,7 +15,8 @@ defineProps<Props>();
 </script>
 
 <template>
-  <SceneCanvas :create-renderer :render-mode @ready="record()">
+  <!-- The listener prop passes the handler directly. Vize's static listener emits a getter that Vue calls as a handler. -->
+  <SceneCanvas :create-renderer :render-mode :="{ onReady: record }">
     <ScenePerspectiveCamera />
   </SceneCanvas>
 </template>

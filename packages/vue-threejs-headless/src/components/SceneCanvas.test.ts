@@ -16,8 +16,10 @@ describe("sceneCanvas", () => {
   test("its pieces mount once the renderer is ready, and ready is emitted", async () => {
     expect.hasAssertions();
 
-    const renderer = createFakeRenderer();
-    const record = vi.fn<() => void>();
+    const initialization = Promise.withResolvers<void>();
+    const ready = Promise.withResolvers<void>();
+    const renderer = createFakeRenderer(initialization.promise);
+    const record = vi.fn<() => void>(ready.resolve);
     const wrapper = mount(SceneCanvasHost, {
       experimentalVapor: true,
       props: {
@@ -27,6 +29,11 @@ describe("sceneCanvas", () => {
       },
     });
     await flushPromises();
+
+    expect(record).not.toHaveBeenCalled();
+
+    initialization.resolve();
+    await ready.promise;
 
     expect(record).toHaveBeenCalledExactlyOnceWith();
     expect(renderer.render).toHaveBeenCalledTimes(1);
