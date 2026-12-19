@@ -150,7 +150,7 @@ catalog:
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
   module-replacements: ^3.5.0
-  msw: ^3.0.11
+  msw: ^3.0.12
   neverthrow: ^8.2.0
   nitro: ^3.0.261211-rc
   node-html-parser: ^9.0.22
