@@ -135,3 +135,4 @@ Chronological, one line per feature.
 
 - **Hosted assets** — game binaries are served from one shared bucket rather than the app bundle, so a product adds a declaration rather than infrastructure. → [Hosted assets](hosted-assets/design.md)
 - **Remote task cache** — CI shares `vp`'s task cache through a remote cache server on a custom domain rather than the Actions cache, uploaded only by pushes to the default branch, so the hand-written restore, replay detection and save are gone. → [CI caches](ci-caches/design.md)
+- **Renderless templates** — Vize validates template roots by default, with named exemptions for empty inline templates. → [Lint directives](lint-directives/design.md#exemption-shapes)

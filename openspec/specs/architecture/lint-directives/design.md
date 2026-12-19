@@ -41,13 +41,14 @@ Template directives take the same form. Vize's tree carries no comment a linter 
 
 ## Exemption shapes
 
-A directive per line is the wrong tool when the excused code is the whole reason a file exists. Three shapes take a rule off in `oxlint.config.ts` instead, each with a one-line comment that names what the file is, and no directive inside the file.
+A whole-file exemption takes a rule off in a configuration entry with a one-line comment describing the files. The first three shapes live in `oxlint.config.ts`. Renderless templates are the fourth shape and live in `vite/vueOptions.ts`, where Vize reads template rules.
 
 - **The one definition.** A file that is the single place a rule protects, such as the route-path table that spells each route once or the constant that spells the site name. The override names those files with the rule off.
 - **The fixture class.** A test suite whose subject is the text a rule reads, so its fixtures must spell the violation the rule reports. The override names the suites and the rules their fixtures spell.
 - **The vendored declaration.** A third-party declaration file kept verbatim so it diffs against its upstream, whose names are the upstream's own. The override names that one file and the rule its names would break.
+- **The renderless template.** A component runs its controller or creates scene objects in script and leaves its inline template empty. Vize's `vue/valid-template-root` stays enabled by default, and the override lists each exempt file by path. A workspace test compares the list with the tracked components that have empty inline templates. Whitespace and comments leave a template empty, and a `src` attribute identifies an external template.
 
-A shape is an override, not a directive, and a file that needs a single line excused stays a directive with its kind.
+A single excused line takes a directive with its kind.
 
 ## Decisions
 
@@ -65,16 +66,25 @@ A shape is an override, not a directive, and a file that needs a single line exc
 
 **Order is data, not a directive.** A declaration whose order a consumer depends on keeps that order in an explicit ordered list, and its object keys are alphabetised so the sorting rule applies to them. A directive is not the way to keep a declared order.
 
+**Renderless exemptions use individual paths.** A repository-wide exemption would hide invalid roots in rendered components. A directive in each empty template would repeat the same reason, and a folder glob would include rendered siblings or miss renderless pieces elsewhere.
+
 ## Key files
 
-| File                                                               | Role                                                                               |
-| :----------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
-| `scripts/src/oxlint/comments.ts`                                   | the `comments` plugin, whose `require-directive-kind` holds the kind prefix        |
-| `scripts/src/services/oxlint/**`                                   | the rule bodies the plugin loads, including the directive reason and kind checks   |
-| `scripts/src/workspace/templates/templateDirectiveReasons.test.ts` | the template half, which checks each template directive's reason and kind          |
-| `scripts/src/sweeps/directives/index.ts`                           | the census (`pnpm ai:sweep:directives`) that ranks repeated reasons                |
-| `oxlint.config.ts`                                                 | the kind rule's setting, off until the handoff closes, and the exemption overrides |
-| `.agents/skills/oxlint/SKILL.md`                                   | the directive conventions a session writes from, with the exemption shapes         |
-| `.agents/skills/oxlint/references/custom-js-plugins.md`            | the plugin decision tree, whose repeated-reason gate reads the census              |
-| `.agents/skills/oxlint/references/stale-directives.md`             | the stale-directive page, where an expiring `upstream` directive is found          |
-| `AGENTS.md`                                                        | the owners table row that points here                                              |
+| File                                                               | Role                                                                                     |
+| :----------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
+| `scripts/src/oxlint/comments.ts`                                   | the `comments` plugin, whose `require-directive-kind` holds the kind prefix              |
+| `scripts/src/services/oxlint/**`                                   | the rule bodies the plugin loads, including the directive reason and kind checks         |
+| `scripts/src/workspace/templates/templateDirectiveReasons.test.ts` | the template half, which checks each template directive's reason and kind                |
+| `scripts/src/workspace/templates/renderlessTemplateScope.test.ts`  | checks the enabled default and compares tracked empty templates with the exemption paths |
+| `scripts/src/sweeps/directives/index.ts`                           | the census (`pnpm ai:sweep:directives`) that ranks repeated reasons                      |
+| `oxlint.config.ts`                                                 | the enabled kind rule and Oxlint's exemption overrides                                   |
+| `vite/vueOptions.ts`                                               | Vize's root rule and its renderless exemption paths                                      |
+| `.agents/skills/oxlint/SKILL.md`                                   | the directive conventions a session writes from, with the exemption shapes               |
+| `.agents/skills/oxlint/references/custom-js-plugins.md`            | the plugin decision tree, whose repeated-reason gate reads the census                    |
+| `.agents/skills/oxlint/references/stale-directives.md`             | the stale-directive page, where an expiring `upstream` directive is found                |
+| `AGENTS.md`                                                        | the owners table row that points here                                                    |
+
+## Sources
+
+- [Vize's template root rule](https://github.com/ubugeeei-prod/vize/blob/main/docs/content/rules/reference/vue-valid-template-root.md) defines valid root content for single-file components.
+- [Vue's fragment guide](https://v3-migration.vuejs.org/new/fragments) documents support for multiple roots. Pages, layouts, and server components have a separate single-root rule in the Vize configuration.
