@@ -18,6 +18,7 @@ import { readRawRgb } from "#src/services/genshinParity/shared/readRawRgb";
 import { readWitnessFamilies } from "#src/services/genshinParity/shared/readWitnessFamilies";
 import { readWitnessGbuffer } from "#src/services/genshinParity/shared/readWitnessGbuffer";
 import { setPageWitnessView } from "#src/services/genshinParity/shared/setPageWitnessView";
+import { walkWindow } from "#src/services/genshinParity/shared/walkWindow";
 import { CLOUD_BRIGHTNESS_RATIO } from "#src/services/genshinParity/witness/constants";
 import { readLightCeilings } from "#src/services/genshinParity/witness/readLightCeilings";
 import { shootWitnessFamilies } from "#src/services/genshinParity/witness/shootWitnessFamilies";
@@ -104,34 +105,20 @@ export const rankReferenceGains = async (
       let frameError = 0;
       // A pixel on a silhouette, the sky's or a part's, where a part or a pose a pixel off reads what stands beside it:
       // Its error is the exports' placement and the camera's pose, whatever the light
-      const checkIsSilhouette = (pixel: number): boolean => {
-        const [column, row] = [pixel % width, Math.floor(pixel / width)];
-        const firstColumn = Math.max(0, column - 1);
-        const lastColumn = Math.min(width - 1, column + 1);
-        const lastRow = Math.min(height - 1, row + 1);
-        for (let neighbourRow = Math.max(0, row - 1); neighbourRow <= lastRow; neighbourRow++)
-          for (let neighbourColumn = firstColumn; neighbourColumn <= lastColumn; neighbourColumn++)
-            if (part[(neighbourRow * width + neighbourColumn) * 4] !== part[pixel * 4]) return true;
-        return false;
-      };
+      const checkIsSilhouette = (pixel: number): boolean =>
+        walkWindow(pixel, 1, size, (neighbour) => part[neighbour * 4] !== part[pixel * 4]);
       const silhouettes = Uint8Array.from({ length: width * height }, (_value, pixel) =>
         checkIsSilhouette(pixel) ? 1 : 0,
       );
       // The error either side of a silhouette carries anyway, the mean of the exports' error over the scored pixels
       // Off every silhouette within a few pixels: what a part placed exactly would still leave on its outline
       const readSideError = (pixel: number): number => {
-        const [column, row] = [pixel % width, Math.floor(pixel / width)];
         let [count, error] = [0, 0];
-        const firstColumn = Math.max(0, column - SIDE_RADIUS);
-        const lastColumn = Math.min(width - 1, column + SIDE_RADIUS);
-        const lastRow = Math.min(height - 1, row + SIDE_RADIUS);
-        for (let neighbourRow = Math.max(0, row - SIDE_RADIUS); neighbourRow <= lastRow; neighbourRow++)
-          for (let neighbourColumn = firstColumn; neighbourColumn <= lastColumn; neighbourColumn++) {
-            const neighbour = neighbourRow * width + neighbourColumn;
-            if (silhouettes[neighbour] || !checkIsScored(neighbour, width)) continue;
-            count++;
-            error += witnessErrors[neighbour] ?? 0;
-          }
+        walkWindow(pixel, SIDE_RADIUS, size, (neighbour) => {
+          if (silhouettes[neighbour] || !checkIsScored(neighbour, width)) return;
+          count++;
+          error += witnessErrors[neighbour] ?? 0;
+        });
         return count ? error / count : (witnessErrors[pixel] ?? 0);
       };
       for (let pixel = 0; pixel < width * height; pixel++) {
