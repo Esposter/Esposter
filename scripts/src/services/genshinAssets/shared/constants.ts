@@ -40,11 +40,12 @@ export const ASSET_MAP_NAME = "gi_map";
 // It as tab separated lines, which a component's search reads in seconds
 export const ASSET_MAP_PATH: string = join(EXTRACTED_DIRECTORY, "maps", "assets.json");
 export const ASSET_INDEX_PATH: string = join(EXTRACTED_DIRECTORY, "maps", "index.tsv");
+const MAP_SCRATCH_DIRECTORY = join(PARITY_DIRECTORY, "tmp", "asset-map");
 // Where each shard of the map's blocks is run from while it is mapped: its symlinked blocks and its own asset map
-export const ASSET_MAP_SHARDS_DIRECTORY: string = join(dirname(ASSET_MAP_PATH), "shards");
+export const ASSET_MAP_SHARDS_DIRECTORY: string = join(MAP_SCRATCH_DIRECTORY, "shards");
 // The blocks as the game loads them, each a symlink to its hotfixed copy or its StreamingAssets one, written by the map
 // (`linkInstalledBlocks`) and the folder the map, the CAB map and every export open a block through
-export const INSTALLED_BLOCKS_DIRECTORY: string = join(dirname(ASSET_MAP_PATH), BLOCKS_DIRECTORY_NAME);
+export const INSTALLED_BLOCKS_DIRECTORY: string = join(MAP_SCRATCH_DIRECTORY, BLOCKS_DIRECTORY_NAME);
 // The environment variable that names AnimeStudio's command line in place of the one the build or the Windows unpack
 // Leaves
 export const ANIMESTUDIO_CLI_ENVIRONMENT_VARIABLE = "GENSHIN_ANIMESTUDIO_CLI";

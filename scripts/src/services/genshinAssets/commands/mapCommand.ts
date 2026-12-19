@@ -1,7 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
 import { buildAssetMap } from "#src/services/genshinAssets/shared/buildAssetMap";
-import { ASSET_MAP_PATH, CAB_MAP_PATH } from "#src/services/genshinAssets/shared/constants";
+import { ASSET_MAP_PATH, CAB_MAP_PATH, INSTALLED_BLOCKS_DIRECTORY } from "#src/services/genshinAssets/shared/constants";
 import { placeCabMap } from "#src/services/genshinAssets/shared/placeCabMap";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { writeAssetIndex } from "#src/services/genshinAssets/shared/writeAssetIndex";
@@ -41,6 +41,7 @@ export const mapCommand: SubCommandsDef[string] = defineCommand({
     if (
       existsSync(CAB_MAP_PATH) &&
       existsSync(ASSET_MAP_PATH) &&
+      existsSync(INSTALLED_BLOCKS_DIRECTORY) &&
       checkIsVouchedBy(await readFileProvenance(CAB_MAP_PATH), gameVersion)
     ) {
       await placeCabMap();

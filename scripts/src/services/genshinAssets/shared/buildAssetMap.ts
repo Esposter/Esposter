@@ -14,7 +14,6 @@ import {
   ASSET_MAP_SHARDS_DIRECTORY,
   CAB_MAP_PATH,
   GENSHIN_ASSETS_PRODUCER_PATHS,
-  INSTALLED_BLOCKS_DIRECTORY,
 } from "#src/services/genshinAssets/shared/constants";
 import { placeCabMap } from "#src/services/genshinAssets/shared/placeCabMap";
 import { writeAssetIndex } from "#src/services/genshinAssets/shared/writeAssetIndex";
@@ -49,7 +48,7 @@ export const buildAssetMap = async (shardCount?: number): Promise<void> => {
     const cabMaps = await Promise.all(
       indices.map((index) => readFile(join(ANIMESTUDIO_MAPS_DIRECTORY, `${getShardMapName(index)}.bin`))),
     );
-    await writeFile(CAB_MAP_PATH, mergeCabMaps(cabMaps, INSTALLED_BLOCKS_DIRECTORY));
+    await writeFile(CAB_MAP_PATH, mergeCabMaps(cabMaps));
     await writeMergedAssetMap(
       indices.map((index) => ({
         path: join(getShardDirectory(index), `${getShardMapName(index)}.json`),

@@ -2,19 +2,19 @@
 
 ### Requirement: An export holds no absolute machine path
 
-Every path an export or a record holds SHALL resolve relative to the data root or the file that contains it, so that a copy made on another machine resolves each path without being rewritten.
+Portable maps and records SHALL identify files by relative paths. The map command SHALL keep installation links and the tool's machine-bound CAB map in local working directories.
 
-#### Scenario: An export holds no absolute machine path
+#### Scenario: The merged CAB map holds portable paths
 
-- **GIVEN** a completed map and a completed extraction
-- **WHEN** every path they hold is read
-- **THEN** none begins at a machine's own folder
+- **GIVEN** shard maps with machine-local roots and native separators
+- **WHEN** the CAB maps are merged
+- **THEN** the result uses the logical blocks root and forward-slash block paths
 
 #### Scenario: A block link resolves under another data root
 
-- **GIVEN** a map copied to a machine whose data root differs
-- **WHEN** its block links are followed
-- **THEN** each resolves to the copied block
+- **GIVEN** a local block directory and a shard linked to it within the same root
+- **WHEN** the enclosing root is moved
+- **THEN** the shard's block link still resolves
 
 #### Scenario: A copied asset map rebuilds the index
 

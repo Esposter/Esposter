@@ -1,17 +1,26 @@
 import {
   ANIMESTUDIO_CAB_MAP_PATH,
-  ANIMESTUDIO_MAPS_DIRECTORY,
   CAB_MAP_PATH,
+  INSTALLED_BLOCKS_DIRECTORY,
 } from "#src/services/genshinAssets/shared/constants";
 import { copyFileProvenance } from "#src/services/provenance/copyFileProvenance";
-import { copyFileSync, mkdirSync } from "node:fs";
+import { readCabMap } from "#src/services/recreation/animeStudio/readCabMap";
+import { writeCabMap } from "#src/services/recreation/animeStudio/writeCabMap";
+import { writePartialThenMove } from "@esposter/shared-node/cache";
+import { readFile, writeFile } from "node:fs/promises";
+import { sep } from "node:path";
 
-// AnimeStudio reads its CAB map from the Maps folder beside it, not from a path it is given.
-// So the parity folder's map is copied there by each map step.
-// Its sidecar stamp goes with it, so the copy vouches for the bytes it holds. It is a copy, not a link, since a link
-// Fails when the CLI and the parity folder sit on different volumes.
-export const placeCabMap = async (): Promise<void> => {
-  mkdirSync(ANIMESTUDIO_MAPS_DIRECTORY, { recursive: true });
-  copyFileSync(CAB_MAP_PATH, ANIMESTUDIO_CAB_MAP_PATH);
-  await copyFileProvenance(CAB_MAP_PATH, ANIMESTUDIO_CAB_MAP_PATH);
+// AnimeStudio reads the CAB map beside its executable. Bind that copy to this machine's staged block links
+export const placeCabMap = async (
+  cabMapPath = CAB_MAP_PATH,
+  toolMapPath = ANIMESTUDIO_CAB_MAP_PATH,
+  blocksDirectory = INSTALLED_BLOCKS_DIRECTORY,
+): Promise<void> => {
+  const { records } = readCabMap(await readFile(cabMapPath));
+  const localMap = writeCabMap({
+    baseFolder: blocksDirectory,
+    records: records.map((record) => ({ ...record, block: record.block.replaceAll("/", sep) })),
+  });
+  await writePartialThenMove(toolMapPath, (partialPath) => writeFile(partialPath, localMap));
+  await copyFileProvenance(cabMapPath, toolMapPath);
 };

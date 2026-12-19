@@ -2,7 +2,7 @@ import type { Provenance } from "#src/models/provenance/Provenance";
 
 import { mapCommand } from "#src/services/genshinAssets/commands/mapCommand";
 import { buildAssetMap } from "#src/services/genshinAssets/shared/buildAssetMap";
-import { ASSET_MAP_PATH } from "#src/services/genshinAssets/shared/constants";
+import { ASSET_MAP_PATH, INSTALLED_BLOCKS_DIRECTORY } from "#src/services/genshinAssets/shared/constants";
 import { placeCabMap } from "#src/services/genshinAssets/shared/placeCabMap";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { readFileProvenance } from "#src/services/provenance/readFileProvenance";
@@ -59,10 +59,10 @@ describe("mapCommand", () => {
     expect(placeCabMap).not.toHaveBeenCalled();
   });
 
-  test("rebuilds when the current asset map is missing", async () => {
+  test.each([ASSET_MAP_PATH, INSTALLED_BLOCKS_DIRECTORY])("rebuilds when %s is missing", async (path) => {
     expect.hasAssertions();
 
-    vi.mocked(existsSync).mockImplementation((path) => path !== ASSET_MAP_PATH);
+    vi.mocked(existsSync).mockImplementation((candidate) => candidate !== path);
     await runCommand(defineCommand({ subCommands: { map: mapCommand } }), { rawArgs: ["map"] });
 
     expect(buildAssetMap).toHaveBeenCalledExactlyOnceWith(undefined);

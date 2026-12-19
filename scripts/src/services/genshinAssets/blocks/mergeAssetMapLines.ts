@@ -8,7 +8,7 @@ import { toEscaped } from "#src/services/genshinAssets/blocks/toEscaped";
 
 // AnimeStudio's asset map merged from its shards' lines, which hold one entry a block of them. The first shard's header
 // And trailer are kept, every shard's entries follow in turn, and each entry's source is rebased from its shard's
-// Blocks folder to the installed blocks' path relative to the merged map. The lines are read
+// Blocks folder to the map's logical blocks prefix. The lines are read
 // One at a Time, the map too large to hold whole
 const ENTRIES_OPENING = '"AssetEntries": [';
 const ENTRIES_CLOSING = "]";
