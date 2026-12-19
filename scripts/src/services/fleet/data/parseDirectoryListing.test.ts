@@ -8,7 +8,7 @@ describe(parseDirectoryListing, () => {
 
     const listing = {
       directory: new Date(0).toISOString(),
-      files: [{ mtime: 0, name: new Date(0).toISOString(), size: 1 }],
+      files: [{ name: new Date(0).toISOString(), sha256: "a".repeat(64), size: 1 }],
     };
 
     expect(parseDirectoryListing(JSON.stringify(listing))).toStrictEqual(listing);

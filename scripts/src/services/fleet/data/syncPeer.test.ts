@@ -12,9 +12,10 @@ import { syncPeer } from "#src/services/fleet/data/syncPeer";
 import { checkHasGameInstall } from "#src/services/genshinAssets/shared/checkHasGameInstall";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { PROVENANCE_NAME, PROVENANCE_SIDECAR_SUFFIX } from "#src/services/provenance/constants";
+import { getFileSha256 } from "#src/services/provenance/getFileSha256";
 import { writeJsonFile } from "#src/services/shared/writeJsonFile";
 import { createTempDirectorySync } from "@esposter/shared-node/cache";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -51,6 +52,7 @@ const streamListings = async function* (listings: DirectoryListing[]): AsyncGene
 
 describe(syncPeer, () => {
   const INSTALL_VERSION = "a";
+  const DIGEST = "a".repeat(64);
   const OTHER_VERSION = "b";
   const FOLDER = "extracted/a";
   const MUSIC = "extracted/b";
@@ -74,6 +76,30 @@ describe(syncPeer, () => {
     rmSync(localDirectory, { force: true, recursive: true });
   });
 
+  test("a file of equal size and time but other content is copied", async () => {
+    expect.hasAssertions();
+
+    const folder = join(localDirectory, FOLDER);
+    const name = "a.json";
+    const source = join(localDirectory, name);
+    const target = join(folder, name);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(source, "1");
+    writeFileSync(target, "2");
+    utimesSync(source, 1, 1);
+    utimesSync(target, 1, 1);
+    const peerFile = { name, sha256: await getFileSha256(source), size: 1 };
+    vi.mocked(readRemoteManifest).mockResolvedValue({ [FOLDER]: "remote" });
+    vi.mocked(readRemoteListings).mockReturnValue(streamListings([{ directory: FOLDER, files: [peerFile] }]));
+    vi.mocked(readRemoteStamps).mockResolvedValue([]);
+
+    await syncPeer(TransferDirection.Pull, PEER, ["extracted"], localDirectory, PEER.parityDirectory, {
+      isDryRun: true,
+    });
+
+    expect(printed()).toStrictEqual(["pull 192.0.2.1 (dry run): 1 files, 1 bytes would move"]);
+  });
+
   test("the fleet copy refuses a folder stamped with another game version", async () => {
     expect.hasAssertions();
 
@@ -83,8 +109,8 @@ describe(syncPeer, () => {
         {
           directory: FOLDER,
           files: [
-            { mtime: 1, name: "a.json", size: 10 },
-            { mtime: 1, name: PROVENANCE_NAME, size: 20 },
+            { name: "a.json", sha256: DIGEST, size: 10 },
+            { name: PROVENANCE_NAME, sha256: DIGEST, size: 20 },
           ],
         },
       ]),
@@ -112,9 +138,9 @@ describe(syncPeer, () => {
         {
           directory: MUSIC,
           files: [
-            { mtime: 1, name: "b.json", size: 10 },
-            { mtime: 1, name: `b.json${PROVENANCE_SIDECAR_SUFFIX}`, size: 5 },
-            { mtime: 1, name: "c.wav", size: 100 },
+            { name: "b.json", sha256: DIGEST, size: 10 },
+            { name: `b.json${PROVENANCE_SIDECAR_SUFFIX}`, sha256: DIGEST, size: 5 },
+            { name: "c.wav", sha256: DIGEST, size: 100 },
           ],
         },
       ]),
@@ -143,8 +169,8 @@ describe(syncPeer, () => {
         {
           directory: FOLDER,
           files: [
-            { mtime: 1, name: "a.json", size: 10 },
-            { mtime: 1, name: PROVENANCE_NAME, size: 20 },
+            { name: "a.json", sha256: DIGEST, size: 10 },
+            { name: PROVENANCE_NAME, sha256: DIGEST, size: 20 },
           ],
         },
       ]),
@@ -166,7 +192,7 @@ describe(syncPeer, () => {
     vi.mocked(checkHasGameInstall).mockReturnValue(false);
     vi.mocked(readRemoteManifest).mockResolvedValue({ [FOLDER]: "remote" });
     vi.mocked(readRemoteListings).mockReturnValue(
-      streamListings([{ directory: FOLDER, files: [{ mtime: 1, name: "a.json", size: 10 }] }]),
+      streamListings([{ directory: FOLDER, files: [{ name: "a.json", sha256: DIGEST, size: 10 }] }]),
     );
 
     await syncPeer(TransferDirection.Pull, PEER, ["extracted"], localDirectory, PEER.parityDirectory, {
@@ -183,7 +209,7 @@ describe(syncPeer, () => {
     vi.mocked(readGameVersion).mockRejectedValue(new Error(" "));
     vi.mocked(readRemoteManifest).mockResolvedValue({ [FOLDER]: "remote" });
     vi.mocked(readRemoteListings).mockReturnValue(
-      streamListings([{ directory: FOLDER, files: [{ mtime: 1, name: "a.json", size: 10 }] }]),
+      streamListings([{ directory: FOLDER, files: [{ name: "a.json", sha256: DIGEST, size: 10 }] }]),
     );
     vi.mocked(readRemoteStamps).mockResolvedValue([]);
 
@@ -213,7 +239,7 @@ describe(syncPeer, () => {
     const subtree = `${FOLDER}/c`;
     vi.mocked(readRemoteManifest).mockResolvedValue({ [subtree]: "remote" });
     vi.mocked(readRemoteListings).mockReturnValue(
-      streamListings([{ directory: subtree, files: [{ mtime: 1, name: "d.png", size: 10 }] }]),
+      streamListings([{ directory: subtree, files: [{ name: "d.png", sha256: DIGEST, size: 10 }] }]),
     );
     vi.mocked(readRemoteStamps).mockResolvedValue([
       { path: `${FOLDER}/${PROVENANCE_NAME}`, provenance: createProvenance(OTHER_VERSION) },

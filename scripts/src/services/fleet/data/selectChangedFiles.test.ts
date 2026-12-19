@@ -2,17 +2,16 @@ import { selectChangedFiles } from "#src/services/fleet/data/selectChangedFiles"
 import { describe, expect, test } from "vitest";
 
 describe(selectChangedFiles, () => {
-  const SAME = { mtime: 1, name: "a.png", size: 2 };
+  const SAME = { name: "a.png", sha256: "a", size: 2 };
 
-  test("selects the source's files the target lacks, or holds at another size or mtime", () => {
+  test("selects new files and files whose content differs", () => {
     expect.hasAssertions();
 
-    const missing = { mtime: 1, name: "b.png", size: 2 };
-    const resized = { mtime: 1, name: "c.png", size: 2 };
-    const retimed = { mtime: 1, name: "d.png", size: 2 };
-    const target = [SAME, { ...resized, size: 3 }, { ...retimed, mtime: 9 }];
+    const missing = { ...SAME, name: "b.png" };
+    const changed = { ...SAME, name: "c.png" };
+    const target = [SAME, { ...changed, sha256: "b" }];
 
-    expect(selectChangedFiles([SAME, missing, resized, retimed], target)).toStrictEqual([missing, resized, retimed]);
+    expect(selectChangedFiles([SAME, missing, changed], target)).toStrictEqual([missing, changed]);
   });
 
   test("leaves out files only the target has", () => {

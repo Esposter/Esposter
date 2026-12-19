@@ -2,7 +2,7 @@
 
 ## Why
 
-Once every output carries a stamp, the pipeline still writes files a second machine cannot use. Exports and records hold the path of the machine that wrote them, some records have no writer or have two, and the fits write into the world data folder that people edit. A re-extraction keeps the files of earlier runs, the fleet copy decides by size and time, and `genshin:data verify` never reads the lock it is meant to check.
+Once every output carries a stamp, the pipeline still writes files a second machine cannot use. Exports and records hold the path of the machine that wrote them, some records have no writer or have two, and the fits write into the world data folder that people edit. Fitted records and install links still need ownership and storage rules that let each machine rebuild its own local state.
 
 ## What Changes
 

@@ -106,7 +106,7 @@ A writer SHALL leave no file an earlier run wrote in a folder it owns, either by
 
 ### Requirement: The fleet copy decides each file by its content
 
-The fleet copy SHALL decide each file by a digest of its content rather than by its size and time, and it copies a link as the data the link points at.
+The fleet copy SHALL select regular files by content digest, omit symbolic links, and preserve files found only on the target.
 
 #### Scenario: A file of equal size and time but other content is copied
 
@@ -114,11 +114,11 @@ The fleet copy SHALL decide each file by a digest of its content rather than by 
 - **WHEN** the fleet copy runs
 - **THEN** the file is copied
 
-#### Scenario: A link is copied as the data it points at
+#### Scenario: A fleet listing includes regular files and omits symbolic links
 
-- **GIVEN** a link in the source folder
-- **WHEN** the fleet copy runs
-- **THEN** the target receives the data the link points at as a file
+- **GIVEN** a source directory with a regular file and a symbolic link
+- **WHEN** the fleet lists its files
+- **THEN** the regular file is listed with its digest and the symbolic link is omitted
 
 ### Requirement: The lock check fails on a difference from the committed lock
 
