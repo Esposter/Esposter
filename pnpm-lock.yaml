@@ -492,7 +492,7 @@ catalogs:
       version: 3.3.1
     knip:
       specifier: ^6.56.2
-      version: 6.56.2
+      version: 6.57.0
     link-preview-js:
       specifier: ^6.0.1
       version: 6.0.1
@@ -725,7 +725,7 @@ importers:
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       knip:
         specifier: 'catalog:'
-        version: 6.56.2(@clack/prompts@1.9.0)
+        version: 6.57.0(@clack/prompts@1.9.0)
       oxfmt:
         specifier: 'catalog:'
         version: 0.83.0(vite-plus@1.11.1(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.12(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.66.1)(terser@5.51.4)(yaml@2.9.1))
@@ -3781,8 +3781,8 @@ packages:
   '@msw/url@0.1.3':
     resolution: {integrity: sha512-IvN0kCVRFtr12gBS3Nk8PRqjWjE/80ydze2DNQ0Z74ZjnMDWibVoaYFqGv9vR2LoiUfcVgEVaBWLFyp15M5YJg==}
 
-  '@mswjs/interceptors@0.45.15':
-    resolution: {integrity: sha512-/coXOxUYnMMs9qo89dvi7wi+H8KZScaCxM5I7M66Sy6ftIYrHsoO5XbHr3Y598ybwHhKgZhy5NjHg7lPvPRv3A==}
+  '@mswjs/interceptors@0.45.16':
+    resolution: {integrity: sha512-OHIAaRTqvQcYe1NUvVS18qJh77oDeuXxylu+2ND65KinKxn4sPdYkKKjs/6XCj3Y03/mVnCzMJLQ2koQw0M3mQ==}
     engines: {node: '>=22'}
 
   '@napi-rs/canvas-android-arm64@1.2.1':
@@ -7948,8 +7948,8 @@ packages:
   fuzzysort@1.9.0:
     resolution: {integrity: sha512-MOxCT0qLTwLqmEwc7UtU045RKef7mc8Qz8eR4r2bLNEq9dy/c3ZKMEFp6IEst69otkQdFZ4FfgH2dmZD+ddX1g==}
 
-  fuzzysort@4.0.2:
-    resolution: {integrity: sha512-3c7yD6rK1EXIsqpcu1ZVzXJugODWNMzvUij6yTiziaAHrpNS8kzFOI9mJLE8pmG4K9JOaVgzQRgklfOEk8f4Tg==}
+  fuzzysort@4.1.0:
+    resolution: {integrity: sha512-PY29HdjM+bKeYODCZ2xCY+VMaPQ4Gk0XUyhdQk6hYrdszNdXyHr34IqE3v2ltm7NEOxXgP26u5xeL52/N1qrHg==}
 
   fzf@0.5.2:
     resolution: {integrity: sha512-Tt4kuxLXFKHy8KT40zwsUPUkg1CrsgY25FxA2U/j/0WgEDCk3ddc/zLTCCcbSHX9FcKtLuVaDGtGE/STWC+j3Q==}
@@ -8019,8 +8019,8 @@ packages:
     resolution: {integrity: sha512-DpLKbNU4WylpxJykQujfCcwYWiV/Jhm50Goo0wrVILAv5jOr9d+H+UR3PhSCD2rCCEIg0uc+G+muBTwD54JhDQ==}
     engines: {node: '>= 0.4'}
 
-  globster@1.0.1:
-    resolution: {integrity: sha512-vQKXkjX2W/gG5tm4ONpQTQe/7kDnij4Zb7M+QD7px80jVo9xZLwep2jz3UuYvY18WrsJkzKPGafp1nvwshe/0w==}
+  globster@1.0.2:
+    resolution: {integrity: sha512-v8H9jN8c5LfRsefPOHfLctPjjH1+HpsdF+p0GrhuCC7Nnk/Ha51m1+xto9oB172tWyVyQB/1AzucWwVXW7FTwA==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
   google-protobuf@3.21.4:
@@ -8484,8 +8484,8 @@ packages:
     resolution: {integrity: sha512-dhG34DXATL5hSxJbIexCft8FChFXtmskoZYnoPWjXQuebWYCNkVeV3KkGegCK9CP1oswI/vQibS2GY7Em/sJJA==}
     engines: {node: '>= 8'}
 
-  knip@6.56.2:
-    resolution: {integrity: sha512-N20BDG8LLMj8x6KdNuEmzvXvYyJO/iEeCjNwcbt4SZ4Elx3ziWPrwqwtVpoXCssAi5sqdoM+8GD3FRZyPqLjJw==}
+  knip@6.57.0:
+    resolution: {integrity: sha512-F/cqjUy10RKqdWN241Qx4CGNmifNr+Evk7NKp9fO8dLfTOjVqjfkpzZdzMdvkObHD+wtc1kvjP/HXCT6WLzXog==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -8633,8 +8633,8 @@ packages:
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
-  lru-cache@11.6.2:
-    resolution: {integrity: sha512-dc+TJW5SVJQK/tHLKO5WjtqdXQi0VJkBrBHAqC14pcPGlVO1XT5XXv7YhXJfJD+vz6ZLtALz4DHgoj7CfSkLBw==}
+  lru-cache@11.6.3:
+    resolution: {integrity: sha512-bRx0MIfLd1NVOLmgnbTRw81pAj6UkXquFg2M3n6e2f8Bsw2C3Woh0gNMIgYdeZ8pbiPCEGAMBC1iy1FOjVLosg==}
     engines: {node: 20 || >=22}
 
   lz-string@1.5.0:
@@ -11354,7 +11354,7 @@ snapshots:
       '@loaderkit/resolve': 1.0.7
       cjs-module-lexer: 1.4.3
       fflate: 0.8.4
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       semver: 7.8.6
       typescript: 5.6.1-rc
       validate-npm-package-name: 5.0.1
@@ -12766,7 +12766,7 @@ snapshots:
 
   '@msw/url@0.1.3': {}
 
-  '@mswjs/interceptors@0.45.15(supports-color@10.2.2)':
+  '@mswjs/interceptors@0.45.16(supports-color@10.2.2)':
     dependencies:
       '@open-draft/until': 3.0.1
       '@types/debug': 4.1.13
@@ -12843,7 +12843,7 @@ snapshots:
       agent-base: 7.1.4
       http-proxy-agent: 7.0.2(supports-color@10.2.2)
       https-proxy-agent: 7.0.6(supports-color@10.2.2)
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       socks-proxy-agent: 8.0.5(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
@@ -12867,7 +12867,7 @@ snapshots:
       common-ancestor-path: 2.0.0
       hosted-git-info: 9.0.3
       json-stringify-nice: 1.1.4
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       minimatch: 11.0.19
       nopt: 9.0.0
       npm-install-checks: 8.0.0
@@ -12896,7 +12896,7 @@ snapshots:
       '@gar/promise-retry': 1.0.3
       '@npmcli/promise-spawn': 9.0.3
       ini: 6.0.0
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       npm-pick-manifest: 11.0.3
       proc-log: 6.1.0
       semver: 7.8.6
@@ -12965,7 +12965,7 @@ snapshots:
       consola: 3.4.2
       defu: 6.1.7
       exsolve: 1.3.1
-      fuzzysort: 4.0.2
+      fuzzysort: 4.1.0
       get-port-please: 3.2.0
       my-bad: 1.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       obug: 3.0.0
@@ -12998,7 +12998,7 @@ snapshots:
       consola: 3.4.2
       defu: 6.1.7
       exsolve: 1.3.1
-      fuzzysort: 4.0.2
+      fuzzysort: 4.1.0
       get-port-please: 3.2.0
       my-bad: 1.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       obug: 3.0.0
@@ -13682,7 +13682,7 @@ snapshots:
       '@vueuse/shared': 15.1.0(vue@3.6.0-rc.20(typescript@6.0.3))
       consola: 3.4.2
       defu: 6.1.7
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       magic-string: 1.5.1
       nuxt: 5.0.0-alpha.0(23410ed7b1dfd376c305ba9e310cb149)
       ofetch: 1.5.1
@@ -16667,7 +16667,7 @@ snapshots:
       '@npmcli/fs': 5.0.0
       fs-minipass: 3.0.3
       glob: 15.0.9
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       minipass: 7.1.3
       minipass-collect: 2.0.1
       minipass-flush: 1.0.7
@@ -17628,7 +17628,7 @@ snapshots:
 
   fuzzysort@1.9.0: {}
 
-  fuzzysort@4.0.2: {}
+  fuzzysort@4.1.0: {}
 
   fzf@0.5.2: {}
 
@@ -17707,7 +17707,7 @@ snapshots:
       define-properties: 1.2.1
       gopd: 1.2.0
 
-  globster@1.0.1:
+  globster@1.0.2:
     dependencies:
       picomatch: 4.0.7
 
@@ -17800,7 +17800,7 @@ snapshots:
 
   hosted-git-info@9.0.3:
     dependencies:
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
 
   htmlnano@3.3.1(cssnano@7.1.9(postcss@8.5.35))(postcss@8.5.35)(svgo@4.1.0)(terser@5.51.4)(typescript@6.0.3):
     dependencies:
@@ -18150,11 +18150,11 @@ snapshots:
 
   klona@2.0.6: {}
 
-  knip@6.56.2(@clack/prompts@1.9.0):
+  knip@6.57.0(@clack/prompts@1.9.0):
     dependencies:
       formatly: 0.12.3(@clack/prompts@1.9.0)
       get-tsconfig: 4.14.7
-      globster: 1.0.1
+      globster: 1.0.2
       jiti: 2.7.0
       oxc-parser: 0.163.0
       oxc-resolver: 11.25.0
@@ -18291,7 +18291,7 @@ snapshots:
 
   lru-cache@10.4.3: {}
 
-  lru-cache@11.6.2: {}
+  lru-cache@11.6.3: {}
 
   lz-string@1.5.0: {}
 
@@ -18971,7 +18971,7 @@ snapshots:
     dependencies:
       '@inquirer/confirm': 6.4.2(@types/node@26.6.12)
       '@msw/url': 0.1.3
-      '@mswjs/interceptors': 0.45.15(supports-color@10.2.2)
+      '@mswjs/interceptors': 0.45.16(supports-color@10.2.2)
       cookie: 2.0.2
       headers-polyfill: 5.0.1
       is-node-process: 1.2.0
@@ -19232,7 +19232,7 @@ snapshots:
       exsolve: 1.3.1
       fnv1a-64: 0.1.2
       lightningcss: 1.33.0
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       magic-string: 1.5.1
       magicast: 0.5.5
       mocked-exports: 0.1.1
@@ -21368,7 +21368,7 @@ snapshots:
       chokidar: 5.0.0
       destr: 2.0.5
       h3: 1.15.11
-      lru-cache: 11.6.2
+      lru-cache: 11.6.3
       node-fetch-native: 1.6.7
       ofetch: 1.5.1
       ufo: 1.6.4
