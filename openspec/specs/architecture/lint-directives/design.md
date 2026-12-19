@@ -66,7 +66,7 @@ A single excused line takes a directive with its kind.
 
 **Order is data, not a directive.** A declaration whose order a consumer depends on keeps that order in an explicit ordered list, and its object keys are alphabetised so the sorting rule applies to them. A directive is not the way to keep a declared order.
 
-**Renderless exemptions use individual paths.** A repository-wide exemption would hide invalid roots in rendered components. A directive in each empty template would repeat the same reason, and a folder glob would include rendered siblings or miss renderless pieces elsewhere.
+**Renderless exemptions use individual paths.** A repository-wide exemption would hide invalid roots in rendered components. A directive in each empty template would repeat the same reason, and a folder glob would include rendered siblings or miss renderless pieces elsewhere. The check matches whitespace and complete comments across the original template so its classification cannot change when text is removed.
 
 ## Key files
 
