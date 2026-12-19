@@ -1,6 +1,6 @@
 {
   "name": "@esposter/web",
-  "version": "4.24.1",
+  "version": "4.24.2",
   "private": true,
   "description": "Main Nuxt web application: frontend, server routes and tRPC API.",
   "homepage": "https://github.com/Esposter/Esposter#readme",

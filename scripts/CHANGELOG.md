@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
+
+### Bug Fixes
+
+* **build:** restore package outputs from Vite+ task cache ([8d84b93](https://github.com/Esposter/Esposter/commit/8d84b93ead3fda2988cc365cc52c373ed870cef2))
+* **ci:** resolve lint errors on the review queue ([1860de6](https://github.com/Esposter/Esposter/commit/1860de61f24dcc2484bfe924d1aa3a77f5e1b32b))
+* **ci:** resolve lint, declaration and OpenSpec check failures ([51a15aa](https://github.com/Esposter/Esposter/commit/51a15aa95ee8f7813382c1296e4651597e43bd7f))
+* **ci:** reword the landmark fixture comment ([dc09838](https://github.com/Esposter/Esposter/commit/dc09838f98fed79056bb5c593d070248f61f8cd2))
+* **ci:** upload task cache only on default-branch pushes ([cc80b3a](https://github.com/Esposter/Esposter/commit/cc80b3a13dee485e46161a7697e3c02cbcff028e))
+* **ci:** verify the bundle size record after review ([21f865d](https://github.com/Esposter/Esposter/commit/21f865db60678bd054cbc36e0a3aef787a4a3768))
+* **deps:** report stale workspace override ranges ([a99e872](https://github.com/Esposter/Esposter/commit/a99e8720949e7bc4f1ff14b820590c847cc9d9ce))
+* **fleet:** compare the contents of regular files ([30529be](https://github.com/Esposter/Esposter/commit/30529be19a48e10451959e16c695c7e69d835271))
+* **genshin-assets:** keep asset map source paths portable ([e07c98b](https://github.com/Esposter/Esposter/commit/e07c98b8a1bb45f0f2f7a08e8660b6dcd4a86b3a))
+* **genshin-assets:** resolve map tooling lint failures ([5af2279](https://github.com/Esposter/Esposter/commit/5af22795f07eb39ed9f8dfc9034ad54174cb7316))
+* **genshinAssets:** layered recordings are named by their offset, and the namecard comment says what the export clears ([94df007](https://github.com/Esposter/Esposter/commit/94df0078b9a408ce6a6993ecbcae0f52712e392f))
+* **genshinParity:** the compare test's comments name the references it mocks, a and b ([7dbbf75](https://github.com/Esposter/Esposter/commit/7dbbf7546b5b37f43565d906273846b48bd8a393))
+* **genshinParity:** the page reference comment says the reference is resized to the page, which is what the call does ([c4a827b](https://github.com/Esposter/Esposter/commit/c4a827baed72a15e93f26d339552ed08497b5b1d))
+* **lint:** scope template-root exemptions to renderless files ([201c840](https://github.com/Esposter/Esposter/commit/201c840b9972884a352065a8b2309523381375fe))
+* **scripts:** the AnimeStudio controller patch matches a CRLF checkout, and the patchers and runners share one file and one preparer ([d2a8f25](https://github.com/Esposter/Esposter/commit/d2a8f2502d190572de8abef3cdedaeec8ed8706d))
+* **sweeps:** settle the second sample's delta review ([297eff3](https://github.com/Esposter/Esposter/commit/297eff3e21c048074588316c798925527dda22e3))
+* **tooling:** enforce the duplicate threshold on complete lines ([c89c224](https://github.com/Esposter/Esposter/commit/c89c224d2ae19650967c90faf3081e90f4dee579))
+* **whiteboard:** the keyboard suite binds the fields it types into, and the wrapped comments keep the capitals the lint rule requires ([33d6558](https://github.com/Esposter/Esposter/commit/33d6558dfea91c3dca6a0359eb2d15e626a9a2b3))
+* **workspace:** classify empty templates without stripping markup ([d712a8a](https://github.com/Esposter/Esposter/commit/d712a8a568d98885aa4cb85dc26020005b12920f))
+
 ## [4.24.1](https://github.com/Esposter/Esposter/compare/v4.24.0...v4.24.1) (2026-12-17)
 
 **Note:** Version bump only for package @esposter/scripts

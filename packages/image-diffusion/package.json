@@ -1,6 +1,6 @@
 {
   "name": "image-diffusion",
-  "version": "4.24.1",
+  "version": "4.24.2",
   "description": "The image pipeline for Image Studio: a flow-matching sampler and the PNG settings chunk, over ONNX Runtime sessions the consumer brings.",
   "keywords": [
     "diffusion",

@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
+
+### Bug Fixes
+
+* **ci:** resolve lint errors on the review queue ([1860de6](https://github.com/Esposter/Esposter/commit/1860de61f24dcc2484bfe924d1aa3a77f5e1b32b))
+* **ci:** resolve lint, declaration and OpenSpec check failures ([51a15aa](https://github.com/Esposter/Esposter/commit/51a15aa95ee8f7813382c1296e4651597e43bd7f))
+* **message:** the pair-key comment drops its one-place claim, and the three overlay entries drop the restated tombstone comment ([1396ebb](https://github.com/Esposter/Esposter/commit/1396ebb892b44180d9fe4de2317f52480e99afd9))
+* **test:** preserve the toggle item and voice clip fixture types ([b09860d](https://github.com/Esposter/Esposter/commit/b09860d6622363da586c1bbc0a9d07191acbd731))
+* **whiteboard:** the keyboard suite binds the fields it types into, and the wrapped comments keep the capitals the lint rule requires ([33d6558](https://github.com/Esposter/Esposter/commit/33d6558dfea91c3dca6a0359eb2d15e626a9a2b3))
+
 ## [4.24.1](https://github.com/Esposter/Esposter/compare/v4.24.0...v4.24.1) (2026-12-17)
 
 **Note:** Version bump only for package @esposter/web

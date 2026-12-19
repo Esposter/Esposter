@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
+
+### Bug Fixes
+
+* **ci:** resolve lint, declaration and OpenSpec check failures ([51a15aa](https://github.com/Esposter/Esposter/commit/51a15aa95ee8f7813382c1296e4651597e43bd7f))
+* **genshin-persona:** the voice server wait names its exit flag and scopes its retry directive, and the localization reads run together ([411860f](https://github.com/Esposter/Esposter/commit/411860f430ad81d1d3cedbfac20ff81cbd107236))
+* **test:** preserve the toggle item and voice clip fixture types ([b09860d](https://github.com/Esposter/Esposter/commit/b09860d6622363da586c1bbc0a9d07191acbd731))
+
 ## [4.24.1](https://github.com/Esposter/Esposter/compare/v4.24.0...v4.24.1) (2026-12-17)
 
 **Note:** Version bump only for package genshin-persona
