@@ -1,7 +1,8 @@
 ## 1. Paths
 
 - [x] 1.1 Make the data root one constant in the shared-node package, derive the content cache, the parity folder, the tools folder and the fleet's parity default from it, and drop the Downloads defaults, except the Windows CLI's, which genshin-pipeline-provenance task 3.1 removes, and hold the Windows install folder in that same one place rather than in a constant of its own. Verify: `dataRoot.test.ts` written first and seen failing, asserting 'Every machine folder derives from its root'.
-- [ ] 1.2 Write block links and map sources relative to the data root, replacing each absolute symlink. Verify: `linkBlockFiles.test.ts` written first and seen failing, asserting 'An export holds no absolute machine path' and 'A block link resolves under another data root'. Left unticked: not built in this pass. The map's Source lines are read by the asset index, so proving the map half needs a map run on the owner's game install (`pnpm -C scripts genshin:assets map`).
+- [ ] 1.2 Replace absolute block symlinks with portable links. Verify: `linkBlockFiles.test.ts` written first and seen failing, asserting 'An export holds no absolute machine path' and 'A block link resolves under another data root'. Decide how to represent a link to an install outside the data root or on another Windows volume, and check the result with the installed tool.
+- [x] 1.3 Write asset map sources relative to the map's directory with forward slashes. Verify: the test named after the scenario 'A copied asset map rebuilds the index' in `writeAssetIndex.test.ts` moves a merged map to a different root and checks its rebuilt index. `mergeAssetMapLines.test.ts` exercises Windows and POSIX source paths.
 
 ## 2. Records
 

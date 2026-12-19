@@ -44,16 +44,16 @@ describe(mergeAssetMapLines, () => {
         },
         { lines: createShard([createEntry("c", "/shards/1/blocks/01/2.blk", "    }")]), root: "/shards/1/blocks" },
       ],
-      "/game/blocks",
+      "blocks",
     );
 
     expect(merged).toStrictEqual([
       "{",
       '  "GameType": "GI",',
       '  "AssetEntries": [',
-      ...createEntry("a", "/game/blocks/00/1.blk", "    },"),
-      ...createEntry("b", "/game/blocks/00/1.blk", "    },"),
-      ...createEntry("c", "/game/blocks/01/2.blk", "    }"),
+      ...createEntry("a", "blocks/00/1.blk", "    },"),
+      ...createEntry("b", "blocks/00/1.blk", "    },"),
+      ...createEntry("c", "blocks/01/2.blk", "    }"),
       "  ]",
       "}",
     ]);
@@ -69,14 +69,14 @@ describe(mergeAssetMapLines, () => {
           root: String.raw`C:\shards\0\blocks`,
         },
       ],
-      String.raw`C:\game\blocks`,
+      "blocks",
     );
 
     expect(merged).toStrictEqual([
       "{",
       '  "GameType": "GI",',
       '  "AssetEntries": [',
-      ...createEntry("a", String.raw`C:\\game\\blocks\\00\\1.blk`, "    }"),
+      ...createEntry("a", "blocks/00/1.blk", "    }"),
       "  ]",
       "}",
     ]);
@@ -88,7 +88,7 @@ describe(mergeAssetMapLines, () => {
     await expect(
       merge(
         [{ lines: createShard([createEntry("a", "/shards/0/blocks2/00/1.blk", "    }")]), root: "/shards/0/blocks" }],
-        "/game/blocks",
+        "blocks",
       ),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: /shards/0/blocks, holds a source outside it: "Source": "/shards/0/blocks2/00/1.blk",]`,

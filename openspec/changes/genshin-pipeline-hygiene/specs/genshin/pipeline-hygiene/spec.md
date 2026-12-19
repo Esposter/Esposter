@@ -2,7 +2,7 @@
 
 ### Requirement: An export holds no absolute machine path
 
-Every path an export or a record holds SHALL be relative to the data root, so that a copy made on another machine resolves each path without being rewritten.
+Every path an export or a record holds SHALL resolve relative to the data root or the file that contains it, so that a copy made on another machine resolves each path without being rewritten.
 
 #### Scenario: An export holds no absolute machine path
 
@@ -15,6 +15,12 @@ Every path an export or a record holds SHALL be relative to the data root, so th
 - **GIVEN** a map copied to a machine whose data root differs
 - **WHEN** its block links are followed
 - **THEN** each resolves to the copied block
+
+#### Scenario: A copied asset map rebuilds the index
+
+- **GIVEN** a newly merged asset map moved to another directory
+- **WHEN** the asset index is rebuilt from that map
+- **THEN** each index row still names the same block relative to the blocks directory
 
 #### Scenario: Every machine folder derives from its root
 

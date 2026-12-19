@@ -6,7 +6,7 @@ Once every output carries a stamp, the pipeline still writes files a second mach
 
 ## What Changes
 
-Exports and records hold only paths relative to the data root, and each record is registered once, with the one command that writes it. Each fit writes its record and its report into the records folder, and a refit refuses a record whose hash has changed since its report was made. A writer clears the folders it owns before it writes, the fleet copy decides each file by its content, and verify fails when the generated lock differs from the committed one.
+Exports and records hold portable paths, and each record is registered once, with the one command that writes it. Each fit writes its record and its report into the records folder, and a refit refuses a record whose hash has changed since its report was made. A writer clears the folders it owns before it writes, the fleet copy decides each file by its content, and verify fails when the generated lock differs from the committed one.
 
 ## Capabilities
 
