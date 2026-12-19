@@ -42,7 +42,6 @@ describe("mapCommand", () => {
   };
 
   beforeEach(() => {
-    vi.clearAllMocks();
     vi.mocked(existsSync).mockReturnValue(true);
     vi.mocked(readGameVersion).mockResolvedValue(INSTALL_VERSION);
     vi.mocked(readFileProvenance).mockResolvedValue(stamp);

@@ -6,7 +6,19 @@ import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 
 const createMap = (source: string): string =>
-  JSON.stringify({ AssetEntries: [{ Name: "asset", Type: "Mesh", Source: source, PathID: 1, Offset: 0 }] }, null, 2);
+  [
+    "{",
+    '  "AssetEntries": [',
+    "    {",
+    '      "Name": "asset",',
+    '      "Type": "Mesh",',
+    `      "Source": ${JSON.stringify(source)},`,
+    '      "PathID": 1,',
+    '      "Offset": 0',
+    "    }",
+    "  ]",
+    "}",
+  ].join("\n");
 
 describe(writeAssetIndex, () => {
   const getRoot = setupTemporaryRoot("asset-index-");

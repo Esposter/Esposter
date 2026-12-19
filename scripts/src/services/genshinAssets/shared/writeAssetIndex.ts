@@ -31,7 +31,10 @@ export const writeAssetIndex = async (mapPath = ASSET_MAP_PATH, indexPath = ASSE
           else if (line.startsWith(SOURCE_PREFIX)) {
             const source = parseValue(line, SOURCE_PREFIX);
             block = source.slice(BLOCKS_PREFIX.length);
-            if (!source.startsWith(BLOCKS_PREFIX) || block.split("/").some(isInvalidBlockSegment))
+            if (
+              !source.startsWith(BLOCKS_PREFIX) ||
+              block.split("/").some((segment) => checkIsInvalidBlockSegment(segment))
+            )
               throw new InvalidOperationError(
                 Operation.Read,
                 mapPath,
@@ -51,5 +54,5 @@ export const writeAssetIndex = async (mapPath = ASSET_MAP_PATH, indexPath = ASSE
   return count;
 };
 
-const isInvalidBlockSegment = (segment: string): boolean =>
+const checkIsInvalidBlockSegment = (segment: string): boolean =>
   !segment || segment === "." || segment === ".." || /[:\\\t\r\n]/u.test(segment);

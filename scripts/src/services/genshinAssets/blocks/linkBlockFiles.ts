@@ -1,5 +1,6 @@
 import type { BlockFile } from "#src/models/genshinAssets/shared/BlockFile";
 
+import { InvalidOperationError, Operation } from "@esposter/shared";
 import { mkdir, symlink } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 
@@ -15,5 +16,8 @@ export const linkBlockFiles = async (files: BlockFile[], source: string, destina
     }),
   );
   const failed = links.find((link) => link.status === "rejected");
-  if (failed) throw new Error("Could not stage the block links", { cause: failed.reason });
+  if (failed)
+    throw failed.reason instanceof Error
+      ? failed.reason
+      : new InvalidOperationError(Operation.Create, destination, String(failed.reason));
 };
