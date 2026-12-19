@@ -664,7 +664,7 @@ overrides:
   css-what@<8.1.0: ^8.1.0
   '@cloudflare/realtimekit>uuid': ^14.0.3
   minimatch@<11.0.1: ^11.0.18
-  glob@<15: ^15.0.8
+  glob@<15: ^15.0.9
   oxc-parser: ^0.163.0
   vite: ^8.4.4
   vite-plus>@oxlint/plugins: ^1.98.0
@@ -8007,8 +8007,8 @@ packages:
   git-url-parse@17.0.0:
     resolution: {integrity: sha512-S14YxdqBBTngZy0tQUMYqncr+l+OE3Y48KTvXHaxjB4Pha2FtH4Z5Aux/QeoWTqm4zj9JX6Qn46R4eZiLB+McA==}
 
-  glob@15.0.8:
-    resolution: {integrity: sha512-7VD35dP9lPgD6E8QIlQcFxUv28cu04HE7EsLOzb4fvbJmdy3NazgLGMd+SGrZWjob0ZPYubRz95Am9M7bH/RDQ==}
+  glob@15.0.9:
+    resolution: {integrity: sha512-EhPyXcDQZ2vj4bNPJp4+W69z70+i0WgA5CwgQhvGfJ7liP7r2hFHBC3n9W6eS/dxWqOgvWLHDw26W/PO7LVsAA==}
     engines: {node: 20 || >=22}
 
   global-agent@4.1.11:
@@ -8754,8 +8754,8 @@ packages:
   minimalistic-assert@1.0.1:
     resolution: {integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==}
 
-  minimatch@11.0.18:
-    resolution: {integrity: sha512-sL8R+gWZvASkF/qbV/71se5RXpyx5SkNvOZbJUVQX5fHHVnuMKJ5nm3l+pAyr+nlaYuKdRJLikWQDD4w324DvA==}
+  minimatch@11.0.19:
+    resolution: {integrity: sha512-k74Kq8GIMPEh/ygepGxIYNv/AMT1lf98ckFRB9HnSAkGdEjyXih2Y+kb/jGLU8myZtadZa2ldDunKROH4rEn6Q==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -12868,7 +12868,7 @@ snapshots:
       hosted-git-info: 9.0.3
       json-stringify-nice: 1.1.4
       lru-cache: 11.6.2
-      minimatch: 11.0.18
+      minimatch: 11.0.19
       nopt: 9.0.0
       npm-install-checks: 8.0.0
       npm-package-arg: 13.0.2
@@ -12911,8 +12911,8 @@ snapshots:
     dependencies:
       '@npmcli/name-from-folder': 4.0.0
       '@npmcli/package-json': 7.0.5
-      glob: 15.0.8
-      minimatch: 11.0.18
+      glob: 15.0.9
+      minimatch: 11.0.19
 
   '@npmcli/metavuln-calculator@9.0.3(supports-color@10.2.2)':
     dependencies:
@@ -12931,7 +12931,7 @@ snapshots:
   '@npmcli/package-json@7.0.5':
     dependencies:
       '@npmcli/git': 7.0.2
-      glob: 15.0.8
+      glob: 15.0.9
       hosted-git-info: 9.0.3
       json-parse-even-better-errors: 5.0.0
       proc-log: 6.1.0
@@ -15240,7 +15240,7 @@ snapshots:
   '@tufjs/models@4.1.0':
     dependencies:
       '@tufjs/canonical-json': 2.0.0
-      minimatch: 11.0.18
+      minimatch: 11.0.19
 
   '@tweenjs/tween.js@23.1.3': {}
 
@@ -16666,7 +16666,7 @@ snapshots:
     dependencies:
       '@npmcli/fs': 5.0.0
       fs-minipass: 3.0.3
-      glob: 15.0.8
+      glob: 15.0.9
       lru-cache: 11.6.2
       minipass: 7.1.3
       minipass-collect: 2.0.1
@@ -17244,7 +17244,7 @@ snapshots:
     dependencies:
       '@one-ini/wasm': 0.2.1
       commander: 14.0.3
-      minimatch: 11.0.18
+      minimatch: 11.0.19
       semver: 7.8.6
 
   ee-first@1.1.1: {}
@@ -17690,9 +17690,9 @@ snapshots:
     dependencies:
       git-up: 9.0.0
 
-  glob@15.0.8:
+  glob@15.0.9:
     dependencies:
-      minimatch: 11.0.18
+      minimatch: 11.0.19
       path-scurry: 4.1.4
 
   global-agent@4.1.11:
@@ -17901,7 +17901,7 @@ snapshots:
 
   ignore-walk@8.0.0:
     dependencies:
-      minimatch: 11.0.18
+      minimatch: 11.0.19
 
   ignore@7.0.18: {}
 
@@ -18055,7 +18055,7 @@ snapshots:
     dependencies:
       config-chain: 1.1.13
       editorconfig: 3.0.2
-      glob: 15.0.8
+      glob: 15.0.9
       js-cookie: 3.0.8
       nopt: 10.0.1
 
@@ -18428,7 +18428,7 @@ snapshots:
 
   minimalistic-assert@1.0.1: {}
 
-  minimatch@11.0.18:
+  minimatch@11.0.19:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.9
       brace-expansion: 5.1.6
@@ -18547,9 +18547,9 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.20
       chokidar: 4.0.3
-      glob: 15.0.8
+      glob: 15.0.9
       lodash: 4.18.1
-      minimatch: 11.0.18
+      minimatch: 11.0.19
       mjml-core: 5.4.1(svgo@4.1.0)(terser@5.51.4)(typescript@6.0.3)
       mjml-parser-xml: 5.4.1
       mjml-preset-core: 5.4.1(svgo@4.1.0)(terser@5.51.4)(typescript@6.0.3)
@@ -20469,7 +20469,7 @@ snapshots:
 
   readdir-glob@4.0.0:
     dependencies:
-      minimatch: 11.0.18
+      minimatch: 11.0.19
 
   readdirp@4.1.2: {}
 
