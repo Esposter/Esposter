@@ -111,10 +111,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.919.0
-  "@vizejs/nuxt": ^0.919.0
-  "@vizejs/unplugin": ^0.919.0
-  "@vizejs/vite-plugin": ^0.919.0
+  "@vizejs/native": ^0.920.0
+  "@vizejs/nuxt": ^0.920.0
+  "@vizejs/unplugin": ^0.920.0
+  "@vizejs/vite-plugin": ^0.920.0
   "@vue/compiler-core": ^3.6.0-rc.20
   "@vue/server-renderer": ^3.6.0-rc.20
   "@vue/test-utils": ^2.6.0
@@ -169,7 +169,7 @@ catalog:
   playwright: ^1.66.1
   publint: ^0.3.25
   re2js: ^2.11.0
-  read-excel-file: ^9.3.29
+  read-excel-file: ^9.3.30
   rolldown: ^1.5.1
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
@@ -189,12 +189,12 @@ catalog:
   vite-plus: ^1.11.1
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.919.0
+  vize: ^0.920.0
   vue: ^3.6.0-rc.20
   vue-router: ^5.7.6
   web-push: ^4.0.0
   wrangler: ^4.176.0
-  write-excel-file: ^4.1.20
+  write-excel-file: ^4.1.21
   yaml: ^2.9.1
   zod: ^4.6.7
 
@@ -387,6 +387,8 @@ permissions:
   phaser:
     skills: true
   tsdown:
+    skills: true
+  vue-router:
     skills: true
 
 shellEmulator: true
