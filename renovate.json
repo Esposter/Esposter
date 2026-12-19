@@ -37,7 +37,7 @@
     },
     {
       "automerge": false,
-      "description": "The Vue catalog entries and compiler and shared overrides move as one. The 3.6 line rewrites the reactivity core and carries Vapor, so each release on it is read before it merges. The ranges keep their carets so the stable 3.6.0 release reaches the same group.",
+      "description": "The Vue catalog entries and compiler and shared overrides move as one. The 3.6 line rewrites the reactivity core and carries Vapor, so each release on it is read before it merges. The pins are exact release candidates (see the marker above `vue` in `pnpm-workspace.yaml`), so no range reaches a stable 3.6.0 on its own: the `enabled: false` rule below holds the candidates back, and the stable release arrives only by a manual edit of those pins, which this group then reads.",
       "groupName": "vue",
       "matchPackageNames": [
         "vue",
