@@ -97,11 +97,18 @@ await runCommand(
       );
       // A catalog entry reached through an override alone has no `catalogs:` row, so its one resolved version is read
       // From the packages, and a `catalogs:` row wins wherever both have one
-      const lockCatalogVersions = new Map([...getLockPackageVersions(lockYaml), ...getLockCatalogVersions(lockYaml)]);
+      const lockPackageVersions = getLockPackageVersions(lockYaml);
+      const lockCatalogVersions = new Map([...lockPackageVersions, ...getLockCatalogVersions(lockYaml)]);
       const lockConfigDependencyVersions = getLockConfigDependencyVersions(lockYaml);
       const mismatches = [
         ...getMismatches(catalogEntries, lockCatalogVersions),
         ...getMismatches(configDependencyEntries, lockConfigDependencyVersions),
+        // A bare override applies to the package everywhere. A parent or version selector may target only some copies,
+        // So a package-level lockfile resolution cannot tell which copy that selector affected.
+        ...getMismatches(
+          overrideEntries.filter(({ dependencyName, packageName }) => dependencyName === packageName),
+          lockPackageVersions,
+        ),
         ...npmProjects.flatMap(({ entries, resolvedVersions }) => getMismatches(entries, resolvedVersions)),
       ];
 
