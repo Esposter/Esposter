@@ -49,6 +49,18 @@
       ]
     },
     {
+      "description": "The Vue entries and the compiler and shared overrides sit exactly one release candidate behind the newest: that candidate breaks the genshin-world browser suites (a click finds no button, a screen lists no mail), and the one before it passes them. The Vue passes stay off until a candidate passes the suites again, and the pins go with the marker above `vue` in `pnpm-workspace.yaml`.",
+      "enabled": false,
+      "matchPackageNames": [
+        "vue",
+        "@vue/compiler-core",
+        "@vue/compiler-dom",
+        "@vue/compiler-sfc",
+        "@vue/server-renderer",
+        "@vue/shared"
+      ]
+    },
+    {
       "description": "`wrangler` depends on one exact `miniflare` build, and `@esposter/db-mock` runs the tests on `miniflare` directly, so the catalog holds `miniflare` at the exact version the installed `wrangler` names, beta tag included. A `miniflare` bump alone installs a second copy beside wrangler's, so the two move in one branch.",
       "groupName": "wrangler",
       "matchPackageNames": ["miniflare", "wrangler"]

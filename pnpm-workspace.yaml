@@ -115,8 +115,8 @@ catalog:
   "@vizejs/nuxt": ^0.920.0
   "@vizejs/unplugin": ^0.920.0
   "@vizejs/vite-plugin": ^0.920.0
-  "@vue/compiler-core": ^3.6.0-rc.20
-  "@vue/server-renderer": ^3.6.0-rc.20
+  "@vue/compiler-core": 3.6.0-rc.19
+  "@vue/server-renderer": 3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
   "@vuetify/v0": ^1.5.0
   "@vueuse/core": ^15.1.0
@@ -190,7 +190,8 @@ catalog:
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
   vize: ^0.920.0
-  vue: ^3.6.0-rc.20
+  # @TODO: no upstream issue — vuejs/core: the newest 3.6 release candidate leaves buttons unrendered and clicks unhandled in the genshin-world browser suites; file with a minimal repro, then drop every exact Vue pin and the renovate.json hold once a candidate passes them
+  vue: 3.6.0-rc.19
   vue-router: ^5.7.6
   web-push: ^4.0.0
   wrangler: ^4.176.0
@@ -267,12 +268,12 @@ overrides:
   # compiler beside the 3.6 candidate, and the two compilers' `RootNode` types disagree in the typecheck. Drop once none of
   # them declares or resolves a range below the candidate
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that those ranges can then reach
-  "@vue/compiler-sfc": ^3.6.0-rc.20
-  "@vue/compiler-dom": ^3.6.0-rc.20
+  "@vue/compiler-sfc": 3.6.0-rc.19
+  "@vue/compiler-dom": 3.6.0-rc.19
   # `@nuxt/schema@4.7.1` declares `@vue/shared` as `^3.5.46`, a range a prerelease never satisfies, so the lockfile held a 3.5
   # shared beside the candidate's. Drop once no package declares or resolves a range below the candidate
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that that range can then reach
-  "@vue/shared": ^3.6.0-rc.20
+  "@vue/shared": 3.6.0-rc.19
   # Keeps the renderer added by the test-utils package extension on Vue's catalog version
   "@vue/test-utils>@vue/server-renderer": "catalog:"
   # The pilot's tests mount Vapor roots natively, which the released test utilities do not do, so this pins the preview
