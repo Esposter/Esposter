@@ -114,8 +114,7 @@ export const getTsdownConfiguration = (): UserConfig => {
     },
     platform: "neutral",
     plugins: [dropModulePathCommentsPlugin()],
-    suppressWarnings:
-      "tsrs support is highly experimental and may change or break without notice. Some options will be unavailable.",
+    suppressWarnings: "tsrs support is experimental. Some options will be unavailable.",
     unbundle: true,
   } satisfies UserConfig;
   return isPrivate
