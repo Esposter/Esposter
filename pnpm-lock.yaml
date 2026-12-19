@@ -663,7 +663,7 @@ overrides:
   tar@<8.0.2: ^8.1.10
   css-what@<8.1.0: ^8.1.0
   '@cloudflare/realtimekit>uuid': ^14.0.3
-  minimatch@<11.0.1: ^11.0.18
+  minimatch@<11.0.1: ^11.0.19
   glob@<15: ^15.0.9
   oxc-parser: ^0.163.0
   vite: ^8.4.4
