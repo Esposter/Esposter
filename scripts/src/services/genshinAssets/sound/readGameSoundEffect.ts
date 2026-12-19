@@ -6,10 +6,6 @@ import { SOUND_DIRECTORY, SOUND_SAMPLE_RATE } from "#src/services/genshinAssets/
 import { readStereoSamples } from "#src/services/genshinParity/shared/readStereoSamples";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
-// A sound effect as the game plays it: the sounds `genshin:assets sounds` matched, each decoded from the packages a
-// Pattern names in both its channels, laid at its offset at `SOUND_SAMPLE_RATE` at the volume the game's mix plays its
-// Source at (`readGameMixVolumes`, every bus up to the master's) and the sounds summed; the buses' filters and dynamics
-// Are the player's
 // The decoded channels of each sound in `ids`, by id, read one after another as the game's packages decode them
 const readIdChannels = async (
   pattern: string,
@@ -20,7 +16,10 @@ const readIdChannels = async (
     idChannelsMap.set(id, await readStereoSamples(path, SOUND_SAMPLE_RATE));
   return idChannelsMap;
 };
-
+// A sound effect as the game plays it: the sounds `genshin:assets sounds` matched, each decoded from the packages a
+// Pattern names in both its channels, laid at its offset at `SOUND_SAMPLE_RATE` at the volume the game's mix plays its
+// Source at (`readGameMixVolumes`, every bus up to the master's) and the sounds summed; the buses' filters and dynamics
+// Are the player's
 export const readGameSoundEffect = async (
   pattern: string,
   sounds: readonly SoundStart[],
