@@ -1,6 +1,6 @@
 {
   "name": "@esposter/configuration",
-  "version": "4.24.1",
+  "version": "4.24.2",
   "private": true,
   "description": "Shared TSConfig, oxfmt, tsdown and Vitest configurations.",
   "homepage": "https://github.com/Esposter/Esposter/blob/main/packages/configuration#readme",

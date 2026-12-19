@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
+
+### Bug Fixes
+
+* **ci:** resolve lint, declaration and OpenSpec check failures ([51a15aa](https://github.com/Esposter/Esposter/commit/51a15aa95ee8f7813382c1296e4651597e43bd7f))
+* **sweeps:** settle the second sample's delta review ([297eff3](https://github.com/Esposter/Esposter/commit/297eff3e21c048074588316c798925527dda22e3))
+
 ## [4.24.1](https://github.com/Esposter/Esposter/compare/v4.24.0...v4.24.1) (2026-12-17)
 
 **Note:** Version bump only for package @esposter/db

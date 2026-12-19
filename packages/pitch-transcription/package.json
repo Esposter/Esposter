@@ -1,6 +1,6 @@
 {
   "name": "pitch-transcription",
-  "version": "4.24.1",
+  "version": "4.24.2",
   "description": "The pitched notes in a recording — Spotify's Basic Pitch model on ONNX Runtime, its readings turned into notes.",
   "keywords": [
     "audio",

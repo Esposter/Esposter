@@ -1,6 +1,6 @@
 {
   "name": "hosted-assets",
-  "version": "4.24.1",
+  "version": "4.24.2",
   "description": "Hosted assets: content-addressed objects under a committed lock, one url builder, one cache contract and one preloader for any product that loads its files by url.",
   "keywords": [
     "cache",
