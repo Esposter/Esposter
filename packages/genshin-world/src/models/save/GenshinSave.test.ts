@@ -4,6 +4,7 @@ import { Attribute, Attributes } from "#src/models/character/Attribute";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currencies, Currency } from "#src/models/inventory/Currency";
 import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
+import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { partySaveSchema } from "#src/models/party/PartySave";
 import { genshinSaveSchema } from "#src/models/save/GenshinSave";
 import { MAX_ADVENTURE_RANK } from "#src/services/adventureRank/constants";
@@ -37,7 +38,6 @@ import {
   MAX_ENEMY_RESPAWN_COUNT,
   MAX_FOUND_OCULUS_COUNT,
   MAX_OBJECTIVE_COUNT,
-  MAX_OFFERING_COUNT,
   MAX_OFFERING_ITEM_KIND_COUNT,
   MAX_OPENED_CHEST_COUNT,
   MAX_PARTY_TEAM_NAME_LENGTH,
@@ -249,8 +249,8 @@ describe("genshinSaveSchema", () => {
       })),
       namecardItemId: maxNumber,
       offerings: Object.fromEntries(
-        Array.from({ length: MAX_OFFERING_COUNT }, (_value, index) => [
-          String(index).padStart(MAX_SAVE_ID_LENGTH, "0"),
+        Object.values(OfferingKind).map((offeringKind) => [
+          offeringKind,
           {
             heldCounts: Object.fromEntries(
               Array.from({ length: MAX_OFFERING_ITEM_KIND_COUNT }, (_itemValue, itemIndex) => [

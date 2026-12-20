@@ -128,7 +128,11 @@ export const readGenshinSave = (
     mails,
     minedOutcrops: (minedOutcrops ?? []).map(({ id, minedAt }) => ({ id, minedAt: Temporal.Instant.from(minedAt) })),
     namecardItemId,
-    offeringProgressMap: new Map(Object.entries(offerings)),
+    offeringProgressMap: new Map(
+      Object.entries(offerings).flatMap(([offeringKind, progress]) =>
+        progress ? [[offeringKind, progress] as const] : [],
+      ),
+    ),
     openedChestIds: new Set(openedChests),
     party: toParty(party),
     processingJobs: toProcessingJobs(cooking.processingJobs),

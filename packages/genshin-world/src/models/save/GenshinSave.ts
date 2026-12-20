@@ -28,7 +28,7 @@ import { investigationDaySaveSchema } from "#src/models/investigation/Investigat
 import { mailSaveSchema } from "#src/models/mail/MailSave";
 import { lastTeleportsSaveSchema } from "#src/models/map/LastTeleportsSave";
 import { unlockedLandmarkSaveSchema } from "#src/models/map/UnlockedLandmarkSave";
-import { offeringsSaveSchema } from "#src/models/offering/OfferingProgressSave";
+import { offeringsSaveSchema } from "#src/models/offering/offeringsSaveSchema";
 import { partySaveSchema } from "#src/models/party/PartySave";
 import { puzzleProgressSaveSchema } from "#src/models/puzzle/PuzzleProgressSave";
 import { questProgressSaveSchema } from "#src/models/quest/QuestProgressSave";
