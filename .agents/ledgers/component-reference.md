@@ -1,6 +1,6 @@
 # Component reference
 
-Each UI component held to its reference: whether it is needed, and whether its render matches the game's still it is judged against. Verdicts are the owner's or the main session's, recorded from the facts gathered for each unit and written in its Notes; a unit is open in `pnpm ai:sweep:status component-reference` until a sweep commit's trailer dates it. The workspace test `genshinComponentReference` reads these rows as debt: a folder is held by its committed snapshot, or by the screen or reference id its nearest row's Judged clause names, or by a stated no 2D frame reason. A folder none of those holds is owed, and the test names it; a row leaves once its folder is held.
+Each UI component held to its reference: whether it is needed, and whether its render matches the game's still it is judged against. Verdicts are the owner's or the main session's, recorded from the facts gathered for each unit and written in its Notes; a unit is open in `pnpm ai:sweep:status component-reference` until a sweep commit's trailer dates it. The workspace test `genshinComponentReference` reads these rows as debt: a folder is held by its committed snapshot, or by the screen or reference id its nearest row's Judged clause names, or by a stated no 2D frame reason, or by its nearest row's Open clause saying a reference frame is owed. A folder none of those holds is unjudged, and the test names it; a row leaves once its folder is held.
 
 | Unit | Notes |
 | --- | --- |
