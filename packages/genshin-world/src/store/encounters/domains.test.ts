@@ -252,7 +252,7 @@ describe(useWorldDomainsStore, () => {
     // The fight there
     await expect(domains.quickChallengeDomain(domainEntrance, 40, true)).resolves.toBe(true);
 
-    const campId = domains.domainCamps[0]?.id || "";
+    const campId = takeOne(domains.domainCamps, 0).id;
     const step = () =>
       domains.stepDomainChallenge({ deltaMilliseconds: MILLISECONDS_PER_SECOND, isPartyDown: false, isPlaying: true });
 
