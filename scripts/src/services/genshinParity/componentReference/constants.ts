@@ -21,6 +21,8 @@ export const JUDGED_CLAUSE_REGEX = /Judged:(?<clause>.*?)(?:Open:|$)/u;
 export const JUDGE_NAME_REGEX = /[\w-]+/gu;
 // The reason a component with no 2D frame gives, in its judged clause: the phrase and a reason after it
 export const NO_FRAME_REGEX = /no 2D frame: \S/u;
+// A row that lists its folder's reference as owed, in its open clause: the ledger's own record of the debt
+export const OWED_REFERENCE_REGEX = /Open:.*?\breference frame\b.*?\bis owed\b/u;
 // A backticked folder inside a unit cell
 export const LEDGER_FOLDER_REGEX = /`(?<folder>[^`]+)`/gu;
 // A component's own path, as a spec names it

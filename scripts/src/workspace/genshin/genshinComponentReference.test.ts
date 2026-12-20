@@ -1,8 +1,8 @@
 import { checkIsDrawn } from "#src/services/genshinParity/componentReference/checkIsDrawn";
 import { COMPONENT_REFERENCE_LEDGER_PATH } from "#src/services/genshinParity/componentReference/constants";
 import { findHeldComponents } from "#src/services/genshinParity/componentReference/findHeldComponents";
-import { findOwedComponents } from "#src/services/genshinParity/componentReference/findOwedComponents";
 import { findUncoveredComponents } from "#src/services/genshinParity/componentReference/findUncoveredComponents";
+import { findUnjudgedComponents } from "#src/services/genshinParity/componentReference/findUnjudgedComponents";
 import { hasCommittedSnapshot } from "#src/services/genshinParity/componentReference/hasCommittedSnapshot";
 import { listComponentPaths } from "#src/services/genshinParity/componentReference/listComponentPaths";
 import { readCitedComponents } from "#src/services/genshinParity/componentReference/readCitedComponents";
@@ -87,11 +87,12 @@ describe("genshinComponentReference", () => {
     expect(ledgerFolders.filter((folder) => !existsSync(join(REPOSITORY_ROOT, folder)))).toStrictEqual([]);
   });
 
-  // A component folder is judged one of three ways: its committed snapshot, the screen its nearest ledger row's notes
-  // Name, or a stated reason it has no 2D frame. A folder none of them holds is owed, and the failure names each one
-  test("every component folder is held by its snapshot, a judging screen or a stated reason it has no 2D frame", () => {
+  // A component folder is judged one of four ways: its committed snapshot, the screen its nearest ledger row's notes
+  // Name, a stated reason it has no 2D frame, or that row listing its reference as owed. A folder none of them holds is
+  // Unjudged, and the failure names each one
+  test("every component folder is judged, or its ledger row owes the reference", () => {
     expect.hasAssertions();
 
-    expect(findOwedComponents(componentFolders, ledgerRows, snapshotFolders, judgingNames)).toStrictEqual([]);
+    expect(findUnjudgedComponents(componentFolders, ledgerRows, snapshotFolders, judgingNames)).toStrictEqual([]);
   });
 });
