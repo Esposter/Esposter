@@ -23,6 +23,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
+import { PERMUTATION_SOURCE } from "#src/services/kit/characters/ineffa/constants";
 import { createIneffaKitBehaviour, INEFFA_CHARACTER_ID } from "#src/services/kit/characters/ineffaKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -34,7 +35,7 @@ import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKitSecondsStriking } from "#src/services/kit/stepKitSecondsStriking.test";
 import { createParty } from "#src/services/party/createParty";
 import { takeOne } from "@esposter/shared";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 const INEFFA_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, INEFFA_CHARACTER_ID);
 const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
@@ -57,7 +58,9 @@ const readEnergyAfterReactions = (constellationCount: number, reactions: Reactio
   };
   const context = createKitTestContext(combatant, { party });
   for (let index = 0; index < times; index++) INEFFA_KIT.onKitEvent?.(event, context, combatant);
-  return party.characterIdMemberMap.get(INEFFA_CHARACTER_ID)?.energy ?? 0;
+  const member = party.characterIdMemberMap.get(INEFFA_CHARACTER_ID);
+  assert.exists(member);
+  return member.energy;
 };
 
 // Steps Ineffa's kit for the frames given, emitting each enemy hit at its frame, and returns each frame on which a
@@ -125,10 +128,14 @@ const readEnergyAfterSkill = (random: () => number, frames: number): number => {
     random,
   });
   stepKitSecondsStriking(context, frames * FIXED_STEP_SECONDS);
-  return party.characterIdMemberMap.get(INEFFA_CHARACTER_ID)?.energy ?? 0;
+  const member = party.characterIdMemberMap.get(INEFFA_CHARACTER_ID);
+  assert.exists(member);
+  return member.energy;
 };
 
 describe(createIneffaKitBehaviour, () => {
+  const SHIELD_ATTACK_RATIO = 2.21184;
+  const SHIELD_BASE_HEALTH = 1386.6759;
   const BIRGITTA_ID = "birgitta";
   const castBirgitta = (action: KitAction, effects: KitEffect[] = []): KitSummon =>
     takeOne(
@@ -226,7 +233,7 @@ describe(createIneffaKitBehaviour, () => {
       kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === KitEffectKind.Shield),
     );
 
-    expect(shield.health).toBeCloseTo(2.21184 * combatant.attributes.attack + 1386.6759);
+    expect(shield.health).toBeCloseTo(SHIELD_ATTACK_RATIO * combatant.attributes.attack + SHIELD_BASE_HEALTH);
     expect(shield.secondsRemaining).toBe(20);
   });
 
@@ -245,7 +252,7 @@ describe(createIneffaKitBehaviour, () => {
       amount: 1,
       attribute: Attribute.AttackPercent,
       secondsRemaining: 100,
-      source: "test",
+      source: "",
     });
     const field = takeOne(
       kitEffectState.effects.filter((effect): effect is KitField => effect.kind === KitEffectKind.Field),
@@ -255,7 +262,7 @@ describe(createIneffaKitBehaviour, () => {
       kitEffectState.effects.filter((effect): effect is KitShield => effect.kind === KitEffectKind.Shield),
     );
 
-    expect(shield.health).toBeCloseTo(2.21184 * 2000 + 1386.6759);
+    expect(shield.health).toBeCloseTo(SHIELD_ATTACK_RATIO * 2000 + SHIELD_BASE_HEALTH);
   });
 
   test("a Birgitta discharge that lands drops an Electro particle 100 frames later, when its roll is under two in three", () => {
@@ -369,7 +376,6 @@ describe(createIneffaKitBehaviour, () => {
     ).toBe(0);
   });
 
-  const PERMUTATION_SOURCE = "ineffa-permutation";
   const OTHER_CHARACTER_ID = 10_000_001;
 
   // Supreme Instruction: Cyclonic Exterminator with Ineffa at the given ascension and attack, and the buffs it leaves
@@ -407,7 +413,7 @@ describe(createIneffaKitBehaviour, () => {
     expect(castBurstBuffs(3, 1000)).toStrictEqual([]);
   });
 
-  test("panoramic Permutation Protocol's permutation moves to the active member on a swap and leaves the one it left", () => {
+  test("panoramic Permutation Protocol's permutation goes to the member who comes on a swap, and Ineffa keeps her own", () => {
     expect.hasAssertions();
 
     const combatant = {
