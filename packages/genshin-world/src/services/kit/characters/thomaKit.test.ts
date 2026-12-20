@@ -98,9 +98,9 @@ const readFieryCollapseAdditiveBaseDamage = (ascension: number): number | undefi
 
 // The shield absorb Thoma's shield takes from a strike on the character it struck
 const absorbed = (struckCharacterId: number): KitShieldAbsorbedEvent => ({
-  amount: 100,
+  amount: 0,
   characterId: THOMA_CHARACTER_ID,
-  health: 500,
+  health: 0,
   kind: KitEventKind.ShieldAbsorbed,
   struckCharacterId,
 });
