@@ -25,11 +25,9 @@ export const musclesCommand: SubCommandsDef[string] = defineCommand({
     name: "muscles",
   },
   run: async ({ args }) => {
-    const measure = measureMuscleConversion(
-      await readMuscleRig(args.avatar),
-      await readMuscleClips(args.clips),
-      MUSCLE_CHOICES,
-    );
+    const rig = await readMuscleRig(args.avatar);
+    const clips = await readMuscleClips(args.clips);
+    const measure = measureMuscleConversion(rig, clips, MUSCLE_CHOICES);
     console.log(JSON.stringify(measure, undefined, 2));
   },
 });
