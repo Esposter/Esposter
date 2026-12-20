@@ -102,7 +102,7 @@ describe(createQiqiKitBehaviour, () => {
     expect(field?.tickIntervalSeconds).toBe(4.5);
   });
 
-  test("a normal or charged attack hit regenerates the party only while Herald of Frost stands", () => {
+  test("a normal attack hit regenerates the party only while Herald of Frost stands", () => {
     expect.hasAssertions();
 
     const [hit] = takeOne(QIQI_KIT.normalAttacks).hits;
@@ -166,7 +166,7 @@ describe(createQiqiKitBehaviour, () => {
     expect(suppressedStrikeDamage / strikeDamage).toBeCloseTo(0.8);
   });
 
-  test("damage the character on the field deals an enemy holding the Talisman heals it, once a second for each enemy", () => {
+  test("damage the character on the field deals an enemy holding the Talisman heals it once, not again at the same instant", () => {
     expect.hasAssertions();
 
     const combatant = createQiqiCombatant();
@@ -223,7 +223,7 @@ describe(createQiqiKitBehaviour, () => {
       amount: 1,
       attribute: Attribute.AttackPercent,
       secondsRemaining: 100,
-      source: "test",
+      source: "",
     });
     const secondHeal = healFromTalisman();
 
@@ -240,7 +240,8 @@ describe(createQiqiKitBehaviour, () => {
       createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
       createEnemy(enemyTables, [], ENEMY_CAMP_MEMBER, ""),
     ];
-    for (const enemy of enemies)
+    const secondEnemy = takeOne(enemies, 1);
+    const strike = (enemy: Enemy): void =>
       QIQI_KIT.onKitEvent?.(
         {
           attackTag: AttackTag.NormalAttack,
@@ -254,11 +255,22 @@ describe(createQiqiKitBehaviour, () => {
         context,
         combatant,
       );
+    for (const enemy of enemies) strike(enemy);
 
     expect(enemies.map(({ statuses }) => statuses.map(({ secondsRemaining }) => secondsRemaining))).toStrictEqual([
       [6],
       [],
     ]);
+
+    stepKitEffects(29, context);
+    strike(secondEnemy);
+
+    expect(secondEnemy.statuses).toStrictEqual([]);
+
+    stepKitEffects(1, context);
+    strike(secondEnemy);
+
+    expect(secondEnemy.statuses.map(({ secondsRemaining }) => secondsRemaining)).toStrictEqual([6]);
   });
 
   test("one constellation's Herald hit on an enemy holding the Talisman gives Qiqi 2 energy", () => {
@@ -330,6 +342,11 @@ describe(createQiqiKitBehaviour, () => {
     castBurst();
 
     expect(travelerMember.healthShare).toBe(0);
+
+    stepKitEffects(15 * 60, context);
+    castBurst();
+
+    expect(travelerMember.healthShare).toBe(0.5);
   });
 
   test("a passive takes effect at its ascension phase", () => {
