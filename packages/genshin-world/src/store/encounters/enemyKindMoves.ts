@@ -3,7 +3,8 @@ import type { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 
 import { EnemyKindMovesLoaderMap } from "#src/generated/enemyKindMovesLoaderMap/EnemyKindMovesLoaderMap";
 import { checkIsEnemyKindId } from "#src/services/enemy/checkIsEnemyKindId";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { runLoggedRead } from "#src/services/shared/runLoggedRead";
+import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
@@ -30,15 +31,17 @@ export const useWorldEnemyKindMovesStore = defineStore("world/enemyKindMoves", (
       requestedEnemyKindIds.add(enemyKindId);
       // A kind's module is the same in every session, so a load its session has outlived is held as any other
       getSynchronizedFunction(() =>
-        getResultAsync(loadMoves).match(
+        runLoggedRead(
+          loadMoves,
           (moves) => {
             enemyKindMovesMap.value = { ...enemyKindMovesMap.value, [enemyKindId]: moves };
           },
-          (error) => {
-            console.error(error);
-            const failures = (enemyKindMovesFailureMap.value[enemyKindId] ?? 0) + 1;
-            enemyKindMovesFailureMap.value = { ...enemyKindMovesFailureMap.value, [enemyKindId]: failures };
-            if (failures < ENEMY_KIND_MOVES_ATTEMPTS) requestedEnemyKindIds.delete(enemyKindId);
+          {
+            onError: () => {
+              const failures = (enemyKindMovesFailureMap.value[enemyKindId] ?? 0) + 1;
+              enemyKindMovesFailureMap.value = { ...enemyKindMovesFailureMap.value, [enemyKindId]: failures };
+              if (failures < ENEMY_KIND_MOVES_ATTEMPTS) requestedEnemyKindIds.delete(enemyKindId);
+            },
           },
         ),
       )();

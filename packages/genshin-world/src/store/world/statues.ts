@@ -109,11 +109,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
     return checkIsGameDataKey(key) ? readStatueLevels(worldTablesStore.gameDataBaseUrl, key) : [];
   };
   // A region's levels are kept as they arrive and handed to `onRead`, both only while the session that read them runs
-  const readRegionLevelsInSession = (
-    regionId: string,
-    onRead: (levels: StatueLevel[]) => void,
-    onError?: (error: unknown) => void,
-  ) =>
+  const readRegionLevelsInSession = (regionId: string, onRead: (levels: StatueLevel[]) => void, onError?: () => void) =>
     runInSession(
       () => readRegionStatueLevels(regionId),
       (levels) => {
@@ -152,9 +148,8 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
           worldAdventureRankStore.gainWorldAdventureExp(found.adventureExp);
           setRegionProgress(regionId, toStatueRegionProgressSave(found.progress, progress.claimedLevel));
         },
-        (error) => {
+        () => {
           collectingOculusIds.delete(source.id);
-          console.error(error);
         },
       );
     },

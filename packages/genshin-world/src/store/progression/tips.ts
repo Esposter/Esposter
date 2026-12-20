@@ -72,9 +72,8 @@ export const useWorldTipsStore = defineStore("world/tips", () => {
         tipText.value = nextTipText;
         queueTips(getTriggeredTips(nextTips));
       },
-      (error) => {
+      () => {
         tipTablesRequest = undefined;
-        console.error(error);
       },
     ),
   );

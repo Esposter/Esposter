@@ -33,8 +33,7 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
         (record) => {
           holdRecord(records, key, record);
         },
-        (error) => {
-          console.error(error);
+        () => {
           readingKeys.delete(key);
           if (ScreenKindRecordKeysMap[worldScreenStore.screenKind]?.includes(key)) closeScreen();
         },

@@ -77,8 +77,7 @@ export const useWorldPartyStore = defineStore("world/party", () => {
           // A kit already built is kept over one a read overlapping it built again, since a kit in play holds its state
           characterIdKitMap.value = new Map([...newCharacterIdKitMap, ...characterIdKitMap.value]);
         },
-        (error) => {
-          console.error(error);
+        () => {
           retryCharacterKits();
         },
       ),

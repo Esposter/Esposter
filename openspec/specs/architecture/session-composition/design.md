@@ -42,7 +42,7 @@ flowchart TD
 
 ## Reads that settle after their session
 
-A read a store issues in one session can settle after that session has stopped, and the store outlives the session. The session store owns the one guard for this: `runInSession` captures the signal of the session that asked and applies the result only while that signal has not aborted; `stop` aborts the signal. A store does not count sessions or hold a generation of its own, and a late read's error is silent once its session has stopped. The form and its example are the `pinia` skill's `references/store-composition.md`.
+A read a store issues in one session can settle after that session has stopped, and the store outlives the session. The session store owns the one guard for this: `runInSession` captures the signal of the session that asked and applies the result only while that signal has not aborted; `stop` aborts the signal. A store does not count sessions or hold a generation of its own, and a late read's error is silent once its session has stopped. A read that still applies logs its failure in one place, the shared `runLoggedRead` (`services/shared/runLoggedRead.ts`) that `runInSession` runs through, so no store logs a failed read of its own. The form and its example are the `pinia` skill's `references/store-composition.md`.
 
 ## Notes
 

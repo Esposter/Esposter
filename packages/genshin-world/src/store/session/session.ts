@@ -9,9 +9,10 @@ import { computeBagObtainEvents } from "#src/services/achievement/computeBagObta
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { toInventorySave } from "#src/services/save/toInventorySave";
 import { toWalletSave } from "#src/services/save/toWalletSave";
+import { runLoggedRead } from "#src/services/shared/runLoggedRead";
 import { createWorldEvents } from "#src/services/world/createWorldEvents";
 import { useWorldSaveStore } from "#src/store/session/save";
-import { getResultAsync, NotInitializedError } from "@esposter/shared";
+import { noop, NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, markRaw, ref, shallowRef } from "vue";
 
@@ -44,17 +45,10 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   const runInSession = <TResult>(
     read: () => Promise<TResult>,
     onResult: (result: TResult) => void,
-    onError: (error: unknown) => void = console.error,
+    onError: () => void = noop,
   ): Promise<void> => {
     const { signal } = sessionController;
-    return getResultAsync(read).match(
-      (result) => {
-        if (!signal.aborted) onResult(result);
-      },
-      (error) => {
-        if (!signal.aborted) onError(error);
-      },
-    );
+    return runLoggedRead(read, onResult, { isLive: () => !signal.aborted, onError });
   };
   const onWorldReady = (callback: () => void) => {
     if (isWorldReady.value) callback();

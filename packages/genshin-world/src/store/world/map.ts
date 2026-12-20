@@ -115,8 +115,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
             jumpLandmarks.value = [...jumpLandmarks.value, ...landmarks];
             unsettledRegionCount.value = (unsettledRegionCount.value ?? 0) - 1;
           },
-          (error) => {
-            console.error(error);
+          () => {
             unsettledRegionCount.value = (unsettledRegionCount.value ?? 0) - 1;
           },
         ),

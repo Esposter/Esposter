@@ -127,9 +127,8 @@ export const useWorldSpiralAbyssStore = defineStore("world/spiralAbyss", () => {
           abyssTables.value = tables;
           abyssEntrancePeriod.value = findAbyssPeriodAt(tables.periods, openedAt);
         },
-        (error) => {
+        () => {
           isReadingAbyssTables = false;
-          console.error(error);
         },
       ),
     )();
