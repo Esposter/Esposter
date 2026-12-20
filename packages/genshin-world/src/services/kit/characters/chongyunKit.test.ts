@@ -201,7 +201,7 @@ describe(createChongyunKitBehaviour, () => {
       combatant,
     );
 
-    expect(kitEffectState.effects.filter(({ kind }) => kind === "infusion")).toStrictEqual([
+    expect(kitEffectState.effects.filter(({ kind }) => kind === KitEffectKind.Infusion)).toStrictEqual([
       { characterId: TRAVELER_CHARACTER_ID, element: Element.Cryo, kind: KitEffectKind.Infusion, secondsRemaining: 2 },
     ]);
   });
