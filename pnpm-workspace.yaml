@@ -190,7 +190,7 @@ catalog:
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
   vize: ^0.920.0
-  # @TODO: no upstream issue — vuejs/core: the newest 3.6 release candidate leaves buttons unrendered and clicks unhandled in the genshin-world browser suites; file with a minimal repro, then drop every exact Vue pin and the renovate.json hold once a candidate passes them
+  # @TODO: no upstream issue — vuejs/core: the Vapor v-if chain flattening of the newest 3.6 release candidate renders no v-else-if branch when the chain starts false; file it with its minimal repro, and drop every exact Vue pin and the renovate.json hold once a candidate passes the genshin-world browser suites (the slot-props regression beside it, vuejs/core#16744, is fixed on the minor branch but unreleased)
   vue: 3.6.0-rc.19
   vue-router: ^5.7.6
   web-push: ^4.0.0
