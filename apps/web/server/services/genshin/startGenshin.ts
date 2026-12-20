@@ -39,7 +39,8 @@ export const startGenshin = async (userId: string, sessionId: string): Promise<S
   const { envelope, etag } = await readGenshinSaveState(bucket, userId);
   if (envelope?.sessionId === sessionId) return toStartResult(envelope, etag);
 
-  const startedEnvelope = startGenshinSession(envelope, sessionId, envelope?.save ?? (await readStartingGenshinSave()));
+  const startingSave = envelope?.save ?? (await readStartingGenshinSave());
+  const startedEnvelope = startGenshinSession(envelope, sessionId, startingSave);
   const writtenEtag = await writeGenshinSaveEnvelope(bucket, userId, startedEnvelope, etag);
   if (envelope) await callUserObjects([userId], (userObject) => userObject.replaceSession(sessionId));
   return toStartResult(startedEnvelope, writtenEtag);
