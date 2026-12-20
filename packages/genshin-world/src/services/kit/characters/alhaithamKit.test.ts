@@ -144,7 +144,7 @@ describe(createAlhaithamKitBehaviour, () => {
     }).toStrictEqual({ hitmarkFrames: 28, minimumHeldSeconds: 0.5 });
   });
 
-  test("a Projection Attack strikes once per Mirror from its normal attack, then waits 1.6 seconds", () => {
+  test("a Projection Attack strikes once per Mirror from its normal attack", () => {
     expect.hasAssertions();
 
     const combatant = createAlhaithamCombatant();
@@ -178,16 +178,8 @@ describe(createAlhaithamKitBehaviour, () => {
     const [projectionHit] = takeOne(
       kitEffectState.effects.filter((effect): effect is KitSummon => effect.kind === KitEffectKind.Summon),
     ).hits;
-    projectionHit?.onStrike?.(
-      context,
-      { body: kitBody, combatant, hit: takeOne(takeOne(ALHAITHAM_KIT.normalAttacks).hits) },
-      enemy,
-    );
-    projectionHit?.onStrike?.(
-      context,
-      { body: kitBody, combatant, hit: takeOne(takeOne(ALHAITHAM_KIT.normalAttacks).hits) },
-      enemy,
-    );
+    projectionHit?.onStrike?.(context, { body: kitBody, combatant, hit: getFirstStrikeHit() }, enemy);
+    projectionHit?.onStrike?.(context, { body: kitBody, combatant, hit: getFirstStrikeHit() }, enemy);
 
     expect(partyMember.skillCooldownSeconds).toBeCloseTo(3.8);
   });
