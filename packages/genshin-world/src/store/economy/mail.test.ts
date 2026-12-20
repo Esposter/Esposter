@@ -123,6 +123,20 @@ describe(useWorldMailStore, () => {
     });
   });
 
+  test("claim all leaves a mail the index has no row for held, without saying the bag is full", () => {
+    expect.hasAssertions();
+
+    const { held, worldMailStore } = setUpMailbox(MORA_ROW);
+    const rowlessHeld = createHeld(3);
+    worldMailStore.mails = [held, rowlessHeld];
+    worldMailStore.claimAll();
+
+    expect({ isBagFull: worldMailStore.isBagFull, mails: worldMailStore.mails }).toStrictEqual({
+      isBagFull: false,
+      mails: [{ ...held, isClaimed: true, isRead: true }, rowlessHeld],
+    });
+  });
+
   test("a mail pinned and read is held pinned and read", () => {
     expect.hasAssertions();
 

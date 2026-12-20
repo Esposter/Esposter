@@ -132,7 +132,7 @@ export const useWorldMailStore = defineStore("world/mail", () => {
       worldPartyStore.party,
       friendshipLevels,
     );
-    isBagFull.value = nextState.mails.some(({ isClaimed }) => !isClaimed);
+    isBagFull.value = nextState.mails.some((mail) => !mail.isClaimed && mailRows.has(mail.id));
     applyMailboxState(nextState);
   };
   const deleteGift = (held: MailSave) => {
