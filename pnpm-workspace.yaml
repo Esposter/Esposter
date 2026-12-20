@@ -190,7 +190,7 @@ catalog:
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
   vize: ^0.920.0
-  # @TODO: https://github.com/ubugeeei-prod/vize/issues/14953 — drop every exact Vue pin and the renovate.json hold once vize emits the newest 3.6 release candidate's createIf, and a candidate carries vuejs/core#16747 (the slot-props fix, merged on the minor branch and not yet released)
+  # @TODO: https://github.com/ubugeeei-prod/vize/issues/14953 — drop every exact Vue pin and the renovate.json hold once the hold's rule description no longer applies
   vue: 3.6.0-rc.19
   vue-router: ^5.7.6
   web-push: ^4.0.0
