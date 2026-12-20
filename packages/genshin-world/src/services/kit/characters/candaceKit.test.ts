@@ -304,7 +304,7 @@ describe(createCandaceKitBehaviour, () => {
 
     expect(
       releaseHeldSkill(1, () => ({
-        amount: 100,
+        amount: 0,
         characterId: CANDACE_CHARACTER_ID,
         health: 0,
         kind: KitEventKind.ShieldAbsorbed,
