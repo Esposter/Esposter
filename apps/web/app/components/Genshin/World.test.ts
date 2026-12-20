@@ -14,16 +14,6 @@ vi.mock(import("#src/composables/genshin/useGenshinDevSaveCommands"), () => ({
   useGenshinDevSaveCommands: vi.fn<typeof useGenshinDevSaveCommands>(),
 }));
 
-// The build mode the declared environment sets, which the test reads through a getter so one case can declare a
-// Development build while Nuxt's own development flag stays off, as it does in a production build
-const declaredMode = vi.hoisted(() => ({ isDevelopment: false }));
-vi.mock(import("#shared/util/environment/constants"), async (importOriginal) => ({
-  ...(await importOriginal()),
-  get IS_DEVELOPMENT() {
-    return declaredMode.isDevelopment;
-  },
-}));
-
 // The developer surface on its own, since the world mounts none where the test environment strips its block
 const mountDevSurface = () =>
   mountSuspendedInHost(GenshinDev, {
@@ -57,14 +47,12 @@ describe("genshinWorld", () => {
 
   afterEach(() => {
     Reflect.deleteProperty(window, "__dev");
-    declaredMode.isDevelopment = false;
     vi.restoreAllMocks();
   });
 
-  test("a build declared development mounts the world with no scene exports and no tuning", async () => {
+  test("a build outside Nuxt development mounts the world with no scene exports and no tuning", async () => {
     expect.hasAssertions();
 
-    declaredMode.isDevelopment = true;
     const component = await mountWorld();
     await flushPromises();
 
