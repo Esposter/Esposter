@@ -17,8 +17,10 @@ flowchart TD
   R -->|no| S{"a spec names it on a line that also names a reference?"}
   S -->|yes| HELD
   S -->|no| L{"a ledger row covers its folder or a folder above it?"}
-  L -->|yes| OWED["owed: the row says what it lacks"]
-  L -->|no| FAIL["the test fails, naming it"]
+  L -->|yes| J{"the row's notes judge it, state<br/>no 2D frame, or owe its reference frame?"}
+  J -->|yes| OWED["owed: the row says what it lacks"]
+  J -->|no| FAIL["the test fails, naming it"]
+  L -->|no| FAIL
 ```
 
 - **What draws.** A component draws when its template opens a native element. One that only mounts other components draws nothing itself, and each component it mounts is held on its own.
