@@ -49,7 +49,7 @@
       ]
     },
     {
-      "description": "The Vue entries and the compiler and shared overrides sit exactly one release candidate behind the newest: that candidate changed the Vapor `createIf` signature, which vize still emits the old way, so the genshin-world browser suites mount no `v-if` branch (a click finds no button, a screen lists no mail), and its slot-props regression is fixed upstream but unreleased. The one before it passes the suites. The Vue passes stay off until vize emits the new signature and a candidate carries the fix, and the pins go with the marker above `vue` in `pnpm-workspace.yaml`.",
+      "description": "The Vue entries and the compiler and shared overrides sit exactly one release candidate behind the newest: that candidate changed the Vapor `createIf` signature, which vize 0.921.0 now emits, and carries a slot-props regression that is fixed upstream but unreleased. The one before it passes the genshin-world browser suites. The Vue passes stay off until a candidate carries the fix, and the pins go with the marker above `vue` in `pnpm-workspace.yaml`.",
       "enabled": false,
       "matchPackageNames": [
         "vue",
