@@ -1501,7 +1501,7 @@ importers:
         specifier: ^0.2.2
         version: 0.2.2
       genshin-db:
-        specifier: ^5.2.15
+        specifier: ^5.2.17
         version: 5.2.17
 
   packages/genshin-text:
