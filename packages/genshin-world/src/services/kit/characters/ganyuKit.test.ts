@@ -212,7 +212,7 @@ describe(createGanyuKitBehaviour, () => {
     const field = context.kitEffectState.effects.find(
       (effect): effect is KitField => effect.kind === KitEffectKind.Field,
     );
-    context.body.position.x = 1;
+    context.body.position.x = 0.1;
     field?.onTick(context, 0);
     const tickSummon = context.kitEffectState.effects.find(
       (effect): effect is KitSummon => effect.kind === KitEffectKind.Summon,
@@ -259,13 +259,21 @@ describe(createGanyuKitBehaviour, () => {
   test("a charge skip runs out 30 seconds after the Ice Lotus is cast", () => {
     expect.hasAssertions();
 
-    const context = createKitTestContext(createGanyuCombatant(0, 6));
-    GANYU_KIT.elementalSkill.onStart?.(context);
-    stepKitSeconds(context, 31);
+    const standing = createKitTestContext(createGanyuCombatant(0, 6));
+    GANYU_KIT.elementalSkill.onStart?.(standing);
+    stepKitSeconds(standing, 29);
 
-    const { kitState } = startChargedShot(context);
+    const { kitState: standingKitState } = startChargedShot(standing);
 
-    expect(kitState.actionSeconds).toBe(0);
+    expect(Math.round(standingKitState.actionSeconds * KIT_FRAMES_PER_SECOND)).toBe(83);
+
+    const runOut = createKitTestContext(createGanyuCombatant(0, 6));
+    GANYU_KIT.elementalSkill.onStart?.(runOut);
+    stepKitSeconds(runOut, 30);
+
+    const { kitState: runOutKitState } = startChargedShot(runOut);
+
+    expect(runOutKitState.actionSeconds).toBe(0);
   });
 
   test("constellation 2 adds one skill charge", () => {
