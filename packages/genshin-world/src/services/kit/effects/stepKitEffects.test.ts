@@ -11,6 +11,7 @@ import { castKitField } from "#src/services/kit/effects/castKitField";
 import { checkIsKitStatusActive } from "#src/services/kit/effects/checkIsKitStatusActive";
 import { findKitStatus } from "#src/services/kit/effects/findKitStatus";
 import { scheduleKitTask } from "#src/services/kit/effects/scheduleKitTask";
+import { stepKitEffects } from "#src/services/kit/effects/stepKitEffects";
 import { stepKitTestEffects } from "#src/services/kit/effects/stepKitTestEffects.test";
 import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
@@ -19,7 +20,7 @@ import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
 
-describe("stepKitEffects", () => {
+describe(stepKitEffects, () => {
   const COMBATANT: KitSummon["combatant"] = createKitCombatant(TRAVELER_CHARACTER_ID, TRAVELER_KIT, { level: 90 });
 
   test.each([
