@@ -240,15 +240,14 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
     const combatant = activeCombatant.value;
     if (!combatant) return;
     if (taunt) {
-      damageKitTaunt(
-        kitContext.outbox,
-        taunt,
-        computeEnemyStrikeDamage(
-          worldTablesStore.enemyTables,
-          enemy,
-          getBuffedCombatant(combatant, kitContext.kitEffectState.effects, party, kitContext.characterIdCombatantMap),
-        ),
+      const buffedCombatant = getBuffedCombatant(
+        combatant,
+        kitContext.kitEffectState.effects,
+        party,
+        kitContext.characterIdCombatantMap,
       );
+      const enemyStrikeDamage = computeEnemyStrikeDamage(worldTablesStore.enemyTables, enemy, buffedCombatant);
+      damageKitTaunt(kitContext.outbox, taunt, enemyStrikeDamage);
       return;
     }
 
