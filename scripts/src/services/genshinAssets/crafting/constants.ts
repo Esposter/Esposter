@@ -44,8 +44,7 @@ export const COMBINE_TYPE_CRAFTING_RECIPE_KIND_MAP: Record<number, CraftingRecip
 export const MONDSTADT_CRAFTING_BENCH_GROUP_ID = 133_004_082;
 export const MONDSTADT_CRAFTING_BENCH_NPC_ID = 10_256;
 // The keeper Timaeus, who stands beside Mondstadt's bench. The scene group record holds no birth of his, so his place
-// Is the bench's, moved along the game's x axis by the distance below: the wiki gives him beside the bench but no
-// Distance, so both the distance and the place it gives are provisional.
-// Until the crafting keeper clip in the roadmap's References sought list confirms them
+// Is the bench's, moved along the game's x axis by the distance below: his resident row in the Mondstadt region data
+// Maps onto the scene's births exactly that far from the bench's birth, so the distance is the game's own
 export const MONDSTADT_CRAFTING_KEEPER_NPC_ID = 9706;
 export const CRAFTING_KEEPER_BENCH_OFFSET_METRES = 2;
