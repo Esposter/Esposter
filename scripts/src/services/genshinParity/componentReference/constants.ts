@@ -12,8 +12,15 @@ export const COMPONENT_REFERENCE_LEDGER_PATH: string = join(
   LEDGER_DIRECTORY,
   "component-reference.md",
 );
-// A row's first cell, opening with a backticked folder; the cell may name several, comma separated
-export const LEDGER_ROW_REGEX = /^\|(?<unit>\s*`[^|\n]*)\|/gmu;
+// A row's first cell, opening with a backticked folder; the cell may name several, comma separated, and the cell after it
+// Holds the row's notes
+export const LEDGER_ROW_REGEX = /^\|(?<unit>\s*`[^|\n]*)\|(?<notes>[^\n]*)/gmu;
+// The clause of a row's notes that names what judges its folder: from `Judged:` to the `Open:` that follows, or the end
+export const JUDGED_CLAUSE_REGEX = /Judged:(?<clause>.*?)(?:Open:|$)/u;
+// A name a judged clause may cite: a screen's name, or a reference id with the hyphens it is written with
+export const JUDGE_NAME_REGEX = /[\w-]+/gu;
+// The reason a component with no 2D frame gives, in its judged clause: the phrase and a reason after it
+export const NO_FRAME_REGEX = /no 2D frame: \S/u;
 // A backticked folder inside a unit cell
 export const LEDGER_FOLDER_REGEX = /`(?<folder>[^`]+)`/gu;
 // A component's own path, as a spec names it

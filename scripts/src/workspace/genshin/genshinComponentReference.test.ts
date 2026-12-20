@@ -1,16 +1,18 @@
 import { checkIsDrawn } from "#src/services/genshinParity/componentReference/checkIsDrawn";
 import { COMPONENT_REFERENCE_LEDGER_PATH } from "#src/services/genshinParity/componentReference/constants";
 import { findHeldComponents } from "#src/services/genshinParity/componentReference/findHeldComponents";
+import { findOwedComponents } from "#src/services/genshinParity/componentReference/findOwedComponents";
 import { findUncoveredComponents } from "#src/services/genshinParity/componentReference/findUncoveredComponents";
+import { hasCommittedSnapshot } from "#src/services/genshinParity/componentReference/hasCommittedSnapshot";
 import { listComponentPaths } from "#src/services/genshinParity/componentReference/listComponentPaths";
 import { readCitedComponents } from "#src/services/genshinParity/componentReference/readCitedComponents";
 import { readComponentBarrel } from "#src/services/genshinParity/componentReference/readComponentBarrel";
 import { readComponentImports } from "#src/services/genshinParity/componentReference/readComponentImports";
 import { readComponentName } from "#src/services/genshinParity/componentReference/readComponentName";
 import { readComponentRoots } from "#src/services/genshinParity/componentReference/readComponentRoots";
-import { readLedgerFolders } from "#src/services/genshinParity/componentReference/readLedgerFolders";
+import { readLedgerRows } from "#src/services/genshinParity/componentReference/readLedgerRows";
 import { readSpecTexts } from "#src/services/genshinParity/componentReference/readSpecTexts";
-import { FIXTURE_FILE_NAME } from "#src/services/genshinParity/fixtures/constants";
+import { COMPONENT_FILE_NAME, FIXTURE_FILE_NAME } from "#src/services/genshinParity/fixtures/constants";
 import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { TREE_READ_TIMEOUT_MS } from "#src/workspace/constants.test";
@@ -47,11 +49,10 @@ describe("genshinComponentReference", () => {
   const drawn = componentPaths.filter((path) => checkIsDrawn(sources.get(path) ?? ""));
   const entries = Object.values(ParityReferenceMap);
   const namedScreens = new Set(entries.map(({ screen }) => screen));
-  const referencedScreens = new Set(
-    entries
-      .filter(({ pending, source, wikiTitle }) => pending === undefined && (source ?? wikiTitle) !== undefined)
-      .map(({ screen }) => screen),
+  const referencedEntries = Object.entries(ParityReferenceMap).filter(
+    ([, { pending, source, wikiTitle }]) => pending === undefined && (source ?? wikiTitle) !== undefined,
   );
+  const referencedScreens = new Set(referencedEntries.map(([, { screen }]) => screen));
   const seeds = new Set(componentPaths.filter((path) => referencedScreens.has(readComponentName(path))));
   // A screen the parity page shoots is judged by its own reference, so the walk stops at it
   const screens = new Set(
@@ -61,8 +62,14 @@ describe("genshinComponentReference", () => {
         existsSync(join(REPOSITORY_ROOT, dirname(path), FIXTURE_FILE_NAME)),
     ),
   );
-  const ledgerFolders = readLedgerFolders(readFileSync(COMPONENT_REFERENCE_LEDGER_PATH, "utf8"));
+  const ledgerRows = readLedgerRows(readFileSync(COMPONENT_REFERENCE_LEDGER_PATH, "utf8"));
+  const ledgerFolders = ledgerRows.flatMap(({ folders }) => folders);
   const held = findHeldComponents(imports, seeds, screens, readCitedComponents(readSpecTexts()));
+  const componentFolders = componentPaths
+    .filter((path) => posix.basename(path) === COMPONENT_FILE_NAME)
+    .map((path) => posix.dirname(path));
+  const snapshotFolders = new Set(componentFolders.filter((folder) => hasCommittedSnapshot(folder)));
+  const judgingNames = new Set([...referencedScreens, ...referencedEntries.map(([id]) => id)]);
 
   test(
     "every drawn component is held by a reference or owed in the ledger",
@@ -78,5 +85,13 @@ describe("genshinComponentReference", () => {
     expect.hasAssertions();
 
     expect(ledgerFolders.filter((folder) => !existsSync(join(REPOSITORY_ROOT, folder)))).toStrictEqual([]);
+  });
+
+  // A component folder is judged one of three ways: its committed snapshot, the screen its nearest ledger row's notes
+  // Name, or a stated reason it has no 2D frame. A folder none of them holds is owed, and the failure names each one
+  test("every component folder is held by its snapshot, a judging screen or a stated reason it has no 2D frame", () => {
+    expect.hasAssertions();
+
+    expect(findOwedComponents(componentFolders, ledgerRows, snapshotFolders, judgingNames)).toStrictEqual([]);
   });
 });
