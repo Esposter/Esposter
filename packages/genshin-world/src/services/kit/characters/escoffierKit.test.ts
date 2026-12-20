@@ -12,6 +12,7 @@ import { computeCharacterAttributes } from "#src/services/character/computeChara
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
+import { CONSTELLATION_1_CRITICAL_DAMAGE } from "#src/services/kit/characters/escoffier/constants";
 import { createEscoffierKitBehaviour, ESCOFFIER_CHARACTER_ID } from "#src/services/kit/characters/escoffierKit";
 import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -192,7 +193,7 @@ describe(createEscoffierKitBehaviour, () => {
           amount: 1,
           attribute: Attribute.AttackPercent,
           secondsRemaining: 100,
-          source: "test",
+          source: "",
         });
       }),
       readScoringCutsRaise(() => undefined),
@@ -220,7 +221,7 @@ describe(createEscoffierKitBehaviour, () => {
           amount: 1,
           attribute: Attribute.AttackPercent,
           secondsRemaining: 100,
-          source: "test",
+          source: "",
         });
     }
     const heals = raises.filter((raise) => raise > 0);
@@ -256,7 +257,6 @@ describe(createEscoffierKitBehaviour, () => {
 
   const TEAMMATE_CHARACTER_ID = 10_000_001;
   const CRYO_HYDRO_TEAM = [Element.Cryo, Element.Hydro];
-  const CONSTELLATION_1_BONUS = 0.6;
 
   // The CRIT DMG her kit adds to a strike of a teammate's, of the element given, read once her skill is pressed
   const readTeammateCriticalDamageBonus = (combatant: Combatant, element: Element): number => {
@@ -285,7 +285,7 @@ describe(createEscoffierKitBehaviour, () => {
     const context = createKitTestContext(createTeamCombatant(4, 1, CRYO_HYDRO_TEAM));
     ESCOFFIER_KIT.elementalSkill.onStart?.(context);
 
-    expect(readOwnCriticalDamageBonus(context, Element.Cryo)).toBe(CONSTELLATION_1_BONUS);
+    expect(readOwnCriticalDamageBonus(context, Element.Cryo)).toBe(CONSTELLATION_1_CRITICAL_DAMAGE);
   });
 
   test("constellation 1's CRIT DMG does not take effect below its constellation phase", () => {
@@ -331,7 +331,7 @@ describe(createEscoffierKitBehaviour, () => {
     ESCOFFIER_KIT.elementalSkill.onStart?.(context);
     stepKitSeconds(context, 14);
 
-    expect(readOwnCriticalDamageBonus(context, Element.Cryo)).toBe(CONSTELLATION_1_BONUS);
+    expect(readOwnCriticalDamageBonus(context, Element.Cryo)).toBe(CONSTELLATION_1_CRITICAL_DAMAGE);
 
     stepKitSeconds(context, 2);
 
@@ -342,7 +342,7 @@ describe(createEscoffierKitBehaviour, () => {
     expect.hasAssertions();
 
     expect(readTeammateCriticalDamageBonus(createTeamCombatant(4, 1, CRYO_HYDRO_TEAM), Element.Cryo)).toBe(
-      CONSTELLATION_1_BONUS,
+      CONSTELLATION_1_CRITICAL_DAMAGE,
     );
   });
 
