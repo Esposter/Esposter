@@ -17,6 +17,7 @@ import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { BARBARA_CHARACTER_ID } from "#src/services/kit/characters/barbaraKit";
+import { ANEMO_RESISTANCE_STATUS } from "#src/services/kit/characters/jean/constants";
 import { createJeanKitBehaviour, JEAN_CHARACTER_ID } from "#src/services/kit/characters/jeanKit";
 import { createKitState } from "#src/services/kit/createKitState";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
@@ -288,8 +289,8 @@ describe(createJeanKitBehaviour, () => {
     const far = createJeanEnemy(30, 0);
     const context = createKitTestContext(combatant, {
       enemyMap: new Map([
-        ["far", far],
-        ["near", near],
+        ["", far],
+        [" ", near],
       ]),
     });
     JEAN_KIT.elementalBurst.onStart?.(context);
@@ -299,7 +300,7 @@ describe(createJeanKitBehaviour, () => {
       [near, far].map(({ statuses }) =>
         statuses.map(({ id, resistanceReduction }) => [id, resistanceReduction?.[Element.Anemo]]),
       ),
-    ).toStrictEqual([[["jean-constellation-4", 0.4]], []]);
+    ).toStrictEqual([[[ANEMO_RESISTANCE_STATUS.id, 0.4]], []]);
   });
 
   test("below Constellation 4, Dandelion Breeze's field cuts no enemy's Anemo RES", () => {
@@ -307,7 +308,7 @@ describe(createJeanKitBehaviour, () => {
 
     const combatant = createJeanCombatant(0, 3);
     const enemy = createJeanEnemy(1, 0);
-    const context = createKitTestContext(combatant, { enemyMap: new Map([["near", enemy]]) });
+    const context = createKitTestContext(combatant, { enemyMap: new Map([["", enemy]]) });
     JEAN_KIT.elementalBurst.onStart?.(context);
     stepKitEffects(1, context);
 
