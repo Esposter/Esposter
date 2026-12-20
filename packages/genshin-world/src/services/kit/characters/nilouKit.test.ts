@@ -25,6 +25,7 @@ import { ALHAITHAM_CHARACTER_ID } from "#src/services/kit/characters/alhaithamKi
 import { DILUC_CHARACTER_ID } from "#src/services/kit/characters/dilucKit";
 import { KUKI_CHARACTER_ID } from "#src/services/kit/characters/kukiKit";
 import {
+  ASCENSION_4_HEALTH_THRESHOLD,
   CONSTELLATION_2_DENDRO_STATUS_ID,
   CONSTELLATION_2_HYDRO_STATUS_ID,
   CONSTELLATION_4_BURST_STATUS_ID,
@@ -49,8 +50,10 @@ const findStance = (kitEffectState: KitEffectState): KitStance | undefined =>
 const findField = (kitEffectState: KitEffectState): KitField | undefined =>
   kitEffectState.effects.find((effect): effect is KitField => effect.kind === KitEffectKind.Field);
 // The statuses and buffs the team's effects hold, in the order they were added
-const findStatuses = (kitEffectState: KitEffectState) => kitEffectState.effects.filter(({ kind }) => kind === "status");
-const findBuffs = (kitEffectState: KitEffectState) => kitEffectState.effects.filter(({ kind }) => kind === "buff");
+const findStatuses = (kitEffectState: KitEffectState) =>
+  kitEffectState.effects.filter(({ kind }) => kind === KitEffectKind.Status);
+const findBuffs = (kitEffectState: KitEffectState) =>
+  kitEffectState.effects.filter(({ kind }) => kind === KitEffectKind.Buff);
 
 // The team Nilou leads on the field, its members in the order given, and the context its effects run in
 const createTeamContext = (combatant: Combatant, members: Combatant[]): KitContext => {
@@ -91,8 +94,8 @@ describe(createNilouKitBehaviour, () => {
   };
 
   // The conversion bonuses a constellation count gives, each as its attribute and its amount rounded to a thousandth
-  const getConversionBonusPairs = (constellationCount: number): [Attribute, number][] =>
-    (NILOU_KIT.getConversionBonuses?.(createNilouCombatant(constellationCount), 1) ?? []).map(
+  const getConversionBonusPairs = (constellationCount: number, maxHealth = MAX_HEALTH): [Attribute, number][] =>
+    (NILOU_KIT.getConversionBonuses?.(createNilouCombatant(constellationCount, 0, maxHealth), 1) ?? []).map(
       ({ amount, attribute }) => [attribute, Math.round(amount * 1000) / 1000],
     );
 
@@ -134,6 +137,8 @@ describe(createNilouKitBehaviour, () => {
     );
 
   const MAX_HEALTH = 10_000;
+  // Health high enough that both conversions reach their caps
+  const CAPPED_MAX_HEALTH = 100_000;
   // Health past every energy threshold, so that no hit in these tests drops an enemy's energy
   const SURVIVING_HEALTH = 1e9;
   const kitBody = createKitBody({ x: 0, z: 0 });
@@ -265,7 +270,15 @@ describe(createNilouKitBehaviour, () => {
 
   test("constellation 6 gives CRIT Rate and CRIT DMG for each 1,000 Max HP, capped at 30% and 60%", () => {
     expect.hasAssertions();
-    expect({ constellation5: getConversionBonusPairs(5), constellation6: getConversionBonusPairs(6) }).toStrictEqual({
+    expect({
+      capped: getConversionBonusPairs(6, CAPPED_MAX_HEALTH),
+      constellation5: getConversionBonusPairs(5),
+      constellation6: getConversionBonusPairs(6),
+    }).toStrictEqual({
+      capped: [
+        [Attribute.CriticalRate, 0.3],
+        [Attribute.CriticalDamage, 0.6],
+      ],
       constellation5: [],
       constellation6: [
         [Attribute.CriticalRate, 0.06],
@@ -404,7 +417,7 @@ describe(createNilouKitBehaviour, () => {
     expect({
       atAscension3: getBonus(3, 40_000, DendroCoreKind.Bountiful),
       atFortyThousand: getBonus(4, 40_000, DendroCoreKind.Bountiful),
-      atThreshold: getBonus(4, 30_000, DendroCoreKind.Bountiful),
+      atThreshold: getBonus(4, ASCENSION_4_HEALTH_THRESHOLD, DendroCoreKind.Bountiful),
       bloomCore: getBonus(4, 40_000, DendroCoreKind.Bloom),
       capped: getBonus(4, 100_000, DendroCoreKind.Bountiful),
     }).toStrictEqual({ atAscension3: 0, atFortyThousand: 0.9, atThreshold: 0, bloomCore: 0, capped: 4 });
