@@ -26,7 +26,7 @@ const createDoor = () => {
 const round = (values: number[]): number[] => values.map((value) => Math.round(value * 1e9) / 1e9 + 0);
 const toRounded = (matrix: Matrix4): number[] => round(matrix.toArray());
 
-describe("rideLoginWitnessDoor", () => {
+describe(rideLoginWitnessDoor, () => {
   test("rides a copy of each piece into the door piece its name gives", () => {
     expect.hasAssertions();
 
@@ -50,7 +50,7 @@ describe("rideLoginWitnessDoor", () => {
   });
 });
 
-describe("followLoginWitnessDoor", () => {
+describe(followLoginWitnessDoor, () => {
   test("stands a piece where its part's placement does while its family has no offset", () => {
     expect.hasAssertions();
 
