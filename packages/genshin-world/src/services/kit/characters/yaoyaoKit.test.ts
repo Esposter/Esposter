@@ -163,7 +163,7 @@ describe(createYaoyaoKitBehaviour, () => {
     expect.hasAssertions();
 
     const enemy = createEnemyAt(0, -4);
-    const context = createYaoyaoContext(0.8, { enemyMap: new Map([["enemy", enemy]]) });
+    const context = createYaoyaoContext(0.8, { enemyMap: new Map([["", enemy]]) });
     YAOYAO_KIT.elementalSkill.onStart?.(context);
 
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES);
@@ -174,7 +174,7 @@ describe(createYaoyaoKitBehaviour, () => {
   test("a radish lands on her own position once the active character stands at or below 70% of her Max HP", () => {
     expect.hasAssertions();
 
-    const context = createYaoyaoContext(0.7, { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]) });
+    const context = createYaoyaoContext(0.7, { enemyMap: new Map([["", createEnemyAt(0, -4)]]) });
     YAOYAO_KIT.elementalSkill.onStart?.(context);
 
     stepFrames(context, YUEGUI_SPAWN_FRAMES + YUEGUI_FIRST_THROW_FRAMES);
@@ -299,7 +299,7 @@ describe(createYaoyaoKitBehaviour, () => {
 
     const context = createYaoyaoContext(
       0.5,
-      { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]), locomotionState: LocomotionState.Dash },
+      { enemyMap: new Map([["", createEnemyAt(0, -4)]]), locomotionState: LocomotionState.Dash },
       { ascension: 1 },
     );
     YAOYAO_KIT.elementalBurst.onStart?.(context);
@@ -330,7 +330,7 @@ describe(createYaoyaoKitBehaviour, () => {
 
     const context = createYaoyaoContext(
       0.5,
-      { enemyMap: new Map([["enemy", createEnemyAt(0, -distanceMetres)]]), locomotionState },
+      { enemyMap: new Map([["", createEnemyAt(0, -distanceMetres)]]), locomotionState },
       { ascension: 1 },
     );
     YAOYAO_KIT.elementalBurst.onStart?.(context);
@@ -345,7 +345,7 @@ describe(createYaoyaoKitBehaviour, () => {
 
     const context = createYaoyaoContext(
       0.5,
-      { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]), locomotionState: LocomotionState.Dash },
+      { enemyMap: new Map([["", createEnemyAt(0, -4)]]), locomotionState: LocomotionState.Dash },
       { ascension: 1 },
     );
     YAOYAO_KIT.elementalBurst.onStart?.(context);
@@ -450,7 +450,7 @@ describe(createYaoyaoKitBehaviour, () => {
 
     const context = createYaoyaoContext(
       0.8,
-      { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]), enemyTables },
+      { enemyMap: new Map([["", createEnemyAt(0, -4)]]), enemyTables },
       { constellationCount: 2 },
     );
     YAOYAO_KIT.elementalBurst.onStart?.(context);
@@ -471,7 +471,7 @@ describe(createYaoyaoKitBehaviour, () => {
 
     const context = createYaoyaoContext(
       0.8,
-      { enemyMap: new Map([["enemy", createEnemyAt(0, -4)]]), enemyTables },
+      { enemyMap: new Map([["", createEnemyAt(0, -4)]]), enemyTables },
       { constellationCount: 2 },
     );
     YAOYAO_KIT.elementalBurst.onStart?.(context);
@@ -492,15 +492,15 @@ describe(createYaoyaoKitBehaviour, () => {
     expect(getPartyMember(context.party, YAOYAO_CHARACTER_ID).energy).toBe(0);
   });
 
-  test("constellation 2 gives 3 energy once each 0.8 seconds, however many enemies a radish strikes", () => {
+  test("constellation 2 gives 3 energy once per radish strike, however many enemies it strikes", () => {
     expect.hasAssertions();
 
     const context = createYaoyaoContext(
       0.8,
       {
         enemyMap: new Map([
-          ["first", createEnemyAt(0, -4)],
-          ["second", createEnemyAt(0, -4)],
+          ["", createEnemyAt(0, -4)],
+          [" ", createEnemyAt(0, -4)],
         ]),
         enemyTables,
       },
