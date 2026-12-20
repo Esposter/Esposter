@@ -150,7 +150,9 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     setWallet(pickUp.wallet);
     setBagFullHint(pickUp.overflow);
     if (worldDrop.itemId === MORA_ITEM_ID) events.emit("pickUpMora");
-    events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(worldDrop.itemId) });
+    if (pickUp.overflow < worldDrop.count) {
+      events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(worldDrop.itemId) });
+    }
     worldDrops.value =
       pickUp.overflow > 0
         ? worldDrops.value.map((drop) => (drop === worldDrop ? { ...drop, count: pickUp.overflow } : drop))
@@ -170,8 +172,8 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     );
     setInventory(addition.inventory);
     setBagFullHint(addition.overflow);
-    events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(item.id) });
     if (addition.overflow === 0) {
+      events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(item.id) });
       events.emit("gatheringPickedUp", String(item.id));
       gatheringPlaceIdPickedAtMap.value = new Map([...gatheringPlaceIdPickedAtMap.value, [placeId, getWorldNow()]]);
     }

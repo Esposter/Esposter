@@ -120,7 +120,9 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
       const addition = addDroppedItem(nextInventory, dropped, definition, worldTablesStore.itemRooms);
       nextInventory = addition.inventory;
       if (addition.overflow > 0) overflowDrops.push({ ...dropped, count: addition.overflow });
-      events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(itemId) });
+      if (addition.overflow < dropped.count) {
+        events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(itemId) });
+      }
     }
     setInventory(nextInventory);
     placeWorldDrops(chestPlace, [...opening.drops, ...overflowDrops]);
