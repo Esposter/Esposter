@@ -16,5 +16,7 @@ export const createOcclusionNode = (depthNode: TextureNode, camera: Camera, radi
   const occlusionNode = new GTAONode(depthNode, normalNode, camera);
   occlusionNode.radius.value = radius;
   occlusionNode.thickness.value = radius * OCCLUSION_THICKNESS_SHARE;
+  // Occlusion is soft, so half a side reads the same for about a third of the cost
+  occlusionNode.resolutionScale = 0.5;
   return occlusionNode;
 };
