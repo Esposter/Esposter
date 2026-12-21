@@ -1,4 +1,4 @@
-// @TODO: no upstream issue — genshin-db 5.2.17 declares its ambient types as "@genshin-db/tcg" instead of "genshin-db"; file against theBowja/genshin-db, then import "genshin-db" again
+// @TODO: https://github.com/theBowja/genshin-db/issues/189 — import "genshin-db" and drop the reference once a release declares it
 /// <reference types="genshin-db" />
 import type * as GenshinDb from "@genshin-db/tcg";
 
