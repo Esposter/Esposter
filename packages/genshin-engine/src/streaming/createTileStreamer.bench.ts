@@ -51,7 +51,8 @@ describe(createTileStreamer, () => {
       bench("every tile still generating", () => {
         pendingStreamer.update(wanted, drawn, surrounding);
       }),
-      BENCHMARK_RUN_OPTIONS,
+      // A frame is microseconds, so the default count is noise
+      { ...BENCHMARK_RUN_OPTIONS, iterations: 2000 },
     );
   });
 });

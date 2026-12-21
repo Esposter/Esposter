@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "filepath": "src/vegetation/computeScatterPoints.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 0.019132199999999263,
+              "name": "every candidate refused by the ground",
+              "p99": 0.13184999999999827,
+              "rme": 8.850780030722376,
+              "sampleCount": 500
+            },
+            {
+              "mean": 0.07914179999999923,
+              "name": "every candidate accepted",
+              "p99": 0.23928800000000044,
+              "rme": 6.305584561004514,
+              "sampleCount": 500
+            }
+          ],
+          "fullName": "computeScatterPoints > 500 candidates"
+        },
+        {
+          "benchmarks": [
+            {
+              "mean": 0.12154980000000094,
+              "name": "every candidate refused by the ground",
+              "p99": 0.21451799999995605,
+              "rme": 1.608281329536557,
+              "sampleCount": 500
+            },
+            {
+              "mean": 0.849221200000001,
+              "name": "every candidate accepted",
+              "p99": 1.425881000000006,
+              "rme": 1.4779494605120704,
+              "sampleCount": 500
+            }
+          ],
+          "fullName": "computeScatterPoints > 5000 candidates"
+        }
+      ]
+    }
+  ]
+}

@@ -75,7 +75,9 @@ export const createTileStreamer = <TTile>({
   };
   // Asks for a selection's missing tiles, coarsest level first, while the pending limit has room
   const requestSelectionMissing = (selection: TerrainSelection) => {
-    let coarsestLevel = 0;
+    if (pendingWantedFrameMap.size >= maxPendingCount) return;
+    // Below every level, so a selection with nothing missing is scanned once
+    let coarsestLevel = -1;
     for (let index = 0; index < selection.count; index++) {
       const key = takeOne(selection.keys, index);
       if (!checkIsSettled(key)) coarsestLevel = Math.max(coarsestLevel, getTerrainTileLevel(key));

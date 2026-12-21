@@ -6,18 +6,18 @@
         {
           "benchmarks": [
             {
-              "mean": 0.02423750000000098,
+              "mean": 0.006761899999999414,
               "name": "every tile still generating",
-              "p99": 0.08292947000000425,
-              "rme": 67.46077474672474,
-              "sampleCount": 10
+              "p99": 0.011308000000005612,
+              "rme": 2.511426132947831,
+              "sampleCount": 2000
             },
             {
-              "mean": 0.05709580000000187,
+              "mean": 0.011201749999999686,
               "name": "every tile held",
-              "p99": 0.28838322000001315,
-              "rme": 112.93611861360995,
-              "sampleCount": 10
+              "p99": 0.022103999999994524,
+              "rme": 6.751154634065132,
+              "sampleCount": 2000
             }
           ],
           "fullName": "createTileStreamer > 64 tiles a frame"
@@ -25,18 +25,18 @@
         {
           "benchmarks": [
             {
-              "mean": 0.22602519999999798,
+              "mean": 0.11185260000000037,
               "name": "every tile still generating",
-              "p99": 0.24505755999999196,
-              "rme": 3.2189624068400784,
-              "sampleCount": 10
+              "p99": 0.24130100000002358,
+              "rme": 0.9502227830976252,
+              "sampleCount": 2000
             },
             {
-              "mean": 0.32357510000000217,
+              "mean": 0.17454055000000107,
               "name": "every tile held",
-              "p99": 0.39467499999998834,
-              "rme": 6.232777900968137,
-              "sampleCount": 10
+              "p99": 0.38850700000002175,
+              "rme": 0.9610446985943668,
+              "sampleCount": 2000
             }
           ],
           "fullName": "createTileStreamer > 1024 tiles a frame"

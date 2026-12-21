@@ -9,22 +9,22 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 5cd6dcac4a
-- Node: v26.13.1
-- OS: darwin 27.0.0 (arm64)
-- CPU: Apple M1 × 8
-- RAM: 16.0 GiB
+- Commit: 1284063a9f
+- Node: v26.15.1
+- OS: win32 10.0.19045 (x64)
+- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
+- RAM: 31.9 GiB
 
 ## createTileStreamer > 64 tiles a frame
 
-| task                        | vs base | mean (ms) | ±rme     | p99 (ms) | samples |
-| --------------------------- | ------- | --------- | -------- | -------- | ------- |
-| every tile still generating | 1.00×   | 0.0242    | ±67.46%  | 0.0829   | 10      |
-| every tile held             | 0.42×   | 0.0571    | ±112.94% | 0.2884   | 10      |
+| task                        | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| --------------------------- | ------- | --------- | ------ | -------- | ------- |
+| every tile still generating | 1.00×   | 0.0068    | ±2.51% | 0.0113   | 2000    |
+| every tile held             | 0.6×    | 0.0112    | ±6.75% | 0.0221   | 2000    |
 
 ## createTileStreamer > 1024 tiles a frame
 
 | task                        | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | --------------------------- | ------- | --------- | ------ | -------- | ------- |
-| every tile still generating | 1.00×   | 0.2260    | ±3.22% | 0.2451   | 10      |
-| every tile held             | 0.7×    | 0.3236    | ±6.23% | 0.3947   | 10      |
+| every tile still generating | 1.00×   | 0.1119    | ±0.95% | 0.2413   | 2000    |
+| every tile held             | 0.64×   | 0.1745    | ±0.96% | 0.3885   | 2000    |
