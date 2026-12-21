@@ -1,4 +1,4 @@
-// @TODO: https://github.com/theBowja/genshin-db/issues/189 — import "genshin-db" and drop the reference once a release declares it
+// @TODO: https://github.com/theBowja/genshin-db/issues/189 — import "genshin-db" once a release declares it
 /// <reference types="genshin-db" />
 import type * as GenshinDb from "@genshin-db/tcg";
 
