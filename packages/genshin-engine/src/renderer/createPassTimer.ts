@@ -35,16 +35,18 @@ export const createPassTimer = (renderer: WebGPURenderer): { read: () => Promise
   renderer.inspector = new PassInspector();
   return {
     read: async () => {
+      // Taken before the wait, so a frame drawn during it keeps its labels for the next read
+      const readLabelMap = new Map(passLabelMap);
+      passLabelMap.clear();
       await renderer.resolveTimestampsAsync(TimestampQuery.RENDER);
       await renderer.resolveTimestampsAsync(TimestampQuery.COMPUTE);
       const { backend } = renderer;
       const timings = checkIsTimestampBackend(backend)
-        ? computePassTimings(passLabelMap, (uid) => {
+        ? computePassTimings(readLabelMap, (uid) => {
             const type = uid.startsWith("c:") ? TimestampQuery.COMPUTE : TimestampQuery.RENDER;
             return backend.timestampQueryPool[type]?.timestamps.get(uid);
           })
         : {};
-      passLabelMap.clear();
       return timings;
     },
   };
