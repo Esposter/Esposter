@@ -50,6 +50,10 @@ This file is an **index and a process**, never a reference. Anything explaining 
 | `packages/vue-threejs-headless`       | `vue-threejs-headless`       | Headless Vue components and composables over three.js: a canvas, its render loop, and the attach and dispose of each scene piece's objects, with no styling of its own                                   |
 | `scripts`                             | `@esposter/scripts`          | The repo's own tooling: workspace graph, reports, sweeps                                                                                                                                                 |
 
+## Original work
+
+Build original games, characters, art, levels, music and text, never a copy of someone else's, whether made by hand or by extracting or tracing theirs; being non-profit or a benchmark does not change this. A reference informs a general technique, and the result has its own name and look. The Genshin packages and specs predate this rule and do not meet it, so they are not a pattern to extend.
+
 ## Commands
 
 From `apps/web/` unless noted. Always `pnpm`, never `npx`/`npm`.
