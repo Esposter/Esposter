@@ -5,11 +5,11 @@ import {
   OWED_REFERENCE_REGEX,
 } from "#src/services/genshinParity/componentReference/constants";
 
-// The component folders nothing judges, each named with what it lacks. A folder with a committed snapshot is held by it.
-// Any other is judged by its nearest ledger row, the row at or above it, when that row's judged clause names a screen or
-// A reference id that judges it, says why the folder has no 2D frame, or its open clause lists the folder's reference as
-// Owed. An owed reference is a debt the ledger records, not a judge, so it leaves once the folder is held. Every other
-// Folder is unjudged, the unjudged ones named
+// The component folders nothing judges, each named with what it lacks. A folder with a committed snapshot is held by
+// It. Any other is judged by its nearest ledger row, the row at or above it, when that row's judged clause names a
+// Screen or a reference id that judges it, says why the folder has no 2D frame, or its open clause lists the folder's
+// Reference as owed. An owed reference is a debt the ledger records, not a judge, so it leaves once the folder is
+// Held. Every other folder is unjudged, the unjudged ones named
 export const findUnjudgedComponents = (
   folders: readonly string[],
   rows: readonly { folders: string[]; notes: string }[],
@@ -24,7 +24,7 @@ export const findUnjudgedComponents = (
           .filter((rowFolder) => folder === rowFolder || folder.startsWith(`${rowFolder}/`))
           .map((rowFolder) => ({ depth: rowFolder.length, notes })),
       )
-      .toSorted((a, b) => b.depth - a.depth);
+      .toSorted((firstRow, secondRow) => secondRow.depth - firstRow.depth);
     if (!nearest) return [`${folder}: no ledger row covers it`];
     const clause = JUDGED_CLAUSE_REGEX.exec(nearest.notes)?.groups?.clause ?? "";
     const judges = Array.from(clause.matchAll(JUDGE_NAME_REGEX), ([name]) => name).some((name) =>

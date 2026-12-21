@@ -1,9 +1,9 @@
+import { checkCommittedSnapshot } from "#src/services/genshinParity/componentReference/checkCommittedSnapshot";
 import { checkIsDrawn } from "#src/services/genshinParity/componentReference/checkIsDrawn";
 import { COMPONENT_REFERENCE_LEDGER_PATH } from "#src/services/genshinParity/componentReference/constants";
 import { findHeldComponents } from "#src/services/genshinParity/componentReference/findHeldComponents";
 import { findUncoveredComponents } from "#src/services/genshinParity/componentReference/findUncoveredComponents";
 import { findUnjudgedComponents } from "#src/services/genshinParity/componentReference/findUnjudgedComponents";
-import { hasCommittedSnapshot } from "#src/services/genshinParity/componentReference/hasCommittedSnapshot";
 import { listComponentPaths } from "#src/services/genshinParity/componentReference/listComponentPaths";
 import { readCitedComponents } from "#src/services/genshinParity/componentReference/readCitedComponents";
 import { readComponentBarrel } from "#src/services/genshinParity/componentReference/readComponentBarrel";
@@ -68,7 +68,7 @@ describe("genshinComponentReference", () => {
   const componentFolders = componentPaths
     .filter((path) => posix.basename(path) === COMPONENT_FILE_NAME)
     .map((path) => posix.dirname(path));
-  const snapshotFolders = new Set(componentFolders.filter((folder) => hasCommittedSnapshot(folder)));
+  const snapshotFolders = new Set(componentFolders.filter((folder) => checkCommittedSnapshot(folder)));
   const judgingNames = new Set([...referencedScreens, ...referencedEntries.map(([id]) => id)]);
 
   test(

@@ -12,8 +12,8 @@ export const COMPONENT_REFERENCE_LEDGER_PATH: string = join(
   LEDGER_DIRECTORY,
   "component-reference.md",
 );
-// A row's first cell, opening with a backticked folder; the cell may name several, comma separated, and the cell after it
-// Holds the row's notes
+// A row's first cell, opening with a backticked folder; the cell may name several, comma separated, and the cell after
+// It holds the row's notes
 export const LEDGER_ROW_REGEX = /^\|(?<unit>\s*`[^|\n]*)\|(?<notes>[^\n]*)/gmu;
 // The clause of a row's notes that names what judges its folder: from `Judged:` to the `Open:` that follows, or the end
 export const JUDGED_CLAUSE_REGEX = /Judged:(?<clause>.*?)(?:Open:|$)/u;

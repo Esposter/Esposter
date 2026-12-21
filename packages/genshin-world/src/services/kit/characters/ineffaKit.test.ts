@@ -133,6 +133,20 @@ const readEnergyAfterSkill = (random: () => number, frames: number): number => {
   return member.energy;
 };
 
+// Supreme Instruction: Cyclonic Exterminator with Ineffa at the given ascension and attack, and the buffs it leaves
+const castBurstBuffs = (ascension: number, attack: number): KitBuff[] => {
+  const combatant = {
+    ...createIneffaCombatant(),
+    ascension,
+    attributes: computeCharacterAttributes([{ attribute: Attribute.Attack, value: attack }]),
+  };
+  const kitEffectState: KitEffectState = { effects: [] };
+  INEFFA_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
+  return kitEffectState.effects.filter(
+    (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.source === PERMUTATION_SOURCE,
+  );
+};
+
 describe(createIneffaKitBehaviour, () => {
   const SHIELD_ATTACK_RATIO = 2.21184;
   const SHIELD_BASE_HEALTH = 1386.6759;
@@ -377,20 +391,6 @@ describe(createIneffaKitBehaviour, () => {
   });
 
   const OTHER_CHARACTER_ID = 10_000_001;
-
-  // Supreme Instruction: Cyclonic Exterminator with Ineffa at the given ascension and attack, and the buffs it leaves
-  const castBurstBuffs = (ascension: number, attack: number): KitBuff[] => {
-    const combatant = {
-      ...createIneffaCombatant(),
-      ascension,
-      attributes: computeCharacterAttributes([{ attribute: Attribute.Attack, value: attack }]),
-    };
-    const kitEffectState: KitEffectState = { effects: [] };
-    INEFFA_KIT.elementalBurst.onStart?.(createKitTestContext(combatant, { kitEffectState }));
-    return kitEffectState.effects.filter(
-      (effect): effect is KitBuff => effect.kind === KitEffectKind.Buff && effect.source === PERMUTATION_SOURCE,
-    );
-  };
 
   test("panoramic Permutation Protocol's passive takes effect at its ascension phase", () => {
     expect.hasAssertions();

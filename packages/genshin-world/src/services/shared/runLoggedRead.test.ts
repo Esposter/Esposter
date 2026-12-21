@@ -2,6 +2,8 @@ import { runLoggedRead } from "#src/services/shared/runLoggedRead";
 import { InvalidOperationError, noop, Operation } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+const checkLive = () => false;
+
 describe(runLoggedRead, () => {
   const RESULT = 1;
   const ERROR = new InvalidOperationError(Operation.Read, runLoggedRead.name, "a read that fails");
@@ -38,10 +40,8 @@ describe(runLoggedRead, () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
     const onResult = vi.fn<(result: number) => void>();
     const onError = vi.fn<() => void>();
-    const isLive = () => false;
-
-    await runLoggedRead(() => Promise.resolve(RESULT), onResult, { isLive });
-    await runLoggedRead(() => Promise.reject(ERROR), noop, { isLive, onError });
+    await runLoggedRead(() => Promise.resolve(RESULT), onResult, { checkLive });
+    await runLoggedRead(() => Promise.reject(ERROR), noop, { checkLive, onError });
 
     expect(onResult).not.toHaveBeenCalled();
     expect(consoleError).not.toHaveBeenCalled();

@@ -48,7 +48,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     onError: () => void = noop,
   ): Promise<void> => {
     const { signal } = sessionController;
-    return runLoggedRead(read, onResult, { isLive: () => !signal.aborted, onError });
+    return runLoggedRead(read, onResult, { checkLive: () => !signal.aborted, onError });
   };
   const onWorldReady = (callback: () => void) => {
     if (isWorldReady.value) callback();
