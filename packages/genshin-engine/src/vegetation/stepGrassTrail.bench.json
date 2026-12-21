@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "filepath": "src/vegetation/stepGrassTrail.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 0.2930598000000027,
+              "name": "standing still",
+              "p99": 0.471866999999994,
+              "rme": 2.0812328844066927,
+              "sampleCount": 500
+            },
+            {
+              "mean": 0.4740174000000005,
+              "name": "running",
+              "p99": 0.8096460000000003,
+              "rme": 3.977178028699721,
+              "sampleCount": 500
+            }
+          ],
+          "fullName": "stepGrassTrail > a frame"
+        }
+      ]
+    }
+  ]
+}

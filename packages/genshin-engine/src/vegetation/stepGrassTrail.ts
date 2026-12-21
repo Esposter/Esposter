@@ -23,19 +23,24 @@ export const stepGrassTrail = (trail: GrassTrail, position: Vector2, velocity: V
   for (let index = 0; index < bends.length; index++) bends[index] = takeOne(bends, index) * decay;
   const centreCellX = computeGrassTrailCell(position.x, GRASS_TRAIL_TEXEL_SIZE);
   const centreCellZ = computeGrassTrailCell(position.y, GRASS_TRAIL_TEXEL_SIZE);
-  trail.center.value.set((centreCellX + 0.5) * GRASS_TRAIL_TEXEL_SIZE, (centreCellZ + 0.5) * GRASS_TRAIL_TEXEL_SIZE);
-  const firstCellOffset = -GRASS_TRAIL_TEXELS / 2;
-  for (let row = 0; row < GRASS_TRAIL_TEXELS; row++)
-    for (let column = 0; column < GRASS_TRAIL_TEXELS; column++) {
-      const cellX = centreCellX + firstCellOffset + column;
-      const cellZ = centreCellZ + firstCellOffset + row;
-      const texelIndex = computeGrassTrailTexelIndex(cellX, cellZ);
-      if (cells[texelIndex * 2] === cellX && cells[texelIndex * 2 + 1] === cellZ) continue;
-      cells[texelIndex * 2] = cellX;
-      cells[texelIndex * 2 + 1] = cellZ;
-      bends[texelIndex * 2] = 0;
-      bends[texelIndex * 2 + 1] = 0;
-    }
+  const centreX = (centreCellX + 0.5) * GRASS_TRAIL_TEXEL_SIZE;
+  const centreZ = (centreCellZ + 0.5) * GRASS_TRAIL_TEXEL_SIZE;
+  // The square covers new cells only on the frame its centre moves
+  if (trail.center.value.x !== centreX || trail.center.value.y !== centreZ) {
+    trail.center.value.set(centreX, centreZ);
+    const firstCellOffset = -GRASS_TRAIL_TEXELS / 2;
+    for (let row = 0; row < GRASS_TRAIL_TEXELS; row++)
+      for (let column = 0; column < GRASS_TRAIL_TEXELS; column++) {
+        const cellX = centreCellX + firstCellOffset + column;
+        const cellZ = centreCellZ + firstCellOffset + row;
+        const texelIndex = computeGrassTrailTexelIndex(cellX, cellZ);
+        if (cells[texelIndex * 2] === cellX && cells[texelIndex * 2 + 1] === cellZ) continue;
+        cells[texelIndex * 2] = cellX;
+        cells[texelIndex * 2 + 1] = cellZ;
+        bends[texelIndex * 2] = 0;
+        bends[texelIndex * 2 + 1] = 0;
+      }
+  }
   const speed = Math.hypot(velocity.x, velocity.y);
   if (speed > 0) {
     const stampCellRadius = Math.ceil(GRASS_TRAIL_STAMP_RADIUS / GRASS_TRAIL_TEXEL_SIZE);
