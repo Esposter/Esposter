@@ -1,7 +1,7 @@
 import type { Color, Matrix3 } from "three";
 import type { UniformNode } from "three/webgpu";
 
-// What the post chain reads that a region or the tuning panel may change without rebuilding it
+// What the post chain reads that a region or a caller may change without rebuilding it
 export interface PostUniforms {
   godraysColor: UniformNode<"color", Color>;
   gradeIntensity: UniformNode<"float", number>;

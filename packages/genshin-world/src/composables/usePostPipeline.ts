@@ -24,7 +24,7 @@ export interface PostPipelineHost {
 // The engine's post chain draws each frame in place of the host's plain render of the scene. The camera registers after
 // The canvas mounts, so the chain is built once the camera exists, and rebuilt only when the camera, the tier or the
 // Occlusion's reach changes. Called from a component inside the host's canvas, whose context it reads. The chain is
-// Handed back so the tuning panel reaches its passes. Under the witness render the chain resolves edges without a
+// Under the witness render the chain resolves edges without a
 // Temporal history, and a host that asks is handed what it renders with
 export const usePostPipeline = (
   host: PostPipelineHost,
@@ -45,29 +45,19 @@ export const usePostPipeline = (
   // The sky the scene draws and its cloud layer, handed on with what it renders with
   sky?: SkyUniforms,
   cloudLayer?: CloudLayerUniforms,
-  // Whether the chain resolves with TRAA, which a developer's pass switch turns off for SMAA, the tier's own fallback
-  isTemporalAntialiasingOn: MaybeRefOrGetter<boolean> = true,
 ) => {
   const witness = inject(SceneWitnessKey, null);
   const sceneContext = inject(SceneContextKey, null);
   const postPipeline = shallowRef<PostPipeline>();
 
   watchImmediate(
-    [
-      () => host.camera(),
-      () => toValue(qualityTier),
-      () => toValue(occlusionRadius),
-      () => toValue(isTemporalAntialiasingOn),
-    ],
-    ([activeCamera, newQualityTier, newOcclusionRadius, newIsTemporalAntialiasingOn]) => {
+    [() => host.camera(), () => toValue(qualityTier), () => toValue(occlusionRadius)],
+    ([activeCamera, newQualityTier, newOcclusionRadius]) => {
       postPipeline.value?.dispose();
       // The witness settles a view in one frame, which a temporal resolve's history and jitter cannot
-      const tierSettings = witness
+      const qualityTierSettings = witness
         ? { ...QualityTierSettingsMap[newQualityTier], antialiasingMode: AntialiasingMode.Smaa }
         : QualityTierSettingsMap[newQualityTier];
-      const qualityTierSettings = newIsTemporalAntialiasingOn
-        ? tierSettings
-        : { ...tierSettings, antialiasingMode: AntialiasingMode.Smaa };
       // The reach the frame draws, so the witness's occlusion target draws what the scene does
       const drawnOcclusionRadius = qualityTierSettings.isOcclusionEnabled ? newOcclusionRadius : 0;
       const renderer = host.renderer();

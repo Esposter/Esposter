@@ -34,15 +34,8 @@ export const DATA_FETCH_TIMEOUT_MS = 10_000;
 // A failed read the world repeats on its own, since nothing the player does repeats it, is read again this long after
 export const DATA_FETCH_RETRY_MS = 5000;
 // The game clock's speed in game minutes a real second, from standing still to the fastest it runs: the look's clock
-// And the console's timescale both hold to this range
+// And the timescale command both hold to this range
 export const GAME_MINUTES_PER_SECOND_RANGE = { max: 60, min: 0 };
-// How far the tuning panel moves a grade's tint each way, and a tint's channels by the tuple key it writes through
-export const TUNING_TINT_RANGE = 0.1;
-export const TUNING_TINT_CHANNELS = [
-  { key: "0", name: "red" },
-  { key: "1", name: "green" },
-  { key: "2", name: "blue" },
-] as const;
 // The character's body and the free camera move in fixed steps of a sixtieth of a second, so a motion is the same at
 // Any frame rate
 export const FIXED_STEP_SECONDS = 1 / 60;

@@ -3,7 +3,7 @@ import type { UnderwaterFogState } from "#src/models/water/UnderwaterFogState";
 import type { WaterUniforms } from "#src/models/water/WaterUniforms";
 
 // Under the water the haze is the water's own: an even fog in its colour, thick from the eye outward. Diving saves
-// The fog above and surfacing gives it back, so whatever set it above, the sky or the tuning panel, keeps its values.
+// The fog above and surfacing gives it back, so whatever set it above, the sky or a caller, keeps its values.
 // The colour is written every frame under water, since the sky writes the fog's colour every frame, and so is the
 // Density: one found changed from what the water last wrote was written by what sets the fog above, a weather changing,
 // So it is that fog's new density, saved for surfacing

@@ -62,7 +62,6 @@ import { useSceneExports } from "#src/composables/useSceneExports";
 import { useAreaWeather } from "#src/composables/world/windrise/useAreaWeather";
 import { useCharacterAvatar } from "#src/composables/world/windrise/useCharacterAvatar";
 import { useFloatingOrigin } from "#src/composables/world/windrise/useFloatingOrigin";
-import { useGenshinTuning } from "#src/composables/world/windrise/useGenshinTuning";
 import { usePostChain } from "#src/composables/world/windrise/usePostChain";
 import { useRegionData } from "#src/composables/world/windrise/useRegionData";
 import { useResidentSpots } from "#src/composables/world/windrise/useResidentSpots";
@@ -252,7 +251,6 @@ const {
   characterBody,
   characterIdPackReaderMap,
   characterLocomotion,
-  devRegistry,
   elementalSight,
   enemyMap,
   fishingProps,
@@ -472,7 +470,7 @@ useSheerColdGauge({
   onSheerCold: (value) => emit("sheerCold", value),
 });
 const gradeLutTexture = own(createGradeLutTexture(WINDRISE_GRADE_OPTIONS));
-const { isTemporalAntialiasingOn, postPipeline } = usePostChain(
+const postPipeline = usePostChain(
   {
     fogUniforms,
     getQualityTier: () => qualityTier,
@@ -496,25 +494,6 @@ const settleTerrain = useSceneReady({
   },
   postPipeline,
 });
-if (devRegistry)
-  useGenshinTuning({
-    devRegistry,
-    fogUniforms,
-    gameClock,
-    getRenderer: () => sceneContext.renderer,
-    gradeLutTexture,
-    gradeOptions: WINDRISE_GRADE_OPTIONS,
-    isTemporalAntialiasingOn,
-    lightUniforms,
-    postPipeline,
-    postUniforms,
-    rampOptions: WINDRISE_RAMP_OPTIONS,
-    rampTexture,
-    skyUniforms,
-    sun,
-    waterUniforms,
-    windUniforms,
-  });
 // The regions' data and grounds, and the spot each resident is shown at, which the world screen reads the residents
 // And the world's ground from, and the clock the Time screen sets the hour of, and the weather the area shows, which a
 // Developer's `state` reads. Whether the regions the camera stands in have arrived is read by a teleport's fade

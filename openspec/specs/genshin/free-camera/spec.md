@@ -10,7 +10,7 @@ The free camera SHALL start from the view the follow camera left when photo mode
 
 #### Scenario: Free camera starts where the follow camera left the view
 
-- **GIVEN** photo mode is active under the tuning panel
+- **GIVEN** photo mode is active in a development build
 - **WHEN** the free camera is mounted
 - **THEN** it starts from the view the follow camera left
 

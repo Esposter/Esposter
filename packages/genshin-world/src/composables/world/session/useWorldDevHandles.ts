@@ -13,7 +13,6 @@ import { createStateCommand } from "#src/services/dev/commands/createStateComman
 import { createTeleportCommand } from "#src/services/dev/commands/createTeleportCommand";
 import { createTimeCommand } from "#src/services/dev/commands/createTimeCommand";
 import { createTimescaleCommand } from "#src/services/dev/commands/createTimescaleCommand";
-import { DEV_SCENARIOS } from "#src/services/dev/scenarios/constants";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
@@ -94,8 +93,6 @@ export const useWorldDevHandles = ({
         createTimeCommand(options),
         createTimescaleCommand(options),
       ],
-      scenarios: DEV_SCENARIOS,
-      variables: [],
     }),
     devRegistry,
   });

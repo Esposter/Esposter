@@ -32,7 +32,6 @@ The design, from each module's job to the order a frame runs in, is `openspec/sp
 - **A material is made once per kind, not per landmark** — `references/materials.md`.
 - **Ground is not outlined** — `references/post-pipeline.md`.
 - **The sun casts through cascades; the god rays read their own sun** — `references/lighting.md`.
-- **A look value is tuned in development's panel, then copied into the region's constants** — `references/tuning.md`.
 - **The ground streams; nothing places a heightfield by hand** — `references/terrain-streaming.md`.
 - **There is one wind** — `references/wind.md`.
 - **Ground is painted by its layers, placed where its terrain places them** — `references/ground-paint.md`.
@@ -69,7 +68,6 @@ The design, from each module's job to the order a frame runs in, is `openspec/sp
 - `references/world-package.md` — when the world package's build, or how its templates compile, is in question.
 - `references/world-systems.md` — when a world system is added, or one system reacts to another.
 - `references/package-boundary.md` — when code is placed in the engine, the world package or the app, or a world component is handed a prop by the app.
-- `references/tuning.md` — when a look value is tuned in development's panel and copied into a region's constants.
 - `references/game-data.md` — when a function reads a table, a word, a fitted scene or an authored world file.
 - `references/save-data.md` — when a system that holds player state adds or changes its save slice.
 - `references/settled-directions.md` — when a proposal matches a Settled line and its full statement is needed.

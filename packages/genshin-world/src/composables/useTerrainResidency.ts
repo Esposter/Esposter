@@ -131,9 +131,6 @@ export const useTerrainResidency = ({
   };
   // The settled read a script waits on, registered while the terrain is mounted, answering for the view the selection
   // Settles and for the tiles in flight behind it
-  useDevRegistration({
-    createHandle: () => ({ commands: [createSettledCommand({ checkIsSettled })], variables: [] }),
-    devRegistry,
-  });
+  useDevRegistration({ createHandle: () => ({ commands: [createSettledCommand({ checkIsSettled })] }), devRegistry });
   return { disposeTileMesh, endRefresh, failTile, getRing, ringDrawnKeysMap, ringMap, tileStreamer };
 };

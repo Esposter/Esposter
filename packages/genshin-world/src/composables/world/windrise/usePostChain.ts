@@ -3,7 +3,6 @@ import type { FogUniforms, PostUniforms, QualityTier, SightUniforms, SkyUniforms
 import type { Data3DTexture, Scene } from "three";
 
 import { usePostPipeline } from "#src/composables/usePostPipeline";
-import { ref } from "vue";
 
 interface PostChainOptions {
   fogUniforms: FogUniforms;
@@ -33,10 +32,8 @@ export const usePostChain = (
     skyUniforms,
   }: PostChainOptions,
   host: PostPipelineHost,
-) => {
-  // A developer switches TRAA off to see what its resolve costs, and the world's chain falls back to SMAA meanwhile
-  const isTemporalAntialiasingOn = ref(true);
-  const postPipeline = usePostPipeline(
+) =>
+  usePostPipeline(
     host,
     getQualityTier,
     {
@@ -48,8 +45,4 @@ export const usePostChain = (
     },
     0,
     skyUniforms,
-    undefined,
-    isTemporalAntialiasingOn,
   );
-  return { isTemporalAntialiasingOn, postPipeline };
-};

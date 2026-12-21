@@ -1,6 +1,6 @@
 ## Purpose
 
-Genshin's anime environment look on three's WebGPU renderer. Light falls on a painted ramp rather than a physical curve, shade is the sky's colour, a rim catches the lit edges, and outlines run around every object but the ground, thinning with distance. The sun casts through fading cascades. After the scene, screen-space occlusion darkens creases where a scene asks for it, god rays march through a shadow of their own, a height fog hazes the far and the low in the sky's colour, bloom lifts the brightest light, and a colour grade and temporal anti-aliasing finish the frame. Development has a tuning panel over all of it (`packages/genshin-engine/src/nodes/createToonMaterial.ts`, `packages/genshin-engine/src/post/createPostPipeline.ts`, `packages/genshin-engine/src/post/createHeightFogNode.ts`, `packages/genshin-engine/src/atmosphere/createSunLight.ts`, `packages/genshin-world/src/composables/world/windrise/useGenshinTuning.ts`).
+Genshin's anime environment look on three's WebGPU renderer. Light falls on a painted ramp rather than a physical curve, shade is the sky's colour, a rim catches the lit edges, and outlines run around every object but the ground, thinning with distance. The sun casts through fading cascades. After the scene, screen-space occlusion darkens creases where a scene asks for it, god rays march through a shadow of their own, a height fog hazes the far and the low in the sky's colour, bloom lifts the brightest light, and a colour grade and temporal anti-aliasing finish the frame. The passes are built here (`packages/genshin-engine/src/nodes/createToonMaterial.ts`, `packages/genshin-engine/src/post/createPostPipeline.ts`, `packages/genshin-engine/src/post/createHeightFogNode.ts`, `packages/genshin-engine/src/atmosphere/createSunLight.ts`).
 
 ## Requirements
 
@@ -251,31 +251,3 @@ Lowering the quality tier SHALL reduce detail and cost, and SHALL NOT remove the
 - **GIVEN** a scene is already mounted
 - **WHEN** the quality tier is changed
 - **THEN** the change takes effect the next time the scene mounts
-
-### Requirement: Development offers a live tuning panel and production shows none
-
-In a development build the look SHALL be tunable live from a panel, and a production build SHALL show no tuning panel.
-
-#### Scenario: A developer tunes a value live
-
-- **GIVEN** a development build is running
-- **WHEN** the developer moves a look slider
-- **THEN** the frame changes at once
-
-#### Scenario: Tuned values are not kept across a reload
-
-- **GIVEN** the developer has tuned the look
-- **WHEN** the page reloads
-- **THEN** the look returns to the values the scene defines
-
-#### Scenario: A production build shows no tuning panel
-
-- **GIVEN** a production build is running
-- **WHEN** the world opens
-- **THEN** no tuning panel appears
-
-#### Scenario: An automated browser run shows no panel over the frame
-
-- **GIVEN** a browser driven by automation loads the world
-- **WHEN** the frame is captured
-- **THEN** no development panel covers the frame

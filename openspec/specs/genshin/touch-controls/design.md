@@ -39,7 +39,7 @@ flowchart LR
 
 - **The stick's sizes are the game's canvas units.** Its back and head scale with the screen as the game's do, so its reach and its clearance are a share of the screen rather than a fixed distance on the glass. Its rings and arcs are measured on the newest recording, which another phone's draws 0.9 times as large, so the game sizes it by device. The chevrons' shape, the back's stroke and the arrow's size are provisional, too small on the recordings to measure, and so is the look's turn for a pixel of a drag, until a drag is measured ([roadmap](../../../changes/genshin-roadmap/tasks.md)). The stick's fade is provisional too, as the game's fade on it is not measured.
 - **The clearance is the 16:9 recording's on every screen.** The owner's account gives where the stick appears, not the margin a wider phone's stick keeps from its edges, so the clamp keeps the 16:9 clearance on every shape (`packages/genshin-world/src/services/hud/constants.ts`), provisional until that margin is measured (under Open). The fixed stick's per-shape placement, which stood further in on the wider recordings, is gone with it.
-- **The tuning panel's free camera rises by touch but does not fall.** The game's touch layout has no button to descend, so the free camera flown by touch climbs on the jump button and has no way back down (`packages/genshin-world/src/components/Hud/Actions/Index.vue`, whose four buttons include no descend).
+- **Development's free camera rises by touch but does not fall.** The game's touch layout has no button to descend, so the free camera flown by touch climbs on the jump button and has no way back down (`packages/genshin-world/src/components/Hud/Actions/Index.vue`, whose four buttons include no descend).
 
 ## Sources
 

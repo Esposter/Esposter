@@ -27,7 +27,7 @@ import { computed } from "vue";
 import { SceneCanvas, ScenePerspectiveCamera, SceneRenderMode } from "vue-threejs-headless";
 
 type CharacterProps = InstanceType<typeof WorldCharacter>["$props"];
-// The world on its canvas: the camera and the character the player walks, and the free camera the tuning panel moves.
+// The world on its canvas: the camera and the character the player walks, and development's free camera.
 // Windrise is the scene the ground, landmarks and enemies are drawn in.
 // Those children use the renderer's context, so they mount only inside it.
 // Its refs are the session's, which reads the scene's parts through them

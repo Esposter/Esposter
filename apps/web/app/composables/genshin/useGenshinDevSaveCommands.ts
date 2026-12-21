@@ -73,7 +73,7 @@ export const useGenshinDevSaveCommands = ({
       runScope.run(
         () => readDevSaveTables(gameDataBaseUrl, regionDataBaseUrl, language, gameText),
         (tables) => {
-          unregister = devRegistry.register({ commands: createCommands(tables), variables: [] });
+          unregister = devRegistry.register({ commands: createCommands(tables) });
         },
       ),
     ).match(noop, console.error);

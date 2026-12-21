@@ -43,7 +43,7 @@ interface WindriseSkyOptions {
   windUniforms: WindUniforms;
 }
 // Windrise's sky and the game's clock running under it, which the sun's shadow follows: the clock starts at its held
-// Minute or the region's start, and a minute held anew is set on it. The clock is handed back for the tuning panel and
+// Minute or the region's start, and a minute held anew is set on it. The clock is handed back for
 // The clock control to set
 export const useWindriseSky = ({
   checkIsHeld,

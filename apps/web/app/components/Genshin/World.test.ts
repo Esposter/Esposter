@@ -14,7 +14,7 @@ vi.mock(import("#src/composables/genshin/useGenshinDevSaveCommands"), () => ({
   useGenshinDevSaveCommands: vi.fn<typeof useGenshinDevSaveCommands>(),
 }));
 
-// The developer surface on its own, since the world mounts none where the test environment strips its block
+// The developer commands on their own, since the world mounts none where the test environment strips its block
 const mountDevSurface = () =>
   mountSuspendedInHost(GenshinDev, {
     props: {
@@ -63,27 +63,6 @@ describe("genshinWorld", () => {
     expect(worldScreen.props("isTuning")).toBe(false);
   });
 
-  test("development build offers the console and the panel", async () => {
-    expect.hasAssertions();
-
-    // A happy-dom window reports every browser as automated, so a person's browser is stubbed as one
-    vi.spyOn(window.navigator, "webdriver", "get").mockReturnValue(false);
-    const component = await mountDevSurface();
-    await flushPromises();
-    // Both are closed until their shortcut opens them, so the player presses each key and the frames are drawn
-    document.body.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "`" }));
-    document.body.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "F2" }));
-    await flushPromises();
-
-    // The panel's first section is the stats overlay's, so its frame is drawn inside the panel
-    expect(component.findAll("h2").map((frame) => frame.text())).toStrictEqual([
-      "Developer console",
-      "Developer panel",
-      "Overlay",
-    ]);
-    expect(window).not.toHaveProperty("__dev");
-  });
-
   test("production build offers neither", async () => {
     expect.hasAssertions();
 
@@ -95,10 +74,9 @@ describe("genshinWorld", () => {
     expect(window).not.toHaveProperty("__dev");
   });
 
-  test("browser driven by automation registers commands and mounts no surface", async () => {
+  test("development build registers the commands on the window and draws nothing", async () => {
     expect.hasAssertions();
 
-    vi.spyOn(window.navigator, "webdriver", "get").mockReturnValue(true);
     const component = await mountDevSurface();
     await flushPromises();
 

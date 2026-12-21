@@ -28,7 +28,7 @@ interface SkyOptions {
 }
 // The sky as the scene's background, and the game's clock running under it: every frame the day moves on by the
 // Frame's time, the keyframes are sampled at the new minute, and the result is written into everything the sky
-// Lights, and the clouds drift with the wind. The clock is handed back for the tuning panel and the clock control to
+// Lights, and the clouds drift with the wind. The clock is handed back for the clock control to
 // Set
 export const useSky = ({
   checkIsHeld,

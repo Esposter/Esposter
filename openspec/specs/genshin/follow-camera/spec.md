@@ -136,7 +136,7 @@ Photo mode SHALL hold the character where it stands and keep the camera orbiting
 
 #### Scenario: Tuning panel hands the view to the free camera
 
-- **GIVEN** the tuning panel is open in photo mode
+- **GIVEN** a development build is in photo mode
 - **WHEN** photo mode is active
 - **THEN** the view is handed to the free camera rather than the orbit
 
