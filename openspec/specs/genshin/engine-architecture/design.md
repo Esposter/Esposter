@@ -11,7 +11,7 @@ The Genshin program is long: terrain, water, vegetation, every region, then a ch
 
   | Module       | Its job                                                                                                                                             |
   | :----------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | `renderer`   | builds `WebGPURenderer` and owns the quality tier                                                                                                   |
+  | `renderer`   | builds `WebGPURenderer`, owns the quality tier and times its passes                                                                                 |
   | `clock`      | the game's day, advanced by each frame's seconds                                                                                                    |
   | `world`      | the floating origin's shift, and how far the camera stands from an area's outline                                                                   |
   | `simulation` | fixed steps from an accumulator, at most five a frame, so a motion is the same at any rate                                                          |

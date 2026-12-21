@@ -42,12 +42,14 @@ export const createInstanceCulling = ({ count, indexCount, isVisible }: Instance
   const resetCount = Fn(() => {
     atomicStore(counter.element(CULLING_INSTANCE_COUNT_INDEX), uint(0));
   })().compute(1);
+  resetCount.name = "cull reset";
   const cullInstances = Fn(() => {
     If(isVisible(float(instanceIndex)).greaterThan(0), () => {
       const slot = atomicAdd(counter.element(CULLING_INSTANCE_COUNT_INDEX), uint(1));
       survivors.element(slot).assign(uint(instanceIndex));
     });
   })().compute(count);
+  cullInstances.name = "cull";
   return {
     cull: (renderer: Renderer) => {
       dispatch(renderer, resetCount);
