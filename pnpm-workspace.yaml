@@ -41,7 +41,7 @@ catalog:
   "@codemirror/language": ^6.13.1
   "@codemirror/language-data": ^6.5.2
   "@codemirror/state": ^6.7.6
-  "@dxup/nuxt": ^0.5.12
+  "@dxup/nuxt": ^0.5.13
   "@dxup/unimport": ^0.1.2
   "@fission-ai/openspec": ^2.4.1
   "@fontsource/signika": ^5.3.1
@@ -70,7 +70,7 @@ catalog:
   "@pinia/nuxt": ^1.0.4
   "@pulumi/cloudflare": ^6.25.0
   "@pulumi/github": ^6.15.1
-  "@pulumi/pulumi": ^3.281.0
+  "@pulumi/pulumi": ^3.282.0
   "@standard-schema/spec": ^1.1.0
   "@tiptap/core": ^3.35.3
   "@tiptap/extension-code-block-lowlight": ^3.35.3
@@ -111,10 +111,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.921.0
-  "@vizejs/nuxt": ^0.921.0
-  "@vizejs/unplugin": ^0.921.0
-  "@vizejs/vite-plugin": ^0.921.0
+  "@vizejs/native": ^0.925.0
+  "@vizejs/nuxt": ^0.925.0
+  "@vizejs/unplugin": ^0.925.0
+  "@vizejs/vite-plugin": ^0.925.0
   "@vue/compiler-core": 3.6.0-rc.19
   "@vue/server-renderer": 3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
@@ -150,7 +150,7 @@ catalog:
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
   module-replacements: ^3.5.0
-  msw: ^3.0.12
+  msw: ^3.0.13
   neverthrow: ^8.2.0
   nitro: ^3.0.261211-rc
   node-html-parser: ^9.0.22
@@ -189,7 +189,7 @@ catalog:
   vite-plus: ^1.11.1
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.921.0
+  vize: ^0.925.0
   # @TODO: https://github.com/vuejs/core/issues/16747 — drop every exact Vue pin and the renovate.json hold once a release carries that fix; vize 0.921.0 already emits the newest candidate's createIf (https://github.com/ubugeeei-prod/vize/issues/14953)
   vue: 3.6.0-rc.19
   vue-router: ^5.7.6
@@ -226,7 +226,7 @@ nodeOptions: --max-old-space-size=8192 --trace-warnings
 overrides:
   # node-gyp, pacote and skills still declare tar 7, below the patched 8.0.2 of the advisories Dependabot lists:
   # Drop once no lockfile package resolves below 8.0.2
-  "tar@<8.0.2": ^8.1.10
+  "tar@<8.0.2": ^8.1.12
   # `css-select` 5 and 6 (cheerio under mjml, and svgo) still ask for css-what 6 and 7, below the patched 8.1.0 of
   # GHSA-9j36-46c5-8qff; 8 drops only the CJS build, which Node requires as ESM: drop once no lockfile package resolves
   # below 8.1.0
@@ -237,7 +237,7 @@ overrides:
   # Without it the lockfile resolves minimatch 10.2.6 through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
   # `mjml-cli` and four more, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
   # below 11.0.1
-  "minimatch@<11.0.1": ^11.0.19
+  "minimatch@<11.0.1": ^11.0.20
   # js-beautify, mjml-cli and three npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
   "glob@<15": ^15.0.9

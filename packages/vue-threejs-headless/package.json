@@ -73,6 +73,6 @@
     "vue": "catalog:"
   },
   "inlinedDependencies": {
-    "vize": "0.921.0"
+    "vize": "0.925.0"
   }
 }
