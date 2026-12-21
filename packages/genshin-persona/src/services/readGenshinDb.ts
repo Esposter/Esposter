@@ -1,4 +1,6 @@
-import type * as GenshinDb from "genshin-db";
+// @TODO: no upstream issue — genshin-db 5.2.17 declares its ambient types as "@genshin-db/tcg" instead of "genshin-db"; file against theBowja/genshin-db, then import "genshin-db" again
+/// <reference types="genshin-db" />
+import type * as GenshinDb from "@genshin-db/tcg";
 
 import { createRequire } from "node:module";
 
