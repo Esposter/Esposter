@@ -4,7 +4,7 @@ import { GRASS_TRAIL_TEXELS } from "#src/vegetation/constants";
 import { ByteType, DataTexture, LinearFilter, RepeatWrapping, RGFormat, Vector2 } from "three";
 import { uniform } from "three/tsl";
 
-// An empty trail: no texel bends, and no texel holds a cell yet, so the first step assigns each one its cell
+// An empty trail: no texel bends and none is tracked yet, so a texel's cell is set only when a step stamps it
 export const createGrassTrail = (): GrassTrail => {
   const texelCount = GRASS_TRAIL_TEXELS * GRASS_TRAIL_TEXELS;
   const data = new Int8Array(texelCount * 2);
