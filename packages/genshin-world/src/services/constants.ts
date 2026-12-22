@@ -36,7 +36,7 @@ export const DATA_FETCH_RETRY_MS = 5000;
 // The game clock's speed in game minutes a real second, from standing still to the fastest it runs: the look's clock
 // And the timescale command both hold to this range
 export const GAME_MINUTES_PER_SECOND_RANGE = { max: 60, min: 0 };
-// The character's body and the free camera move in fixed steps of a sixtieth of a second, so a motion is the same at
+// The character's body moves in fixed steps of a sixtieth of a second, so a motion is the same at
 // Any frame rate
 export const FIXED_STEP_SECONDS = 1 / 60;
 // The seed of the world's one seeded random source, which every roll the combat and the kit make draws on, so a

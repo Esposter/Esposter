@@ -28,5 +28,5 @@ flowchart LR
 
 ## Notes
 
-- `weather` waits on a writable weather state, `god` on an invulnerability state, and `noclip` on a free camera that moves the body.
+- `weather` waits on a writable weather state, `god` on an invulnerability state, and `noclip` on a way to move the body through the ground.
 - `hold <control> <seconds>` sends a control's key or button on the window the input reads and lets it go by the frames the session steps, so a hold lasts game frames rather than wall clock.

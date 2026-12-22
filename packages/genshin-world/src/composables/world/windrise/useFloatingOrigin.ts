@@ -7,7 +7,7 @@ import { useSceneFrame } from "vue-threejs-headless";
 // Kilometre out the world is moved back under it. The camera is pulled back by the shift, and the world's group, which
 // Every placed thing is inside, is offset by the new origin within the same frame. The origin is the world coordinate
 // The scene's origin stands on, which the terrain adds to the camera to know where it is, and is owned by the screen,
-// Whose free camera reads it before the shift is made
+// Whose camera reads it before the shift is made
 export const useFloatingOrigin = (origin: Vector3) => {
   const worldGroup = new Group();
   const shift = new Vector3();

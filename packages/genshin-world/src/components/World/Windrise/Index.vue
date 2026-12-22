@@ -215,7 +215,7 @@ interface Props {
   miningOutcropPlaces: GatheringPlace[];
   // The Oculi not yet found, each stood in at its place
   oculusPlaces: OculusPlace[];
-  // The world coordinate the scene's origin stands on, which the screen's free camera reads the ground through
+  // The world coordinate the scene's origin stands on, which the screen's camera reads the ground through
   origin: Vector3;
   // The camps of the ley line outcrops whose fights run, which the world's enemies spawn whole as each fight starts
   outcropCamps: EnemyCamp[];

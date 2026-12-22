@@ -29,18 +29,8 @@ import {
 const getSize = ({ clientHeight, clientWidth }: HTMLElement) => ({ height: clientHeight, width: clientWidth });
 
 const disposeFluidResources = async (resources: FluidResources) => {
-  const {
-    box,
-    controls,
-    disposeRenderTarget,
-    inspector,
-    pmremGenerator,
-    renderer,
-    renderPipeline,
-    sky,
-    stopResize,
-    water,
-  } = resources;
+  const { box, controls, disposeRenderTarget, pmremGenerator, renderer, renderPipeline, sky, stopResize, water } =
+    resources;
   stopResize();
   // Waits for an init still under way. A refused init never started the renderer, so it has no loop to stop and
   // Nothing else to dispose. The refusal was already raised by the setup that awaited it, so it is read here as a
@@ -61,14 +51,11 @@ const disposeFluidResources = async (resources: FluidResources) => {
   pmremGenerator.dispose();
   disposeRenderTarget();
   controls.dispose();
-  // An initialised renderer disposes the inspector it holds, so the inspector is disposed here only without it
   if (isInitialized) await renderer.dispose();
-  else inspector.dispose();
   renderer.domElement.remove();
 };
 
 export const useFluidSimulator = (container: MaybeRefOrGetter<HTMLElement | undefined>) => {
-  const parameters = { azimuth: 180, elevation: 2, exposure: 0.5 };
   // Assigned as soon as every resource exists, before the renderer's init is awaited, so an unmount at any later
   // Point releases what the setup has built, whether the init settles or is refused
   let fluidResources: FluidResources | undefined;
@@ -77,19 +64,12 @@ export const useFluidSimulator = (container: MaybeRefOrGetter<HTMLElement | unde
   onMounted(async () => {
     const containerValue = toValue(container);
     if (!containerValue) return;
-    /* oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the Inspector is the renderer's debug
-       overlay, loaded only once the simulator mounts so it stays out of the server and eager graphs */
-    const { Inspector } = await import("three/examples/jsm/inspector/Inspector.js");
-    // An unmount during the import found no resources to release, so nothing is built after it
-    if (isUnmounted) return;
-
     const renderer = new WebGPURenderer();
     renderer.setPixelRatio(window.devicePixelRatio);
     const { height, width } = getSize(containerValue);
     renderer.setSize(width, height);
     renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.toneMappingExposure = parameters.exposure;
-    const inspector = new Inspector();
+    renderer.toneMappingExposure = 0.5;
     containerValue.append(renderer.domElement);
 
     const scene = new Scene();
@@ -136,8 +116,8 @@ export const useFluidSimulator = (container: MaybeRefOrGetter<HTMLElement | unde
     let renderTarget: RenderTarget | undefined;
 
     const updateSun = () => {
-      const phi = MathUtils.degToRad(90 - parameters.elevation);
-      const theta = MathUtils.degToRad(parameters.azimuth);
+      const phi = MathUtils.degToRad(90 - 2);
+      const theta = MathUtils.degToRad(180);
       sun.setFromSphericalCoords(1, phi, theta);
       sky.sunPosition.value.copy(sun);
       water.sunDirection.value.copy(sun).normalize();
@@ -180,7 +160,6 @@ export const useFluidSimulator = (container: MaybeRefOrGetter<HTMLElement | unde
       box,
       controls,
       disposeRenderTarget: () => renderTarget?.dispose(),
-      inspector,
       pmremGenerator,
       renderer,
       renderPipeline,
@@ -189,38 +168,10 @@ export const useFluidSimulator = (container: MaybeRefOrGetter<HTMLElement | unde
       water,
     };
     await renderer.init();
-    // Attached only once the renderer is up: the inspector's own init awaits the renderer's, and attached before a
-    // Refused init, that await's rejection would go unhandled. Attached before the unmount check, so a renderer the
-    // Unmount released disposes the inspector it holds
-    renderer.inspector = inspector;
     // The unmount has already released what exists, and waited for this init to settle, so nothing more is set up
     if (isUnmounted) return;
 
     updateSun();
-
-    const gui = inspector.createParameters("Settings");
-    // Creating parameters opens their panel, which starts closed behind its button instead
-    inspector.hide();
-    const folderSky = gui.addFolder("Sky");
-    folderSky.add(parameters, "elevation", 0, 90, 0.1).onChange(() => {
-      updateSun();
-    });
-    folderSky.add(parameters, "azimuth", -180, 180, 0.1).onChange(() => {
-      updateSun();
-    });
-    folderSky.add(parameters, "exposure", 0, 1, 0.0001).onChange((value: number) => {
-      renderer.toneMappingExposure = value;
-    });
-    const folderWater = gui.addFolder("Water");
-    folderWater.add(water.distortionScale, "value", 0, 8, 0.1).name("distortionScale");
-    folderWater.add(water.size, "value", 0.1, 10, 0.1).name("size");
-    const folderBloom = gui.addFolder("Bloom");
-    folderBloom.add(bloomPass.strength, "value", 0, 3, 0.01).name("strength");
-    folderBloom.add(bloomPass.radius, "value", 0, 1, 0.01).name("radius");
-    const folderClouds = gui.addFolder("Clouds");
-    folderClouds.add(sky.cloudCoverage, "value", 0, 1, 0.01).name("coverage");
-    folderClouds.add(sky.cloudDensity, "value", 0, 1, 0.01).name("density");
-    folderClouds.add(sky.cloudElevation, "value", 0, 1, 0.01).name("elevation");
 
     await renderer.setAnimationLoop(() => {
       render();

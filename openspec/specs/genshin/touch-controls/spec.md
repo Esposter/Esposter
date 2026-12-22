@@ -110,22 +110,6 @@ The touch controls SHALL be drawn only when the device's main pointer is a finge
 - **THEN** the touch controls are hidden
 - **AND** whatever they held is let go
 
-### Requirement: Free camera climbs on touch but cannot descend
-
-The free camera flown by touch SHALL climb on the jump button, and the touch layout SHALL offer no control that lowers it.
-
-#### Scenario: Free camera climbs by touch
-
-- **GIVEN** the free camera is flown by touch
-- **WHEN** the jump button is held
-- **THEN** the camera rises
-
-#### Scenario: No touch control lowers the free camera
-
-- **GIVEN** the free camera is flown by touch
-- **WHEN** the player looks for a control to descend
-- **THEN** no touch control lowers the camera
-
 ## Open
 
 - [ ] **The recordings' fixed placement of the stick** — contradicted by the owner's account of the mobile client: the stick is not fixed, it appears where a thumb lands on the left half, so a recording's placement is not the game's at every landing. `{data-root}/genshin-parity/captures/touch-controls-mobile.mkv` at about 40, 50 and 60 s shows the ring at one lower-left spot, with a push arc at 50 s, which the owner's account contradicts as the game's placement; `{data-root}/genshin-parity/captures/mobile-touch.png` shows one finger over the stick's area with no stick ring readable.

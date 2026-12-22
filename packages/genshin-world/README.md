@@ -36,7 +36,6 @@ import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
 import "genshin-interface/style.css";
 import "genshin-world/style.css";
 
-const isDevelopment = import.meta.env.DEV;
 const qualityTier = QualityTier.High;
 </script>
 
@@ -47,7 +46,6 @@ const qualityTier = QualityTier.High;
     :create-terrain-worker="() => new TerrainTileWorker()"
     :game-text="ENGLISH_GAME_TEXT"
     :is-paused="false"
-    :is-tuning="isDevelopment"
     :language="GameLanguage.English"
     :quality-tier="qualityTier"
     :server-clock-offset-ms="0"

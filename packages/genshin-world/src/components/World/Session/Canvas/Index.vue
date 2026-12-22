@@ -16,7 +16,6 @@ import type { ShallowRef } from "vue";
 import type { SceneContext } from "vue-threejs-headless";
 
 import WorldCharacter from "#src/components/World/Character/Index.vue";
-import WorldFreeCamera from "#src/components/World/FreeCamera/Index.vue";
 import WorldRealm from "#src/components/World/Realm/Index.vue";
 import WorldSessionLoop from "#src/components/World/Session/Canvas/Loop/Index.vue";
 import WorldWindrise from "#src/components/World/Windrise/Index.vue";
@@ -27,7 +26,7 @@ import { computed } from "vue";
 import { SceneCanvas, ScenePerspectiveCamera, SceneRenderMode } from "vue-threejs-headless";
 
 type CharacterProps = InstanceType<typeof WorldCharacter>["$props"];
-// The world on its canvas: the camera and the character the player walks, and development's free camera.
+// The world on its canvas: the camera and the character the player walks.
 // Windrise is the scene the ground, landmarks and enemies are drawn in.
 // Those children use the renderer's context, so they mount only inside it.
 // Its refs are the session's, which reads the scene's parts through them
@@ -41,7 +40,6 @@ interface Props
       | "gameDataBaseUrl"
       | "heldMinutes"
       | "isPaused"
-      | "isTuning"
       | "regionDataBaseUrl"
       | "sceneExportBaseUrl"
     >,
@@ -154,8 +152,7 @@ const cameraRotation = computed(() => cameraPose && computeCameraRotation(camera
     <template v-else>
       <ScenePerspectiveCamera :far="2000" :fov="45" :look-at="[0, 14, 0]" :position="[62, 26, 58]" />
       <!-- The character walks the world with the camera behind it, held under any screen but the world, as a
-          menu, photo mode or a talk holds it. Photo mode's camera orbits the held character, and under the tuning
-          panel it flies free from where the orbit left it -->
+          menu, photo mode or a talk holds it. Photo mode's camera orbits the held character -->
       <WorldCharacter
         v-if="!isWitnessed && locomotion"
         :ref="sceneRefs.character"
@@ -165,7 +162,7 @@ const cameraRotation = computed(() => cameraPose && computeCameraRotation(camera
         :input-state
         :is-held="screenKind !== ScreenKind.World"
         :is-move-held="isShortcutWheelOpen"
-        :is-orbiting="screenKind === ScreenKind.PhotoMode && !isTuning"
+        :is-orbiting="screenKind === ScreenKind.PhotoMode"
         :kit-context
         :landmark-collider
         :locomotion
@@ -177,14 +174,6 @@ const cameraRotation = computed(() => cameraPose && computeCameraRotation(camera
         @strike-puzzle="(body, hit) => emit('strikePuzzle', body, hit)"
         @trigger-health-change="(change) => emit('triggerHealthChange', change)"
         @trigger-reaction="(enemy, reactions) => emit('triggerReaction', enemy, reactions)"
-      />
-      <WorldFreeCamera
-        v-if="!isWitnessed && screenKind === ScreenKind.PhotoMode && isTuning"
-        :get-ground-height
-        :input-state
-        :is-held="isScreenHeld"
-        :origin
-        :water-level="windriseData.water.level"
       />
     </template>
     <WorldRealm v-if="homeRealmVisit" />

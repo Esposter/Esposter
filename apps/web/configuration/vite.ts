@@ -80,10 +80,6 @@ export const vite: NonNullable<NuxtConfig["vite"]> = {
   resolve: { conditions: ["onnxruntime-web-use-extern-wasm"] },
   ...(process.env.APP_ENV === undefined ? {} : { mode: process.env.APP_ENV }),
   optimizeDeps: {
-    exclude: [
-      // Three's inspector loads extension assets relative to import.meta.url, which breaks from Vite's cache.
-      "three/examples/jsm/inspector/Inspector.js",
-    ],
     // JSON Forms' Ajv is CommonJS and the schema forms only load in a dialog, so it is named through its importer,
     // Whose own copy it is
     // The image studio's worker is the one importer of the last three, and it starts only once its model is held: found

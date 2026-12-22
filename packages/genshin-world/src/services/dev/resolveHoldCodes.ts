@@ -11,7 +11,7 @@ import {
   KEY_CODE_UP,
 } from "genshin-engine";
 
-// The key the input reads each move direction from, the same keys the free camera reads
+// The key the input reads each move direction from
 const DevMoveDirectionKeyCodeMap = {
   [DevMoveDirection.Backward]: KEY_CODE_BACKWARD,
   [DevMoveDirection.Down]: KEY_CODE_DOWN,

@@ -23,8 +23,6 @@ export interface WorldScreenProps {
   heldMinutes?: number | undefined;
   // Whether something covers the world, which then keeps loading but draws no frames until it is shown
   isPaused: boolean;
-  // Whether development offers the free camera in photo mode, which the host decides
-  isTuning: boolean;
   // The reader's game language, whose names the world loads
   language: GameLanguage;
   qualityTier: QualityTier;

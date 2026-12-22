@@ -895,7 +895,6 @@ useWorldSaveSync({
       :is-screen-held="screenBehaviour.isHeld"
       :is-shortcut-wheel-open
       :is-storm-restored
-      :is-tuning
       :is-witnessed
       :kit-context
       :landmark-collider

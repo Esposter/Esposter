@@ -50,7 +50,6 @@ export const VUE_OPTIONS: VueOptions = {
     // These renderless components create scene objects or run controllers in script and keep an empty template.
     {
       files: [
-        "apps/web/app/components/Dungeons/World/Debug/Layer.vue",
         "apps/web/app/components/Visual/Gem/Controls.vue",
         "packages/genshin-world/src/components/Fishing/Props/Index.vue",
         "packages/genshin-world/src/components/Fishing/Scene/Fish/Index.vue",
@@ -61,7 +60,6 @@ export const VUE_OPTIONS: VueOptions = {
         "packages/genshin-world/src/components/Login/Music/Index.vue",
         "packages/genshin-world/src/components/Quest/Beam/Index.vue",
         "packages/genshin-world/src/components/World/Character/Index.vue",
-        "packages/genshin-world/src/components/World/FreeCamera/Index.vue",
         "packages/genshin-world/src/components/World/FrostbearingTree/Index.vue",
         "packages/genshin-world/src/components/World/Landmark/Rock/Index.vue",
         "packages/genshin-world/src/components/World/Session/Canvas/Loop/Index.vue",

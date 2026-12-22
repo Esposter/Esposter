@@ -17,7 +17,7 @@ export const UNDERWATER_FOG_DENSITY = 0.08;
 // How far the sun and the god rays' sun stand from what they look at
 export const SUN_DISTANCE = 120;
 export const RIM_STRENGTH = 0.55;
-// Where a character starts in Windrise: on the slope before the statue, in the free camera's first view, its back to
+// Where a character starts in Windrise: on the slope before the statue, its back to
 // The camera as the game shows a character
 export const WINDRISE_START_POINT: GroundPoint = { x: 36, z: 12 };
 // The oak's bark is its trunk and its leaves are its cards, each the export's mesh of that name

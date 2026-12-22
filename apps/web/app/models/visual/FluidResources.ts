@@ -1,5 +1,4 @@
 import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import type { Inspector } from "three/examples/jsm/inspector/Inspector.js";
 import type { SkyMesh } from "three/examples/jsm/objects/SkyMesh.js";
 import type { WaterMesh } from "three/examples/jsm/objects/WaterMesh.js";
 import type {
@@ -17,7 +16,6 @@ export interface FluidResources {
   box: Mesh<BoxGeometry, MeshStandardMaterial>;
   controls: OrbitControls;
   disposeRenderTarget: () => void;
-  inspector: Inspector;
   pmremGenerator: PMREMGenerator;
   renderer: WebGPURenderer;
   renderPipeline: RenderPipeline;

@@ -28,7 +28,7 @@ The config's widget type is the game's own kind, and a gadget is built as one of
 | GatherPointFinder | `ConfigWidgetOneoffGatherPointDetector`                         | the success and failure crystals of its own gather point type, one pair per detector (`{data-root}/genshin-parity/text/BinOutput/Widget/ConfigWidget.json`, lines 49 to 51, 67 to 69 and 85 to 87: ids 70500007 and 70500011 for 4001001, 70500006 and 70500010 for 4002, 70500029 and 70500030 for 4005, `{data-root}/genshin-parity/text/ExcelBinOutput/GadgetExcelConfigData.json`) |
 | Device            | `ConfigWidgetGadgetBuilder`, `ConfigWidgetMiracleRing`          | a Seelie, a balloon widget and a miracle ring (`{data-root}/genshin-parity/text/ExcelBinOutput/GadgetExcelConfigData.json`, ids 70500014, 70500022 and 70500020)                                                                                                                                                                                                                       |
 
-The rest of the config's widgets, the cameras, the avatar attachments, the water sprite, the ability groups and the toys, are not among the four kinds and are left out of the slice until a page names them (`scripts/src/services/genshinAssets/gadgets/toGadgetRows.ts`). The camera widgets wait on the [free camera](../free-camera/design.md) page.
+The rest of the config's widgets, the cameras, the avatar attachments, the water sprite, the ability groups and the toys, are not among the four kinds and are left out of the slice until a page names them (`scripts/src/services/genshinAssets/gadgets/toGadgetRows.ts`).
 
 ## Cooldowns
 

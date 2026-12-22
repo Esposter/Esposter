@@ -57,7 +57,6 @@ onMounted(() => {
     :game-text
     :is-held
     :is-paused
-    :is-tuning="IS_NUXT_DEVELOPMENT"
     :language
     :quality-tier="GENSHIN_QUALITY_TIER"
     :region-data-base-url="GENSHIN_REGION_DATA_BASE_URL"

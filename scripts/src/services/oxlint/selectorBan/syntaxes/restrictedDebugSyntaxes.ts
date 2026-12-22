@@ -2,13 +2,13 @@ import type { SelectorBanList } from "#src/models/oxlint/selectorBan/SelectorBan
 
 import { TEST_FILE_PATTERNS, VUE_PACKAGES } from "#src/services/oxlint/selectorBan/constants";
 
-// The game's own folders in the Nuxt app: what a debug build changes there is a channel the debug store answers, so the
-// Build is asked in one place, the store, and never beside the thing that is drawn
+// The game's own folders in the Nuxt app, where nothing is drawn or changed for a debug build: development tools answer
+// An agent with data
 export const RESTRICTED_DEBUG_SYNTAXES: SelectorBanList = {
   bans: [
     {
       message:
-        "Read a debug channel from the debug store instead of asking the build: the store is the one place that does. See the debug-channels page.",
+        "Never branch game code on the build: a development tool is a command an agent runs. See the ai-native-tooling skill.",
       selector: "Identifier[name=/^IS_(PRODUCTION|DEVELOPMENT|NUXT_DEVELOPMENT)$/]",
     },
   ],

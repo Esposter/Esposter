@@ -50,7 +50,7 @@ describe("genshinWorld", () => {
     vi.restoreAllMocks();
   });
 
-  test("a build outside Nuxt development mounts the world with no scene exports and no tuning", async () => {
+  test("a build outside Nuxt development mounts the world with no scene exports", async () => {
     expect.hasAssertions();
 
     const component = await mountWorld();
@@ -60,7 +60,6 @@ describe("genshinWorld", () => {
 
     expect(worldScreen.exists()).toBe(true);
     expect(worldScreen.props("sceneExportBaseUrl")).toBe("");
-    expect(worldScreen.props("isTuning")).toBe(false);
   });
 
   test("production build offers neither", async () => {

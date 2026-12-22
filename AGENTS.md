@@ -120,7 +120,6 @@ Every feature is described under `openspec/`, and where its folder lives says wh
 | Lint directives — the four kinds a reason opens with, and the admission test       | `openspec/specs/architecture/lint-directives/design.md`      |
 | Architecture compass — infer or derive from the code, never declare beside it      | `openspec/specs/architecture/write-once/design.md`           |
 | Screen state — the store action sets it, a bus listener never does                 | `openspec/specs/architecture/store-owned-ui-state/design.md` |
-| Debug drawing — named channels through one store, never a build check              | `openspec/specs/architecture/debug-channels/design.md`       |
 | Development tools — data for agents, never a panel or overlay                      | `openspec/specs/architecture/ai-native-tooling/design.md`    |
 | Where an artifact lives — the repo or R2, never one disk                           | `openspec/specs/architecture/recoverability/design.md`       |
 

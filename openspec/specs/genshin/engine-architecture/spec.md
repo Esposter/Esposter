@@ -12,7 +12,7 @@ The engine SHALL be published as its own package of plain modules, which the wor
 
 - **GIVEN** an app mounting the world
 - **WHEN** the world is mounted
-- **THEN** the app hands it only the terrain worker, the address region data is served from, and whether development's free camera is offered
+- **THEN** the app hands it only the terrain worker and the address region data is served from
 
 ### Requirement: The engine names no place and the world holds every place by name
 

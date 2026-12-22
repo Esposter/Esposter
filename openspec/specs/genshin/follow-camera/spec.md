@@ -134,12 +134,6 @@ Photo mode SHALL hold the character where it stands and keep the camera orbiting
 - **WHEN** time passes
 - **THEN** the world clock keeps running (`{cache-root}/genshin-wiki/Page_Time.json` line 29 pauses time for the Paimon Menu "except for Photo Mode")
 
-#### Scenario: Tuning panel hands the view to the free camera
-
-- **GIVEN** a development build is in photo mode
-- **WHEN** photo mode is active
-- **THEN** the view is handed to the free camera rather than the orbit
-
 ## Open
 
 - [ ] **The camera's nearest and furthest distances are the game's** — no source yet: the game's follow-camera distances, not read from a table or a recording; `pnpm -C scripts genshin:assets camera` must print `MIN_CAMERA_ZOOM_RADIUS` and `MAX_RADIUS_MOVING`.

@@ -41,7 +41,6 @@ export const props = {
   gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
   gameText: ENGLISH_GAME_TEXT,
   isPaused: false,
-  isTuning: false,
   language: GameLanguage.English,
   qualityTier: QualityTier.High,
   regionDataBaseUrl: "regions",

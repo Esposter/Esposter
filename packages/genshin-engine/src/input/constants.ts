@@ -1,7 +1,7 @@
 import { GamepadButton } from "#src/models/input/GamepadButton";
 import { MouseButton } from "#src/models/input/MouseButton";
 
-// The keys a free camera reads, by their physical code so a layout does not move them
+// The keys the move axes read, by their physical code so a layout does not move them
 export const KEY_CODE_FORWARD = "KeyW";
 export const KEY_CODE_BACKWARD = "KeyS";
 export const KEY_CODE_LEFT = "KeyA";
