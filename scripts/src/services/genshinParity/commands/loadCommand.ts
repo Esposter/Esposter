@@ -1,5 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
+import { parseScreenSize } from "#src/services/genshinParity/commands/parseScreenSize";
+import { screenArgs } from "#src/services/genshinParity/commands/screenArgs";
 import { buildParityPage } from "#src/services/genshinParity/load/buildParityPage";
 import { ScreenCrossingMap } from "#src/services/genshinParity/load/ScreenCrossingMap";
 import { ScreenLoadBudgetMap } from "#src/services/genshinParity/load/ScreenLoadBudgetMap";
@@ -12,8 +14,7 @@ import { hostname } from "node:os";
 
 export const loadCommand: SubCommandsDef[string] = defineCommand({
   args: {
-    screen: { description: "A screen with a fixture on the parity page", required: true, type: "positional" },
-    width: { default: "1920", description: "Width to draw it at, in pixels", required: false, type: "positional" },
+    ...screenArgs,
     crossing: {
       default: false,
       description:
@@ -27,7 +28,6 @@ export const loadCommand: SubCommandsDef[string] = defineCommand({
       required: false,
       type: "boolean",
     },
-    height: { default: "1080", description: "Height to draw it at, in pixels", required: false, type: "positional" },
     paused: {
       default: false,
       description:
@@ -48,18 +48,18 @@ export const loadCommand: SubCommandsDef[string] = defineCommand({
     // A paused screen draws only the frames it asks for, so nothing it streams after ready would settle
     if (crossing && args.paused)
       throw new InvalidOperationError(Operation.Read, args.screen, "cannot measure its crossing paused");
+    const size = parseScreenSize(args);
     if (!args.dev) buildParityPage();
     const { origin, stop } = await startParityServer(args.dev);
     const reading = await withFinalizerAsync(
       () =>
         loadScreen(
           {
-            height: Number(args.height),
+            ...size,
             pageRoot: `${origin}/parity/`,
             ...(args.paused && { props: { isPaused: true } }),
             ...(crossing && { props: crossing.fromProps }),
             screen: args.screen,
-            width: Number(args.width),
           },
           crossing,
         ),

@@ -80,6 +80,11 @@ A screen with a crossing SHALL load with its crossing's props and, when the cros
 
 The meter SHALL print each figure against its budget and SHALL exit non-zero when a checked figure exceeds its budget or a measured step fails during the initial load or crossing.
 
+#### Scenario: Invalid viewport
+
+- **WHEN** the requested width or height is not a positive whole number of pixels
+- **THEN** the command rejects the dimension before building or serving the page
+
 #### Scenario: Figure within its budget
 
 - **WHEN** every checked figure is within its budget and all measured steps succeeded

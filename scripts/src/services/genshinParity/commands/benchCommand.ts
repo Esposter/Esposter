@@ -1,5 +1,6 @@
 import type { SubCommandsDef } from "citty";
 
+import { parseScreenSize } from "#src/services/genshinParity/commands/parseScreenSize";
 import { screenArgs } from "#src/services/genshinParity/commands/screenArgs";
 import { benchScreen } from "#src/services/genshinParity/page/benchScreen";
 import { parseWholeCount } from "#src/services/shared/parseWholeCount";
@@ -20,11 +21,10 @@ export const benchCommand: SubCommandsDef[string] = defineCommand({
   run: async ({ args }) => {
     await benchScreen({
       frameCount: parseWholeCount(args.frames, "frames", 1),
-      height: Number(args.height),
+      ...parseScreenSize(args),
       props: args.props ? jsonDateParse<Record<string, unknown>>(args.props) : undefined,
       screen: args.screen,
       warmMs: Number(args.warm),
-      width: Number(args.width),
     });
   },
 });

@@ -1,6 +1,7 @@
 import type { SubCommandsDef } from "citty";
 
 import { ParityMotion } from "#src/models/genshinParity/shared/ParityMotion";
+import { parseScreenSize } from "#src/services/genshinParity/commands/parseScreenSize";
 import { screenArgs } from "#src/services/genshinParity/commands/screenArgs";
 import { shootScreen } from "#src/services/genshinParity/shared/shootScreen";
 import { defineCommand } from "citty";
@@ -23,11 +24,10 @@ export const shootCommand: SubCommandsDef[string] = defineCommand({
   },
   run: async ({ args }) => {
     const paths = await shootScreen({
-      height: Number(args.height),
+      ...parseScreenSize(args),
       motion: args.motion,
       screen: args.screen,
       timesMs: args._.slice(3).map(Number),
-      width: Number(args.width),
     });
     for (const path of paths) console.log(path);
   },

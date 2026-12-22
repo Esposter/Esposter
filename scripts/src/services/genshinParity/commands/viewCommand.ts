@@ -1,5 +1,6 @@
 import type { SubCommandsDef } from "citty";
 
+import { parseScreenSize } from "#src/services/genshinParity/commands/parseScreenSize";
 import { screenArgs } from "#src/services/genshinParity/commands/screenArgs";
 import { witnessArg } from "#src/services/genshinParity/commands/witnessArg";
 import { viewScene } from "#src/services/genshinParity/page/viewScene";
@@ -37,13 +38,12 @@ export const viewCommand: SubCommandsDef[string] = defineCommand({
     );
     await viewScene({
       camera: [x, y, z, yaw, pitch, fov],
-      height: Number(args.height),
+      ...parseScreenSize(args),
       familyOffsets: args.offsets ? jsonDateParse<Record<string, [number, number, number]>>(args.offsets) : undefined,
       familyScales: args.scales ? jsonDateParse<Record<string, number>>(args.scales) : undefined,
       isAlone: args.alone,
       props: args.props ? jsonDateParse<Record<string, unknown>>(args.props) : {},
       screen: args.screen,
-      width: Number(args.width),
       witness: args.witness,
     });
   },
