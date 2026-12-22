@@ -114,7 +114,7 @@ Each `QualityTier` sets what the frame spends (`QualityTierSettingsMap`): the sh
 ## Notes
 
 - **Characters are not styled here.** Character shading, with its face shadow map, hair highlights and material masks, is the character page's subject, not yet built. The environment material stays the one the world uses.
-- **The ramp is a small texture, not a TSL function.** A row of sixty-four bytes filtered linearly is as smooth as the function would be, costs one texel fetch, (`packages/genshin-world/src/services/windrise/constants.ts` for its 64 bytes; `packages/genshin-engine/src/materials/createRampTexture.ts` for the linear filter).
+- **The ramp is a small texture, not a TSL function.** A row of sixty-four bytes filtered linearly is as smooth as the function would be, costs one texel fetch (`packages/genshin-world/src/services/windrise/constants.ts` for its 64 bytes; `packages/genshin-engine/src/materials/createRampTexture.ts` for the linear filter).
 - **The god rays' sun is not free.** It lights nothing, but three evaluates every light's shadow in every material that receives shadows. A light three can render a shadow for without any material reading it would remove that.
 
 ## Sources
