@@ -2,7 +2,6 @@ import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/Der
 import type { WitnessGbuffer } from "#src/models/genshinParity/shared/WitnessGbuffer";
 import type { WitnessView } from "genshin-world/parity/models/witness/WitnessView";
 
-import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { openWitnessPage } from "#src/services/genshinParity/shared/openWitnessPage";
 import { readWitnessGbuffer } from "#src/services/genshinParity/shared/readWitnessGbuffer";
 import { setPageWitnessView } from "#src/services/genshinParity/shared/setPageWitnessView";
@@ -16,7 +15,6 @@ export const readReferenceGbuffer = async (
   witness: DerivedAssetComponent,
   camera?: WitnessView["camera"],
 ): Promise<{ gbuffer: WitnessGbuffer; image: Buffer; shot: Buffer }> => {
-  await fetchReferences();
   const { close, image, page } = await openWitnessPage(referenceId, witness);
   return withFinalizerAsync(
     async () => {

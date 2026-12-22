@@ -3,6 +3,7 @@ import type { SubCommandsDef } from "citty";
 import { poseArg } from "#src/services/genshinParity/commands/poseArg";
 import { witnessArg } from "#src/services/genshinParity/commands/witnessArg";
 import { CAMERA_POSE_AXES } from "#src/services/genshinParity/shared/constants";
+import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { readReferenceGbuffer } from "#src/services/genshinParity/shared/readReferenceGbuffer";
 import { toPageCamera } from "#src/services/genshinParity/shared/toPageCamera";
 import { writeWitnessGbuffer } from "#src/services/genshinParity/witness/writeWitnessGbuffer";
@@ -21,6 +22,7 @@ export const gbufferCommand: SubCommandsDef[string] = defineCommand({
     name: "gbuffer",
   },
   run: async ({ args }) => {
+    await fetchReferences();
     const { gbuffer, shot } = await readReferenceGbuffer(
       args.reference,
       args.witness,
