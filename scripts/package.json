@@ -22,7 +22,7 @@
     "ai:ci:watch": "node src/ci/watch/index.ts",
     "ai:citations:sync": "node src/citations/sync/index.ts",
     "ai:dependencies:score": "node src/dependencies/score/index.ts",
-    "ai:engine:probe": "node src/engineProbe/index.ts",
+    "ai:engine:probe": "node --conditions=source src/engineProbe/index.ts",
     "ai:fleet:data": "node src/fleet/data/index.ts",
     "ai:fleet:claim": "node src/fleet/claim/index.ts",
     "ai:fleet:hold": "node src/fleet/hold/index.ts",

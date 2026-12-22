@@ -1,6 +1,7 @@
 import { readProbePage } from "#src/services/engineProbe/readProbePage";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
-import { withFinalizerAsync } from "@esposter/shared";
+import { getResultAsync, settleAll, withFinalizerAsync } from "@esposter/shared";
+import { QualityTier } from "genshin-engine";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { createServer, defaultClientConditions } from "vite";
@@ -20,11 +21,32 @@ export const probeEngine = async (outlines: boolean, tier?: string) => {
   return withFinalizerAsync(
     async () => {
       await server.listen();
+      const origin = server.resolvedUrls?.local[0] ?? "";
       const browser = await chromium.launch({ args: BROWSER_ARGUMENTS, channel: "msedge" });
       return withFinalizerAsync(
         async () => {
-          const page = await browser.newPage();
-          return readProbePage(page, server.resolvedUrls?.local[0] ?? "", outlines, tier);
+          const measure = async (quality?: string) => {
+            const page = await browser.newPage();
+            return withFinalizerAsync(
+              () => readProbePage(page, origin, outlines, quality),
+              () => page.close(),
+            );
+          };
+          if (tier !== "all") return measure(tier);
+
+          // Each tier needs the GPU to itself. Close its page before opening the next one.
+          const reports = await settleAll(
+            Object.values(QualityTier).map(
+              (quality) => async () =>
+                getResultAsync(() => measure(quality)).match(
+                  (report) => ({ ...report, tier: quality }),
+                  (error) => ({ error: error.message, tier: quality }),
+                ),
+            ),
+            1,
+          );
+          const failed = reports.filter((report) => "error" in report).map(({ tier }) => tier);
+          return failed.length > 0 ? { error: `Failed tiers: ${failed.join(", ")}`, reports } : { reports };
         },
         () => browser.close(),
       );

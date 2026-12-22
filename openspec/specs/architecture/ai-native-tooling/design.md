@@ -4,6 +4,8 @@ The development tools here have one reader, an agent. A panel or an overlay give
 
 ## Decisions
 
+- **One command measures every quality tier.** `pnpm ai:engine:probe --tier all` uses the engine's source tier list and one browser and server. Each tier has a fresh page, closed before the next opens so they do not compete for the GPU. The JSON `reports` array holds a timing report or an error for each tier. A failed tier leaves the other reports available and sets a top-level error and nonzero exit status. The default and named single tiers keep their flat report. The `--no-outlines` switch applies to the whole run.
+
 - **Browser startup errors reach the report immediately.** Before navigation the probe listens for uncaught exceptions, script request failures and HTTP errors on scripts. The first failure ends the wait for that page, with the script URL when applicable. The timeout still covers a renderer that stalls silently.
 
 - **The browser probe follows workspace source exports.** The Vite server adds the workspace source condition to its browser defaults. A renderer edit reaches the next measurement directly, even while a package build replaces its output.

@@ -8,7 +8,7 @@ await runCommand(
   defineCommand({
     args: {
       outlines: { default: true, description: "Draw toon outlines on the boxes and props", type: "boolean" },
-      tier: { description: "Quality tier (Low, Medium or High). Defaults to High.", type: "string" },
+      tier: { description: "Quality tier (Low, Medium, High or all). Defaults to High.", type: "string" },
     },
     meta: {
       description: "Render the engine's test scene headlessly and print its GPU pass times as JSON",
