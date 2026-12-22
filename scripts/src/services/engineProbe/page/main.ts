@@ -2,6 +2,7 @@
 // The engine's own test scene, "block field": seeded boxes culled on the GPU, a ring of knots and domes each in its own
 // Material and a pool of water, under one sun with god rays, drawn through the engine's post chain. It measures the
 // Engine alone and is not any game's content
+import { getQuantile } from "#src/services/genshinParity/page/getQuantile";
 import { getOrCreate, getResultAsync, InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import {
   createFogUniforms,
@@ -148,14 +149,17 @@ const run = async () => {
   water.position.y = 0.4;
   scene.add(water);
 
-  const godraysLight = createGodraysLight(shadowMapSize, FIELD_SIZE / 2);
-  godraysLight.position.copy(light.position);
-  scene.add(godraysLight, godraysLight.target);
+  const godraysLight =
+    qualityTierSettings.godraysStepCount > 0 ? createGodraysLight(shadowMapSize, FIELD_SIZE / 2) : undefined;
+  if (godraysLight) {
+    godraysLight.position.copy(light.position);
+    scene.add(godraysLight, godraysLight.target);
+  }
 
   const postPipeline = createPostPipeline({
     camera,
     fogUniforms: createFogUniforms(),
-    godraysLight,
+    ...(godraysLight && { godraysLight }),
     occlusionRadius: 1,
     postUniforms: createPostUniforms(),
     qualityTierSettings,
@@ -183,20 +187,27 @@ const run = async () => {
   for (let frame = 0; frame < WARM_UP_FRAMES; frame++) await drawFrame(frame / 100);
   await passTimer.read();
   // Drain each frame before either the query pool or the inspector's label map fills.
-  const samples = new Map<string, { count: number; total: number }>();
+  const samples = new Map<string, number[]>();
   for (let frame = 0; frame < TIMED_FRAMES; frame++) {
     await drawFrame(frame / 100);
     const timings = Object.entries(await passTimer.read());
     if (timings.length === 0) throw new InvalidOperationError(Operation.Read, run.name, "no GPU timestamps");
     for (const [label, milliseconds] of timings) {
-      const sample = getOrCreate(samples, label, () => ({ count: 0, total: 0 }));
-      sample.count++;
-      sample.total += milliseconds;
+      getOrCreate(samples, label, () => []).push(milliseconds);
     }
   }
-  const passes = Object.fromEntries(Array.from(samples, ([label, { count, total }]) => [label, total / count]));
-  const frames = Object.fromEntries(Array.from(samples, ([label, { count }]) => [label, count]));
-  return { boxCount: BOX_COUNT, frames, passes, tier, timedFrames: TIMED_FRAMES };
+  const passes: Record<string, number> = {};
+  const frames: Record<string, number> = {};
+  const median: Record<string, number> = {};
+  const p90: Record<string, number> = {};
+  for (const [label, values] of samples) {
+    const sorted = values.toSorted((first, second) => first - second);
+    frames[label] = values.length;
+    passes[label] = values.reduce((sum, value) => sum + value, 0) / values.length;
+    median[label] = getQuantile(sorted, 0.5);
+    p90[label] = getQuantile(sorted, 0.9);
+  }
+  return { boxCount: BOX_COUNT, frames, median, p90, passes, tier, timedFrames: TIMED_FRAMES };
 };
 
 Object.assign(window, {
