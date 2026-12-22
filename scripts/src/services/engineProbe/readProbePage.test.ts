@@ -18,7 +18,7 @@ describe(readProbePage, () => {
       waitForFunction: () => Promise.withResolvers<void>().promise,
     });
 
-    expect(await readProbePage(page as never, "http://localhost", true)).toStrictEqual({
+    await expect(readProbePage(page as never, "http://localhost", true)).resolves.toStrictEqual({
       error: "HTTP 503 loading http://localhost/main.ts",
       messages: [],
     });

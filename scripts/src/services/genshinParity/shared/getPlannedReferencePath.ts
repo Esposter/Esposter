@@ -6,7 +6,6 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // Index the fixture plan once for a batch. File existence is still checked at the time of use.
 let index: { files: readonly ReferenceFilePlan[]; paths: Map<string, string> } | undefined;
-
 // Where a reference's committed image is planned to sit, whether or not a file is there yet.
 // A command that reports a missing image reads this path and checks it itself
 export const getPlannedReferencePath = async (referenceId: string): Promise<string> => {

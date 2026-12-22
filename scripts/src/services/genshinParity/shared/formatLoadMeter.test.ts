@@ -36,6 +36,7 @@ describe(formatLoadMeter, () => {
     expect.hasAssertions();
 
     const crossing = { bench: reading(true).bench, settledMs: 1 };
+
     expect(formatLoadMeter({ ...reading(false), crossing }, undefined, "a").isOver).toBe(true);
   });
 });

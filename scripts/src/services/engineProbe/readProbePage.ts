@@ -4,7 +4,9 @@ import type { Page } from "playwright";
 export const readProbePage = async (page: Page, origin: string, outlines: boolean, tier?: string) => {
   const messages: string[] = [];
   const failure = Promise.withResolvers<string>();
-  page.on("pageerror", (error) => failure.resolve(error.message));
+  page.on("pageerror", (error) => {
+    failure.resolve(error.message);
+  });
   page.on("response", (response) => {
     if (response.status() >= 400 && response.request().resourceType() === "script")
       failure.resolve(`HTTP ${response.status()} loading ${response.url()}`);

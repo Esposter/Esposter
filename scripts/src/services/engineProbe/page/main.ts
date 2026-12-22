@@ -196,16 +196,14 @@ const run = async () => {
     await drawFrame(frame / 100);
     const timings = Object.entries(await passTimer.read());
     if (timings.length === 0) throw new InvalidOperationError(Operation.Read, run.name, "no GPU timestamps");
-    for (const [label, milliseconds] of timings) {
-      getOrCreate(samples, label, () => []).push(milliseconds);
-    }
+    for (const [label, milliseconds] of timings) getOrCreate(samples, label, () => []).push(milliseconds);
   }
   const passes: Record<string, number> = {};
   const frames: Record<string, number> = {};
   const median: Record<string, number> = {};
   const p90: Record<string, number> = {};
   for (const [label, values] of samples) {
-    const sorted = values.toSorted((first, second) => first - second);
+    const sorted = values.toSorted((firstDuration, secondDuration) => firstDuration - secondDuration);
     frames[label] = values.length;
     passes[label] = values.reduce((sum, value) => sum + value, 0) / values.length;
     median[label] = getQuantile(sorted, 0.5);
