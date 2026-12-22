@@ -40,6 +40,7 @@ import {
   Vector3,
 } from "three";
 import { uniform } from "three/tsl";
+import { z } from "zod";
 
 const BOX_COUNT = 4000;
 const FIELD_SIZE = 200;
@@ -50,6 +51,8 @@ const WARM_UP_FRAMES = 30;
 const TIMED_FRAMES = 60;
 
 const run = async () => {
+  const tier = z.enum(QualityTier).parse(new URLSearchParams(window.location.search).get("tier") ?? QualityTier.High);
+  const qualityTierSettings = QualityTierSettingsMap[tier];
   const canvas = window.document.querySelector("canvas");
   if (!canvas) throw new InvalidOperationError(Operation.Read, run.name, "the page has no canvas");
   const renderer = createGenshinRenderer(canvas, { honoursPowerPreference: false, isTimed: true });
@@ -64,7 +67,8 @@ const run = async () => {
   const lightUniforms = createLightUniforms();
   lightUniforms.lightColor.value.set(0xffffff);
   const rampTexture = createRampTexture({ resolution: 64, shade: 0.35, softness: 0.1, terminator: 0.5 });
-  const { cascadedShadowNode, light } = createSunLight({ cascadeCount: 4, maxFar: 150, shadowMapSize: 2048 });
+  const { cascadeCount, shadowMapSize } = qualityTierSettings;
+  const { cascadedShadowNode, light } = createSunLight({ cascadeCount, maxFar: 150, shadowMapSize });
   light.position.set(40, 60, 30);
   light.intensity = 2;
   scene.add(light, light.target, new HemisphereLight(0x8899bb, 0x445533, 1));
@@ -144,7 +148,7 @@ const run = async () => {
   water.position.y = 0.4;
   scene.add(water);
 
-  const godraysLight = createGodraysLight(2048, FIELD_SIZE / 2);
+  const godraysLight = createGodraysLight(shadowMapSize, FIELD_SIZE / 2);
   godraysLight.position.copy(light.position);
   scene.add(godraysLight, godraysLight.target);
 
@@ -154,7 +158,7 @@ const run = async () => {
     godraysLight,
     occlusionRadius: 1,
     postUniforms: createPostUniforms(),
-    qualityTierSettings: QualityTierSettingsMap[QualityTier.High],
+    qualityTierSettings,
     renderer,
     scene,
   });
@@ -192,7 +196,7 @@ const run = async () => {
   }
   const passes = Object.fromEntries(Array.from(samples, ([label, { count, total }]) => [label, total / count]));
   const frames = Object.fromEntries(Array.from(samples, ([label, { count }]) => [label, count]));
-  return { boxCount: BOX_COUNT, frames, passes, timedFrames: TIMED_FRAMES };
+  return { boxCount: BOX_COUNT, frames, passes, tier, timedFrames: TIMED_FRAMES };
 };
 
 Object.assign(window, {
