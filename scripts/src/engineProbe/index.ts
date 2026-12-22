@@ -6,13 +6,16 @@ import { defineCommand } from "citty";
 // `pnpm ai:engine:probe` — the engine's GPU cost per pass on its own test scene, as one line of JSON
 await runCommand(
   defineCommand({
-    args: { tier: { description: "Quality tier (Low, Medium or High). Defaults to High.", type: "string" } },
+    args: {
+      outlines: { default: true, description: "Draw toon outlines on the boxes and props", type: "boolean" },
+      tier: { description: "Quality tier (Low, Medium or High). Defaults to High.", type: "string" },
+    },
     meta: {
       description: "Render the engine's test scene headlessly and print its GPU pass times as JSON",
       name: "ai:engine:probe",
     },
     run: async ({ args }) => {
-      const result = await getResultAsync(() => probeEngine(args.tier)).match(
+      const result = await getResultAsync(() => probeEngine(args.outlines, args.tier)).match(
         (report) => report,
         (error) => ({ error: error.message }),
       );

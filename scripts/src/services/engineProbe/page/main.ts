@@ -52,7 +52,9 @@ const WARM_UP_FRAMES = 30;
 const TIMED_FRAMES = 60;
 
 const run = async () => {
-  const tier = z.enum(QualityTier).parse(new URLSearchParams(window.location.search).get("tier") ?? QualityTier.High);
+  const params = new URLSearchParams(window.location.search);
+  const tier = z.enum(QualityTier).parse(params.get("tier") ?? QualityTier.High);
+  const isOutlined = params.get("outlines") !== "false";
   const qualityTierSettings = QualityTierSettingsMap[tier];
   const canvas = window.document.querySelector("canvas");
   if (!canvas) throw new InvalidOperationError(Operation.Read, run.name, "the page has no canvas");
@@ -106,6 +108,7 @@ const run = async () => {
     createToonMaterial({
       color: 0xc9784f,
       instanceMatrix: createInstanceMatrixNode(attribute, culling.survivor),
+      isOutlined,
       lightUniforms,
       rampTexture,
     }),
@@ -122,6 +125,7 @@ const run = async () => {
       createToonMaterial({
         color: takeOne(PROP_COLORS, index % PROP_COLORS.length),
         ...(index % 3 === 0 ? { detail: { bands: [1, 0.5], metresPerTexel: 0.05, variance: 0.2 } } : {}),
+        isOutlined,
         lightUniforms,
         rampTexture,
       }),
@@ -207,7 +211,7 @@ const run = async () => {
     median[label] = getQuantile(sorted, 0.5);
     p90[label] = getQuantile(sorted, 0.9);
   }
-  return { boxCount: BOX_COUNT, frames, median, p90, passes, tier, timedFrames: TIMED_FRAMES };
+  return { boxCount: BOX_COUNT, frames, median, outlines: isOutlined, p90, passes, tier, timedFrames: TIMED_FRAMES };
 };
 
 Object.assign(window, {
