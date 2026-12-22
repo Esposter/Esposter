@@ -14,7 +14,6 @@ export interface InputState {
   menuTabSteps: number;
   moveForward: number;
   moveRight: number;
-  moveUp: number;
   pressedActions: ReadonlySet<InputAction>;
   zoomSteps: number;
 }

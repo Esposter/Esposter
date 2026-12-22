@@ -6,8 +6,6 @@ export const KEY_CODE_FORWARD = "KeyW";
 export const KEY_CODE_BACKWARD = "KeyS";
 export const KEY_CODE_LEFT = "KeyA";
 export const KEY_CODE_RIGHT = "KeyD";
-export const KEY_CODE_UP = "Space";
-export const KEY_CODE_DOWN = "ShiftLeft";
 // The keys a page's focus moves and presses with, whose default stays the browser's even where a binding takes them,
 // So a screen's controls work from the keyboard
 export const FOCUS_KEY_CODES: readonly string[] = ["Enter", "Space", "Tab"];

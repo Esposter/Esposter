@@ -11,7 +11,6 @@ export const createIdleInputState = (): InputState => ({
   menuTabSteps: 0,
   moveForward: 0,
   moveRight: 0,
-  moveUp: 0,
   pressedActions: new Set(),
   zoomSteps: 0,
 });

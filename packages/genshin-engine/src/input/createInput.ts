@@ -9,11 +9,9 @@ import {
   GAMEPAD_BUTTONS,
   GAMEPAD_LOOK_RADIANS_PER_SECOND,
   KEY_CODE_BACKWARD,
-  KEY_CODE_DOWN,
   KEY_CODE_FORWARD,
   KEY_CODE_LEFT,
   KEY_CODE_RIGHT,
-  KEY_CODE_UP,
   MOUSE_BUTTONS,
   MOUSE_LOOK_MAX_PIXELS_PER_EVENT,
   MOUSE_LOOK_RADIANS_PER_PIXEL,
@@ -176,7 +174,6 @@ export const createInput = (target: InputTarget): Input => {
       inputState.moveRight = toClamped(
         toAxis(heldCodes.has(KEY_CODE_RIGHT), heldCodes.has(KEY_CODE_LEFT)) + toDeadzoned(stickX) + touchStickX,
       );
-      inputState.moveUp = toAxis(heldCodes.has(KEY_CODE_UP), heldCodes.has(KEY_CODE_DOWN));
       inputState.menuDown = toClamped(
         toAxis(heldCodes.has(GamepadButton.DirectionalPadDown), heldCodes.has(GamepadButton.DirectionalPadUp)) +
           toDeadzoned(stickY),

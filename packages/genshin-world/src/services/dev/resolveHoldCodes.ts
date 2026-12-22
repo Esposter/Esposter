@@ -4,21 +4,17 @@ import {
   InputActionBindingMap,
   InputActions,
   KEY_CODE_BACKWARD,
-  KEY_CODE_DOWN,
   KEY_CODE_FORWARD,
   KEY_CODE_LEFT,
   KEY_CODE_RIGHT,
-  KEY_CODE_UP,
 } from "genshin-engine";
 
 // The key the input reads each move direction from
 const DevMoveDirectionKeyCodeMap = {
   [DevMoveDirection.Backward]: KEY_CODE_BACKWARD,
-  [DevMoveDirection.Down]: KEY_CODE_DOWN,
   [DevMoveDirection.Forward]: KEY_CODE_FORWARD,
   [DevMoveDirection.Left]: KEY_CODE_LEFT,
   [DevMoveDirection.Right]: KEY_CODE_RIGHT,
-  [DevMoveDirection.Up]: KEY_CODE_UP,
 } as const satisfies Readonly<Record<DevMoveDirection, string>>;
 // The codes a control names holds: a move direction's key, or an input action's first chord, which is its
 // Default binding. A control that is neither answers nothing
