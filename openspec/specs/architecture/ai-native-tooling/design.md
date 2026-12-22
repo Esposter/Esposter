@@ -8,6 +8,9 @@ The development tools here have one reader, an agent. A panel or an overlay give
 - **The engine is measured on its own test scene**, seeded boxes, a ring of props in their own materials and a pool of water under god rays, so a cost is the engine's and repeats from run to run. Rejected: measuring inside a product's scene, where content changes move the number.
 - **The probe marks the shadow cascades each frame**, since its sun stands still and they would otherwise never be redrawn or timed.
 
+- **Each timed frame is read separately.** A whole orbit can fill both the inspector's label map and the GPU query pool. After warm-up, the probe resolves each frame before submitting another. For each label, `passes` gives mean GPU milliseconds over the frames that recorded it and `frames` gives that count. Compare it with `timedFrames` before comparing runs. Synchronization makes this a pass cost measurement, unsuitable for estimating throughput.
+- **Unattended runs have a bounded wait for the page result.** The page publishes a completed report so the readiness timeout covers rendering too. An empty frame, a page failure or a browser startup failure produces a JSON `error` and a nonzero exit. The scene needs neither a reference recording nor a running application.
+
 ## Key files
 
 | File                                                      | Role                                               |

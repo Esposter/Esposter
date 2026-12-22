@@ -7,7 +7,7 @@ const PAGE_ROOT = join(import.meta.dirname, "page");
 // WebGPU and its unquantised timestamps, which headless Chromium leaves off
 const BROWSER_ARGUMENTS = ["--enable-unsafe-webgpu", "--enable-webgpu-developer-features"];
 // Draws the engine's test scene in a headless browser and answers what its page measured
-export const probeEngine = async (): Promise<unknown> => {
+export const probeEngine = async () => {
   const server = await createServer({ configFile: false, logLevel: "error", root: PAGE_ROOT, server: { port: 0 } });
   return withFinalizerAsync(
     async () => {
@@ -20,7 +20,7 @@ export const probeEngine = async (): Promise<unknown> => {
           page.on("console", (message) => {
             if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
           });
-          await page.goto(server.resolvedUrls?.local[0] ?? "");
+          await page.goto(server.resolvedUrls?.local[0] ?? "", { waitUntil: "commit" });
           await page.waitForFunction(() => "probe" in window, undefined, { timeout: 120_000 });
           const result = await page.evaluate<Record<string, unknown>>("window.probe");
           return { ...result, messages: errors.slice(0, 5) };

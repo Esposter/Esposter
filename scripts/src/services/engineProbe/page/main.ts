@@ -2,7 +2,7 @@
 // The engine's own test scene, "block field": seeded boxes culled on the GPU, a ring of knots and domes each in its own
 // Material and a pool of water, under one sun with god rays, drawn through the engine's post chain. It measures the
 // Engine alone and is not any game's content
-import { getResultAsync, InvalidOperationError, Operation, takeOne } from "@esposter/shared";
+import { getOrCreate, getResultAsync, InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import {
   createFogUniforms,
   createGenshinRenderer,
@@ -178,13 +178,25 @@ const run = async () => {
 
   for (let frame = 0; frame < WARM_UP_FRAMES; frame++) await drawFrame(frame / 100);
   await passTimer.read();
-  for (let frame = 0; frame < TIMED_FRAMES; frame++) await drawFrame(frame / 100);
-  const passes = await passTimer.read();
-  return { boxCount: BOX_COUNT, passes };
+  // Drain each frame before either the query pool or the inspector's label map fills.
+  const samples = new Map<string, { count: number; total: number }>();
+  for (let frame = 0; frame < TIMED_FRAMES; frame++) {
+    await drawFrame(frame / 100);
+    const timings = Object.entries(await passTimer.read());
+    if (!timings.length) throw new InvalidOperationError(Operation.Read, run.name, "no GPU timestamps");
+    for (const [label, milliseconds] of timings) {
+      const sample = getOrCreate(samples, label, () => ({ count: 0, total: 0 }));
+      sample.count++;
+      sample.total += milliseconds;
+    }
+  }
+  const passes = Object.fromEntries(Array.from(samples, ([label, { count, total }]) => [label, total / count]));
+  const frames = Object.fromEntries(Array.from(samples, ([label, { count }]) => [label, count]));
+  return { boxCount: BOX_COUNT, frames, passes, timedFrames: TIMED_FRAMES };
 };
 
 Object.assign(window, {
-  probe: getResultAsync(run).match(
+  probe: await getResultAsync(run).match(
     (result) => result,
     (error) => ({ error: error.message }),
   ),
