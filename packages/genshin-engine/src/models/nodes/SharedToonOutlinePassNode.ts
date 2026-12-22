@@ -94,24 +94,28 @@ export class SharedToonOutlinePassNode extends ToonOutlinePassNode {
           // A render nested inside this one, in a context of its own, draws its outlines at once
           if (context && (this.#heldContext ?? context) === context) {
             this.#heldContext = context;
-            const held = (this.#heldDraws[this.#heldCount++] ??= [
-              object,
-              scene,
-              camera,
-              geometry,
-              outlineMaterial,
-              group,
-              lightsNode,
-              clippingContext,
-            ]);
-            held[0] = object;
-            held[1] = scene;
-            held[2] = camera;
-            held[3] = geometry;
-            held[4] = outlineMaterial;
-            held[5] = group;
-            held[6] = lightsNode;
-            held[7] = clippingContext;
+            const slot = this.#heldCount++;
+            const held = this.#heldDraws[slot];
+            if (held) {
+              held[0] = object;
+              held[1] = scene;
+              held[2] = camera;
+              held[3] = geometry;
+              held[4] = outlineMaterial;
+              held[5] = group;
+              held[6] = lightsNode;
+              held[7] = clippingContext;
+            } else
+              this.#heldDraws[slot] = [
+                object,
+                scene,
+                camera,
+                geometry,
+                outlineMaterial,
+                group,
+                lightsNode,
+                clippingContext,
+              ];
           } else
             renderer.renderObject(object, scene, camera, geometry, outlineMaterial, group, lightsNode, clippingContext);
         }
