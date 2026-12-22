@@ -35,6 +35,8 @@ flowchart TD
 
 - **A settled trail is exactly neutral.** Each texel holds two signed normalized bytes (RG8_SNORM). Zero means no bend on that axis in both the draw and the culling pass. The CPU fades full precision bends until the last one rounds to zero, then clears any remaining fraction. Only a change to the encoded bytes triggers another upload. At rest in the same cell the settled trail skips the grid entirely.
 
+In the WorldScreen readiness test at `06a52ae23a`, a temporary counter on `GPUQueue.writeTexture` saw one initial upload for the 64 × 64 `rg8snorm` texture. With the character stationary, marking the texture dirty every fixed step produced 60 writes over 60 frames (63 steps). Restoring the change check in the same scene produced zero writes over the next 60 frames (61 steps). This measures queue writes only.
+
 ## Key files
 
 | File                                                              | Role                                                                        |
