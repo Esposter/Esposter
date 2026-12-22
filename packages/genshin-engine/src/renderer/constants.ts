@@ -46,5 +46,5 @@ export const GENSHIN_BLOOM_STRUCTURE: GameBloomStructure = {
   prefilter: "oneTap",
   tapOffset: 0.5,
 };
-// The passes held for a read, past which the unread ones are dropped
+// Beyond this many passes the renderer keeps drawing and the next timing read reports overflow.
 export const MAX_TIMED_PASSES = 1024;
