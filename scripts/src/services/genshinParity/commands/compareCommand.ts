@@ -22,7 +22,6 @@ import { getMissingReferenceInputs } from "#src/services/genshinParity/reference
 import { getWorstCells } from "#src/services/genshinParity/reference/getWorstCells";
 import { readReferenceManifest } from "#src/services/genshinParity/reference/readReferenceManifest";
 import { writeParityScores } from "#src/services/genshinParity/reference/writeParityScores";
-import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { getPlannedReferencePath } from "#src/services/genshinParity/shared/getPlannedReferencePath";
 import { getReferencePlateFilePath } from "#src/services/genshinParity/shared/getReferencePlateFilePath";
 import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
@@ -75,9 +74,6 @@ export const compareCommand: SubCommandsDef[string] = defineCommand({
     const pageRoot = freshPage === undefined ? undefined : `${freshPage.origin}/parity/`;
     await withFinalizerAsync(
       async () => {
-        // Fetched first, as each comparison would fetch it, so a reference the wiki holds is measured rather than
-        // Reported
-        if (args.all) await fetchReferences();
         // Read once for the run, so the loop awaits only its comparison.
         // The held check comes from the manifest, and each held reference's planned path is read here before the loop.
         // A pending screen has no reference to read

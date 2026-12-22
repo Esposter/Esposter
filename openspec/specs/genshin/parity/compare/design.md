@@ -1,5 +1,7 @@
 # Parity comparison
 
+Comparison and snapshot approval read committed reference files directly. They skip the wiki lookup and scratch downloads because only packed files can supply a comparison. A missing committed input is reported even when a scratch copy exists.
+
 `compare` shoots a screen and scores it against its reference. The scores are the record a change is judged by.
 
 - **The comparison is numbers first.** `compare` shoots the screen in the machine's own Edge at 1080 CSS pixels high, scaled to the reference's pixel size. It prints the mean difference and a six-by-six grid of per-cell differences, then writes reference, ours and their difference side by side (`scripts/src/services/genshinParity/reference/compareScreen.ts`, `scripts/src/services/genshinParity/shared/shootScreen.ts`, `scripts/src/services/genshinParity/commands/compareCommand.ts`). A cell that stands out says where to zoom. It prints two scores beside them for a scene, which is rebuilt from shapes rather than copied and so never matches pixel for pixel: the shape, as the share of edges each image has where the other has one too, and the tone, as the difference of their colours blurred past any texture (`scripts/src/services/genshinParity/reference/scoreStructure.ts`). A reference can hand its screen props of its own, so one screen is judged in each state a reference shows, such as a scene at each time of day (`scripts/src/services/genshinParity/shared/ParityReferenceMap.ts`).

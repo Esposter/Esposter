@@ -8,6 +8,7 @@ import { compareScreen } from "#src/services/genshinParity/reference/compareScre
 import { DEFAULT_APPROVAL } from "#src/services/genshinParity/reference/constants";
 import { writeParityScores } from "#src/services/genshinParity/reference/writeParityScores";
 import { REFERENCE_MANIFEST_PATH } from "#src/services/genshinParity/shared/constants";
+import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { getPlannedReferencePath } from "#src/services/genshinParity/shared/getPlannedReferencePath";
 import { getReferencePlateFilePath } from "#src/services/genshinParity/shared/getReferencePlateFilePath";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
@@ -102,6 +103,7 @@ describe("compareCommand", () => {
 
     expect(vi.mocked(compareScreen).mock.calls.map(([referenceId]) => referenceId)).toStrictEqual(["a"]);
     expect(error).toHaveBeenCalledWith("pending: a");
+    expect(fetchReferences).not.toHaveBeenCalled();
   });
 
   test("prints each comparison as one JSON line naming as many worst cells as --cells asks for", async () => {

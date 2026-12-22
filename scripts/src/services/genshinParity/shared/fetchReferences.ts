@@ -62,6 +62,5 @@ export const fetchReferences = async (): Promise<void> => {
       return path;
     }),
   );
-  // On stderr: `compare` calls this on every run, and its stdout is one JSON line per comparison
   for (const line of [...lines, ...missingPlates]) console.error(line);
 };

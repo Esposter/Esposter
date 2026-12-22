@@ -16,7 +16,6 @@ import { readSilhouetteInks } from "#src/services/genshinParity/reference/readSi
 import { scoreLayers } from "#src/services/genshinParity/reference/scoreLayers";
 import { scoreStructure } from "#src/services/genshinParity/reference/scoreStructure";
 import { COMPARISONS_DIRECTORY, STRUCTURE_WIDTH } from "#src/services/genshinParity/shared/constants";
-import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { getReferencePath } from "#src/services/genshinParity/shared/getReferencePath";
 import { getReferencePlatePath } from "#src/services/genshinParity/shared/getReferencePlatePath";
 import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
@@ -52,8 +51,6 @@ export const compareScreen = async (
       referenceId,
       `not one of ${Object.keys(ParityReferenceMap).join(", ")}`,
     );
-  await fetchReferences();
-  // A reference the manifest does not hold is refused here, since there is no stored image to score against
   const referencePath = await getReferencePath(referenceId);
   const { height, width } = await sharp(referencePath).metadata();
   const region = reference.region ?? { height, width, x: 0, y: 0 };

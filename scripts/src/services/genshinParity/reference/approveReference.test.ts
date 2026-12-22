@@ -1,5 +1,4 @@
 import type { writeParityScores } from "#src/services/genshinParity/reference/writeParityScores";
-import type { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import type { getReferencePath } from "#src/services/genshinParity/shared/getReferencePath";
 import type { spawnSync as baseSpawnSync } from "@esposter/shared-node/child-process";
 
@@ -9,6 +8,7 @@ import { approveReference } from "#src/services/genshinParity/reference/approveR
 import { readReferenceManifest } from "#src/services/genshinParity/reference/readReferenceManifest";
 import { readScore } from "#src/services/genshinParity/reference/readScore";
 import { GENSHIN_WORLD_DIRECTORY } from "#src/services/genshinParity/shared/constants";
+import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { createTempDirectorySync } from "@esposter/shared-node/cache";
 import { getFixtureImageName } from "genshin-interface/getFixtureImageName";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -96,6 +96,7 @@ describe(approveReference, () => {
       `[InvalidOperationError: Invalid operation: Update, name: ArchiveScreen, the visual suite exited 1]`,
     );
     expect(existsSync(imagePath)).toBe(false);
+    expect(fetchReferences).not.toHaveBeenCalled();
   });
 
   // A subscreen's image is written whatever its compare scores, and its status against the bar is printed beside it

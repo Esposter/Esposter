@@ -8,7 +8,6 @@ import { readReferenceManifest } from "#src/services/genshinParity/reference/rea
 import { readScore } from "#src/services/genshinParity/reference/readScore";
 import { writeParityScores } from "#src/services/genshinParity/reference/writeParityScores";
 import { GENSHIN_WORLD_DIRECTORY } from "#src/services/genshinParity/shared/constants";
-import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { getReferencePath } from "#src/services/genshinParity/shared/getReferencePath";
 import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { PNPM_ARGS, PNPM_FILE } from "#src/services/shared/constants";
@@ -35,7 +34,6 @@ export const approveReference = async (referenceId: string, variant?: string): P
       referenceId,
       `not one of ${Object.keys(ParityReferenceMap).join(", ")}`,
     );
-  await fetchReferences();
   const hasReference = (await readReferenceManifest()).some(({ id }) => id === referenceId);
   // A reference the manifest holds is read from its committed file, and a missing one stops the approve. It names the
   // Path to add, so no image is written against a reference it cannot read
