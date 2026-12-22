@@ -78,12 +78,17 @@ A screen with a crossing SHALL load with its crossing's props and, when the cros
 
 ### Requirement: Meter against budgets
 
-The meter SHALL print each figure against its budget and SHALL exit non-zero when a figure checked there is over its budget.
+The meter SHALL print each figure against its budget and SHALL exit non-zero when a checked figure exceeds its budget or a measured step fails during the initial load or crossing.
 
 #### Scenario: Figure within its budget
 
-- **WHEN** every checked figure is within its budget
+- **WHEN** every checked figure is within its budget and all measured steps succeeded
 - **THEN** the meter exits without failing
+
+#### Scenario: Failed step within budget
+
+- **WHEN** a step fails during the initial load or crossing even though every checked figure is within budget
+- **THEN** the meter marks the step FAILED and exits non-zero
 
 #### Scenario: Figure over its budget
 

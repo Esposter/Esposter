@@ -12,7 +12,7 @@ import { getRequestsFigure } from "#src/services/genshinParity/shared/getRequest
 
 // A screen's load as the meter prints it: one row per figure against its budget, then the measures the load steps took,
 // Slowest first, and what the requests fetched and the scene drew, then its crossing when one was measured. `isOver` is
-// Whether a figure checked here is past its budget, which fails the command
+// Whether a checked figure exceeded its budget or a step failed in either phase
 export const formatLoadMeter = (
   { bench, crossing, readyMs }: LoadReading,
   budget: LoadBudget | undefined,
@@ -49,7 +49,9 @@ export const formatLoadMeter = (
     .join(", ");
   return {
     isOver:
-      rows.some(({ isOver }) => isOver) || crossingMeter.isOver || bench.measures.some(({ isFailed }) => isFailed),
+      rows.some(({ isOver }) => isOver) ||
+      crossingMeter.isOver ||
+      [bench, crossing?.bench].some((phase) => phase?.measures.some(({ isFailed }) => isFailed)),
     lines: [
       ...rows.map(({ line }) => line),
       "",

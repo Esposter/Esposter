@@ -44,8 +44,8 @@ flowchart LR
   READ -->|--crossing| MOVE["setScreenProps toProps<br/>wait for the settle step's measure"]
   MOVE --> CROSS["benchLoad from the move"]
   CROSS --> METER
-  METER -->|a count over, or a time on its machine| FAIL["exit non-zero"]
-  METER -->|within| PASS["meter printed"]
+  METER -->|checked budget exceeded or step failed during load or crossing| FAIL["exit non-zero"]
+  METER -->|within budget and all steps succeeded| PASS["meter printed"]
 ```
 
 ## Decisions

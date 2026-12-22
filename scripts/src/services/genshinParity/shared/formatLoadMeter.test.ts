@@ -31,4 +31,11 @@ describe(formatLoadMeter, () => {
 
     expect(formatLoadMeter(reading(true), undefined, "a").isOver).toBe(true);
   });
+
+  test("fails a crossing with a failed step after a successful initial load", () => {
+    expect.hasAssertions();
+
+    const crossing = { bench: reading(true).bench, settledMs: 1 };
+    expect(formatLoadMeter({ ...reading(false), crossing }, undefined, "a").isOver).toBe(true);
+  });
 });
