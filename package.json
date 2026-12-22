@@ -45,6 +45,7 @@
     "ai:ci:watch": "pnpm -C scripts ai:ci:watch",
     "ai:citations:sync": "pnpm -C scripts ai:citations:sync",
     "ai:dependencies:score": "pnpm -C scripts ai:dependencies:score",
+    "ai:engine:probe": "pnpm -C scripts ai:engine:probe",
     "ai:fleet:data": "pnpm -C scripts ai:fleet:data",
     "ai:fleet:claim": "pnpm -C scripts ai:fleet:claim",
     "ai:fleet:hold": "pnpm -C scripts ai:fleet:hold",
