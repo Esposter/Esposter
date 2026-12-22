@@ -575,8 +575,8 @@ catalogs:
       specifier: ^0.3.25
       version: 0.3.25
     re2js:
-      specifier: ^2.11.0
-      version: 2.11.0
+      specifier: ^2.12.0
+      version: 2.12.0
     read-excel-file:
       specifier: ^9.3.30
       version: 9.3.30
@@ -1068,7 +1068,7 @@ importers:
         version: 4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.6.0-rc.19(typescript@6.0.3))
       re2js:
         specifier: 'catalog:'
-        version: 2.11.0
+        version: 2.12.0
       read-excel-file:
         specifier: 'catalog:'
         version: 9.3.30
@@ -2233,7 +2233,7 @@ importers:
         version: link:../shared
       re2js:
         specifier: 'catalog:'
-        version: 2.11.0
+        version: 2.12.0
       survey-expression:
         specifier: workspace:*
         version: link:../survey-expression
@@ -9971,8 +9971,8 @@ packages:
   rc9@3.1.0:
     resolution: {integrity: sha512-ufjkNVzbRHKcCOmTahZkmVsyc3W+MSk3jY03m+a7tGHkIsdVMG9l10/3HvFbWkkKzY5VFp3pkRsIo/UYgmFL7Q==}
 
-  re2js@2.11.0:
-    resolution: {integrity: sha512-AUEYOZh80ndDTsO4lge/I158J/3DPdBMyl1Al7v01bRbLfbrmTAYY+QzJaNNhNosEyyl0JsPw6aXL/TOCrru0Q==}
+  re2js@2.12.0:
+    resolution: {integrity: sha512-8S7gr9MkhrcdWTW90sQ/Qr9tpe2yljKXRyLznvrTAjxyz1oa3ZJ21el3Sjiyt9noQ7C9AZnvsKsvACW8WOyGEw==}
     engines: {node: '>=20.0.0'}
 
   react-dom@19.3.1:
@@ -20392,7 +20392,7 @@ snapshots:
       defu: 6.1.7
       destr: 2.0.5
 
-  re2js@2.11.0: {}
+  re2js@2.12.0: {}
 
   react-dom@19.3.1(react@19.3.1):
     dependencies:
