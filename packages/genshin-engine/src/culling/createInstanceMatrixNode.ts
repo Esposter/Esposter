@@ -7,7 +7,7 @@ import { mat4, storage, uint } from "three/tsl";
 // Are the four consecutive vec4s from the instance's first. The index is a float node, so a survivor's index reads it
 // As an instance's own does
 export const createInstanceMatrixNode = (attribute: StorageBufferAttribute, instance: Node<"float">): Node<"mat4"> => {
-  const columns = storage(attribute, "vec4", attribute.count).toReadOnly();
+  const columns = storage(attribute, "vec4").toReadOnly();
   const firstColumn = uint(instance).mul(uint(CULLING_MATRIX_COLUMN_COUNT));
   const column = (offset: number) => columns.element(firstColumn.add(uint(offset)));
   return mat4(column(0), column(1), column(2), column(3));

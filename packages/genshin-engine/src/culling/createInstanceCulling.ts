@@ -35,9 +35,9 @@ export const createInstanceCulling = ({ count, indexCount, isVisible }: Instance
   const indirect = new IndirectStorageBufferAttribute(indirectArray, 1);
   // Every instance in order until a pass culls, so a draw that never runs one, as on WebGL, takes them all
   const survivorAttribute = new StorageBufferAttribute(createSurvivorIndices(count), 1);
-  const counter = storage(indirect, "uint", CULLING_INDIRECT_ARGUMENT_COUNT).toAtomic();
+  const counter = storage(indirect, "uint").toAtomic();
   // A node's access is set in place by toReadOnly, so each use takes a node of its own rather than sharing one
-  const survivorStorage = () => storage(survivorAttribute, "uint", count);
+  const survivorStorage = () => storage(survivorAttribute, "uint");
   const survivors = survivorStorage();
   const resetCount = Fn(() => {
     atomicStore(counter.element(CULLING_INSTANCE_COUNT_INDEX), uint(0));

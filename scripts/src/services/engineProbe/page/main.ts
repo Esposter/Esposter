@@ -58,7 +58,7 @@ const run = async () => {
   const qualityTierSettings = QualityTierSettingsMap[tier];
   const canvas = window.document.querySelector("canvas");
   if (!canvas) throw new InvalidOperationError(Operation.Read, run.name, "the page has no canvas");
-  const renderer = createGenshinRenderer(canvas, { honoursPowerPreference: false, isTimed: true });
+  const renderer = createGenshinRenderer(canvas, { honoursPowerPreference: false });
   await renderer.init();
   renderer.shadowMap.enabled = true;
   const passTimer = createPassTimer(renderer);

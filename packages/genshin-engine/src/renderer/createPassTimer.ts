@@ -1,53 +1,84 @@
+import type { PassSample } from "#src/models/renderer/PassSample";
 import type { Camera, Object3D, RenderTarget } from "three";
 import type { ComputeNode, WebGPURenderer } from "three/webgpu";
 
 import { computePassTimings } from "#src/renderer/computePassTimings";
 import { MAX_TIMED_PASSES } from "#src/renderer/constants";
-import { InspectorBase, TimestampQuery } from "three/webgpu";
+import { GPUTimer, InspectorBase } from "three/webgpu";
 
-// Three's backend holds each resolved time by its uid, which its types leave out. The pool's map is read rather than
-// The backend's getTimestamp, which warns and answers zero for a query it has no time for
-type TimestampBackend = {
-  timestampQueryPool: Partial<Record<string, { timestamps: ReadonlyMap<string, number> } | null>>;
+// The two calls three's backend takes a pass's timestamp queries in, which its types leave out
+type TimedBackend = {
+  beginCompute: (computeNodes: object) => void;
+  beginRender: (renderContext: object) => void;
 } & WebGPURenderer["backend"];
-const checkIsTimestampBackend = (backend: WebGPURenderer["backend"]): backend is TimestampBackend =>
-  "timestampQueryPool" in backend;
-// The GPU time of each render and compute pass, by name, for a renderer made with `isTimed`. It takes the renderer's
-// Inspector, which three tells of every pass with the uid its timestamp query is filed under. `read` resolves the
-// Queries of the frames since the last read and answers each pass's mean milliseconds a frame
+const checkIsTimedBackend = (backend: WebGPURenderer["backend"]): backend is TimedBackend =>
+  "beginCompute" in backend && "beginRender" in backend;
+const readSample = async (
+  result: ReturnType<GPUTimer["end"]>,
+  frame: number,
+  label: string,
+): Promise<PassSample | undefined> => {
+  const timing = await result;
+  return timing ? { frame, label, milliseconds: timing.delta } : undefined;
+};
+// The GPU time of each render and compute pass, by name. A `GPUTimer` measures from the first pass between its
+// `begin` and `end` to the last, so one wraps only the backend's call that takes a pass's queries: a timer round the
+// Whole render would count the shadow maps drawn inside it. The inspector, which three tells of every pass as it
+// Opens and closes, names it. `read` answers each pass's mean milliseconds a frame since the last read
 export const createPassTimer = (renderer: WebGPURenderer): { read: () => Promise<Record<string, number>> } => {
-  const passLabelMap = new Map<string, string>();
-  const addPass = (uid: string, label: string) => {
-    if (passLabelMap.size >= MAX_TIMED_PASSES) passLabelMap.clear();
-    passLabelMap.set(uid, label);
-  };
+  const labels: string[] = [];
+  let sampleReads: Promise<PassSample | undefined>[] = [];
 
   class PassInspector extends InspectorBase {
-    override beginCompute(uid: string, computeNode: ComputeNode): void {
-      addPass(uid, computeNode.name || "compute");
+    override beginCompute(_uid: string, computeNode: ComputeNode): void {
+      labels.push(computeNode.name || "compute");
     }
 
-    override beginRender(uid: string, scene: Object3D, _camera: Camera, renderTarget: null | RenderTarget): void {
-      addPass(uid, scene.name || renderTarget?.texture.name || "scene");
+    override beginRender(_uid: string, scene: Object3D, _camera: Camera, renderTarget: null | RenderTarget): void {
+      labels.push(scene.name || renderTarget?.texture.name || "scene");
+    }
+
+    override finishCompute(): void {
+      labels.pop();
+    }
+
+    override finishRender(): void {
+      labels.pop();
     }
   }
 
+  const time = (begin: () => void) => {
+    if (sampleReads.length >= MAX_TIMED_PASSES) sampleReads = [];
+    const timer = new GPUTimer(renderer);
+    timer.begin();
+    begin();
+    sampleReads.push(readSample(timer.end(), renderer.info.frame, labels.at(-1) ?? "pass"));
+  };
+
   renderer.inspector = new PassInspector();
+  const { backend } = renderer;
+  if (checkIsTimedBackend(backend)) {
+    const beginCompute = backend.beginCompute.bind(backend);
+    const beginRender = backend.beginRender.bind(backend);
+    backend.beginCompute = (computeNodes) => {
+      time(() => {
+        beginCompute(computeNodes);
+      });
+    };
+    backend.beginRender = (renderContext) => {
+      time(() => {
+        beginRender(renderContext);
+      });
+    };
+  }
+
   return {
     read: async () => {
-      // Taken before the wait, so a frame drawn during it keeps its labels for the next read
-      const readLabelMap = new Map(passLabelMap);
-      passLabelMap.clear();
-      await renderer.resolveTimestampsAsync(TimestampQuery.RENDER);
-      await renderer.resolveTimestampsAsync(TimestampQuery.COMPUTE);
-      const { backend } = renderer;
-      const timings = checkIsTimestampBackend(backend)
-        ? computePassTimings(readLabelMap, (uid) => {
-            const type = uid.startsWith("c:") ? TimestampQuery.COMPUTE : TimestampQuery.RENDER;
-            return backend.timestampQueryPool[type]?.timestamps.get(uid);
-          })
-        : {};
-      return timings;
+      // Taken before the wait, so a pass drawn during it is left for the next read
+      const takenReads = sampleReads;
+      sampleReads = [];
+      const samples = await Promise.all(takenReads);
+      return computePassTimings(samples.filter((sample) => sample !== undefined));
     },
   };
 };

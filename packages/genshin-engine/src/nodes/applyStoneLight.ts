@@ -31,7 +31,7 @@ export const applyStoneLight = (
     }
   rampTexture.needsUpdate = true;
   for (const [term, [red = 0, green = 0, blue = 0]] of harmonics.entries()) {
-    const value = harmonicsUniform.array[term];
+    const value = harmonicsUniform.array?.[term];
     if (value instanceof Vector3) value.set(red, green, blue);
   }
   heightFadeUniform.value.fromArray(heightFade);

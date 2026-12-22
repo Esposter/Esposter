@@ -46,5 +46,5 @@ export const GENSHIN_BLOOM_STRUCTURE: GameBloomStructure = {
   prefilter: "oneTap",
   tapOffset: 0.5,
 };
-// The passes held between reads, as many as three's timestamp pool holds queries for
+// The passes held for a read, past which the unread ones are dropped
 export const MAX_TIMED_PASSES = 1024;

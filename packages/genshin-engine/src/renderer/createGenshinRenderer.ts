@@ -7,14 +7,13 @@ import { WebGPURenderer } from "three/webgpu";
 // Because the post chain renders to its own targets and anti-aliases there
 export const createGenshinRenderer = (
   canvas: HTMLCanvasElement,
-  { honoursPowerPreference, isTimed = false }: GenshinRendererOptions,
+  { honoursPowerPreference }: GenshinRendererOptions,
 ): WebGPURenderer => {
   // The discrete GPU is asked for where the browser honours the ask; where it does not, the browser chooses by the
   // System's own setting and warns of the option as ignored
   const renderer = new WebGPURenderer({
     antialias: false,
     canvas,
-    trackTimestamp: isTimed,
     ...(honoursPowerPreference ? { powerPreference: "high-performance" } : {}),
   });
   renderer.toneMapping = GENSHIN_TONE_MAPPING;
