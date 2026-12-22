@@ -16,11 +16,11 @@ export const createGrassTrail = (): GrassTrail => {
   // A step uploads only the bytes it changes, and a still trail changes none, so the neutral bends are marked here
   texture.needsUpdate = true;
   return {
+    activeOffsets: [],
     bends: new Float32Array(texelCount * 2),
-    cells: new Float64Array(texelCount * 2).fill(Number.NaN),
+    cells: new Float64Array(texelCount * 2),
     center: uniform(new Vector2()),
     data,
-    hasBends: false,
     texture,
   };
 };

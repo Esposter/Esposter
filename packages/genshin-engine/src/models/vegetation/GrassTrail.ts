@@ -5,14 +5,15 @@ import type { UniformNode } from "three/webgpu";
 // Toroidal: a texel holds the one world cell its index names, so the square moves with the character by reusing the
 // Texels it leaves behind. The bends are in ground coordinates, and the texture carries them encoded in two bytes
 export interface GrassTrail {
+  // The first component of each bend still visible in the texture
+  activeOffsets: number[];
   // Each texel's bend, two numbers each in [-1, 1], which the texture encodes
   bends: Float32Array;
-  // The world cell each texel holds, two integers each, which a texel not yet assigned holds as not a number
+  // The world cell of each active bend, written when stamped
   cells: Float64Array;
   // The square's centre in world coordinates, which the grass fades the trail out past
   center: UniformNode<"vec2", Vector2>;
   // Signed normalized red and green channels, one byte per axis
   data: Int8Array;
-  hasBends: boolean;
   texture: DataTexture;
 }

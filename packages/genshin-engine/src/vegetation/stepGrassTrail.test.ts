@@ -1,5 +1,5 @@
 import { computeGrassTrailTexelIndex } from "#src/vegetation/computeGrassTrailTexelIndex";
-import { GRASS_TRAIL_FADE_SECONDS } from "#src/vegetation/constants";
+import { GRASS_TRAIL_EXTENT, GRASS_TRAIL_FADE_SECONDS } from "#src/vegetation/constants";
 import { createGrassTrail } from "#src/vegetation/createGrassTrail";
 import { stepGrassTrail } from "#src/vegetation/stepGrassTrail";
 import { Vector2 } from "three";
@@ -71,6 +71,17 @@ describe(stepGrassTrail, () => {
     stepGrassTrail(trail, new Vector2(0, 0), new Vector2(), FRAME_SECONDS);
 
     expect(trail.texture.version).toBe(1);
+  });
+
+  test("crossing the trail edge clears only the cells left behind", () => {
+    expect.hasAssertions();
+
+    const trail = createGrassTrail();
+    stepGrassTrail(trail, new Vector2(), new Vector2(1, 0), FRAME_SECONDS);
+    stepGrassTrail(trail, new Vector2(GRASS_TRAIL_EXTENT / 2, 0), new Vector2(), FRAME_SECONDS);
+
+    expect(trail.data[computeGrassTrailTexelIndex(-1, 0) * 2]).toBe(0);
+    expect(trail.data[computeGrassTrailTexelIndex(0, 0) * 2]).toBeGreaterThan(0);
   });
 
   test("the trail follows the character", () => {

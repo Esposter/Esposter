@@ -227,6 +227,7 @@ describe("worldCharacterScene", () => {
 
     const body = new Object3D();
     const grassTrail = createGrassTrail();
+    const untouchedVersion = grassTrail.texture.version;
     const pressedActions = new Set([InputAction.Jump]);
     const inputState = { ...createIdleInputState(), moveForward: 1, pressedActions };
     const { screen } = await mountScene(
@@ -239,9 +240,9 @@ describe("worldCharacterScene", () => {
     const takeoff = grassTrail.center.value.clone();
     await expect.poll(() => grassTrail.center.value.distanceTo(takeoff)).toBeGreaterThan(0);
     expect(body.position.y).toBeGreaterThan(0);
-    expect(grassTrail.hasBends).toBe(false);
+    expect(grassTrail.texture.version).toBe(untouchedVersion);
     await expect.poll(() => body.position.y).toBe(0);
-    expect(grassTrail.hasBends).toBe(true);
+    expect(grassTrail.texture.version).toBeGreaterThan(untouchedVersion);
   });
 
   test("holding Tab stops the character walking", async () => {

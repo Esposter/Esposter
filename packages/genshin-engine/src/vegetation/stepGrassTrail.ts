@@ -17,33 +17,18 @@ const MAX_BEND = 127;
 // Now covers, the character's footing is stamped with its direction of travel when it moves, and the texture takes the
 // Result. The square is centred on the character's cell, so the cells that enter it are the ones it has left behind
 export const stepGrassTrail = (trail: GrassTrail, position: Vector2, velocity: Vector2, delta: number): void => {
-  const { bends, cells, data, texture } = trail;
+  const { activeOffsets, bends, cells, data, texture } = trail;
   const centreCellX = computeGrassTrailCell(position.x, GRASS_TRAIL_TEXEL_SIZE);
   const centreCellZ = computeGrassTrailCell(position.y, GRASS_TRAIL_TEXEL_SIZE);
   const centreX = (centreCellX + 0.5) * GRASS_TRAIL_TEXEL_SIZE;
   const centreZ = (centreCellZ + 0.5) * GRASS_TRAIL_TEXEL_SIZE;
+  trail.center.value.set(centreX, centreZ);
+  if (activeOffsets.length === 0 && velocity.x === 0 && velocity.y === 0) return;
   const speed = Math.hypot(velocity.x, velocity.y);
-  const hasMoved = trail.center.value.x !== centreX || trail.center.value.y !== centreZ;
-  if (!hasMoved && !trail.hasBends && speed === 0) return;
-  if (trail.hasBends) {
-    const decay = Math.exp(-delta / GRASS_TRAIL_FADE_SECONDS);
-    for (let index = 0; index < bends.length; index++) bends[index] = takeOne(bends, index) * decay;
-  }
-  // The square covers new cells only on the frame its centre moves
-  if (hasMoved) {
-    trail.center.value.set(centreX, centreZ);
-    const firstCellOffset = -GRASS_TRAIL_TEXELS / 2;
-    for (let row = 0; row < GRASS_TRAIL_TEXELS; row++)
-      for (let column = 0; column < GRASS_TRAIL_TEXELS; column++) {
-        const cellX = centreCellX + firstCellOffset + column;
-        const cellZ = centreCellZ + firstCellOffset + row;
-        const texelIndex = computeGrassTrailTexelIndex(cellX, cellZ);
-        if (cells[texelIndex * 2] === cellX && cells[texelIndex * 2 + 1] === cellZ) continue;
-        cells[texelIndex * 2] = cellX;
-        cells[texelIndex * 2 + 1] = cellZ;
-        bends[texelIndex * 2] = 0;
-        bends[texelIndex * 2 + 1] = 0;
-      }
+  const decay = Math.exp(-delta / GRASS_TRAIL_FADE_SECONDS);
+  for (const offset of activeOffsets) {
+    bends[offset] = takeOne(bends, offset) * decay;
+    bends[offset + 1] = takeOne(bends, offset + 1) * decay;
   }
   if (speed > 0) {
     const stampCellRadius = Math.ceil(GRASS_TRAIL_STAMP_RADIUS / GRASS_TRAIL_TEXEL_SIZE);
@@ -56,22 +41,38 @@ export const stepGrassTrail = (trail: GrassTrail, position: Vector2, velocity: V
           (cellZ + 0.5) * GRASS_TRAIL_TEXEL_SIZE - position.y,
         );
         if (distance > GRASS_TRAIL_STAMP_RADIUS) continue;
-        const texelIndex = computeGrassTrailTexelIndex(cellX, cellZ);
-        bends[texelIndex * 2] = velocity.x / speed;
-        bends[texelIndex * 2 + 1] = velocity.y / speed;
+        const offset = computeGrassTrailTexelIndex(cellX, cellZ) * 2;
+        // The previous bytes tell us which texels are already tracked. Each stamp visits a texel at most once.
+        if (data[offset] === 0 && data[offset + 1] === 0) activeOffsets.push(offset);
+        cells[offset] = cellX;
+        cells[offset + 1] = cellZ;
+        bends[offset] = velocity.x / speed;
+        bends[offset + 1] = velocity.y / speed;
       }
   }
-  // The texture is uploaded only where a byte moved, so a trail that has settled costs no upload a frame
+  // Compact the list in place as bends fade below a byte or leave the moving square.
+  const firstX = centreCellX - GRASS_TRAIL_TEXELS / 2;
+  const firstZ = centreCellZ - GRASS_TRAIL_TEXELS / 2;
+  let remaining = 0;
   let isEncodedChanged = false;
-  let hasBends = false;
-  for (let index = 0; index < bends.length; index++) {
-    const value = Math.round(takeOne(bends, index) * MAX_BEND);
-    if (value !== 0) hasBends = true;
-    if (data[index] === value) continue;
-    data[index] = value;
+  for (const offset of activeOffsets) {
+    const x = takeOne(cells, offset) - firstX;
+    const z = takeOne(cells, offset + 1) - firstZ;
+    const inside = x >= 0 && x < GRASS_TRAIL_TEXELS && z >= 0 && z < GRASS_TRAIL_TEXELS;
+    const bendX = inside ? Math.round(takeOne(bends, offset) * MAX_BEND) : 0;
+    const bendZ = inside ? Math.round(takeOne(bends, offset + 1) * MAX_BEND) : 0;
+    if (bendX === 0 && bendZ === 0) {
+      bends[offset] = 0;
+      bends[offset + 1] = 0;
+    } else {
+      activeOffsets[remaining] = offset;
+      remaining++;
+    }
+    if (data[offset] === bendX && data[offset + 1] === bendZ) continue;
+    data[offset] = bendX;
+    data[offset + 1] = bendZ;
     isEncodedChanged = true;
   }
-  if (!hasBends && trail.hasBends) bends.fill(0);
-  trail.hasBends = hasBends;
+  activeOffsets.length = remaining;
   if (isEncodedChanged) texture.needsUpdate = true;
 };
