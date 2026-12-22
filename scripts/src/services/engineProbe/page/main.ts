@@ -1,10 +1,15 @@
-// The engine's own test scene, "block field": seeded boxes on a plane under one sun, drawn through the engine's post
-// Chain with each box culled on the GPU. It measures the engine alone and is not any game's content
+/* oxlint-disable sequential-loops/no-await-in-loop -- Order is the contract: each frame lands before the next steps */
+// The engine's own test scene, "block field": seeded boxes culled on the GPU, a ring of knots and domes each in its own
+// Material and a pool of water, under one sun with god rays, drawn through the engine's post chain. It measures the
+// Engine alone and is not any game's content
+import { getResultAsync, InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import {
   createFogUniforms,
   createGenshinRenderer,
+  createGodraysLight,
   createInstancedGeometry,
   createInstanceMatrixBuffer,
+  createInstanceMatrixNode,
   createLightUniforms,
   createPassTimer,
   createPlantCulling,
@@ -12,23 +17,41 @@ import {
   createPostUniforms,
   createRampTexture,
   createSeededRandom,
+  createSkyUniforms,
   createSunLight,
   createToonMaterial,
-  createInstanceMatrixNode,
+  createWaterFlowUniforms,
+  createWaterMaterial,
+  createWaterUniforms,
   QualityTier,
   QualityTierSettingsMap,
 } from "genshin-engine";
-import { BoxGeometry, HemisphereLight, Matrix4, Mesh, PerspectiveCamera, PlaneGeometry, Scene, Vector3 } from "three";
+import {
+  BoxGeometry,
+  CircleGeometry,
+  HemisphereLight,
+  Matrix4,
+  Mesh,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Scene,
+  SphereGeometry,
+  TorusKnotGeometry,
+  Vector3,
+} from "three";
 import { uniform } from "three/tsl";
 
 const BOX_COUNT = 4000;
 const FIELD_SIZE = 200;
+// Separate meshes, each with a material of its own, so the draws and programs a varied view costs are in the numbers
+const PROP_COUNT = 120;
+const PROP_COLORS = [0x4f86c6, 0xd9b44a, 0x8a5fb0, 0x5aa66a, 0xc65a5a, 0xe0e0d8];
 const WARM_UP_FRAMES = 30;
 const TIMED_FRAMES = 60;
 
 const run = async () => {
-  const canvas = document.querySelector("canvas");
-  if (!canvas) throw new Error("no canvas");
+  const canvas = window.document.querySelector("canvas");
+  if (!canvas) throw new InvalidOperationError(Operation.Read, run.name, "the page has no canvas");
   const renderer = createGenshinRenderer(canvas, { honoursPowerPreference: false, isTimed: true });
   await renderer.init();
   renderer.shadowMap.enabled = true;
@@ -87,9 +110,48 @@ const run = async () => {
   boxes.frustumCulled = false;
   scene.add(boxes);
 
+  const propGeometries = [new TorusKnotGeometry(1, 0.35, 96, 16), new SphereGeometry(1.4, 32, 16)];
+  for (let index = 0; index < PROP_COUNT; index++) {
+    const prop = new Mesh(
+      propGeometries[index % propGeometries.length],
+      createToonMaterial({
+        color: takeOne(PROP_COLORS, index % PROP_COLORS.length),
+        ...(index % 3 === 0 ? { detail: { bands: [1, 0.5], metresPerTexel: 0.05, variance: 0.2 } } : {}),
+        lightUniforms,
+        rampTexture,
+      }),
+    );
+    const angle = (index / PROP_COUNT) * Math.PI * 2;
+    const radius = 14 + (index % 4) * 4;
+    prop.position.set(Math.sin(angle) * radius, 3 + random() * 3, Math.cos(angle) * radius);
+    prop.castShadow = true;
+    prop.receiveShadow = true;
+    scene.add(prop);
+  }
+
+  const skyUniforms = createSkyUniforms();
+  skyUniforms.horizonColor.value.set(0xaac4dd);
+  skyUniforms.zenithColor.value.set(0x35609a);
+  const waterUniforms = createWaterUniforms();
+  waterUniforms.shallowColor.value.set(0x66c2b8);
+  waterUniforms.deepColor.value.set(0x1d4f7a);
+  waterUniforms.deepDepth.value = 3;
+  waterUniforms.foamDepth.value = 0.6;
+  const water = new Mesh(
+    new CircleGeometry(12, 64).rotateX(-Math.PI / 2),
+    createWaterMaterial(lightUniforms, skyUniforms, waterUniforms, createWaterFlowUniforms()),
+  );
+  water.position.y = 0.4;
+  scene.add(water);
+
+  const godraysLight = createGodraysLight(2048, FIELD_SIZE / 2);
+  godraysLight.position.copy(light.position);
+  scene.add(godraysLight, godraysLight.target);
+
   const postPipeline = createPostPipeline({
     camera,
     fogUniforms: createFogUniforms(),
+    godraysLight,
     occlusionRadius: 1,
     postUniforms: createPostUniforms(),
     qualityTierSettings: QualityTierSettingsMap[QualityTier.High],
@@ -105,7 +167,11 @@ const run = async () => {
     clipFromModel.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     // The sun stands still, so the cascades are marked by hand to time the frame that redraws them
     for (const cascade of cascadedShadowNode.lights) if (cascade.shadow) cascade.shadow.needsUpdate = true;
-    await new Promise(requestAnimationFrame);
+    await new Promise<void>((resolve) => {
+      window.requestAnimationFrame(() => {
+        resolve();
+      });
+    });
     culling.cull(renderer);
     postPipeline.renderPipeline.render();
   };
@@ -118,5 +184,8 @@ const run = async () => {
 };
 
 Object.assign(window, {
-  probe: run().catch((error: unknown) => ({ error: error instanceof Error ? error.message : String(error) })),
+  probe: getResultAsync(run).match(
+    (result) => result,
+    (error) => ({ error: error.message }),
+  ),
 });

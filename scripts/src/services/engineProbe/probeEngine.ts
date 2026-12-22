@@ -1,3 +1,4 @@
+import { withFinalizerAsync } from "@esposter/shared";
 import { join } from "node:path";
 import { chromium } from "playwright";
 import { createServer } from "vite";
@@ -5,24 +6,28 @@ import { createServer } from "vite";
 const PAGE_ROOT = join(import.meta.dirname, "page");
 // WebGPU and its unquantised timestamps, which headless Chromium leaves off
 const BROWSER_ARGUMENTS = ["--enable-unsafe-webgpu", "--enable-webgpu-developer-features"];
-
 // Draws the engine's test scene in a headless browser and answers what its page measured
 export const probeEngine = async (): Promise<unknown> => {
   const server = await createServer({ configFile: false, logLevel: "error", root: PAGE_ROOT, server: { port: 0 } });
-  await server.listen();
-  const browser = await chromium.launch({ args: BROWSER_ARGUMENTS, channel: "msedge" });
-  try {
-    const page = await browser.newPage();
-    const errors: string[] = [];
-    page.on("console", (message) => {
-      if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
-    });
-    await page.goto(server.resolvedUrls?.local[0] ?? "");
-    await page.waitForFunction(() => "probe" in window, undefined, { timeout: 120_000 });
-    const result = await page.evaluate<Record<string, unknown>>("window.probe");
-    return { ...result, messages: errors.slice(0, 5) };
-  } finally {
-    await browser.close();
-    await server.close();
-  }
+  return withFinalizerAsync(
+    async () => {
+      await server.listen();
+      const browser = await chromium.launch({ args: BROWSER_ARGUMENTS, channel: "msedge" });
+      return withFinalizerAsync(
+        async () => {
+          const page = await browser.newPage();
+          const errors: string[] = [];
+          page.on("console", (message) => {
+            if (message.type() === "error" || message.type() === "warning") errors.push(message.text());
+          });
+          await page.goto(server.resolvedUrls?.local[0] ?? "");
+          await page.waitForFunction(() => "probe" in window, undefined, { timeout: 120_000 });
+          const result = await page.evaluate<Record<string, unknown>>("window.probe");
+          return { ...result, messages: errors.slice(0, 5) };
+        },
+        () => browser.close(),
+      );
+    },
+    () => server.close(),
+  );
 };

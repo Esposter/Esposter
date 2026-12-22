@@ -18,6 +18,7 @@ import { lut3D } from "three/examples/jsm/tsl/display/Lut3DNode.js";
 import { smaa } from "three/examples/jsm/tsl/display/SMAANode.js";
 import { traa } from "three/examples/jsm/tsl/display/TRAANode.js";
 import {
+  convertToTexture,
   float,
   modelViewMatrix,
   mrt,
@@ -97,7 +98,8 @@ export const createPostPipeline = ({
     godraysNode.raymarchSteps.value = godraysStepCount;
     const blurredGodrays = bilateralBlur(godraysNode.getTextureNode());
     passNodes.push(godraysNode, blurredGodrays);
-    litNode = depthAwareBlend(litNode, blurredGodrays.getTextureNode(), sceneDepth, camera, {
+    // The blend samples what it blends into, so an occluded scene, a calculation rather than a texture, is drawn to one
+    litNode = depthAwareBlend(convertToTexture(litNode), blurredGodrays.getTextureNode(), sceneDepth, camera, {
       blendColor: godraysColor,
     });
     postPipeline.godraysNode = godraysNode;
