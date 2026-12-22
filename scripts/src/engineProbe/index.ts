@@ -7,6 +7,11 @@ import { defineCommand } from "citty";
 await runCommand(
   defineCommand({
     args: {
+      "compare-outlines": {
+        default: false,
+        description: "Measure the scene with and without outlines in both orders",
+        type: "boolean",
+      },
       outlines: { default: true, description: "Draw toon outlines on the boxes and props", type: "boolean" },
       tier: { description: "Quality tier (Low, Medium, High or all). Defaults to High.", type: "string" },
     },
@@ -15,7 +20,7 @@ await runCommand(
       name: "ai:engine:probe",
     },
     run: async ({ args }) => {
-      const result = await getResultAsync(() => probeEngine(args.outlines, args.tier)).match(
+      const result = await getResultAsync(() => probeEngine(args.outlines, args.tier, args["compare-outlines"])).match(
         (report) => report,
         (error) => ({ error: error.message }),
       );
