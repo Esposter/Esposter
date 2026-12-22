@@ -12,10 +12,12 @@ import { getPlannedReferencePath } from "#src/services/genshinParity/shared/getP
 import { getReferencePlateFilePath } from "#src/services/genshinParity/shared/getReferencePlateFilePath";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
 import { toRepositoryPath } from "#src/services/shared/toRepositoryPath";
+import { InvalidOperationError, Operation } from "@esposter/shared";
 import { runCommand } from "citty";
 import { join } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
+vi.mock(import("#src/services/genshinParity/shared/getReferencePlateFilePath"), { spy: true });
 vi.mock(import("#src/services/genshinParity/reference/compareScreen"), () => ({
   compareScreen: vi.fn<typeof compareScreen>(),
 }));
@@ -140,6 +142,22 @@ describe("compareCommand", () => {
     expect(vi.mocked(compareScreen)).not.toHaveBeenCalled();
     expect(error).toHaveBeenCalledWith("missing committed image: a: missing/a.webp");
     expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith({}, ParityReportRun.Full);
+    expect(process.exitCode).toBe(1);
+  });
+
+  test("fails the run when a comparison throws and still writes the next score", async () => {
+    expect.hasAssertions();
+
+    vi.spyOn(console, "error").mockReturnValue(undefined);
+    vi.spyOn(console, "log").mockReturnValue(undefined);
+    vi.mocked(getReferencePlateFilePath).mockReturnValueOnce(REFERENCE_MANIFEST_PATH);
+    const score = { ...loginDoorScore, screen: "b" };
+    vi.mocked(compareScreen)
+      .mockRejectedValueOnce(new InvalidOperationError(Operation.Read, compareScreen.name, "a"))
+      .mockResolvedValueOnce({ cells: [], score });
+    await runCommand(genshinParityCommand, { rawArgs: ["compare", "--all"] });
+
+    expect(vi.mocked(writeParityScores)).toHaveBeenLastCalledWith({ b: score }, ParityReportRun.Full);
     expect(process.exitCode).toBe(1);
   });
 

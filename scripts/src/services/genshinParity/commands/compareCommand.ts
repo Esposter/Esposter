@@ -150,6 +150,7 @@ export const compareCommand: SubCommandsDef[string] = defineCommand({
             (error) => {
               // A named reference fails the command as it always did, while `--all` reports the failure and goes on
               if (!args.all) throw error;
+              process.exitCode = 1;
               console.error(`failed: ${error.message}`);
               // Each reference's finalizers close its page, so the next one opens a page of its own.
               // A browser that closed is replaced by the browser that page opens in
