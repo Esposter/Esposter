@@ -75,6 +75,8 @@ stateDiagram-v2
 
 ## The body
 
+After each fixed step, the character measures its height over the terrain once for both the active kit and the [grass trail](../vegetation/design.md). Only horizontal movement within `GROUND_CONTACT_DISTANCE` of the terrain stamps the trail. A jump or a crossing on an elevated floor still moves the trail centre and lets old bends decay.
+
 The body is a kinematic capsule, moved by queries rather than a physics solver, since the game drives its movement directly and nothing in the world is a stack of falling boxes (the game's clips move a body by their root).
 
 - **On foot** it follows the terrain up and down anything within its step, and stops at a rise steeper than it can walk, which it then faces as a wall. A drop past its step leaves it in the air.

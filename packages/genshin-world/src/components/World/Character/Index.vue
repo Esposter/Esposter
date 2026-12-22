@@ -51,6 +51,7 @@ import {
   createFollowCamera,
   createGroundQuery,
   FOLLOW_CAMERA_PIVOT_SHARE,
+  GROUND_CONTACT_DISTANCE,
   InputAction,
   LocomotionState,
   stepGrassTrail,
@@ -213,10 +214,14 @@ const fixedStepLoop = createFixedStepLoop(FIXED_STEP_SECONDS, () => {
   );
   stepPartyCooldowns(party, FIXED_STEP_SECONDS);
   stepPartyElementalStates(party, FIXED_STEP_SECONDS);
+  const heightAboveGround = position.y - ground.getHeight(position.x, position.z);
   trailPosition.set(position.x, position.z);
-  trailVelocity
-    .set(position.x - characterController.previousPosition.x, position.z - characterController.previousPosition.z)
-    .divideScalar(FIXED_STEP_SECONDS);
+  // Keep the trail centred and fading even when the body passes above the grass.
+  if (heightAboveGround <= GROUND_CONTACT_DISTANCE)
+    trailVelocity
+      .set(position.x - characterController.previousPosition.x, position.z - characterController.previousPosition.z)
+      .divideScalar(FIXED_STEP_SECONDS);
+  else trailVelocity.set(0, 0);
   stepGrassTrail(grassTrail, trailPosition, trailVelocity, FIXED_STEP_SECONDS);
   stepPartyFall(party, FIXED_STEP_SECONDS);
   if (phase.state === LocomotionState.Drown && previousState !== LocomotionState.Drown) {
@@ -235,7 +240,7 @@ const fixedStepLoop = createFixedStepLoop(FIXED_STEP_SECONDS, () => {
   stepActiveKit(
     kitState,
     {
-      height: position.y - ground.getHeight(position.x, position.z),
+      height: heightAboveGround,
       isAttackHeld: isFieldStanding && inputState.heldActions.has(InputAction.NormalAttack),
       isAttackPressed: isFieldStanding && isAttackPressed,
       isBurstPressed: isFieldStanding && isBurstPressed,

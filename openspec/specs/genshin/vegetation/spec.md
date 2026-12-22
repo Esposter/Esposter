@@ -102,6 +102,17 @@ Blade density SHALL be the first detail a lower quality tier reduces, before the
 - **THEN** the grass becomes thinner
 - **AND** the shadows are kept
 
+### Requirement: Grass bends at terrain contact
+
+The trail SHALL follow the character and fade existing bends at every movement step. It SHALL stamp new bends only when the character moves across the terrain within ground contact distance.
+
+#### Scenario: A moving jump bends grass only on contact with the ground
+
+- **GIVEN** an untouched stretch of grass
+- **WHEN** the character jumps forward above the terrain
+- **THEN** the trail centre follows without stamping new bends in the air
+- **AND** moving on landing bends the grass again
+
 ### Requirement: The grass trail settles to zero
 
 The trail SHALL return to the untouched texture after movement stops in any direction and stay there without repeated uploads.

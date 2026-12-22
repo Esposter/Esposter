@@ -19,6 +19,7 @@ import {
   createLandmarkCollider,
   createLightUniforms,
   createStamina,
+  InputAction,
   LocomotionState,
   STAMINA_MAX,
 } from "genshin-engine";
@@ -54,11 +55,16 @@ const createFramePoseReader = (poses: Vector3[]) =>
     },
   });
 
-const createCharacterScene = (body: Object3D, inputState: InputState, isMoveHeld: boolean) =>
+const createCharacterScene = (
+  body: Object3D,
+  inputState: InputState,
+  isMoveHeld: boolean,
+  grassTrail = createGrassTrail(),
+) =>
   h(WorldCharacterScene, {
     body,
     getGroundHeight: () => 0,
-    grassTrail: createGrassTrail(),
+    grassTrail,
     inputState,
     isHeld: false,
     isMoveHeld,
@@ -214,6 +220,28 @@ describe("worldCharacterScene", () => {
     expect(framePoses.before).toStrictEqual(framePoses.after);
 
     await screen.unmount();
+  });
+
+  test("a moving jump bends grass only on contact with the ground", async ({ onTestFinished }) => {
+    expect.hasAssertions();
+
+    const body = new Object3D();
+    const grassTrail = createGrassTrail();
+    const pressedActions = new Set([InputAction.Jump]);
+    const inputState = { ...createIdleInputState(), moveForward: 1, pressedActions };
+    const { screen } = await mountScene(
+      h(ScenePerspectiveCamera, { far: 2000, fov: 45, position: [0, 2, 0] }),
+      createCharacterScene(body, inputState, false, grassTrail),
+    );
+    onTestFinished(() => screen.unmount());
+    await expect.poll(() => body.position.y).toBeGreaterThan(0.2);
+    pressedActions.clear();
+    const takeoff = grassTrail.center.value.clone();
+    await expect.poll(() => grassTrail.center.value.distanceTo(takeoff)).toBeGreaterThan(0);
+    expect(body.position.y).toBeGreaterThan(0);
+    expect(grassTrail.hasBends).toBe(false);
+    await expect.poll(() => body.position.y).toBe(0);
+    expect(grassTrail.hasBends).toBe(true);
   });
 
   test("holding Tab stops the character walking", async () => {
