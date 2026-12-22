@@ -1,16 +1,16 @@
 import { compareOutlineTimings } from "#src/services/engineProbe/compareOutlineTimings";
 import { describe, expect, test } from "vitest";
 
-describe(compareOutlineTimings, () => {
-  const reading = (outlines: boolean, median: number, frames = 2) => ({
-    frames: { "Outline Pass": frames },
-    median: { "Outline Pass": median },
-    messages: [],
-    outlines,
-    tier: "a",
-    timedFrames: 2,
-  });
+const reading = (outlines: boolean, median: number, frames = 2) => ({
+  frames: { "Outline Pass": frames },
+  median: { "Outline Pass": median },
+  messages: [],
+  outlines,
+  tier: "a",
+  timedFrames: 2,
+});
 
+describe(compareOutlineTimings, () => {
   test("reverses the pair and keeps a negative difference despite clock drift", async () => {
     expect.hasAssertions();
 
