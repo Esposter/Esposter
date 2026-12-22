@@ -1,4 +1,4 @@
-import { ResourceTypeGetLinkTargetsMap } from "#server/services/resource/link/ResourceTypeGetLinkTargetsMap";
+import { getResourceLinkTargetsReader } from "#server/services/resource/link/getResourceLinkTargetsReader";
 import { Dashboard } from "#shared/models/dashboard/data/Dashboard";
 import { Visual } from "#shared/models/dashboard/data/Visual";
 import { VisualType } from "#shared/models/dashboard/data/VisualType";
@@ -8,12 +8,12 @@ import { ResourceLinkType, ResourceType } from "@esposter/db-schema";
 import { v7 } from "uuid";
 import { assert, describe, expect, test } from "vitest";
 
-describe("resourceTypeGetLinkTargetsMap", () => {
+describe(getResourceLinkTargetsReader, () => {
   // A group's visuals are walked the way the dashboard's own are, so a dataset binding held inside a group is indexed
   test("reads a dataset binding held by a visual inside a group", () => {
     expect.hasAssertions();
 
-    const getResourceLinkTargets = ResourceTypeGetLinkTargetsMap.get(ResourceType.Dashboard);
+    const getResourceLinkTargets = getResourceLinkTargetsReader(ResourceType.Dashboard);
     assert.exists(getResourceLinkTargets);
     const targetId = v7();
     const dashboard = new Dashboard({

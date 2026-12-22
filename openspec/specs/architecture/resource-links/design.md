@@ -28,7 +28,7 @@ A field that holds another resource's id is written as `createResourceLinkSchema
 - A Program's `emailId` and `surveyId` are `Email` and `Survey` links, each `.or(z.literal(""))` so the empty sentinel stays its absence.
 - An empty id is dropped before the write, never sent to the id column.
 
-`createGetResourceLinkTargets` reads a schema's links once: it converts the schema with `z.toJSONSchema`, stamping each registered field's role onto its JSON node, and marks every node a link can be reached from. A schema that declares none returns nothing, so its type never reads or writes a link. What it returns walks one parsed value along the schema as the value goes — into properties, array items, record values, union variants and references — entering only the nodes a link is reachable from. Walking as the value goes, rather than along paths fixed in advance, is what finds a link inside a recursive shape at whatever depth the value nests it, and the pruning is what keeps a large document whose links sit in one corner from being read whole. `ResourceTypeGetLinkTargetsMap` holds one per type that declares a link.
+`createGetResourceLinkTargets` reads a schema's links once: it converts the schema with `z.toJSONSchema`, stamping each registered field's role onto its JSON node, and marks every node a link can be reached from. A schema that declares none returns nothing, so its type never reads or writes a link. What it returns walks one parsed value along the schema as the value goes — into properties, array items, record values, union variants and references — entering only the nodes a link is reachable from. Walking as the value goes, rather than along paths fixed in advance, is what finds a link inside a recursive shape at whatever depth the value nests it, and the pruning is what keeps a large document whose links sit in one corner from being read whole. `getResourceLinkTargetsReader` makes a type's one at its first save and keeps it, so the web Worker converts no schema as it starts.
 
 **A Blueprint declares none.** Its entries' content is `z.unknown()` — a template whose ids may still be `{{entry:…}}` aliases or parameter tokens, re-resolved at deploy — so it is not a consumer of anything, and each resource a deploy creates indexes its own links when it is saved. Capture and deploy keep their own type-agnostic walk over every string in an entry ([blueprint capture](../../resource/blueprint-capture/design.md)), which rewires each link field because each one is a uuid string; the two walks answer different questions, which ids to rewrite inside a template and which references a live resource holds.
 
@@ -73,18 +73,18 @@ Two surfaces read the same index the other way, by target: the [delete-time refe
 
 ## Key files
 
-| File                                                                      | Role                                                                     |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `packages/db-schema/src/schema/resource/resourceLinksInResource.ts`       | the table and its role value set                                         |
-| `packages/db-schema/src/models/resource/ResourceLinkType.ts`              | the roles                                                                |
-| `apps/web/shared/services/resource/link/createResourceLinkSchema.ts`      | the one way a content shape declares a link                              |
-| `apps/web/shared/services/resource/link/resourceLinkRegistry.ts`          | where each declared field's role is recorded                             |
-| `apps/web/server/services/resource/link/createGetResourceLinkTargets.ts`  | a schema's links read once, and the walk that collects them from content |
-| `apps/web/server/services/resource/link/ResourceTypeGetLinkTargetsMap.ts` | one walk per type that declares a link                                   |
-| `apps/web/server/services/resource/saveResourceContent.ts`                | where the index is kept in step with the content                         |
-| `apps/web/server/services/survey/resolveIdentifiedToken.ts`               | the reverse lookup that authorizes a participant token                   |
-| `apps/web/server/services/resource/readResourceConsumers.ts`              | the reverse lookup a delete and the Overview name consumers with         |
-| `apps/web/server/services/resource/readResourceDependencies.ts`           | a resource's own links, resolved to the targets its owner can read       |
+| File                                                                     | Role                                                                     |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `packages/db-schema/src/schema/resource/resourceLinksInResource.ts`      | the table and its role value set                                         |
+| `packages/db-schema/src/models/resource/ResourceLinkType.ts`             | the roles                                                                |
+| `apps/web/shared/services/resource/link/createResourceLinkSchema.ts`     | the one way a content shape declares a link                              |
+| `apps/web/shared/services/resource/link/resourceLinkRegistry.ts`         | where each declared field's role is recorded                             |
+| `apps/web/server/services/resource/link/createGetResourceLinkTargets.ts` | a schema's links read once, and the walk that collects them from content |
+| `apps/web/server/services/resource/link/getResourceLinkTargetsReader.ts` | each type's walk, made at its first save                                 |
+| `apps/web/server/services/resource/saveResourceContent.ts`               | where the index is kept in step with the content                         |
+| `apps/web/server/services/survey/resolveIdentifiedToken.ts`              | the reverse lookup that authorizes a participant token                   |
+| `apps/web/server/services/resource/readResourceConsumers.ts`             | the reverse lookup a delete and the Overview name consumers with         |
+| `apps/web/server/services/resource/readResourceDependencies.ts`          | a resource's own links, resolved to the targets its owner can read       |
 
 ## Notes
 

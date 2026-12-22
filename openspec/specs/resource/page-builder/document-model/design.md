@@ -44,7 +44,7 @@ A registry is the core's `BlockRegistry`: the types its content accepts at the t
 
 A webpage registration has two halves, because two runtimes read it: the server renders a type when it publishes, and only the editor draws one. The shared half is the `NodeTypeDefinition` the server and editor both import, which extends the core's `BlockTypeDefinition` with the type's structural CSS, its form schema, its pure `render` and an optional script. The editor's half, the palette entry and the canvas component, belongs to the [canvas](../canvas/design.md), and the style fields belong to the [style panel](../style-panel/design.md).
 
-A cross-resource reference is a prop declared with `createResourceLinkSchema`, so `ResourceTypeGetLinkTargetsMap` indexes it with no code of the type's own. A survey invite in a webpage or an email becomes a `resourceLinks` row, and the [delete reference warning](../../delete-reference-warning/design.md) names it when the survey is deleted.
+A cross-resource reference is a prop declared with `createResourceLinkSchema`, so `getResourceLinkTargetsReader` indexes it with no code of the type's own. A survey invite in a webpage or an email becomes a `resourceLinks` row, and the [delete reference warning](../../delete-reference-warning/design.md) names it when the survey is deleted.
 
 ## Webpage node types
 

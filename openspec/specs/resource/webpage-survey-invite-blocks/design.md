@@ -9,7 +9,7 @@ The invite is one node in the page builder's registry, beside the other webpage 
 ```mermaid
 flowchart LR
   NODE["SurveyInvite node<br/>label and surveyId"] -->|"propsSchema"| LINK["createResourceLinkSchema<br/>declared survey link"]
-  LINK -->|"content schema"| INDEX["ResourceTypeGetLinkTargetsMap<br/>indexed on save"]
+  LINK -->|"content schema"| INDEX["getResourceLinkTargetsReader<br/>indexed on save"]
   NODE -->|"render"| ANCHOR["a.survey-invite<br/>href from getSurveyInviteUrl"]
   ANCHOR --> SURVEY["/view/Survey/[id]"]
 ```
@@ -34,7 +34,7 @@ Paths relative to `apps/web`.
 | `shared/models/pageBuilder/email/emailSurveyInviteNodeSchema.ts` | the email node's schema, the webpage props under the email tag            |
 | `app/services/pageBuilder/constants.ts`                          | the webpage palette's Survey category                                     |
 | `app/services/pageBuilder/webpageNodeDefaults.ts`                | the node a palette drop creates                                           |
-| `server/services/resource/link/ResourceTypeGetLinkTargetsMap.ts` | the link index, read off each type's content schema                       |
+| `server/services/resource/link/getResourceLinkTargetsReader.ts`  | the link index, read off each type's content schema                       |
 | `app/components/Ui/SchemaForm/ResourceLink.vue`                  | the picker the `surveyId` is drawn by, over the owner's published surveys |
 
 ## Notes

@@ -6,7 +6,7 @@ import { epochMsSql } from "#server/services/db/epochMsSql";
 import { ownedBy } from "#server/services/db/ownedBy";
 import { getOwnedLiveResourceWhere } from "#server/services/resource/getOwnedLiveResourceWhere";
 import { getResourceLinkKey } from "#server/services/resource/link/getResourceLinkKey";
-import { ResourceTypeGetLinkTargetsMap } from "#server/services/resource/link/ResourceTypeGetLinkTargetsMap";
+import { getResourceLinkTargetsReader } from "#server/services/resource/link/getResourceLinkTargetsReader";
 import { pruneWorkingAssets } from "#server/services/resource/pruneWorkingAssets";
 import { readResourceContent } from "#server/services/resource/readResourceContent";
 import { reserveWorkingAssets } from "#server/services/resource/reserveWorkingAssets";
@@ -77,7 +77,7 @@ export const saveResourceContent = async (
       noop,
       console.error,
     );
-  const getResourceLinkTargets = ResourceTypeGetLinkTargetsMap.get(resource.resourceType);
+  const getResourceLinkTargets = getResourceLinkTargetsReader(resource.resourceType);
   // Read before the write overwrites it, so an after-save hook can diff against it (undefined on the first write).
   // Only paid where a hook is registered, and best-effort like the hook itself.
   const [previousContent, storedResourceLinkTargets] = await Promise.all([
