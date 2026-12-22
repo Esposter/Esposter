@@ -9,13 +9,12 @@ export const createFixedStepLoop = (stepSeconds: number, step: () => void): Fixe
   return {
     advance: (deltaSeconds) => {
       accumulator += deltaSeconds;
-      let stepCount = 0;
-      while (accumulator >= stepSeconds && stepCount < MAX_STEPS_PER_FRAME) {
-        step();
-        accumulator -= stepSeconds;
-        stepCount += 1;
-      }
-      if (accumulator >= stepSeconds) accumulator = 0;
+      // A sum of frame times can fall just short of a whole step. Allow for rounding at the boundary
+      // without adding time to the remainder, and discard only whole steps above the catch-up limit.
+      const wholeSteps = Math.floor((accumulator + Number.EPSILON) / stepSeconds);
+      const stepCount = Math.min(wholeSteps, MAX_STEPS_PER_FRAME);
+      for (let index = 0; index < stepCount; index++) step();
+      accumulator = Math.max(0, accumulator - wholeSteps * stepSeconds);
     },
     getStepShare: () => accumulator / stepSeconds,
   };

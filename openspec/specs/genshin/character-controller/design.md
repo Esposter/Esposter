@@ -6,6 +6,8 @@ The mechanism is `genshin-engine`'s `locomotion` module, which knows no place an
 
 ## A frame and its steps
 
+The fixed-step loop counts whole steps with a rounding allowance at the boundary. It runs at most `MAX_STEPS_PER_FRAME` and discards only excess whole steps. The remaining fraction still blends the drawn pose and counts toward the next step, even after a long frame.
+
 ```mermaid
 sequenceDiagram
   participant WS as World screen (beforeLoop)

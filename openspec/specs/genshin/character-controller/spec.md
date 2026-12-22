@@ -4,6 +4,21 @@ The character's movement through the world as the game moves it — a kinematic 
 
 ## Requirements
 
+### Requirement: Fixed steps preserve fractional time
+
+The simulation SHALL process complete fixed steps up to the per-frame limit and retain the fractional step for interpolation and the next frame.
+
+#### Scenario: A second at 144 Hz runs all sixty simulation steps
+
+- **WHEN** a 60 Hz simulation receives 144 equal frames over one second
+- **THEN** it completes 60 steps with no outstanding fraction beyond rounding error
+
+#### Scenario: A long frame drops excess whole steps and keeps the fractional step
+
+- **WHEN** a frame contains two and a half steps beyond the limit
+- **THEN** the loop runs up to the limit and retains half a step
+- **AND** another half step of elapsed time advances the simulation once
+
 ### Requirement: The character walks, runs, sprints and dashes on foot
 
 The character SHALL move on foot through standing, walking, running, dashing and sprinting, changing between them as the controls and the ground allow.

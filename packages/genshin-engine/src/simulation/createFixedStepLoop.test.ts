@@ -25,14 +25,28 @@ describe(createFixedStepLoop, () => {
     expect(loop.getStepShare()).toBe(0.5);
   });
 
-  test("runs at most the most steps a frame, and drops what it cannot run", () => {
+  test("a second at 144 Hz runs all sixty simulation steps", () => {
+    expect.hasAssertions();
+
+    const step = vi.fn<() => void>();
+    const loop = createFixedStepLoop(1 / 60, step);
+    for (let frame = 0; frame < 144; frame++) loop.advance(1 / 144);
+
+    expect(step).toHaveBeenCalledTimes(60);
+    expect(loop.getStepShare()).toBeCloseTo(0, 10);
+  });
+
+  test("a long frame drops excess whole steps and keeps the fractional step", () => {
     expect.hasAssertions();
 
     const step = vi.fn<() => void>();
     const loop = createFixedStepLoop(STEP_SECONDS, step);
-    loop.advance(STEP_SECONDS * (MAX_STEPS_PER_FRAME + 2));
+    loop.advance(STEP_SECONDS * (MAX_STEPS_PER_FRAME + 2.5));
     loop.advance(0);
 
     expect(step).toHaveBeenCalledTimes(MAX_STEPS_PER_FRAME);
+    expect(loop.getStepShare()).toBe(0.5);
+    loop.advance(STEP_SECONDS / 2);
+    expect(step).toHaveBeenCalledTimes(MAX_STEPS_PER_FRAME + 1);
   });
 });
