@@ -2,9 +2,12 @@ import { readDirectory } from "#src/services/fleet/data/readDirectory";
 import { getFileSha256 } from "#src/services/provenance/getFileSha256";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
-import { symlink, writeFile } from "node:fs/promises";
+import { getContentAddress } from "@esposter/shared-node/cache";
+import { symlink, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
+
+vi.mock(import("#src/services/provenance/getFileSha256"), { spy: true });
 
 describe(readDirectory, () => {
   const getDirectory = setupTemporaryRoot("read-directory-");
@@ -19,5 +22,25 @@ describe(readDirectory, () => {
     const { files } = await readDirectory(getDirectory());
 
     expect(files).toStrictEqual([{ name: TEST_FILENAME, sha256, size: 0 }]);
+  });
+
+  test("a repeat listing hashes only changed files even with the modification time restored", async () => {
+    expect.hasAssertions();
+
+    const directory = getDirectory();
+    const path = join(directory, TEST_FILENAME);
+    await writeFile(path, "a");
+    await utimes(path, 1, 1);
+    await writeFile(join(directory, "unchanged"), "unchanged");
+    await readDirectory(directory);
+    const hash = vi.mocked(getFileSha256).mockClear();
+    await readDirectory(directory);
+    expect(hash).not.toHaveBeenCalled();
+
+    await writeFile(path, "b");
+    await utimes(path, 1, 1);
+    const last = await readDirectory(directory);
+    expect(hash).toHaveBeenCalledExactlyOnceWith(path);
+    expect(last.files).toContainEqual({ name: TEST_FILENAME, sha256: getContentAddress("b"), size: 1 });
   });
 });

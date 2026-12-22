@@ -120,6 +120,12 @@ The fleet copy SHALL select regular files by content digest, omit symbolic links
 - **WHEN** the fleet lists its files
 - **THEN** the regular file is listed with its digest and the symbolic link is omitted
 
+#### Scenario: A repeat listing hashes only changed files even with the modification time restored
+
+- **GIVEN** a local directory listed once and a valid digest cache
+- **WHEN** one file is rewritten with the same size and modification time but a new change time
+- **THEN** the next listing hashes that file again and reuses the other files' digests
+
 ### Requirement: The lock check fails on a difference from the committed lock
 
 The data verify command SHALL fail when the generated lock differs from the committed lock.
