@@ -13,7 +13,7 @@ The development tools here have one reader, an agent. A panel or an overlay give
 - **Data rather than an interface.** Rejected: a developer panel with stats and sliders, which only a person could use.
 - **The engine is measured on its own test scene**, seeded boxes, a ring of props in their own materials and a pool of water under god rays, so a cost is the engine's and repeats from run to run. Rejected: measuring inside a product's scene, where content changes move the number.
 - **The probe marks the shadow cascades each frame**, since its sun stands still and they would otherwise never be redrawn or timed.
-- **The timing labelled `Outline Pass` covers the scene fill and the outlines together.** To estimate the incremental cost, repeat the same tier with `--no-outlines`. This switches off the outline draws for the boxes and props while keeping the scene pass, geometry, lighting, camera path and post-processing settings. The report records the choice in `outlines`. Repeat the pair in reverse order to check for timing drift.
+- **The timing labelled `Outline Pass` covers the scene fill and the outlines together.** Use `--compare-outlines` to measure each requested tier with outlines on, off, off and on. With `--no-outlines` the order reverses. Each run keeps the geometry, lighting, camera path and post-processing settings. The report gives the two signed differences between scene medians with and without outlines, their mean in `outlineCostMs` and the underlying runs in `pairs`. A missing scene sample or mismatched setting fails the tier. A negative difference remains visible so timing noise can be assessed.
 - **The probe creates the extra shadow map for god rays only when the tier uses them.** Each pass reports its median and slowest tenth boundary in GPU milliseconds under `median` and `p90`, using the scene benchmark's quantile rule. These use the same samples as the mean, sorted after the timed frames. Pass percentiles can come from different frames, so adding them does not give a frame percentile.
 - **The probe can compare quality tiers.** Run `pnpm ai:engine:probe --tier Low`, `--tier Medium` or `--tier High`. High is the default. The tier selects the engine's shadow cascade count, shadow map size and post-processing settings, and the JSON includes the selected tier. The canvas resolution and scene geometry stay fixed so the comparison isolates those rendering changes.
 
@@ -23,10 +23,11 @@ The development tools here have one reader, an agent. A panel or an overlay give
 
 ## Key files
 
-| File                                                      | Role                                               |
-| :-------------------------------------------------------- | :------------------------------------------------- |
-| `scripts/src/engineProbe/index.ts`                        | The `ai:engine:probe` command                      |
-| `scripts/src/services/engineProbe/probeEngine.ts`         | Serves the test page to a headless browser         |
-| `scripts/src/services/engineProbe/readProbePage.ts`       | Reads a page's timings or startup failure          |
-| `scripts/src/services/engineProbe/page/main.ts`           | The test scene, its frames and the JSON it answers |
-| `packages/genshin-engine/src/renderer/createPassTimer.ts` | GPU time of each pass                              |
+| File                                                        | Role                                               |
+| :---------------------------------------------------------- | :------------------------------------------------- |
+| `scripts/src/engineProbe/index.ts`                          | The `ai:engine:probe` command                      |
+| `scripts/src/services/engineProbe/probeEngine.ts`           | Serves the test page to a headless browser         |
+| `scripts/src/services/engineProbe/readProbePage.ts`         | Reads a page's timings or startup failure          |
+| `scripts/src/services/engineProbe/compareOutlineTimings.ts` | Measures incremental outline cost in both orders   |
+| `scripts/src/services/engineProbe/page/main.ts`             | The test scene, its frames and the JSON it answers |
+| `packages/genshin-engine/src/renderer/createPassTimer.ts`   | GPU time of each pass                              |

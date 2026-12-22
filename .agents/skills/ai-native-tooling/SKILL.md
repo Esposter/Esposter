@@ -18,4 +18,4 @@ Every development tool in this repository is read and driven by an agent. Why, a
 - **A tool runs with no person**: headless, ending on its own, with its failure in the same JSON.
 - **A control of a running app is a typed command**, never a widget.
 - **Human-facing tooling found in passing is removed** with its tests and spec text, or recorded as a follow-up.
-- **The engine's GPU cost is read with `pnpm ai:engine:probe`**, on its own test scene. Use `--tier all` to measure every tier in sequence. Inspect each report even on a nonzero exit. Repeat with `--no-outlines` to estimate the cost of outlines within the scene pass.
+- **The engine's GPU cost is read with `pnpm ai:engine:probe`**, on its own test scene. Use `--tier all` to measure every tier in sequence. Inspect each report even on a nonzero exit. Use `--compare-outlines` for the paired cost measurement and check both differences for drift.
