@@ -8,6 +8,7 @@ import { readReferenceManifest } from "#src/services/genshinParity/reference/rea
 import { readScore } from "#src/services/genshinParity/reference/readScore";
 import { writeParityScores } from "#src/services/genshinParity/reference/writeParityScores";
 import { GENSHIN_WORLD_DIRECTORY } from "#src/services/genshinParity/shared/constants";
+import { getReference } from "#src/services/genshinParity/shared/getReference";
 import { getReferencePath } from "#src/services/genshinParity/shared/getReferencePath";
 import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { PNPM_ARGS, PNPM_FILE } from "#src/services/shared/constants";
@@ -27,13 +28,7 @@ const APPROVE_RUN_COUNT = 3;
 // Whole screen is printed as such, and the score is recorded wherever a whole-screen compare ran. The compare judges
 // The state the map records for the reference, so a variant's score is only ever its own reference's
 export const approveReference = async (referenceId: string, variant?: string): Promise<void> => {
-  const reference = ParityReferenceMap[referenceId];
-  if (!reference)
-    throw new InvalidOperationError(
-      Operation.Read,
-      referenceId,
-      `not one of ${Object.keys(ParityReferenceMap).join(", ")}`,
-    );
+  const reference = getReference(referenceId);
   const hasReference = (await readReferenceManifest()).some(({ id }) => id === referenceId);
   // A reference the manifest holds is read from its committed file, and a missing one stops the approve. It names the
   // Path to add, so no image is written against a reference it cannot read

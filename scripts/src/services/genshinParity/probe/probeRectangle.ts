@@ -3,9 +3,9 @@ import type { ImageRegion } from "#src/models/recreation/image/ImageRegion";
 
 import { ProbeSide } from "#src/models/genshinParity/probe/ProbeSide";
 import { readRectangleSide } from "#src/services/genshinParity/probe/readRectangleSide";
+import { getReference } from "#src/services/genshinParity/shared/getReference";
 import { getReferencePath } from "#src/services/genshinParity/shared/getReferencePath";
 import { getShotPath } from "#src/services/genshinParity/shared/getShotPath";
-import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { existsSync } from "node:fs";
 import sharp from "sharp";
@@ -17,13 +17,7 @@ export const probeRectangle = async (
   rectangle: ImageRegion,
   side: ProbeSide,
 ): Promise<RectangleProbe> => {
-  const reference = ParityReferenceMap[referenceId];
-  if (!reference)
-    throw new InvalidOperationError(
-      Operation.Read,
-      referenceId,
-      `not one of ${Object.keys(ParityReferenceMap).join(", ")}`,
-    );
+  const reference = getReference(referenceId);
   const referencePath = await getReferencePath(referenceId);
   const { height, width } = await sharp(referencePath).metadata();
   const isInside =

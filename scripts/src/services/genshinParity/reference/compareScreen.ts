@@ -16,9 +16,9 @@ import { readSilhouetteInks } from "#src/services/genshinParity/reference/readSi
 import { scoreLayers } from "#src/services/genshinParity/reference/scoreLayers";
 import { scoreStructure } from "#src/services/genshinParity/reference/scoreStructure";
 import { COMPARISONS_DIRECTORY, STRUCTURE_WIDTH } from "#src/services/genshinParity/shared/constants";
+import { getReference } from "#src/services/genshinParity/shared/getReference";
 import { getReferencePath } from "#src/services/genshinParity/shared/getReferencePath";
 import { getReferencePlatePath } from "#src/services/genshinParity/shared/getReferencePlatePath";
-import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { readFlipErrorMap } from "#src/services/genshinParity/shared/readFlipErrorMap";
 import { readReferenceGbuffer } from "#src/services/genshinParity/shared/readReferenceGbuffer";
 import { shootScreen } from "#src/services/genshinParity/shared/shootScreen";
@@ -44,13 +44,7 @@ export const compareScreen = async (
   witness?: DerivedAssetComponent,
   pageRoot?: string,
 ): Promise<ComparisonResult> => {
-  const reference = ParityReferenceMap[referenceId];
-  if (!reference)
-    throw new InvalidOperationError(
-      Operation.Read,
-      referenceId,
-      `not one of ${Object.keys(ParityReferenceMap).join(", ")}`,
-    );
+  const reference = getReference(referenceId);
   const referencePath = await getReferencePath(referenceId);
   const { height, width } = await sharp(referencePath).metadata();
   const region = reference.region ?? { height, width, x: 0, y: 0 };

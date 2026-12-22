@@ -4,11 +4,10 @@ import type { Page } from "playwright";
 import { checkIsScoredPixel } from "#src/services/genshinParity/shared/checkIsScoredPixel";
 import { STRUCTURE_WIDTH, WORLD_SCREEN_PREFIX } from "#src/services/genshinParity/shared/constants";
 import { getPageWidth } from "#src/services/genshinParity/shared/getPageWidth";
+import { getReference } from "#src/services/genshinParity/shared/getReference";
 import { getReferencePath } from "#src/services/genshinParity/shared/getReferencePath";
 import { openParityPage } from "#src/services/genshinParity/shared/openParityPage";
-import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { readReferenceImage } from "#src/services/genshinParity/shared/readReferenceImage";
-import { InvalidOperationError, Operation } from "@esposter/shared";
 import sharp from "sharp";
 
 // One reference's page for the witness tools: the parity page on the reference's screen in its own state (its props, a
@@ -35,8 +34,7 @@ export const openWitnessPage = async (
   image: Buffer;
   page: Page;
 }> => {
-  const reference = ParityReferenceMap[referenceId];
-  if (!reference) throw new InvalidOperationError(Operation.Read, referenceId, "not a reference");
+  const reference = getReference(referenceId);
   const referencePath = await getReferencePath(referenceId);
   const { height: referenceHeight, width: referenceWidth } = await sharp(referencePath).metadata();
   const pageWidth = getPageWidth({

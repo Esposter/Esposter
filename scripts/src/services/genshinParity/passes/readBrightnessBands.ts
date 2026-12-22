@@ -5,12 +5,11 @@ import { computeBrightnessBands } from "#src/services/genshinParity/passes/compu
 import { DISPLAY_WIDTH } from "#src/services/genshinParity/passes/constants";
 import { checkIsScoredPixel } from "#src/services/genshinParity/shared/checkIsScoredPixel";
 import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
+import { getReference } from "#src/services/genshinParity/shared/getReference";
 import { getReferencePath } from "#src/services/genshinParity/shared/getReferencePath";
-import { ParityReferenceMap } from "#src/services/genshinParity/shared/ParityReferenceMap";
 import { readRawRgb } from "#src/services/genshinParity/shared/readRawRgb";
 import { readReferenceImage } from "#src/services/genshinParity/shared/readReferenceImage";
 import { shootScreen } from "#src/services/genshinParity/shared/shootScreen";
-import { InvalidOperationError, Operation } from "@esposter/shared";
 import { readFile } from "node:fs/promises";
 import sharp from "sharp";
 
@@ -32,8 +31,7 @@ const getScoredMask = (
 // Reference's scored region
 export const readBrightnessBands = async (referenceId: string, pageRoot?: string): Promise<BrightnessBandReading[]> => {
   await fetchReferences();
-  const reference = ParityReferenceMap[referenceId];
-  if (!reference) throw new InvalidOperationError(Operation.Read, referenceId, "not a reference");
+  const reference = getReference(referenceId);
   const referencePath = await getReferencePath(referenceId);
   const { height, width } = await sharp(referencePath).metadata();
   const [shotPath = ""] = await shootScreen({
