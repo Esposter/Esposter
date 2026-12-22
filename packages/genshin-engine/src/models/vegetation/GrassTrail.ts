@@ -11,7 +11,8 @@ export interface GrassTrail {
   cells: Float64Array;
   // The square's centre in world coordinates, which the grass fades the trail out past
   center: UniformNode<"vec2", Vector2>;
-  // The encoded bends, four bytes a texel, the texture's own data
-  data: Uint8Array;
+  // Signed normalized red and green channels, one byte per axis
+  data: Int8Array;
+  hasBends: boolean;
   texture: DataTexture;
 }

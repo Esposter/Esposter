@@ -102,6 +102,17 @@ Blade density SHALL be the first detail a lower quality tier reduces, before the
 - **THEN** the grass becomes thinner
 - **AND** the shadows are kept
 
+### Requirement: The grass trail settles to zero
+
+The trail SHALL return to the untouched texture after movement stops in any direction and stay there without repeated uploads.
+
+#### Scenario: A negative stamp fades back to the untouched texture
+
+- **GIVEN** a character moving along the negative X axis has bent the grass
+- **WHEN** the character stops and the bends fade below the texture's resolution
+- **THEN** the encoded bends match the untouched texture exactly
+- **AND** further stationary steps leave the texture version unchanged
+
 ## Open
 
 - [ ] **Vegetation: the grass fades into the ground's colour with no visible seam** — no source yet: no measurement of the seam over a recording's frames, which no record holds.

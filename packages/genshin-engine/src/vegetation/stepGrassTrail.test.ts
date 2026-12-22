@@ -9,6 +9,17 @@ describe(stepGrassTrail, () => {
   const FRAME_SECONDS = 0.1;
   const SETTLED_SECONDS = 100;
 
+  test("a negative stamp fades back to the untouched texture", () => {
+    expect.hasAssertions();
+
+    const trail = createGrassTrail();
+    const untouched = trail.data.slice();
+    stepGrassTrail(trail, new Vector2(), new Vector2(-1, 0), FRAME_SECONDS);
+    expect(trail.data).not.toStrictEqual(untouched);
+    stepGrassTrail(trail, new Vector2(), new Vector2(), 6 * GRASS_TRAIL_FADE_SECONDS);
+    expect(trail.data).toStrictEqual(untouched);
+  });
+
   test("grass bends where the character walks", () => {
     expect.hasAssertions();
 

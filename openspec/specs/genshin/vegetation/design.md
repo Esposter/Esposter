@@ -33,6 +33,8 @@ flowchart TD
 - **Blade density is the first thing a tier lowers** (`QualityTierSettingsMap` `packages/genshin-engine/src/renderer/QualityTierSettingsMap.ts`), since the look survives thinner grass better than it survives lost shadows.
 - **The ground capture is one small render of the terrain's tiles**, only when it is owed. The first frame and each refresh draw the ground before the rings cull their cells, so culling and shading see the same texture. All rings share the camera transform. A failed render leaves the capture due and restores the scene and renderer through `withOffscreenRender`, shared with the tree bake.
 
+- **A settled trail is exactly neutral.** Each texel holds two signed normalized bytes (RG8_SNORM). Zero means no bend on that axis in both the draw and the culling pass. The CPU fades full precision bends until the last one rounds to zero, then clears any remaining fraction. Only a change to the encoded bytes triggers another upload. At rest in the same cell the settled trail skips the grid entirely.
+
 ## Key files
 
 | File                                                              | Role                                                                        |
