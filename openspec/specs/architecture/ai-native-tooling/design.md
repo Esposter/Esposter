@@ -4,6 +4,8 @@ The development tools here have one reader, an agent. A panel or an overlay give
 
 ## Decisions
 
+- **Browser startup errors reach the report immediately.** Before navigation the probe listens for uncaught exceptions, script request failures and HTTP errors on scripts. The first failure ends the wait for that page, with the script URL when applicable. The timeout still covers a renderer that stalls silently.
+
 - **The browser probe follows workspace source exports.** The Vite server adds the workspace source condition to its browser defaults. A renderer edit reaches the next measurement directly, even while a package build replaces its output.
 
 - **Data rather than an interface.** Rejected: a developer panel with stats and sliders, which only a person could use.
@@ -22,5 +24,6 @@ The development tools here have one reader, an agent. A panel or an overlay give
 | :-------------------------------------------------------- | :------------------------------------------------- |
 | `scripts/src/engineProbe/index.ts`                        | The `ai:engine:probe` command                      |
 | `scripts/src/services/engineProbe/probeEngine.ts`         | Serves the test page to a headless browser         |
+| `scripts/src/services/engineProbe/readProbePage.ts`       | Reads a page's timings or startup failure          |
 | `scripts/src/services/engineProbe/page/main.ts`           | The test scene, its frames and the JSON it answers |
 | `packages/genshin-engine/src/renderer/createPassTimer.ts` | GPU time of each pass                              |
