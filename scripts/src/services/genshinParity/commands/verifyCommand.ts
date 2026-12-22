@@ -17,11 +17,11 @@ export const verifyCommand: SubCommandsDef[string] = defineCommand({
   },
   run: async () => {
     const rows = await readReferenceManifest();
+    const manifestIds = new Set(rows.map(({ id }) => id));
     // A reference the manifest does not hold is skipped, since there is no stored image to check
-    const verifications = await verifyReferences(ParityReferenceMap, CAPTURES_DIRECTORY, (referenceId) => {
-      const row = rows.find(({ id }) => id === referenceId);
-      return row === undefined ? Promise.resolve(undefined) : getPlannedReferencePath(referenceId);
-    });
+    const verifications = await verifyReferences(ParityReferenceMap, CAPTURES_DIRECTORY, (referenceId) =>
+      manifestIds.has(referenceId) ? getPlannedReferencePath(referenceId) : Promise.resolve(undefined),
+    );
     const countOf = (outcome: VerifyOutcome): number =>
       verifications.filter((verification) => verification.outcome === outcome).length;
     for (const { id, message, outcome } of verifications)

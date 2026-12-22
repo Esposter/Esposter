@@ -27,6 +27,8 @@ flowchart TD
 
 - **A fixture's own render stands in as a reference until a game frame of it is on disk.** A prop-level reference with no frame of the game is our render of its fixture, packed like any other and named by its entry's `ownRender`, a branch of the reference type that names no source (`props-fixture` in `scripts/src/services/genshinParity/shared/ParityReferenceMap.ts`). Its manifest row is kind `other`, so no recording backs it, and its compare reads no recording's blur. Its score guards the drawing and the camera a prop is judged through, and a game frame of that prop, its camera solved, replaces it.
 
+Bulk comparison and verification index manifest IDs once per invocation. The fixture plan supplies a shared ID-to-path index for the life of that plan. Existence checks still read the filesystem so a missing or newly written file is visible immediately.
+
 ## Key files
 
 | File                                                                       | Role                                                                                                                                                                |

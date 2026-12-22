@@ -77,14 +77,12 @@ export const compareCommand: SubCommandsDef[string] = defineCommand({
         // Read once for the run, so the loop awaits only its comparison.
         // The held check comes from the manifest, and each held reference's planned path is read here before the loop.
         // A pending screen has no reference to read
-        const manifestRows = args.all ? await readReferenceManifest() : [];
+        const manifestIds = new Set(args.all ? (await readReferenceManifest()).map(({ id }) => id) : []);
         const plannedPaths = new Map(
           await Promise.all(
             referenceIds
               .filter(
-                (referenceId) =>
-                  ParityReferenceMap[referenceId]?.pending === undefined &&
-                  manifestRows.some(({ id }) => id === referenceId),
+                (referenceId) => ParityReferenceMap[referenceId]?.pending === undefined && manifestIds.has(referenceId),
               )
               .map(async (referenceId) => [referenceId, await getPlannedReferencePath(referenceId)] as const),
           ),
