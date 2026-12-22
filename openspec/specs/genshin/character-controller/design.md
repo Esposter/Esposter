@@ -75,6 +75,8 @@ stateDiagram-v2
 
 ## The body
 
+Each fixed step samples the terrain at the capsule's starting point. Collision resolution reuses that height and normal while the horizontal coordinates are unchanged, including during a vertical jump. The controller keeps its own copy because a wall probe overwrites the ground query's sample. Moving to a new point takes a fresh sample, as does the next step even if the terrain alone has changed.
+
 After each fixed step, the character measures its height over the terrain once for both the active kit and the [grass trail](../vegetation/design.md). Only horizontal movement within `GROUND_CONTACT_DISTANCE` of the terrain stamps the trail. A jump or a crossing on an elevated floor still moves the trail centre and lets old bends decay.
 
 The body is a kinematic capsule, moved by queries rather than a physics solver, since the game drives its movement directly and nothing in the world is a stack of falling boxes (the game's clips move a body by their root).

@@ -9,7 +9,7 @@ import { createCharacterController } from "#src/locomotion/createCharacterContro
 import { InputAction } from "#src/models/input/InputAction";
 import { LocomotionState } from "#src/models/locomotion/LocomotionState";
 import { Vector3 } from "three";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 describe(createCharacterController, () => {
   const STEP_SECONDS = 1 / 60;
@@ -42,11 +42,32 @@ describe(createCharacterController, () => {
   const FORWARD_INPUT: InputState = { ...STILL_INPUT, moveForward: 1 };
   const DRY_LEVEL = -10;
 
+  test("a stationary step samples the terrain once and sees new ground on the next step", () => {
+    expect.hasAssertions();
+
+    let height = 0;
+    const ground = createGroundQuery(() => height, DRY_LEVEL);
+    const sample = vi.spyOn(ground, "getGround");
+    const controller = createCharacterController({
+      ground,
+      landmarkCollider: createLandmarkCollider(),
+      position: new Vector3(),
+      staminaMaximum: STAMINA_MAX,
+    });
+    controller.step(STILL_INPUT, 0, LOCOMOTION, STEP_SECONDS);
+    height = LOCOMOTION.stepHeight / 2;
+    controller.step(STILL_INPUT, 0, LOCOMOTION, STEP_SECONDS);
+
+    expect(controller.position.y).toBe(height);
+    expect(sample).toHaveBeenCalledTimes(2);
+  });
+
   test("runs over the ground along the camera's view at its run speed", () => {
     expect.hasAssertions();
 
+    const rise = LOCOMOTION.stepHeight / 2;
     const characterController = createCharacterController({
-      ground: createGroundQuery(() => 0, DRY_LEVEL),
+      ground: createGroundQuery((x) => (-x * rise) / LOCOMOTION.runSpeed, DRY_LEVEL),
       landmarkCollider: createLandmarkCollider(),
       position: new Vector3(),
       staminaMaximum: STAMINA_MAX,
@@ -55,7 +76,7 @@ describe(createCharacterController, () => {
 
     expect(characterController.phase.state).toBe(LocomotionState.Run);
     expect(characterController.position.x).toBeCloseTo(-LOCOMOTION.runSpeed, 9);
-    expect(characterController.position.y).toBe(0);
+    expect(characterController.position.y).toBeCloseTo(rise, 9);
     expect(characterController.position.z).toBeCloseTo(0, 9);
   });
 

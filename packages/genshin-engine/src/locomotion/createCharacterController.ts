@@ -43,6 +43,9 @@ const getSpeed = (state: LocomotionState, locomotion: Locomotion): number => {
 export const createCharacterController = (options: CharacterControllerOptions): CharacterController => {
   const { ground, landmarkCollider, position } = options;
   const previousPosition = position.clone();
+  // A wall probe reuses the query's sample, and a respawn can move previousPosition. Keep the contact
+  // point and its normal together until this step resolves.
+  const contactGround = { height: 0, normal: new Vector3(), x: 0, z: 0 };
   const lastFullPosition = position.clone();
   const velocity = new Vector3();
   const moveDirection = new Vector3();
@@ -89,6 +92,10 @@ export const createCharacterController = (options: CharacterControllerOptions): 
   };
   const readContact = (locomotion: Locomotion, isMoving: boolean): void => {
     const { height: groundHeight, normal } = ground.getGround(position.x, position.z);
+    contactGround.x = position.x;
+    contactGround.z = position.z;
+    contactGround.height = groundHeight;
+    contactGround.normal.copy(normal);
     const heightAboveGround = position.y - groundHeight;
     const isOnSteepGround = normal.y < Math.cos(locomotion.maxWalkableSlope);
     const isOnGround = heightAboveGround <= GROUND_CONTACT_DISTANCE;
@@ -167,9 +174,10 @@ export const createCharacterController = (options: CharacterControllerOptions): 
     }
     position.addScaledVector(velocity, stepSeconds);
   };
+  const isAtContactPoint = (): boolean => position.x === contactGround.x && position.z === contactGround.z;
   const resolve = (locomotion: Locomotion, stepSeconds: number): void => {
     const cosMaxSlope = Math.cos(locomotion.maxWalkableSlope);
-    const groundSample = ground.getGround(position.x, position.z);
+    const groundSample = isAtContactPoint() ? contactGround : ground.getGround(position.x, position.z);
     const slopeX = groundSample.normal.x;
     const slopeZ = groundSample.normal.z;
     const isOnSteepGround = groundSample.normal.y < cosMaxSlope;
@@ -178,7 +186,7 @@ export const createCharacterController = (options: CharacterControllerOptions): 
       if (isOnSteepGround && groundHeight > previousPosition.y + locomotion.stepHeight) {
         position.x = previousPosition.x;
         position.z = previousPosition.z;
-        groundHeight = ground.getGround(position.x, position.z).height;
+        groundHeight = isAtContactPoint() ? contactGround.height : ground.getHeight(position.x, position.z);
       }
       if (position.y - groundHeight <= locomotion.stepHeight) position.y = groundHeight;
     } else if (CLIMB_LOCOMOTION_STATES.includes(phase.state)) {
