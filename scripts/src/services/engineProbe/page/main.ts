@@ -2,6 +2,7 @@
 // The engine's own test scene, "block field": seeded boxes culled on the GPU, a ring of knots and domes each in its own
 // Material and a pool of water, under one sun with god rays, drawn through the engine's post chain. It measures the
 // Engine alone and is not any game's content
+import { createDrawOrderCheck } from "#src/services/engineProbe/page/createDrawOrderCheck";
 import { getQuantile } from "#src/services/genshinParity/page/getQuantile";
 import { getOrCreate, getResultAsync, InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import {
@@ -62,6 +63,7 @@ const run = async () => {
   await renderer.init();
   renderer.shadowMap.enabled = true;
   const passTimer = createPassTimer(renderer);
+  const drawOrderCheck = createDrawOrderCheck(renderer);
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(60, canvas.width / canvas.height, 0.1, 400);
@@ -186,6 +188,7 @@ const run = async () => {
     });
     culling.cull(renderer);
     postPipeline.renderPipeline.render();
+    drawOrderCheck.checkFrame(isOutlined);
   };
 
   for (let frame = 0; frame < WARM_UP_FRAMES; frame++) await drawFrame(frame / 100);
