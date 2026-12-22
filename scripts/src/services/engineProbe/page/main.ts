@@ -183,7 +183,7 @@ const run = async () => {
   for (let frame = 0; frame < TIMED_FRAMES; frame++) {
     await drawFrame(frame / 100);
     const timings = Object.entries(await passTimer.read());
-    if (!timings.length) throw new InvalidOperationError(Operation.Read, run.name, "no GPU timestamps");
+    if (timings.length === 0) throw new InvalidOperationError(Operation.Read, run.name, "no GPU timestamps");
     for (const [label, milliseconds] of timings) {
       const sample = getOrCreate(samples, label, () => ({ count: 0, total: 0 }));
       sample.count++;
