@@ -10,7 +10,7 @@ export const createFixedStepLoop = (stepSeconds: number, step: () => void): Fixe
     advance: (deltaSeconds) => {
       accumulator += deltaSeconds;
       // A sum of frame times can fall just short of a whole step. Allow for rounding at the boundary
-      // without adding time to the remainder, and discard only whole steps above the catch-up limit.
+      // Without adding time to the remainder, and discard only whole steps above the catch-up limit.
       const wholeSteps = Math.floor((accumulator + Number.EPSILON) / stepSeconds);
       const stepCount = Math.min(wholeSteps, MAX_STEPS_PER_FRAME);
       for (let index = 0; index < stepCount; index++) step();

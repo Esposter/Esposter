@@ -7,7 +7,7 @@ import { toFileEntry } from "#src/services/fleet/data/toFileEntry";
 import { matchNotFoundAsync } from "#src/services/shared/matchNotFoundAsync";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { writeFileAtomically } from "#src/services/shared/writeFileAtomically";
-import { getResult } from "@esposter/shared";
+import { getResult, noop } from "@esposter/shared";
 import { CACHE_ROOT, getContentAddress } from "@esposter/shared-node/cache";
 import { readFileSync } from "node:fs";
 import { opendir } from "node:fs/promises";
@@ -15,7 +15,6 @@ import { join, resolve } from "node:path";
 import { z } from "zod";
 
 const digestCacheSchema = z.record(z.string(), z.hash("sha256"));
-
 // List regular files by content and size, and collect child directory names. Digest one bounded batch at a time.
 // A missing directory lists as empty
 export const readDirectory = async (absoluteDirectory: string): Promise<DirectoryContents> => {
@@ -49,9 +48,10 @@ export const readDirectory = async (absoluteDirectory: string): Promise<Director
   await flush();
   const keys = Object.keys(current);
   if (keys.length !== Object.keys(previous).length || keys.some((key) => !Object.hasOwn(previous, key)))
-    getResult(() => writeFileAtomically(cachePath, JSON.stringify(current))).match(
-      () => undefined,
-      (error) => console.warn(`Could not cache fleet listing for ${absoluteDirectory}`, error),
-    );
+    getResult(() => {
+      writeFileAtomically(cachePath, JSON.stringify(current));
+    }).match(noop, (error) => {
+      console.warn(`Could not cache fleet listing for ${absoluteDirectory}`, error);
+    });
   return contents;
 };

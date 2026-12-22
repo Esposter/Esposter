@@ -19,7 +19,7 @@ export const toFileEntry = async (
       const file = await lstat(absolutePath, { bigint: true });
       if (!file.isFile()) return undefined;
       // Restoring the modification time after a rewrite still changes ctime. A replacement can also change
-      // the device or inode. Keep the nanosecond fields as integers throughout.
+      // The device or inode. Keep the nanosecond fields as integers throughout.
       const key = [file.dev, file.ino, file.size, file.mtimeNs, file.ctimeNs, entry.name].join(":");
       const sha256 = previous[key] ?? (await getFileSha256(absolutePath));
       current[key] = sha256;

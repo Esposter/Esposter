@@ -46,7 +46,9 @@ describe(createFixedStepLoop, () => {
 
     expect(step).toHaveBeenCalledTimes(MAX_STEPS_PER_FRAME);
     expect(loop.getStepShare()).toBe(0.5);
+
     loop.advance(STEP_SECONDS / 2);
+
     expect(step).toHaveBeenCalledTimes(MAX_STEPS_PER_FRAME + 1);
   });
 });

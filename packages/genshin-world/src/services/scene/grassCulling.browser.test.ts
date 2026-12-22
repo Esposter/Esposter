@@ -38,12 +38,12 @@ const createCell = async () => {
     waterUniforms: { level: uniform(0) },
     windUniforms: createWindUniforms(),
   });
-  onTestFinished(() => {
+  onTestFinished(async () => {
     culling.dispose();
     grassTrail.texture.dispose();
     groundCapture.material.dispose();
     groundCapture.renderTarget.dispose();
-    renderer.dispose();
+    await renderer.dispose();
   });
   const count = async (clipX: number, groundX = 0) => {
     cameraGround.value.x = groundX;
@@ -57,25 +57,35 @@ const createCell = async () => {
 describe.skipIf(!webGpuAdapter)("grass culling", () => {
   test("grass out of view is not drawn", async () => {
     expect.hasAssertions();
+
     const { count } = await createCell();
-    expect(await count(0)).toBe(1);
-    expect(await count(1.2)).toBe(0);
+
+    await expect(count(0)).resolves.toBe(1);
+    await expect(count(1.2)).resolves.toBe(0);
   });
 
   test("grass whose bent tip enters view is drawn", async () => {
     expect.hasAssertions();
+
     const { count, grassTrail } = await createCell();
-    expect(await count(1.2)).toBe(0);
+
+    await expect(count(1.2)).resolves.toBe(0);
+
     stepGrassTrail(grassTrail, new Vector2(), new Vector2(-1, 0), 0.1);
-    expect(await count(1.2)).toBe(1);
+
+    await expect(count(1.2)).resolves.toBe(1);
   });
 
   test("grass beyond the trail stands upright", async () => {
     expect.hasAssertions();
+
     const { count, grassTrail } = await createCell();
     stepGrassTrail(grassTrail, new Vector2(), new Vector2(-1, 0), 0.1);
-    expect(await count(1.2, GRASS_TRAIL_EXTENT)).toBe(0);
+
+    await expect(count(1.2, GRASS_TRAIL_EXTENT)).resolves.toBe(0);
+
     stepGrassTrail(grassTrail, new Vector2(GRASS_TRAIL_EXTENT, 0), new Vector2(-1, 0), 0.1);
-    expect(await count(1.2, GRASS_TRAIL_EXTENT)).toBe(1);
+
+    await expect(count(1.2, GRASS_TRAIL_EXTENT)).resolves.toBe(1);
   });
 });

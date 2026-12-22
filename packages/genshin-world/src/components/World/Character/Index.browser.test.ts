@@ -120,6 +120,15 @@ const createHingeModel = (): Blob =>
     createHingeJoint("pin", 1, 0),
     new Int32Array(4),
   ]);
+// Resolves on the first drawn frame where the scene has reached what a test waits on
+const waitForSceneFrame = (check: () => boolean): Promise<void> =>
+  new Promise((resolve) => {
+    const onFrame = () => {
+      if (check()) resolve();
+      else window.requestAnimationFrame(onFrame);
+    };
+    window.requestAnimationFrame(onFrame);
+  });
 
 describe("worldCharacterScene", () => {
   const WALK_MS = 1000;
@@ -235,13 +244,19 @@ describe("worldCharacterScene", () => {
       createCharacterScene(body, inputState, false, grassTrail),
     );
     onTestFinished(() => screen.unmount());
-    await expect.poll(() => body.position.y).toBeGreaterThan(0.2);
+
+    await waitForSceneFrame(() => body.position.y > 0.2);
+
     pressedActions.clear();
     const takeoff = grassTrail.center.value.clone();
-    await expect.poll(() => grassTrail.center.value.distanceTo(takeoff)).toBeGreaterThan(0);
+
+    await waitForSceneFrame(() => grassTrail.center.value.distanceTo(takeoff) > 0);
+
     expect(body.position.y).toBeGreaterThan(0);
     expect(grassTrail.texture.version).toBe(untouchedVersion);
-    await expect.poll(() => body.position.y).toBe(0);
+
+    await waitForSceneFrame(() => body.position.y === 0);
+
     expect(grassTrail.texture.version).toBeGreaterThan(untouchedVersion);
   });
 

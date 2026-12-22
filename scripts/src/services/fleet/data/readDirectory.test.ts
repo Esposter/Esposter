@@ -35,11 +35,13 @@ describe(readDirectory, () => {
     await readDirectory(directory);
     const hash = vi.mocked(getFileSha256).mockClear();
     await readDirectory(directory);
+
     expect(hash).not.toHaveBeenCalled();
 
     await writeFile(path, "b");
     await utimes(path, 1, 1);
     const last = await readDirectory(directory);
+
     expect(hash).toHaveBeenCalledExactlyOnceWith(path);
     expect(last.files).toContainEqual({ name: TEST_FILENAME, sha256: getContentAddress("b"), size: 1 });
   });
