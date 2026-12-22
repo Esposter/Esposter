@@ -82,7 +82,8 @@ const knipConfiguration: KnipConfig = {
         "src/personaCards/**/*.ts",
         "src/services/**/*.ts",
       ],
-      ignoreDependencies: ["claude-code"],
+      // The module name genshin-db declares its types under, which no package of that name provides
+      ignoreDependencies: ["@genshin-db/tcg", "claude-code"],
     },
     "packages/genshin-world": {
       entry: ["parity/*.visual.ts", "src/index.ts", "src/**/*.reference.ts", "src/workers/*.ts"],
@@ -117,7 +118,12 @@ const knipConfiguration: KnipConfig = {
       // Knip follows each `node` command entry from the manifest; the oxlint plugins load by path from the root config.
       // The sorting plugin reads its rules' folder at load and imports each rule by a path knip cannot follow, so each
       // Rule module is an entry, its test left out
-      entry: ["src/oxlint/**/*.ts", "src/services/oxlint/sorting/rules/!(*.test).ts"],
+      entry: [
+        "src/oxlint/**/*.ts",
+        "src/services/oxlint/sorting/rules/!(*.test).ts",
+        // Loaded by the probe page's own HTML, which knip does not read
+        "src/services/engineProbe/page/main.ts",
+      ],
       // Loaded by path through createRequire, which knip cannot follow
       ignoreDependencies: ["jscpd"],
     },

@@ -81,7 +81,7 @@ export const MAX_CHARACTER_TRIAL_STAGE_COUNT = 256;
 // To spare
 export const MAX_STATUE_REGION_COUNT = 32;
 // The offerings a player holds progress in, one entry each, bounded by the game's offerings with room to spare
-export const MAX_OFFERING_COUNT = 32;
+const MAX_OFFERING_COUNT = 32;
 // The kinds of item an offering holds at once, one entry each, bounded by the widest level's two kinds with room to
 // Spare
 export const MAX_OFFERING_ITEM_KIND_COUNT = 8;
