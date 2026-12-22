@@ -43,7 +43,7 @@ catalog:
   "@codemirror/state": ^6.7.6
   "@dxup/nuxt": ^0.5.13
   "@dxup/unimport": ^0.1.2
-  "@fission-ai/openspec": ^2.4.1
+  "@fission-ai/openspec": ^2.4.2
   "@fontsource/signika": ^5.3.1
   "@hpcc-js/wasm-graphviz": ^1.32.1
   "@huggingface/hub": ^2.19.0
@@ -54,8 +54,8 @@ catalog:
   "@iconify-json/pixelarticons": ^1.2.10
   "@jsonforms/core": ^3.9.0
   "@kjanat/actionlint": ^1.17.1
-  "@lerna-lite/cli": ^5.9.2
-  "@lerna-lite/publish": ^5.9.2
+  "@lerna-lite/cli": ^5.10.0
+  "@lerna-lite/publish": ^5.10.0
   "@lezer/highlight": ^1.2.5
   "@modelcontextprotocol/sdk": ^1.32.3
   "@nuxt/fonts": ^1.2.2
@@ -66,7 +66,7 @@ catalog:
   "@nuxt/scripts": ^2.0.0-beta.19
   "@nuxt/test-utils": ^4.5.0
   "@nuxtjs/seo": ^6.2.1
-  "@oxlint/plugins": ^1.98.0
+  "@oxlint/plugins": ^1.99.0
   "@pinia/nuxt": ^1.0.4
   "@pulumi/cloudflare": ^6.25.0
   "@pulumi/github": ^6.15.1
@@ -111,10 +111,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.925.0
-  "@vizejs/nuxt": ^0.925.0
-  "@vizejs/unplugin": ^0.925.0
-  "@vizejs/vite-plugin": ^0.925.0
+  "@vizejs/native": ^0.926.0
+  "@vizejs/nuxt": ^0.926.0
+  "@vizejs/unplugin": ^0.926.0
+  "@vizejs/vite-plugin": ^0.926.0
   "@vue/compiler-core": 3.6.0-rc.19
   "@vue/server-renderer": 3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
@@ -145,31 +145,31 @@ catalog:
   lowlight: ^3.3.0
   marked: ^18.4.2
   mime-db: ^1.54.0
-  miniflare: 5.20261216.0
+  miniflare: 5.20261217.1
   minisearch: ^7.2.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
   module-replacements: ^3.5.0
   msw: ^3.0.13
   neverthrow: ^8.2.0
-  nitro: ^3.0.261211-rc
+  nitro: ^3.0.261221-rc
   node-html-parser: ^9.0.22
   nuxt: ^5.0.0-alpha.0
   ohash: ^2.0.12
   onnxruntime-common: ^1.31.1
   onnxruntime-node: ^1.31.1
   onnxruntime-web: ^1.31.1
-  oxc-parser: ^0.163.0
-  oxfmt: ^0.83.0
-  oxlint: ^1.98.0
+  oxc-parser: ^0.164.0
+  oxfmt: ^0.84.0
+  oxlint: ^1.99.0
   parse5: ^8.1.1
   pdfjs-dist: ^6.5.438
   phaser: ^4.3.0
   pinia: ^4.1.1
   playwright: ^1.66.1
   publint: ^0.3.25
-  re2js: ^2.11.0
-  read-excel-file: ^9.3.30
+  re2js: ^2.12.0
+  read-excel-file: ^9.3.31
   rolldown: ^1.5.1
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
@@ -185,16 +185,16 @@ catalog:
   unicode-emoji-json: ^0.9.0
   unocss: ^66.14.0
   uuid: ^14.0.3
-  vite: ^8.4.4
+  vite: ^8.4.5
   vite-plus: ^1.11.1
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.925.0
+  vize: ^0.926.0
   # @TODO: https://github.com/vuejs/core/issues/16747 — drop every exact Vue pin and the renovate.json hold once a release carries that fix; vize 0.921.0 already emits the newest candidate's createIf (https://github.com/ubugeeei-prod/vize/issues/14953)
   vue: 3.6.0-rc.19
   vue-router: ^5.7.6
   web-push: ^4.0.0
-  wrangler: ^4.176.0
+  wrangler: ^4.176.2
   write-excel-file: ^4.1.21
   yaml: ^2.9.1
   zod: ^4.6.7
@@ -237,7 +237,7 @@ overrides:
   # Without it the lockfile resolves minimatch 10.2.6 through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
   # `mjml-cli` and four more, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
   # below 11.0.1
-  "minimatch@<11.0.1": ^11.0.20
+  "minimatch@<11.0.1": ^11.0.21
   # js-beautify, mjml-cli and three npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
   "glob@<15": ^15.0.9
