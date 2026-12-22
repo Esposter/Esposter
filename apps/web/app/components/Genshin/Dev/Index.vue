@@ -35,7 +35,3 @@ onMounted(() => {
   exposeDevRegistry(devRegistry, window);
 });
 </script>
-
-<template>
-  <slot />
-</template>
