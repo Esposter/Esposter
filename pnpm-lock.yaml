@@ -647,7 +647,7 @@ catalogs:
       specifier: ^4.0.0
       version: 4.0.0
     wrangler:
-      specifier: ^4.176.2
+      specifier: ^4.177.0
       version: 4.177.0
     write-excel-file:
       specifier: ^4.1.21

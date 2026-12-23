@@ -194,7 +194,7 @@ catalog:
   vue: 3.6.0-rc.19
   vue-router: ^5.7.6
   web-push: ^4.0.0
-  wrangler: ^4.176.2
+  wrangler: ^4.177.0
   write-excel-file: ^4.1.21
   yaml: ^2.9.1
   zod: ^4.6.7
