@@ -650,8 +650,8 @@ catalogs:
       specifier: ^4.176.2
       version: 4.177.0
     write-excel-file:
-      specifier: ^4.1.21
-      version: 4.1.21
+      specifier: ^4.1.23
+      version: 4.1.23
     yaml:
       specifier: ^2.9.1
       version: 2.9.1
@@ -1119,7 +1119,7 @@ importers:
         version: link:../../packages/vue-threejs-headless
       write-excel-file:
         specifier: 'catalog:'
-        version: 4.1.21(bare-buffer@3.7.4)
+        version: 4.1.23(bare-buffer@3.7.4)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -11144,8 +11144,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  write-excel-file@4.1.21:
-    resolution: {integrity: sha512-EEuv771yMAMnYAXlxwvD4iZQCStahLnyYc7cu2KG/r8iY8Vd6G8zSRmNK1Mmv00h9QP4bBtsHZZ8Sv0bQw6+ww==}
+  write-excel-file@4.1.23:
+    resolution: {integrity: sha512-VYEiR67txclobqW09uqQq7vL2JQfxgjCXnStnSWcTBHeslYjEoRpATpDCXQEoOy7Vd8e2aAr4ssMtfvCnaWawg==}
     engines: {node: '>=18'}
 
   write-file-atomic@6.0.0:
@@ -21549,7 +21549,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  write-excel-file@4.1.21(bare-buffer@3.7.4):
+  write-excel-file@4.1.23(bare-buffer@3.7.4):
     dependencies:
       archiver-node: 9.0.1(bare-buffer@3.7.4)
       fflate: 0.8.4
