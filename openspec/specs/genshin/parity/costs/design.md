@@ -18,9 +18,9 @@ Each sample starts on a frame boundary. One callback records the requested inter
 
 The WorldScreen benchmark warms for the requested time, then samples 30 frames at a time. Three consecutive positive means must span at most 2% of the lowest draw count. The range across all three catches gradual loading. After twelve samples without a stable window the command fails. The timed mean must stay within 2% of the window's midpoint. A late load triggers one fresh warm-up window and timing run. Only the accepted run contributes to frame intervals and main-thread time.
 
-### Desktop sample on 22 December 2026
+### Desktop sample
 
-At `1e8315219b` with the draw stability check, the Vite source page ran in Playwright Edge 159.0.4402.72 at 1920 × 1080, unlimited frame rate, 600 real-clock frames per screen. The desktop ran Windows 10 Home 10.0.19045, Node 26.15.1, Ryzen 7 3700X, 31.9 GiB RAM and Radeon RX 7900 XT with driver 32.0.32031.5009. Each row is one accepted run.
+At `1e8315219b` with the draw stability check, the Vite source page ran in Playwright Edge 159.0.4402.72 at 1920 × 1080, unlimited frame rate, 600 real-clock frames per screen. The desktop ran Windows 10 Home 10.0.19045, Ryzen 7 3700X, 31.9 GiB RAM and Radeon RX 7900 XT with driver 32.0.32031.5009. Each row is one accepted run.
 
 | Screen      | Warm-up (ms) | Median (ms) | p90 (ms) | Main thread (ms/frame) | Draws/frame | Triangles/frame |
 | ----------- | -----------: | ----------: | -------: | ---------------------: | ----------: | --------------: |

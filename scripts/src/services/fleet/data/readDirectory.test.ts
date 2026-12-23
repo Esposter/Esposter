@@ -12,6 +12,7 @@ vi.mock(import("#src/services/provenance/getFileSha256"), { spy: true });
 
 describe(readDirectory, () => {
   const getDirectory = setupTemporaryRoot("read-directory-");
+
   afterEach(() => {
     vi.restoreAllMocks();
   });
@@ -39,12 +40,14 @@ describe(readDirectory, () => {
     const clock = vi.spyOn(Temporal.Now, "instant").mockReturnValue(changed.add({ seconds: 1 }));
     await readDirectory(directory);
     const hash = vi.mocked(getFileSha256).mockClear();
-
     clock.mockReturnValue(changed.add({ seconds: 3 }));
     await readDirectory(directory);
+
     expect(hash).toHaveBeenCalledExactlyOnceWith(path);
+
     hash.mockClear();
     await readDirectory(directory);
+
     expect(hash).not.toHaveBeenCalled();
   });
 

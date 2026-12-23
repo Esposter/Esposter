@@ -295,6 +295,17 @@ describe(sanitizeHtml, () => {
     ).toBe("x");
   });
 
+  test("ghsa-8g6g-w2rq-xcmc: an SVG animation naming a link's href with an extra colon is dropped, whatever tags a caller allows", () => {
+    expect.hasAssertions();
+
+    expect(
+      sanitizeHtml(
+        `<svg><a id="q" href="https://safe.example/ok">x</a><animate href="#q" attributeName="xlink:href:x" values="javascript:alert(1)"></animate></svg>`,
+        { allowedAttributes: { animate: ["href", "attributename", "values"] }, allowedTags: ["svg", "a", "animate"] },
+      ),
+    ).toBe("x");
+  });
+
   test("ghsa-cv27-6wvh-8x7j: a meta refresh's content is never kept, so its javascript: address does not navigate", () => {
     expect.hasAssertions();
 
