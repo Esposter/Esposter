@@ -190,7 +190,7 @@ catalog:
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
   vize: ^0.932.0
-  # @TODO: https://github.com/vuejs/core/issues/16747 — drop every exact Vue pin and the renovate.json hold once a release carries that fix; vize 0.921.0 already emits the newest candidate's createIf (https://github.com/ubugeeei-prod/vize/issues/14953)
+  # @TODO: https://github.com/vuejs/core/issues/16747 — drop every exact Vue pin and the renovate.json hold once a release carries that fix; vize already emits the newest candidate's createIf (https://github.com/ubugeeei-prod/vize/issues/14953)
   vue: 3.6.0-rc.19
   vue-router: ^5.7.6
   web-push: ^4.0.0
@@ -224,25 +224,25 @@ minimumReleaseAge: 0
 nodeOptions: --max-old-space-size=8192 --trace-warnings
 
 overrides:
-  # node-gyp, pacote and skills still declare tar 7, below the patched 8.0.2 of the advisories Dependabot lists:
+  # node-gyp, pacote and skills still declare a tar below the patched 8.0.2 of the advisories Dependabot lists:
   # Drop once no lockfile package resolves below 8.0.2
   "tar@<8.0.2": ^8.2.0
-  # `css-select` 5 and 6 (cheerio under mjml, and svgo) still ask for css-what 6 and 7, below the patched 8.1.0 of
+  # `css-select` (cheerio under mjml, and svgo) still asks for a css-what below the patched 8.1.0 of
   # GHSA-9j36-46c5-8qff; 8 drops only the CJS build, which Node requires as ESM: drop once no lockfile package resolves
   # below 8.1.0
   "css-what@<8.1.0": ^8.1.0
-  # RealtimeKit 2.2.0, its latest, still declares uuid `^8.3.2`, below the patched 11.1.1 of
+  # RealtimeKit still declares a uuid range below the patched 11.1.1 of
   # GHSA-w5hq-g745-h8pq: drop once a release declares a patched range
   "@cloudflare/realtimekit>uuid": ^14.0.3
-  # Without it the lockfile resolves minimatch 10.2.6 through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
-  # `mjml-cli` and four more, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
+  # Without it the lockfile resolves a minimatch through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
+  # `mjml-cli` and others, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
   # below 11.0.1
   "minimatch@<11.0.1": ^11.0.22
-  # js-beautify, mjml-cli and three npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
+  # js-beautify, mjml-cli and some npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
   "glob@<15": ^15.0.10
-  # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds 0.153, 0.155,
-  # 0.157 and 0.161 copies beside the catalog's. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
+  # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds older
+  # copies beside the catalog's. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
   oxc-parser: "catalog:"
   # Without it vite-plus's `vite` alias resolves its own core, `@voidzero-dev/vite-plus-core`, beside the catalog's vite.
   # Drop once vite-plus stops aliasing `vite` onto that core
@@ -263,14 +263,14 @@ overrides:
   "vite-plus>@vitest/spy": "catalog:"
   "vite-plus>@vitest/utils": "catalog:"
   vite-plus>vitest: "catalog:"
-  # `@vue-macros/common` declares `@vue/compiler-sfc` as `^3.5.22`, a range a prerelease never satisfies, and `nuxt-og-image`
-  # resolves the same stable compiler; `@dxup/nuxt` declares `@vue/compiler-dom` at `^3.5.45`. The lockfile then held a 3.5
-  # compiler beside the 3.6 candidate, and the two compilers' `RootNode` types disagree in the typecheck. Drop once none of
+  # `@vue-macros/common` declares `@vue/compiler-sfc` as a stable range, which a prerelease never satisfies, and `nuxt-og-image`
+  # resolves the same stable compiler; `@dxup/nuxt` declares a stable `@vue/compiler-dom` too. The lockfile then held a stable
+  # compiler beside the candidate, and the two compilers' `RootNode` types disagree in the typecheck. Drop once none of
   # them declares or resolves a range below the candidate
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that those ranges can then reach
   "@vue/compiler-sfc": 3.6.0-rc.19
   "@vue/compiler-dom": 3.6.0-rc.19
-  # `@nuxt/schema@4.7.1` declares `@vue/shared` as `^3.5.46`, a range a prerelease never satisfies, so the lockfile held a 3.5
+  # `@nuxt/schema` declares `@vue/shared` as a stable range, which a prerelease never satisfies, so the lockfile held a stable
   # shared beside the candidate's. Drop once no package declares or resolves a range below the candidate
   # @TODO: https://github.com/vuejs/core/releases — the stable 3.6 release, not yet tagged, that that range can then reach
   "@vue/shared": 3.6.0-rc.19
