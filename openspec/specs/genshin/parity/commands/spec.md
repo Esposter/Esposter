@@ -64,6 +64,13 @@ The approve command SHALL write a screen's visual image whatever its comparison 
 - **AND** the visual suite writes the image for that screen alone
 - **AND** the comparison's row is written to the report
 
+#### Scenario: Visual suite draws no image
+
+- **GIVEN** a run of the visual suite that draws no image of the screen
+- **WHEN** the operator runs approve on its reference
+- **THEN** the command refuses and names the screen
+- **AND** the image it found is put back
+
 #### Scenario: Pending screen with no reference on disk
 
 - **GIVEN** a pending entry whose reference is not on disk

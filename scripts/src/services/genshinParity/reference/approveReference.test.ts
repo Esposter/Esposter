@@ -99,6 +99,19 @@ describe(approveReference, () => {
     expect(fetchReferences).not.toHaveBeenCalled();
   });
 
+  // A filter matching no title skips every case and still exits 0
+  test("refuses a run that drew no image, and puts back the image it found", async () => {
+    expect.hasAssertions();
+
+    writeFileSync(imagePath, "a");
+    vi.mocked(spawnSync).mockReturnValue({ status: 0 } as never);
+
+    await expect(approveReference(referenceId)).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Update, name: ArchiveScreen, the visual suite drew no image of it]`,
+    );
+    expect(readFileSync(imagePath, "utf8")).toBe("a");
+  });
+
   // A subscreen's image is written whatever its compare scores, and its status against the bar is printed beside it
   const arrangeSubscreen = (meanDifference: number) => {
     vi.mocked(readReferenceManifest).mockResolvedValue([{ id: "character-artifacts" }] as never);

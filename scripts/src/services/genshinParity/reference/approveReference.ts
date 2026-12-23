@@ -71,6 +71,9 @@ export const approveReference = async (referenceId: string, variant?: string): P
   // Already written the image, puts the prior image back
   let refusal: string | undefined;
   for (let run = 0; refusal === undefined && run < APPROVE_RUN_COUNT; run++) {
+    // Each run draws its own image or leaves none: a filter matching no title skips every case and still exits 0, and
+    // The image left in place would then be read back as that run's render
+    rmSync(imagePath, { force: true });
     // The suite's `-u` writes only the tests the filter selects, so no other screen's image moves
     const { status } = spawnSync(
       PNPM_FILE,
@@ -83,8 +86,9 @@ export const approveReference = async (referenceId: string, variant?: string): P
         stdio: "inherit",
       },
     );
-    if (status === 0) renders.push(readFileSync(imagePath));
-    else refusal = `the visual suite exited ${status}`;
+    if (status !== 0) refusal = `the visual suite exited ${status}`;
+    else if (existsSync(imagePath)) renders.push(readFileSync(imagePath));
+    else refusal = "the visual suite drew no image of it";
   }
   const [firstRender] = renders;
   if (refusal === undefined && firstRender && renders.some((render) => !render.equals(firstRender)))

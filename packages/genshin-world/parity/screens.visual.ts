@@ -106,12 +106,13 @@ describe("interface screens", () => {
     return warnings;
   };
   // A test.for takes one timeout for every case it runs, so the screens that declare a timeout are shot together under
-  // The longest of theirs, and the rest under the default
+  // The longest of theirs, and the rest under the default. A title ends in its screen's name, since the approve command
+  // Picks its one screen by that ending
   const timedCases = cases.filter(({ timeoutMs }) => timeoutMs !== undefined);
   const timedTimeoutMs = Math.max(...timedCases.map(({ timeoutMs }) => timeoutMs ?? 0));
 
   test.for(cases.filter(({ timeoutMs }) => timeoutMs === undefined))(
-    "$title, under the default timeout",
+    "under the default timeout, $title",
     async (screenCase) => {
       expect.hasAssertions();
 
@@ -121,7 +122,7 @@ describe("interface screens", () => {
     },
   );
 
-  test.for(timedCases)("$title, with its own timeout", { timeout: timedTimeoutMs }, async (screenCase) => {
+  test.for(timedCases)("with its own timeout, $title", { timeout: timedTimeoutMs }, async (screenCase) => {
     expect.hasAssertions();
 
     const warnings = await shootCase(screenCase);
