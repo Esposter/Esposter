@@ -14,6 +14,8 @@ Each step takes seconds, so the loop runs as often as a test would:
 
 ## Scene timing
 
+Each sample starts on a frame boundary. One callback records the requested intervals and the renderer accumulates counts over those same frames. The benchmark restores the renderer's previous automatic reset setting when the sample ends.
+
 The WorldScreen benchmark warms for the requested time, then samples 30 frames at a time. Three consecutive positive means must span at most 2% of the lowest draw count. The range across all three catches gradual loading. After twelve samples without a stable window the command fails. The timed mean must stay within 2% of the window's midpoint. A late load triggers one fresh warm-up window and timing run. Only the accepted run contributes to frame intervals and main-thread time.
 
 ### Desktop sample on 22 December 2026

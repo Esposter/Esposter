@@ -12,27 +12,22 @@ export const benchScene = async (context: SceneContext | undefined, frameCount: 
   if (!context) throw new InvalidOperationError(Operation.Read, "scene", "the scene has not rendered yet");
   const { info } = context.renderer;
   const intervals: number[] = [];
-  let lastTime = await new Promise<number>((resolve) => {
-    window.requestAnimationFrame((time) => {
-      resolve(time);
-    });
+  const { autoReset } = info;
+  // Anchor the counters and the clock on the same frame. Reuse one callback for the entire sample.
+  await new Promise<void>((resolve) => {
+    let lastTime: number | undefined;
+    const record = (time: number) => {
+      if (lastTime === undefined) {
+        info.autoReset = false;
+        info.reset();
+      } else intervals.push(time - lastTime);
+      lastTime = time;
+      if (intervals.length < frameCount) window.requestAnimationFrame(record);
+      else resolve();
+    };
+    window.requestAnimationFrame(record);
   });
-  // The renderer resets its counts each frame from a loop of its own, which runs in no set order with the frame that
-  // Draws, so they are left to run on over every frame and shared out among them
-  info.autoReset = false;
-  info.reset();
-  for (let frame = 0; frame < frameCount; frame++) {
-    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Each step reads the last: each frame's interval is
-       measured from the frame before it, so the frames are timed in order */
-    const time = await new Promise<number>((resolve) => {
-      window.requestAnimationFrame((frameTime) => {
-        resolve(frameTime);
-      });
-    });
-    intervals.push(time - lastTime);
-    lastTime = time;
-  }
-  info.autoReset = true;
+  info.autoReset = autoReset;
   const kindCounts = countSceneKinds(context.scene);
   const {
     memory: { geometries, programs, textures },
