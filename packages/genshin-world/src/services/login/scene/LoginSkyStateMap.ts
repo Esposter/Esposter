@@ -30,8 +30,9 @@ const NIGHT_LIGHT_DIRECTION = new Vector3(-0.67, 0.57, -0.476).normalize();
 // Inverse took a pixel near white to many times its neighbours' colour, and the day's horizon came out pure blue.
 // Solved on its title alone, the day's sky drew its door frame's patch of sky three hundredths worse. The haze
 // Over the cloud sea (the mean of its brightest two samples low in the frame) is read off each reference too. The
-// Day's and the dusk's cloud colours are solved by their spread against the recordings' (genshin:parity clouds); the
-// Dawn's and the night's so solved score their frames worse, so theirs stay read off the references. The stone's light
+// Dawn's, the dusk's and the night's cloud colours are solved with their bands' shares (`LoginCloudCoverMap`) on the
+// Atmosphere pass's readings, no reading worse than the sky before them (genshin:parity layer); the day's, which no
+// Such solve moves, are solved by their spread against its recording's. The stone's light
 // Is solved apart, as the game's deferred pass casts it (`login/stoneLight`), so the sun light here lends the
 // Stone only its direction and its shadow, and the hemisphere lights nothing of the login's. Each hour's haze, its
 // Density at the cloud sea's top and how fast it thins with height, is solved over that hour's frames under a light
@@ -45,8 +46,8 @@ const NIGHT_LIGHT_DIRECTION = new Vector3(-0.67, 0.57, -0.476).normalize();
 // _WhiteBalanceMat does, its stone light solved under it
 export const LoginSkyStateMap: Record<LoginTimeOfDay, SkyState> = {
   [LoginTimeOfDay.Dawn]: {
-    cloudLitColor: new Color(0xf5efe8),
-    cloudShadeColor: new Color(0x8c91a7),
+    cloudLitColor: new Color(0xebe8e1),
+    cloudShadeColor: new Color(0x504390),
     fogColor: new Color(0xe9d8c7),
     fogDensity: 818,
     fogHeightFalloff: 0.836,
@@ -91,8 +92,8 @@ export const LoginSkyStateMap: Record<LoginTimeOfDay, SkyState> = {
     zenithColor: new Color(0x181818),
   },
   [LoginTimeOfDay.Dusk]: {
-    cloudLitColor: new Color(0xfffcd0),
-    cloudShadeColor: new Color(0xd853af),
+    cloudLitColor: new Color(0xfff9a9),
+    cloudShadeColor: new Color(0xcb8dcc),
     fogColor: new Color(0xf0c4aa),
     fogDensity: 0.374,
     fogHeightFalloff: 0.2112,
@@ -115,8 +116,8 @@ export const LoginSkyStateMap: Record<LoginTimeOfDay, SkyState> = {
     zenithColor: new Color(0xb26947),
   },
   [LoginTimeOfDay.Night]: {
-    cloudLitColor: new Color(0x56b0f5),
-    cloudShadeColor: new Color(0x255abb),
+    cloudLitColor: new Color(0x00b0fd),
+    cloudShadeColor: new Color(0x185acc),
     fogColor: new Color(0x5ab4f8),
     fogDensity: 339400,
     fogHeightFalloff: 1.155,

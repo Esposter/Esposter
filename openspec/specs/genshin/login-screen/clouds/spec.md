@@ -50,9 +50,9 @@ Each hour SHALL draw its own share of each band's clouds, and a thinner sky SHAL
 - **WHEN** an hour's share of a band is smaller
 - **THEN** the clouds beyond that share are not drawn
 
-### Requirement: Unsolved day and night cover
+### Requirement: Unsolved day cover
 
-The day's and the night's cloud cover SHALL keep its current share until their clouds match the game's kind.
+The day's cloud cover SHALL keep its current share until a solve brings every reading of its sky nearer its recording.
 
 #### Scenario: Day cover
 

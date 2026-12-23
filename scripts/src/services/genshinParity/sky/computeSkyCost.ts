@@ -4,8 +4,8 @@ import type { ParityPassReading } from "#src/models/genshinParity/shared/ParityP
 const WORSE_WEIGHT = 1000;
 // What a sky's readings cost a solve: the sum of each over its gate and squared, and, far heavier, how far any stands
 // Past both its gate and the shipped sky's own reading, weighed in proportion, since squared it would let a small slip
-// Through. A solve ships only where no gate held fails and every reading
-// Past its gate moves nearer, and the plain sum alone trades one reading for another
+// Through. A solve ships only where no gate held fails and every reading past its gate moves nearer, and the plain sum
+// Alone trades one reading for another
 export const computeSkyCost = (
   readings: readonly Extract<ParityPassReading, { value: number }>[],
   shippedReadings: readonly Extract<ParityPassReading, { value: number }>[],
