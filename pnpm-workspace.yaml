@@ -242,7 +242,7 @@ overrides:
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
   "glob@<15": ^15.0.10
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds 0.153, 0.155,
-  # 0.157 and 0.161 copies beside the catalog's 0.162. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
+  # 0.157 and 0.161 copies beside the catalog's. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
   oxc-parser: "catalog:"
   # Without it vite-plus's `vite` alias resolves its own core, `@voidzero-dev/vite-plus-core`, beside the catalog's vite.
   # Drop once vite-plus stops aliasing `vite` onto that core
