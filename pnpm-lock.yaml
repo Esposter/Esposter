@@ -503,7 +503,7 @@ catalogs:
       specifier: ^3.3.0
       version: 3.3.0
     marked:
-      specifier: ^18.4.2
+      specifier: ^18.4.4
       version: 18.4.4
     mime-db:
       specifier: ^1.54.0
