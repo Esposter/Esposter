@@ -15,6 +15,8 @@ import { join, resolve } from "node:path";
 import { z } from "zod";
 
 const digestCacheSchema = z.record(z.string(), z.hash("sha256"));
+// A coarse timestamp can cover two seconds. Only trust changes older than that at the start of the listing.
+const CHANGE_WINDOW_SECONDS = 2;
 // List regular files by content and size, and collect child directory names. Digest one bounded batch at a time.
 // A missing directory lists as empty
 export const readDirectory = async (absoluteDirectory: string): Promise<DirectoryContents> => {
@@ -26,7 +28,9 @@ export const readDirectory = async (absoluteDirectory: string): Promise<Director
     () => undefined,
   );
   if (directory === undefined) return contents;
-  const cachePath = join(CACHE_ROOT, "fleet-digests", `${getContentAddress(resolve(absoluteDirectory))}.json`);
+  const cutoffNs = Temporal.Now.instant().subtract({ seconds: CHANGE_WINDOW_SECONDS }).epochNanoseconds;
+  // Listings made before the change-time guard can already contain stale digests.
+  const cachePath = join(CACHE_ROOT, "fleet-digests", `${getContentAddress(resolve(absoluteDirectory))}.v2.json`);
   // A missing or damaged local listing is rebuilt from the source files.
   const previous = getResult(() => digestCacheSchema.parse(parseMachineJson(readFileSync(cachePath, "utf8")))).unwrapOr(
     {},
@@ -34,7 +38,9 @@ export const readDirectory = async (absoluteDirectory: string): Promise<Director
   const current: Record<string, string> = {};
   let batch: Dirent[] = [];
   const flush = async (): Promise<void> => {
-    const entries = await Promise.all(batch.map((entry) => toFileEntry(absoluteDirectory, entry, previous, current)));
+    const entries = await Promise.all(
+      batch.map((entry) => toFileEntry(absoluteDirectory, entry, previous, current, cutoffNs)),
+    );
     for (const entry of entries) if (entry !== undefined) contents.files.push(entry);
     batch = [];
   };

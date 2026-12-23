@@ -126,6 +126,13 @@ The fleet copy SHALL select regular files by content digest, omit symbolic links
 - **WHEN** one file is rewritten with the same size and modification time but a new change time
 - **THEN** the next listing hashes that file again and reuses the other files' digests
 
+#### Scenario: A file changed within the racy window is hashed again on the next listing
+
+- **GIVEN** a file whose change time is at most two seconds before the listing starts
+- **WHEN** that listing hashes it and the next listing runs after the window closes
+- **THEN** the next listing reads the bytes again before caching their digest
+- **AND** a later listing can reuse the digest while the file stays unchanged
+
 ### Requirement: The lock check fails on a difference from the committed lock
 
 The data verify command SHALL fail when the generated lock differs from the committed lock.

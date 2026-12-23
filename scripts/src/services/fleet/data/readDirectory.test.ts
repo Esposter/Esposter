@@ -3,14 +3,17 @@ import { getFileSha256 } from "#src/services/provenance/getFileSha256";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
 import { getContentAddress } from "@esposter/shared-node/cache";
-import { symlink, utimes, writeFile } from "node:fs/promises";
+import { stat, symlink, utimes, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/provenance/getFileSha256"), { spy: true });
 
 describe(readDirectory, () => {
   const getDirectory = setupTemporaryRoot("read-directory-");
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
 
   test("a fleet listing includes regular files and omits symbolic links", async () => {
     expect.hasAssertions();
@@ -24,6 +27,26 @@ describe(readDirectory, () => {
     expect(files).toStrictEqual([{ name: TEST_FILENAME, sha256, size: 0 }]);
   });
 
+  test("a file changed within the racy window is hashed again on the next listing", async () => {
+    expect.hasAssertions();
+
+    const directory = getDirectory();
+    const path = join(directory, TEST_FILENAME);
+    await writeFile(path, "a");
+    const { ctimeNs } = await stat(path, { bigint: true });
+    const changed = Temporal.Instant.fromEpochNanoseconds(ctimeNs);
+    const clock = vi.spyOn(Temporal.Now, "instant").mockReturnValue(changed.add({ seconds: 1 }));
+    await readDirectory(directory);
+    const hash = vi.mocked(getFileSha256).mockClear();
+
+    clock.mockReturnValue(changed.add({ seconds: 3 }));
+    await readDirectory(directory);
+    expect(hash).toHaveBeenCalledExactlyOnceWith(path);
+    hash.mockClear();
+    await readDirectory(directory);
+    expect(hash).not.toHaveBeenCalled();
+  });
+
   test("a repeat listing hashes only changed files even with the modification time restored", async () => {
     expect.hasAssertions();
 
@@ -32,6 +55,7 @@ describe(readDirectory, () => {
     await writeFile(path, "a");
     await utimes(path, 1, 1);
     await writeFile(join(directory, "unchanged"), "unchanged");
+    vi.spyOn(Temporal.Now, "instant").mockReturnValue(Temporal.Now.instant().add({ seconds: 3 }));
     await readDirectory(directory);
     const hash = vi.mocked(getFileSha256).mockClear();
     await readDirectory(directory);
