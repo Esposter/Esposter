@@ -8,7 +8,8 @@ import { CLOUDS_WIDTH, WITNESS_PATH_PREFIX } from "#src/services/genshinParity/s
 import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { openWitnessPage } from "#src/services/genshinParity/shared/openWitnessPage";
 import { setPageWitnessView } from "#src/services/genshinParity/shared/setPageWitnessView";
-import { COMPONENT_REGEX } from "#src/services/genshinParity/sky/constants";
+import { boundCloudSetting } from "#src/services/genshinParity/sky/boundCloudSetting";
+import { BAND_SETTING_PREFIX, COMPONENT_REGEX } from "#src/services/genshinParity/sky/constants";
 import { formatSkyComparison } from "#src/services/genshinParity/sky/formatSkyComparison";
 import { readSkyComparison } from "#src/services/genshinParity/sky/readSkyComparison";
 import { readSolvedSetting } from "#src/services/genshinParity/sky/readSolvedSetting";
@@ -33,20 +34,20 @@ const GAME_CLOUD_LAYER_TEXTURES: NonNullable<CloudLayer["textures"]> = {
   normal: `${WITNESS_PATH_PREFIX}Texture2D/Enviro_Clouds_Normal.png`,
   wisps: `${WITNESS_PATH_PREFIX}Texture2D/Enviro_Clouds_Wispis.png`,
 };
-// A setting named this sets the sky's cloud coverage, one prefixed so a cloud band's share by the band's name, and the
-// Two colours the clouds are lit and shaded in, each as the colour the screen shows, as a sky state holds it
+// A setting named this sets the sky's cloud coverage, and the two after it the colours the clouds are lit and shaded
+// In, each as the colour the screen shows, as a sky state holds it
 const COVERAGE_SETTING = "coverage";
-const BAND_SETTING_PREFIX = "cover.";
 const COLOR_SETTINGS = ["lit", "shade"] as const;
 // Each solved setting's first step, a tenth of the shares most of them are
 const SETTING_STEP = 0.1;
-// A reference's sky drawn with the scene's cloud layer over the game's own textures, or told to over the ones the scene
-// Synthesizes, at the settings given, read against the reference's as the atmosphere pass reads it
+// A reference's sky drawn with the scene's cloud layer over the game's own textures, or told to over the ones the
+// Scene synthesizes, at the settings given, read against the reference's as the atmosphere pass reads it
 // (`readSkyComparison`): each setting a cloud layer's uniform by its name (a number, or a vector's or a colour's
 // Components), `coverage` the sky's cloud coverage, `cover.<band>` a cloud band's share, or `lit` and `shade` the
 // Clouds' colours. The settings named, each a number or a vector's component as `<name>.<index>`, are solved by the
-// Simplex from the values given, to the least sum of the readings each over its gate and squared, and the frame at the
-// Settings handed back is written beside the reference with both skies' clouds (`writeCloudSheet`)
+// Simplex from the values given, each held in the range the game draws it in (`boundCloudSetting`), to the least sum
+// Of the readings each over its gate and squared, and the frame at the settings handed back is written beside the
+// Reference with both skies' clouds (`writeCloudSheet`)
 export const solveReferenceCloudLayer = async (
   referenceId: string,
   component: DerivedAssetComponent,
@@ -119,7 +120,7 @@ export const solveReferenceCloudLayer = async (
       const toSettings = (point: readonly number[]): Record<string, number | number[]> => {
         const drawn = structuredClone(settings);
         for (const [index, name] of solvedNames.entries()) {
-          const value = point[index] ?? 0;
+          const value = boundCloudSetting(name, point[index] ?? 0);
           const groups = typeof settings[name] === "number" ? undefined : COMPONENT_REGEX.exec(name)?.groups;
           const vector = groups?.name === undefined ? undefined : drawn[groups.name];
           if (Array.isArray(vector)) vector[Number(groups?.index)] = value;
