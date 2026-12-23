@@ -9,6 +9,7 @@ import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferen
 import { openWitnessPage } from "#src/services/genshinParity/shared/openWitnessPage";
 import { setPageWitnessView } from "#src/services/genshinParity/shared/setPageWitnessView";
 import { boundCloudSetting } from "#src/services/genshinParity/sky/boundCloudSetting";
+import { computeSkyCost } from "#src/services/genshinParity/sky/computeSkyCost";
 import {
   BAND_SETTING_PREFIX,
   COLOR_SETTINGS,
@@ -46,8 +47,8 @@ const SETTING_STEP = 0.1;
 // (`readSkyComparison`): each setting a cloud layer's uniform by its name (a number, or a vector's or a colour's
 // Components), `coverage` the sky's cloud coverage, `cover.<band>` a cloud band's share, or `lit` and `shade` the
 // Clouds' colours. The settings named, each a number or a vector's component as `<name>.<index>`, are solved by the
-// Simplex from the values given, each held in the range the game draws it in (`boundCloudSetting`), to the least sum
-// Of the readings each over its gate and squared, and the frame at the settings handed back is written beside the
+// Simplex from the values given, each held in the range the game draws it in (`boundCloudSetting`), to the least cost
+// Beside the sky the scene ships (`computeSkyCost`), and the frame at the settings handed back is written beside the
 // Reference with both skies' clouds (`writeCloudSheet`)
 export const solveReferenceCloudLayer = async (
   referenceId: string,
@@ -134,16 +135,14 @@ export const solveReferenceCloudLayer = async (
         const { clouds, distance, statistics } = await compareShot(shot);
         return { clouds, readings: toSkyReadings(referenceId, distance, spread), shot, statistics };
       };
+      const shipped = solvedNames.length === 0 ? [] : (await readMeasure({})).readings;
       const { point } =
         solvedNames.length === 0
           ? { point: [] }
           : await minimizeNelderMead(
               async (candidate) => {
                 const { readings } = await readMeasure(toSettings(candidate));
-                return readings.reduce(
-                  (sum, { gate, value }) => sum + (value / Math.max(gate, Number.EPSILON)) ** 2,
-                  0,
-                );
+                return computeSkyCost(readings, shipped);
               },
               solvedNames.map((name) => readSolvedSetting(settings, name) ?? 0),
               solvedNames.map(() => SETTING_STEP),
