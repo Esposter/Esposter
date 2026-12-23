@@ -9,7 +9,7 @@ import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { writeFileAtomically } from "#src/services/shared/writeFileAtomically";
 import { getResult, noop } from "@esposter/shared";
 import { CACHE_ROOT, getContentAddress } from "@esposter/shared-node/cache";
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync } from "node:fs";
 import { opendir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { z } from "zod";
@@ -29,8 +29,15 @@ export const readDirectory = async (absoluteDirectory: string): Promise<Director
   );
   if (directory === undefined) return contents;
   const cutoffNs = Temporal.Now.instant().subtract({ seconds: CHANGE_WINDOW_SECONDS }).epochNanoseconds;
-  // Listings made before the change-time guard can already contain stale digests.
-  const cachePath = join(CACHE_ROOT, "fleet-digests", `${getContentAddress(resolve(absoluteDirectory))}.v2.json`);
+  const address = getContentAddress(resolve(absoluteDirectory));
+  // A digest at the v1 path predates the change-time guard and nothing reads it,
+  // So it is removed beside the v2 file that replaces it.
+  getResult(() => {
+    rmSync(join(CACHE_ROOT, "fleet-digests", `${address}.json`), { force: true });
+  }).match(noop, (error) => {
+    console.warn(`Could not remove superseded fleet listing for ${absoluteDirectory}`, error);
+  });
+  const cachePath = join(CACHE_ROOT, "fleet-digests", `${address}.v2.json`);
   // A missing or damaged local listing is rebuilt from the source files.
   const previous = getResult(() => digestCacheSchema.parse(parseMachineJson(readFileSync(cachePath, "utf8")))).unwrapOr(
     {},

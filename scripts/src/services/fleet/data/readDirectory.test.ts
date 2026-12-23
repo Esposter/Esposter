@@ -2,9 +2,10 @@ import { readDirectory } from "#src/services/fleet/data/readDirectory";
 import { getFileSha256 } from "#src/services/provenance/getFileSha256";
 import { TEST_FILENAME } from "#src/services/shared/fixtureConstants.test";
 import { setupTemporaryRoot } from "#src/services/shared/setupTemporaryRoot.test";
-import { getContentAddress } from "@esposter/shared-node/cache";
-import { stat, symlink, utimes, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { CACHE_ROOT, getContentAddress } from "@esposter/shared-node/cache";
+import { existsSync } from "node:fs";
+import { mkdir, stat, symlink, utimes, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/provenance/getFileSha256"), { spy: true });
@@ -45,6 +46,18 @@ describe(readDirectory, () => {
     hash.mockClear();
     await readDirectory(directory);
     expect(hash).not.toHaveBeenCalled();
+  });
+
+  test("a listing removes the superseded digest file the change replaced", async () => {
+    expect.hasAssertions();
+
+    const directory = getDirectory();
+    const superseded = join(CACHE_ROOT, "fleet-digests", `${getContentAddress(resolve(directory))}.json`);
+    await mkdir(dirname(superseded), { recursive: true });
+    await writeFile(superseded, "{}");
+    await readDirectory(directory);
+
+    expect(existsSync(superseded)).toBe(false);
   });
 
   test("a repeat listing hashes only changed files even with the modification time restored", async () => {
