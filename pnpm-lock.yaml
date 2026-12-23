@@ -578,7 +578,7 @@ catalogs:
       specifier: ^2.12.0
       version: 2.12.0
     read-excel-file:
-      specifier: ^9.3.31
+      specifier: ^9.3.32
       version: 9.3.32
     rolldown:
       specifier: ^1.5.1
