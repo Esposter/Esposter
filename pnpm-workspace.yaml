@@ -47,7 +47,7 @@ catalog:
   "@fontsource/signika": ^5.3.1
   "@hpcc-js/wasm-graphviz": ^1.32.1
   "@huggingface/hub": ^2.19.0
-  "@huggingface/tokenizers": ^0.2.0
+  "@huggingface/tokenizers": ^0.3.0
   "@huggingface/transformers": ^4.3.2
   "@iconify-json/lucide": ^1.2.168
   "@iconify-json/mdi": ^1.2.3
