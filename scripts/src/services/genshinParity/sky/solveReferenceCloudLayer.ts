@@ -9,7 +9,12 @@ import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferen
 import { openWitnessPage } from "#src/services/genshinParity/shared/openWitnessPage";
 import { setPageWitnessView } from "#src/services/genshinParity/shared/setPageWitnessView";
 import { boundCloudSetting } from "#src/services/genshinParity/sky/boundCloudSetting";
-import { BAND_SETTING_PREFIX, COMPONENT_REGEX } from "#src/services/genshinParity/sky/constants";
+import {
+  BAND_SETTING_PREFIX,
+  COLOR_SETTINGS,
+  COMPONENT_REGEX,
+  COVERAGE_SETTING,
+} from "#src/services/genshinParity/sky/constants";
 import { formatSkyComparison } from "#src/services/genshinParity/sky/formatSkyComparison";
 import { readSkyComparison } from "#src/services/genshinParity/sky/readSkyComparison";
 import { readSolvedSetting } from "#src/services/genshinParity/sky/readSolvedSetting";
@@ -34,10 +39,6 @@ const GAME_CLOUD_LAYER_TEXTURES: NonNullable<CloudLayer["textures"]> = {
   normal: `${WITNESS_PATH_PREFIX}Texture2D/Enviro_Clouds_Normal.png`,
   wisps: `${WITNESS_PATH_PREFIX}Texture2D/Enviro_Clouds_Wispis.png`,
 };
-// A setting named this sets the sky's cloud coverage, and the two after it the colours the clouds are lit and shaded
-// In, each as the colour the screen shows, as a sky state holds it
-const COVERAGE_SETTING = "coverage";
-const COLOR_SETTINGS = ["lit", "shade"] as const;
 // Each solved setting's first step, a tenth of the shares most of them are
 const SETTING_STEP = 0.1;
 // A reference's sky drawn with the scene's cloud layer over the game's own textures, or told to over the ones the

@@ -14,6 +14,10 @@ export const SKY_TERMS: readonly [...typeof SKY_GRADIENT_TERMS, "halo", "sunHalo
 export const COMPONENT_REGEX: RegExp = /^(?<name>.+)\.(?<index>\d+)$/u;
 // A cloud layer solve's setting prefixed so is a cloud band's share by the band's name
 export const BAND_SETTING_PREFIX = "cover.";
+// A setting named this sets the sky's cloud coverage, and the two after it the colours the clouds are lit and shaded
+// In, each as the colour the screen shows, as a sky state holds it
+export const COVERAGE_SETTING = "coverage";
+export const COLOR_SETTINGS = ["lit", "shade"] as const;
 // Every this many pixels across and down is a sample: the sky changes slowly, and a solve reads it many times
 export const SAMPLE_STRIDE = 4;
 // The depth bands a haze's pixels are binned by, the edges in metres from 0 up to 640, each band running to the
