@@ -49,7 +49,7 @@ catalog:
   "@huggingface/hub": ^2.19.0
   "@huggingface/tokenizers": ^0.2.0
   "@huggingface/transformers": ^4.3.2
-  "@iconify-json/lucide": ^1.2.168
+  "@iconify-json/lucide": ^1.2.169
   "@iconify-json/mdi": ^1.2.3
   "@iconify-json/pixelarticons": ^1.2.10
   "@jsonforms/core": ^3.9.0
