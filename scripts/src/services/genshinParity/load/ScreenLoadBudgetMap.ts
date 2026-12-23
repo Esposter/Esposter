@@ -12,7 +12,7 @@ export const ScreenLoadBudgetMap: Record<string, LoadBudget> = {
     objects: 0,
     programs: 0,
     readyMs: 1158,
-    requests: 47,
+    requests: 28,
     textures: 0,
   },
   LoginScreen: {
@@ -22,7 +22,7 @@ export const ScreenLoadBudgetMap: Record<string, LoadBudget> = {
     objects: 57,
     programs: 33,
     readyMs: 6042,
-    requests: 71,
+    requests: 52,
     textures: 36,
   },
   WorldScreen: {
@@ -32,8 +32,8 @@ export const ScreenLoadBudgetMap: Record<string, LoadBudget> = {
     machine: MEASURED_MACHINE,
     objects: 593,
     programs: 107,
-    readyMs: 11802,
-    requests: 132,
+    readyMs: 11505,
+    requests: 104,
     textures: 49,
   },
 };

@@ -32,6 +32,18 @@ The budgets are written in `scripts/src/services/genshinParity/load/ScreenLoadBu
 
 A screen's own load steps are the names its `measureLoadStep` calls give: the world's are `world-gate` with each of its reads, `regions`, `landmark-colliders` once for each sync of the landmarks that arrived, `terrain` from mount to ready, `scene-exports`, and `compile`; the login's is `scene-exports` too, and the opening's, which reads its login records too, is `opening`.
 
+### Production sample on 23 December 2026
+
+On `DESKTOP-B9KPH2V`, three fresh Edge loads per screen used the same production parity build at `99e31023aa`, 1920 × 1080, with the ordinary clock and no crossing. The page took its reading at ready. Requests and game data bytes were identical on all three runs per screen. The request budgets and WorldScreen ready budget use the median plus a tenth, rounded up.
+
+| Screen      | Ready times (ms)             | Requests | Game data (bytes) |
+| ----------- | ---------------------------- | -------: | ----------------: |
+| GameOpening | 366.2, 387.3, 315.5          |       25 |         1,033,237 |
+| LoginScreen | 10,108.5, 10,291.9, 9,690.2  |       47 |         1,970,704 |
+| WorldScreen | 10,775.8, 10,458.5, 10,281.8 |       94 |         5,749,513 |
+
+LoginScreen exceeded its time and texture limits (45 textures) and WorldScreen exceeded its game data limit. Those limits remain in force. In a separate WorldScreen trace the terrain measure took 8,309 ms of 10,178.6 ms to ready. The largest transfers outside the character packs were `nameText/English` (1,062,182 bytes), `windrise/statue` (614,462) and `stats/weapons` (598,937). The trace identifies costs without establishing which bytes can be deferred.
+
 ## How it works
 
 ```mermaid
@@ -63,7 +75,7 @@ flowchart LR
 - **The tip tables are read at the first event that can trigger a tip.** Only a world event queues a tip (a finished quest or parent quest, a change to the bag, a domain entrance's first unlock, a World Level reached, `packages/genshin-world/src/store/progression/tips.ts`), and none of those emits as the world opens. `loadTipTables` reads both when an event first needs them, and the tips store holds them after (`getTipTables` in `packages/genshin-world/src/store/progression/tips.ts`), so a tip waits for its tables rather than the world waiting for them (`packages/genshin-world/src/components/World/Screen/Index.vue`, `packages/genshin-world/src/models/world/WorldTables.ts`). A read that fails is logged and the event queues nothing, and the next event reads the tables again.
 - **The landmark collider builds a bounding volume hierarchy, and stays on the main thread.** Each landmark's meshes are merged into typed arrays in the root's frame and held in `three-mesh-bvh`'s hierarchy ([character controller](../character-controller/design.md); `packages/genshin-engine/src/collision/createLandmarkCollider.ts`).
 
-  What the sync still holds the main thread for is about a hundredth of ready, so no worker builds it and nothing defers it to idle time. The budget's time is set on the machine it names; re-recording it from production runs on that machine is an open item on the [Genshin roadmap](../../../changes/genshin-roadmap/tasks.md).
+  What the sync still holds the main thread for is about a hundredth of ready, so no worker builds it and nothing defers it to idle time. The production sample above records three runs on the machine named in the budget.
 
 - **A region's ground and palettes arrive with the region.** Windrise's first view stands in Mondstadt alone, which lays no ground over Windrise's and builds in Mondstadt's kit alone, so no region's ground or palette is read at the gate. Each region reads the palettes of its buildings' kits with its data as it comes within reach, a neighbour's once the world is ready (`readLoadedRegion` in `packages/genshin-world/src/services/world/readLoadedRegion.ts`), and each of its ground pieces as that piece's own area does (`packages/genshin-world/src/composables/world/windrise/useRegionData.ts`), so a piece may land after the region's landmarks have. The terrain then asks again for every tile under it, and each landmark and stand-in on it is stood again ([terrain](../terrain/design.md); `packages/genshin-world/src/composables/useTerrainResidency.ts`).
 - **The time's machine is named by the budget.** The counts are the same on every machine and the milliseconds are not, so a budget names the machine it was measured on (`machine` in `scripts/src/services/genshinParity/load/ScreenLoadBudgetMap.ts`).
@@ -111,7 +123,7 @@ flowchart LR
 - **`models/home` stays in the entry.** `scripts/src/services/genshinAssets/home/toHomeBlueprint.ts` imports `HomeBlueprint`, a type, from `genshin-world`, so the declaration barrel must name it. The consumer check runs over every name imported from the package in `apps/web`, `packages/` and `scripts/`, type-only imports included, against the declaration barrel.
 - **Entry-only cuts.** `services/combat` and `services/party` stay in the closure, since `services/kit` imports some of their modules statically; only their barrel lines move. `services/save` keeps four import lines in the entry, carrying five names (397 bytes), since `src/save.ts` re-exports them.
 - **Not cut.** Some two dozen directories have later modules and no repo consumer through the barrel, and are not cut: about fourteen KB of entry between them, each under 4 KB. A few are wholly later-only (`models/bosses`, `models/imaginarium`, `models/save`, `models/investigation`, `models/trial`, `components/Props`, about a KB together), and many keep first-screen modules, so a cut would move only their later few. Each cut needs its own build to measure, and they are left for a next pass.
-- **Requests.** A session's talks load adds two chunk requests (the duel rule and the card game's levels), and a week game's win adds the chunks of its reward rules. `WorldScreen`'s request budget is not re-recorded; the open item below covers its run.
+- **Requests.** A session's talks load adds two chunk requests (the duel rule and the card game's levels), and a week game's win adds the chunks of its reward rules. `WorldScreen`'s request budget follows the ready reading above.
 
 ## Key files
 
@@ -151,7 +163,6 @@ flowchart LR
 
 ## Open
 
-- [ ] **The request budget was recorded under the idle reading** — no source yet: no run record of its requests names the reading it was taken at, so it cannot be re-read. The budget's requests figure is `WorldScreen`'s `requests` in `scripts/src/services/genshinParity/load/ScreenLoadBudgetMap.ts`. Needs a run: `pnpm -C scripts genshin:parity load WorldScreen`, its requests row read at the ready signal.
 - [ ] **A world's load makes more requests than the browser's 250 resource timings** — no source yet: the dev server's 2049-request run record is not kept in the repo or under `{data-root}` (the budget's requests figure is `WorldScreen`'s `requests` in `scripts/src/services/genshinParity/load/ScreenLoadBudgetMap.ts`). Needs a run: `pnpm -C scripts genshin:parity load WorldScreen --dev`, whose requests row must read above 250.
 - [ ] **The opening's steps are short** — no source yet: no run of the `opening` measures is kept to read their durations against. Needs a run: `pnpm -C scripts genshin:parity load GameOpening`, whose measures name the `opening` steps and their durations.
 - [ ] **The world's browser test fails without the own region's wait** — no source yet: the wait is the terrain's ready gate (`settle` in `packages/genshin-world/src/composables/useTerrainSelection.ts`, on its `isGroundSettled` check), but no run of that test with it removed is recorded. Needs a run: the world's browser test, `packages/genshin-world/src/components/World/Screen/Index.browser.test.ts`'s "is ready only once the region its start stands in has arrived, however late", with that `isGroundSettled` check removed from `settle`, which must fail.
@@ -162,4 +173,4 @@ flowchart LR
 - [ ] **The region-ground figures (game data requests, `world-gate`)** — no source yet: the runs are not kept in the repo or under `{data-root}`. Needs a run: `pnpm -C scripts genshin:parity load WorldScreen`, its game data requests and `world-gate` rows.
 - [ ] **The request split (game data, kit chunks, region reads and page files), the dev server's request count and the paused counts** — no source yet: the request kinds and the paused runs are not recorded in the repo or under `{data-root}`. Needs runs: `pnpm -C scripts genshin:parity load WorldScreen`, its requests by kind, and the same with `--dev` and `--paused`.
 - [ ] **Bundled dev saves a few seconds of startup, with terrain unchanged** — no source yet: no bundled-dev run is recorded in the repo or under `{data-root}`. Needs a run: `pnpm -C scripts genshin:parity load WorldScreen --dev` on the parity config with `experimental: { bundledDev: true }` (`packages/genshin-world/parity/vite.config.ts`), against the same command without it.
-- [ ] **The World's game data stays over its budget, which is not re-recorded.** At ready it reads more game data than its budget holds, while its requests and objects are under theirs. Needs: three runs on the budget's machine, then either what is left counted by its source and cut, or a re-record at the measured value plus a tenth (`pnpm -C scripts genshin:parity load WorldScreen`).
+- [ ] **Resolve the world data overrun.** The production sample above identifies the largest transfers. Determine which reads can move past ready before revising the budget.
