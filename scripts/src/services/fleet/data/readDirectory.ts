@@ -30,8 +30,7 @@ export const readDirectory = async (absoluteDirectory: string): Promise<Director
   if (directory === undefined) return contents;
   const cutoffNs = Temporal.Now.instant().subtract({ seconds: CHANGE_WINDOW_SECONDS }).epochNanoseconds;
   const address = getContentAddress(resolve(absoluteDirectory));
-  // A digest at the v1 path predates the change-time guard and nothing reads it,
-  // So it is removed beside the v2 file that replaces it.
+  // The v1 digest at this path is not read, so it is removed beside the v2 file that replaces it.
   getResult(() => {
     rmSync(join(CACHE_ROOT, "fleet-digests", `${address}.json`), { force: true });
   }).match(noop, (error) => {
