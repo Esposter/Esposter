@@ -20,31 +20,25 @@ export const fitClearSky = (
   cloudRatio: number,
 ): Float32Array => {
   const logRatio = Math.log(cloudRatio);
-  const pixels: { logLuminance: number; terms: number[] }[] = [];
+  // Each masked pixel as the fit's row, its weight set again by each pass
+  const rows: { row: number[]; target: number; weight: number }[] = [];
   for (let pixel = 0; pixel < width * height; pixel++)
     if (mask[pixel])
-      pixels.push({
-        logLuminance: Math.log(Math.max(luminance[pixel] ?? 0, Number.EPSILON)),
-        terms: computeTerms(((pixel % width) / width) * 2 - 1, (Math.floor(pixel / width) / height) * 2 - 1),
+      rows.push({
+        row: computeTerms(((pixel % width) / width) * 2 - 1, (Math.floor(pixel / width) / height) * 2 - 1),
+        target: Math.log(Math.max(luminance[pixel] ?? 0, Number.EPSILON)),
+        weight: 1,
       });
   const termCount = computeTerms(0, 0).length;
   let coefficients = Array.from({ length: termCount }, () => 0);
-  const weights = pixels.map(() => 1);
   for (let iteration = 0; iteration < ITERATION_COUNT; iteration++) {
-    const { gram: normal, right: vector } = accumulateNormalEquations(
-      pixels.map(({ logLuminance, terms }, index) => ({
-        row: terms,
-        target: logLuminance,
-        weight: weights[index] ?? 0,
-      })),
-      termCount,
-    );
+    const { gram: normal, right: vector } = accumulateNormalEquations(rows, termCount);
     const solved = solveLinearSystem(normal, vector) ?? coefficients;
     coefficients = solved;
-    for (const [index, { logLuminance, terms }] of pixels.entries()) {
-      const over = logLuminance - terms.reduce((sum, term, termIndex) => sum + term * (solved[termIndex] ?? 0), 0);
-      if (over > logRatio) weights[index] = 0;
-      else weights[index] = over > 0 ? OVER_WEIGHT : 1;
+    for (const fitted of rows) {
+      const over = fitted.target - fitted.row.reduce((sum, term, index) => sum + term * (solved[index] ?? 0), 0);
+      if (over > logRatio) fitted.weight = 0;
+      else fitted.weight = over > 0 ? OVER_WEIGHT : 1;
     }
   }
   return Float32Array.from({ length: width * height }, (_value, pixel) =>
