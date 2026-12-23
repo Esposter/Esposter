@@ -986,7 +986,7 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
   "login-door": {
     component: DerivedAssetComponent.Login,
     isOtherBuild: true,
-    props: { isInterfaceHidden: true, qualityTier: "Medium", stage: "Door", timeOfDay: "Day" },
+    props: { heldScrolled: 144, isInterfaceHidden: true, qualityTier: "Medium", stage: "Door", timeOfDay: "Day" },
     region: { height: 760, width: 700, x: 690, y: 440 },
     screen: "LoginScreen",
     wikiTitle: "File:Login Menu Door and Platform.png",
@@ -994,23 +994,23 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
   // The door from the flight's last pose on an older build's PC client at 16:9, the English recording's frame at the
   // Door, scored over the scene above the prompt and clear of the corner buttons
   "login-door-recording": {
+    // The login's own camera, the start its landmarks solve from. Its glide is held where the scene comes to rest at
+    // The door (`LOGIN_GLIDE_DOOR_SCROLLED`): left to run, a frame is caught wherever the shot finds it
+    cameraPose: { fov: 45, heading: 180, pitch: 5.69, position: [0, 1, -5.433] },
     component: DerivedAssetComponent.Login,
     isOtherBuild: true,
     // Read off the recording: the dais's front feet on the walkway's top, the arch's apex, and the walkway's wings at
     // The top of their outer faces
     landmarks: {
-      columnCrown: [1083, 296],
       doorApex: [959, 416],
       doorFootLeft: [852, 777],
       doorFootRight: [1069, 777],
-      towerRightInner: [1455, 460],
-      towerRightOuter: [1830, 460],
       wingLeftBack: [710, 803],
       wingLeftFront: [689, 817],
       wingRightBack: [1193, 803],
       wingRightFront: [1229, 817],
     },
-    props: { isInterfaceHidden: true, stage: "Door", timeOfDay: "Dusk" },
+    props: { heldScrolled: 144, isInterfaceHidden: true, stage: "Door", timeOfDay: "Dusk" },
     region: { height: 960, width: 1560, x: 180, y: 0 },
     screen: "LoginScreen",
     source: "yt-rBnfA4pXw6U.mp4 at 14s",

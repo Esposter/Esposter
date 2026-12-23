@@ -95,25 +95,10 @@ export const DerivedAssetLandmarkMap: Record<DerivedAssetComponent, Record<strin
   // The walkway's two wings by the door's end, and the near pair before them.
   // They sit at the top of their outer faces' front and back ends.
   // The camera is looking along +z as ModelCamera turns.
-  // The crowned column behind the door's right at its top, and the lantern tower's two silhouette edges.
-  // Both sit at the height the door frame's row 460 crosses.
   [DerivedAssetComponent.Login]: {
-    columnCrown: { mesh: "LoginScene_Build01_01_Lod0", near: [-5, -25.7, 60.2], share: [0.5, 1, 0.5] },
     doorApex: { mesh: "LoginScene_Door01_Vo", share: [0.5, 1, 0.5] },
     doorFootLeft: { mesh: "LoginScene_Door01_Vo", share: [1, 0, 0] },
     doorFootRight: { mesh: "LoginScene_Door01_Vo", share: [0, 0, 0] },
-    towerRightInner: {
-      isEdge: true,
-      mesh: "LoginScene_Build04_01_Lod0",
-      near: [-15.8, -56.5, 36],
-      share: [1, 0.72, 0.5],
-    },
-    towerRightOuter: {
-      isEdge: true,
-      mesh: "LoginScene_Build04_01_Lod0",
-      near: [-15.8, -56.5, 36],
-      share: [0, 0.72, 0.5],
-    },
     // The far wings' outer faces stand where they settle, while their tops may still be rising.
     // So only their distance across counts.
     wingFarLeftEdge: { isEdge: true, mesh: "LoginScene_Bridge01_19_Vo", share: [1, 1, 0.5] },

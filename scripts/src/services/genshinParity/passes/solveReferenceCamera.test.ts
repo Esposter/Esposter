@@ -77,7 +77,7 @@ describe(solveReferenceCamera, () => {
     });
 
     await expect(
-      solveReferenceCamera(createPage(SCENE_POSE_A), "login-door-recording", DerivedAssetComponent.Login),
+      solveReferenceCamera(createPage(SCENE_POSE_A), "login-dawn-title", DerivedAssetComponent.Login),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: Invalid operation: Read, name: pose, 3 correspondences: 6 or more, or a start]`,
     );

@@ -534,8 +534,9 @@ const cameraTurn = new Euler().setFromQuaternion(
 );
 const cameraRotation: [number, number, number] = [cameraTurn.x, cameraTurn.y, cameraTurn.z];
 useSceneFrame(({ camera: frameCamera, delta: frameDelta }) => {
-  // The field of view follows the box's aspect, as the camera's own aspect does
-  if (frameCamera) {
+  // The field of view follows the box's aspect, as the camera's own aspect does, but for a camera whose matrix a parity
+  // Tool froze at a pose of its own (`setWitnessView`), which keeps the lens set with it
+  if (frameCamera?.matrixAutoUpdate) {
     const fov = getLoginCameraFov(frameCamera.aspect);
     if (frameCamera.fov !== fov) {
       frameCamera.fov = fov;

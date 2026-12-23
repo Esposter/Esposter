@@ -57,8 +57,8 @@ committed.
 | `loading-startup`                      | `LoadingStartup`            |                                                                           0.07% | 0.765 |  0.04% | 0.0027 |
 | `login-dawn-title`                     | `LoginScreen`               |                                                                          10.81% | 0.479 |  7.81% | 0.4427 |
 | `login-day-title`                      | `LoginScreen`               |                                                                          13.32% | 0.321 | 10.41% | 0.4839 |
-| `login-door`                           | `LoginScreen`               |                                                                          13.57% | 0.248 | 11.22% | 0.5161 |
-| `login-door-recording`                 | `LoginScreen`               |                                                                          18.03% | 0.356 | 12.73% | 0.6182 |
+| `login-door`                           | `LoginScreen`               |                                                                          13.45% | 0.227 | 11.07% | 0.5132 |
+| `login-door-recording`                 | `LoginScreen`               |                                                                          17.20% | 0.357 | 12.31% | 0.5996 |
 | `login-door-session`                   | `LoginScreen`               |                                                                          12.23% | 0.418 |  8.37% | 0.4562 |
 | `login-interface-arriving`             | `LoginInterface`            |                                      pending: no screenshot of this variant yet |       |        |        |
 | `login-interface-door`                 | `LoginInterface`            |                                                                           0.46% | 0.992 |  0.20% | 0.0381 |
@@ -153,18 +153,18 @@ drawn away from the reference shows on its own row.
 | `login-day-title/Bridges`              |     1.5% |   5.30 |  5.11% | 0.4259 |
 | `login-day-title/Towers`               |    54.8% |   5.63 | 12.32% | 0.5519 |
 | `login-day-title/sky`                  |    32.4% |   3.69 |  7.91% | 0.3684 |
-| `login-door/frame`                     |   100.0% |   8.64 | 11.22% | 0.5161 |
-| `login-door/Door`                      |    13.9% |  24.22 | 16.00% | 0.7437 |
-| `login-door/Walkway`                   |    21.0% |  14.94 | 10.20% | 0.5821 |
-| `login-door/Bridges`                   |     3.0% |   7.46 |  8.63% | 0.4900 |
-| `login-door/Towers`                    |    29.0% |   2.17 |  8.74% | 0.4468 |
-| `login-door/sky`                       |    33.2% |  10.82 | 12.28% | 0.4419 |
-| `login-door-recording/frame`           |   100.0% |   7.00 | 12.73% | 0.6182 |
-| `login-door-recording/Door`            |     4.3% |  31.18 | 17.32% | 0.7680 |
-| `login-door-recording/Walkway`         |     7.2% |  20.11 |  9.41% | 0.7010 |
-| `login-door-recording/Bridges`         |     1.8% |  10.74 | 12.64% | 0.6134 |
-| `login-door-recording/Towers`          |    43.6% |  10.42 | 13.98% | 0.6376 |
-| `login-door-recording/sky`             |    43.1% |   2.97 | 11.55% | 0.5699 |
+| `login-door/frame`                     |   100.0% |   9.07 | 11.07% | 0.5132 |
+| `login-door/Door`                      |    13.9% |  24.21 | 15.99% | 0.7416 |
+| `login-door/Walkway`                   |    20.2% |  14.87 | 10.19% | 0.5819 |
+| `login-door/Bridges`                   |     5.8% |   4.69 |  5.80% | 0.3935 |
+| `login-door/Towers`                    |    26.3% |   2.80 |  8.80% | 0.4674 |
+| `login-door/sky`                       |    33.9% |  10.80 | 12.22% | 0.4346 |
+| `login-door-recording/frame`           |   100.0% |   7.38 | 12.31% | 0.5996 |
+| `login-door-recording/Door`            |     4.3% |  30.38 | 16.50% | 0.7572 |
+| `login-door-recording/Walkway`         |     6.9% |  21.19 |  9.35% | 0.7027 |
+| `login-door-recording/Bridges`         |     3.9% |   9.58 | 12.49% | 0.5942 |
+| `login-door-recording/Towers`          |    35.4% |   9.16 | 12.97% | 0.6357 |
+| `login-door-recording/sky`             |    49.5% |   4.62 | 11.86% | 0.5461 |
 | `login-door-session/frame`             |   100.0% |   0.97 |  8.37% | 0.4562 |
 | `login-door-session/Door`              |     3.9% |   8.29 |  9.50% | 0.6093 |
 | `login-door-session/Walkway`           |     4.6% |  35.03 | 14.67% | 0.7123 |
