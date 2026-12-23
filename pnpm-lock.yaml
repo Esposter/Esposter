@@ -605,7 +605,7 @@ catalogs:
       specifier: ^0.10.1
       version: 0.10.1
     tinybench:
-      specifier: ^6.2.5
+      specifier: ^6.2.6
       version: 6.2.6
     tsdown:
       specifier: ^0.23.11
