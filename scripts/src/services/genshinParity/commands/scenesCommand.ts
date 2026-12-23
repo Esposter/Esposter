@@ -57,7 +57,7 @@ const benchSceneCommand = defineCommand({
         frameCount: parseWholeCount(args.frames, "frames", 1),
         height: SCENE_HEIGHT,
         screen,
-        warmMs: Number(args.warm),
+        warmMs: parseWholeCount(args.warm, "warm", 0),
         width: SCENE_WIDTH,
       });
     }

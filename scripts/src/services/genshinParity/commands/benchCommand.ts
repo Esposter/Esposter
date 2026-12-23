@@ -24,7 +24,7 @@ export const benchCommand: SubCommandsDef[string] = defineCommand({
       ...parseScreenSize(args),
       props: args.props ? jsonDateParse<Record<string, unknown>>(args.props) : undefined,
       screen: args.screen,
-      warmMs: Number(args.warm),
+      warmMs: parseWholeCount(args.warm, "warm", 0),
     });
   },
 });

@@ -66,6 +66,13 @@ A scene's cost SHALL be measured by its bench, which reports the scene's frame t
 - **AND** the draw calls, the triangles and the objects drawn by kind are printed
 - **AND** the pipelines, geometries and textures the scene keeps are printed
 
+#### Scenario: The world benchmark waits for stable draws before timing
+
+- **GIVEN** the renderer is still loading visible objects after the warm-up
+- **WHEN** the benchmark samples the draw count
+- **THEN** it waits for a stable, nonempty scene before starting the timed frames
+- **AND** if the scene changes during timing, it retries once and rejects a second unstable reading
+
 #### Scenario: Resources that grow between benches
 
 - **GIVEN** a scene whose kept resources grow from one bench to the next
