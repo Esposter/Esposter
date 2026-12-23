@@ -53,10 +53,6 @@ export const vite: NonNullable<NuxtConfig["vite"]> = {
     rolldownOptions: { onLog: failOnUntoleratedWarning },
   },
   environments: {
-    // @TODO: https://github.com/unjs/env-runner/issues/110 — the dev server runs Nitro in Miniflare, whose module
-    // Fallback serves a `require`d `.json` file as CommonJS source, so juice's `require("./package.json")` under mjml
-    // Throws "Unexpected token ':'" and every page answers 500. mjml is pre-bundled into ESM for the Nitro environment,
-    // And kept off the externals so that bundle is the one loaded
     nitro: {
       build: {
         rolldownOptions: {
@@ -68,8 +64,6 @@ export const vite: NonNullable<NuxtConfig["vite"]> = {
           },
         },
       },
-      optimizeDeps: { include: ["mjml"] },
-      resolve: { noExternal: ["mjml"] },
     },
     ssr: { build: { rolldownOptions: { onLog: failOnUntoleratedWarning } } },
   },

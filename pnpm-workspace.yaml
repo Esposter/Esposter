@@ -47,9 +47,9 @@ catalog:
   "@fontsource/signika": ^5.3.1
   "@hpcc-js/wasm-graphviz": ^1.32.1
   "@huggingface/hub": ^2.19.0
-  "@huggingface/tokenizers": ^0.2.0
+  "@huggingface/tokenizers": ^0.3.0
   "@huggingface/transformers": ^4.3.2
-  "@iconify-json/lucide": ^1.2.168
+  "@iconify-json/lucide": ^1.2.169
   "@iconify-json/mdi": ^1.2.3
   "@iconify-json/pixelarticons": ^1.2.10
   "@jsonforms/core": ^3.9.0
@@ -70,7 +70,7 @@ catalog:
   "@pinia/nuxt": ^1.0.4
   "@pulumi/cloudflare": ^6.25.0
   "@pulumi/github": ^6.15.1
-  "@pulumi/pulumi": ^3.282.0
+  "@pulumi/pulumi": ^3.283.0
   "@standard-schema/spec": ^1.1.0
   "@tiptap/core": ^3.35.3
   "@tiptap/extension-code-block-lowlight": ^3.35.3
@@ -88,7 +88,7 @@ catalog:
   "@tiptap/vue-3": ^3.35.3
   "@trpc/client": ^11.37.2
   "@trpc/server": ^11.37.2
-  "@tsdown/css": ^0.23.11
+  "@tsdown/css": ^0.23.12
   "@tsrs/win32-x64": ^7.1.0
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
@@ -96,7 +96,7 @@ catalog:
   "@types/three": ^0.188.0
   "@types/web-push": ^3.6.4
   "@typesafe-ai/sdk": ^0.7.0
-  "@unocss/nuxt": ^66.14.0
+  "@unocss/nuxt": ^66.15.0
   "@unplugin-pwa/core": ^0.0.13
   "@unplugin-pwa/vite": ^0.0.13
   "@vite-pwa/workbox-build": ^8.0.15
@@ -111,10 +111,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.926.0
-  "@vizejs/nuxt": ^0.926.0
-  "@vizejs/unplugin": ^0.926.0
-  "@vizejs/vite-plugin": ^0.926.0
+  "@vizejs/native": ^0.932.0
+  "@vizejs/nuxt": ^0.932.0
+  "@vizejs/unplugin": ^0.932.0
+  "@vizejs/vite-plugin": ^0.932.0
   "@vue/compiler-core": 3.6.0-rc.19
   "@vue/server-renderer": 3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
@@ -139,21 +139,21 @@ catalog:
   imagetracerjs: ^1.2.6
   jscpd: ^5.4.4
   jsonc-parser: ^3.3.1
-  knip: ^6.57.0
+  knip: ^6.58.0
   link-preview-js: ^6.0.1
   linkifyjs: ^4.4.0
   lowlight: ^3.3.0
-  marked: ^18.4.2
+  marked: ^18.4.4
   mime-db: ^1.54.0
   miniflare: 5.20261217.1
-  minisearch: ^7.2.0
+  minisearch: ^7.3.0
   mjml: ^5.4.1
   mjml-preset-core: ^5.4.1
   module-replacements: ^3.5.0
   msw: ^3.0.13
   neverthrow: ^8.2.0
-  nitro: ^3.0.261221-rc
-  node-html-parser: ^9.0.22
+  nitro: ^3.0.26122300
+  node-html-parser: ^9.0.23
   nuxt: ^5.0.0-alpha.0
   ohash: ^2.0.12
   onnxruntime-common: ^1.31.1
@@ -168,9 +168,9 @@ catalog:
   pinia: ^4.1.1
   playwright: ^1.66.1
   publint: ^0.3.25
-  re2js: ^2.12.0
-  read-excel-file: ^9.3.31
-  rolldown: ^1.5.1
+  re2js: ^2.13.0
+  read-excel-file: ^9.3.32
+  rolldown: ^1.6.0
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
   sharp: ^0.35.6
@@ -178,24 +178,24 @@ catalog:
   temporal-polyfill: ^1.0.9
   three: ^0.188.0
   three-mesh-bvh: ^0.10.1
-  tinybench: ^6.2.5
-  tsdown: ^0.23.11
+  tinybench: ^6.2.6
+  tsdown: ^0.23.12
   tsrs: ^7.1.0
   type-fest: ^6.0.3
   unicode-emoji-json: ^0.9.0
-  unocss: ^66.14.0
+  unocss: ^66.15.0
   uuid: ^14.0.3
   vite: ^8.4.5
   vite-plus: ^1.11.1
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.926.0
+  vize: ^0.932.0
   # @TODO: https://github.com/vuejs/core/issues/16747 — drop every exact Vue pin and the renovate.json hold once a release carries that fix; vize 0.921.0 already emits the newest candidate's createIf (https://github.com/ubugeeei-prod/vize/issues/14953)
   vue: 3.6.0-rc.19
   vue-router: ^5.7.6
   web-push: ^4.0.0
-  wrangler: ^4.176.2
-  write-excel-file: ^4.1.21
+  wrangler: ^4.177.0
+  write-excel-file: ^4.1.23
   yaml: ^2.9.1
   zod: ^4.6.7
 
@@ -226,7 +226,7 @@ nodeOptions: --max-old-space-size=8192 --trace-warnings
 overrides:
   # node-gyp, pacote and skills still declare tar 7, below the patched 8.0.2 of the advisories Dependabot lists:
   # Drop once no lockfile package resolves below 8.0.2
-  "tar@<8.0.2": ^8.1.12
+  "tar@<8.0.2": ^8.2.0
   # `css-select` 5 and 6 (cheerio under mjml, and svgo) still ask for css-what 6 and 7, below the patched 8.1.0 of
   # GHSA-9j36-46c5-8qff; 8 drops only the CJS build, which Node requires as ESM: drop once no lockfile package resolves
   # below 8.1.0
@@ -237,10 +237,10 @@ overrides:
   # Without it the lockfile resolves minimatch 10.2.6 through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
   # `mjml-cli` and four more, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
   # below 11.0.1
-  "minimatch@<11.0.1": ^11.0.21
+  "minimatch@<11.0.1": ^11.0.22
   # js-beautify, mjml-cli and three npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
-  "glob@<15": ^15.0.9
+  "glob@<15": ^15.0.10
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds 0.153, 0.155,
   # 0.157 and 0.161 copies beside the catalog's 0.162. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
   oxc-parser: "catalog:"

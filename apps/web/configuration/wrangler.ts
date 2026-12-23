@@ -44,10 +44,10 @@ export const getEnvironmentWrangler = (environment: CloudflareEnvironment) => {
         ),
       },
     ],
-    // @TODO: https://github.com/nitrojs/nitro/issues/5264 — the dev note below, once dev passes `script_name` through
-    // The dev runner drops a binding whose `script_name` is another Worker, and nitro exposes no
-    // `cloudflare.miniflareOptions` to pass it through, so `env.CALL`, `ROOM`, `TOPIC` and `USER` are absent under
-    // `pnpm dev` and the runner warns. Related, not the same: https://github.com/nitrojs/nitro/issues/4621
+    // @TODO: no upstream issue — cloudflare/workers-sdk: Miniflare's dev registry reaches another Worker's object by
+    // Its hex id alone, so `ctx.id.name`, which every realtime object reads its owner from, is undefined in it. The
+    // Dev runner drops these bindings, so `env.CALL`, `ROOM`, `TOPIC` and `USER` are absent under `pnpm dev`. Once
+    // The name crosses, bind them through Nitro's `cloudflare.miniflareOptions` and wrangler's registry folder
     durable_objects: {
       bindings: [
         { class_name: "CallObject", name: "CALL", script_name: realtimeWorkerName },

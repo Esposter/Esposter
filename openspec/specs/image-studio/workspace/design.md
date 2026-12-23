@@ -43,14 +43,14 @@ The layout sets the page to the viewport's height, so the window never scrolls a
 
 ## Key files
 
-| File                                                           | Role                                                                    |
-| :------------------------------------------------------------- | :---------------------------------------------------------------------- |
-| `apps/web/app/pages/image-studio.vue`                          | the page: the landing or the studio, and the settings drawer once ready |
-| `apps/web/app/components/ImageStudio/Index.vue`                | the landing page, the loading states and the studio                     |
-| `apps/web/app/components/ImageStudio/Steps.vue`                | the step strip above the setup and loading states                       |
-| `apps/web/app/components/ImageStudio/Canvas.vue`               | the image frame and its Save PNG and reuse-seed buttons                 |
-| `apps/web/app/components/ImageStudio/PromptForm.vue`           | the composer: the box, Create or Cancel, and the examples               |
-| `apps/web/app/components/ImageStudio/SettingsPanel.client.vue` | the panel's fields, drawn from the settings schema, and the picture     |
-| `apps/web/app/store/imageStudioPicture.ts`                     | the picture file the panel holds for the session                        |
-| `apps/web/app/models/imageStudio/ImageStudioSettingsForm.ts`   | the settings schema, each field with its default                        |
-| `apps/web/app/layouts/default.vue`                             | the drawers, and the region that scrolls                                |
+| File                                                         | Role                                                                    |
+| :----------------------------------------------------------- | :---------------------------------------------------------------------- |
+| `apps/web/app/pages/image-studio.vue`                        | the page: the landing or the studio, and the settings drawer once ready |
+| `apps/web/app/components/ImageStudio/Index.vue`              | the landing page, the loading states and the studio                     |
+| `apps/web/app/components/ImageStudio/Steps.vue`              | the step strip above the setup and loading states                       |
+| `apps/web/app/components/ImageStudio/Canvas.vue`             | the image frame and its Save PNG and reuse-seed buttons                 |
+| `apps/web/app/components/ImageStudio/PromptForm.vue`         | the composer: the box, Create or Cancel, and the examples               |
+| `apps/web/app/components/ImageStudio/SettingsPanel.vue`      | the panel's fields, drawn from the settings schema, and the picture     |
+| `apps/web/app/store/imageStudioPicture.ts`                   | the picture file the panel holds for the session                        |
+| `apps/web/app/models/imageStudio/ImageStudioSettingsForm.ts` | the settings schema, each field with its default                        |
+| `apps/web/app/layouts/default.vue`                           | the drawers, and the region that scrolls                                |
