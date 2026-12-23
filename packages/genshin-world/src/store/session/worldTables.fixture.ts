@@ -26,7 +26,6 @@ const emptyWindriseSurface: WindriseSurface = {
 export const worldTables: WorldStaticTables = {
   adventureRankTables: { levels: [], locks: [], worldLevelRows: [] },
   artifactMainAffixPools: [],
-  artifactRarityDataMap: new Map(),
   catalogue: { regions: [] },
   characterIdPackReaderMap: new Map(),
   characterTalentKits: [],

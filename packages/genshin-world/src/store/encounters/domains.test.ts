@@ -35,6 +35,7 @@ import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { worldTables } from "#src/store/session/worldTables.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { MILLISECONDS_PER_SECOND, takeOne } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
@@ -180,7 +181,7 @@ describe(useWorldDomainsStore, () => {
       { attributes: [Attribute.Attack], slot: ArtifactSlot.PlumeOfDeath },
       { attributes: [Attribute.ElementalMastery], slot: ArtifactSlot.SandsOfEon },
     ],
-    artifactRarityDataMap: new Map([[RARITY, rarityData]]),
+    statTables: { ...worldTables.statTables, artifactRarityDataMap: new Map([[RARITY, rarityData]]) },
     itemRooms: { [ItemCategory.Artifact]: 1 },
     nameText: names,
     reliquaryPieceEntryMap,

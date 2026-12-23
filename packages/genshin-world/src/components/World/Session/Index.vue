@@ -141,7 +141,6 @@ interface Props extends WorldScreenProps, WorldTables {}
 const {
   adventureRankTables,
   artifactMainAffixPools,
-  artifactRarityDataMap,
   cameraPose,
   catalogue,
   characterIdPackReaderMap,
@@ -188,7 +187,6 @@ const { setTables, stop: stopTables } = worldTablesStore;
 setTables({
   adventureRankTables,
   artifactMainAffixPools,
-  artifactRarityDataMap,
   catalogue,
   characterIdPackReaderMap,
   characterTalentKits,

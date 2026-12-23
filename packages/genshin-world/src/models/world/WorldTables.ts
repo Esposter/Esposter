@@ -1,6 +1,5 @@
 import type { AdventureRankTables } from "#src/models/adventureRank/AdventureRankTables";
 import type { ArtifactMainAffixPool } from "#src/models/artifact/ArtifactMainAffixPool";
-import type { ArtifactRarityData } from "#src/models/artifact/ArtifactRarityData";
 import type { CharacterPackReader } from "#src/models/character/CharacterPackReader";
 import type { CharacterTalentKit } from "#src/models/character/CharacterTalentKit";
 import type { StatTables } from "#src/models/character/StatTables";
@@ -37,8 +36,6 @@ export interface WorldTables {
   adventureRankTables: AdventureRankTables;
   // The main affix pool of each artifact slot, which an artifact a chest drops rolls its main affix from
   artifactMainAffixPools: readonly ArtifactMainAffixPool[];
-  // The rarity data of each star count of artifact, which an artifact a chest drops rolls its stats from
-  artifactRarityDataMap: ReadonlyMap<number, ArtifactRarityData>;
   // The regions and their areas, which the map draws, the region data is fetched by and the weather is read from
   catalogue: Catalogue;
   // The reader of each published character pack, by the id of the character it is of.

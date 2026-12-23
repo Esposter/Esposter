@@ -10,9 +10,7 @@ import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { puzzlePlaceSchema } from "#src/models/puzzle/PuzzlePlace";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
-import { createArtifactRarityDataMap } from "#src/services/artifact/createArtifactRarityDataMap";
 import { readArtifactMainAffixPools } from "#src/services/artifact/readArtifactMainAffixPools";
-import { readArtifactRarities } from "#src/services/artifact/readArtifactRarities";
 import { TALENT_START_LEVELS } from "#src/services/character/constants";
 import { getCharacterIdConstellationsMap } from "#src/services/character/getCharacterIdConstellationsMap";
 import { getPlayedTalentLevels } from "#src/services/character/getPlayedTalentLevels";
@@ -124,7 +122,6 @@ getResultAsync(() =>
       measureLoadStep("frostbearing-tree-levels", readFrostbearingTreeLevels(props.gameDataBaseUrl)),
       measureLoadStep("reliquary-sets", readReliquarySets(props.gameDataBaseUrl)),
       measureLoadStep("artifact-main-affix-pools", readArtifactMainAffixPools(props.gameDataBaseUrl)),
-      measureLoadStep("artifact-rarities", readArtifactRarities(props.gameDataBaseUrl)),
       measureLoadStep("character-pack-readers", readCharacterPackReaders(props.gameDataBaseUrl)),
       measureLoadStep("item-rooms", readItemCategoryRoomMap(props.gameDataBaseUrl)),
       measureLoadStep("resin-param", readResinParam(props.gameDataBaseUrl)),
@@ -152,7 +149,6 @@ getResultAsync(() =>
     frostbearingTreeLevels,
     reliquarySets,
     artifactMainAffixPools,
-    artifactRarities,
     characterIdPackReaderMap,
     itemRooms,
     resinParam,
@@ -160,7 +156,6 @@ getResultAsync(() =>
     tables.value = {
       adventureRankTables,
       artifactMainAffixPools,
-      artifactRarityDataMap: createArtifactRarityDataMap(artifactRarities),
       catalogue,
       characterIdPackReaderMap,
       characterTalentKits,

@@ -14,7 +14,7 @@ export const useWorldTablesStore = defineStore("world/tables", () => {
   };
   const adventureRankTables = computed(() => getTables().adventureRankTables);
   const artifactMainAffixPools = computed(() => getTables().artifactMainAffixPools);
-  const artifactRarityDataMap = computed(() => getTables().artifactRarityDataMap);
+  const artifactRarityDataMap = computed(() => getTables().statTables.artifactRarityDataMap);
   const catalogue = computed(() => getTables().catalogue);
   const characterIdPackReaderMap = computed(() => getTables().characterIdPackReaderMap);
   const characterTalentKits = computed(() => getTables().characterTalentKits);
