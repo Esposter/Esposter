@@ -66,12 +66,7 @@ const knipConfiguration: KnipConfig = {
     // Each Durable Object's schema has its own drizzle config, which `db:gen` passes to drizzle-kit by path
     "packages/db-schema": { entry: ["src/index.ts", "drizzle.*.config.ts"] },
     "packages/follow-ups": { entry: ["scripts/**/*.ts"] },
-    "packages/genshin-interface": {
-      entry: ["src/index.ts", "src/**/*.reference.ts", "src/**/*.visual.ts"],
-      // The server build compiles each component to `@vue/server-renderer`'s helpers, which the build's dependency gate
-      // Needs declared. Knip reads the source's `vue/server-renderer` imports only, so it cannot see that one
-      ignoreDependencies: ["@vue/server-renderer"],
-    },
+    "packages/genshin-interface": { entry: ["src/index.ts", "src/**/*.reference.ts", "src/**/*.visual.ts"] },
     "packages/genshin-mods": { entry: ["src/register.ts"], ignoreDependencies: ["claude-code"] },
     "packages/genshin-persona": {
       entry: [
@@ -124,8 +119,6 @@ const knipConfiguration: KnipConfig = {
         // Loaded by the probe page's own HTML, which knip does not read
         "src/services/engineProbe/page/main.ts",
       ],
-      // Loaded by path through createRequire, which knip cannot follow
-      ignoreDependencies: ["jscpd"],
     },
   },
 };
