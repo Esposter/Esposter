@@ -18,6 +18,7 @@ import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportB
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readAssetBlocks } from "#src/services/genshinAssets/shared/readAssetBlocks";
 import { readComponentRoots } from "#src/services/genshinAssets/shared/readComponentRoots";
+import { readRootFiles } from "#src/services/genshinAssets/shared/readRootFiles";
 import { readSceneLayout } from "#src/services/genshinAssets/shared/readSceneLayout";
 import { resolveObjectPointer } from "#src/services/genshinAssets/shared/resolveObjectPointer";
 import { reviveSourcePathId } from "#src/services/genshinAssets/shared/reviveSourcePathId";
@@ -94,7 +95,10 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
       if (derived) await writeFile(join(stagedDirectory.world, WORLD_JSON_NAME), JSON.stringify(derived.world));
       const world = derived?.world ?? options.world;
       const roots = [...componentRoots, ...spawns.map(({ prefab }) => prefab), ...getWorldRoots(world)];
-      const { gameObjectDrawingMap, objects } = await readSceneLayout(stagedDirectory.layout);
+      const rootFiles = await readRootFiles(stagedDirectory.layout, roots);
+      const { gameObjectDrawingMap, objects } = await readSceneLayout(stagedDirectory.layout, (file) =>
+        rootFiles.has(file),
+      );
       const closure = walkAssetClosure(objects, gameObjectDrawingMap, roots, cabMap);
       const drawn = await exportResolvedAssets(
         closure.assets,
