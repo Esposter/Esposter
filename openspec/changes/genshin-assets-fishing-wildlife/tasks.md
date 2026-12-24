@@ -67,7 +67,6 @@
   Blocked: the fishing kinds' meshes come from the owner's `extract props`; the props fit entry itself is built by props task 1.3.
 
 - [x] 3.13 [phase 0] Publish the fishing props from the install's own `natlan` and `liyue` extractions, keeping the five props (Natlan's four Globefish props and the Liyue poles) and removing nothing else. Verify: the dry run's notes list the five props under their regions, and the lock's `fishing/props` record holds them.
-- [ ] 3.14 [phase 0] Export the weapon roots from the install's build, which is slow rather than hung (see the game-text design's open item), and publish them. Verify: `pnpm -C scripts genshin:version status` names no weapon output.
 
 ## 4. Props and icons
 
