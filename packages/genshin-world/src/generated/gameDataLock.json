@@ -753,22 +753,22 @@
       "sha256": "d363dc5631d9ef93eccd70f4414f7e126564398f57a49cfc518bab2127ec9ea5"
     },
     "fishing/points": {
-      "bytes": 6014,
+      "bytes": 6033,
       "extension": ".json",
       "scope": "fishing/points",
-      "sha256": "0c527bc297842a1b2b07166de7e82d2331163e6e774563d1f68c17b9241ddb67"
+      "sha256": "625c11eba2b6c36c5298d06adeabecc022bf8eb122345f8360f0b5c8997c1fad"
     },
     "fishing/pools": {
-      "bytes": 50943,
+      "bytes": 51900,
       "extension": ".json",
       "scope": "fishing/pools",
-      "sha256": "27523c39021997f7b4d223b4aca8bee4712b0e2414d717cbdef275357872d8e0"
+      "sha256": "6fc0789d3aec127c808daebd60d0069d35c370dce47f836ff08d814dca37ef37"
     },
     "fishing/proficiency": {
       "bytes": 130,
       "extension": ".json",
       "scope": "fishing/proficiency",
-      "sha256": "ce0c709b4039fed56dff164b15254d84016018b262f829ac4e55079d04c68e5e"
+      "sha256": "0358d749def554f2b0c7f34d2ee19f2331a4310cc49380dd7e167f1acc192ccc"
     },
     "fishing/props": {
       "bytes": 6895,
