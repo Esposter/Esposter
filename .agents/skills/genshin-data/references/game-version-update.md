@@ -23,7 +23,12 @@ The rules are the requirement `openspec/changes/genshin-pipeline-provenance/spec
 
 ## Outside the plan
 
-The plan lists only outputs that carry a stamp, and the text and table outputs the community dump supplies carry none, so the plan is silent about the dump's pin, `ANIME_GAME_DATA_COMMIT` in `scripts/src/services/genshinText/constants.ts`. Check that the pin names a commit of the installed build before any fit runs: a fit reads those tables, and its stamp names the install's version whatever it read. Where the pin stands, and what moving it waits on, is the open item in `openspec/specs/genshin/game-text/design.md`.
+The plan lists only outputs that carry a stamp, and the text and table outputs the community dump supplies carry none, so the plan is silent about the dump's pin, `ANIME_GAME_DATA_COMMIT` in `scripts/src/services/genshinText/constants.ts`. Check that the pin names a commit of the installed build before any fit runs: a fit reads those tables, and its stamp names the install's version whatever it read.
+
+The plan is silent about names written by hand too. An object keeps its path id across versions, while its block's file name does not and a shader's program numbers may not:
+
+- **A cited block** (a `*.reference.ts` source, a constant in `scripts/src/services/genshinAssets`, an evidence path in a spec) is moved to the block the new `extracted/maps/index.tsv` lists its path id under. A shader's own name is in no index, so the deferred pass's block (`DEFERRED_SHADING_BLOCK`) is found by exporting the index's shader blocks unparsed and searching them for the name.
+- **A cited program** (`00601.asm`) is matched by what it reads, its inputs, constants and keywords in `programs.tsv`, never carried over by its number.
 
 ## Copying from a peer
 
