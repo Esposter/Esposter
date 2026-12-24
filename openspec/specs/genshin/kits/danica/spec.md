@@ -20,9 +20,9 @@ Scouring Anchor SHALL set down a Storm Anchor that follows the active character 
 
 ### Requirement: Will to Cleanse
 
-Danica SHALL gain 50 Will to Cleanse for the active teammate's Electro or Cryo hit and 25 for each anchor attack that hits, up to 100, while the Storm Anchor stands. What one anchor gathered SHALL NOT carry over to the next.
+Danica SHALL gain 50 Will to Cleanse for the active teammate's Electro or Cryo hit and 25 for each anchor attack that hits, up to 100, while the Storm Anchor stands. Whether what one anchor gathered carries over to the next is provisional: the game's text is silent on it, so the scenario below is the built rule and not a settled one.
 
-#### Scenario: A new anchor starts with no Will to Cleanse
+#### Scenario: A new anchor starts with no Will to Cleanse (provisional)
 
 - **GIVEN** an anchor that ended with some Will to Cleanse gathered
 - **WHEN** Danica sets down another
