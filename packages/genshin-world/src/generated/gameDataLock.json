@@ -1437,10 +1437,10 @@
       "sha256": "d912643bb799d5fcb9cce87486aca513d495a14cf3b1a53f3f272c968acc4076"
     },
     "login/stoneLight": {
-      "bytes": 2283,
+      "bytes": 2315,
       "extension": ".json",
       "scope": "login/stoneLight",
-      "sha256": "6a52402c91cd589c4df18389bffda0cc49e5afb65eaf4f36798cdbacb4924b57"
+      "sha256": "7515db09ea4e4fd19781161b45e5cf32de5f60d25aad49e24137070485c36b7f"
     },
     "login/towers": {
       "bytes": 478757,

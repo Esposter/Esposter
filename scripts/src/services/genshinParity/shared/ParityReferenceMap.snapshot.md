@@ -55,11 +55,11 @@ committed.
 | `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.54% | 0.807 |  2.27% | 0.2448 |
 | `liyue-harbor-location`                | `WorldScreen`               |                                                                          19.84% | 0.391 | 17.24% | 0.6757 |
 | `loading-startup`                      | `LoadingStartup`            |                                                                           0.07% | 0.765 |  0.04% | 0.0027 |
-| `login-dawn-title`                     | `LoginScreen`               |                                                                          11.09% | 0.447 |  7.95% | 0.4509 |
-| `login-day-title`                      | `LoginScreen`               |                                                                          13.32% | 0.321 | 10.41% | 0.4839 |
-| `login-door`                           | `LoginScreen`               |                                                                          13.45% | 0.227 | 11.07% | 0.5132 |
-| `login-door-recording`                 | `LoginScreen`               |                                                                          17.37% | 0.332 | 12.98% | 0.6177 |
-| `login-door-session`                   | `LoginScreen`               |                                                                          12.22% | 0.407 |  8.36% | 0.4562 |
+| `login-dawn-title`                     | `LoginScreen`               |                                                                          10.83% | 0.460 |  7.81% | 0.4328 |
+| `login-day-title`                      | `LoginScreen`               |                                                                          12.91% | 0.336 |  9.95% | 0.4660 |
+| `login-door`                           | `LoginScreen`               |                                                                          12.14% | 0.225 | 10.06% | 0.4760 |
+| `login-door-recording`                 | `LoginScreen`               |                                                                          16.73% | 0.338 | 12.26% | 0.5918 |
+| `login-door-session`                   | `LoginScreen`               |                                                                          11.82% | 0.375 |  8.05% | 0.4462 |
 | `login-interface-arriving`             | `LoginInterface`            |                                      pending: no screenshot of this variant yet |       |        |        |
 | `login-interface-door`                 | `LoginInterface`            |                                                                           0.46% | 0.992 |  0.20% | 0.0381 |
 | `login-interface-door-mainland`        | `LoginInterface`            |                                                                           0.57% | 0.975 |  0.38% | 0.0288 |
@@ -68,8 +68,8 @@ committed.
 | `login-interface-loading-game`         | `LoginInterface`            |                                      pending: no screenshot of this variant yet |       |        |        |
 | `login-interface-mainland-rating`      | `LoginInterface`            |                                                                           3.01% | 0.992 |  2.34% | 0.1915 |
 | `login-interface-title`                | `LoginInterface`            |                                                                           0.36% | 0.996 |  0.24% | 0.0158 |
-| `login-night-title`                    | `LoginScreen`               |                                                                           9.41% | 0.382 |  6.94% | 0.3919 |
-| `login-screen-dusk`                    | `LoginScreen`               |                                                                          18.77% | 0.375 | 13.79% | 0.6590 |
+| `login-night-title`                    | `LoginScreen`               |                                                                           8.33% | 0.386 |  6.31% | 0.3620 |
+| `login-screen-dusk`                    | `LoginScreen`               |                                                                          18.23% | 0.378 | 13.36% | 0.6294 |
 | `mail-screen`                          | `MailScreen`                |                                                                           4.96% | 0.659 |  3.12% | 0.2035 |
 | `map-overlay-galesong`                 | `MapOverlay`                |                                                                           6.27% | 0.751 | 21.99% | 0.4876 |
 | `map-overlay-jueyun`                   | `MapOverlay`                |                                                                          13.94% | 0.396 | 30.71% | 0.6342 |
@@ -141,42 +141,42 @@ drawn away from the reference shows on its own row.
 | `inazuma-city-location/sky`            |   100.0% |  12.18 | 16.73% | 0.6035 |
 | `liyue-harbor-location/frame`          |   100.0% |  10.56 | 17.24% | 0.6757 |
 | `liyue-harbor-location/sky`            |   100.0% |  10.56 | 17.24% | 0.6757 |
-| `login-dawn-title/frame`               |   100.0% |   6.65 |  7.95% | 0.4509 |
-| `login-dawn-title/Door`                |     3.1% |   4.72 |  7.62% | 0.5100 |
-| `login-dawn-title/Walkway`             |    12.7% |  10.53 | 10.38% | 0.5895 |
-| `login-dawn-title/Bridges`             |     2.3% |  11.11 |  8.93% | 0.5626 |
-| `login-dawn-title/Towers`              |    34.8% |  10.52 |  8.80% | 0.5084 |
-| `login-dawn-title/sky`                 |    47.1% |   3.95 |  6.65% | 0.3617 |
-| `login-day-title/frame`                |   100.0% |   4.35 | 10.41% | 0.4839 |
-| `login-day-title/Door`                 |     3.5% |   4.96 |  5.95% | 0.4504 |
-| `login-day-title/Walkway`              |     7.9% |   8.26 | 10.36% | 0.5127 |
-| `login-day-title/Bridges`              |     1.5% |   5.30 |  5.11% | 0.4259 |
-| `login-day-title/Towers`               |    54.8% |   5.63 | 12.32% | 0.5519 |
-| `login-day-title/sky`                  |    32.4% |   3.69 |  7.91% | 0.3684 |
-| `login-door/frame`                     |   100.0% |   9.07 | 11.07% | 0.5132 |
-| `login-door/Door`                      |    13.9% |  24.21 | 15.99% | 0.7416 |
-| `login-door/Walkway`                   |    20.2% |  14.87 | 10.19% | 0.5819 |
-| `login-door/Bridges`                   |     5.8% |   4.69 |  5.80% | 0.3935 |
-| `login-door/Towers`                    |    26.3% |   2.80 |  8.80% | 0.4674 |
-| `login-door/sky`                       |    33.9% |  10.80 | 12.22% | 0.4346 |
-| `login-door-recording/frame`           |   100.0% |   6.76 | 12.98% | 0.6177 |
-| `login-door-recording/Door`            |     4.3% |  29.76 | 16.34% | 0.7526 |
-| `login-door-recording/Walkway`         |     6.9% |  21.15 |  9.34% | 0.7026 |
-| `login-door-recording/Bridges`         |     3.9% |   9.58 | 13.21% | 0.5967 |
-| `login-door-recording/Towers`          |    35.4% |   8.72 | 13.02% | 0.6352 |
-| `login-door-recording/sky`             |    49.5% |   6.42 | 13.14% | 0.5832 |
-| `login-door-session/frame`             |   100.0% |   1.81 |  8.36% | 0.4562 |
-| `login-door-session/Door`              |     3.9% |   8.29 |  9.53% | 0.6092 |
-| `login-door-session/Walkway`           |     4.6% |  35.03 | 14.67% | 0.7123 |
-| `login-door-session/Bridges`           |     1.8% |  11.33 |  5.62% | 0.4891 |
-| `login-door-session/Towers`            |    52.6% |   4.03 |  7.52% | 0.4267 |
-| `login-door-session/sky`               |    37.1% |   5.73 |  8.80% | 0.4487 |
-| `login-night-title/frame`              |   100.0% |   4.44 |  6.94% | 0.3919 |
-| `login-night-title/Door`               |     3.1% |  18.08 |  7.00% | 0.5211 |
-| `login-night-title/Walkway`            |     9.2% |  26.26 | 12.77% | 0.6020 |
-| `login-night-title/Bridges`            |     2.3% |  17.35 |  7.46% | 0.5118 |
-| `login-night-title/Towers`             |    37.0% |   9.52 |  7.08% | 0.4110 |
-| `login-night-title/sky`                |    48.3% |   4.79 |  5.70% | 0.3230 |
+| `login-dawn-title/frame`               |   100.0% |   4.37 |  7.81% | 0.4328 |
+| `login-dawn-title/Door`                |     3.1% |   3.68 |  7.53% | 0.4893 |
+| `login-dawn-title/Walkway`             |    12.7% |   3.37 |  9.16% | 0.5640 |
+| `login-dawn-title/Bridges`             |     2.3% |   9.74 |  8.57% | 0.5313 |
+| `login-dawn-title/Towers`              |    34.8% |   9.45 |  9.23% | 0.4950 |
+| `login-dawn-title/sky`                 |    47.1% |   2.48 |  6.39% | 0.3429 |
+| `login-day-title/frame`                |   100.0% |   2.77 |  9.95% | 0.4660 |
+| `login-day-title/Door`                 |     3.5% |   6.13 |  6.23% | 0.4477 |
+| `login-day-title/Walkway`              |     7.9% |   5.41 | 10.70% | 0.4465 |
+| `login-day-title/Bridges`              |     1.5% |   2.04 |  3.66% | 0.3960 |
+| `login-day-title/Towers`               |    54.8% |   3.70 | 11.83% | 0.5350 |
+| `login-day-title/sky`                  |    32.4% |   2.27 |  7.26% | 0.3592 |
+| `login-door/frame`                     |   100.0% |   6.55 | 10.06% | 0.4760 |
+| `login-door/Door`                      |    13.9% |  15.17 | 13.48% | 0.6456 |
+| `login-door/Walkway`                   |    20.2% |   7.14 |  7.59% | 0.4709 |
+| `login-door/Bridges`                   |     5.8% |   4.61 |  5.92% | 0.3888 |
+| `login-door/Towers`                    |    26.3% |   1.34 |  8.59% | 0.4672 |
+| `login-door/sky`                       |    33.9% |  11.19 | 11.97% | 0.4311 |
+| `login-door-recording/frame`           |   100.0% |   5.47 | 12.26% | 0.5918 |
+| `login-door-recording/Door`            |     4.3% |  25.55 | 16.74% | 0.7105 |
+| `login-door-recording/Walkway`         |     6.9% |   2.58 |  5.17% | 0.5494 |
+| `login-door-recording/Bridges`         |     3.9% |   8.46 | 12.32% | 0.5811 |
+| `login-door-recording/Towers`          |    35.4% |   6.19 | 12.30% | 0.6114 |
+| `login-door-recording/sky`             |    49.5% |   5.91 | 12.83% | 0.5741 |
+| `login-door-session/frame`             |   100.0% |   1.26 |  8.05% | 0.4462 |
+| `login-door-session/Door`              |     3.9% |   8.03 |  9.19% | 0.6056 |
+| `login-door-session/Walkway`           |     4.6% |   5.54 |  5.02% | 0.4032 |
+| `login-door-session/Bridges`           |     1.8% |  10.95 |  6.20% | 0.4928 |
+| `login-door-session/Towers`            |    52.6% |   5.20 |  7.77% | 0.4368 |
+| `login-door-session/sky`               |    37.1% |   6.78 |  8.81% | 0.4461 |
+| `login-night-title/frame`              |   100.0% |   7.18 |  6.31% | 0.3620 |
+| `login-night-title/Door`               |     3.1% |  20.48 |  6.96% | 0.4946 |
+| `login-night-title/Walkway`            |     9.2% |   8.53 |  4.40% | 0.3547 |
+| `login-night-title/Bridges`            |     2.3% |  16.80 |  7.92% | 0.5129 |
+| `login-night-title/Towers`             |    37.0% |  10.28 |  7.52% | 0.4236 |
+| `login-night-title/sky`                |    48.3% |   3.41 |  5.64% | 0.3006 |
 | `mondstadt-city-location/frame`        |   100.0% |  17.86 | 20.87% | 0.6846 |
 | `mondstadt-city-location/sky`          |   100.0% |  17.86 | 20.87% | 0.6846 |
 | `nasha-town-location/frame`            |   100.0% |  21.40 | 27.56% | 0.7918 |

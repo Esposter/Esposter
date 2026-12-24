@@ -422,6 +422,27 @@ export const lightTopic: ReferenceTopic = {
       result:
         "The light unchanged reads 14.258. Shading the stone from five under to the ground reads 14.709, from ten under 14.705, and from five under to five over 14.276: the first two raise the band from five metres under the ground to the ground from 11.9 to 12.5, the 5 to 10 metre band from 14.5 to 15.1, the 10 to 20 from 16.2 to 17.3 and the 20 to 40 from 11.4 to 12.9. The shadow as a height band is worse, and the test places no footprint, so the walkway's own outline on the stone beneath stays untested until the shadow solve over the door session places it",
     },
+    {
+      method:
+        "Every hour's light solved again with the game's bloom taken off its recordings (readUnbloomedRgb), each on its one frame and on both its hour's frames at once, drawn in turn and read by compare on all seven login frames and by the bloom's reading on the night's two",
+      outcome: InvestigationOutcome.Adopted,
+      result:
+        "The glow on the towers' dark faces had stood for light on every upright face, and the light shared by all stone had answered with next to no green on the faces turned up: it drew the night's walkway at 24, 108, 222 where the recording less its bloom shows 74, 168, 231. Solved without the bloom it draws 61, 154, 223, and 62, 157, 226 against 63, 156, 241 on the night title it was not solved on. The walkway's colour falls from 35.0 to 5.5 ΔE on the door session and from 26.3 to 8.5 on the title, and the drawn bloom reads -0.19 ΔE there against 0.17 before. The day solves best over both its frames (the phone door's mean 13.17% to 12.14%, the title's 12.94% to 12.91%). The night solved over both would take the title from 8.65% to 8.13% but the bloom's reading on the session back to 0.23, past its gate, so it is solved on the session, the current build's. The dusk over both trades its recording (16.73% to 17.12%) for its still (18.23% to 17.98%), so it is solved on the recording",
+    },
+    {
+      method:
+        "The night's haze solved again without the bloom (calibrate --haze on both its frames), the light solved under it, and the darkening with height scanned from 0.05 to 0.7 under each",
+      outcome: InvestigationOutcome.Adopted,
+      result:
+        "The wall thins faster with height, 1.4962 a metre for 1.155, and hides all rather than 0.986: the stone reads 12.40 ΔE for 13.02 on the session and 13.50 for 13.68 on the title, and the session's frame 11.82% for 12.32%. The darkening stays at 0.14: 0.2 reads the session 12.14 and the title 13.73",
+    },
+    {
+      method:
+        "A light on the faces turned up alone, the deferred pass's reflection term, as one colour times how far the normal turns up, raised to 1, 2, 4 and 8, with and without the albedo, solved beside the night's light on the session with the bloom taken off",
+      outcome: InvestigationOutcome.Rejected,
+      result:
+        "With the light darkening at 0.14 with height the term takes no blue and leaves the residual at 0.1748, where it stood, and the stone's shown error at 26.2 of 255 for 26.5. It helps only where nothing darkens with height (29.9 for 32.7), so the harmonics already hold what the recordings show of it",
+    },
   ],
   openQuestions: [
     "Why the game shows the walkway's middle lane with a fraction of Ground02's glow though every input the program reads matches the witness's: a G-buffer variant the dump does not hold, the normal map's decode being the same; the witness still draws it whole, so the light is solved under a glow the frame does not show",
@@ -433,6 +454,6 @@ export const lightTopic: ReferenceTopic = {
     "What the day's and the dusk's falling ramps stand in for: not the sun's direction, and holding them to rise scores the dusk worse, so the highlight, the reflection and the normal maps the solve lacks first",
     "The reflection pass's light probes and cube, set at run time, which the unclamped ramp's lower half stands in for on turned-away faces until they are modelled; the highlight, a dielectric's, waits behind them, and its stone smoothness is to be fitted without _GlossMapScale",
     "How the deferred pass lights shading model 13, the rim glow's pixels, and what the post pass's haze adds after it",
-    "The night's stone, lighter than the game's from 0 to 40 metres (+5.7 at 0 to 5, +9.6 at 5 to 10, +12.0 at 10 to 20) and short of red on its turned-away faces (Δa −7.6), where the light's darkening, ambient scale and red offset explain under 0.6 ΔE of 14.26: the ground stone matches, while the first five metres above it stay +3.4 at the strongest darkening scanned, so a step at the ground is a term the light lacks. A height-dependent ambient falling from the ground does not close it, and the shadow on the stone beneath, placed by height alone, reads worse too (both recorded above). The candidate left is the walkway's own shadow on the stone beneath its deck, which the moon's direction still sets wrong (shadow edges 23.49 px against 2): the shadow solve over the door session comes first, then the stone light is solved again on the measure's own ΔE",
+    "The night's high towers, drawn brighter than the game's from 20 metres up under any one darkening: what falls with height there is a term the light lacks, and an ambient falling from the ground does not close it. The candidate left is the walkway's own shadow on the stone beneath its deck, which the moon's direction still sets wrong",
   ],
 };

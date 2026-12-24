@@ -52,4 +52,6 @@
 | Surface | login-door-session Towers colour | 0.2522 | 2.3000 | ΔE | yes |
 | Surface | login-door-session Towers structure | 0.0118 | 0.0200 | share | yes |
 | Display | login-door-session contrast's excess | 0.0612 | 0.1000 | share | yes |
-| Display | login-door-session bloom's reading | 1.2384 | 0 | ΔE | no |
+| Display | login-door-session bloom's reading | -0.1916 | 0 | ΔE | yes |
+| Light | login-door-session stone colour | 12.4007 | 2.3000 | ΔE | no |
+| Light | login-door-session shadow edges | 22.0765 | 2 | px | no |

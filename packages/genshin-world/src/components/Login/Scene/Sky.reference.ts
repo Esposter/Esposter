@@ -236,6 +236,13 @@ export const skyTopic: ReferenceTopic = {
       result:
         "The dawn (login-dawn-title) holds four gates of six where it held none: clear sky 2.64 to 1.59 ΔE, cloud colour 9.26 to 1.68, brightness 0.186 to 0.009, edges 0.091 to 0.036, with the cover from 0.293 to 0.160 and the spread from 0.430 to 0.239 still past theirs. The dusk (login-door-recording) holds four where it held one: clear sky 4.61 to 2.29, cloud colour 3.18 to 2.81, brightness 0.069 to 0.028, spread 0.147 to 0.001, with the cover from 0.243 to 0.212 and the edges from 0.091 to 0.054. The night (login-door-session) holds three where it held one: brightness 0.178 to 0.075, edges 0.041 to 0.022, spread 0.012 to 0.039, with the clear sky from 3.05 to 2.44, the cloud colour from 15.69 to 8.95 and the cover from 0.292 to 0.265; the older build's login-night-title moves nearer on every reading but its spread, 0.343 to 0.346. The day finds no step that brings one reading nearer without another further, so it keeps its own. Solved with the layer's opacity, coverage and wisps free as well, no hour gained a layer: its opacity stayed under 0.02, and the wisps the dawn's drew read further off than the solve without them. No hour holds its cover, which is where the clouds stand and their shapes",
     },
+    {
+      method:
+        "genshin:parity sky on every hour's frames with the game's bloom taken off, each solve's colours and shape set in LoginSkyStateMap and drawn, then compare on every login frame",
+      outcome: InvestigationOutcome.Adopted,
+      result:
+        "The night's ships: its title reads 8.53% and FLIP 0.3675 for 8.65% and 0.3760, its session 12.32% and 0.4595 for 12.39% and 0.4609. The other hours keep their colours. The day's title reads 14.20% for 12.91%, the dusk's recording 19.32% for 16.73% and its still 19.96% for 18.23%, each solve taking the colours no clear pixel holds to a floor or a pure green, and the dawn's title stands where it did (10.87% for 10.83%)",
+    },
   ],
   openQuestions: [
     "The cloud layer's settings by hour: solved from an opacity near none on every hour's frame, no hour's layer beats drawing none on every reading, each staying thin and trading the clear sky's colour against its clouds; what the layer would draw is read again once the clouds' own colours and the sky's hold, its coverage kept within none to one, and named from the environment scripts where a curve reads it",

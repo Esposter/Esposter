@@ -40,9 +40,10 @@ const NIGHT_LIGHT_DIRECTION = new Vector3(-0.67, 0.57, -0.476).normalize();
 // The stone under the cloud sea's billows, a few metres under the walkway, and none above it. The day's and the
 // Dusk's, which that measure does not settle, stay as solved with the light: the dusk's rises gently and hides no more
 // Than its most opacity, its far towers darker than a haze hiding all of them draws, and the day's thins slowly from a
-// Light haze and hides all, its title scoring better and its phone door frame a little worse. The night passes
-// Through its own white balance before the tone curve, solved where its stone's light lies flattest over both its
-// Frames (genshin:parity balance), which takes the red of its moonlit stone under the curve's black as the game's
+// Light haze and hides all, its title scoring better and its phone door frame a little worse. The night's
+// Sky and haze are solved with the game's bloom taken off its frames, which moved no other hour's nearer. The night
+// Passes through its own white balance before the tone curve, solved where its stone's light lies flattest over both
+// Its frames (genshin:parity balance), which takes the red of its moonlit stone under the curve's black as the game's
 // _WhiteBalanceMat does, its stone light solved under it
 export const LoginSkyStateMap: Record<LoginTimeOfDay, SkyState> = {
   [LoginTimeOfDay.Dawn]: {
@@ -119,26 +120,25 @@ export const LoginSkyStateMap: Record<LoginTimeOfDay, SkyState> = {
     cloudLitColor: new Color(0x00b0fd),
     cloudShadeColor: new Color(0x185acc),
     fogColor: new Color(0x5ab4f8),
-    fogDensity: 339400,
-    fogHeightFalloff: 1.155,
-    fogMaxOpacity: 0.986,
-    haloColor: new Color(0x2c4c9a),
+    fogDensity: 82_510_000,
+    fogHeightFalloff: 1.4962,
+    haloColor: new Color(0x3260bc),
     hemisphereGroundColor: new Color(0x2a4aa8),
     hemisphereIntensity: 8.96,
     hemisphereSkyColor: new Color(0x2d6fd0),
-    horizonBackColor: new Color(0x1b3784),
+    horizonBackColor: new Color(0x1a2d7b),
     horizonColor: new Color(0x000000),
     lightColor: new Color(0x9cc8ff),
     lightDirection: NIGHT_LIGHT_DIRECTION,
     lightIntensity: 8.13,
     moonDirection: NIGHT_MOON_DIRECTION,
-    moonGlowColor: new Color(0x18234c),
-    shape: { frontBackBlend: 1, haloHeight: 0.315, horizonBand: 0.304, moonSize: 1.164, sunHaloSize: 4.599 },
+    moonGlowColor: new Color(0x1f1883),
+    shape: { frontBackBlend: 1, haloHeight: 0.494, horizonBand: 0.359, moonSize: 0.391, sunHaloSize: 4.089 },
     starIntensity: 1,
     sunDirection: NIGHT_MOON_DIRECTION.clone().negate(),
     sunHaloColor: new Color(0x181818),
     whiteBalance: { temperature: -9.5, tint: 16 },
-    zenithBackColor: new Color(0x161d58),
+    zenithBackColor: new Color(0x171d5a),
     zenithColor: new Color(0x000000),
   },
 };

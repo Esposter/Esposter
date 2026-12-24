@@ -24,7 +24,7 @@ export const displayTopic: ReferenceTopic = {
         "MHYBloom_Z.dat's 292 bytes read as 32-bit words: the object's header and name to byte 44, then the effect's active flag and its parameters as override and value pairs",
       outcome: InvestigationOutcome.Found,
       result:
-        "Overridden, in field order: 0.75 at byte 60, 2.5 at 76, 0.75 at 84, the four weights 0.3, 0.3, 0.26 and 0.15 at 92 (the compose's four levels, by their shape), then a true at 244, 1.0 at 252, 0.5 at 260 and 0 at 268. A vector of 192, 85, 50 and 20 at 112 and every other field are left at their defaults. With no type data the export carries no field names, and no published source names them, so which value is the threshold, the scaler, the intensity, the exposure or the contrast is not in the data",
+        "Overridden, in field order: 0.75 at byte 60, 2.5 at 76, 0.75 at 84, the four weights 0.3, 0.3, 0.26 and 0.15 at 92 (the compose's four levels, by their shape), then a true at 244, 1.0 at 252, 0.5 at 260 and 0 at 268. A vector of 192, 85, 50 and 20 at 112, the four levels' heights by the glow measured below, and every other field are left at their defaults. With no type data the export carries no field names, and no published source names them, so which value is the threshold, the scaler, the intensity, the exposure or the contrast is not in the data",
     },
     {
       method:
@@ -88,9 +88,30 @@ export const displayTopic: ReferenceTopic = {
       result:
         "Banding by how bright the reference shows its stone leaves ours, a pixel off, at the frame's mean, and the game's dark half is its high stone and its bright half the hazed low stone rather than the moon's side and the shade, so the match read no light and moved no measure: --black and the shares it matched (solveUnderBlackBalance, readUnderBlackShares, compareSampleUnderBlackShares) are deleted",
     },
+    {
+      method:
+        "The glow beside bright edges on login-door-session and login-night-title, each pixel taken back through the curve and the white balance: the towers' dark faces and the clear sky by the moonlit clouds, fitted as a smooth surface and the bloom's four levels summed by the profile's weights, over sets of level heights, thresholds and strengths",
+      outcome: InvestigationOutcome.Adopted,
+      result:
+        "Both night frames glow: the blue climbs from 0.007 to 0.060 of scene colour over the 80 pixels toward a tower's lit strip, while the green, under the threshold in that strip, stays flat at 0.001, so each channel is thresholded alone. Levels at the profile's vector of heights leave 4.27e-3 on that face, against 4.48e-3 halved from a quarter of the frame, 5.59e-3 from half and 6.99e-3 from the whole frame, which the engine drew. On the title, 1080 high against the session's 1440, the same heights lie within a hundredth of the best halving, so the levels are pixels high and not shares of the frame. The threshold fits best at 0.75, the residual climbing past it (4.51e-3 at 1.5, 5.47e-3 at 2.5). The strength is a quarter of the profile's 0.75: 0.188 on the stone and 0.183 on the sky of the session, 0.170 on the title, with a light near the curve's white held at 4, and 0.11 to 0.31 as that hold moves from 6.5 to 2.5. No program read here holds the factor, so 0.18 ships as measured",
+    },
+    {
+      method:
+        "The pixels the display pass read the bloom over, placed on login-door-session: every pixel within 32 of one shown at the curve's white",
+      outcome: InvestigationOutcome.Rejected,
+      result:
+        "155 of the 162 white pixels are the interface's corner buttons, which the page draws without and the scored region leaves out, so the reading judged the bloom round buttons. It reads the scored pixels within 32 of one over the bloom's threshold instead (computeBloomRegion)",
+    },
+    {
+      method:
+        "The bloom removed from a reference (removeBloom) and the scene it leaves set beside ours, whose skies, haze and stone light were solved from the reference with its bloom in it",
+      outcome: InvestigationOutcome.Adopted,
+      result:
+        "Every solve took the glow for the scene's own colour, so the scene drawn under it bloomed twice: over the pixels the light glows on, a scene equal to the reference less its bloom would read the drawn bloom 2.7 ΔE closer, where ours read it no closer. The solves of the light and the sky read each frame through readUnbloomedRgb, which takes the bloom off first. The curve's and the white balance's own solves read it as recorded, since the bloom is taken off through both: under the removal the contrast lies flattest at 0.442 against 0.439 with it, but the residual falls by two fifths, so the shipped contrast's excess, a share of it, reads 0.1044 against 0.0612",
+    },
   ],
   openQuestions: [
     "Whether the night's tint is the game's, read over the light pass's bins once the night's high stone holds",
-    "Which of MHYBloom_Z's other values is the threshold, the scaler and the intensity: the bloom alone moves what lies around the brightest pixels, so they are measured there once the login draws the game's bloom",
+    "What takes the bloom's strength to a quarter of the profile's 0.75 between the prefilter and the frame",
   ],
 };
