@@ -23,8 +23,7 @@ export const calibrateCommand: SubCommandsDef[string] = defineCommand({
       type: "string",
     },
     reference: {
-      description:
-        "A reference's id in ParityReferenceMap, or with --haze references' ids at one hour, separated by commas",
+      description: "References' ids in ParityReferenceMap at one hour, separated by commas, solved as one",
       required: true,
       type: "positional",
     },
@@ -57,17 +56,20 @@ export const calibrateCommand: SubCommandsDef[string] = defineCommand({
     // Under A haze it was not solved under: the haze is set first, and the light published under the scene's own
     if (args.haze && args.write)
       throw new InvalidOperationError(Operation.Update, STONE_LIGHT_KEY, "--haze solves a haze --write cannot set");
+    const referenceIds = parseNames(args.reference, "reference");
     if (args.haze) {
-      const { haze, noneResidual, residual, sceneResidual } = await solveReferenceHaze(
-        parseNames(args.reference, "reference"),
-        args.witness,
-      );
+      const { haze, noneResidual, residual, sceneResidual } = await solveReferenceHaze(referenceIds, args.witness);
       console.log(
         `haze density ${haze.density.toPrecision(4)}, height falloff ${haze.heightFalloff.toFixed(4)}, most opacity ${haze.maxOpacity.toFixed(4)}: residual ${residual.toFixed(4)}, against ${sceneResidual.toFixed(4)} under the scene's own and ${noneResidual.toFixed(4)} under none`,
       );
       return;
     }
-    const timeOfDay = ParityReferenceMap[args.reference]?.props?.timeOfDay;
+    // A reference opened by its fixture's variant names no hour of its own, so the hour is the one the others name
+    const [timeOfDay, ...otherTimesOfDay] = new Set(
+      referenceIds.flatMap((referenceId) => ParityReferenceMap[referenceId]?.props?.timeOfDay ?? []),
+    );
+    if (otherTimesOfDay.length > 0)
+      throw new InvalidOperationError(Operation.Read, STONE_LIGHT_KEY, `${args.reference} are not of one hour`);
     const lights =
       (await readGameDataLock()).objects[STONE_LIGHT_KEY] === undefined
         ? {}
@@ -84,7 +86,7 @@ export const calibrateCommand: SubCommandsDef[string] = defineCommand({
         `${args.darkening ?? heightDarkening} is not a rate of none or more`,
       );
     const { count, deviation, light, residual } = await solveReferenceStoneLight(
-      args.reference,
+      referenceIds,
       args.witness,
       args.self,
       heightDarkening,

@@ -15,6 +15,23 @@ The stone light SHALL be recovered from a reference's colours by a regression so
 - **THEN** the light is solved by regression from the reference's interior colours
 - **AND** no search over candidate lights is run
 
+### Requirement: References of one hour are solved as one light
+
+The solve SHALL take several references of one hour and return the one light that answers all of them, and SHALL refuse references of different hours.
+
+#### Scenario: Two frames of one hour
+
+- **GIVEN** two references of one hour from two cameras
+- **WHEN** the stone light is calibrated over both
+- **THEN** one light is returned
+- **AND** each reference's bins are weighed apart from the other's
+
+#### Scenario: Frames of two hours
+
+- **GIVEN** two references of different hours
+- **WHEN** the stone light is calibrated over both
+- **THEN** the solve fails
+
 ### Requirement: The solve keeps every light physically possible
 
 The solve SHALL hold each light it returns to physically possible values, with the ramp rising from none without falling, the sky lighting no face below none, and the height fall-off and the haze colours none or more.
