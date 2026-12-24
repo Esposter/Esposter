@@ -1,0 +1,547 @@
+{
+  "normalAttacks.length": { "cause": "NoGcsimUnit", "value": 5 },
+  "normalAttacks.0.animationFrames": { "cause": "NoGcsimUnit", "value": 223 },
+  "normalAttacks.0.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "normalAttacks.0.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.0.hits.0.area" }
+  },
+  "normalAttacks.0.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.0.hits.0.hitmarkFrames" }
+  },
+  "normalAttacks.1.animationFrames": { "cause": "NoGcsimUnit", "value": 349 },
+  "normalAttacks.1.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "normalAttacks.1.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.1.hits.0.area" }
+  },
+  "normalAttacks.1.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.1.hits.0.hitmarkFrames" }
+  },
+  "normalAttacks.2.animationFrames": { "cause": "NoGcsimUnit", "value": 323 },
+  "normalAttacks.2.hits.length": { "cause": "NoGcsimUnit", "value": 2 },
+  "normalAttacks.2.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.2.hits.0.area" }
+  },
+  "normalAttacks.2.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.2.hits.0.hitmarkFrames" }
+  },
+  "normalAttacks.2.hits.1.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.2.hits.1.area" }
+  },
+  "normalAttacks.2.hits.1.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.2.hits.1.hitmarkFrames" }
+  },
+  "normalAttacks.3.animationFrames": { "cause": "NoGcsimUnit", "value": 370 },
+  "normalAttacks.3.hits.length": { "cause": "NoGcsimUnit", "value": 3 },
+  "normalAttacks.3.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.2.hits.0.area" }
+  },
+  "normalAttacks.3.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.2.hits.0.hitmarkFrames" }
+  },
+  "normalAttacks.3.hits.1.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.2.hits.1.area" }
+  },
+  "normalAttacks.3.hits.1.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.2.hits.1.hitmarkFrames" }
+  },
+  "normalAttacks.3.hits.2.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.3.hits.0.area" }
+  },
+  "normalAttacks.3.hits.2.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.3.hits.0.hitmarkFrames" }
+  },
+  "normalAttacks.4.animationFrames": { "cause": "NoGcsimUnit", "value": 323 },
+  "normalAttacks.4.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "normalAttacks.4.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.3.hits.0.area" }
+  },
+  "normalAttacks.4.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "normalAttacks.3.hits.0.hitmarkFrames" }
+  },
+  "chargedAttack.animationFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "chargedAttack.animationFrames" }
+  },
+  "chargedAttack.hits.length": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "chargedAttack.hits.length" }
+  },
+  "chargedAttack.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "chargedAttack.hits.0.area" }
+  },
+  "chargedAttack.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000104, "path": "chargedAttack.hits.0.hitmarkFrames" }
+  },
+  "chargedAttack.isAimed": { "cause": "NoGcsimUnit", "value": true },
+  "chargedAttack.hits.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "chargedAttack.hits.0.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 6, "proudSkillGroupId": 14931 } },
+  "chargedAttackStamina": { "cause": "NoGcsimUnit", "value": 0 },
+  "plungeCollision.area": {
+    "cause": "NoActionFile",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 1 }
+  },
+  "plunges.high.hits.length": { "cause": "NoActionFile", "value": 1 },
+  "plunges.high.hits.0.area": {
+    "cause": "NoActionFile",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 3 }
+  },
+  "plunges.high.hits.0.hitmarkFrames": { "cause": "NoActionFile", "value": 41 },
+  "plunges.low.hits.length": { "cause": "NoActionFile", "value": 1 },
+  "plunges.low.hits.0.area": {
+    "cause": "NoActionFile",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 3 }
+  },
+  "plunges.low.hits.0.hitmarkFrames": { "cause": "NoActionFile", "value": 41 },
+  "skill.animationFrames": { "cause": "NoGcsimUnit", "value": 22 },
+  "skill.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "skill.hits.0.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 5 } },
+  "skill.hits.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "skill.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "skill.hits.0.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 20 },
+  "skill.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "skill.hits.0.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 0, "proudSkillGroupId": 14932 } },
+  "skill.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 50 },
+  "skillHolds.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "skillHolds.0.minimumHeldSeconds": { "cause": "NoGcsimUnit", "value": 0.3 },
+  "skillHolds.0.cooldownSeconds": { "cause": "NoGcsimUnit", "value": { "index": 22, "proudSkillGroupId": 14932 } },
+  "skillHolds.0.action.animationFrames": { "cause": "NoGcsimUnit", "value": 17 },
+  "skillHolds.0.action.targeting": { "cause": "NoGcsimUnit", "value": "Skill" },
+  "skillHolds.0.action.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "skillHolds.0.action.hits.0.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 5 }
+  },
+  "skillHolds.0.action.hits.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "skillHolds.0.action.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "skillHolds.0.action.hits.0.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 15 },
+  "skillHolds.0.action.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "skillHolds.0.action.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 1, "proudSkillGroupId": 14932 }
+  },
+  "skillHolds.0.action.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 75 },
+  "burst.animationFrames": { "cause": "NoGcsimUnit", "value": 99 },
+  "burst.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "burst.hits.0.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 8 } },
+  "burst.hits.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "burst.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "burst.hits.0.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 90 },
+  "burst.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "burst.hits.0.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 0, "proudSkillGroupId": 14939 } },
+  "burst.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 100 },
+  "stances.blessingOfHonor.normalAttacks.length": { "cause": "NoGcsimUnit", "value": 5 },
+  "stances.blessingOfHonor.normalAttacks.0.animationFrames": { "cause": "NoGcsimUnit", "value": 270 },
+  "stances.blessingOfHonor.normalAttacks.0.targeting": { "cause": "NoGcsimUnit", "value": "Strike" },
+  "stances.blessingOfHonor.normalAttacks.0.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.0.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.0.hits.0.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.0.hits.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.0.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.0.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.0.hits.0.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.0.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.0.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 5, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.0.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 41.8 },
+  "stances.blessingOfHonor.normalAttacks.0.hits.0.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.normalAttacks.1.animationFrames": { "cause": "NoGcsimUnit", "value": 250 },
+  "stances.blessingOfHonor.normalAttacks.1.targeting": { "cause": "NoGcsimUnit", "value": "Strike" },
+  "stances.blessingOfHonor.normalAttacks.1.hits.length": { "cause": "NoGcsimUnit", "value": 2 },
+  "stances.blessingOfHonor.normalAttacks.1.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.0.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.1.hits.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.1.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.1.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.0.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.1.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.1.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 6, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.1.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 21.9 },
+  "stances.blessingOfHonor.normalAttacks.1.hits.0.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.normalAttacks.1.hits.1.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.1.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.1.hits.1.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.1.hits.1.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.1.hits.1.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.1.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.1.hits.1.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.1.hits.1.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 6, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.1.hits.1.poiseDamage": { "cause": "NoGcsimUnit", "value": 21.9 },
+  "stances.blessingOfHonor.normalAttacks.1.hits.1.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.normalAttacks.2.animationFrames": { "cause": "NoGcsimUnit", "value": 270 },
+  "stances.blessingOfHonor.normalAttacks.2.targeting": { "cause": "NoGcsimUnit", "value": "Strike" },
+  "stances.blessingOfHonor.normalAttacks.2.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.2.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.3.hits.0.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.2.hits.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.2.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.2.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.3.hits.0.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.2.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.2.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 7, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.2.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 53.2 },
+  "stances.blessingOfHonor.normalAttacks.2.hits.0.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.normalAttacks.3.animationFrames": { "cause": "NoGcsimUnit", "value": 290 },
+  "stances.blessingOfHonor.normalAttacks.3.targeting": { "cause": "NoGcsimUnit", "value": "Strike" },
+  "stances.blessingOfHonor.normalAttacks.3.hits.length": { "cause": "NoGcsimUnit", "value": 3 },
+  "stances.blessingOfHonor.normalAttacks.3.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.0.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.3.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.3.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.0.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.3.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 8, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 19.6 },
+  "stances.blessingOfHonor.normalAttacks.3.hits.0.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.1.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.1.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.1.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.3.hits.1.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.3.hits.1.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.1.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.1.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.3.hits.1.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 8, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.1.poiseDamage": { "cause": "NoGcsimUnit", "value": 19.6 },
+  "stances.blessingOfHonor.normalAttacks.3.hits.1.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.2.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.3.hits.0.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.2.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.3.hits.2.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.3.hits.2.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.3.hits.0.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.2.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.3.hits.2.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 8, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.3.hits.2.poiseDamage": { "cause": "NoGcsimUnit", "value": 19.6 },
+  "stances.blessingOfHonor.normalAttacks.3.hits.2.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.normalAttacks.4.animationFrames": { "cause": "NoGcsimUnit", "value": 410 },
+  "stances.blessingOfHonor.normalAttacks.4.targeting": { "cause": "NoGcsimUnit", "value": "Strike" },
+  "stances.blessingOfHonor.normalAttacks.4.hits.length": { "cause": "NoGcsimUnit", "value": 3 },
+  "stances.blessingOfHonor.normalAttacks.4.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.4.hits.0.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.4.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.4.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.4.hits.0.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.4.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 9, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 23.6 },
+  "stances.blessingOfHonor.normalAttacks.4.hits.0.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.1.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.1.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.1.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.4.hits.1.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.4.hits.1.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.2.hits.1.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.1.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.4.hits.1.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 9, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.1.poiseDamage": { "cause": "NoGcsimUnit", "value": 23.6 },
+  "stances.blessingOfHonor.normalAttacks.4.hits.1.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.2.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.4.hits.1.area" }
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.2.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "stances.blessingOfHonor.normalAttacks.4.hits.2.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.blessingOfHonor.normalAttacks.4.hits.2.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000045, "path": "normalAttacks.4.hits.1.hitmarkFrames" }
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.2.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "stances.blessingOfHonor.normalAttacks.4.hits.2.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 9, "proudSkillGroupId": 14932 }
+  },
+  "stances.blessingOfHonor.normalAttacks.4.hits.2.poiseDamage": { "cause": "NoGcsimUnit", "value": 23.6 },
+  "stances.blessingOfHonor.normalAttacks.4.hits.2.internalCooldownTag": {
+    "cause": "NoGcsimUnit",
+    "value": "NormalAttack"
+  },
+  "stances.blessingOfHonor.burst.animationFrames": { "cause": "NoGcsimUnit", "value": 105 },
+  "stances.blessingOfHonor.burst.targeting": { "cause": "NoGcsimUnit", "value": "Skill" },
+  "stances.blessingOfHonor.burst.hits.length": { "cause": "NoGcsimUnit", "value": 0 },
+  "actions.doom.length": { "cause": "NoGcsimUnit", "value": 3 },
+  "actions.doom.0.animationFrames": { "cause": "NoGcsimUnit", "value": 354 },
+  "actions.doom.0.targeting": { "cause": "NoGcsimUnit", "value": "Skill" },
+  "actions.doom.0.hits.length": { "cause": "NoGcsimUnit", "value": 0 },
+  "actions.doom.1.animationFrames": { "cause": "NoGcsimUnit", "value": 108 },
+  "actions.doom.1.targeting": { "cause": "NoGcsimUnit", "value": "Skill" },
+  "actions.doom.1.hits.length": { "cause": "NoGcsimUnit", "value": 0 },
+  "actions.doom.2.animationFrames": { "cause": "NoGcsimUnit", "value": 98 },
+  "actions.doom.2.targeting": { "cause": "NoGcsimUnit", "value": "Skill" },
+  "actions.doom.2.hits.length": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.crownFirst.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 5 } },
+  "hits.crownFirst.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.crownFirst.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "hits.crownFirst.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.crownFirst.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.crownFirst.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 2, "proudSkillGroupId": 14932 } },
+  "hits.crownFirst.poiseDamage": { "cause": "NoGcsimUnit", "value": 15 },
+  "hits.crownFirst.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "ElementalSkill" },
+  "hits.crownSecond.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 5 }
+  },
+  "hits.crownSecond.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.crownSecond.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "hits.crownSecond.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 12 },
+  "hits.crownSecond.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.crownSecond.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 2, "proudSkillGroupId": 14932 } },
+  "hits.crownSecond.poiseDamage": { "cause": "NoGcsimUnit", "value": 15 },
+  "hits.crownSecond.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "ElementalSkill" },
+  "hits.crownStellar.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 5 }
+  },
+  "hits.crownStellar.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.crownStellar.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.crownStellar.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 12 },
+  "hits.crownStellar.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.crownStellar.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 3, "proudSkillGroupId": 14932 } },
+  "hits.crownStellar.poiseDamage": { "cause": "NoGcsimUnit", "value": 15 },
+  "hits.crownAdditional.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 5 }
+  },
+  "hits.crownAdditional.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.crownAdditional.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.crownAdditional.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 24 },
+  "hits.crownAdditional.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.crownAdditional.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 2, "proudSkillGroupId": 14939 } },
+  "hits.crownAdditional.poiseDamage": { "cause": "NoGcsimUnit", "value": 15 },
+  "hits.triumph.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 8 } },
+  "hits.triumph.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.triumph.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.triumph.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 30 },
+  "hits.triumph.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.triumph.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 4, "proudSkillGroupId": 14939 } },
+  "hits.triumph.poiseDamage": { "cause": "NoGcsimUnit", "value": 100 },
+  "hits.evernight.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 8 } },
+  "hits.evernight.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.evernight.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.evernight.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 95 },
+  "hits.evernight.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.evernight.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 6, "proudSkillGroupId": 14939 } },
+  "hits.evernight.poiseDamage": { "cause": "NoGcsimUnit", "value": 150 },
+  "hits.doomSlashes.length": { "cause": "NoGcsimUnit", "value": 5 },
+  "hits.doomSlashes.0.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 }
+  },
+  "hits.doomSlashes.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.doomSlashes.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "hits.doomSlashes.0.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 30 },
+  "hits.doomSlashes.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.doomSlashes.0.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 8, "proudSkillGroupId": 14939 } },
+  "hits.doomSlashes.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 10 },
+  "hits.doomSlashes.0.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "ElementalSkill" },
+  "hits.doomSlashes.1.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 }
+  },
+  "hits.doomSlashes.1.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.doomSlashes.1.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "hits.doomSlashes.1.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 60 },
+  "hits.doomSlashes.1.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.doomSlashes.1.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 8, "proudSkillGroupId": 14939 } },
+  "hits.doomSlashes.1.poiseDamage": { "cause": "NoGcsimUnit", "value": 10 },
+  "hits.doomSlashes.1.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "ElementalSkill" },
+  "hits.doomSlashes.2.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 }
+  },
+  "hits.doomSlashes.2.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.doomSlashes.2.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "hits.doomSlashes.2.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 90 },
+  "hits.doomSlashes.2.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.doomSlashes.2.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 8, "proudSkillGroupId": 14939 } },
+  "hits.doomSlashes.2.poiseDamage": { "cause": "NoGcsimUnit", "value": 10 },
+  "hits.doomSlashes.2.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "ElementalSkill" },
+  "hits.doomSlashes.3.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 }
+  },
+  "hits.doomSlashes.3.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.doomSlashes.3.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "hits.doomSlashes.3.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 120 },
+  "hits.doomSlashes.3.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.doomSlashes.3.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 8, "proudSkillGroupId": 14939 } },
+  "hits.doomSlashes.3.poiseDamage": { "cause": "NoGcsimUnit", "value": 10 },
+  "hits.doomSlashes.3.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "ElementalSkill" },
+  "hits.doomSlashes.4.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 }
+  },
+  "hits.doomSlashes.4.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.doomSlashes.4.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "hits.doomSlashes.4.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 150 },
+  "hits.doomSlashes.4.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.doomSlashes.4.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 8, "proudSkillGroupId": 14939 } },
+  "hits.doomSlashes.4.poiseDamage": { "cause": "NoGcsimUnit", "value": 10 },
+  "hits.doomSlashes.4.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "ElementalSkill" },
+  "hits.doomStages.length": { "cause": "NoGcsimUnit", "value": 3 },
+  "hits.doomStages.0.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 8 }
+  },
+  "hits.doomStages.0.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.doomStages.0.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.doomStages.0.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 200 },
+  "hits.doomStages.0.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.doomStages.0.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 9, "proudSkillGroupId": 14939 } },
+  "hits.doomStages.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 75 },
+  "hits.doomStages.1.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 8 }
+  },
+  "hits.doomStages.1.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.doomStages.1.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.doomStages.1.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 40 },
+  "hits.doomStages.1.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.doomStages.1.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 11, "proudSkillGroupId": 14939 } },
+  "hits.doomStages.1.poiseDamage": { "cause": "NoGcsimUnit", "value": 100 },
+  "hits.doomStages.2.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 8 }
+  },
+  "hits.doomStages.2.element": { "cause": "NoGcsimUnit", "value": "Ice" },
+  "hits.doomStages.2.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.doomStages.2.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 60 },
+  "hits.doomStages.2.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.doomStages.2.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 13, "proudSkillGroupId": 14939 } },
+  "hits.doomStages.2.poiseDamage": { "cause": "NoGcsimUnit", "value": 125 },
+  "parameters.spearStellarConduct.length": { "cause": "NoGcsimUnit", "value": 5 },
+  "parameters.spearStellarSwirl.length": { "cause": "NoGcsimUnit", "value": 5 },
+  "parameters.spearStellarConduct.0": { "cause": "NoGcsimUnit", "value": { "index": 10, "proudSkillGroupId": 14932 } },
+  "parameters.spearStellarSwirl.0": { "cause": "NoGcsimUnit", "value": { "index": 11, "proudSkillGroupId": 14932 } },
+  "parameters.spearStellarConduct.1": { "cause": "NoGcsimUnit", "value": { "index": 12, "proudSkillGroupId": 14932 } },
+  "parameters.spearStellarSwirl.1": { "cause": "NoGcsimUnit", "value": { "index": 13, "proudSkillGroupId": 14932 } },
+  "parameters.spearStellarConduct.2": { "cause": "NoGcsimUnit", "value": { "index": 14, "proudSkillGroupId": 14932 } },
+  "parameters.spearStellarSwirl.2": { "cause": "NoGcsimUnit", "value": { "index": 15, "proudSkillGroupId": 14932 } },
+  "parameters.spearStellarConduct.3": { "cause": "NoGcsimUnit", "value": { "index": 16, "proudSkillGroupId": 14932 } },
+  "parameters.spearStellarSwirl.3": { "cause": "NoGcsimUnit", "value": { "index": 17, "proudSkillGroupId": 14932 } },
+  "parameters.spearStellarConduct.4": { "cause": "NoGcsimUnit", "value": { "index": 18, "proudSkillGroupId": 14932 } },
+  "parameters.spearStellarSwirl.4": { "cause": "NoGcsimUnit", "value": { "index": 19, "proudSkillGroupId": 14932 } },
+  "parameters.doomStellarSwirl.length": { "cause": "NoGcsimUnit", "value": 3 },
+  "parameters.doomStellarSwirl.0": { "cause": "NoGcsimUnit", "value": { "index": 10, "proudSkillGroupId": 14939 } },
+  "parameters.doomStellarSwirl.1": { "cause": "NoGcsimUnit", "value": { "index": 12, "proudSkillGroupId": 14939 } },
+  "parameters.doomStellarSwirl.2": { "cause": "NoGcsimUnit", "value": { "index": 14, "proudSkillGroupId": 14939 } },
+  "parameters.crownStellarSwirl": { "cause": "NoGcsimUnit", "value": { "index": 4, "proudSkillGroupId": 14932 } },
+  "parameters.crownSeconds": { "cause": "NoGcsimUnit", "value": { "index": 20, "proudSkillGroupId": 14932 } },
+  "parameters.blessingOfHonorSeconds": { "cause": "NoGcsimUnit", "value": { "index": 21, "proudSkillGroupId": 14932 } },
+  "parameters.stellarDamageBonus": { "cause": "NoGcsimUnit", "value": { "index": 1, "proudSkillGroupId": 14939 } },
+  "parameters.crownAdditionalSwirl": { "cause": "NoGcsimUnit", "value": { "index": 3, "proudSkillGroupId": 14939 } },
+  "parameters.triumphSwirl": { "cause": "NoGcsimUnit", "value": { "index": 5, "proudSkillGroupId": 14939 } },
+  "parameters.evernightSwirl": { "cause": "NoGcsimUnit", "value": { "index": 7, "proudSkillGroupId": 14939 } },
+  "parameters.newWorldSeconds": { "cause": "NoGcsimUnit", "value": { "index": 15, "proudSkillGroupId": 14939 } },
+  "parameters.evernightSeconds": { "cause": "NoGcsimUnit", "value": { "index": 16, "proudSkillGroupId": 14939 } },
+  "stellarJubilee.stellarReactionTypes.length": { "cause": "NoGcsimUnit", "value": 2 },
+  "stellarJubilee.stellarReactionTypes.0": { "cause": "NoGcsimUnit", "value": "StellarConduct" },
+  "stellarJubilee.stellarReactionTypes.1": { "cause": "NoGcsimUnit", "value": "StellarSwirl" }
+}

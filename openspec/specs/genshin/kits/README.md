@@ -459,6 +459,7 @@ Each page names only what it alone lacks. These are the gaps every page shares, 
 | [Aloy](aloy/design.md)                     | Freeze Bomb and Rushing Ice                                                                                   |
 | [Alyosha](alyosha/design.md)               | Four strikes, the charged attack, Thunderbolt Strike's tap; her burst not built                               |
 | [Amber](amber/design.md)                   | Explosive Puppet's Baron Bunny and Fiery Rain                                                                 |
+| [Anastasya](anastasya/design.md)           | Five strikes, the Aimed Shot, the Palestar Crown, the Blessing of Honor's spear, both bursts                  |
 | [Arlecchino](arlecchino/design.md)         | Invitation to a Beheading and All Is Ash's Spike and Cleave                                                   |
 | [Baizhu](baizhu/design.md)                 | Universal Diagnosis and Holistic Revivification's seamless shield                                             |
 | [Barbara](barbara/design.md)               | Let the Show Begin♪ droplets, Melody Loop and Shining Miracle♪                                                |
