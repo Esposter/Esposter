@@ -14,7 +14,7 @@ import {
   LAYOUT_ASSET_TYPES,
 } from "#src/services/genshinAssets/shared/constants";
 import { DerivedAssetComponentMap } from "#src/services/genshinAssets/shared/DerivedAssetComponentMap";
-import { exportBlockBySource } from "#src/services/genshinAssets/shared/exportBlockBySource";
+import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readAssetBlocks } from "#src/services/genshinAssets/shared/readAssetBlocks";
 import { readComponentRoots } from "#src/services/genshinAssets/shared/readComponentRoots";
@@ -72,13 +72,14 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
       // A block's layout is dumped once, however many roots and derived prefabs name it
       const dumpedBlocks = new Set<string>();
       const dumpLayouts = async (blocks: readonly string[]): Promise<void> => {
-        for (const block of blocks) {
-          if (dumpedBlocks.has(block)) continue;
-          dumpedBlocks.add(block);
-          /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: AnimeStudio reads one block at a
-             time, each read a blocking run that finishes before the next block starts */
-          await exportBlockBySource(block, LAYOUT_ASSET_TYPES, AnimeStudioExportType.Json, stagedDirectory.layout);
-        }
+        const undumpedBlocks = [...new Set(blocks)].filter((block) => !dumpedBlocks.has(block));
+        for (const block of undumpedBlocks) dumpedBlocks.add(block);
+        await exportBlocksBySource(
+          undumpedBlocks,
+          LAYOUT_ASSET_TYPES,
+          AnimeStudioExportType.Json,
+          stagedDirectory.layout,
+        );
       };
       await dumpLayouts(
         [...componentRoots, ...spawns.map(({ prefab }) => prefab), ...getWorldRoots(options.world)].map(

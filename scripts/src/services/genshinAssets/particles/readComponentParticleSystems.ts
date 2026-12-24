@@ -1,6 +1,5 @@
-/* oxlint-disable sequential-loops/no-await-in-loop -- One device: AnimeStudio reads one block at a time, each run
-   blocking the thread; Bounded concurrency: one particle system file is open at a time, since the blocks hold more than
-   the descriptors a process may open at once */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one particle system file is open at a
+   time, since the blocks hold more than the descriptors a process may open at once */
 import type { ParticleSystemEmitter } from "#src/models/genshinAssets/particles/ParticleSystemEmitter";
 import type { ParticleSystemLayout } from "#src/models/genshinAssets/particles/ParticleSystemLayout";
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
@@ -8,7 +7,7 @@ import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/Der
 import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { readEmitterSettings } from "#src/services/genshinAssets/particles/readEmitterSettings";
-import { exportBlockBySource } from "#src/services/genshinAssets/shared/exportBlockBySource";
+import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readComponentLayoutBlocks } from "#src/services/genshinAssets/shared/readComponentLayoutBlocks";
 import { readSerializedGameObject } from "#src/services/genshinAssets/shared/readSerializedGameObject";
@@ -32,8 +31,7 @@ export const readComponentParticleSystems = async (
   const directory = getComponentDirectory(component);
   const { blocks, cabMap, objectNameMap } = await readComponentLayoutBlocks(directory.layout);
   await rm(directory.particles, { force: true, recursive: true });
-  for (const block of blocks)
-    await exportBlockBySource(block, [AssetType.ParticleSystem], AnimeStudioExportType.Raw, directory.particles);
+  await exportBlocksBySource(blocks, [AssetType.ParticleSystem], AnimeStudioExportType.Raw, directory.particles);
   const emitters: ParticleSystemEmitter[] = [];
   for (const block of blocks) {
     const typeDirectory = join(directory.particles, basename(block, ".blk"), AssetType.ParticleSystem);

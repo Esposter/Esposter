@@ -1,5 +1,3 @@
-/* oxlint-disable sequential-loops/no-await-in-loop -- One device: AnimeStudio exports one block at a time, each export
-   a blocking run that finishes before the next block starts */
 import type { DrawableMaterial } from "#src/models/genshinAssets/avatar/DrawableMaterial";
 import type { ResolvedObject } from "#src/models/genshinAssets/shared/ResolvedObject";
 import type { CabEntry } from "#src/models/recreation/animeStudio/CabEntry";
@@ -8,7 +6,7 @@ import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStu
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { readName } from "#src/services/genshinAssets/avatar/readName";
 import { resolveTextures } from "#src/services/genshinAssets/avatar/resolveTextures";
-import { exportBlockBySource } from "#src/services/genshinAssets/shared/exportBlockBySource";
+import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
 import { readMaterialValues } from "#src/services/genshinAssets/shared/readMaterialValues";
 import { toObjectKey } from "#src/services/genshinAssets/shared/toObjectKey";
 import { takeOne } from "@esposter/shared";
@@ -24,10 +22,8 @@ export const readDrawableMaterials = async (
   const jsonDirectory = join(exportDirectory, "json");
   const rawDirectory = join(exportDirectory, "raw");
   const blocks = new Set(materials.map(({ block }) => block));
-  for (const block of blocks)
-    await exportBlockBySource(block, [AssetType.Material], AnimeStudioExportType.Json, jsonDirectory);
-  for (const block of blocks)
-    await exportBlockBySource(block, [AssetType.Material], AnimeStudioExportType.Raw, rawDirectory);
+  await exportBlocksBySource(blocks, [AssetType.Material], AnimeStudioExportType.Json, jsonDirectory);
+  await exportBlocksBySource(blocks, [AssetType.Material], AnimeStudioExportType.Raw, rawDirectory);
   const materialValues = await readMaterialValues(
     materials.map((material) => {
       const folderName = join(basename(material.block, ".blk"), AssetType.Material, material.file);

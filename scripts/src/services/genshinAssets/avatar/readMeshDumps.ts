@@ -4,7 +4,7 @@ import type { ResolvedObject } from "#src/models/genshinAssets/shared/ResolvedOb
 import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { readName } from "#src/services/genshinAssets/avatar/readName";
-import { exportBlockBySource } from "#src/services/genshinAssets/shared/exportBlockBySource";
+import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
 import { toObjectKey } from "#src/services/genshinAssets/shared/toObjectKey";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { readFile } from "node:fs/promises";
@@ -19,10 +19,12 @@ export const readMeshDumps = async (
   names: ReadonlyMap<string, string>,
   directory: string,
 ): Promise<Map<string, DumpedMesh>> => {
-  for (const block of new Set(meshes.map((mesh) => mesh.block)))
-    /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: AnimeStudio exports one block at a
-       time, each export a blocking run that finishes before the next block starts */
-    await exportBlockBySource(block, [AssetType.Mesh], AnimeStudioExportType.Json, directory);
+  await exportBlocksBySource(
+    meshes.map((mesh) => mesh.block),
+    [AssetType.Mesh],
+    AnimeStudioExportType.Json,
+    directory,
+  );
   const entries = await Promise.all(
     meshes.map(async (mesh): Promise<[string, DumpedMesh]> => {
       const key = toObjectKey(mesh.file, mesh.pathId);

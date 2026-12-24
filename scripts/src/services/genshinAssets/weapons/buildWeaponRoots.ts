@@ -9,7 +9,7 @@ import {
   INSTALLED_BLOCKS_DIRECTORY,
   LAYOUT_ASSET_TYPES,
 } from "#src/services/genshinAssets/shared/constants";
-import { exportBlockBySource } from "#src/services/genshinAssets/shared/exportBlockBySource";
+import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readSceneLayout } from "#src/services/genshinAssets/shared/readSceneLayout";
 import { checkIsHeldWeaponMesh } from "#src/services/genshinAssets/weapons/checkIsHeldWeaponMesh";
@@ -43,12 +43,9 @@ export const buildWeaponRoots = async (): Promise<{ notes: string[]; publication
   await mkdir(layout, { recursive: true });
   // The index lists blocks of the game's other builds, so a block the install lacks is skipped and noted, not fatal
   const blocks = [...new Set([...prefabBlockMap.values()].flat())];
-  const absentBlocks: string[] = [];
-  for (const block of blocks)
-    if (existsSync(join(INSTALLED_BLOCKS_DIRECTORY, block)))
-      // oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: AnimeStudio reads one block at a time
-      await exportBlockBySource(block, LAYOUT_ASSET_TYPES, AnimeStudioExportType.Json, layout);
-    else absentBlocks.push(block);
+  const installedBlocks = blocks.filter((block) => existsSync(join(INSTALLED_BLOCKS_DIRECTORY, block)));
+  const absentBlocks = blocks.filter((block) => !installedBlocks.includes(block));
+  await exportBlocksBySource(installedBlocks, LAYOUT_ASSET_TYPES, AnimeStudioExportType.Json, layout);
   const sceneLayout = await readSceneLayout(layout);
   const { roots, unreachedMeshes } = deriveWeaponRoots(sceneLayout, cabMap, heldMeshes);
   return {

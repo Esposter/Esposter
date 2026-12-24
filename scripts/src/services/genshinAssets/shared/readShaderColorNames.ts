@@ -1,6 +1,5 @@
-/* oxlint-disable sequential-loops/no-await-in-loop -- One device: AnimeStudio exports one block at a time, each run
-   blocking the thread; Each step reads the last: a copy of a shader merges its names into the ones the copies before it
-   hold, and a file's shaders are read one at a time, each up to megabytes */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Each step reads the last: a copy of a shader merges its names
+   into the ones the copies before it hold, and a file's shaders are read one at a time, each up to megabytes */
 import type { ShaderColorNames } from "#src/models/genshinAssets/shared/ShaderColorNames";
 
 import { ShaderPropertyType } from "#src/models/genshinAssets/materials/ShaderPropertyType";
@@ -9,7 +8,7 @@ import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { parseShaderProperties } from "#src/services/genshinAssets/materials/parseShaderProperties";
 import { CAB_MAP_PATH, GENSHIN_ANIMESTUDIO_OPTIONS } from "#src/services/genshinAssets/shared/constants";
 import { createBlockOffsetFileFinder } from "#src/services/genshinAssets/shared/createBlockOffsetFileFinder";
-import { exportBlockBySource } from "#src/services/genshinAssets/shared/exportBlockBySource";
+import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
 import { parseCabMap } from "#src/services/recreation/animeStudio/parseCabMap";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
 import { InvalidOperationError, Operation, withFinalizerAsync } from "@esposter/shared";
@@ -39,10 +38,13 @@ export const readShaderColorNames = async (
   const directory = await createTempDirectory("shader-properties-");
   return withFinalizerAsync(
     async () => {
-      for (const shaderBlock of new Set(shaders.map(({ block }) => block)))
-        await exportBlockBySource(shaderBlock, [AssetType.Shader], AnimeStudioExportType.Raw, directory, {
-          isUnparsed: true,
-        });
+      await exportBlocksBySource(
+        shaders.map(({ block }) => block),
+        [AssetType.Shader],
+        AnimeStudioExportType.Raw,
+        directory,
+        { isUnparsed: true },
+      );
       for (const { block, offset, pathId } of shaders) {
         const file = findFile(block, offset);
         if (file === undefined)

@@ -1,6 +1,5 @@
-/* oxlint-disable sequential-loops/no-await-in-loop -- One device: AnimeStudio reads one block at a time, each run
-   blocking the thread; Bounded concurrency: one script file is open at a time, since the blocks hold more than the
-   descriptors a process may open at once */
+/* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one script file is open at a time, since the
+   blocks hold more than the descriptors a process may open at once */
 import type { ComponentBehaviour } from "#src/models/genshinAssets/scene/ComponentBehaviour";
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { ObjectPointer } from "#src/models/genshinAssets/shared/ObjectPointer";
@@ -9,7 +8,7 @@ import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStu
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { scanSerializedFields } from "#src/services/genshinAssets/scene/scanSerializedFields";
 import { GENSHIN_ANIMESTUDIO_OPTIONS } from "#src/services/genshinAssets/shared/constants";
-import { exportBlockBySource } from "#src/services/genshinAssets/shared/exportBlockBySource";
+import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readComponentLayoutBlocks } from "#src/services/genshinAssets/shared/readComponentLayoutBlocks";
 import { readSerializedGameObject } from "#src/services/genshinAssets/shared/readSerializedGameObject";
@@ -37,13 +36,12 @@ export const readComponentBehaviours = async (
   const directory = getComponentDirectory(component);
   const { blocks, cabMap, layoutFiles, objectNameMap } = await readComponentLayoutBlocks(directory.layout);
   await rm(directory.behaviours, { force: true, recursive: true });
-  for (const block of blocks)
-    await exportBlockBySource(
-      block,
-      [AssetType.MonoBehaviour, ...BUILT_IN_ASSET_TYPES],
-      AnimeStudioExportType.Raw,
-      directory.behaviours,
-    );
+  await exportBlocksBySource(
+    blocks,
+    [AssetType.MonoBehaviour, ...BUILT_IN_ASSET_TYPES],
+    AnimeStudioExportType.Raw,
+    directory.behaviours,
+  );
   const targetBlocks = new Set(
     [...layoutFiles].flatMap((file) =>
       [file, ...(cabMap.get(file)?.dependencies ?? [])].flatMap((target) => cabMap.get(target)?.block ?? []),

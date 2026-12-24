@@ -41,3 +41,5 @@ export const ACL_MHY_LIBRARY_FILE_NAME = "libAnimeStudio.ACL.MHY.dylib";
 export const ACL_MHY_DIRECTORY = "AnimeStudio.ACL/AnimeStudio.ACL.MHY";
 // The memory one AnimeStudio run takes for its blocks, in gigabytes, which bounds how many a map runs at once
 export const ANIMESTUDIO_RUN_MEMORY_GIGABYTES = 4;
+// The memory a run exporting one block takes, in gigabytes, which bounds how many such runs share the machine
+export const ANIMESTUDIO_BLOCK_RUN_MEMORY_GIGABYTES = 1;

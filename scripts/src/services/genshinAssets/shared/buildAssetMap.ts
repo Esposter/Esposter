@@ -18,6 +18,7 @@ import {
 import { placeCabMap } from "#src/services/genshinAssets/shared/placeCabMap";
 import { writeAssetIndex } from "#src/services/genshinAssets/shared/writeAssetIndex";
 import { writeStampedFiles } from "#src/services/provenance/writeStampedFiles";
+import { ANIMESTUDIO_RUN_MEMORY_GIGABYTES } from "#src/services/recreation/animeStudio/constants";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -30,7 +31,7 @@ import { join } from "node:path";
 export const buildAssetMap = async (shardCount?: number): Promise<void> => {
   const shards = partitionBlockFiles(
     await linkInstalledBlocks(),
-    shardCount ?? (await computeMemoryBoundedShardCount()),
+    shardCount ?? (await computeMemoryBoundedShardCount(ANIMESTUDIO_RUN_MEMORY_GIGABYTES)),
   );
   const indices = shards.map((_shard, index) => index);
   const settled = await Promise.allSettled(shards.map((files, index) => mapShard(files, index)));
