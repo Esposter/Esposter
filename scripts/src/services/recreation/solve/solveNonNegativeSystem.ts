@@ -4,11 +4,13 @@ import { solveLinearSystem } from "#src/services/recreation/solve/solveLinearSys
 // So rounding alone frees nothing
 const RELATIVE_TOLERANCE = 1e-10;
 // The solution, none of it negative, minimising a quadratic's residual `x·Ax − 2 x·r`, the normal equations of a least
-// Squares, by Lawson and Hanson's active set: every unknown starts held at none, and the one whose freeing lowers the
-// Residual fastest is freed and the free ones solved exactly; a free unknown that would turn negative is walked back to
-// None and held there again. An unknown that only worsens the fit is held at none rather than left negative, or
-// Clamped after a free solve, which leaves the unknowns it cancelled too large. Each step lowers the residual, so a set
-// Of free unknowns never repeats and the walk ends at the one least residual, as every subset tried would find
+// Squares, by Lawson and Hanson's active set: the held unknown whose freeing lowers the residual fastest is freed and
+// The free ones solved exactly; a free unknown that would turn negative is walked back to none and held there again.
+// The walk starts from the unknowns left once every negative of a free solve is held, over and over, since most stay
+// Free and freeing them one at a time solves the whole system once for each. An unknown that only worsens the fit is
+// Held at none rather than left negative, or clamped after a free solve, which leaves the unknowns it cancelled too
+// Large. Each step lowers the residual, so a set of free unknowns never repeats and the walk ends at the one least
+// Residual, as every subset tried would find
 export const solveNonNegativeSystem = (gram: number[][], right: number[]): number[] => {
   const size = right.length;
   const solution = right.map(() => 0);
@@ -29,6 +31,15 @@ export const solveNonNegativeSystem = (gram: number[][], right: number[]): numbe
     for (const [index, unknown] of free.entries()) trial[unknown] = solved[index] ?? 0;
     return trial;
   };
+  isFree.fill(true);
+  for (let trial = solveFree(); isFree.includes(true); trial = solveFree()) {
+    const negatives = trial.flatMap((value, unknown) => (isFree[unknown] && value <= 0 ? [unknown] : []));
+    if (negatives.length === 0) {
+      for (const [unknown, value] of trial.entries()) solution[unknown] = value;
+      break;
+    }
+    for (const unknown of negatives) isFree[unknown] = false;
+  }
   for (let step = 0; step < 3 * size; step++) {
     let freed = -1;
     let steepest = RELATIVE_TOLERANCE * scale;
