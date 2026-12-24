@@ -19,9 +19,9 @@ describe(toCityRegionMap, () => {
     expect.hasAssertions();
 
     const cities: DumpedCity[] = [
-      { areaIdVec: [PAHA_ISLE_AREA_ID, LUNAR_AREA_ID], CCOHMABLMMK: 1, cityId: NOD_KRAI_CITY_ID },
-      { areaIdVec: [VOLKODLAK_TUNDRA_AREA_ID], CCOHMABLMMK: 2, cityId: SNEZHNAYA_CITY_ID },
-      { areaIdVec: [LUNAR_AREA_ID], CCOHMABLMMK: 3, cityId: UNNAMED_CITY_ID },
+      { areaIdVec: [PAHA_ISLE_AREA_ID, LUNAR_AREA_ID], cityId: NOD_KRAI_CITY_ID, EADBOJNODHN: 1 },
+      { areaIdVec: [VOLKODLAK_TUNDRA_AREA_ID], cityId: SNEZHNAYA_CITY_ID, EADBOJNODHN: 2 },
+      { areaIdVec: [LUNAR_AREA_ID], cityId: UNNAMED_CITY_ID, EADBOJNODHN: 3 },
     ];
 
     expect(toCityRegionMap(cities, areaPlaceMap)).toStrictEqual(
@@ -36,7 +36,7 @@ describe(toCityRegionMap, () => {
     expect.hasAssertions();
 
     const cities: DumpedCity[] = [
-      { areaIdVec: [PAHA_ISLE_AREA_ID, VOLKODLAK_TUNDRA_AREA_ID], CCOHMABLMMK: 1, cityId: NOD_KRAI_CITY_ID },
+      { areaIdVec: [PAHA_ISLE_AREA_ID, VOLKODLAK_TUNDRA_AREA_ID], cityId: NOD_KRAI_CITY_ID, EADBOJNODHN: 1 },
     ];
 
     expect(() => toCityRegionMap(cities, areaPlaceMap)).toThrowErrorMatchingInlineSnapshot(

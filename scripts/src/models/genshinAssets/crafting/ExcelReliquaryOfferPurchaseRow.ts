@@ -4,5 +4,5 @@
 export interface ExcelReliquaryOfferPurchaseRow {
   [key: string]: unknown;
   id: number;
-  LGEAPBPMCHD: number;
+  LFAGMAAILHP: number;
 }

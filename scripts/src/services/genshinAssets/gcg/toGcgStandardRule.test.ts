@@ -22,8 +22,8 @@ describe(toGcgStandardRule, () => {
     const ruleRow: ExcelGcgRuleRow = {
       drawCardNum: DRAW_COUNT,
       elementReactionList: [CRYO_PYRO_REACTION_ID, ANEMO_CRYO_REACTION_ID],
-      GGMHGAOOLCH: HAND_CARD_LIMIT,
       id: 2,
+      MAPDCJMNHBB: HAND_CARD_LIMIT,
     };
 
     expect(toGcgStandardRule(ruleRow, reactionRows)).toStrictEqual({
@@ -42,8 +42,8 @@ describe(toGcgStandardRule, () => {
     const ruleRow: ExcelGcgRuleRow = {
       drawCardNum: DRAW_COUNT,
       elementReactionList: [CRYO_PYRO_REACTION_ID, MISSING_REACTION_ID],
-      GGMHGAOOLCH: HAND_CARD_LIMIT,
       id: 2,
+      MAPDCJMNHBB: HAND_CARD_LIMIT,
     };
 
     expect(() => toGcgStandardRule(ruleRow, reactionRows)).toThrowErrorMatchingInlineSnapshot(

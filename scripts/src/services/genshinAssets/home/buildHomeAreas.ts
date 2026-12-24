@@ -9,12 +9,12 @@ import { GameDataset } from "genshin-world/definitions";
 // Scene, sorted by both
 export const buildHomeAreas = (): Record<string, unknown> => ({
   [`${GameDataset.Home}/areas`]: readExcelTable<ExcelHomeWorldAreaComfortRow>(AREA_COMFORT_TABLE_NAME)
-    .map(({ areaID, areaType, BADLOFIAFHC, highLoadLimit, JABJNJJJIGA, sceneID }) => ({
+    .map(({ areaID, areaType, FLPKLMLJDLM, highLoadLimit, MMNPFJCBGLB, sceneID }) => ({
       areaId: areaID,
       isExterior: areaType === "ExteriorArea",
-      loadLimit: JABJNJJJIGA,
+      loadLimit: MMNPFJCBGLB,
       orangeLoad: highLoadLimit,
-      redLoad: BADLOFIAFHC,
+      redLoad: FLPKLMLJDLM,
       sceneId: sceneID,
     }))
     .toSorted(

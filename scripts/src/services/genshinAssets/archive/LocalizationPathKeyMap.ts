@@ -3,8 +3,11 @@ import type { ExcelLocalizationRow } from "#src/models/genshinAssets/archive/Exc
 import { GameLanguage } from "genshin-text";
 
 // The field of a localization row that names each language's readable text, by the table's own key for it
-export const LocalizationPathKeyMap: Record<GameLanguage, Exclude<keyof ExcelLocalizationRow, "id" | "unnamed38">> = {
-  [GameLanguage.ChineseSimplified]: "OKIHBKFCDND",
+export const LocalizationPathKeyMap: Record<
+  GameLanguage,
+  Exclude<keyof ExcelLocalizationRow, "LAJGDDBHHPP" | "unnamed54">
+> = {
+  [GameLanguage.ChineseSimplified]: "PHOLGGFMEGI",
   [GameLanguage.ChineseTraditional]: "tcPath",
   [GameLanguage.English]: "enPath",
   [GameLanguage.French]: "frPath",

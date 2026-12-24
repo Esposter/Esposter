@@ -7,8 +7,8 @@ export const ExcelRoleCombatAvatarConfigRowFieldDumpKeyMap: Readonly<
   Record<keyof ExcelRoleCombatAvatarConfigRow, string>
 > = {
   [ExcelRoleCombatAvatarConfigRowFieldDumpKey.AvatarConfigId]: "avatarConfigId",
-  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.ElementCodes]: "PHGIBFDOKCF",
-  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.OpeningCharacterIds]: "OMCLHELACMN",
-  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.OpeningTrialIds]: "ENHOLEPEJOE",
-  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.SpecialGuestIds]: "DJJFLFAGABA",
+  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.ElementCodes]: "MGCAHOAMIDA",
+  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.OpeningCharacterIds]: "DDIMKBNAKEI",
+  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.OpeningTrialIds]: "PLNNBDOGBDF",
+  [ExcelRoleCombatAvatarConfigRowFieldDumpKey.SpecialGuestIds]: "LKPECIOPDBG",
 };

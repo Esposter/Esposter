@@ -5,10 +5,10 @@ import { ExcelRoleCombatDifficultyRowFieldDumpKey } from "#src/models/genshinAss
 // Each field of a difficulty row under the key the 7.2 dump holds it at, the scrambled keys named by their evidence
 export const ExcelRoleCombatDifficultyRowFieldDumpKeyMap: Readonly<Record<keyof ExcelRoleCombatDifficultyRow, string>> =
   {
-    [ExcelRoleCombatDifficultyRowFieldDumpKey.ActCount]: "MOOOLJHAFPJ",
-    [ExcelRoleCombatDifficultyRowFieldDumpKey.AlternateCastExtra]: "BGINPDMDALC",
-    [ExcelRoleCombatDifficultyRowFieldDumpKey.AlternateCastMinimum]: "NHPLFGCGNEI",
+    [ExcelRoleCombatDifficultyRowFieldDumpKey.ActCount]: "ICFJAJHFFCB",
+    [ExcelRoleCombatDifficultyRowFieldDumpKey.AlternateCastExtra]: "JDBLEFLEIKM",
+    [ExcelRoleCombatDifficultyRowFieldDumpKey.AlternateCastMinimum]: "DOPKNCGKHKL",
     [ExcelRoleCombatDifficultyRowFieldDumpKey.DifficultyId]: "difficultyId",
     [ExcelRoleCombatDifficultyRowFieldDumpKey.DifficultyLevel]: "difficultyLevel",
-    [ExcelRoleCombatDifficultyRowFieldDumpKey.LevelFloor]: "EJMOGNAJKCG",
+    [ExcelRoleCombatDifficultyRowFieldDumpKey.LevelFloor]: "FAMBDJGFCLC",
   };

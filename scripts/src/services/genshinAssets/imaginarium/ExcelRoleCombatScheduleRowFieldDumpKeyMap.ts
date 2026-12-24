@@ -6,8 +6,8 @@ import { ExcelRoleCombatScheduleRowFieldDumpKey } from "#src/models/genshinAsset
 export const ExcelRoleCombatScheduleRowFieldDumpKeyMap: Readonly<Record<keyof ExcelRoleCombatScheduleRow, string>> = {
   [ExcelRoleCombatScheduleRowFieldDumpKey.AvatarConfigId]: "avatarConfigId",
   [ExcelRoleCombatScheduleRowFieldDumpKey.BeginTimeStr]: "beginTimeStr",
-  [ExcelRoleCombatScheduleRowFieldDumpKey.DifficultyIds]: "OAAHLKHCGIO",
-  [ExcelRoleCombatScheduleRowFieldDumpKey.EndTimeStr]: "LDIDGKJFPFA",
-  [ExcelRoleCombatScheduleRowFieldDumpKey.RewardGroupId]: "CMCEJEONCPF",
+  [ExcelRoleCombatScheduleRowFieldDumpKey.DifficultyIds]: "GLKKELLCNEP",
+  [ExcelRoleCombatScheduleRowFieldDumpKey.EndTimeStr]: "GEAPLJALEBA",
+  [ExcelRoleCombatScheduleRowFieldDumpKey.RewardGroupId]: "BKDNEANECLC",
   [ExcelRoleCombatScheduleRowFieldDumpKey.ScheduleId]: "scheduleId",
 };

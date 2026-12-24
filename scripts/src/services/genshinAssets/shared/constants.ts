@@ -368,7 +368,7 @@ export const MAP_LABELS_KEY: string = `${GameDataset.MapLabels}/subareas`;
 // The field a scene point files the level-two area it stands in under, as the dump obfuscates it: Windrise's statue's
 // Holds 201, which the table names Windrise. The point's `areaId` is its level-one area, so it is not this field. The
 // Dump leaves the field out of a point at its default, 0, which names no area
-export const SCENE_POINT_AREA_FIELD = "OAHHFDEDOML";
+export const SCENE_POINT_AREA_FIELD = "KGMHCENIDHG";
 // The open world's scene, whose groups, points, NPC births and transport points the world is placed from
 export const OPEN_WORLD_SCENE_ID = 3;
 // The open world's scene point file in the community's dump, relative to its folder, and the category its points are

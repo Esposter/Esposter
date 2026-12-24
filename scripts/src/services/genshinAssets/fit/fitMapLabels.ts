@@ -31,11 +31,11 @@ export const fitMapLabels = async (): Promise<GameDataBuild> => {
     ({ areaType, sceneID }) => sceneID === OPEN_WORLD_SCENE_ID && areaType === WorldAreaType.Level2,
   );
   const levelTwoRowMap = new Map(levelTwoRows.map((row) => [row.areaID2, row]));
-  const { level1Areas } = parseMachineJson<WorldAreaPolygonFile>(polygonsJson);
-  const labels: MapLabel[] = level1Areas.flatMap(({ level2Areas = [] }) =>
-    level2Areas.flatMap(({ id2, polygonData }) => {
-      const row = levelTwoRowMap.get(id2);
-      const outline = toCatalogueOutline(polygonData, origin);
+  const { OBNFJGKBCIH: levelOneAreas } = parseMachineJson<WorldAreaPolygonFile>(polygonsJson);
+  const labels: MapLabel[] = levelOneAreas.flatMap(({ CEAMKDJLOII: levelTwoAreas = [] }) =>
+    levelTwoAreas.flatMap(({ AIHGNGJCNJO: polygon, ICJMBDPKBJH: id }) => {
+      const row = levelTwoRowMap.get(id);
+      const outline = toCatalogueOutline(polygon, origin);
       return row && outline.length > 0 ? [toMapLabel(row, outline)] : [];
     }),
   );

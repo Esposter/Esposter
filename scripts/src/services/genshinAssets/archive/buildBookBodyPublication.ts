@@ -16,7 +16,7 @@ export const buildBookBodyPublication = (
 ): { note: string; publication: HostedAssetPublication } => {
   const localizationRowMap = new Map(
     readExcelTable<ExcelLocalizationRow>(LOCALIZATION_TABLE_NAME).map((localizationRow) => [
-      localizationRow.id,
+      localizationRow.LAJGDDBHHPP,
       localizationRow,
     ]),
   );

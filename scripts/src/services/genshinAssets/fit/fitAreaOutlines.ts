@@ -41,14 +41,19 @@ export const fitAreaOutlines = async ({ isDryRun }: DryRunOptions): Promise<Game
   const areas = readExcelTable<WorldArea>(WORLD_AREAS_TABLE_NAME).filter(
     ({ sceneID }) => sceneID === OPEN_WORLD_SCENE_ID,
   );
-  const { level1Areas } = parseMachineJson<WorldAreaPolygonFile>(polygonsJson);
+  const { OBNFJGKBCIH: levelOneAreas } = parseMachineJson<WorldAreaPolygonFile>(polygonsJson);
   const catalogue = catalogueSchema.parse(parseMachineJson(catalogueJson));
   const levelOneOutlineMap = new Map(
-    level1Areas.map(({ level1Area: { id1, polygonData } }) => [id1, toCatalogueOutline(polygonData, origin)]),
+    levelOneAreas.map(({ NFBCFECEAOF: { AIHGNGJCNJO: polygon, IKDABPADFFC: id } }) => [
+      id,
+      toCatalogueOutline(polygon, origin),
+    ]),
   );
   const levelTwoOutlineMap = new Map(
-    level1Areas.flatMap(({ level2Areas = [] }) =>
-      level2Areas.map(({ id2, polygonData }) => [id2, toCatalogueOutline(polygonData, origin)] as const),
+    levelOneAreas.flatMap(({ CEAMKDJLOII: levelTwoAreas = [] }) =>
+      levelTwoAreas.map(
+        ({ AIHGNGJCNJO: polygon, ICJMBDPKBJH: id }) => [id, toCatalogueOutline(polygon, origin)] as const,
+      ),
     ),
   );
   const getName = ({ areaNameTextMapHash }: WorldArea): string | undefined => textMap.get(String(areaNameTextMapHash));

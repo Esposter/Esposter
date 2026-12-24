@@ -11,14 +11,14 @@ import { readFileSync } from "node:fs";
 // The open world's NPC births as one record of the scene NPC births dataset, the record the scene group record reads
 // Its NPCs from
 export const buildSceneNpcBorns = (): GameDataBuild => {
-  const { bornPosList, sceneId } = parseMachineJson<DumpedSceneNpcBornFile>(readFileSync(NPC_BORN_PATH, "utf8"));
+  const { JJAHDMHOBEO, sceneId } = parseMachineJson<DumpedSceneNpcBornFile>(readFileSync(NPC_BORN_PATH, "utf8"));
   if (sceneId !== OPEN_WORLD_SCENE_ID)
     throw new InvalidOperationError(
       Operation.Read,
       NPC_BORN_PATH,
       `is scene ${sceneId}, not scene ${OPEN_WORLD_SCENE_ID}`,
     );
-  const births = bornPosList.map((born) => toSceneNpcBorn(born));
+  const births = JJAHDMHOBEO.map((born) => toSceneNpcBorn(born));
   return {
     notes: [`${births.length} NPC births in scene ${OPEN_WORLD_SCENE_ID}`],
     objects: { [SCENE_NPC_BORN_KEY]: births },

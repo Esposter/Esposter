@@ -27,12 +27,12 @@ export const buildHomeRules = (): Record<string, unknown> => {
     .map((row) => toHomeBlueprint(row, unlockItemIdMap.get(row.furnitureItemID) ?? []))
     .toSorted((firstBlueprint, secondBlueprint) => firstBlueprint.id - secondBlueprint.id);
   const trust = readExcelTable<ExcelHomeworldLevelRow>(HOMEWORLD_LEVEL_TABLE_NAME)
-    .map(({ exp, homeCoinStoreLimit, homeFetterExpStoreLimit, level, MOJLHFEFMBB }) => ({
+    .map(({ deployNpcCount, exp, homeCoinStoreLimit, homeFetterExpStoreLimit, level }) => ({
       bountyStoreLimit: homeFetterExpStoreLimit,
       coinStoreLimit: homeCoinStoreLimit,
       exp,
       level,
-      npcCount: MOJLHFEFMBB,
+      npcCount: deployNpcCount,
     }))
     .toSorted((firstLevel, secondLevel) => firstLevel.level - secondLevel.level);
   const comfort = readExcelTable<ExcelComfortLevelRow>(COMFORT_LEVEL_TABLE_NAME)

@@ -3,7 +3,7 @@ export interface ExcelMailRow {
   contentTextMapHash: number;
   expireDays: number;
   id: number;
-  OAOJAGPMNPM?: boolean;
+  isStar?: boolean;
   rewardId?: number;
   senderTextMapHash: number;
   titleTextMapHash: number;

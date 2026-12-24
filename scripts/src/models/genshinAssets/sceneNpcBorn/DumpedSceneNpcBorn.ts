@@ -2,10 +2,10 @@
 // Axes, its turn about the vertical in degrees, which a record without one leaves unset, the group it is born in and
 // The suites of that group it is placed in, which a record names only when it has any
 export interface DumpedSceneNpcBorn {
-  _configId: number;
-  _groupId: number;
-  _id: number;
-  _pos: { x: number; y: number; z: number };
-  _rot?: { y?: number };
+  configId: number;
+  groupId: number;
+  id: number;
+  pos: { x: number; y: number; z: number };
+  rot?: { y?: number };
   suiteIdList?: number[];
 }

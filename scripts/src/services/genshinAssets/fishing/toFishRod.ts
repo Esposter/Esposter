@@ -2,7 +2,7 @@ import type { ExcelFishRodRow } from "#src/models/genshinAssets/fishing/ExcelFis
 import type { FishRod } from "genshin-world";
 
 export const toFishRod = (row: ExcelFishRodRow): FishRod => ({
-  attackAcc: row.FLNEBJBAOJH,
+  attackAcc: row.attackAcc,
   attackMag: row.attackMag,
   baseAttack: row.baseAttack,
   cityId: row.cityId,
