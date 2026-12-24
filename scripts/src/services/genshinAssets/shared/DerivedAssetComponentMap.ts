@@ -108,7 +108,7 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
     musicPlaylistId: 792932714,
     namePattern:
       "^(Enviro_(Sky_Gradient|Clouds_(Middle_|Top_)?Particle_Atlas|Clouds_(Voronoi|Wispis|Normal)|Cloud_(Layer|Particle|Mid_Particle|Top_Particle)_Mat|Atmosphere_Layer_Mat)$|(Sky|Cloud)_LOD0$)",
-    roots: [{ block: "00/11790361.blk", name: "LoginScene", pathId: "-1124867853248233309" }],
+    roots: [{ block: "00/01329466.blk", name: "LoginScene", pathId: "-1124867853248233309" }],
     screen: "LoginScreen",
     // These are what MonoLoginScene's raw bytes point at, each into the anchor it names before it.
     // The anchors are named in Login/Scene/Index.reference.ts.
@@ -116,24 +116,24 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
     // They are laid along ModelCamera's heading.
     spawns: [
       {
-        anchor: { block: "00/11790361.blk", name: "SceneBeginNode", pathId: "-6576348029719316063" },
+        anchor: { block: "00/01329466.blk", name: "SceneBeginNode", pathId: "-6576348029719316063" },
         copies: { count: 3, step: [0, 0, -200] },
         prefab: { block: "00/16000354.blk", name: "LoginScene_Build_All", pathId: "-8673399039441092392" },
       },
       {
-        anchor: { block: "00/11790361.blk", name: "BridgeBeginNode", pathId: "811367706567901226" },
+        anchor: { block: "00/01329466.blk", name: "BridgeBeginNode", pathId: "811367706567901226" },
         copies: { count: 3, step: [0, 0, -16] },
         prefab: { block: "00/16000354.blk", name: "LoginScene_Bridge01_Vo", pathId: "-64394072878925827" },
       },
       {
-        anchor: { block: "00/11790361.blk", name: "DoorNode", pathId: "-6725424664267825220" },
+        anchor: { block: "00/01329466.blk", name: "DoorNode", pathId: "-6725424664267825220" },
         // At the flight's end the door stands on the walkway's top, centred on it, at its far end along +z.
         // That far end is 3.1 metres beyond its wings' near faces.
         // The door's pose and the walkway's, on one frame of login-door-recording, measure that.
         // The door's turn is held to the walkway's and the camera's heading, ModelCamera's.
         // The two solves scatter the foot by a few centimetres either side of the top and axis, so it stands on both.
         position: [262, -340.68, -776.1],
-        prefab: { block: "00/11790361.blk", name: LOGIN_DOOR_MESH, pathId: "3964741434016489810" },
+        prefab: { block: "00/01329466.blk", name: LOGIN_DOOR_MESH, pathId: "3964741434016489810" },
       },
     ],
   },

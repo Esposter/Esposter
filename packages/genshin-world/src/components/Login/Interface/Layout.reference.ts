@@ -7,10 +7,10 @@ export const layoutTopic: ReferenceTopic = {
   investigations: [
     {
       method:
-        "Which block holds the login interface, dumping the RectTransforms and GameObjects of 16000354, 11790361 and 03544574",
+        "Which block holds the login interface, dumping the RectTransforms and GameObjects of 16000354, 01329466 and 03544574",
       outcome: InvestigationOutcome.Found,
       result:
-        "In 11790361 (838 RectTransforms, with BtnHelp, BtnLogin, BtnRepair, BtnSetting and DoorNode); 16000354 holds 51 and 03544574 334, none of the page's: GameObjects are not in the asset index, so a block is found through an indexed asset beside them, the Ani_LoginMainPage_Waiting clips",
+        "In 01329466 (838 RectTransforms, with BtnHelp, BtnLogin, BtnRepair, BtnSetting and DoorNode); 16000354 holds 51 and 03544574 334, none of the page's: GameObjects are not in the asset index, so a block is found through an indexed asset beside them, the Ani_LoginMainPage_Waiting clips",
     },
     {
       method: "Where a RectTransform's anchors are",

@@ -8,7 +8,7 @@ import { defineCommand } from "citty";
 
 export const treeCommand: SubCommandsDef[string] = defineCommand({
   args: {
-    block: { description: "Only the tops dumped from this block, such as 11790361", type: "string" },
+    block: { description: "Only the tops dumped from this block, such as 01329466", type: "string" },
     component: {
       description: `The component whose layout dumps to print: ${COMPONENT_NAMES.join(", ")}`,
       required: true,

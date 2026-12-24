@@ -11,7 +11,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 
 // The login interface's block, which holds the title logos the interface picks between by language
-const LOGIN_INTERFACE_BLOCK = join("00", "11790361.blk");
+const LOGIN_INTERFACE_BLOCK = join("00", "01329466.blk");
 // Every logo is traced at four times its sprite's size with the ink split halfway, since the sprites are clean renders
 const TRACE_SCALE = 4;
 const INK_SHARE = 0.5;

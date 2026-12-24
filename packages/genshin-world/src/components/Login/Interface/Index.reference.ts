@@ -10,7 +10,7 @@ import { GameSourceKind } from "genshin-interface";
 export const reference: ComponentReference = {
   sources: {
     bottom: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.RectTransform,
       name: "LoginMainPage/GrpLogin/Bottom",
       role: "The foot: anchored to the screen's bottom across its width, 128 units high; holds the account, the build string and both button columns",
@@ -22,13 +22,13 @@ export const reference: ComponentReference = {
       role: "The page appearing: its scale, alphas and colours over 1.5 seconds",
     },
     leftButtons: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.RectTransform,
       name: "LoginMainPage/GrpLogin/Bottom/LeftButtons",
       role: "The lower left column, 54 units in from the side and the foot, 52 wide: Playgo, BtnDownload, BtnQuit_PC",
     },
     page: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.RectTransform,
       name: "LoginMainPage",
       role: "The interface's root, stretched over the screen",
@@ -40,13 +40,13 @@ export const reference: ComponentReference = {
       role: "The progress bar appearing: its positions, sizes and alphas",
     },
     rightButtons: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.RectTransform,
       name: "LoginMainPage/GrpLogin/Bottom/RightButtons",
       role: "The lower right column, 54 units in from the side and the foot, 52 wide: setting, repair, notice, logout, login",
     },
     serverBar: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.RectTransform,
       name: "LoginMainPage/GrpLogin/Center/SwitchServer/BtnSwitchServer",
       role: "The server bar: anchored to the foot's middle, 128 units up, 380 by 64",
@@ -64,13 +64,13 @@ export const reference: ComponentReference = {
       role: "The title going on a click: its scale, alphas and size",
     },
     tip: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.RectTransform,
       name: "LoginMainPage/GrpLogin/Center/TxtTip",
       role: "The tip line, anchored to the top across the screen",
     },
     version: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.RectTransform,
       name: "LoginMainPage/GrpLogin/Bottom/CurrentAccount/TxtVersion",
       role: "The build string, at the account row's foot, 40 units high",

@@ -116,7 +116,7 @@ export const ANIMESTUDIO_UNPARSED_SUFFIX = ":Export";
 // The block holding the game's deferred passes, `Hidden/Internal-DeferredShading` and `Hidden/DeferredReflections`:
 // A scene's stone shader only writes the G-buffer, and these light it, so every component's shaders are read beside
 // Them. Found by naming every shader of every block in the asset index from its unparsed raw export
-export const DEFERRED_SHADING_BLOCK = "00/00612967.blk";
+export const DEFERRED_SHADING_BLOCK = "00/04516482.blk";
 // A serialized word, the unit a serialized field's offset counts in
 export const SERIALIZED_WORD_BYTES = 4;
 // A serialized pointer to an object: its file's index into the external references, then its path ID

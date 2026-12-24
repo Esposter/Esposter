@@ -13,7 +13,7 @@ export const spritesCommand: SubCommandsDef[string] = defineCommand({
       type: "positional",
     },
     block: {
-      description: "Only the rows of this block, such as 00/11790361.blk, where a name is held by several",
+      description: "Only the rows of this block, such as 00/01329466.blk, where a name is held by several",
       required: false,
       type: "string",
     },

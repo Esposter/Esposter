@@ -59,7 +59,7 @@ export const reference: ComponentReference = {
       role: "The day sky over the title, at the camera the door recording solves",
     },
     deferredShadingShader: {
-      block: "00/00612967.blk",
+      block: "00/04516482.blk",
       kind: GameSourceKind.Shader,
       name: "Hidden/Internal-DeferredShading",
       role: "The deferred lighting every stone's G-buffer is lit by: the sun through the toon ramp, the sky's spherical harmonics, the reflection cube and a GGX highlight, exported unparsed (Shader:Export)",
@@ -97,7 +97,7 @@ export const reference: ComponentReference = {
       role: "The current build's camera and arrangement: the door a moment before its rest, the towers at the session's phase",
     },
     environment: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.MonoBehaviour,
       name: "EnviroSky",
       role: "The environment by the time of day, beside LoginSceneEnviro and LoginSceneWeather in the same block: gradients, curves and colours for the sky, the clouds, the light and the haze, pointing at the sun, moon, cloud layer and emitters",
@@ -121,7 +121,7 @@ export const reference: ComponentReference = {
       role: "Each walkway block lifted 50 units, 5 metres at the walkway's tenth, over a second on its own animator as it rises into place",
     },
     loginScene: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.Transform,
       name: "LoginScene",
       role: "The login's own root: its walkway's and door's nodes at one scale, its camera, sun, moon and sky",
@@ -140,7 +140,7 @@ export const reference: ComponentReference = {
       role: "The night sky over the title, at the camera the door recording solves",
     },
     postProfile: {
-      block: "00/11790361.blk",
+      block: "00/01329466.blk",
       kind: GameSourceKind.MonoBehaviour,
       name: "SceneCamera(Clone) Profile",
       role: "The login's post-processing: MHYBloom_Z, MotionBlur, WaterRipple, ToonLightBuffer, FrameTransition and ElementView, with no colour grading",
