@@ -192,7 +192,7 @@ catalog:
   vize: ^0.932.0
   # @TODO: https://github.com/vuejs/core/issues/16747 — drop every exact Vue pin and the renovate.json hold once a release carries that fix; vize already emits the newest candidate's createIf (https://github.com/ubugeeei-prod/vize/issues/14953)
   vue: 3.6.0-rc.19
-  vue-router: ^5.7.6
+  vue-router: ^5.7.7
   web-push: ^4.0.0
   wrangler: ^4.177.0
   write-excel-file: ^4.1.23
