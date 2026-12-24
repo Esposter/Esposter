@@ -1,0 +1,281 @@
+{
+  "normalAttacks.length": { "cause": "NoGcsimUnit", "value": 4 },
+  "normalAttacks.0.animationFrames": { "cause": "NoGcsimUnit", "value": 298 },
+  "normalAttacks.0.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "normalAttacks.0.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.0.hits.0.area" }
+  },
+  "normalAttacks.0.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.0.hits.0.hitmarkFrames" }
+  },
+  "normalAttacks.1.animationFrames": { "cause": "NoGcsimUnit", "value": 204 },
+  "normalAttacks.1.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "normalAttacks.1.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.1.hits.0.area" }
+  },
+  "normalAttacks.1.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.1.hits.0.hitmarkFrames" }
+  },
+  "normalAttacks.2.animationFrames": { "cause": "NoGcsimUnit", "value": 320 },
+  "normalAttacks.2.hits.length": { "cause": "NoGcsimUnit", "value": 2 },
+  "normalAttacks.2.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.2.hits.0.area" }
+  },
+  "normalAttacks.2.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.2.hits.0.hitmarkFrames" }
+  },
+  "normalAttacks.2.hits.1.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.2.hits.1.area" }
+  },
+  "normalAttacks.2.hits.1.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.2.hits.1.hitmarkFrames" }
+  },
+  "normalAttacks.3.animationFrames": { "cause": "NoGcsimUnit", "value": 402 },
+  "normalAttacks.3.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "normalAttacks.3.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.3.hits.0.area" }
+  },
+  "normalAttacks.3.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.3.hits.0.hitmarkFrames" }
+  },
+  "plungeCollision.area": {
+    "cause": "NoActionFile",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 2 }
+  },
+  "plunges.high.hits.length": { "cause": "NoActionFile", "value": 1 },
+  "plunges.high.hits.0.area": {
+    "cause": "NoActionFile",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 5 }
+  },
+  "plunges.high.hits.0.hitmarkFrames": { "cause": "NoActionFile", "value": 38 },
+  "plunges.low.hits.length": { "cause": "NoActionFile", "value": 1 },
+  "plunges.low.hits.0.area": {
+    "cause": "NoActionFile",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 3 }
+  },
+  "plunges.low.hits.0.hitmarkFrames": { "cause": "NoActionFile", "value": 36 },
+  "skill.animationFrames": { "cause": "NoGcsimUnit", "value": 42 },
+  "skill.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "skill.hits.0.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 4 } },
+  "skill.hits.0.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "skill.hits.0.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 20 },
+  "skill.hits.0.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 0, "proudSkillGroupId": 14732 } },
+  "burst.animationFrames": { "cause": "NoGcsimUnit", "value": 100 },
+  "burst.hits.length": { "cause": "NoGcsimUnit", "value": 5 },
+  "burst.hits.0.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 } },
+  "burst.hits.0.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "burst.hits.0.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 20 },
+  "burst.hits.0.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 0, "proudSkillGroupId": 14739 } },
+  "burst.hits.1.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 } },
+  "burst.hits.1.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "burst.hits.1.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 36 },
+  "burst.hits.1.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 2, "proudSkillGroupId": 14739 } },
+  "burst.hits.2.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 } },
+  "burst.hits.2.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "burst.hits.2.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 48 },
+  "burst.hits.2.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 2, "proudSkillGroupId": 14739 } },
+  "burst.hits.3.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 } },
+  "burst.hits.3.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "burst.hits.3.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 60 },
+  "burst.hits.3.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 2, "proudSkillGroupId": 14739 } },
+  "burst.hits.4.area": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 } },
+  "burst.hits.4.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "burst.hits.4.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 84 },
+  "burst.hits.4.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 3, "proudSkillGroupId": 14739 } },
+  "stellarJubilee.stellarReactionTypes.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "stellarJubilee.stellarReactionTypes.0": { "cause": "NoGcsimUnit", "value": "StellarConduct" },
+  "chargedAttack.animationFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000079, "path": "chargedAttack.animationFrames" }
+  },
+  "chargedAttack.hits.length": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000079, "path": "chargedAttack.hits.length" }
+  },
+  "chargedAttack.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000079, "path": "chargedAttack.hits.0.area" }
+  },
+  "chargedAttack.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000079, "path": "chargedAttack.hits.0.hitmarkFrames" }
+  },
+  "chargedAttack.hits.1.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000079, "path": "chargedAttack.hits.1.area" }
+  },
+  "chargedAttack.hits.1.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000079, "path": "chargedAttack.hits.1.hitmarkFrames" }
+  },
+  "chargedAttack.staminaPerSecond": { "cause": "NoGcsimUnit", "value": { "index": 6, "proudSkillGroupId": 14731 } },
+  "stances.stormAnchor.normalAttacks.length": { "cause": "NoGcsimUnit", "value": 4 },
+  "stances.stormAnchor.normalAttacks.0.animationFrames": { "cause": "NoGcsimUnit", "value": 298 },
+  "stances.stormAnchor.normalAttacks.0.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.stormAnchor.normalAttacks.0.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.0.hits.0.area" }
+  },
+  "stances.stormAnchor.normalAttacks.0.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.0.hits.0.hitmarkFrames" }
+  },
+  "stances.stormAnchor.normalAttacks.0.hits.0.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "stances.stormAnchor.normalAttacks.0.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.stormAnchor.normalAttacks.0.hits.0.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "NormalAttack" },
+  "stances.stormAnchor.normalAttacks.0.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": true },
+  "stances.stormAnchor.normalAttacks.0.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 6, "proudSkillGroupId": 14732 }
+  },
+  "stances.stormAnchor.normalAttacks.0.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 84.914 },
+  "stances.stormAnchor.normalAttacks.1.animationFrames": { "cause": "NoGcsimUnit", "value": 204 },
+  "stances.stormAnchor.normalAttacks.1.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.stormAnchor.normalAttacks.1.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.1.hits.0.area" }
+  },
+  "stances.stormAnchor.normalAttacks.1.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.1.hits.0.hitmarkFrames" }
+  },
+  "stances.stormAnchor.normalAttacks.1.hits.0.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "stances.stormAnchor.normalAttacks.1.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.stormAnchor.normalAttacks.1.hits.0.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "NormalAttack" },
+  "stances.stormAnchor.normalAttacks.1.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": true },
+  "stances.stormAnchor.normalAttacks.1.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 7, "proudSkillGroupId": 14732 }
+  },
+  "stances.stormAnchor.normalAttacks.1.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 77.678 },
+  "stances.stormAnchor.normalAttacks.2.animationFrames": { "cause": "NoGcsimUnit", "value": 320 },
+  "stances.stormAnchor.normalAttacks.2.hits.length": { "cause": "NoGcsimUnit", "value": 2 },
+  "stances.stormAnchor.normalAttacks.2.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.2.hits.0.area" }
+  },
+  "stances.stormAnchor.normalAttacks.2.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.2.hits.0.hitmarkFrames" }
+  },
+  "stances.stormAnchor.normalAttacks.2.hits.0.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "stances.stormAnchor.normalAttacks.2.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.stormAnchor.normalAttacks.2.hits.0.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "NormalAttack" },
+  "stances.stormAnchor.normalAttacks.2.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": true },
+  "stances.stormAnchor.normalAttacks.2.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 8, "proudSkillGroupId": 14732 }
+  },
+  "stances.stormAnchor.normalAttacks.2.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 50.606 },
+  "stances.stormAnchor.normalAttacks.2.hits.1.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.2.hits.1.area" }
+  },
+  "stances.stormAnchor.normalAttacks.2.hits.1.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.2.hits.1.hitmarkFrames" }
+  },
+  "stances.stormAnchor.normalAttacks.2.hits.1.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "stances.stormAnchor.normalAttacks.2.hits.1.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.stormAnchor.normalAttacks.2.hits.1.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "NormalAttack" },
+  "stances.stormAnchor.normalAttacks.2.hits.1.isBlunt": { "cause": "NoGcsimUnit", "value": true },
+  "stances.stormAnchor.normalAttacks.2.hits.1.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 8, "proudSkillGroupId": 14732 }
+  },
+  "stances.stormAnchor.normalAttacks.2.hits.1.poiseDamage": { "cause": "NoGcsimUnit", "value": 50.606 },
+  "stances.stormAnchor.normalAttacks.3.animationFrames": { "cause": "NoGcsimUnit", "value": 402 },
+  "stances.stormAnchor.normalAttacks.3.hits.length": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.stormAnchor.normalAttacks.3.hits.0.area": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.3.hits.0.area" }
+  },
+  "stances.stormAnchor.normalAttacks.3.hits.0.hitmarkFrames": {
+    "cause": "BorrowedFromDonor",
+    "donor": { "characterId": 10000051, "path": "normalAttacks.3.hits.0.hitmarkFrames" }
+  },
+  "stances.stormAnchor.normalAttacks.3.hits.0.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "stances.stormAnchor.normalAttacks.3.hits.0.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "stances.stormAnchor.normalAttacks.3.hits.0.internalCooldownTag": { "cause": "NoGcsimUnit", "value": "NormalAttack" },
+  "stances.stormAnchor.normalAttacks.3.hits.0.isBlunt": { "cause": "NoGcsimUnit", "value": true },
+  "stances.stormAnchor.normalAttacks.3.hits.0.multiplier": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 9, "proudSkillGroupId": 14732 }
+  },
+  "stances.stormAnchor.normalAttacks.3.hits.0.poiseDamage": { "cause": "NoGcsimUnit", "value": 124.132 },
+  "actions.willToPurge.animationFrames": { "cause": "NoGcsimUnit", "value": 73 },
+  "actions.willToPurge.hits.length": { "cause": "NoGcsimUnit", "value": 0 },
+  "actions.willToPurge.targeting": { "cause": "NoGcsimUnit", "value": "Skill" },
+  "areas.stormAnchor": { "cause": "NoGcsimUnit", "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 } },
+  "hits.willToProtect.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 }
+  },
+  "hits.willToProtect.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "hits.willToProtect.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.willToProtect.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 20 },
+  "hits.willToProtect.isBlunt": { "cause": "NoGcsimUnit", "value": true },
+  "hits.willToProtect.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 1, "proudSkillGroupId": 14732 } },
+  "hits.willToProtect.poiseDamage": { "cause": "NoGcsimUnit", "value": 100 },
+  "hits.willToPurge.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 }
+  },
+  "hits.willToPurge.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "hits.willToPurge.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.willToPurge.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 40 },
+  "hits.willToPurge.isBlunt": { "cause": "NoGcsimUnit", "value": true },
+  "hits.willToPurge.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 2, "proudSkillGroupId": 14732 } },
+  "hits.willToPurge.poiseDamage": { "cause": "NoGcsimUnit", "value": 100 },
+  "hits.coordinatedAttack.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 4 }
+  },
+  "hits.coordinatedAttack.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "hits.coordinatedAttack.gauge": { "cause": "NoGcsimUnit", "value": 1 },
+  "hits.coordinatedAttack.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.coordinatedAttack.isBlunt": { "cause": "NoGcsimUnit", "value": false },
+  "hits.coordinatedAttack.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 3, "proudSkillGroupId": 14732 } },
+  "hits.coordinatedAttack.poiseDamage": { "cause": "NoGcsimUnit", "value": 30 },
+  "hits.burstFirstStellar.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 }
+  },
+  "hits.burstFirstStellar.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "hits.burstFirstStellar.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.burstFirstStellar.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 20 },
+  "hits.burstFirstStellar.isBlunt": { "cause": "NoGcsimUnit", "value": true },
+  "hits.burstFirstStellar.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 1, "proudSkillGroupId": 14739 } },
+  "hits.burstFirstStellar.poiseDamage": { "cause": "NoGcsimUnit", "value": 20 },
+  "hits.burstFinalStellar.area": {
+    "cause": "NoGcsimUnit",
+    "value": { "angle": 6.283185307179586, "height": 2, "radius": 6 }
+  },
+  "hits.burstFinalStellar.element": { "cause": "NoGcsimUnit", "value": "Electric" },
+  "hits.burstFinalStellar.gauge": { "cause": "NoGcsimUnit", "value": 0 },
+  "hits.burstFinalStellar.hitmarkFrames": { "cause": "NoGcsimUnit", "value": 84 },
+  "hits.burstFinalStellar.isBlunt": { "cause": "NoGcsimUnit", "value": true },
+  "hits.burstFinalStellar.multiplier": { "cause": "NoGcsimUnit", "value": { "index": 4, "proudSkillGroupId": 14739 } },
+  "hits.burstFinalStellar.poiseDamage": { "cause": "NoGcsimUnit", "value": 20 },
+  "parameters.shieldAttackShare": { "cause": "NoGcsimUnit", "value": { "index": 4, "proudSkillGroupId": 14732 } },
+  "parameters.shieldFlatHealth": { "cause": "NoGcsimUnit", "value": { "index": 5, "proudSkillGroupId": 14732 } },
+  "parameters.stormAnchorSeconds": { "cause": "NoGcsimUnit", "value": { "index": 10, "proudSkillGroupId": 14732 } },
+  "parameters.willToProtectCooldownSeconds": {
+    "cause": "NoGcsimUnit",
+    "value": { "index": 11, "proudSkillGroupId": 14732 }
+  },
+  "parameters.attackBonusShare": { "cause": "NoGcsimUnit", "value": { "index": 5, "proudSkillGroupId": 14739 } },
+  "parameters.attackBonusMaximum": { "cause": "NoGcsimUnit", "value": { "index": 6, "proudSkillGroupId": 14739 } },
+  "parameters.willToPurgeBonus": { "cause": "NoGcsimUnit", "value": { "index": 7, "proudSkillGroupId": 14739 } },
+  "parameters.burstBuffSeconds": { "cause": "NoGcsimUnit", "value": { "index": 8, "proudSkillGroupId": 14739 } }
+}

@@ -97,16 +97,16 @@
       "sha256": "987b837a873cf9de231e51ce9489d0e2c4faa270f3e210d586f46ffc5fe80d3a"
     },
     "kitSources": {
-      "bytes": 9439,
+      "bytes": 9517,
       "extension": ".json",
       "scope": "kitSources",
-      "sha256": "ed18e3a79549a9921ea4b83c4d7194c4d1962d019478327f539140753b3e11de"
+      "sha256": "cc0fc98c0c003b9dabe8f866cc4c4a8ab468f2833395ecfa04f9facad28cb8ba"
     },
     "kits": {
-      "bytes": 9439,
+      "bytes": 9517,
       "extension": ".json",
       "scope": "kits",
-      "sha256": "3a1b188245e0e16353bad0ed4e87bd8a42ec20e84b15f400df242c45422c29c0"
+      "sha256": "e86a1c5cb3efbcd80dbce9fcf1f551fc255eb966e22cbfcc66fcbfc52d84d2a3"
     },
     "mail/mail": {
       "bytes": 18737,

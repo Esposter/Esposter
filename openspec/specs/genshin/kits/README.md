@@ -476,6 +476,7 @@ Each page names only what it alone lacks. These are the gaps every page shares, 
 | [Columbina](columbina/design.md)           | Three strikes, the charged attack, and the skill's press and DoT field                                        |
 | [Cyno](cyno/design.md)                     | Chasmic Soulfarer and Pactsworn Pathclearer's Mortuary Rite                                                   |
 | [Dahlia](dahlia/design.md)                 | Four strikes, charged attack, Immersive Ordinance, Radiant Psalter                                            |
+| [Danica](danica/design.md)                 | Four strikes, the held spin, the Storm Anchor with its two Attendant Forms, Rite to Cleanse the World         |
 | [Dehya](dehya/design.md)                   | Molten Inferno and Incineration Drive                                                                         |
 | [Diluc](diluc/design.md)                   | Searing Onslaught and Dawn                                                                                    |
 | [Diona](diona/design.md)                   | Icy Paws and Signature Mix's field                                                                            |

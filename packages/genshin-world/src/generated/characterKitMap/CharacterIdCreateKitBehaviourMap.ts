@@ -128,6 +128,7 @@ export const CharacterIdCreateKitBehaviourMap: Readonly<
   10_000_133: async () => (await import("#src/services/kit/characters/sandroneKit")).createSandroneKitBehaviour,
   10_000_140: async () => (await import("#src/services/kit/characters/vodyanitsaKit")).createVodyanitsaKitBehaviour,
   10_000_143: async () => (await import("#src/services/kit/characters/vesnaKit")).createVesnaKitBehaviour,
+  10_000_147: async () => (await import("#src/services/kit/characters/danicaKit")).createDanicaKitBehaviour,
   10_000_148: async () => (await import("#src/services/kit/characters/alyoshaKit")).createAlyoshaKitBehaviour,
   10_000_150: async () => (await import("#src/services/kit/characters/odetteKit")).createOdetteKitBehaviour,
 };
