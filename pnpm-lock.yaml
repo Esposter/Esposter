@@ -302,8 +302,8 @@ catalogs:
       specifier: ^6.25.0
       version: 6.25.0
     '@pulumi/github':
-      specifier: ^6.15.1
-      version: 6.15.1
+      specifier: ^6.15.2
+      version: 6.15.2
     '@pulumi/pulumi':
       specifier: ^3.283.0
       version: 3.283.0
@@ -768,7 +768,7 @@ importers:
         version: 6.25.0(supports-color@10.2.2)(typescript@6.0.3)
       '@pulumi/github':
         specifier: 'catalog:'
-        version: 6.15.1(supports-color@10.2.2)(typescript@6.0.3)
+        version: 6.15.2(supports-color@10.2.2)(typescript@6.0.3)
       '@pulumi/pulumi':
         specifier: 'catalog:'
         version: 3.283.0(supports-color@10.2.2)(typescript@6.0.3)
@@ -5164,8 +5164,8 @@ packages:
   '@pulumi/cloudflare@6.25.0':
     resolution: {integrity: sha512-5hhE7GqskZD0gXAPpFehRDiJlFE6DBhjrb2b2YdpUEPtt2hsOgITtWG5qg4CpX6UNcqkyjyZCumbgQ0REngtZw==}
 
-  '@pulumi/github@6.15.1':
-    resolution: {integrity: sha512-lXoLADTzeUvhOwxqnpt1Cz2loBm7B1ufsztBBvW4QiBkam6zbNOyq6WbOQVFMVEpoKpPhQxENTLTiJt1NKxLOQ==}
+  '@pulumi/github@6.15.2':
+    resolution: {integrity: sha512-sCshNKm+3Qvd6Ua6S3+YR+hg+xwmMVsuAoJPuXYsw+MFBHhNS7RXAIKQZVszIoV1ykepV1kjhEVf/ahCYKHaPQ==}
 
   '@pulumi/pulumi@3.283.0':
     resolution: {integrity: sha512-AZZvc4MjSS2YoMpROdXl8nt5qYaFzZ39IMLMXMD5srLivckuS2LgQUIysgfqDs1t1scgtDRHGaAjLfvt3ZslXw==}
@@ -14551,7 +14551,7 @@ snapshots:
       - ts-node
       - typescript
 
-  '@pulumi/github@6.15.1(supports-color@10.2.2)(typescript@6.0.3)':
+  '@pulumi/github@6.15.2(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@pulumi/pulumi': 3.283.0(supports-color@10.2.2)(typescript@6.0.3)
     transitivePeerDependencies:

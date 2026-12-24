@@ -69,7 +69,7 @@ catalog:
   "@oxlint/plugins": ^1.99.0
   "@pinia/nuxt": ^1.0.4
   "@pulumi/cloudflare": ^6.25.0
-  "@pulumi/github": ^6.15.1
+  "@pulumi/github": ^6.15.2
   "@pulumi/pulumi": ^3.283.0
   "@standard-schema/spec": ^1.1.0
   "@tiptap/core": ^3.35.3
