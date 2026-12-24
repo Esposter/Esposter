@@ -76,6 +76,7 @@ export const compareScreen = async (
     height,
     // A plate cut from a frame beside the reference is a world the game has not blurred, which the screen blurs itself
     isBackdropBlurred: reference.plateSource === undefined,
+    name: referenceId,
     pageRoot,
     pointer: reference.pointer,
     props: reference.props,

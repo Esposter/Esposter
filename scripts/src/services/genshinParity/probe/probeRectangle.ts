@@ -3,7 +3,6 @@ import type { ImageRegion } from "#src/models/recreation/image/ImageRegion";
 
 import { ProbeSide } from "#src/models/genshinParity/probe/ProbeSide";
 import { readRectangleSide } from "#src/services/genshinParity/probe/readRectangleSide";
-import { getReference } from "#src/services/genshinParity/shared/getReference";
 import { getReferencePath } from "#src/services/genshinParity/shared/getReferencePath";
 import { getShotPath } from "#src/services/genshinParity/shared/getShotPath";
 import { InvalidOperationError, Operation } from "@esposter/shared";
@@ -17,7 +16,6 @@ export const probeRectangle = async (
   rectangle: ImageRegion,
   side: ProbeSide,
 ): Promise<RectangleProbe> => {
-  const reference = getReference(referenceId);
   const referencePath = await getReferencePath(referenceId);
   const { height, width } = await sharp(referencePath).metadata();
   const isInside =
@@ -37,13 +35,9 @@ export const probeRectangle = async (
   const probe: RectangleProbe = { rectangle };
   if (side !== ProbeSide.Ours) probe.reference = await readRectangleSide(sharp(referencePath), rectangle);
   if (side !== ProbeSide.Reference) {
-    const shotPath = getShotPath(reference.screen);
+    const shotPath = getShotPath(referenceId);
     if (!existsSync(shotPath))
-      throw new InvalidOperationError(
-        Operation.Read,
-        referenceId,
-        `no shot of ${reference.screen} at ${shotPath}, so compare it first`,
-      );
+      throw new InvalidOperationError(Operation.Read, referenceId, `no shot of it at ${shotPath}, so compare it first`);
     probe.ours = await readRectangleSide(sharp(shotPath).resize(width, height, { fit: "fill" }), rectangle);
   }
   return probe;

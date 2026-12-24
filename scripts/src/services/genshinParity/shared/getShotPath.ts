@@ -1,5 +1,5 @@
 import { SHOTS_DIRECTORY } from "#src/services/genshinParity/shared/constants";
 import { join } from "node:path";
 
-// Where the last shot of a screen is written: our side of a comparison, which a probe reads back
-export const getShotPath = (screen: string): string => join(SHOTS_DIRECTORY, `${screen}.png`);
+// Where a still is written, by its name: a comparison's our side by its reference's id, which a probe reads back
+export const getShotPath = (name: string): string => join(SHOTS_DIRECTORY, `${name}.png`);

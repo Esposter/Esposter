@@ -13,6 +13,7 @@ import { join } from "node:path";
 // Fixture's motion props) is held at each one in turn, so it is shot frame by frame at exact moments rather than raced
 export const shootScreen = async ({
   motion = ParityMotion.Props,
+  name,
   pointer,
   screen,
   timesMs = [],
@@ -34,7 +35,7 @@ export const shootScreen = async ({
       const shotPaths: string[] = [];
       if (pointer) await page.mouse.move(...pointer);
       if (timesMs.length === 0) {
-        const path = getShotPath(screen);
+        const path = getShotPath(name ?? screen);
         await page.screenshot({ animations: "disabled", path });
         shotPaths.push(path);
       }
