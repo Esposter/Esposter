@@ -125,11 +125,12 @@ The weapon screen SHALL draw the picked weapon's fitted blade behind its grid, o
 
 The weapon fits SHALL take each held weapon's mesh, its row and its standby clip from the game's own exports, so that no mesh or grip is guessed from a weapon's name.
 
-#### Scenario: The weapons' roots reach every held mesh the index names
+#### Scenario: The weapons' roots reach every held mesh the game draws
 
 - **GIVEN** the asset index names the held meshes of the weapons
 - **WHEN** the weapons' roots are exported
-- **THEN** every held mesh the index names is reached by the export
+- **THEN** every held mesh a prefab draws is reached by the export, from the smallest prefab that draws it
+- **AND** a held mesh nothing draws is reported
 
 #### Scenario: A row whose folder names no mesh is recorded with none, not a guessed one
 

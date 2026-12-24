@@ -11,8 +11,8 @@ describe(deriveWeaponRoots, () => {
   const BLOCK = "00/00000001.blk";
   const ROOT_NAME = "name";
   const ROOT_GAME_OBJECT_ID = "10";
-  const DRAWN_MESH = { block: BLOCK, pathId: "30" };
-  const UNDRAWN_MESH = { block: BLOCK, pathId: "31" };
+  const DRAWN_MESH = { block: BLOCK, name: "drawn", pathId: "30" };
+  const UNDRAWN_MESH = { block: BLOCK, name: "undrawn", pathId: "31" };
   const cabMap = new Map<string, CabEntry>([[FILE, { block: BLOCK, dependencies: [], offset: 0 }]]);
   const createObject = (overrides: Partial<SceneObject>): SceneObject => ({
     block: "00000001",
@@ -77,6 +77,33 @@ describe(deriveWeaponRoots, () => {
 
     expect(roots).toStrictEqual([{ block: BLOCK, name: ROOT_NAME, pathId: ROOT_GAME_OBJECT_ID }]);
     expect(unreachedMeshes).toStrictEqual([]);
+  });
+
+  test("the weapons' roots reach every held mesh the game draws", () => {
+    expect.hasAssertions();
+
+    // A second copy of the drawn mesh that a scene alone draws, under a root of its own
+    const copyMesh = { ...DRAWN_MESH, pathId: "32" };
+    const copyLayout = {
+      gameObjectDrawingMap: new Map([
+        ...layout.gameObjectDrawingMap,
+        [
+          toObjectKey(FILE, "50"),
+          { materials: [], mesh: ROOT_NAME, pointers: [{ fileIndex: 0, pathId: copyMesh.pathId }] },
+        ],
+      ]),
+      objects: [
+        createObject({ childIds: ["51", "61"], gameObjectId: "40", name: "Scene", transformId: "41" }),
+        createObject({ gameObjectId: "50", parentId: "41", transformId: "51" }),
+        createObject({ gameObjectId: "60", parentId: "41", transformId: "61" }),
+        ...layout.objects,
+      ],
+    };
+
+    const { roots, unreachedMeshes } = deriveWeaponRoots(copyLayout, cabMap, [copyMesh, DRAWN_MESH, UNDRAWN_MESH]);
+
+    expect(roots).toStrictEqual([{ block: BLOCK, name: ROOT_NAME, pathId: ROOT_GAME_OBJECT_ID }]);
+    expect(unreachedMeshes).toStrictEqual([UNDRAWN_MESH]);
   });
 
   test("a held mesh under a root whose file the CAB map lacks is reported, not counted as reached", () => {
