@@ -38,6 +38,22 @@ describe(toSceneObjects, () => {
     expect(objects[0]?.transformId).toBe("group-transform");
   });
 
+  test("never gives two copies of one model as each other's parent", () => {
+    expect.hasAssertions();
+
+    // Two props each hold a lost node over a model of one name, so each model names a father no transform is known by
+    const objects = toSceneObjects(
+      [
+        createTransform("model", "first-node", ["first-child"]),
+        createTransform("model", "second-node", ["second-child"]),
+      ],
+      { block: "", file: "", gameObjectTransformIdMap: new Map() },
+    );
+    const transformIds = new Set(objects.map(({ transformId }) => transformId));
+
+    expect(objects.filter(({ parentId }) => transformIds.has(parentId))).toStrictEqual([]);
+  });
+
   test("keeps a stand-in for a lost leaf, which still sits under its father", () => {
     expect.hasAssertions();
 

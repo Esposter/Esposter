@@ -52,14 +52,20 @@ export const toSceneObjects = (
   // A level-of-detail group whose own game object and every level's were lost is named by no child. Its levels still
   // Name their father, and a group is named after them (`<part>_LodGroup (n)` over `<part>_Lod0`…), so each such set
   // Of levels is given to a group of its part holding as many: two groups of one part hold the same levels, so which
-  // Takes which places the same parts
+  // Takes which places the same parts. Only a child named as a level counts, since two props' copies of one model, each
+  // A name over the same name, would otherwise be given as each other's parent
   const unresolvedGroups = transforms.flatMap(({ m_Children, m_GameObject }, index) =>
     transformIds[index] || m_Children.length === 0
       ? []
       : [{ childCount: m_Children.length, index, part: m_GameObject.Name.replace(LOD_GROUP_SUFFIX_REGEX, "") }],
   );
   const orphanLevelsMap = Map.groupBy(
-    transforms.filter(({ m_Father }) => m_Father.m_PathID !== ROOT_PARENT_ID && !knownIds.has(m_Father.m_PathID)),
+    transforms.filter(
+      ({ m_Father, m_GameObject }) =>
+        LOD_LEVEL_SUFFIX_REGEX.test(m_GameObject.Name) &&
+        m_Father.m_PathID !== ROOT_PARENT_ID &&
+        !knownIds.has(m_Father.m_PathID),
+    ),
     ({ m_Father }) => m_Father.m_PathID,
   );
   const takenGroups = new Set<number>();
