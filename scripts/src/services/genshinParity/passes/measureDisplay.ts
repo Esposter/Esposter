@@ -7,7 +7,7 @@ import { computeLightPlaneResidual } from "#src/services/genshinParity/display/c
 import { readDisplaySamples } from "#src/services/genshinParity/display/readDisplaySamples";
 import { solveToneContrast } from "#src/services/genshinParity/display/solveToneContrast";
 import { computeBloomReading } from "#src/services/genshinParity/passes/computeBloomReading";
-import { BLOOM_READING_GATE, DISPLAY_CONTRAST_GATE, DISPLAY_WIDTH } from "#src/services/genshinParity/passes/constants";
+import { BLOOM_READING_GATE, DISPLAY_CONTRAST_GATE } from "#src/services/genshinParity/passes/constants";
 import { getBloomReferenceIds } from "#src/services/genshinParity/passes/getBloomReferenceIds";
 import { getCurrentBuildReferenceIds } from "#src/services/genshinParity/passes/getCurrentBuildReferenceIds";
 import { mergeParityPassMeasures } from "#src/services/genshinParity/passes/mergeParityPassMeasures";
@@ -24,9 +24,9 @@ const MIN_SAMPLE_COUNT = 3;
 // (`readDisplaySamples`), and the tone curve's contrast its light lies flattest under (`solveToneContrast`). Its
 // Reading is how much more the shipped contrast leaves than that one, gated where the profile's other values stand well
 // Apart, and a reference with too few pixels to read fails it. The curve's exposure only scales the light the light
-// Pass solves, so no reference measures it. The bloom's reading (`computeBloomReading`) follows, over the brightest
-// Pixels of each reference whose screen draws the bloom (`getBloomReferenceIds`), our frame drawn with the game's bloom
-// Less ours drawn without it, held only strictly below zero, where the drawn bloom closes
+// Pass solves, so no reference measures it. The bloom's reading (`computeBloomReading`) follows, over the
+// Pixels the light of each reference whose screen draws the bloom glows on (`getBloomReferenceIds`), our frame drawn
+// With the game's bloom less ours drawn without it, held only strictly below zero, where the drawn bloom closes
 export const measureDisplay = async (
   component: DerivedAssetComponent,
   pageRoot?: string,
@@ -62,11 +62,11 @@ export const measureDisplay = async (
     });
   }
   for (const referenceId of getBloomReferenceIds(referenceIds)) {
-    const { bloomed, height, reference, unbloomed } = await readBloomFrames(referenceId, component, pageRoot);
-    const reading = computeBloomReading(reference, bloomed, unbloomed, DISPLAY_WIDTH, height);
+    const { bloomed, reference, region, unbloomed } = await readBloomFrames(referenceId, component, pageRoot);
+    const reading = computeBloomReading(reference, bloomed, unbloomed, region);
     measures.push({
       notes: [
-        `${referenceId}: the drawn bloom less none reads ${reading.toFixed(3)} ΔE over the reference's brightest pixels, negative where it closes`,
+        `${referenceId}: the drawn bloom less none reads ${reading.toFixed(3)} ΔE over the pixels the reference's light glows on, negative where it closes`,
       ],
       readings: [
         { gate: BLOOM_READING_GATE, name: `${referenceId} bloom's reading`, strict: true, unit: "ΔE", value: reading },

@@ -22,13 +22,20 @@ export const TONE_CURVE_LIFT = 1e-4;
 export const TONE_CURVE_FLOOR: number = -Math.log2(1 + TONE_CURVE_LIFT) / GENSHIN_TONE_EXPOSURE;
 // The game's bloom, as the post profile's MHYBloom_Z holds it (the login's Display.reference.ts), each value read by
 // Its field in the order the prefilter takes them: the threshold it takes off each channel of the scene colour, the
-// Scaler what is left is multiplied by, the intensity the bloom is scaled by before it is added to the scene, and the
-// Weights its four levels are summed by. The bloom's own reading (`genshin:parity passes`' display) is the check on
-// Them
+// Scaler what is left is multiplied by, and the weights its four levels are summed by. The profile's vector after the
+// Weights is the levels' heights in pixels, the same on a frame of any size, so the glow covers the same share of it.
+// The intensity the bloom is scaled by before it is added is the glow's own beside the night recordings' bright edges,
+// About a quarter of the 0.75 the profile holds. The bloom's own reading (`genshin:parity passes`' display) is the
+// Check on them
 export const GENSHIN_BLOOM_THRESHOLD = 0.75;
 export const GENSHIN_BLOOM_SCALER = 2.5;
-export const GENSHIN_BLOOM_INTENSITY = 0.75;
-export const GENSHIN_BLOOM_WEIGHTS: readonly number[] = [0.3, 0.3, 0.26, 0.15];
+export const GENSHIN_BLOOM_INTENSITY = 0.18;
+export const GENSHIN_BLOOM_LEVELS: readonly { height: number; weight: number }[] = [
+  { height: 192, weight: 0.3 },
+  { height: 85, weight: 0.3 },
+  { height: 50, weight: 0.26 },
+  { height: 20, weight: 0.15 },
+];
 // Each level's blur takes four taps, two a side, at these distances in texels, as the bloom's program reads them
 export const BLOOM_BLUR_TEXELS: readonly number[] = [0.25, 0.96];
 // The game's rotated blur, one pass of four taps at these offsets in the level's texels (`00006`)

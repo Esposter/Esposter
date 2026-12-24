@@ -77,11 +77,11 @@ export const DISPLAY_WIDTH = 640;
 // Chain lower by 0.29 to 0.64 ΔE that way, more than any one structure choice moves it
 export const BLOOM_RESIZE = BloomResize.Source;
 export const DISPLAY_CONTRAST_GATE = 0.1;
-// The bloom's reading covers the reference's pixels within this many of one it shows at the curve's white, and
+// The bloom's reading covers the reference's scored pixels within this many of one over the bloom's threshold, and
 // Compares our frame with the bloom drawn and with it off over them
 export const BLOOM_REACH_PIXELS = 32;
-// The bloom's reading closes at zero: the drawn bloom reads closer to the reference's brightest pixels than none does
-// Where it is negative, and a positive reading is a miss, reported and never tuned away
+// The bloom's reading closes at zero: the drawn bloom reads closer to the reference around its lights than none
+// Does where it is negative, and a positive reading is a miss, reported and never tuned away
 export const BLOOM_READING_GATE = 0;
 // The screens whose scene draws the game's bloom, which take the `isBloomed` prop on. The world's chain sets it off
 // (`usePostChain`) and its screen takes no such prop, so a reference of one has no bloom for the reading to tell apart

@@ -5,10 +5,10 @@ import {
   BLOOM_BLUR_TEXELS,
   BLOOM_ROTATED_TAPS,
   GENSHIN_BLOOM_INTENSITY,
+  GENSHIN_BLOOM_LEVELS,
   GENSHIN_BLOOM_SCALER,
   GENSHIN_BLOOM_STRUCTURE,
   GENSHIN_BLOOM_THRESHOLD,
-  GENSHIN_BLOOM_WEIGHTS,
 } from "#src/renderer/constants";
 import { HalfFloatType, Vector2 } from "three";
 import { context, float, max, texture, uniform, uv, vec2, vec3, vec4 } from "three/tsl";
@@ -66,10 +66,12 @@ interface GameBloomBlurPass {
   source: TextureNode;
 }
 // One level of the chain: its box-downsample, the two targets its blur passes alternate between, the last of which is
-// The blurred result, and the texture the compose reads it through with the weight the compose sums it by
+// The blurred result, the height it is drawn at, and the texture the compose reads it through with the weight the
+// Compose sums it by
 interface GameBloomLevel {
   blurred: RenderTarget;
   downsampled: RenderTarget;
+  height: number;
   ping: RenderTarget;
   pong: RenderTarget;
   sampled: TextureNode;
@@ -77,8 +79,9 @@ interface GameBloomLevel {
 }
 // The game's bloom over a scene colour, drawn as the game's own programs draw it (`Login/Scene/Display.reference.ts`):
 // The prefilter takes max(0, colour - threshold) times the scaler of each channel, or of the mean of four taps for the
-// Four-tap form, the chain box-downsamples the prefiltered frame by four taps a level and blurs each level, and the
-// Compose sums the four levels by their weights and scales the sum by the intensity. The output is the bloom alone,
+// Four-tap form, the chain halves the prefiltered frame until its first level is within a tap's reach, box-downsamples
+// By four taps a level to the heights the profile sets and blurs each level, and the compose sums the four levels by
+// Their weights and scales the sum by the intensity. The output is the bloom alone,
 // Added onto the scene by the caller as three's BloomNode's is. The structure's choices are the game's own shapes,
 // GENSHIN_BLOOM_STRUCTURE the default
 export class GameBloomNode extends Node<"vec4"> {
@@ -89,6 +92,7 @@ export class GameBloomNode extends Node<"vec4"> {
   readonly #downsampleInverseSize = uniform(new Vector2());
   readonly #downsampleMaterial = new NodeMaterial();
   readonly #downsampleTexture = texture();
+  #halvedTargets: RenderTarget[] = [];
   readonly #inputInverseSize = uniform(new Vector2());
   readonly #inputTarget = createRenderTarget("GameBloom.input");
   readonly #inputTexture = texture();
@@ -113,12 +117,13 @@ export class GameBloomNode extends Node<"vec4"> {
       material.fragmentNode = vec4(createTapMean(source, inverseSize, taps), 1);
       return { inverseSize, material, source };
     });
-    this.#levels = GENSHIN_BLOOM_WEIGHTS.map((weight, index) => {
+    this.#levels = GENSHIN_BLOOM_LEVELS.map(({ height, weight }, index) => {
       const ping = createRenderTarget(`GameBloom.ping${index}`);
       const pong = createRenderTarget(`GameBloom.pong${index}`);
       return {
         blurred: this.#blurPasses.length % 2 === 1 ? ping : pong,
         downsampled: createRenderTarget(`GameBloom.downsampled${index}`),
+        height,
         ping,
         pong,
         sampled: texture(),
@@ -162,6 +167,7 @@ export class GameBloomNode extends Node<"vec4"> {
       this.#prefilterTarget,
       this.#inputTarget,
       this.#composeTarget,
+      ...this.#halvedTargets,
       ...this.#levels.flatMap(({ blurred, downsampled, ping, pong }) => [blurred, downsampled, ping, pong]),
     ])
       renderTarget.dispose();
@@ -194,10 +200,12 @@ export class GameBloomNode extends Node<"vec4"> {
     }
     this.#renderPass(renderer, this.#prefilterTarget, this.#prefilterMaterial);
     let input = this.#prefilterTarget;
+    for (const halvedTarget of this.#halvedTargets) {
+      this.#renderDownsample(renderer, input, halvedTarget);
+      input = halvedTarget;
+    }
     for (const level of this.#levels) {
-      this.#downsampleTexture.value = input.texture;
-      this.#downsampleInverseSize.value.set(1 / input.width, 1 / input.height);
-      this.#renderPass(renderer, level.downsampled, this.#downsampleMaterial);
+      this.#renderDownsample(renderer, input, level.downsampled);
       let source = level.downsampled;
       for (const [index, pass] of this.#blurPasses.entries()) {
         const target = index % 2 === 0 ? level.ping : level.pong;
@@ -218,23 +226,38 @@ export class GameBloomNode extends Node<"vec4"> {
     this.#renderPass(renderer, target, pass.material);
   }
 
+  #renderDownsample(renderer: Renderer, source: RenderTarget, target: RenderTarget): void {
+    this.#downsampleTexture.value = source.texture;
+    this.#downsampleInverseSize.value.set(1 / source.width, 1 / source.height);
+    this.#renderPass(renderer, target, this.#downsampleMaterial);
+  }
+
   #renderPass(renderer: Renderer, target: RenderTarget, material: NodeMaterial): void {
     this.#quad.material = material;
     renderer.setRenderTarget(target);
     this.#quad.render(renderer);
   }
-  // Each level is half the one above, and the prefilter, the input copy and the compose sit at the drawing buffer's
-  // Full size
+  // The prefilter, the input copy and the compose sit at the drawing buffer's full size, and each level at its own
+  // Height, or the frame's where that is lower. The frame is halved while it stands over twice the first level's
+  // Height, since four taps span two texels a side and would step over the rest
   #setSize(width: number, height: number): void {
     this.#prefilterTarget.setSize(width, height);
     this.#inputTarget.setSize(width, height);
     this.#composeTarget.setSize(width, height);
-    let levelWidth = width;
-    let levelHeight = height;
-    for (const level of this.#levels) {
-      levelWidth = Math.max(1, Math.floor(levelWidth / 2));
-      levelHeight = Math.max(1, Math.floor(levelHeight / 2));
-      for (const target of [level.downsampled, level.ping, level.pong]) target.setSize(levelWidth, levelHeight);
+    const firstHeight = Math.max(...this.#levels.map((level) => level.height));
+    const halvingCount = Math.max(0, Math.ceil(Math.log2(height / (firstHeight * 2))));
+    if (this.#halvedTargets.length !== halvingCount) {
+      for (const halvedTarget of this.#halvedTargets) halvedTarget.dispose();
+      this.#halvedTargets = Array.from({ length: halvingCount }, (_value, index) =>
+        createRenderTarget(`GameBloom.halved${index}`),
+      );
+    }
+    for (const [index, halvedTarget] of this.#halvedTargets.entries())
+      halvedTarget.setSize(Math.max(1, width >> (index + 1)), Math.max(1, height >> (index + 1)));
+    for (const { downsampled, height: levelHeight, ping, pong } of this.#levels) {
+      const drawnHeight = Math.min(levelHeight, height);
+      const drawnWidth = Math.max(1, Math.round((width * drawnHeight) / height));
+      for (const target of [downsampled, ping, pong]) target.setSize(drawnWidth, drawnHeight);
     }
   }
 }

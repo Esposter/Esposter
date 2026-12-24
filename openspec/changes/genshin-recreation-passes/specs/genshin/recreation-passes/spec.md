@@ -60,13 +60,13 @@ The login scene SHALL draw bloom on pixels brighter than the game's threshold, b
 - **WHEN** the frame is drawn
 - **THEN** the bright stone glows past its edges
 
-### Requirement: Bloom is judged on the brightest pixels of each reference that draws it
+### Requirement: Bloom is judged where the light of each reference that draws it glows
 
-The bloom SHALL be judged on the brightest pixels of each reference whose screen draws the game's bloom, and SHALL close only where drawn bloom reads closer than no bloom.
+The bloom SHALL be judged on the pixels around the lights brighter than the game's threshold, inside the scored region of each reference whose screen draws the game's bloom, and SHALL close only where drawn bloom reads closer than no bloom.
 
 #### Scenario: Bloom closes where it brings the brightest pixels closer
 
-- **GIVEN** a reference whose screen draws the bloom has brightest pixels at the curve's white
+- **GIVEN** a reference whose screen draws the bloom has pixels brighter than the bloom's threshold
 - **WHEN** the bloom is drawn and compared with it off
 - **THEN** the bloom closes only where the drawn bloom reads closer
 
@@ -75,6 +75,22 @@ The bloom SHALL be judged on the brightest pixels of each reference whose screen
 - **GIVEN** the drawn bloom reads no closer than no bloom on a reference
 - **WHEN** the bloom is judged
 - **THEN** the bloom's field is re-read
+
+#### Scenario: An interface's white outside the scored region is no light of the scene's
+
+- **GIVEN** a reference shows a white button outside its scored region
+- **WHEN** the bloom is judged
+- **THEN** neither the button nor the pixels around it are read
+
+### Requirement: A light or sky solve reads a recording without its bloom
+
+A solve of the scene's light, haze or sky from a recording's colours SHALL read them with the game's bloom taken off.
+
+#### Scenario: A frame drawn with its bloom comes back as the scene without it
+
+- **GIVEN** a frame of a bright strip beside a dark face, drawn with the bloom
+- **WHEN** the bloom is taken off the frame
+- **THEN** the frame is the scene drawn without the bloom
 
 ### Requirement: Each hour's clouds match its reference statistics
 

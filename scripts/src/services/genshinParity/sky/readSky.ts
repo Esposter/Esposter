@@ -5,6 +5,7 @@ import type { SkyReading } from "#src/models/genshinParity/sky/SkyReading";
 import { cloudBandNamesSchema } from "#src/models/genshinParity/sky/CloudBandNames";
 import { sceneSkySchema } from "#src/models/genshinParity/sky/SceneSky";
 import { getToneSlope } from "#src/services/genshinParity/display/getToneSlope";
+import { readUnbloomedRgb } from "#src/services/genshinParity/display/readUnbloomedRgb";
 import { openWitnessPage } from "#src/services/genshinParity/shared/openWitnessPage";
 import { readPageFunction } from "#src/services/genshinParity/shared/readPageFunction";
 import { readRawRgb } from "#src/services/genshinParity/shared/readRawRgb";
@@ -25,11 +26,17 @@ const MIN_SKY_HEIGHT = 0.02;
 // A reference's pixels where the witness draws no part, the ray looks up and no cloud stands (`readCloudSky`, the clear
 // Sky fitted under its clouds, so a sky more cloud than clear is not solved as their mean), each turned into its ray
 // Through the scene's own camera and into scene colour through the tone mapping's inverse, under the sun and moon the
-// Scene draws its sky with, and the scene's own sky drawn with no cloud over the same frame: what the scene draws where
-// The solve reads, so a sky solved well and drawn otherwise (a haze, a grade or a pass over it) shows as its own
-// Residual
+// Scene draws its sky with, and the scene's own sky drawn with no cloud and no bloom over the same frame: what the
+// Scene draws where the solve reads, so a sky solved well and drawn otherwise (a haze, a grade or a pass over it) shows
+// As its own residual
 export const readSky = async (referenceId: string, witness: DerivedAssetComponent): Promise<SkyReading> => {
-  const { checkIsScored, close, height, image, page } = await openWitnessPage(referenceId, witness);
+  const { checkIsScored, close, height, image, page } = await openWitnessPage(
+    referenceId,
+    witness,
+    undefined,
+    undefined,
+    { isBloomed: false },
+  );
   return withFinalizerAsync(
     async () => {
       const { computeClouds, readLuminance, skyMask, width } = await readCloudSky(page, { checkIsScored, height });
@@ -37,7 +44,7 @@ export const readSky = async (referenceId: string, witness: DerivedAssetComponen
       const sky = await readPageFunction(page, "getSceneSky", sceneSkySchema);
       const projectionInverse = new Matrix4().fromArray(sky.projectionMatrixInverse);
       const world = new Matrix4().fromArray(sky.matrixWorld);
-      const data = await readRawRgb(image, width, height);
+      const data = await readUnbloomedRgb(page, image, { checkIsScored, height, width });
       const pixels: SkyReading["pixels"] = [];
       for (let y = 0; y < height; y += SAMPLE_STRIDE)
         for (let x = 0; x < width; x += SAMPLE_STRIDE) {

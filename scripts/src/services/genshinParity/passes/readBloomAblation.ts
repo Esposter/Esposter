@@ -6,7 +6,6 @@ import type { BloomBaseline } from "#src/models/genshinParity/passes/BloomBaseli
 
 import { BloomResizes } from "#src/models/genshinParity/passes/BloomResize";
 import { computeBloomReading } from "#src/services/genshinParity/passes/computeBloomReading";
-import { DISPLAY_WIDTH } from "#src/services/genshinParity/passes/constants";
 import { getBloomReferenceIds } from "#src/services/genshinParity/passes/getBloomReferenceIds";
 import { getCurrentBuildReferenceIds } from "#src/services/genshinParity/passes/getCurrentBuildReferenceIds";
 import { listBloomStructures } from "#src/services/genshinParity/passes/listBloomStructures";
@@ -32,13 +31,7 @@ export const readBloomAblation = async (
       const readings: Record<string, number> = {};
       for (const [referenceId, baseline] of baselines) {
         const bloomed = await readBloomedFrame(referenceId, component, measurement, structure, pageRoot);
-        readings[referenceId] = computeBloomReading(
-          baseline.reference,
-          bloomed,
-          baseline.unbloomed,
-          DISPLAY_WIDTH,
-          baseline.height,
-        );
+        readings[referenceId] = computeBloomReading(baseline.reference, bloomed, baseline.unbloomed, baseline.region);
       }
       rows.push({ measurement, readings, structure });
       console.log(`${measurement} ${JSON.stringify(structure)} ${JSON.stringify(readings)}`);

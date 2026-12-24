@@ -1,6 +1,7 @@
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { RadianceFrames } from "#src/models/genshinParity/radiance/RadianceFrames";
 
+import { readUnbloomedRgb } from "#src/services/genshinParity/display/readUnbloomedRgb";
 import { DISPLAY_WIDTH, SHAPE_WIDTH } from "#src/services/genshinParity/passes/constants";
 import { getReferenceCameraPose } from "#src/services/genshinParity/passes/getReferenceCameraPose";
 import { readTargetFamily } from "#src/services/genshinParity/passes/readTargetFamily";
@@ -17,7 +18,8 @@ import { WitnessTarget } from "genshin-world/sceneExport";
 // One reference's two frames at the display width, both resized from the shape's width by the same lanczos3 kernel, and
 // The masks read over them: the family each pixel's export part draws, and our render's share of the sun. Both are read
 // At the camera the reference records, solved for it as the exports are, and at the scene's own camera where it records
-// None, as `compare` shoots it. The bloom is off, as the frames are read for the scene's light
+// None, as `compare` shoots it. Ours is drawn with the bloom off and the reference's is taken off it, as the frames are
+// Read for the scene's light
 export const readRadianceFrames = async (
   referenceId: string,
   component: DerivedAssetComponent,
@@ -55,7 +57,7 @@ export const readRadianceFrames = async (
         family: resampleNearest(familyIndices, sourceWidth, sourceHeight, DISPLAY_WIDTH, displayHeight),
         height: displayHeight,
         ours: await readRawRgb(oursShot, DISPLAY_WIDTH, displayHeight),
-        reference: await readRawRgb(image, DISPLAY_WIDTH, displayHeight),
+        reference: await readUnbloomedRgb(page, image, { checkIsScored, height: displayHeight, width: DISPLAY_WIDTH }),
         scored: Uint8Array.from({ length: DISPLAY_WIDTH * displayHeight }, (_value, pixel) =>
           Number(checkIsScored(pixel, DISPLAY_WIDTH)),
         ),

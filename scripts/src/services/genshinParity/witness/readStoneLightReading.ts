@@ -4,10 +4,10 @@ import type { StoneLightReading } from "#src/models/genshinParity/witness/StoneL
 
 import { sceneSkySchema } from "#src/models/genshinParity/sky/SceneSky";
 import { sceneFogSchema } from "#src/models/genshinParity/witness/SceneFog";
+import { readUnbloomedRgb } from "#src/services/genshinParity/display/readUnbloomedRgb";
 import { computePixelPoint } from "#src/services/genshinParity/shared/computePixelPoint";
 import { fetchReferences } from "#src/services/genshinParity/shared/fetchReferences";
 import { readPageFunction } from "#src/services/genshinParity/shared/readPageFunction";
-import { readRawRgb } from "#src/services/genshinParity/shared/readRawRgb";
 import { readWitnessFamilies } from "#src/services/genshinParity/shared/readWitnessFamilies";
 import { readWitnessTargets } from "#src/services/genshinParity/shared/readWitnessTargets";
 import { setPageWitnessView } from "#src/services/genshinParity/shared/setPageWitnessView";
@@ -77,7 +77,7 @@ export const readStoneLightReading = async (
         ? await shootWitnessFamilies(page, await readWitnessFamilies(page), { height, width })
         : image;
       await setPageWitnessView(page, {});
-      const referenceShot = await readRawRgb(source, width, height);
+      const referenceShot = await readUnbloomedRgb(page, source, { checkIsScored, height, width });
       const matrixWorld = new Matrix4().fromArray(sky.matrixWorld);
       const projectionMatrixInverse = new Matrix4().fromArray(sky.projectionMatrixInverse);
       const eye = new Vector3().setFromMatrixPosition(matrixWorld);

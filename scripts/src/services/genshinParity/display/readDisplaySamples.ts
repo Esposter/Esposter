@@ -22,7 +22,9 @@ const MIN_ALBEDO = 0.02;
 const MAX_DISPLAY = 0.95;
 // At a reference's camera (`solveReferenceCamera`), every interior pixel of the exports' parts, its albedo beside the
 // Reference's colour there, each channel shown above the least given: just over the curve's black where the light
-// Under it is read, or over none where what takes a channel under the black is
+// Under it is read, or over none where what takes a channel under the black is. The frame is read as recorded, its
+// Bloom in it: the bloom is taken off through the tone curve and the white balance (`removeBloom`), which are what
+// These samples solve
 export const readDisplaySamples = async (
   referenceId: string,
   component: DerivedAssetComponent,
