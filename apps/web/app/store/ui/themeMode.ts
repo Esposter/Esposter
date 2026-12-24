@@ -7,7 +7,7 @@ import { THEME_COOKIE_NAME, THEME_COOKIE_OPTIONS } from "#src/services/ui/consta
 // Scheme the browser asks for, which only the browser can read: `NuxtTheme` keeps `isSystemDark` in step once mounted,
 // And until then the first response carries both, the media query picking between them
 export const useThemeModeStore = defineStore("ui/themeMode", () => {
-  const themeMode = useCookie(THEME_COOKIE_NAME, {
+  const themeMode = useCookie<ThemeMode>(THEME_COOKIE_NAME, {
     ...THEME_COOKIE_OPTIONS,
     decode: (value) => themeModeSchema.safeParse(value).data ?? ThemeMode.System,
     default: () => ThemeMode.System,

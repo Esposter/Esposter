@@ -77,8 +77,7 @@ const knipConfiguration: KnipConfig = {
         "src/personaCards/**/*.ts",
         "src/services/**/*.ts",
       ],
-      // The module name genshin-db declares its types under, which no package of that name provides
-      ignoreDependencies: ["@genshin-db/tcg", "claude-code"],
+      ignoreDependencies: ["claude-code"],
     },
     "packages/genshin-world": {
       entry: ["parity/*.visual.ts", "src/index.ts", "src/**/*.reference.ts", "src/workers/*.ts"],

@@ -5,11 +5,11 @@ import { compatibilityDate } from "#configuration/compatibilityDate";
 import { css } from "#configuration/css";
 import { devtools } from "#configuration/devtools";
 import { experimental } from "#configuration/experimental";
+import { features } from "#configuration/features";
 import { fonts } from "#configuration/fonts";
 import { ignore } from "#configuration/ignore";
 import { image } from "#configuration/image";
 import { imports } from "#configuration/imports";
-import { moduleCompatibilityHooks } from "#configuration/moduleCompatibility";
 import { modules } from "#configuration/modules";
 import { nitro } from "#configuration/nitro";
 import { ogImage } from "#configuration/ogImage";
@@ -33,8 +33,9 @@ export default defineNuxtConfig({
   css,
   devtools,
   experimental,
+  features,
   fonts,
-  hooks: { ...moduleCompatibilityHooks, ...typescriptHooks, ...viteHooks },
+  hooks: { ...typescriptHooks, ...viteHooks },
   ignore,
   image,
   imports,

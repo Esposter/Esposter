@@ -1,6 +1,4 @@
-// @TODO: https://github.com/theBowja/genshin-db/issues/189 — import "genshin-db" once a release declares it
-/// <reference types="genshin-db" />
-import type * as GenshinDb from "@genshin-db/tcg";
+import type * as GenshinDb from "genshin-db";
 
 import { createRequire } from "node:module";
 
