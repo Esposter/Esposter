@@ -266,6 +266,7 @@ export const GameTextKey = {
   DomainEntrance2074: "UI_DUNGEON_ENTRY_2074",
   DomainEntrance2075: "UI_DUNGEON_ENTRY_2075",
   DomainEntrance2106: "UI_DUNGEON_ENTRY_2106",
+  DomainEntrance2364: "UI_DUNGEON_ENTRY_2364",
   // The button that leaves the domain the player is in, as the game's leave prompt names it
   DomainLeave: "INFO_AVATAR_TRANSPORT_DUNGEON_TITLE",
   // The question the leave prompt asks before the player leaves a domain
