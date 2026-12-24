@@ -22,30 +22,34 @@ export const preloadHostedAssets = (
   signal?: AbortSignal,
 ): ReturnType<typeof getResultAsync<void>> =>
   getResultAsync(async () => {
+    signal?.throwIfAborted();
     const cache = await caches.open(HOSTED_ASSETS_CACHE_NAME);
     const heldUrls = await listHeldHostedAssetUrls(cache);
     const plan = planHostedAssetDownload(files, heldUrls);
     onProgress({ loadedBytes: 0, pendingBytes: plan.pendingBytes });
-    await downloadHostedAssetFiles(
-      cache,
-      plan.files,
-      (loadedBytes) => {
-        onProgress({ loadedBytes, pendingBytes: plan.pendingBytes });
-      },
-      signal,
-    ).match(noop, (error) => {
-      throw error;
-    });
     signal?.throwIfAborted();
-    // The browser may drop a file it accepted, so the cache is read back against the lock before the set is held. A
-    // File it does not hold fails the preload with how many are missing, and a retry plans only those
-    const heldAfterUrls = await listHeldHostedAssetUrls(cache);
-    const { files: missingFiles } = planHostedAssetDownload(files, heldAfterUrls);
-    if (missingFiles.length > 0)
-      throw new HostedAssetStorageError(
-        missingFiles.map(({ path }) => path).join(", "),
-        `${missingFiles.length} of ${files.length} files are missing from the cache after the download`,
-      );
+    if (plan.files.length > 0) {
+      await downloadHostedAssetFiles(
+        cache,
+        plan.files,
+        (loadedBytes) => {
+          onProgress({ loadedBytes, pendingBytes: plan.pendingBytes });
+        },
+        signal,
+      ).match(noop, (error) => {
+        throw error;
+      });
+      // The browser may drop a file it accepted, so the cache is read back against the lock before the set is held. A
+      // File it does not hold fails the preload with how many are missing, and a retry plans only those
+      const heldAfterUrls = await listHeldHostedAssetUrls(cache);
+      signal?.throwIfAborted();
+      const { files: missingFiles } = planHostedAssetDownload(files, heldAfterUrls);
+      if (missingFiles.length > 0)
+        throw new HostedAssetStorageError(
+          missingFiles.map(({ path }) => path).join(", "),
+          `${missingFiles.length} of ${files.length} files are missing from the cache after the download`,
+        );
+    }
     onHeld();
     await getResultAsync(() =>
       evictStaleHostedAssets(cache, heldUrls, scopePrefixes, new Set(files.map(({ url }) => url))),

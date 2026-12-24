@@ -110,6 +110,18 @@ A product's preloader SHALL download every object its lock names that the browse
 - **THEN** no object is requested from the network
 - **AND** the progress reads complete
 
+#### Scenario: Every object is already cached
+
+- **GIVEN** the cache holds every object in the lock
+- **WHEN** the product preloads
+- **THEN** the preloader reports readiness after one cache listing without starting downloads
+
+#### Scenario: Cancellation during cache verification
+
+- **GIVEN** the downloads have finished
+- **WHEN** the preload is cancelled while the browser lists the cached objects
+- **THEN** the preloader reports cancellation without signalling readiness or deleting stale objects
+
 #### Scenario: An object the cache does not keep fails the preload with the count
 
 - **GIVEN** a product whose download ends with an object the cache does not hold

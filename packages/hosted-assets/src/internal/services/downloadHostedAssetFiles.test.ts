@@ -40,6 +40,17 @@ describe(downloadHostedAssetFiles, () => {
     vi.restoreAllMocks();
   });
 
+  test("a cancelled batch returns the cancellation reason without reporting pending files as failures", async () => {
+    expect.hasAssertions();
+
+    const signal = AbortSignal.abort();
+    const run = downloadHostedAssetFiles(createMockCache(), files, noop, signal);
+    const error = await run.match(noop, (failure) => failure);
+
+    expect(error).toBe(signal.reason);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   test("retry fetches only what is missing", async () => {
     expect.hasAssertions();
 

@@ -17,6 +17,7 @@ describe(preloadHostedAssets, () => {
     { bytes: 5, path: "terms.txt", url: TEST_TERMS_URL },
   ];
   const preloadSet = { files, scopePrefixes: [] };
+  const modelSet = { files: files.slice(0, 1), scopePrefixes: [TEST_TERMS_URL] };
   let cache: ReturnType<typeof createMockCache>;
   let fetchSpy: MockInstance<typeof fetch>;
 
@@ -31,6 +32,44 @@ describe(preloadHostedAssets, () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+  });
+
+  test("a fully cached preload lists the cache once and reports readiness", async () => {
+    expect.hasAssertions();
+
+    await cache.put(TEST_MODEL_URL, new Response(modelText));
+    await cache.put(TEST_TERMS_URL, new Response(termsText));
+    const keys = vi.spyOn(cache, "keys");
+    const onHeld = vi.fn<() => void>();
+    const error = await preloadHostedAssets(modelSet, noop, onHeld).match(noop, (failure) => failure);
+
+    expect(error).toBeUndefined();
+    expect(keys).toHaveBeenCalledOnce();
+    await expect(cache.match(TEST_TERMS_URL)).resolves.toBeUndefined();
+    expect(onHeld).toHaveBeenCalledOnce();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  test("aborting during the final cache listing prevents readiness and eviction", async () => {
+    expect.hasAssertions();
+
+    const controller = new AbortController();
+    const keys = cache.keys.bind(cache);
+    vi.spyOn(cache, "keys")
+      .mockImplementationOnce(keys)
+      .mockImplementationOnce(() => {
+        controller.abort();
+        return keys();
+      });
+    const onHeld = vi.fn<() => void>();
+    const remove = vi.spyOn(cache, "delete");
+    await cache.put(TEST_TERMS_URL, new Response(termsText));
+    const run = preloadHostedAssets(modelSet, noop, onHeld, controller.signal);
+    const error = await run.match(noop, (failure) => failure);
+    expect(error).toBeDefined();
+
+    expect(onHeld).not.toHaveBeenCalled();
+    expect(remove).not.toHaveBeenCalled();
   });
 
   test("a file the browser does not keep after its download is named as missing, and the retry fetches only that file", async () => {

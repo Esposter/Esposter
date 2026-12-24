@@ -25,15 +25,19 @@ export const downloadHostedAssetFiles = (
       onProgress(loadedBytes);
     };
     const readFiles = async (): Promise<void> => {
-      for (const file of fileIterator)
+      for (const file of fileIterator) {
+        if (signal?.aborted) return;
         // The workers share one iterator, and each fetches one file at a time.
         /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency:
            HOSTED_ASSETS_DOWNLOAD_CONCURRENCY workers */
         await downloadHostedAssetFile(cache, file, reportDeltaBytes, signal).match(noop, (error) => {
           failures.push({ error, path: file.path });
         });
+      }
     };
-    await Promise.all(Array.from({ length: HOSTED_ASSETS_DOWNLOAD_CONCURRENCY }, () => readFiles()));
+    const workerCount = Math.min(files.length, HOSTED_ASSETS_DOWNLOAD_CONCURRENCY);
+    await Promise.all(Array.from({ length: workerCount }, readFiles));
+    signal?.throwIfAborted();
     const [firstFailure] = failures;
     if (firstFailure) {
       const names = failures.map(({ path }) => path).join(", ");
