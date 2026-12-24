@@ -129,6 +129,19 @@ describe(createDanicaKitBehaviour, () => {
     expect(findAnchor(context.kitEffectState.effects)?.secondsRemaining).toBe(15);
   });
 
+  test("a new anchor starts with no Will to Cleanse", () => {
+    expect.hasAssertions();
+
+    const danica = createDanica();
+    const context = setDownAnchor(danica);
+    landTeammateHit(context, danica, Element.Electro);
+    stepKitEffects(25, context);
+    DANICA_KIT.elementalSkill.onStart?.(context);
+
+    expect(findAnchor(context.kitEffectState.effects)).toBeDefined();
+    expect(countWillToCleanse(context)).toBe(0);
+  });
+
   test.each([
     [Element.Electro, 50, 1],
     [Element.Cryo, 50, 1],

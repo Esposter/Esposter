@@ -61,9 +61,8 @@ const ASCENSION_4_SOURCE = "danica-ascension-4";
 const BURST_ATTACK_SOURCE = "danica-burst-attack";
 // The game's skill text gives the coordinated attack once every 1.5 seconds
 const COORDINATED_ATTACK_COOLDOWN_SECONDS = 1.5;
-// Will to Cleanse, as the wiki's Scouring Anchor page gives it: 50 for a teammate's hit once every 0.1 seconds, 25 for
-// Each of her own anchor attacks that hits, 100 at most, and the anchor destroyed by the fifth Will to Purge
-// https://genshin-impact.fandom.com/wiki/Scouring_Anchor
+// Will to Cleanse, as the game's skill text gives it: 50 for a teammate's hit once every 0.1 seconds, 25 for each of
+// Danica's anchor attacks that hits, 100 at most, and the anchor destroyed by the fifth Will to Purge
 export const WILL_TO_CLEANSE_MAXIMUM = 100;
 const WILL_TO_CLEANSE_PER_TEAM_HIT = 50;
 const WILL_TO_CLEANSE_PER_ATTACK = 25;
@@ -408,7 +407,8 @@ export const createDanicaKitBehaviour = ({
           });
     },
     plunges: { high: { canStart: checkHasNoStormAnchor }, low: { canStart: checkHasNoStormAnchor } },
-    // Recast while the anchor stands, the skill lands its hit and leaves the anchor's seconds as they are
+    // Recast while the anchor stands, the skill lands its hit and leaves the anchor's seconds as they are. A new anchor
+    // Starts with no Will to Cleanse, whatever the last one gathered
     skill: {
       onStart: ({ activeCombatant: combatant, body, kitEffectState }) => {
         if (findStormAnchor(kitEffectState.effects)) return;
