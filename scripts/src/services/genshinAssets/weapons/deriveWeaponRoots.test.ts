@@ -53,6 +53,32 @@ describe(deriveWeaponRoots, () => {
     expect(assets).toStrictEqual([{ block: BLOCK, file: FILE, pathId: DRAWN_MESH.pathId }]);
   });
 
+  test("a mesh several prefabs draw is given the smallest of them", () => {
+    expect.hasAssertions();
+
+    // A scene that draws the same mesh beside a prop of its own, so it holds one object more than the weapon's prefab
+    const sceneLayout = {
+      gameObjectDrawingMap: new Map([
+        ...layout.gameObjectDrawingMap,
+        [
+          toObjectKey(FILE, "50"),
+          { materials: [], mesh: ROOT_NAME, pointers: [{ fileIndex: 0, pathId: DRAWN_MESH.pathId }] },
+        ],
+      ]),
+      objects: [
+        createObject({ childIds: ["51", "61"], gameObjectId: "40", name: "Scene", transformId: "41" }),
+        createObject({ gameObjectId: "50", parentId: "41", transformId: "51" }),
+        createObject({ gameObjectId: "60", parentId: "41", transformId: "61" }),
+        ...layout.objects,
+      ],
+    };
+
+    const { roots, unreachedMeshes } = deriveWeaponRoots(sceneLayout, cabMap, [DRAWN_MESH]);
+
+    expect(roots).toStrictEqual([{ block: BLOCK, name: ROOT_NAME, pathId: ROOT_GAME_OBJECT_ID }]);
+    expect(unreachedMeshes).toStrictEqual([]);
+  });
+
   test("a held mesh under a root whose file the CAB map lacks is reported, not counted as reached", () => {
     expect.hasAssertions();
 

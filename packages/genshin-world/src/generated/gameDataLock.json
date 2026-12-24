@@ -3027,10 +3027,10 @@
       "sha256": "9532cf1daeafac6ef93fedbdae5bc4cbfc36c098c733b5142f19cb2b77071151"
     },
     "weaponRoots/roots": {
-      "bytes": 48295,
+      "bytes": 21042,
       "extension": ".json",
       "scope": "weaponRoots/roots",
-      "sha256": "2d17012aced5bcf52def71b773b1f3be5af6d1055d17037d459ef68914f78b4a"
+      "sha256": "cf52867965de239f935d8b19e71fd64b1a1c3e8248eb840cc36094cba4958aa1"
     },
     "weaponShapes/icons": {
       "bytes": 154190,

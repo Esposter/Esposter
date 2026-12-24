@@ -22,7 +22,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const ROOT_LAYOUTS_FOLDER = "root-layouts";
-// The root of every prefab that holds a held weapon's mesh, derived from the layouts of the blocks the index puts the
+// The smallest prefab that draws each held weapon's mesh, derived from the layouts of the blocks the index puts the
 // Meshes and the weapons' animators in and of the blocks of the prefab files depending on the meshes' (the files the
 // Index lists nothing in, which `readPrefabBlocks` follows), and published as the record the weapons' component reads.
 // The layouts are dumped into a folder of their own (`dumpWeaponLayouts`), since `extract` replaces the component's
