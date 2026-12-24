@@ -15,15 +15,14 @@ export const readRootFiles = async (layoutDirectory: string, roots: readonly Ass
   for (const [blockName, blockRoots] of Map.groupBy(roots, ({ block }) => basename(block, ".blk"))) {
     const directory = join(layoutDirectory, blockName, AssetType.GameObject);
     if (!existsSync(directory)) continue;
-    /* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one block's files are listed at a time,
-       each naming up to thousands of dumps */
+    /* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one block's folders are listed at a
+       time, each naming up to thousands of dumps */
     const files = await readdir(directory);
-    const fileDumpNames = await Promise.all(
-      files.map(async (file) => {
-        const dumps = await readdir(join(directory, file));
-        return { dumpNames: new Set(dumps.map((dump) => dump.toLowerCase())), file };
-      }),
-    );
+    const fileDumpNames: { dumpNames: Set<string>; file: string }[] = [];
+    for (const file of files) {
+      const dumps = await readdir(join(directory, file));
+      fileDumpNames.push({ dumpNames: new Set(dumps.map((dump) => dump.toLowerCase())), file });
+    }
     /* oxlint-enable sequential-loops/no-await-in-loop */
     for (const name of new Set(blockRoots.map((root) => `${root.name.toLowerCase()}.json`))) {
       const namedFiles = fileDumpNames.filter(({ dumpNames }) => dumpNames.has(name));
