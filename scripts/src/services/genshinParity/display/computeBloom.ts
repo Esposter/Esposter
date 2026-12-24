@@ -9,6 +9,7 @@ import {
   GENSHIN_BLOOM_LEVELS,
   GENSHIN_BLOOM_SCALER,
   GENSHIN_BLOOM_THRESHOLD,
+  getBloomLevelSize,
 } from "genshin-engine";
 
 // Calls back with each pixel of a plane that size and where its centre lies, as shares of the plane's width and height
@@ -34,8 +35,7 @@ export const computeBloom = ({ data, height, width }: ScenePlane, scored: Uint8A
   let shares: ScenePlane = { data: Float32Array.from(scored), height, width };
   let glow: ScenePlane | undefined;
   for (const { height: levelHeight, weight } of GENSHIN_BLOOM_LEVELS) {
-    const drawnHeight = Math.min(levelHeight, height);
-    const drawnWidth = Math.max(1, Math.round((width * drawnHeight) / height));
+    const { height: drawnHeight, width: drawnWidth } = getBloomLevelSize(levelHeight, width, height);
     const levelLights = blurBloomLevel(shrinkScenePlane(lights, drawnWidth, drawnHeight));
     const levelShares = blurBloomLevel(shrinkScenePlane(shares, drawnWidth, drawnHeight));
     glow ??= { data: new Float32Array(drawnWidth * drawnHeight), height: drawnHeight, width: drawnWidth };

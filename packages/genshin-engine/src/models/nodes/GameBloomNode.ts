@@ -46,6 +46,16 @@ const getBlurPassTaps = ({ blurForm, blurPasses }: GameBloomStructure): TapSet[]
   Array.from({ length: blurPasses }).flatMap(() =>
     blurForm === "rotated" ? [BLOOM_ROTATED_TAPS] : [SEPARABLE_ROW_TAPS, SEPARABLE_COLUMN_TAPS],
   );
+// The size a bloom level is drawn at in a frame of the given size: its height, or the frame's where that is lower, and
+// Its width scaled to match
+export const getBloomLevelSize = (
+  levelHeight: number,
+  width: number,
+  height: number,
+): { height: number; width: number } => {
+  const drawnHeight = Math.min(levelHeight, height);
+  return { height: drawnHeight, width: Math.max(1, Math.round((width * drawnHeight) / height)) };
+};
 const createRenderTarget = (name: string): RenderTarget => {
   const renderTarget = new RenderTarget(1, 1, { depthBuffer: false, type: HalfFloatType });
   renderTarget.texture.name = name;
@@ -255,9 +265,8 @@ export class GameBloomNode extends Node<"vec4"> {
     for (const [index, halvedTarget] of this.#halvedTargets.entries())
       halvedTarget.setSize(Math.max(1, width >> (index + 1)), Math.max(1, height >> (index + 1)));
     for (const { downsampled, height: levelHeight, ping, pong } of this.#levels) {
-      const drawnHeight = Math.min(levelHeight, height);
-      const drawnWidth = Math.max(1, Math.round((width * drawnHeight) / height));
-      for (const target of [downsampled, ping, pong]) target.setSize(drawnWidth, drawnHeight);
+      const levelSize = getBloomLevelSize(levelHeight, width, height);
+      for (const target of [downsampled, ping, pong]) target.setSize(levelSize.width, levelSize.height);
     }
   }
 }
