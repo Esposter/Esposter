@@ -215,7 +215,8 @@ export const createDanicaKitBehaviour = ({
   const useWillToProtect = (context: KitContext, combatant: Combatant): void => {
     const { body, kitEffectState } = context;
     spendKitResource(kitEffectState, DANICA_CHARACTER_ID, WILL_TO_CLEANSE_ID);
-    removeKitEffects(kitEffectState, (effect) => effect === findStormAnchor(kitEffectState.effects));
+    const anchor = findStormAnchor(kitEffectState.effects);
+    removeKitEffects(kitEffectState, (effect) => effect === anchor);
     castStormAnchor(kitEffectState, body, combatant);
     addKitStatus(kitEffectState, DANICA_CHARACTER_ID, {
       id: ROYAL_GUARD_STATUS_ID,
