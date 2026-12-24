@@ -57,10 +57,10 @@ describe(planStaleRows, () => {
     ]);
   });
 
-  test("the map is planned before the extraction that reads it, and the extraction before the export made from it", async () => {
+  test("the map and the city areas are planned before the extraction that reads them, and the extraction before the export made from it", async () => {
     expect.hasAssertions();
 
-    const commands = [`avatar ${TEST_FILENAME}`, `extract ${TEST_FILENAME}`, "map"];
+    const commands = [`avatar ${TEST_FILENAME}`, "city-areas", `extract ${TEST_FILENAME}`, "map"];
     for (const [index, command] of commands.entries())
       writeFileSync(
         getSidecarPath(join(directory, `${TEST_FILENAME}${index}.json`)),
@@ -71,6 +71,7 @@ describe(planStaleRows, () => {
 
     expect(planStaleRows(rows)).toStrictEqual([
       { commands: ["map"], heading: "Map" },
+      { commands: ["city-areas"], heading: "City areas" },
       { commands: [`extract ${TEST_FILENAME}`], heading: "Extractions" },
       { commands: [`avatar ${TEST_FILENAME}`], heading: "Exports made from an extraction" },
     ]);

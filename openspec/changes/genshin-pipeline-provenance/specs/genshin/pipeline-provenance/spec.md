@@ -166,11 +166,11 @@ When the installed game's version changes, every output stamped with another ver
 - **WHEN** the plan command runs
 - **THEN** it prints the extraction's command before the fit's
 
-#### Scenario: The map is planned before the extraction that reads it, and the extraction before the export made from it
+#### Scenario: The map and the city areas are planned before the extraction that reads them, and the extraction before the export made from it
 
-- **GIVEN** a stale map, a stale extraction and a stale export made from that extraction
+- **GIVEN** a stale map, a stale city areas file, a stale extraction and a stale export made from that extraction
 - **WHEN** the plan command runs
-- **THEN** it prints the map's command, then the extraction's, then the export's
+- **THEN** it prints the map's command, then the city areas', then the extraction's, then the export's
 
 #### Scenario: A layout of exports stamped with another game version is refused
 
