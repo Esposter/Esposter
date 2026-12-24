@@ -12,7 +12,6 @@ Anastasya's kit is its record and one behaviour module, `createAnastasyaKitBehav
 - **Accolades are buffs, and a sealed member's are shared by adding their share to the others.** The share lasts until 8 seconds past the seal. Constellation 1 gives them ATK for a Cryo member and Elemental Mastery for any other, and triples the share while Anastasya is the one sealed. Constellation 4 raises them all to 130%.
 - **Constellation 2's 130% and Constellation 6's 200% and 250% multiply the hits' talent multipliers**, since the text gives each as a share of the original DMG.
 - **The strikes borrow Chasca's arrows and Rosaria's thrusts, provisional.** Both share Anastasya's body type. The bow's fourth attack has three hits where Chasca's third has two, and the spear's fourth and fifth have three where Rosaria's have at most two, so each takes its further hits from the donor's neighbouring attack. The overlay names each borrowed value's donor.
-- **The action totals are the clips' lengths**, as the kits index states. The clips hold no events, so no hitmark is read from them.
 
 ## Not built
 
@@ -32,10 +31,10 @@ Anastasya's kit is its record and one behaviour module, `createAnastasyaKitBehav
 
 - The game's text and tables for Anastasya: skills `11491`, `11492` and `11495`, passives `14921` to `14925` and constellations `1491` to `1496` (`{data-root}/genshin-parity/text/ExcelBinOutput/AvatarSkillExcelConfigData.json`).
 - [Anastasya](https://genshin-impact.fandom.com/wiki/Anastasya) and [Category:Anastasya Talents](https://genshin-impact.fandom.com/wiki/Category:Anastasya_Talents), Genshin Impact Wiki: the Blessings, the seals, Doom's stages, and each hit's poise, gauge and internal cooldown tag.
-- Anastasya's clips, read with `genshin:assets timings` from the installed game.
+- The lengths of Anastasya's own clips in the installed game, which `genshin:assets timings` reads.
 
 ## Open
 
-- [ ] **The hitmarks and areas of every action are provisional** — no source yet: the clips hold no animation events and gcsim v2.47.2 has no Anastasya folder. A gcsim release under a licence the builder may read, or a published video measured frame by frame, would settle them.
+- [ ] **Anastasya's hitmarks and reaches are the donors' or estimates** — no source yet, and the same evidence would settle them as on [Danica's page](../danica/design.md).
 - [ ] **How long Triumph and Doom stay ready** — no source yet: the text says only that it is a limited time, so Triumph waits as long as the crown stands and Doom as long as the stance does.
 - [ ] **Whether a Stellar row lands as one hit or two** — no source yet: the wiki lists a first and a second hit for each, which may be its two reactions, and the kit lands one.
