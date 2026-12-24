@@ -1,4 +1,5 @@
 import { annotateProgramConstants } from "#src/services/genshinAssets/materials/annotateProgramConstants";
+import { computeShaderConstantLayouts } from "#src/services/genshinAssets/materials/computeShaderConstantLayouts";
 import { decompileDxbcDirectory } from "#src/services/genshinAssets/materials/decompileDxbcDirectory";
 import { disassembleDxbcDirectory } from "#src/services/genshinAssets/materials/disassembleDxbcDirectory";
 import { getProgramName } from "#src/services/genshinAssets/materials/getProgramName";
@@ -46,7 +47,7 @@ export const extractShader = async (
   );
   // Each program's assembly and HLSL are headed by what its constant buffer's registers hold, from its shader's
   // Layouts
-  const layouts = parseShaderConstantLayouts(data);
+  const layouts = computeShaderConstantLayouts(parseShaderConstantLayouts(data));
   const assemblyNames = (await readdir(programDirectory)).filter(
     (name) => name.endsWith(".asm") || name.endsWith(".hlsl"),
   );
