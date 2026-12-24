@@ -27,8 +27,12 @@ import { join } from "node:path";
 // Animator by its controller; the engine's others are dumped unnamed). Beside them, what each game object draws, keyed
 // By its file and path ID, which a filter and a renderer (or a skinned renderer alone) name, and every game object and
 // Component the dumps hold by its file and path ID, named as the game object and what the component is (its script, or
-// Its transform first)
-export const readSceneLayout = async (layoutDirectory: string): Promise<SceneLayout> => {
+// Its transform first). A caller that needs only some files of its blocks names them, since a block of a few such files
+// Can hold thousands more
+export const readSceneLayout = async (
+  layoutDirectory: string,
+  checkIsFileRead: (file: string) => boolean = () => true,
+): Promise<SceneLayout> => {
   const objects: SceneObject[] = [];
   const objectNameMap = new Map<string, string>();
   const gameObjectDrawingMap = new Map<string, SceneDrawing>();
@@ -46,7 +50,7 @@ export const readSceneLayout = async (layoutDirectory: string): Promise<SceneLay
     })),
   );
   for (const { block, fileLists } of blockFileLists)
-    for (const file of new Set(fileLists.flat())) {
+    for (const file of new Set(fileLists.flat().filter((name) => checkIsFileRead(name)))) {
       const readType = <T>(type: AssetType): Promise<T[]> => readAll<T>(join(getTypeDirectory(block, type), file));
       /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one file's dump is read at a
          time, holding its thousands of files */
