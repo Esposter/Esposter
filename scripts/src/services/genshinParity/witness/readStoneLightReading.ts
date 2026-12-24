@@ -77,7 +77,7 @@ export const readStoneLightReading = async (
         ? await shootWitnessFamilies(page, await readWitnessFamilies(page), { height, width })
         : image;
       await setPageWitnessView(page, {});
-      const referenceShot = await readUnbloomedRgb(page, source, { checkIsScored, height, width });
+      const { reference: referenceShot } = await readUnbloomedRgb(page, source, { checkIsScored, height, width });
       const matrixWorld = new Matrix4().fromArray(sky.matrixWorld);
       const projectionMatrixInverse = new Matrix4().fromArray(sky.projectionMatrixInverse);
       const eye = new Vector3().setFromMatrixPosition(matrixWorld);

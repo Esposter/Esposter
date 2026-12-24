@@ -63,7 +63,7 @@ export const solveReferenceFog = async (
       const fog = await readPageFunction(page, "getSceneFog", sceneFogSchema);
       await setPageWitnessView(page, { isAlone: true });
       const litShot = await readRawRgb(await page.screenshot(), width, height);
-      const referenceShot = await readUnbloomedRgb(page, image, { checkIsScored, height, width });
+      const { reference: referenceShot } = await readUnbloomedRgb(page, image, { checkIsScored, height, width });
       const matrixWorld = new Matrix4().fromArray(sky.matrixWorld);
       const projectionMatrixInverse = new Matrix4().fromArray(sky.projectionMatrixInverse);
       const eye = new Vector3().setFromMatrixPosition(matrixWorld).toArray();

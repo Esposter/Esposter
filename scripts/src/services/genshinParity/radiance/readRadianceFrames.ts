@@ -52,15 +52,18 @@ export const readRadianceFrames = async (
       const displayHeight = Math.round((DISPLAY_WIDTH * height) / sourceWidth);
       const familyIndices = Float32Array.from({ length: pixelCount }, (_value, pixel) => readTargetFamily(part, pixel));
       const shadowShare = Float32Array.from({ length: pixelCount }, (_value, pixel) => shadow[pixel * 4] ?? 0);
+      const unbloomed = await readUnbloomedRgb(page, image, {
+        checkIsScored,
+        height: displayHeight,
+        width: DISPLAY_WIDTH,
+      });
       return {
         families: exportsRead.families,
         family: resampleNearest(familyIndices, sourceWidth, sourceHeight, DISPLAY_WIDTH, displayHeight),
         height: displayHeight,
         ours: await readRawRgb(oursShot, DISPLAY_WIDTH, displayHeight),
-        reference: await readUnbloomedRgb(page, image, { checkIsScored, height: displayHeight, width: DISPLAY_WIDTH }),
-        scored: Uint8Array.from({ length: DISPLAY_WIDTH * displayHeight }, (_value, pixel) =>
-          Number(checkIsScored(pixel, DISPLAY_WIDTH)),
-        ),
+        reference: unbloomed.reference,
+        scored: unbloomed.scored,
         shadow: resampleNearest(shadowShare, sourceWidth, sourceHeight, DISPLAY_WIDTH, displayHeight),
         width: DISPLAY_WIDTH,
       };

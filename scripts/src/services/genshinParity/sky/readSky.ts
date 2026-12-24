@@ -44,7 +44,7 @@ export const readSky = async (referenceId: string, witness: DerivedAssetComponen
       const sky = await readPageFunction(page, "getSceneSky", sceneSkySchema);
       const projectionInverse = new Matrix4().fromArray(sky.projectionMatrixInverse);
       const world = new Matrix4().fromArray(sky.matrixWorld);
-      const data = await readUnbloomedRgb(page, image, { checkIsScored, height, width });
+      const { reference: data } = await readUnbloomedRgb(page, image, { checkIsScored, height, width });
       const pixels: SkyReading["pixels"] = [];
       for (let y = 0; y < height; y += SAMPLE_STRIDE)
         for (let x = 0; x < width; x += SAMPLE_STRIDE) {
