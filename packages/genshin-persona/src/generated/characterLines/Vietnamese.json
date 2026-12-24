@@ -333,6 +333,221 @@
     },
     { "text": "Để thực hiện được lý tưởng đó, còn bao xa nữa mới tới đích nhỉ?", "title": "Cảm Giác Đột Phá - Hợp" }
   ],
+  "Anastasya": [
+    {
+      "text": "Tôi, Anastasya Feodorovna Snezhnaya, Nữ Hoàng, quân chủ và đấng bảo hộ của toàn Snezhnaya, xin gửi lời chào đến {F#cô}{M#cậu}... Thôi, không cần thiết phải phí thời gian vào mấy lễ nghi này. Nếu là {F#cô}{M#cậu} thì cứ gọi tôi là Nastasya.",
+      "title": "Lần đầu gặp mặt..."
+    },
+    { "text": "Nhìn xem, thế giới này vẫn đẹp biết bao.", "title": "Nói chuyện phiếm - Phong Cảnh" },
+    {
+      "text": "Nỗi buồn cũng có thể rất bình thản. Nó lắng đọng trong lòng, nhưng không cản trở chúng ta yêu thương những người trước mắt.",
+      "title": "Nói chuyện phiếm - Nỗi Buồn"
+    },
+    {
+      "text": "Cái lạnh trong gió đang dần tan biến... Mùa đông không phải nổi giận vô cớ, nó chỉ biết rằng, thời gian thuộc về mình sắp qua rồi.",
+      "title": "Nói chuyện phiếm - Mùa Đông Khắc Nghiệt"
+    },
+    { "text": "Nếu {F#cô}{M#cậu} không thích bị mưa ướt, tôi có thể đóng băng nó lại.", "title": "Khi trời mưa..." },
+    {
+      "text": "Tuyết rơi rồi. Ở Snezhnaya, vào những lúc thế này, mọi người thường quây quần bên lò sưởi, ôm lấy nhau để sưởi ấm.",
+      "title": "Khi tuyết rơi..."
+    },
+    { "text": "Sương tuyết và ánh nắng. Thật là một ngày đẹp trời.", "title": "Ánh nắng thật chan hòa..." },
+    {
+      "text": "Sa mạc và tuyết nguyên thực ra rất giống nhau. Rộng lớn, trang nghiêm và hoang vắng. Ngay cả vị thần từng cai quản nơi đây cũng vì tình yêu mà chìm vào nỗi buồn sâu thẳm.",
+      "title": "Khi trong sa mạc..."
+    },
+    {
+      "text": "Chào buổi sáng. Để Danica chuẩn bị chút trà bánh giúp chúng ta tỉnh táo nhé.",
+      "title": "Chào buổi sáng..."
+    },
+    {
+      "text": "Chào buổi trưa. Buồn ngủ rồi sao? Vậy thì chợp mắt một lát đi. Tôi sẽ ra ngoài đi dạo.",
+      "title": "Chào buổi trưa..."
+    },
+    {
+      "text": "Chào buổi tối. Không ngờ thoáng cái đã muộn thế này, vẫn nên nghỉ ngơi sớm thì hơn.",
+      "title": "Chào buổi tối..."
+    },
+    {
+      "text": "Chúc ngủ ngon. Mong rằng mọi giấc mơ trong trẻo và tươi sáng sẽ nhẹ nhàng đậu xuống bên gối {F#cô}{M#cậu} như những bông tuyết mềm mại.",
+      "title": "Chúc ngủ ngon..."
+    },
+    {
+      "text": "Tôi quen thức dậy sớm hơn cả những hầu cận. Vào những lúc không cần xử lý công vụ, tôi thường chọn vài viên tinh thạch thô ráp, rồi mượn chút ánh sáng mờ nhạt để chậm rãi điêu khắc chúng. Tinh thạch rất trung thực, không biết nói dối, cũng chẳng biết xu nịnh. Không cần đoán xem nó nghĩ gì, chỉ cần hạ dao khắc xuống, tự nhiên sẽ biết nó cứng hay mềm.",
+      "title": "Về bản thân Anastasya - Đá Quý"
+    },
+    {
+      "text": "Vương miện của Monomakh rất nặng nề, nhưng vị quân vương ấy... tình yêu mà ngài ấy hiểu là sự tha thứ và bao dung không có hồi kết. Rơi lệ và tha thứ lúc nào cũng dễ dàng, còn tôi, tôi không tha thứ, cũng chẳng bao dung... Bởi trách nhiệm của tôi là mang lại hạnh phúc cho dân chúng.",
+      "title": "Về bản thân Anastasya - Trách Nhiệm Của Nữ Hoàng"
+    },
+    {
+      "text": "Mặc kệ người khác nói thế nào. {F#Cô}{M#Cậu} đã chứng kiến tội lỗi và lý tưởng của tôi, còn tôi đã chứng kiến nhiệt huyết và vinh quang dù đã đi qua bảy quốc gia nhưng chưa từng lụi tàn của {F#cô}{M#cậu}. Giờ đây khi bão tuyết đã lắng xuống, thế giới tạm thời trở về trong tay con người, vậy thì hãy để chúng ta cùng bước tiếp trên con đường này, chứng kiến thế giới tiến đến bình minh mới.",
+      "title": "Về chúng ta - Chứng Kiến"
+    },
+    {
+      "text": "Tôi hiểu rằng, một thế giới mới nơi không ai phải khóc than vẫn còn xa vời. Dù Thiên Lý có chết đi, thì những khổ đau kia cũng không vì thế mà tan biến, mối đe dọa từ Vực Sâu vẫn còn treo lơ lửng. May mắn thay, vẫn có {F#cô}{M#cậu} và tôi, cùng vô số người dân khao khát một cuộc sống yên bình đứng ở phía trước thế giới này. Chỉ cần còn sống, hạnh phúc ắt sẽ ở trong đó. Phía trước vẫn còn vô số khả năng, những khả năng vô hạn thực sự.",
+      "title": "Về chúng ta - Tương Lai"
+    },
+    {
+      "text": "Chốt Tinh Tú... Đây là di sản mà Kẻ Đổ Bộ Thứ Ba để lại cho thế giới này. Những đứa trẻ mang trong mình ước mơ vốn không nên khuất phục trước vận mệnh nghiệt ngã, thay đổi thất thường... càng không nên vì lòng tham và dục vọng ích kỷ của kẻ khác mà trở thành Nguyên Thần.",
+      "title": "Về Chốt Tinh Tú..."
+    },
+    {
+      "text": "Cái tên \"Fatui\" là do Vit nghĩ ra. Vài vị vương công fae từng buộc tội tôi mưu phản đã gọi tôi là \"kẻ ngốc không biết tự lượng sức mình\". Khi ấy, tôi còn tưởng Vit tự xưng như vậy để chế giễu bọn họ, về sau tôi mới biết rằng trong triết học của Viện Bí Ẩn, từ đó thực ra tượng trưng cho \"sự siêu việt\"... Ah, những đứa trẻ thông minh của tôi.",
+      "title": "Có gì muốn chia sẻ không - Fatui"
+    },
+    {
+      "text": "Mấy hôm trước Danica mang về một cuốn tiểu thuyết Inazuma, trong đó \"Knyazhna Máu Đỏ Đáng Sợ\" lại được dịch thành \"Knyazhna Sấm Sét\". Tuy rõ ràng là nhìn nhầm từ, nhưng nghĩ kỹ lại thì ở đất nước ấy, có lẽ \"sấm sét\" quả thực tượng trưng cho uy nghiêm đáng sợ.",
+      "title": "Có gì muốn chia sẻ không - Sấm Sét"
+    },
+    {
+      "text": "Ở Snezhnaya có một loài thực vật tên là Hoa Sương Tiên. Dù gió tuyết khắc nghiệt đến đâu, nó vẫn sẽ nở đúng hẹn. Vesyushka nói với tôi rằng ý nghĩa của loài hoa này là \"bền bỉ\" và \"hy vọng không bao giờ mất đi\". Tuy truyền thống của ngôn ngữ hoa vốn được du nhập từ Fontaine vào đất nước tôi, tôi cũng chưa từng nghe đến cách nói tương tự trong thời Monomakh... nhưng đây quả thực là một cách miêu tả tinh tế. Phải biết rằng, ở những nơi bị sương tuyết bao phủ, cây cỏ thường sẽ càng xanh tốt hơn khi mùa xuân năm sau đến.",
+      "title": "Những kiến thức thú vị..."
+    },
+    {
+      "text": "Vit, người con của tôi... đã thay tôi gánh chịu quá nhiều tội lỗi và hình phạt vốn thuộc về tôi, thế nhưng chưa một lần rơi lệ. Ngoài một thế giới mới nơi không ai phải khóc than, tôi chẳng có bất kỳ phần thưởng nào xứng đáng để đền đáp cho Vit.",
+      "title": "Về Pierro..."
+    },
+    {
+      "text": "Thế giới lại một lần nữa có được người hùng của mình, còn tôi lại một lần nữa mất đi người con của mình.",
+      "title": "Về Capitano..."
+    },
+    { "text": "Zandik trung thành... tôi chỉ nói vậy thôi.", "title": "Về Dottore..." },
+    {
+      "text": "Khi chú chim bồ câu nhỏ ấy bay vào cung điện của tôi, tôi vốn định giữ cô ấy cùng ánh trăng của cô ấy ở lại. Nhưng tiếng hát của cô ấy quá đỗi trong trẻo, lại xa xăm như ánh trăng trải dài dưới tán bạch dương trắng trong một đêm quang đãng, lặng gió.\nHãy để cô ấy tự do bay lượn. Tình yêu thuộc về tất cả mọi người, tiếng hát và ánh trăng cũng vậy.",
+      "title": "Về Columbina..."
+    },
+    {
+      "text": "Tôi không để tâm chuyện các Quan Chấp Hành theo đuổi lý tưởng của riêng mình, hơn nữa mục đích ban đầu khi thành lập Căn Nhà Hơi Ấm vốn là để dành một chỗ nương thân cho những đứa trẻ lang thang, mất đi người thân. Nhưng tình yêu vô bờ rốt cuộc vẫn là điều không thực tế, phía sau tình yêu luôn đi kèm sự hy sinh, mà cái giá của nó chỉ có người bỏ ra mới biết... Nếu cô ấy sẵn lòng dùng sự hy sinh của bản thân để đổi lấy sự độc lập cho Căn Nhà Hơi Ấm, tôi sẽ chấp thuận.",
+      "title": "Về Arlecchino..."
+    },
+    {
+      "text": "Mirko Radovidovich là một chính khách bẩm sinh. Khi trò chuyện với ông ấy, {F#cô}{M#cậu} không cần phải xem mọi lời ông ấy nói đều là thật, càng không cần đào sâu vào những lời lẽ xã giao khéo léo ấy. Ông ấy đã lăn lộn chốn quan trường suốt năm trăm năm, những lời thật giả với ông ấy mà nói đều chỉ là công cụ thuận tay mà thôi.\nNhưng lòng trung thành của ông ấy thì không cần phải nghi ngờ. Mọi âm mưu và thỏa hiệp, sự tàn nhẫn và tham vọng của ông ấy, từ trước đến nay đều chỉ thuộc về đất nước này và người dân. Những quân bài không thể đưa ra ánh sáng, những dòng chảy ngầm mà ông ấy không muốn tôi nhìn thấy, tôi sẽ tự dời mắt đi.",
+      "title": "Về Pulcinella..."
+    },
+    {
+      "text": "Marinochka... Marionette Guillotin. Khi mới đến Snezhnaya, cô ấy còn khép kín hơn bây giờ nhiều, suốt ngày nhốt mình trong Cục Khí Tài để nghiên cứu, chỉ khi bị đồng nghiệp chọc giận mới ôm một bụng tức tối chạy đến than phiền với tôi. Dạo gần đây dáng vẻ nghĩ một đằng nói một nẻo của cô ấy đã giảm bớt rất nhiều, tuy không rõ nguyên nhân, nhưng dù sao cũng là chuyện tốt.\nNhân tiện nói thêm, tay nghề làm bánh của cô ấy khá tốt. Về khoản này, {F#cô}{M#cậu} luôn có thể tin tưởng người Fontaine.",
+      "title": "Về Sandrone..."
+    },
+    {
+      "text": "Người ta thường nói, hận thù là gánh nặng đau khổ, chỉ khiến linh hồn phải chịu giày vò. Nhưng đối với Rosalyne, hận thù lại chính là ngọn lửa sinh mệnh giúp cô ấy bước tiếp. Tình yêu chưa bao giờ có thể xoa dịu hận thù, huống hồ cô ấy cũng chưa từng đánh mất tình yêu. Tình yêu của cô ấy ẩn sâu trong hận thù, mãnh liệt và chân thành không kém gì hận thù, đến mức ngay cả bản thân cô ấy cũng không thể phân biệt chúng.\nCho đến cuối cùng, cô ấy vẫn thỏa sức yêu, thỏa sức hận, như con thiêu thân đuổi theo ánh lửa rồi cháy rụi trong ngọn lửa bùng lên. Có lẽ... chỉ là có lẽ thôi... Đối với cô ấy, ngay từ đầu đã không có một kết cục nào hạnh phúc hơn thế nữa.",
+      "title": "Về Signora..."
+    },
+    {
+      "text": "Thường có người thầm ghen tị với Feofan Sergeyevich, cho rằng chức đại thần tài chính chẳng qua chỉ là một vị trí hưởng lạc, tiền bạc rủng rỉnh, muốn gì được nấy. Có một dạo thấy sắc mặt anh ta thật sự quá tệ, tôi bèn ra lệnh cho anh ta gác lại công việc và thuốc lá, ra nước ngoài nghỉ phép nửa tháng. Còn những công việc hành chính vốn do anh ta phụ trách, tôi đã đem chia cho vài vị quan chức tự cho mình là tài giỏi, ngày ngày nhòm ngó chức vị của anh ta. Kết quả là họ chỉ trụ được đúng ba ngày trong văn phòng của Feofan, đến chiều ngày thứ tư, đơn xin từ chức của họ đã được xếp ngay ngắn đặt trước mặt tôi, cầu xin tôi tha cho họ. Feofan trở về, nhìn báo cáo thiệt hại rồi hút thuốc liên tục suốt bảy ngày. Từ đó về sau tôi không bao giờ ép anh ta nghỉ phép nữa.",
+      "title": "Về Pantalone..."
+    },
+    {
+      "text": "Sở dĩ nói tranh hơn thua có hại, bởi khi con người khao khát chiến thắng, sẽ luôn nóng lòng phô diễn bản lĩnh thật sự của mình. Như vậy, người khác sẽ biết bản lĩnh thật sự của họ cũng chỉ có vậy mà thôi. Hiếu chiến và thiện chiến chưa bao giờ là một. Ajax vẫn còn quá trẻ, nhưng ít ra thì học hỏi rất nhanh.",
+      "title": "Về Childe..."
+    },
+    { "text": "Uống ít thôi.", "title": "Về Barbatos..." },
+    {
+      "text": "Xin lỗi. Nếu {F#cô}{M#cậu} muốn hỏi về quá khứ của Morax, tôi không thể trả lời. Đó là một phần trong khế ước giữa tôi và anh ta, hơn nữa tôi cũng chưa từng trải qua những đoạn lịch sử xa xôi trước khi tôi chào đời.\nNếu {F#cô}{M#cậu} muốn biết suy nghĩ của tôi về anh ta, thì câu trả lời của tôi cũng rất đơn giản... {F#Cô}{M#Cậu} có thể hoàn toàn tin tưởng ý chí và thực lực của anh ta trong việc muốn bảo vệ Liyue.",
+      "title": "Về Morax..."
+    },
+    {
+      "text": "Dù là thần hay người, có lẽ đều từng mang trong mình những nỗi đau không thể cứu vãn, nên mới khao khát theo đuổi cái gọi là sự vĩnh hằng của hạnh phúc.\nNhưng vĩnh hằng là gì? Nếu cái giá phải trả là từ bỏ tình yêu, từ bỏ hạnh phúc nơi trần thế, thậm chí tước đi trái tim thuộc về con người... Sự vĩnh hằng như vậy khác gì vận mệnh đã mang đến đau khổ cho họ?\nMay thay, em gái của bạn tôi đã được mọi người đánh thức. Chỉ là đấng tạo hóa của thế giới này, vẫn đang ngủ say trong giấc mộng cũ đáng thương của mình.",
+      "title": "Về Beelzebul..."
+    },
+    {
+      "text": "Chủ Trí Tuệ Mahakusaladhamma...? A, hình như có gì đó không đúng, Buer trong ký ức của tôi, lẽ ra phải là...",
+      "title": "Về Buer..."
+    },
+    { "text": "Cô ấy nhân từ, lương thiện, tàn nhẫn, yếu đuối, và là bạn của tôi.", "title": "Về Egeria..." },
+    {
+      "text": "Không ngờ người thị nữ vẫn luôn ngoan ngoãn theo sau Egeria năm xưa, cuối cùng lại nghĩ ra được một kế sách quyết liệt đến vậy... Người Snezhnaya thường nói, kẻ thông minh rơi lệ, người ngu ngốc mỉm cười. Cô ấy quá thông minh, cũng quá tàn nhẫn với chính mình. Cô ấy đã khóc đến cạn nước mắt, đúng vậy, đó chính là chủ nhân của muôn dòng nước.",
+      "title": "Về Focalors..."
+    },
+    {
+      "text": "Cái tên mà tôi biết, từ trước đến nay luôn thuộc về những dũng sĩ dám dùng thân xác phàm nhân để thắp sáng mặt trời. Mavuika cũng không ngoại lệ.",
+      "title": "Về Haborym..."
+    },
+    {
+      "text": "Cô ấy đã du ngoạn qua nhiều quốc gia, nhưng cuối cùng vẫn giao phó sinh mệnh của mình cho tôi. Vậy thì tôi cũng sẽ đáp lại bằng sự tin tưởng tương xứng, giao phó nội vụ cho cô ấy.\nChỉ là... Danechka trước mặt tôi đúng là quá câu nệ, lễ nghi thậm chí còn khắt khe hơn cả bà ngoại của cô ấy. Tôi nói với cô ấy rằng không cần lúc nào cũng căng thẳng như vậy, kết quả cô ấy lập tức cúi người xin lỗi, nói rằng sẽ cố hết sức để sửa đổi, sau đó... lại càng căng thẳng hơn.",
+      "title": "Về Danica..."
+    },
+    {
+      "text": "Người ta thường nói, đeo găng nhung sạch sẽ thì không thể thưởng thức món hầm béo ngậy. Nhưng theo tôi thấy, đây chẳng qua chỉ là vấn đề về giáo dưỡng và kỹ năng mà thôi. Về phương diện này Vesyushka làm điều đó rất tốt, chưa bao giờ để vết bẩn văng ra làm dơ tay, hơn nữa cũng ăn rất ngon miệng.\nĐương nhiên, tôi không chỉ khen ngợi lễ nghi bàn ăn của cô ấy.",
+      "title": "Về Vesna..."
+    },
+    {
+      "text": "Một học giả điềm tĩnh, nghiêm túc và chăm chỉ. Mỗi lần đến báo cáo công việc với tôi, lời nói và cử chỉ đều chuẩn mực đến mức không chê vào đâu được.\n...Hửm? Nhận xét của tôi có chỗ nào thiếu sót sao?",
+      "title": "Về Mitya..."
+    },
+    {
+      "text": "Tiếng hát của cô ấy mang nỗi buồn, nhưng cũng rất trong trẻo, tựa như dòng suối lặng lẽ chảy giữa mùa đông. Bất kể tộc thủy yêu nhìn nhận tôi thế nào, thì ít nhất, tiếng hát của cô gái nhỏ này xứng đáng được yêu thương.",
+      "title": "Về Vodyanitsa..."
+    },
+    {
+      "text": "Tôi đã từng xem mẹ cô ấy múa. Ung dung, nhẹ nhàng, thanh thoát, như tuyết rơi trên mặt nước. Nhưng bước nhảy của cô ấy thì khác. Quyết liệt, cháy bỏng, như muốn dốc toàn bộ sinh mệnh lên sân khấu. Rõ ràng đang xoay tròn, nhưng lại chẳng chừa chút không gian nào cho yêu và hận.\nVì vậy, tôi không có ý định để cô ấy kế thừa danh hiệu của bất kỳ ai. Ít nhất là hiện tại chưa có ý định đó.",
+      "title": "Về Odette..."
+    },
+    {
+      "text": "Khi tôi vừa kế vị, đại công tước Tysyatsky là một trong những vương công đầu tiên đến Snezhnograd yết kiến. Anh ta công khai ủng hộ mọi cải cách mà tôi đề ra, đổi lại, anh ta chỉ thỉnh cầu được giữ lại tước vị, tiếp tục trấn thủ Protakropolis cho Snezhnaya.\nNhững quý tộc lâu đời như anh ta, trong lòng thường có những chấp niệm không muốn để người khác biết. Chỉ cần những chấp niệm đó không làm tổn thương đến con dân Snezhnaya, thì cứ để anh ta tiếp tục làm theo ý mình cũng không sao.",
+      "title": "Về Noy..."
+    },
+    {
+      "text": "Vị quân vương mang tên Anastasya Feodorovna Snezhnaya là người lạnh nhạt, xa cách. Còn về Nastasya, những gì {F#cô}{M#cậu} thấy gần như đã là toàn bộ con người cô ấy rồi. Vậy {F#cô}{M#cậu} còn muốn nghe tôi kể từ đâu?",
+      "title": "Muốn tìm hiểu Anastasya - Điều thứ 1"
+    },
+    {
+      "text": "Nếu {F#cô}{M#cậu} thường xuyên uống cà phê cùng người dân Snezhnaya, chắc cũng biết họ thích đổ thật nhiều Hỏa Thủy và Smetana vào cà phê để chống lạnh trong những ngày tuyết rơi. Còn tôi thì quen uống mà không pha thêm gì cả, vị đắng thuần túy đó mới khiến người ta tỉnh táo và nhớ rõ mình đã nuốt xuống thứ gì. Tất nhiên, nếu {F#cô}{M#cậu} không quen thì hũ đường ở ngay bên cạnh, cứ tự nhiên.",
+      "title": "Muốn tìm hiểu Anastasya - Điều thứ 2"
+    },
+    {
+      "text": "Tôi nghĩ, tình yêu chỉ nói suông thì không có ý nghĩa gì. Bất kể dùng những lời lẽ hoa mỹ đến đâu để kể lại, để ca ngợi, cũng không thể che giấu sự cằn cỗi trong tâm hồn. Những người luôn miệng nhắc đến tình yêu, có lẽ chưa từng thực sự yêu ai, chẳng qua chỉ đang chìm đắm trong những ảo tưởng lãng mạn để tự cảm động chính mình mà thôi.\nTình yêu phải rơi xuống mặt đất, như tuyết rơi trên vai từng người cụ thể. Dù là yêu một người trong lòng hay yêu cả thế giới rộng lớn, tình yêu bằng hành động luôn khó khăn hơn tình yêu chỉ tồn tại trong tưởng tượng rất nhiều.",
+      "title": "Muốn tìm hiểu Anastasya - Điều thứ 3"
+    },
+    {
+      "text": "Sau khi nói chuyện với Thiên Lý, tôi càng chắc chắn rằng tôi và nó hoàn toàn đối lập, tuyệt đối không có khả năng hòa giải. Nó tự cho rằng mình yêu thế giới này sâu sắc, nhưng lại thản nhiên tuyên bố rằng nó chỉ không cho phép những tạo vật của mình bước vào ván cược vận mệnh thế giới, bất kể chúng ta có ý chí và sức mạnh đủ để tự bảo vệ hay không. Nó dùng máu của vô số người để xây nên bức tường bảo vệ thế giới, nhưng khi bức tường sắp sụp đổ, khi con người muốn tự cứu lấy mình, nó lại muốn diệt sạch tất cả. Tôi sẽ không khẳng định chỉ có tình yêu của mình mới là đúng đắn, nhưng tôi biết, luật pháp của nó nhất định là sai lầm.\nNó đã không còn ngày mai, nhưng những người trên mặt đất thì vẫn còn. Để họ được sống hạnh phúc, đó mới là thắng lợi của \"tình yêu\". Phải, tôi nghĩ như vậy. Ngoài hạnh phúc ra, tất cả đều không phải là tình yêu.",
+      "title": "Muốn tìm hiểu Anastasya - Điều thứ 4"
+    },
+    {
+      "text": "Xin lỗi, không ngờ lại nói nhiều chuyện nặng nề như vậy. Tôi không muốn nói những điều này với con dân của mình, bởi họ đã gánh chịu quá nhiều nỗi đau vì tôi rồi. Dấu chân của {F#cô}{M#cậu} đã đi qua bảy quốc gia, chứng kiến vô số niềm vui nỗi buồn của con người, nhưng nhiệt huyết trong lòng vẫn chưa từng lụi tắt. Tuy tôi không có ý tìm kiếm sự đồng tình, nhưng có lẽ {F#cô}{M#cậu} có thể hiểu được những gì tôi đã làm.\nNói chuyện lâu như vậy, cà phê cũng nguội mất rồi. Rót thêm một tách nữa đi, cũng thêm giúp tôi một muỗng đường.",
+      "title": "Muốn tìm hiểu Anastasya - Điều thứ 5"
+    },
+    { "text": "Toàn bộ thế giới này. Tôi muốn chúng được hạnh phúc.", "title": "Sở thích của Anastasya..." },
+    {
+      "text": "Thiên Lý vẫn còn sống... Ồ, {F#cô}{M#cậu} không hỏi về chuyện nặng nề đó sao? Để tôi nghĩ xem... Ừm... những danh hiệu chính thứ mà vị đại thần Domovoy bên Cục Nghi Lễ mấy năm nay đặt cho tôi càng ngày càng dài, giờ tôi chẳng còn nhớ nổi nữa. May mà Danica luôn có thể đọc thuộc, hơn nữa theo lễ nghi thì tôi cũng không cần phải chủ động tự giới thiệu.",
+      "title": "Phiền não của Anastasya..."
+    },
+    {
+      "text": "Táo nướng mật ong. Thịt hầm kèm dưa muối. Nước Lý Gai Băng Giá. Còn có cà phê nữa, cà phê đậm đặc, nửa cân pha được năm tách nhỏ. Hiệu quả tỉnh táo rất tốt, {F#cô}{M#cậu} cũng có thể thử xem.",
+      "title": "Món ăn yêu thích..."
+    },
+    {
+      "text": "Trái trên cây, rau củ ngoài đồng, gia súc khắp nơi, tất cả nguyên liệu đều là món quà quý giá mà thế giới ban tặng, nên đón nhận với lòng biết ơn.\nNói cách khác, thức ăn tồn tại để giúp con người sống tiếp, mang lại hơi ấm và sự an ủi, chứ không phải để thỏa mãn lòng hư vinh. Những món ăn vì bày biện mà cắt nguyên liệu thành từng mảnh vụn, hay phủ nước sốt đậm đặc đến mức không còn cảm nhận được hương vị nguyên bản, rồi dùng hàng chục cân nguyên liệu đắt đỏ chỉ để nấu ra một ngụm súp, những thứ đó luôn khiến tôi cảm thấy phiền chán và vô vị.",
+      "title": "Món ăn ghét..."
+    },
+    { "text": "Tôi rất thích. Cảm ơn tấm lòng của {F#cô}{M#cậu}.", "title": "Nhận Được Quà I" },
+    { "text": "Đã khiến {F#cô}{M#cậu} phải nhọc lòng rồi.", "title": "Nhận Được Quà II" },
+    {
+      "text": "Thì ra đây chính là sức mạnh phủ quyết thế giới mà {F#cô}{M#cậu} tìm được... Hửm? {F#Cô}{M#Cậu} nói đây là món ăn dành tặng cho tôi sao?",
+      "title": "Nhận Được Quà III"
+    },
+    {
+      "text": "\"Chúc mừng sinh nhật. Mong bầu trời của {F#cô}{M#cậu} mãi trong xanh rạng rỡ, mong nụ cười của {F#cô}{M#cậu} mãi phản chiếu ánh sáng lung linh của tình yêu. Mong trái tim từng mang đến niềm vui cho một tâm hồn cô độc nhưng biết ơn khác, sẽ mãi vui vẻ và khỏe mạnh.\"\nVậy thì, để tôi nói lại một lần nữa nhé. Chúc mừng sinh nhật, chúc {F#cô}{M#cậu} ngày mai sẽ hạnh phúc hơn ngày hôm qua.",
+      "title": "Sinh nhật..."
+    },
+    {
+      "text": "Tôi không tiến về phía trước chỉ vì bản thân mình, mà còn vì tất cả những người đang sát cánh cùng tôi... Vì cái lạnh khắc nghiệt mà họ phải chịu đựng.",
+      "title": "Cảm Giác Đột Phá - Khởi"
+    },
+    {
+      "text": "Chúng ta sống trong một thế giới mà mỗi người đều có tội với tất cả mọi người và mọi chuyện. Còn tôi là kẻ có tội hơn bất kỳ ai.",
+      "title": "Cảm Giác Đột Phá - Thừa"
+    },
+    {
+      "text": "Dẫu vậy, tôi vẫn muốn nói rằng... phải sống, phải tin tưởng, phải yêu thương. Chúng ta phải sống, và phải sống thật hạnh phúc. Phải tin rằng hạnh phúc là điều có thể đạt được.",
+      "title": "Cảm Giác Đột Phá - Chuyển"
+    },
+    {
+      "text": "Nào, hãy cùng tôi dùng những giọt nước mắt nóng bỏng của chúng ta, làm tan chảy lớp băng giá của thế giới cũ.",
+      "title": "Cảm Giác Đột Phá - Hợp"
+    }
+  ],
   "Columbina": [
     {
       "text": "{F#Cô}{M#Cậu} có thể gọi tôi là Columbina, Kuutar hay Nguyệt Thần đều được... Tôi đã quen với việc có nhiều tên gọi khác nhau rồi. Nếu cần thiết, tôi sẽ ban cho {F#cô}{M#cậu} phước lành của ánh trăng.",
@@ -684,6 +899,174 @@
       "title": "Cảm Giác Đột Phá - Chuyển"
     },
     { "text": "Xin hãy lắng nghe lời cầu nguyện và để cho ngọn gió dẫn lối.", "title": "Cảm Giác Đột Phá - Hợp" }
+  ],
+  "Danica": [
+    {
+      "text": "Tôi là Danica, hầu gái trưởng của Cung Điện Zapolyarny, tôi đã mong chờ khoảnh khắc này từ lâu. Trong thời gian cùng nhau làm việc, tôi sẽ tuân theo mệnh lệnh của Nữ Hoàng bệ hạ, cung cấp cho {F#cô}{M#cậu} sự hỗ trợ tận tâm nhất. Nếu có bất kỳ nhu cầu gì, xin hãy gọi tôi bất cứ lúc nào.",
+      "title": "Lần đầu gặp mặt..."
+    },
+    {
+      "text": "Bụi bặm là khởi đầu của sự lười biếng. Còn việc dọn dẹp, chưa bao giờ chỉ nhắm vào bụi bẩn.",
+      "title": "Nói chuyện phiếm - Bụi Bặm"
+    },
+    {
+      "text": "Càng gần trung tâm quyền lực, càng phải biết thu mình, để hành động thay cho lời nói.",
+      "title": "Nói chuyện phiếm - Thu Mình"
+    },
+    { "text": "Khụ, xin đừng kể chuyện cười trong những dịp trang trọng.", "title": "Nói chuyện phiếm - Chuyện Cười" },
+    { "text": "Mặt đường trơn trượt, xin hãy chú ý dưới chân.", "title": "Khi trời mưa..." },
+    {
+      "text": "Một hầu gái đã qua huấn luyện sẽ không vì tiếng động lớn bất ngờ mà đánh mất phong thái.",
+      "title": "Khi có sấm sét..."
+    },
+    { "text": "Tuyết dày sẽ che lấp sự thật.", "title": "Khi tuyết rơi..." },
+    {
+      "text": "Ở Snezhnaya, dù trời nắng đẹp đến đâu, tôi cũng không khuyến khích phơi quần áo ngoài trời. Nếu không, thứ thu về chỉ là một đống vỏ băng cứng ngắc.",
+      "title": "Ánh nắng thật chan hòa..."
+    },
+    { "text": "Yên tâm, phần vạt váy đã được gia cố và thêm trọng lượng.", "title": "Gió lớn quá..." },
+    {
+      "text": "Con đường thực sự thuộc về tôi, là con đường kéo dài từ biển cát vàng mênh mông này.",
+      "title": "Khi trong sa mạc..."
+    },
+    {
+      "text": "Đã hoàn tất việc thông gió buổi sáng. Nếu có lịch trình nào cần tôi theo dõi, xin cứ nói thẳng.",
+      "title": "Chào buổi sáng..."
+    },
+    { "text": "Đã đến giữa trưa rồi. Muốn một tách hồng trà để tỉnh táo không?", "title": "Chào buổi trưa..." },
+    {
+      "text": "Nhiều công việc chuẩn bị cho ngày hôm sau trong cung cần được hoàn thành vào ban đêm. Hửm? Tất nhiên tôi đang nói đến những công việc nội vụ. Còn những nhiệm vụ không tiện nói ra kia thì không nhất thiết phải chọn ban đêm, dù bất cứ lúc nào, tôi cũng có thể xử lý ổn thỏa.",
+      "title": "Chào buổi tối..."
+    },
+    { "text": "Không làm phiền thêm nữa, chúc ngủ ngon.", "title": "Chúc ngủ ngon..." },
+    {
+      "text": "Khi huấn luyện các hầu gái dự bị, tôi thường nói với họ rằng nguyên tắc của một hầu gái sơ cấp là tuyệt đối không được tự ý hành động. Sự chu đáo và nhiệt tình tự cho là đúng có thể dẫn đến thất lễ và vượt quá phận sự, còn những ý tưởng bất chợt nảy ra đôi khi lại khiến mọi chuyện hỏng bét.",
+      "title": "Về bản thân Danica - Huấn Luyện"
+    },
+    {
+      "text": "Lý tưởng cao nhất của một hầu gái là trở thành trợ thủ vô hình, chính xác như đồng hồ, âm thầm như bóng tối, yên tĩnh như món nội thất, nhưng cũng vững chắc như lớp đất đóng băng mùa đông, âm thầm nâng đỡ uy quyền của bệ hạ.",
+      "title": "Về bản thân Danica - Lý Tưởng Cao Nhất"
+    },
+    {
+      "text": "Do tính chất đặc thù của công việc, luôn có những người muốn mượn cớ trò chuyện để dò hỏi về tình hình và động tĩnh trong cung. Tất nhiên, những màn thăm dò có dụng ý như vậy thường bị tôi chặn đứng chỉ sau đôi ba câu. Nhưng {F#cô}{M#cậu} là một vị khách biết giữ chừng mực, hơn nữa bầu không khí trò chuyện cũng vô cùng dễ chịu. Vì vậy, tôi không ngại kéo dài thời gian trò chuyện thêm chút nữa.",
+      "title": "Về chúng ta - Trò Chuyện"
+    },
+    {
+      "text": "Những lời thăm dò khi mới gặp mặt quả thực có phần thất lễ, mong {F#cô}{M#cậu} bỏ qua cho. Những năm qua, tôi đã chứng kiến quá nhiều người bộc lộ bản chất thật khi đứng trước ranh giới sinh tồn. Khi mùa đông khắc nghiệt ập đến, củi lửa sắp tàn, có người chọn san sẻ, có người chọn cướp đoạt. Điều này vốn không có đúng sai, chẳng qua đó chỉ là dáng vẻ khác nhau của mỗi người khi bị vận mệnh dồn vào đường cùng. Thế nhưng, {F#cô}{M#cậu} vốn có thể ngồi yên bên lò sưởi, lại vì kẻ yếu mà bước vào trong gió tuyết... Tôi thực lòng kính trọng {F#cô}{M#cậu}. Trên chặng đường phía trước, dù không có lệnh của Nữ Hoàng, tôi cũng sẵn lòng làm người thêm củi cho {F#cô}{M#cậu}.",
+      "title": "Về chúng ta - Kính Trọng"
+    },
+    {
+      "text": "Bệ hạ từng chạm vào Chốt Tinh Tú của tôi và nói rằng, dưới lớp tinh thể trong suốt ấy dường như ẩn giấu một tia sét vùi sâu trong lớp tuyết đầu mùa. Nó âm thầm ẩn mình, nhưng có thể bất chợt bùng lên trong bất kỳ đêm dài nào, soi sáng tất thảy bóng tối.",
+      "title": "Về Chốt Tinh Tú..."
+    },
+    {
+      "text": "Khi đầu óc rối bời, tôi sẽ dọn dẹp kỹ lưỡng một lượt. Sắp xếp mọi thứ vào đúng vị trí, chính xác đến từng li, điều này có thể giúp tôi lấy lại được sự bình yên trong tâm hồn.",
+      "title": "Có gì muốn chia sẻ không..."
+    },
+    {
+      "text": "Cá Voi Vây Sương rất thân thiện với con người, nhưng khi săn mồi, sức uy hiếp vừa tao nhã vừa chí mạng của chúng đủ khiến cả vùng biển phải khuất phục, chúng là những kẻ săn mồi hàng đầu bẩm sinh. Sao? {F#Cô}{M#Cậu} nói kiểu tóc của tôi gợi nhớ đến dáng vẻ của Cá Voi Vây Sương? Thật sự giống đến vậy sao? Hmm...",
+      "title": "Những kiến thức thú vị..."
+    },
+    {
+      "text": "Cuộc đời ngắn ngủi của người thường khi đặt cạnh ánh hào quang bất diệt của bệ hạ khó tránh khỏi trở nên nhỏ bé, tựa như ngọn nến leo lét giữa đêm tuyết. Đôi mắt của bệ hạ không chỉ phản chiếu ánh đèn của con người, mà còn bao dung vô số sinh linh fae cùng từng tấc đất lạnh giá của Snezhnaya... Trên vùng băng nguyên rộng lớn và hoang vắng này, ánh sáng và hơi ấm vốn đã mong manh, nên chỉ riêng việc \"được nhìn thấy\" đã là một loại tình yêu rồi.",
+      "title": "Về Nữ Hoàng bệ hạ..."
+    },
+    {
+      "text": "Tư lệnh Druzhna. Thực lực xuất chúng, phong thái đường hoàng, lòng trung thành với bệ hạ không cần nghi ngờ. Trên đây là những nhận xét khách quan của tôi với tư cách hầu nữ cung đình, không xen lẫn ý kiến cá nhân.",
+      "title": "Về Vesna - Nhận Xét Khách Quan"
+    },
+    {
+      "text": "Ai cũng biết fae là chủng tộc trường sinh bất tử, dù đã hơn trăm tuổi vẫn được xem là còn trẻ. Còn về Vesna, nếu quy đổi sang tuổi của loài người, có lẽ tâm trí và cách hành xử của cô ấy cũng chỉ tương đương một đứa trẻ mà thôi. Trẻ con nói năng không kiêng dè, vốn không nên chấp nhặt. Nhưng nếu lần sau cô ấy còn lén buộc tóc tôi vào chân ghế khi tôi ngồi xuống thì tôi sẽ cắt chùm tóc xoắn ốc sau đầu cô ấy làm chổi quét lông vàng... Khụ, thất lễ rồi. Trên đây chỉ là quan điểm cá nhân của tôi.",
+      "title": "Về Vesna - Quan Điểm Cá Nhân"
+    },
+    {
+      "text": "Khi còn nhỏ, tôi từng nghĩ rằng nếu có được tuổi thọ vô tận, sẽ có thể nắm giữ mọi thứ mình muốn. Nhưng sau khi biết được bí mật của thầy, tôi mới hiểu đằng sau sinh mệnh còn ẩn chứa một cái giá khác. Đó là khi tất cả những người và vật bên cạnh đều lần lượt mất đi, tôi vẫn phải một mình gánh chịu nỗi đau không có hồi kết. Với tôi, thầy không chỉ là người truyền dạy kỹ năng chiến đấu, mà còn là người đã dạy tôi cách dùng thân xác phàm nhân để giữ vững niềm tin trong đêm đông giá rét, cách đối diện với những cuộc chia ly kéo dài. Chừng nào tôi còn bước tiếp trên con đường của thầy, cái chết sẽ không thể mang thầy đi... thầy sẽ mãi sống trong tim tôi.",
+      "title": "Về Capitano..."
+    },
+    {
+      "text": "Sau khi đến Cung Điện Zapolyarny trò chuyện với bệ hạ, thỉnh thoảng ngài ấy sẽ đưa cho Vesna những chiếc bánh nhỏ mà mình mang theo. Có lần tôi đi ngang qua, Vesna vừa làm mặt xấu vừa gọi tôi là \"em gái\", sau đó mỗi lần ngài ấy đến sẽ mang thêm cho tôi một phần. Ngoài thân phận thị trưởng Snezhnaya, ngài ấy còn là một bậc trưởng bối hiền từ. Tôi trân trọng tấm lòng đó, dù phần của tôi lần nào cũng bị Vesna ăn hết sạch. Hừ, nhường cho cô ấy vậy.",
+      "title": "Về Pulcinella..."
+    },
+    {
+      "text": "Rõ ràng tôi và Fagio có nhiều chuyện để nói với nhau hơn. Tiếc là Sandrone không lắp mô đun ngôn ngữ cho cô ấy, nên hiện tại, chúng tôi chủ yếu giao tiếp bằng cách gật đầu và ra hiệu bằng tay.",
+      "title": "Về Sandrone..."
+    },
+    {
+      "text": "Ngay cả ở Sumeru, cũng rất khó tìm được một học giả nghiên cứu xuất sắc như vậy.",
+      "title": "Về Mitya..."
+    },
+    { "text": "Bởi vậy, Thiếu Tá Valeriy cũng thường rất khó tìm được anh ấy. Phụt...", "title": "Về Valeriy..." },
+    {
+      "text": "Tính cách của cô Vodyanitsa hẳn sẽ rất hợp với Vesna. Vì vậy, tôi chân thành hy vọng hai người họ đừng có tụ lại quậy phá cùng nhau. Ít nhất là đừng làm vậy trong Cung Điện Zapolyarny, càng đừng để bệ hạ trông thấy. Nếu không, hậu quả sẽ là một mớ hỗn loạn khó lòng thu xếp.",
+      "title": "Về Vodyanitsa..."
+    },
+    {
+      "text": "Ở sa mạc, mọi người đều biết đến danh hiệu Sư Tử Lửa, tôi và cô ấy có thể nói là không đánh không quen biết. Cô ấy là người phóng khoáng, đến nay chúng tôi vẫn giữ liên lạc qua thư từ. Trong thư có thể bỏ qua những lời lẽ khách sáo, cũng không cần đắn đo câu chữ, việc gọi nhau là \"anh em, chị em\", chính là sự tin tưởng cao nhất giữa lính đánh thuê.",
+      "title": "Về Dehya..."
+    },
+    {
+      "text": "Tôi từng bị cuốn vào một vụ án ở Fleuve Cendre Fontaine, khi ấy chứng cứ tại hiện trường rất bất lợi cho tôi. Với tư cách là \"người dọn dẹp hiện trường\" của vụ việc đó, cô Emilie đã làm việc không ngừng nghỉ, cuối cùng tìm ra bằng chứng mới giúp tôi được minh oan. Sau đó tôi muốn chuẩn bị quà để cảm ơn nhưng cô ấy đã khéo léo từ chối, nói rằng đây chỉ là công việc của mình, nếu nhất định muốn cảm ơn thì một bông hoa là đủ. Thế là, sự quen biết của chúng tôi bắt đầu từ một bông Lily Ánh Sáng Hồ Nước.",
+      "title": "Về Emilie..."
+    },
+    {
+      "text": "Danica Postelnitskaya, hiện là hầu gái trưởng cung đình. Còn muốn biết thêm điều gì nữa không? Giải đáp thắc mắc cho khách quý cũng là bổn phận của hầu gái. Chỉ cần không liên quan đến bí mật cung đình, tôi rất vui lòng mang đến cho {F#cô}{M#cậu} câu trả lời cùng một tách trà nóng.",
+      "title": "Muốn tìm hiểu Danica - Điều thứ 1"
+    },
+    {
+      "text": "Duyên phận giữa gia tộc Postelnitskaya và bệ hạ bắt đầu từ thời bà ngoại tôi. Từ khi còn nhỏ, bà ngoại và mẹ đã nhiều lần kể cho tôi nghe về ân tình mà Nữ Hoàng bệ hạ đã dành cho gia tộc. Hai người còn tận tay dạy tôi lễ nghi cung đình, dặn dò hết lần này đến lần khác rằng phải trở thành một hầu gái đủ tư cách để phục vụ Nữ Hoàng bệ hạ. Thế nhưng sự rèn giũa khắt khe ấy lại khơi dậy tính ngang bướng trong tôi khi còn trẻ. Nó khiến tôi dừng lại trên con đường đã được định sẵn, lần đầu tiên nghiêm túc tự hỏi bản thân muốn gì.",
+      "title": "Muốn tìm hiểu Danica - Điều thứ 2"
+    },
+    {
+      "text": "Khi mười mấy tuổi, tầm mắt của tôi chỉ giới hạn trong vài ô cửa chạm khắc của cung điện. Tôi luôn mong được ra ngoài dạo chơi, muốn biết thế giới bên ngoài gió tuyết rốt cuộc trông như thế nào. Sau đó nhờ một câu động viên của bệ hạ, bà ngoại vốn cố chấp của tôi cũng đành nhượng bộ. Nhưng mẹ tôi lại có tính toán riêng, mẹ đăng ký cho tôi tham gia kỳ tuyển chọn của Druzhna, tin chắc rằng tôi chỉ chịu khổ được vài ngày rồi sẽ khóc lóc trở lại. Có lẽ mẹ đã quên mất rằng trước khi trở thành hầu gái, chính mẹ cũng từng bất chấp phản đối để làm một nhà mạo hiểm. Kết quả không cần nói nhiều, tôi không chỉ vượt qua kỳ sát hạch, mà còn trở thành học trò của thầy Capitano.",
+      "title": "Muốn tìm hiểu Danica - Điều thứ 3"
+    },
+    {
+      "text": "Cuộc sống mạo hiểm khó tránh khỏi cảnh màn trời chiếu đất. Để tôi có một môi trường trưởng thành ổn định, mẹ đã một mình trở về Snezhnaya. Mẹ hiếm khi nhắc đến cha, như thể cố tình để cái tên đó lại trong quá khứ. Sau này khi tôi quyết định đến Sumeru làm lính đánh thuê, mẹ không sắp xếp con đường phía trước cho tôi, chỉ cho tôi biết nơi đội lính đánh thuê của cha đóng quân. Có đến được hay không, có ở lại được hay không, tất cả đều phải dựa vào chính tôi.\nMẹ có lẽ không muốn nhìn lại những tháng ngày đan xen giữa đao kiếm và cát bụi ấy, nhưng mẹ chưa bao giờ nghi ngờ tầm quan trọng của cha trên chiến trường. Rời khỏi mái nhà bình yên ở Snezhnaya, cũng không phải để tìm đến một nơi chở che khác. Đội của cha chỉ là điểm khởi đầu để tôi bước chân vào biển cát. Còn thứ thực sự đưa tôi vượt qua bão cát, chính là đôi cánh trưởng thành từng chút một của chính tôi.",
+      "title": "Muốn tìm hiểu Danica - Điều thứ 4"
+    },
+    {
+      "text": "Trong tám năm làm lính đánh thuê, tôi từng đi qua hai vùng đất tương phản của Sumeru là sa mạc và rừng mưa, lời tiên tri về ngày tận thế ở Fontaine từng vang vọng bên tai, từng nghe về giấc mộng dài nơi vùng đất có thần linh ở Liyue, cũng từng tận mắt chứng kiến vùng biển ở Inazuma chìm trong bão sét...\nNgười đời luôn muốn tìm một lời giải thích hợp lý cho thiên tai và nhân họa, như thể chỉ cần hiểu rõ nguyên nhân thì có thể phòng tránh trước. Nhưng lại quên mất rằng quy luật bắt nguồn từ trời cao, vốn không cần lý lẽ. Nếu như trước đây, tình cảm của tôi dành cho Nữ Hoàng bệ hạ chỉ đơn thuần là lòng biết ơn, thì chuyến hành trình này đã giúp tôi thực sự hiểu được hoài bão của bệ hạ. Đó chính là lý do tôi chọn trở về Snezhnaya.",
+      "title": "Muốn tìm hiểu Danica - Điều thứ 5"
+    },
+    {
+      "text": "Có những ngư dân già sau khi đục một lỗ trên mặt băng, việc đầu tiên họ làm là đổ Hỏa Thủy xuống dưới, nói rằng phải kính lễ Thủy Thần thì cá mới chịu cắn câu. Theo những gì tôi gặp được ở Fontaine, tôi lại cho rằng nên thả xuống vài chiếc bánh ngọt mới đúng.",
+      "title": "Sở thích của Danica..."
+    },
+    {
+      "text": "Khi du ngoạn Liyue, tôi từng nghe câu \"lấy độc trị độc\". Vậy nếu nghe nhiều chuyện cười, liệu có thể nâng cao ngưỡng cười không? {F#Cô}{M#Cậu} có quen ai hay kể chuyện cười không? Tôi muốn thử xem cách này có hiệu quả không.",
+      "title": "Phiền não của Danica..."
+    },
+    {
+      "text": "Tôi thích những món ăn được nghiêm túc chế biến, có thể phát huy hương vị nguyên bản của nguyên liệu đến mức tối đa. Biến những nguyên liệu tươi ngon thành món ăn dở tệ cũng chẳng khác nào phạm tội lãng phí tài nguyên. Đây cũng là lý do vì sao \"Sổ Tay Quản Gia Hoàng Cung Postelnitskaya\" lại ghi chép vô số công thức nấu ăn, và tôi sẽ không bao giờ qua loa với bất kỳ món nào.",
+      "title": "Món ăn yêu thích..."
+    },
+    {
+      "text": "So với bản thân món ăn, nguồn gốc của nó mới là điều thực sự đáng chú ý. Đối với tôi mà nói, bất kỳ món ăn nào từng qua tay Vesna, tôi đều phải cảnh giác cao độ.",
+      "title": "Món ăn ghét..."
+    },
+    {
+      "text": "{F#Cô}{M#Cậu} có phiền không nếu tôi ghi lại công thức món này vào \"Sổ Tay Quản Gia Hoàng Cung Postelnitskaya\" không?",
+      "title": "Nhận Được Quà I"
+    },
+    { "text": "Có thể nếm ra được, đây là món ăn được làm bằng cả tấm lòng.", "title": "Nhận Được Quà II" },
+    {
+      "text": "Nấu nướng là một trong những bổn phận cơ bản của hầu gái, lần sau cứ giao cho tôi nhé.",
+      "title": "Nhận Được Quà III"
+    },
+    {
+      "text": "Chúc mừng sinh nhật. Thực đơn hôm nay được tôi lên kế hoạch dựa theo sở thích ăn uống của {F#cô}{M#cậu}, hy vọng sẽ hợp khẩu vị. Ngoài ra, tôi có để ý thấy vạt áo của {F#cô}{M#cậu} và người bạn đồng hành nhỏ bị dính tuyết rồi, tôi đã chuẩn bị sẵn quần áo mặc ở nhà mềm mại, rộng rãi trong phòng thay đồ. Quần áo thay ra tôi sẽ sắp xếp chu đáo, sáng mai khi đưa đến phòng khách sẽ phẳng phiu, thơm tho như mới. Vậy nên hôm nay, xin hãy gác lại mọi muộn phiền, thoải mái tận hưởng khoảng thời gian dành riêng cho mình nhé.\nTôi ư? Cảm ơn đã quan tâm. Được lặng lẽ ở bên {F#cô}{M#cậu} trong một ngày như thế này, đối với tôi cũng là dịp thư giãn hiếm có.",
+      "title": "Sinh nhật..."
+    },
+    { "text": "Bước chân nhanh nhẹn, bám sát mục tiêu.", "title": "Cảm Giác Đột Phá - Khởi" },
+    { "text": "Khay không rung, đỡ đòn không lùi.", "title": "Cảm Giác Đột Phá - Thừa" },
+    {
+      "text": "Nến thắp bao nhiêu, rèm buông bao tấc, bao tiếng bước chân... Không được phép sai sót một chút nào.",
+      "title": "Cảm Giác Đột Phá - Chuyển"
+    },
+    {
+      "text": "Nhưng kỹ năng dù sao cũng có giới hạn, chỉ có niềm tin mới có thể hóa thành lưỡi rìu chém tan núi băng. Một khi đã chung niềm tin, thì từ nay về sau dù có rơi vào tuyệt cảnh, cũng sẽ không còn phải một mình bước đi.",
+      "title": "Cảm Giác Đột Phá - Hợp"
+    }
   ],
   "Durin": [
     {
@@ -2467,7 +2850,7 @@
       "title": "Về Kaeya..."
     },
     {
-      "text": "Nghe Amber nói, cô ấy đã bàn bạc với đội trưởng Jean rồi, một thời gian nữa sẽ có thêm vài trinh sát viên không thuộc Kỵ Sĩ Trinh Sát đến giúp cô ấy. Thật đáng mừng, cuối cùng cô ấy cũng không phải một mình bay qua bay lại trên bầu trời Thành Mondstadt nữa. Nhưng nghĩ lại thì, liệu quy định và đề thi của bằng bay lượn có phải cũng quá lỗi thời rồi không? Có lẽ cũng đã đến lúc cập nhật lại nó?",
+      "text": "Nghe Amber nói, cô ấy đã bàn bạc với đội trưởng Jean rồi, một thời gian nữa sẽ có thêm vài trinh sát viên không thuộc Kỵ Sĩ Trinh Thám đến giúp cô ấy. Thật đáng mừng, cuối cùng cô ấy cũng không phải một mình bay qua bay lại trên bầu trời Thành Mondstadt nữa. Nhưng nghĩ lại thì, liệu quy định và đề thi của bằng bay lượn có phải cũng quá lỗi thời rồi không? Có lẽ cũng đã đến lúc cập nhật lại nó?",
       "title": "Về Amber..."
     },
     {
@@ -2476,7 +2859,11 @@
     },
     {
       "text": "Noelle vẫn chưa trở thành kỵ sĩ chính thức à, đã lâu như vậy rồi, tôi cứ tưởng cô ấy đã vượt qua thí luyện kỵ sĩ rồi chứ... Không biết Varka đang nghĩ gì, chẳng lẽ định chuẩn bị một cuộc thí luyện siêu cấp dành cho Noelle? Vậy thì danh hiệu kỵ sĩ của cô ấy phải lợi hại đến mức nào, mới xứng với thời gian khổ luyện dài như vậy chứ...",
-      "title": "Về Noelle..."
+      "title": "Về Noelle - Thí Luyện"
+    },
+    {
+      "text": "Nghĩ lại thì... biết đâu lý do mà đến tận bây giờ Noelle mới trở thành kỵ sĩ thực ra cũng tương tự như việc tôi và Klee gia nhập Đội Kỵ Sĩ từ rất sớm? Với một số người, danh hiệu kỵ sĩ ít nhiều cũng là một sự ràng buộc cần thiết, nhưng với một số người khác, nó lại từng là một gánh nặng ngoài ý muốn. Hah, các vị đội trưởng đúng là có lắm chuyện phải lo thật đấy... may mà cuối cùng mọi chuyện đều ổn?",
+      "title": "Về Noelle - Lý Do"
     },
     {
       "text": "Ấn tượng sâu sắc nhất của tôi về Eula là tiếng giày của cô ấy khi đạp lên sàn. Chỉ cần cô ấy bước nhanh một chút, dù cách cả một tầng lầu tôi vẫn nghe thấy tiếng \"cộp cộp cộp\" vang lên, vừa vang vừa có sức xuyên thấu, giống như kiếm thuật của Eula vậy... ấn tượng sâu sắc đến mức không thể quên được.",
@@ -3579,6 +3966,194 @@
       "title": "Cảm Giác Đột Phá - Hợp"
     }
   ],
+  "Valeriy": [
+    {
+      "text": "Chỉ Huy Đội Nhiệm Vụ Đặc Biệt, Lữ Đoàn Lựu Đạn Cận Vệ Số 1, Valeriy xin được báo cáo. Tôi có thể chiến đấu ở tiền tuyến, thâm nhập khu vực nguy hiểm để trinh sát vũ trang hoặc bảo vệ nhân vật quan trọng hay các cơ sở trọng điểm. Tất nhiên, cá nhân tôi mong muốn được cùng đồng đội của {F#cô}{M#cậu} tạo thành một đội hành động chuẩn xác, dùng sự phối hợp chặt chẽ để ứng phó với mọi thử thách.",
+      "title": "Lần đầu gặp mặt..."
+    },
+    {
+      "text": "Đến mốc thời gian kiểm tra tiến độ huấn luyện của các đơn vị rồi.",
+      "title": "Nói chuyện phiếm - Mốc Thời Gian"
+    },
+    {
+      "text": "Đã quyết định điểm đến tiếp theo chưa? Hãy nhớ lập phương án hành động và trinh sát trước nhé, nếu cần thì tôi có thể giúp.",
+      "title": "Nói chuyện phiếm - Phương Án Dự Kiến"
+    },
+    {
+      "text": "Trong những trận chiến dài, kiểm soát sức mạnh vừa đủ, tiết kiệm thể lực là kỹ năng buộc phải nắm vững.",
+      "title": "Nói chuyện phiếm - Kiểm Soát Chính Xác"
+    },
+    {
+      "text": "Ở Snezhnaya, mưa thuần túy không phải chuyện thường thấy, hơi nước phần lớn đều đã hóa thành tuyết. Tôi và các chiến sĩ trong doanh trại đều thích những ngày tuyết rơi thuần túy hơn. So với ẩm ướt và lầy lội, cái lạnh khô ráo mới thực sự sảng khoái.",
+      "title": "Khi trời mưa..."
+    },
+    { "text": "Tiếng sấm vui tai, như tiếng nổ mìn trong hầm mỏ.", "title": "Khi có sấm sét..." },
+    {
+      "text": "Thời tiết đẹp, tầm nhìn rất tốt, nhưng như vậy cũng có nghĩa là sẽ có thể quan sát chúng ta từ xa... Chưa chắc đã là điều tốt đâu.",
+      "title": "Ánh nắng thật chan hòa..."
+    },
+    {
+      "text": "Gió mạnh sẽ khiến ngọn lửa bùng cháy dữ dội hơn, và mang theo khói bụi đi rất xa. Trong thời tiết như thế này, nếu muốn nhóm lửa nấu ăn, tốt nhất nên đào một cái bếp lò kín.",
+      "title": "Gió lớn quá..."
+    },
+    {
+      "text": "Khô hạn và nắng nóng là kẻ thù của mọi người... Tạm thời tôi chưa vượt qua được nó...",
+      "title": "Khi trong sa mạc..."
+    },
+    {
+      "text": "Dậy đúng giờ thật đấy, nếu ai cũng như vậy thì thế giới này với tôi sẽ vô cùng tuyệt vời. Tất nhiên, các thương nhân đồng hồ cũng sẽ thất nghiệp hàng loạt mất.",
+      "title": "Chào buổi sáng..."
+    },
+    {
+      "text": "Theo đánh giá của {F#cô}{M#cậu}, chúng ta nên nhóm lửa nấu ăn, làm một bữa nóng hổi, hay là dùng lương khô ứng phó cho xong?",
+      "title": "Chào buổi trưa..."
+    },
+    {
+      "text": "Khi đêm xuống, con người dễ bình tĩnh và tập trung tinh thần hơn, rất thích hợp để làm những công việc tỉ mỉ. Tôi cần sáu phút để kiểm tra khiên và pháo, nếu có vũ khí hay trang bị nào cần bảo dưỡng thì cứ giao cho tôi.",
+      "title": "Chào buổi tối..."
+    },
+    {
+      "text": "Đến giờ rồi, để giữ sức cho ngày mai, nên đi nghỉ ngơi thôi, việc canh gác cứ để tôi lo. À, thêm một điều nữa. Nếu thức dậy mà thấy lửa đã tắt, trên người đắp áo quân phục, đừng ngạc nhiên nhé. Nguồn sáng trong đêm tối rất dễ thu hút rắc rối không đáng, ẩn mình kín đáo luôn là thượng sách.",
+      "title": "Chúc ngủ ngon..."
+    },
+    {
+      "text": "Trên chiến trường chính diện, các quy tắc giao tranh thường rõ ràng và dễ hiểu. Ngược lại, khi thực hiện các nhiệm vụ bảo vệ nhân vật quan trọng, cơ sở trọng yếu hay thu thập tình báo, các chiến sĩ thường rất khó xác định được \"ranh giới hợp lý\" và \"phương án chắc chắn nhất\". Những nhiệm vụ này đòi hỏi chúng tôi phải được kiểm tra toàn diện về kỹ năng. Chính vì thế, chúng tôi đã tuyển chọn những nhân tài từ Lữ Đoàn Lựu Đạn Cận Vệ để lập ra Đội Nhiệm Vụ Đặc Biệt. Các chiến sĩ trong đội không chỉ có khả năng chiến đấu cá nhân ưu tú, mà quý giá hơn chính là khả năng ứng biến linh hoạt và kinh nghiệm giải quyết đủ loại vấn đề. Chúng tôi giống như sự kết hợp giữa chiến sĩ, đặc công và điều tra viên trọng án vậy.",
+      "title": "Về bản thân Valeriy - Đội Nhiệm Vụ Đặc Biệt"
+    },
+    {
+      "text": "Tôi đã ở cấp bậc thiếu tá này khá lâu rồi. Không gian để thăng tiến à? Không phải là không có cơ hội. Nhưng tôi không muốn chôn chân trong văn phòng hay sở chỉ huy. Trực tiếp ra tiền tuyến quan sát tình hình và điều động quân đội, mới có thể thực hiện công việc chính xác và hiệu quả được. Dẫn theo những chiến sĩ ưu tú chinh phạt ma vật mạnh mẽ cũng khiến tôi thấy ý nghĩa hơn nhiều. Mặt khác, với yêu cầu về tố chất chiến sĩ của Đội Nhiệm Vụ Đặc Biệt, việc tập hợp đủ quân số biên chế hiện tại đã là giới hạn rồi. Nghĩ vậy thì quy mô đội và cấp bậc của tôi có lẽ sẽ còn duy trì như vậy trong thời gian dài hơn nữa.",
+      "title": "Về bản thân Valeriy - Thiếu Tá"
+    },
+    {
+      "text": "Chỉ xét về thực lực, dù huy động toàn bộ lực lượng trong doanh trại cũng không thể áp chế được một chiến sĩ ở đẳng cấp của {F#cô}{M#cậu}. Còn về thành tựu, {F#cô}{M#cậu} lại càng là nhân vật huyền thoại, đủ để gắn đầy huy chương lên quân phục... Vì thế, tôi rất kính trọng {F#cô}{M#cậu}.",
+      "title": "Về chúng ta - Những Con Đường Khác"
+    },
+    {
+      "text": "Nhưng để nói về mục tiêu lâu dài, tôi tin rằng chúng ta có chung chí hướng. Theo tin tình báo, {F#cô}{M#cậu} luôn tích cực giúp đỡ người dân ở nhiều quốc gia, nỗ lực duy trì sự an toàn cho những nơi đông dân cư, đó cũng chính là hướng mà tôi đang phấn đấu. Người lính đánh bại kẻ thù không phải để giành lấy công huân hay vinh quang, mà là vì cuộc sống ổn định của thật nhiều đồng bào. Nếu {F#cô}{M#cậu} cần, có thể tận dụng những kinh nghiệm tôi đúc kết được để quản lý đội ngũ, biết đâu sau này sẽ phát huy được sức chiến đấu đáng kinh ngạc hơn...",
+      "title": "Về chúng ta - Mục Tiêu Chung"
+    },
+    {
+      "text": "Được thần linh công nhận, được sử dụng sức mạnh nguyên tố, tôi cảm thấy rất vinh hạnh. Nhưng dù chưa từng có được sức mạnh này, tôi vẫn sẽ rèn luyện đủ kỹ năng chiến đấu để đạt được thực lực như hiện tại. Thể lực cơ bản của chiến sĩ, kỹ thuật sử dụng các loại vũ khí, cái nào cũng không được bỏ qua.",
+      "title": "Về \"Vision\"..."
+    },
+    {
+      "text": "Những bài luyện tập cơ bắp tại chỗ khá phổ biến trong giới quân nhân và thợ mỏ Snezhnaya, nhiều người còn mặc cả trang phục và trang bị để thử thách bản thân với xà đơn và chống đẩy một tay. Ngoài ra còn có một số điệu nhảy theo tư thế đứng lên ngồi xuống, rất có lợi cho việc rèn luyện toàn diện phần cốt lõi và hai chân... Muốn xem tôi nhảy à? Tiếc là cái này tôi thực sự không biết.",
+      "title": "Có gì muốn chia sẻ không..."
+    },
+    {
+      "text": "Cả quân đội chính quy lẫn Druzhna đều có \"khối quân nhạc\" riêng, với tiêu chuẩn khá khắt khe về mọi mặt. Tôi từng quan sát các buổi tập của họ, đôi khi một số binh sĩ bị chỉ huy mắng thậm tệ vì lạc điệu, nhưng tôi lại hoàn toàn không nhận ra điều đó... Phải chăng là tôi thiếu trình độ cơ bản về âm nhạc?",
+      "title": "Những kiến thức thú vị..."
+    },
+    {
+      "text": "Là một thiếu tá, những chiến lược vĩ mô còn quá xa vời với tôi. Nhưng qua những cuộc trò chuyện với đồng nghiệp và người dân, tôi cảm nhận được tâm huyết mà Nữ Hoàng đã dành cho Snezhnaya. Người nhất định sẽ dẫn dắt Snezhnaya đến tương lai tươi sáng nhất. Vì thế, sứ mệnh cao cả nhất của tôi là giữ cho Đội Nhiệm Vụ Đặc Biệt luôn ở trạng thái sẵn sàng chiến đấu tốt nhất, hoàn thành mọi nhiệm vụ mà Nữ Hoàng giao phó. Chỉ cần Nữ Hoàng ban lệnh, tôi sẽ dẫn toàn đội xông pha vào những chiến trường hiểm ác nhất, đó sẽ là vinh quang tột bậc của chúng tôi.",
+      "title": "Về \"Nữ Hoàng\" bệ hạ..."
+    },
+    {
+      "text": "Thông thường, khi hầu gái trưởng hoàng gia Danica truyền đạt mệnh lệnh cho các đội thông thường, người tiếp nhận đều là nhân vật ở cấp thượng tá. Tôi cứ tưởng cô Danica là người cực kỳ nghiêm khắc và thận trọng, có lẽ sẽ xác minh kỹ từng chi tiết. Vì vậy, trước lần hợp tác trước, tôi đã chuẩn bị rất chu đáo, thậm chí còn dành thêm thời gian dự phòng cho nhiệm vụ. Nào ngờ, phong cách xử lý công việc của cô ấy lại cực kỳ gọn gàng, thời gian thực tế chỉ bằng hai phần mười so với dự kiến, mà vẫn luôn giữ được sự thanh lịch và phong độ. Quả xứng đáng là cận thần của Nữ Hoàng bệ hạ...",
+      "title": "Về Danica..."
+    },
+    {
+      "text": "Ngài Capitano không phải cấp trên trực tiếp của tôi, nhưng Đội Nhiệm Vụ Đặc Biệt đã may mắn được hành động cùng đơn vị của ngài ấy vài lần. Tầm ảnh hưởng của ngài ấy với các chiến binh Snezhnaya vô cùng sâu sắc. Ngay từ khi tôi còn đang huấn luyện nhập ngũ, giáo trình và điều lệnh chúng tôi sử dụng đã được ngài ấy cải tiến, rồi còn rất nhiều chiến binh xuất sắc đã học hỏi kỹ năng chiến đấu từ ngài ấy... Sau khi nghe tin về chuyện xảy ra với chỉ huy Capitano ở Natlan, tôi và tất cả đồng đội đều vô cùng đau lòng... Nhưng cũng rất tự hào. Nếu nói rằng các chiến binh Snezhnaya cần một tấm gương, thì ngoài ngài Capitano ra còn ai xứng đáng hơn đây?",
+      "title": "Về Capitano..."
+    },
+    {
+      "text": "Quan Chấp Hành Sandrone có lẽ là người cải tiến Tàu Lục Chiến xuất sắc nhất. Cô ấy đã phát triển dòng sản phẩm \"Quân Đoàn B.O.S.C.O\", với hiệu năng tổng hợp cao hơn gần bảy mươi phần trăm so với dòng sản xuất hàng loạt. Gọi đó là mẫu hoàn toàn mới với vỏ ngoài như cũ cũng không sai. Trước đây tôi từng có vài cấp dưới được điều động dưới quyền chỉ huy của cô ấy, tham gia bảo vệ Cục Thiết Kế Thí Nghiệm Nod-Krai, và tất cả bọn họ đều rất kính trọng nhân vật này. Có thể thấy cô ấy là một Quan Chấp Hành xuất sắc, hội tụ cả tài năng nghiên cứu lẫn năng lực chỉ huy.",
+      "title": "Về Sandrone..."
+    },
+    {
+      "text": "Nghe nói nghị sĩ Tartaglia xuất thân từ gia đình bình dân, tôi vẫn chưa có dịp trò chuyện sâu với anh ấy... Nhưng qua quan sát, tôi thấy anh ấy thẳng thắn, đối xử với cấp dưới khá tốt. Từ tình hình điều động trong quân đội cũng có thể thấy, những cấp dưới đáng tin cậy nhất của ngài Capitano đều được sắp xếp dưới trướng anh ấy. Tôi cũng muốn làm quen, chỉ tiếc chưa có cơ hội thích hợp... Trực tiếp tìm anh ấy đánh một trận sao? {F#Cô}{M#Cậu} nói thật đấy à?",
+      "title": "Về Childe..."
+    },
+    {
+      "text": "Vì thuộc hai quân chủng khác nhau, tư lệnh Vesna chắc chẳng có ấn tượng gì với một thiếu tá bình thường như tôi. So với quân đội thông thường chúng tôi, Druzhna có lợi thế vượt trội về khả năng cơ động và đột phá, nhưng lại khó phát huy sức mạnh trong các trận địa chiến đấu giằng co. Dù vậy, họ cũng chẳng phải lo lắng về điều đó. Suy cho cùng, là đội cận vệ của Nữ Hoàng, những trận chiến thông thường đâu đáng để họ ra tay. Thế nhưng đôi khi tôi thấy tư lệnh Vesna xuất hiện trong một số... sự kiện chúc mừng mang tính thương mại? Tôi không hiểu dụng ý của cô ấy lắm.",
+      "title": "Về Vesna..."
+    },
+    {
+      "text": "Đội Nhiệm Vụ Đặc Biệt có rất nhiều sứ mệnh, một trong số đó là \"giúp những nhân vật quan trọng làm việc ổn định như đồng hồ\". Như {F#cô}{M#cậu} thấy đấy, rõ ràng là anh Mitya rất chống đối cuộc sống theo khuôn khổ. Nếu là người thường, tôi có thể dùng những biện pháp không mấy \"lịch sự\". Nhưng dù tôi không rõ về học thuật, tôi cũng hiểu rằng những gì Mitya đang làm có ý nghĩa rất lớn. Vì vậy, tôi không nên tỏ ra quá hung hăng với anh ấy.",
+      "title": "Về Mitya - Kính Trọng..."
+    },
+    {
+      "text": "Sau những gì đã xảy ra, được Mitya gọi là bạn bè, đó thực sự là vinh dự của tôi. Anh ấy cũng là người đáng kính trọng nhất trong số bạn bè của tôi. Đổi lại là vài sĩ quan và quý tộc khác, chắc sẽ sẵn sàng bỏ ra một khoản tiền lớn để \"mua\" danh phận ấy. Nhưng tôi nghĩ, cũng như đồng đội từng cùng nằm trong một hố bom, tình nghĩa không thể được đong đếm bằng bất cứ thứ gì. Anh Mitya đã cống hiến sức mạnh không thể thay thế cho Snezhnaya, tôi cũng cần thể hiện thái độ nghiêm túc nhất, bảo vệ sự an toàn, tạo ra không gian làm việc thực sự yên tĩnh cho anh ấy... Chỉ là, haiz, vẫn phải nghĩ cách nào đó để Mitya thực sự hiểu rõ, lối sống tùy hứng này gây ra bao nhiêu xáo trộn nghiêm trọng cho toàn bộ lịch trình...",
+      "title": "Về Mitya - Bạn Bè..."
+    },
+    {
+      "text": "Khác với suy đoán của nhiều người, tôi cũng là đứa trẻ lớn lên từ một ngôi làng hẻo lánh... Một thanh niên tốt bụng chạy ngược chạy xuôi vì lợi ích của dân thường, không ngừng đấu tranh chống lại những vụ án mờ ám, thì sao tôi lại phải chống lại anh ấy? Miễn là không vượt quá ranh giới nhất định, dù xét theo quy tắc hay ý muốn cá nhân, tôi đều không có lý do gì để bắt giữ anh ấy. Điều này không có nghĩa là tôi coi Rokot của anh ấy là một thế lực hoàn toàn vô hại. Chỉ là ở giai đoạn hiện tại, họ vẫn đang chiến đấu vì Snezhnaya, nên chưa phải kẻ thù của tôi.",
+      "title": "Về Alyosha..."
+    },
+    {
+      "text": "Giọng hát của vị ca sĩ này quả thực có một loại \"ma lực\" nào đó, ngay cả một người không hiểu nghệ thuật như tôi cũng bị giọng ca của cô ấy chạm đến, thậm chí đôi khi tôi còn có phần thấu hiểu cho hành động của anh Mitya... Ừm, tôi thấu hiểu thôi, chứ không đồng tình. Mốc thời gian là nguyên tắc bất di bất dịch trong công việc, tôi sẽ không vì thấu hiểu mà nới lỏng cho anh ấy dù chỉ nửa tiếng.",
+      "title": "Về Vodyanitsa..."
+    },
+    {
+      "text": "Khi Đội Nhiệm Vụ Đặc Biệt hành động cùng ngài Capitano, chúng tôi đã gặp quân viễn chinh của Đội Kỵ Sĩ Tây Phong. Hôm đó, tôi được tận mắt chứng kiến từ xa phong thái chiến đấu của vị đội trưởng của đoàn quân này. Sức mạnh thật sự đáng kinh ngạc, cách sử dụng song kiếm cũng phóng khoáng tự do, dường như hoàn toàn không có ý thức kiểm soát thể lực... Hoặc là, ngài ấy đã mạnh đến mức không cần thiết phải làm vậy. Nếu ngài ấy không mê rượu mạnh đến vậy, thì sự kính trọng của tôi chắc chắn sẽ còn tăng lên gấp bội.",
+      "title": "Về Varka..."
+    },
+    {
+      "text": "Vài đồng nghiệp xuất thân giàu có từng nhận xét về tôi: \"Là người quá nghiêm túc, nghỉ phép mà cũng không quên sắp xếp thời gian, chẳng có sở thích đam mê gì cả\". Cũng không sai, gia cảnh của tôi không hào nhoáng như phần lớn sĩ quan khác, thậm chí còn khá chật vật. Nhưng điều đó lại khiến nhiều chiến sĩ cấp thấp cảm thấy tôi gần gũi hơn. Vì vậy, sau khi tốt nghiệp Học Viện Quân Sự Hoàng Gia và gia nhập đội xung kích thiện chiến nhất của Lữ Đoàn Lựu Đạn Số 1 với hàm sĩ quan cấp úy, tôi nhanh chóng có mối quan hệ tốt đẹp với tất cả chiến sĩ và lập được thành tích khá tốt...",
+      "title": "Muốn tìm hiểu Valeriy - Điều thứ 1"
+    },
+    {
+      "text": "Đối với những chiến sĩ bình thường, chỉ cần sĩ quan có năng lực chỉ huy tốt và tinh thần trách nhiệm, họ sẽ sẵn lòng tin tưởng. Nếu còn biết thông cảm cho khó khăn của họ, giúp giải quyết những vấn đề trong khả năng, thì là điều mà ai cũng mơ ước. Tiếc là, tỷ lệ đạt được những điều trên thấp đến mức đáng thất vọng. Hồi đó, đại đội chúng tôi có một chỉ huy xuất thân quý tộc, khắt khe với các chiến sĩ một cách vô lý, trong khi bản thân lại kém cỏi, dẫn đến không ít sự cố và thất bại.",
+      "title": "Muốn tìm hiểu Valeriy - Điều thứ 2"
+    },
+    {
+      "text": "Điều đáng mừng là sau khi tôi tiếp quản đại đội, tất cả chiến sĩ đều rất ủng hộ công việc của tôi, đến mức đội xung kích nhanh chóng hoàn thành nhiều hành động ngoài dự kiến. Đội Nhiệm Vụ Đặc Biệt sau này chính là đơn vị được phát triển từ nòng cốt là đội xung kích đó. Trong những năm tiếp theo, phạm vi nhiệm vụ của chúng tôi đã mở rộng đáng kể, những bài toán khó nhận được ngày càng nhiều hơn, vì vậy khả năng quản lý thời gian và sắp xếp lịch trình cho các đơn vị của tôi cũng được rèn giũa rất nhiều. Có lẽ chính vì vậy mà nhiệm vụ bảo vệ Cục Khí Tài cũng được giao cho chúng tôi, chế độ luân phiên trước đây cũng tạm thời bị bãi bỏ. Nói chúng tôi là đội cận vệ trực thuộc Cục Khí Tài cũng không sai. Với vị thế quan trọng của Cục Khí Tài, đây là sự khẳng định lớn nhất dành cho tập thể này.",
+      "title": "Muốn tìm hiểu Valeriy - Điều thứ 3"
+    },
+    {
+      "text": "Thật ra, nếu nói lý do tôi gia nhập quân đội ban đầu là \"hoàn toàn vì báo đáp Snezhnaya, không chút tư lợi\" thì thật giả tạo. Tôi đã trải qua cả tuổi thơ ở khu mỏ, nếm không ít gian khổ, nên tất nhiên cũng từng nghĩ đến chuyện... leo lên tầng lớp thượng lưu, giành lấy vinh hoa phú quý, giúp gia đình thoát khỏi cảnh túng thiếu... Nhưng rồi suy nghĩ của tôi thay đổi. Qua những trận chiến ác liệt sát cánh cùng đồng đội tiêu diệt ma vật, tôi tìm thấy nhiều thứ khiến cuộc đời tôi cảm thấy trọn vẹn... còn hơn cả Mora. Có lẽ lựa chọn này khiến người nhà tôi có ít châu báu để đeo hơn, nhưng bù lại, giữa bão tuyết Snezhnaya có thêm một lá chắn vững chắc không gì quật ngã được. Không chỉ bảo vệ mái nhà của mình, mà còn bảo vệ mái nhà của người khác.",
+      "title": "Muốn tìm hiểu Valeriy - Điều thứ 4"
+    },
+    {
+      "text": "Điều mà mỗi chiến sĩ quan tâm nhất trước khi ra trận, chính là \"điều kiện để chiến thắng\". Trong đó, điều khiến người ta phấn khích nhất là trực tiếp hạ gục chỉ huy cao nhất, từ đó phá vỡ tổ chức của địch. Bản thân tôi cũng đã từng có thời tự cao tự đại, điên cuồng mài giũa kỹ năng chiến đấu, muốn tái hiện truyền thuyết về những người tiên phong xông pha trận mạc. Nhưng, một trận thua đã khiến tôi nhận ra giới hạn sức mạnh của con người. Khi đối mặt với những mục tiêu vượt ngoài lẽ thường, sức mạnh của đội ngũ mới là lá chắn đáng tin cậy nhất. Từ đó về sau, hướng mà tôi cố gắng hết sức, chính là kiểm soát chính xác từng nhiệm vụ của đội, giữ cho đội luôn trong trạng thái tốt nhất và không ngừng tiến bộ. Mỗi chiến sĩ đều sẵn sàng làm một bánh răng, và khi chúng tôi tiến lên, chiến trường sẽ rung chuyển theo từng bước chân đó.",
+      "title": "Muốn tìm hiểu Valeriy - Điều thứ 5"
+    },
+    {
+      "text": "{F#Cô}{M#Cậu} đã từng quan sát kỹ Kresnik Kristall chưa? Chúng vừa là nguồn nhiên liệu quan trọng, vừa là những tác phẩm nghệ thuật tuyệt mỹ của thiên nhiên với ánh sáng và vân khoáng lộng lẫy... Ngoài ra, không chỉ riêng loại Kristall này, mã não, phỉ thúy, ngọc trai, mỗi thứ đều có vân đá riêng biệt. Ngay cả người chẳng có năng khiếu nghệ thuật như tôi cũng có thể cảm nhận được vẻ đẹp của chúng... Thu thập và quan sát các loại khoáng thạch, rồi mô phỏng lại những đường vân là một trong những \"trò chơi\" thú vị nhất của tôi hồi nhỏ, đến bây giờ vẫn vậy. Chỉ có điều, những viên đá quý giá đều đã bán đi, đổi thành Mora và vật tư gửi về nhà, giờ chỉ đành tìm mấy viên khoáng thạch bình thường để thay thế thôi.",
+      "title": "Sở thích của Valeriy..."
+    },
+    {
+      "text": "Luôn có những người làm việc không đúng giờ, gặp sự cố rồi lại một mình tự xử lý, kết quả là gây đủ thứ phiền phức cho người quản lý lịch trình... Tôi đã nhắc nhở rất nhiều lần rồi. Mọi công việc và hành động đều cần được triển khai đúng theo kế hoạch thời gian. Nếu xảy ra tình huống bất ngờ thì phải sớm thông báo cho tất cả những người liên quan, để các thành viên khác trong đội kịp điều chỉnh lịch trình. Haiz, dù tôi đã quen với việc đứng ra giải quyết vấn đề thay người khác, nhưng vẫn mong đạo lý đơn giản này có thể được viết vào sách giáo khoa cuộc sống của mỗi người.",
+      "title": "Phiền não của Valeriy..."
+    },
+    {
+      "text": "Để cung cấp nhiều năng lượng hơn, các đầu bếp thường thêm nhiều dầu mỡ và muối vào quân lương, ăn nhiều quá cũng khó tránh sẽ ảnh hưởng đến vị giác. Vì vậy, thường ngày tôi thích ăn những món ít gia vị, nổi bật vị chua hoặc ngọt thanh, chẳng hạn như canh cá và các loại rau muối chua.",
+      "title": "Món ăn yêu thích..."
+    },
+    {
+      "text": "Người Snezhnaya vốn thích uống rượu, thậm chí có những câu chuyện ly kỳ đến mức truyền ra nước ngoài. Nhưng không phải ai ở Snezhnaya cũng uống đến ngàn chén không say, nhất là khi gặp phải loại rượu mạnh như Hỏa Thủy, chỉ cần vài chén là dễ sinh chuyện. Những ví dụ như vậy từ khu mỏ cho đến quân đội, kể không hết. Theo tôi, nếu bắt buộc phải uống, thì các loại rượu có nồng độ thấp, vị nhạt như Dạ Khúc Tuyết Trắng từ xưởng gốc mới là lựa chọn tốt. Còn tự ý nấu rượu mạnh, thậm chí chế tác thêm các sản phẩm cô đặc, thì nên bị trừng phạt nghiêm khắc.",
+      "title": "Món ăn ghét..."
+    },
+    {
+      "text": "Trên chiến trường khắc nghiệt, một bữa ăn thế này giá trị bằng cả thùng đạn pháo.",
+      "title": "Nhận Được Quà I"
+    },
+    {
+      "text": "Trung bình không phải là đánh giá tiêu cực. Nếu tay nghề nấu ăn duy trì ổn định ở mức này thì cũng có thể trở thành một nhân viên nhà bếp đạt chuẩn đấy.",
+      "title": "Nhận Được Quà II"
+    },
+    {
+      "text": "Nuốt được... Nhưng mà, ăn loại thức ăn này lâu dài không tốt cho sức khỏe đâu, {F#cô}{M#cậu} cũng đừng ép bản thân quá.",
+      "title": "Nhận Được Quà III"
+    },
+    {
+      "text": "Trong quân đội Snezhnaya, mỗi khi một chiến sĩ đón sinh nhật, đồng đội sẽ gom góp những thứ ngon nhất mình có để cùng nhau chuẩn bị một bữa tiệc thịnh soạn. {F#Cô}{M#Cậu} đã giúp tôi, tức là đã giúp cả Đội Nhiệm Vụ Đặc Biệt, nên tất cả chiến sĩ trong đội đều xem {F#cô}{M#cậu} là đồng đội. Nhưng nếu để cả đội cùng chuẩn bị, e rằng sẽ nhiều quá, ăn không hết nổi. Nên tôi đã để mỗi đại đội chuẩn bị một món đặc trưng. Mong {F#cô}{M#cậu} cảm nhận được tấm lòng của các chiến sĩ trong đội, cũng như sự kính trọng của tôi.",
+      "title": "Sinh nhật..."
+    },
+    {
+      "text": "...Tôi tưởng {F#cô}{M#cậu} sẽ yêu cầu nghiêm khắc hơn với tôi chứ.",
+      "title": "Cảm Giác Đột Phá - Khởi"
+    },
+    { "text": "Vẫn chưa đủ, phải đặt mục tiêu cao hơn nữa.", "title": "Cảm Giác Đột Phá - Thừa" },
+    {
+      "text": "Với sức chiến đấu của binh sĩ bình thường, chắc tôi đã đạt đến cấp độ \"đại đội một người\"... nhưng không thể vì thế mà thỏa mãn được.",
+      "title": "Cảm Giác Đột Phá - Chuyển"
+    },
+    {
+      "text": "Cùng {F#cô}{M#cậu} mạo hiểm đã cho tôi những trải nghiệm rèn luyện vượt xa lẽ thường. Giờ đây tôi hoàn toàn tự tin có thể sát cánh cùng {F#cô}{M#cậu} trong những trận chiến nguy hiểm nhất, giúp {F#cô}{M#cậu} hạ gục thủ lĩnh của địch.",
+      "title": "Cảm Giác Đột Phá - Hợp"
+    }
+  ],
   "Varesa": [
     {
       "text": "Xin... xin chào! Tôi tên Varesa, là chiến binh của Cộng Đồng Trù Phú, hiện đang kinh doanh một vườn trái cây... Nếu {F#cô}{M#cậu} thích đồ ăn ngon, muốn mua thật nhiều trái cây, hoặc... có hứng thú với câu chuyện của những vị anh hùng thì đều có thể đến tìm tôi! Tôi sẽ chia sẻ tất cả đồ ăn ngon nhất, trái cây có chất lượng tốt nhất của Cộng Đồng Trù Phú, và cả truyền thuyết anh hùng lợi hại nhất, quan trọng nhất với {F#cô}{M#cậu}!",
@@ -3849,7 +4424,11 @@
     },
     {
       "text": "Thiên phú về sức mạnh của Noelle khiến tôi cũng phải kinh ngạc, nghe nói cô ấy hiện đang học hỏi kỹ thuật kiếm đơn từ Jean. Không biết sau này mà thông thạo cả trọng kiếm lẫn kiếm đơn thì có cơ hội kế thừa... Hửm? {F#Cô}{M#Cậu} nói lần trước vừa mới ném cả kiếm lên trần nhà à? Thôi được... Xem ra cần phải sắp xếp thêm vài buổi huấn luyện rồi.",
-      "title": "Về Noelle..."
+      "title": "Về Noelle - Sức Mạnh"
+    },
+    {
+      "text": "Về việc trao danh hiệu gì cho Noelle, thật ra nội bộ chúng tôi đã thảo luận rất nhiều lần. Bởi mỗi kỵ sĩ từng được cô ấy giúp đỡ đều muốn chọn ra một vài điểm đáng nhớ từ sự việc mình từng trải qua để đưa vào danh hiệu ấy... Nhưng lựa chọn cuối cùng của cô ấy lại vô cùng kiên định, haha, mọi người đều sẽ vui mừng thay cô ấy thôi. Cũng cảm ơn {F#cô}{M#cậu} nhé, \"tiền bối Kỵ Sĩ Danh Dự\"!",
+      "title": "Về Noelle - Trao Danh Hiệu"
     },
     {
       "text": "Cậu ta cứ vài bữa lại ra ngoài gây chuyện. Tôi từng tưởng là giống tôi ngày xưa, thích khiêu chiến kẻ mạnh để giành vinh quang... Ai ngờ, cậu ta chỉ thích khiêu chiến thôi, còn vinh quang thì chẳng hề để tâm... Haizz, ít ra thì ra ngoài đánh nhau còn hơn là suốt ngày đặt bẫy phục kích tôi.",
@@ -3864,7 +4443,7 @@
       "title": "Về Eula..."
     },
     {
-      "text": "Cô bé đó nhiệt tình nhỉ? Là Kỵ Sĩ Trinh Sát kiêm quán quân bay lượn, cô bé thường xuyên hoạt động ở vùng ngoại ô Mondstadt, giúp đỡ những người cần giúp. Cô ấy là Kỵ Sĩ Tây Phong đầu tiên mà nhiều du khách đến Mondstadt gặp gỡ, sắp trở thành gương mặt đại diện của chúng tôi rồi. Hả? Cô ấy cũng là kỵ sĩ đầu tiên mà {F#cô}{M#cậu} gặp ở Mondstadt sao? Haha, quả nhiên là cô ấy!",
+      "text": "Cô bé đó nhiệt tình nhỉ? Là Kỵ Sĩ Trinh Thám kiêm quán quân bay lượn, cô bé thường xuyên hoạt động ở vùng ngoại ô Mondstadt, giúp đỡ những người cần giúp. Cô ấy là Kỵ Sĩ Tây Phong đầu tiên mà nhiều du khách đến Mondstadt gặp gỡ, sắp trở thành gương mặt đại diện của chúng tôi rồi. Hả? Cô ấy cũng là kỵ sĩ đầu tiên mà {F#cô}{M#cậu} gặp ở Mondstadt sao? Haha, quả nhiên là cô ấy!",
       "title": "Về Amber..."
     },
     {
@@ -4263,7 +4842,7 @@
       "title": "Về Columbina..."
     },
     {
-      "text": "Ngài Tartaglia thường đưa người nhà đến nhà hát xem biểu diễn. Dù các Quan Chấp Hành được miễn phí vé vào cửa, nhưng theo quy định, nhưng người nhà thì vẫn phải mua vé như thường, may mà lúc nào anh ấy cũng kiếm được vé cho người nhà. À, Tonia thì chắc {F#cô}{M#cậu} đã biết rồi nhỉ? Cô bé cũng rất thích xem biểu diễn, biết đâu sau này khi lớn lên lại gia nhập nhà hát của chúng tôi cũng nên. Đến lúc đó, số lần Tartaglia đến nhà hát e là lại phải tăng thêm rồi.",
+      "text": "Ngài Tartaglia thường đưa người nhà đến nhà hát xem biểu diễn. Dù các Quan Chấp Hành được miễn phí vé vào cửa, nhưng theo quy định, người nhà thì vẫn phải mua vé như thường, may mà lúc nào anh ấy cũng kiếm được vé cho người nhà. À, Tonia thì chắc {F#cô}{M#cậu} đã biết rồi nhỉ? Cô bé cũng rất thích xem biểu diễn, biết đâu sau này khi lớn lên lại gia nhập nhà hát của chúng tôi cũng nên. Đến lúc đó, số lần Tartaglia đến nhà hát e là lại phải tăng thêm rồi.",
       "title": "Về Tartaglia..."
     },
     {

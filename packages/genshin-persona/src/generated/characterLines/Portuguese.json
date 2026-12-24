@@ -342,6 +342,209 @@
       "title": "Sentimentos sobre a Ascensão - Conclusão"
     }
   ],
+  "Anastasya": [
+    {
+      "text": "Eu, Anastasya Feodorovna Snezhnaya, Tsaritsa, Soberana e Protetora de Snezhnaya, lhe saúdo... Ah, deixa para lá, não temos tempo a perder. Pode me chamar de Nastasya.",
+      "title": "Olá..."
+    },
+    { "text": "Veja como esse mundo é belo.", "title": "Bate-papo: Paisagem" },
+    {
+      "text": "O luto pode ser sereno. Acalma nossos corações, mas não impede de amar as pessoas em nossa frente.",
+      "title": "Bate-papo - Luto"
+    },
+    {
+      "text": "A lâmina frígida do vento se dispersa... A fúria do inverno não é em vão. Sabe que sua estação quase se passou...",
+      "title": "Bate-papo: Inverno Duro"
+    },
+    { "text": "Posso congelar a chuva, caso não seja de seu agrado.", "title": "Quando Está Chovendo..." },
+    {
+      "text": "Está nevando. Em Snezhnaya, em momentos como esse, as pessoas sempre se reúnem ao redor do fogo para compartilharem do calor.",
+      "title": "Quando Está Nevando..."
+    },
+    { "text": "Gelo e sol. Que dia esplêndido.", "title": "Quando Faz Sol..." },
+    {
+      "text": "O deserto e uma tundra são parecidos. Vastos, solenes e desolados. Até o deus que reinou essa terra mergulhou no luto por causa do amor.",
+      "title": "No Deserto..."
+    },
+    { "text": "Bom dia. Pedirei a Danica para preparar um chá refrescante e quitutes.", "title": "Bom dia..." },
+    { "text": "Boa tarde. Você está com sono? Nesse caso, cochile. Eu caminharei.", "title": "Boa Tarde..." },
+    { "text": "Boa noite. Entardeceu sem eu que eu percebesse. Melhor descansar.", "title": "Boa noite..." },
+    {
+      "text": "Boa noite. Que os mais brilhantes sonhos descansem ao seu lado como uma leve neve.",
+      "title": "Boa noite..."
+    },
+    {
+      "text": "Estou acostumada a despertar antes de meus serventes. Quando não há deveres oficiais para realizar, escolho alguns cristais e esculpo-os sob a luz. Cristais são honestos, não mentem ou elogiam. Não precisa adivinhar suas intenções. Sua resistência ou fragilidade é esclarecida assim que a faca os toca.",
+      "title": "Sobre Anastasya: Gemas"
+    },
+    {
+      "text": "A coroa de Monomakh pesa em mim... Ele entendeu que o amor é o perdão e paciência infinitos. Derramar lágrimas é fácil. Não perdoo, já que meu dever é a felicidade de meus súditos.",
+      "title": "Sobre Anastasya: Deveres da Tsaritsa"
+    },
+    {
+      "text": "Que os outros digam o que quiserem. Você testemunhou meus pecados e ideais, e eu, sua glória e paixão, que brilham através de sua viagem pelas sete nações. Agora que a nevasca se acalmou e o mundo está em mãos humanas, pelo menos por enquanto, caminhemos como companheir{F#as}{M#os} rumo a um novo amanhecer.",
+      "title": "Sobre Nós - Testemunhas"
+    },
+    {
+      "text": "Eu entendo que um mundo em que ninguém mais lamentará está longe. Ainda que os Princípios Celestiais pereçam, o sofrimento não, e a ameaça do Abismo continuará. Felizmente, esse mundo tem você e eu, e incontáveis pessoas que desejam viver em paz. Enquanto houver vida, haverá felicidade. Possibilidades infinitas em nossa frente.",
+      "title": "Sobre Nós - Futuro"
+    },
+    {
+      "text": "O Eixo Estelar é o legado deixado pelo Terceiro Descido para esse mundo. Crianças que sonham nunca deveriam se submeter ao cruel destino, nem deveriam se tornar Alógenos para ambições gananciosas e egoístas.",
+      "title": "Sobre o Eixo Estelar..."
+    },
+    {
+      "text": "O nome \"Fatui\" foi ideia de Vit. Muitos lordes feéricos que me acusaram instigar rebeliões também passaram a dizer que eu tinha uma \"fatuidade superestimada\". Adotei o nome, pensando em como Vit queria ridicularizá-los. Só depois descobri que o termo era usado pela Universitas Magistrorum para simbolizar a transcendência... Que crianças espertas.",
+      "title": "Algo para Compartilhar: Fatui"
+    },
+    {
+      "text": "Danica trouxe uma light novel de Inazuma que traduziu \"Knyazhna de Sangue Assustadora\" como \"Knyazhna Trovejante\". A leitura errada parece clara, mas, ao pensar melhor, trovão significa melhor majestade amedrontadora daquela nação.",
+      "title": "Algo para Compartilhar: Trovão"
+    },
+    {
+      "text": "Há uma planta em Snezhnaya que se chama Flor Imortal Gélida. Ela desabrocha em seu próprio tempo, não importa quão severa seja a nevasca. Vesyushka me diz que, na linguagem das flores, significa paciência resiliente e esperança infinita. E, apesar de a linguagem floral ter adentrado nossa terra por meio de Fontaine, eu nunca ouvi algo assim durante a época de Monomakh. Essa é uma excelente descrição. A terra, quando enterrada sob o gelo e novo, desabrocha para a vida quando a estação muda.",
+      "title": "Coisas Interessantes..."
+    },
+    {
+      "text": "Vit, meu filho... Ele carregou muito por causa do pecado e punição que deviam ser meus, mas ele nunca derramou uma lágrima. Exceto um mundo em que ninguém mais chorará, não posso lhe dar nenhuma outra recompensa mais justa.",
+      "title": "Sobre \"Bobo da Corte\"..."
+    },
+    { "text": "O mundo ganhou mais um herói, e eu perdi mais uma criança.", "title": "Sobre Capitano..." },
+    { "text": "Zandik é leal. É tudo que digo.", "title": "Sobre Dottore..." },
+    {
+      "text": "Quando Golubushka voou para dentro de minha corte, desejei pegá-la e colocar seu luar no Palácio de Inverno. Mas sua canção era muito brilhante e distante, como a lua derramando sob a bétula branca em uma noite clara de inverno.\nMelhor deixá-la voar. O amor pertence a todos, assim como as músicas e o luar.",
+      "title": "Sobre Columbina..."
+    },
+    {
+      "text": "Não me importo se os Mensageiros buscarem seus ideais. Além disso, o propósito original da Casa da Lareira era ser um santuário para órfãos. Mas o amor infinito é um ideal irrealista. O amor sempre é acompanhado por sacrifício, o preço que só quem paga sabe... Como ela está disposta a se sacrificar pela independência da Casa da Lareira, permito isso.",
+      "title": "Sobre a Serva..."
+    },
+    {
+      "text": "Mirko Radovidovich é um político de nascença. Não precisa levar tudo que ele fala a sério, nem pensar demais na sua retórica. Ele navegou os corredores do poder por quinhentos anos. Verdades e mentiras são só ferramentas que ele sabe empunhar.\nMas não precisamos duvidar de sua lealdade. Todos os seus esquemas, sua crueldade e ambição são dedicados para esta nação e seu povo. Quanto a essas cartas na manga e segundas intenções que ele deseja que eu não veja, apenas olho para outro lado.",
+      "title": "Sobre Pulcinella..."
+    },
+    {
+      "text": "Marinochka... Mary-Ann Guillotin, a mais jovem. Ela era bem mais recatada quando chegou do que é agora. Trancava-se dentro do Arsenal do Palácio o dia todo na sua pesquisa, e só vinha reclamar até mim quando importunada por seus colegas, cheia de raiva. Recentemente, sua tendência de dizer uma coisa, mas insinuar outra, diminuiu bastante. Não sei o motivo, mas essa mudança combina com ela.\nAh, sim. Ela é boa em fazer quitutes. Sempre pode confiar em alguém de Fontaine com isso.",
+      "title": "Sobre Marionette..."
+    },
+    {
+      "text": "Costuma-se dizer que o ódio é um fardo doloroso, que apenas atormenta a alma. Mas, para Rosalyne, o ódio é justamente a chama da vida que lhe dá forças para seguir em frente. O amor jamais poderia aplacar esse ódio, ainda mais porque ela nunca deixou de amar. Seu amor se esconde no ódio, tão ardente e sincero quanto ele, a ponto de nem ela mesma conseguir distinguir um do outro.\nAté o fim, ela amou e odiou intensamente, como uma mariposa que persegue a luz do fogo e se consome nas chamas que se erguem. Talvez, apenas talvez, para ela, desde o início já não houvesse um desfecho mais feliz do que esse.",
+      "title": "Sobre Signora..."
+    },
+    {
+      "text": "As pessoas invejam Feofan Sergeyevich. Assumir o posto de Ministro das Finanças, pensando que não significa nada além de uma vida de luxo e indulgência sem limites. Houve um tempo em que ele estava tão miserável que ordenei que parasse de trabalhar e fumar, e tirasse férias. Dividi seus deveres administrativos entre alguns oficiais que passavam os dias cobiçando seu posto e que se julgavam capazes. No final, duraram apenas três dias no posto de Feofan. No entardecer do quarto dia, suas cartas de demissão estavam em minha frente, cada uma pedindo que eu poupasse suas vidas. Ao retornar, Feofan olhou para o relatório de perdas e fumou por sete dias. Nunca mais o forcei a tirar férias.",
+      "title": "Sobre o Magnata..."
+    },
+    {
+      "text": "Ser excessivamente competitivo pode ser prejudicial. Quando alguém quer vencer, revela suas habilidades rapidamente. Como consequência, outros tentam perceber isso e, assim, se aproveitam. Gostar de batalhas e ser habilidoso nela não é a mesma coisa. Ajax ainda é jovem, mas pelo menos aprende rápido.",
+      "title": "Sobre Childe..."
+    },
+    { "text": "Ele bebe demais.", "title": "Sobre Barbatos..." },
+    {
+      "text": "Sinto muito. Se você quer saber sobre o passado de Morax, não tenho como responder. Isso é parte de um contrato nosso. Além disso, nunca testemunhei essa história de muito antes de eu nascer.\nSe quiser saber o que penso dele, minha resposta é muito simples: você pode confiar plenamente na determinação e na capacidade dele de proteger Liyue.",
+      "title": "Sobre Morax..."
+    },
+    {
+      "text": "Sejam deuses ou humanos, talvez só desejem buscar a chamada eternidade da felicidade por carregarem dores que jamais poderão ser reparadas.\nO que é a Eternidade? Se o preço é desistir do amor e felicidade do mundo mortal, até mesmo a retirar o coração que pertence aos humanos... Qual a diferença dessa Eternidade e um destino de sofrimento?\nFelizmente, vocês despertaram a irmã de meu amigo. Mas o criador deste mundo ainda dorme em seu lamentável sonho do passado.",
+      "title": "Sobre Beelzebul..."
+    },
+    {
+      "text": "Mahakusaladhamma, Aquela Abençoada com a Sabedoria...? Espere, há algo de errado. A Buer que me lembro devia ser...",
+      "title": "Sobre Buer..."
+    },
+    { "text": "Misericordiosa, gentil, cruel, fraca... Era minha amiga.", "title": "Sobre Egeria..." },
+    {
+      "text": "E pensar que a gentil empregada que seguia Egeria faria um esquema tão complexo... Como as pessoas de Snezhnaya dizem, os sábios choram enquanto os tolos sorriem. Ela era muito esperta e rigorosa consigo mesma. Derramou todas as suas lágrimas. Sim, essa era a Dama de Todas as Águas.",
+      "title": "Sobre Focalors..."
+    },
+    {
+      "text": "Aqueles que reivindicam esse nome são guerreiros que tiveram a audácia de acender o sol em formas mortais. Mavuika não é exceção.",
+      "title": "Sobre Haborym..."
+    },
+    {
+      "text": "Ela viajou por muitas nações e, no fim, ainda assim confiou sua vida a mim. Naturalmente, retribuirei essa confiança na mesma medida, confiando a ela a administração de assuntos internos.\nSó que... Danica é rígida demais na minha presença, com uma etiqueta ainda mais severa que a da avó. Eu disse a ela que não precisava ficar tão tensa o tempo todo, e ela imediatamente se curvou, pedindo desculpas, dizendo que se esforçaria ao máximo para corrigir isso e, em seguida... ficou ainda mais tensa.",
+      "title": "Sobre Danica..."
+    },
+    {
+      "text": "Dizem por aí que não se come um ensopado gorduroso usando luvas de veludo limpas. Mas, para mim, isso é só uma questão de criação e técnica. Vesna se sai muito bem nesse aspecto, nunca deixa respingos sujarem seus dedos e sempre tem bom apetite.\nClaro, eu não estou apenas elogiando a etiqueta de jantar dela.",
+      "title": "Sobre Vesna..."
+    },
+    {
+      "text": "Um pesquisador tranquilo, rigoroso e diligente. Toda vez que me reportava, sua etiqueta era impecável, não consigo encontrar defeitos nele.\nHã? Faltou algo na minha avaliação?",
+      "title": "Sobre Mitya..."
+    },
+    {
+      "text": "A voz dela é triste, mas brilhante, como um curso d'água fluindo no inverno. Não importa o que as Sereias pensem de mim, pelo menos a canção dessa garota merece meu amor.",
+      "title": "Sobre Vodyanitsa..."
+    },
+    {
+      "text": "Eu vi a dança da mãe dela. Serena, leve, elegante, como neve pousando sobre a água. Mas os passos dela eram outros. Resoluta, ardente, como se fosse derramar a vida inteira sobre o palco. Rodopiava, sem dúvida, mas não deixava que o amor nem o ódio rodopiassem junto.\nPor isso, não pretendo que ela herde o título de ninguém. Pelo menos por enquanto, não tenho essa intenção.",
+      "title": "Sobre Odette..."
+    },
+    {
+      "text": "Quando subi ao trono, o grão-duque Tysyatsky foi um dos primeiros nobres a vir à Fortaleza de Snezhnaya para uma audiência comigo. Ele apoiou publicamente todas as reformas que implementei. Em troca, pediu apenas para conservar seu título e continuar a defender Protakropolis em nome de Snezhnaya.\nUm nobre de linhagem tão antiga quanto a dele sempre guarda no íntimo certas obsessões que prefere ocultar. Desde que elas não ponham em risco os filhos e filhas de Snezhnaya, posso deixá-lo continuar a agir como bem entender.",
+      "title": "Sobre Noy..."
+    },
+    {
+      "text": "A monarca chamada Anastasya Feodorovna Snezhnaya é fria e distante. Quando a Nastasya, o que você viu é o que tem. Por onde você gostaria que eu começasse?",
+      "title": "Mais sobre Anastasya - I"
+    },
+    {
+      "text": "Se você beber café com as pessoas de Snezhnaya, deve saber que eles colocarão muita Água de Fogo ou Smetana no seu para se aquecerem. Eu, no entanto, não costumo adicionar nada. O gosto amargo puro me desperta o suficiente para saber o que bebi. Claro, se você não estiver acostumado, o pote de açúcar está ao lado. Pode ficar à vontade.",
+      "title": "Mais sobre Anastasya - II"
+    },
+    {
+      "text": "Creio que o amor, quando se resume a palavras, não significa nada. Por mais belas que sejam as frases com que se fala dele e se cantam seus louvores, elas jamais poderão disfarçar a aridez da alma. Quem vive com o amor na ponta da língua provavelmente jamais amou de verdade. Apenas se embriaga com fantasias românticas que só comovem a si mesmo.\nEle precisa descer à terra, como a neve, pousando sobre os ombros de cada pessoa concreta. Seja amar aquela única pessoa no coração ou amar o mundo inteiro, o amor em ação é sempre muito mais difícil que o amor imaginado.",
+      "title": "Mais sobre Anastasya - III"
+    },
+    {
+      "text": "Depois de conversar com os Princípios Celestiais, fiquei ainda mais certa de que tudo em mim aponta para o lado oposto de tudo o que há neles — não há reconciliação possível. Eles acreditam amar profundamente este mundo e, ainda assim, dizem com toda a calma que simplesmente não permitem que suas criações entrem na aposta pelo destino do mundo, tenhamos ou não vontade e força para nos proteger. Ergueram um muro com o sangue de incontáveis pessoas para proteger o mundo; e, se esse muro estiver prestes a ruir e as pessoas tentarem se salvar, eles as matarão. Não afirmo que só o meu amor esteja certo, mas sei que a lei deles está errada.\nEles já não têm amanhã, mas as pessoas na terra ainda têm. Fazê-las viver felizes — essa é a vitória do \"amor\". Sim, é isso que eu penso. Além da felicidade, nada é amor.",
+      "title": "Mais sobre Anastasya - IV"
+    },
+    {
+      "text": "Desculpe, sem perceber acabei falando de assuntos tão pesados com você. Não gosto de conversar sobre isso com meu povo; eles já carregam tristeza demais por mim. Seus passos percorreram sete nações e testemunharam as alegrias e tristezas de incontáveis pessoas, e ainda assim o ardor em seu coração não se apagou. Não busco aprovação, mas talvez você consiga entender o que faço.\nFalei por tanto tempo que o café já deve ter esfriado. Vou lhe pôr mais uma xícara, também ajudarei com o açúcar.",
+      "title": "Mais sobre Anastasya - V"
+    },
+    { "text": "Amo esse mundo. Gostaria que todo ele fosse feliz.", "title": "Passatempos de Anastasya..." },
+    {
+      "text": "Os Princípios Celestiais ainda vivem... Ah, você não estava perguntando sobre algo menos importante? Deixe-me pensar... Sim. O estilo oficial que o ministro Domovoy do Birô de Cerimônias confeccionou para mim está cada vez maior nos últimos anos, a ponto de que não consigo mais me lembrar. Felizmente, Danica sempre está à altura da tarefa, e a etiqueta imperial também não exige que eu me apresente dessa forma.",
+      "title": "Preocupações de Anastasya..."
+    },
+    {
+      "text": "Maçãs grelhadas ao mel. Carne cozida com picles. Água de Groselha de Gelo. E café, forte, coado a cinco xícaras por meio quilo. É muito refrescante. Deveria experimentar.",
+      "title": "Comida Favorita..."
+    },
+    {
+      "text": "Os frutos das árvores, os legumes dos campos e o gado de toda a terra — todos os ingredientes são presentes preciosos deste mundo e devemos recebê-los com gratidão.\nOu seja, a comida existe para as pessoas sobreviverem, para trazer calor e consolo, não para satisfazer a vaidade. Aqueles pratos em que os ingredientes são cortados em pedaços e cobertos de molho tão espesso que nem se sente o sabor original, só para embelezar o prato, e ainda aquele método que consome dezenas de quilos de ingredientes caros apenas para extrair um gole de caldo — isso sempre me parece entediante e sem graça.",
+      "title": "Comida que Odeia..."
+    },
+    { "text": "Gostei muito. Obrigada por sua consideração.", "title": "Recebendo Presentes — I" },
+    { "text": "Agradeço. Espero que não tenha sido muito incômodo.", "title": "Recebendo Presentes — II" },
+    {
+      "text": "Entendo. Então é com esse poder que você rejeita esse mundo... Hã? Isso é comida? Para mim?",
+      "title": "Recebendo Presentes — III"
+    },
+    {
+      "text": "\"Feliz aniversário. Que o seu céu seja sempre claro e luminoso, e que o seu sorriso reflita para sempre o brilho do amor. Que aquele coração que um dia encheu de alegria, outro coração solitário e agradecido, seja feliz e saudável para sempre.\"\nEntão deixe-me dizer de novo. Feliz aniversário. Desejo que você de amanhã seja mais feliz do que você de ontem.",
+      "title": "Aniversário..."
+    },
+    {
+      "text": "Não forjo em frente sozinha, mas com todos que me acompanham... Pelo frio que suportaram.",
+      "title": "Sentimentos sobre a Ascensão - Introdução"
+    },
+    {
+      "text": "Vivemos em um mundo em que todos são culpados perante todos por tudo. Eu, acima de tudo.",
+      "title": "Sentimentos sobre a Ascensão - Desenvolvimento"
+    },
+    {
+      "text": "Ainda assim, digo que devemos viver, devemos acreditar e devemos amar. Dever viver felizes. Devemos acreditar na possibilidade da felicidade.",
+      "title": "Sentimentos sobre a Ascensão - Auge"
+    },
+    {
+      "text": "Se junte a mim e, com nossas lágrimas em chamas, vamos derreter esse gelo sólido do Velho Mundo.",
+      "title": "Sentimentos sobre a Ascensão - Conclusão"
+    }
+  ],
   "Columbina": [
     {
       "text": "Pode me chamar de Columbina, ou Kuutar, ou Deusa da Lua... O que preferir. Já estou acostumada a ter muitos nomes. A bênção da lua é sua, sempre que precisar dela.",
@@ -708,6 +911,177 @@
       "title": "Sentimentos sobre a Ascensão - Auge"
     },
     { "text": "Ouça nossas preces, ó Senhor. Que o Vento Guie.", "title": "Sentimentos sobre a Ascensão - Conclusão" }
+  ],
+  "Danica": [
+    {
+      "text": "Eu sou Danica, Empregada Chefe do Palácio Zapolyarny. Antecipei esta ocasião há um tempo. Durante nosso tempo junt{F#as}{M#os}, trabalharei segundo as ordens de Sua Majestade, e lhe ajudarei sempre que lhe for conveniente. Se precisar de algo, me informe de imediato.",
+      "title": "Olá..."
+    },
+    {
+      "text": "Permitir que a poeira se acumule é o caminho da preguiça. A limpeza deve ser mais profunda que a poeira.",
+      "title": "Bate-papo - Acumulando Poeira"
+    },
+    {
+      "text": "Quanto mais perto um servente está do centro de poder, mais se deve saber como ser discreto e deixar que suas ações falem por si.",
+      "title": "Bate-papo - Discrição"
+    },
+    { "text": "Ahem. Não profira piadas durante momentos solenes.", "title": "Bate-papo - Piadas" },
+    { "text": "As estradas estão escorregadias. Viaje com cuidado.", "title": "Quando Está Chovendo..." },
+    {
+      "text": "Uma Empregada não perde sua compostura por causa de barulhos altos, ainda que súbitos.",
+      "title": "Quando Está Trovejando..."
+    },
+    { "text": "Em uma neve profunda como essa, até mesmo a verdade é enterrada.", "title": "Quando Está Nevando..." },
+    {
+      "text": "Ainda que o sol seja quente, não recomendo pendurar roupas do lado de fora em Snezhnaya para secarem. Você só acabará com pedaços de gelo.",
+      "title": "Quando Faz Sol..."
+    },
+    {
+      "text": "Não se preocupe, minha saia foi reforçada e seu peso aumentado.",
+      "title": "A Ventania Está Chegando..."
+    },
+    { "text": "O caminho que realmente era meu começou neste mar de areia infinito.", "title": "No Deserto..." },
+    {
+      "text": "Ventilação matinal completa. Me avise se houver algum assunto que precise de minha atenção.",
+      "title": "Bom dia..."
+    },
+    { "text": "O sol está alto no céu. Talvez uma xícara de chá preto combine?", "title": "Boa Tarde..." },
+    {
+      "text": "Muitos preparativos da corte para o dia seguinte precisam ser completados durante a noite. Sim, trabalho doméstico. Se você queria saber sobre os deveres que requerem uma certa discrição... Não preciso esperar pela proteção da noite. Posso cuidar disso a qualquer momento do dia.",
+      "title": "Boa noite..."
+    },
+    { "text": "Não lhe incomodarei mais. Boa noite.", "title": "Boa noite..." },
+    {
+      "text": "Ao instruir as Empregadas estagiárias, sempre digo que a regra principal para elas é nunca agirem de acordo com sua própria vontade. Consideração arrogante e entusiasmo levam a cruzar linhas, e ideias aparentemente brilhantes, apesar de bem-intencionadas, podem ter o efeito oposto.",
+      "title": "Sobre Danica - Instrução"
+    },
+    {
+      "text": "O maior ideal de uma empregada é se tornar um pilar de suporte invisível. Quando se trata de seus deveres, deve ser precisa como um relógio, silenciosa como uma sombra e composta como uma estátua, apoiando a autoridade de Sua Majestade silenciosamente, com uma determinação impenetrável que rivaliza o solo congelado desta terra.",
+      "title": "Sobre Danica: Maior Ideal"
+    },
+    {
+      "text": "Devido à natureza única de minhas responsabilidades, há muitos que tentam usar uma conversa descontraída para espiarem os assuntos da corte. Naturalmente, acabo rapidamente com essas espiadas. Você, no entanto, é {F#uma convidada}{M#um convidado} respeitos{F#a}{M#o}, e nossas conversas são agradáveis. Na verdade, não me importo de estendê-las.",
+      "title": "Sobre Nós - Conversa"
+    },
+    {
+      "text": "Perdoe a hostilidade de nosso primeiro encontro. Como testemunhei várias vezes, a sobrevivência possui um jeito de revelar sua natureza. No inverno, quando a lenha queima lentamente, alguns escolhem dividi-la com outros, e outros escolhem ficar com ela. Não há certo ou errado nisso. Nenhum de nós sabe quem se tornará em momentos desesperados. Ainda assim, mesmo quando você teve toda espécie de oportunidade de continuar junto da lareira em segurança, você escolheu avançar pela nevasca em prol dos vulneráveis. Por isso, lhe respeito. Ainda que a Tsaritsa não me perguntasse, ficaria ao seu lado para enfrentar qualquer nevasca em nosso caminho.",
+      "title": "Sobre Nós - Respeito"
+    },
+    {
+      "text": "Sua Majestade uma vez segurou meu Eixo Estelar e disse que era como se um raio tivesse se escondido sob sua superfície reluzente. Como se estivesse enterrado na neve, permanece em silêncio, mas é capaz de explodir a qualquer momento e iluminar a mais longa e escura das noites.",
+      "title": "Sobre o Eixo Estelar..."
+    },
+    {
+      "text": "Quando minha mente está desconfortável, faço uma limpeza profunda, e com precisão, garanto que todo item está em seu local adequado, com precisão milimétrica. Sempre me relaxa.",
+      "title": "Algo para Compartilhar..."
+    },
+    {
+      "text": "Baleias de Barbatana Congelada são amigáveis com humanos, mas, ao caçar, sua natureza elegante e mortal é o suficiente para governar todo o oceano como predadoras. Hã? A forma do meu cabelo lhe lembra uma Baleia de Barbatana Congelada? É tão parecido assim? Hmm...",
+      "title": "Coisas Interessantes..."
+    },
+    {
+      "text": "Perante o brilho eterno de Sua Majestade, a vida passageira de um mortal é tão insignificante como o reluzir de uma vela numa noite nevada. Mas, é possível ver a luz de toda vida mortal refletida nos olhos de Sua Majestade, junto com sua dedicação para com os feéricos e seu dever solene com essa terra gelada... Perante essa tundra vasta e desolada, onde a luz e o calor são escassos, ser visto é uma forma de amor.",
+      "title": "Sobre a Tsaritsa..."
+    },
+    {
+      "text": "Ela é a Comandante dos Druzhnas. Ela possui uma aparência digna, é excepcionalmente forte, e sua lealdade para com Sua Majestade é inquestionável. Declaro isso como Empregada Chefe. É objetivo, e desprovido de parcialidade.",
+      "title": "Sobre Vesna: Declaração Objetiva"
+    },
+    {
+      "text": "Como se sabe, os feéricos vivem por muito tempo. Mesmo com cem anos de idade, ainda são jovens. Se convertermos para idade humana, eu diria que as faculdades mentais de Vesna estão no nível de uma criança. E como uma, sua tolice é inofensiva e facilmente ignorável. No entanto, se ela amarrar meu cabelo na perna de uma cadeira novamente quando estiver sentando, vou cortar seu rabo de cavalo e o usarei como espanador... Ahem. Me desculpe. Isso é só uma opinião pessoal.",
+      "title": "Sobre Vesna: Opinião Pessoal"
+    },
+    {
+      "text": "Quando eu era mais nova, costumava pensar que eu tinha uma vida infinita, e que realizar tudo que eu queria seria só uma questão de tempo. Só depois de ter aprendido o segredo de meu professor que entendi o preço da imortalidade. Assistir o tormento do tempo sozinho, enquanto tudo que você conhece e ama sai do alcance de suas mãos. Minha proeza em combate é uma façanha sua, mas além disso, foi ele quem, numa noite fria de inverno, me ensinou que até mortais podem ser erguer perante suas convicções, e como carregar o fardo da perda. Enquanto eu seguir seu caminho, a morte não o tirará de mim, pois o carrego em meu coração.",
+      "title": "Sobre Capitano..."
+    },
+    {
+      "text": "Ele costuma trazer bolinhos para Vesna depois de suas reuniões com Sua Majestade. Uma vez, eu estava passando e Vesna me olhou e me chamou de irmãzinha naquele tom provocador dela. Desde então, o Sr. Galo me traz um bolinho também. Ele é um ancião gentil, além de ser o prefeito. Aprecio seu gesto, ainda que Vesna coma meu bolinho toda vez. Hehe, não me importo. Ela pode ficar.",
+      "title": "Sobre Pulcinella..."
+    },
+    {
+      "text": "Naturalmente, tenho mais o que falar com Fagio. Infelizmente, Sandrone não instalou um módulo de linguagem nela, por isso nos comunicamos por acenos da cabeça e gestos.",
+      "title": "Sobre Marionette..."
+    },
+    { "text": "Até mesmo em Sumeru, pesquisadores de seu calibre são raros.", "title": "Sobre Mitya..." },
+    {
+      "text": "Deve ser por isso que o Major Valeriy tem tantas dificuldades em encontrá-lo. Pff...",
+      "title": "Sobre Valeriy..."
+    },
+    {
+      "text": "Devido ao temperamento da Srta. Vodyanitsa, imagino que ela e Vesna se dariam bem. Apenas espero que as duas nunca se unam para me causar problemas. Pelo menos não dentro do palácio, ou em frente à Sua Majestade. Há problemas que eu não gostaria ter de resolver.",
+      "title": "Sobre Vodyanitsa..."
+    },
+    {
+      "text": "No deserto, todo mundo conhece a \"Leoa Flamejante\". Como acontece com a maioria dos mercenários, nossa amizade começou quando nossas lâminas se cruzaram. Ela é uma pessoa direta, e continuamos trocando cartas até hoje. Não há formalidades nem palavras escolhidas com cuidado entre nós. Chamar uma à outra de \"mano\" ou \"mana\" é a maior prova de confiança entre mercenários.",
+      "title": "Sobre Dehya..."
+    },
+    {
+      "text": "Certa vez, estive envolvida em um caso em Fleuve Cendre, em Fontaine, no qual as evidências encontradas na cena depunham fortemente contra mim. Conforme a Limpadora Forense responsável, a senhorita Emilie trabalhou incansavelmente, ela descobriu novas evidências e, no fim, provou minha inocência. Depois desse incidente, quis dar um presente a ela como agradecimento, mas ela recusou educadamente. Disse que estava apenas fazendo seu trabalho e que, se eu insistisse em agradecê-la, uma simples flor seria suficiente. Foi assim que nossa amizade começou: com uma única Flor da Luz do Lago.",
+      "title": "Sobre Emilie..."
+    },
+    {
+      "text": "Danica Postelnitskaya, atual Chefe das Criadas do Palácio Zapolyarny. Há algo mais que gostaria de saber? O dever de uma criada não é simplesmente servir chá, mas também responder a quaisquer perguntas que nossos convidados possam ter. Desde que não envolva segredos do palácio, terei prazer em fazê-lo.",
+      "title": "Mais Sobre Danica - I"
+    },
+    {
+      "text": "Os laços da família Postelnitskaya com Sua Majestade começaram na geração da minha avó. Desde que me entendo por gente, minha avó e minha mãe recontavam repetidamente a bondade que Sua Majestade havia demonstrado à nossa família. Elas me ensinavam meticulosamente a etiqueta da corte e me lembravam, vez após vez, o que esperavam de mim: que eu me tornasse uma criada digna de servir à Tsaritsa. No entanto, as expectativas rigorosas delas acabaram despertando em mim uma veia rebelde quando eu era jovem. Eu sentia como se esse caminho tivesse sido escolhido por mim, então, pela primeira vez na vida, parei de fazer o que elas mandavam e examinei com sinceridade o que eu realmente queria.",
+      "title": "Mais Sobre Danica - II"
+    },
+    {
+      "text": "Na adolescência, meu mundo se limitava ao que eu via pelas poucas janelas entalhadas do palácio. Sempre sonhava em sair e descobrir como era o mundo além do vento e da neve. Foi uma palavra de incentivo de Sua Majestade que fez até minha avó materna, sempre tão teimosa, ceder. Minha mãe, porém, tinha outros planos: inscreveu-me na seleção do Druzhna, certa de que alguns dias de sofrimento bastariam para me fazer voltar aos prantos. Parecia ter se esquecido de que, antes de se tornar empregada, ela mesma havia contrariado a todos para ser aventureira. O resultado dispensa explicações: não só passei na seleção, como também me tornei discípula do \"Capitão\".",
+      "title": "Mais Sobre Danica - III"
+    },
+    {
+      "text": "A vida de um aventureiro inevitavelmente envolve comer ao relento e dormir sob as estrelas. Para me proporcionar um ambiente estável onde crescer, minha mãe voltou sozinha para Snezhnaya. Ela raramente falava de meu pai, como se deixasse aquele nome no passado de propósito. Mais tarde, quando decidi ir para Sumeru trabalhar como mercenária, ela não traçou meu futuro por mim: apenas me disse onde ficava o acampamento do grupo de mercenários de meu pai. Chegar até lá e conquistar meu lugar dependeria inteiramente de mim.\nTalvez minha mãe não quisesse revisitar aqueles anos entre lâminas e areias ao vento, mas nunca duvidou do valor de meu pai no campo de batalha. Ao deixar para trás a segurança de um teto em Snezhnaya, tampouco fui buscar outro abrigo. O grupo de meu pai foi apenas o ponto de partida da minha jornada pelas areias. O que realmente me levou a atravessar as tempestades foram as asas que, pouco a pouco, eu mesma abri.",
+      "title": "Mais Sobre Danica - IV"
+    },
+    {
+      "text": "Durante meus oito anos como mercenária, percorri o deserto e as florestas tropicais de Sumeru, tão opostos entre si. A profecia do fim de Fontaine também ecoou em meus ouvidos. Em Liyue, ouvi falar do longo sonho de uma terra sob a proteção divina, e vi as tempestades elétricas que assolavam os mares de Inazuma...\nAs pessoas sempre buscam uma explicação plausível para as catástrofes naturais e as tragédias humanas, como se compreender suas causas bastasse para evitá-las. Mas se esquecem de que as regras vêm dos céus e não seguem razão alguma. Se antes eu sentia apenas gratidão por Sua Majestade, a Tsaritsa, foi nesta jornada que compreendi de verdade sua grandiosa aspiração. Foi por isso que escolhi voltar a Snezhnaya.",
+      "title": "Mais Sobre Danica - V"
+    },
+    {
+      "text": "Alguns pescadores mais velhos, depois de abrir um buraco no gelo, despejam nele um pouco de Água de Fogo antes de qualquer coisa. Dizem que os peixes só mordem a isca depois dessa oferenda à Arconte Hydro. Pelo que vi em Fontaine, eu sugeriria jogar uns bolinhos na água.",
+      "title": "Passatempos de Danica..."
+    },
+    {
+      "text": "Quando viajei por Liyue, ouvi a expressão \"combater fogo com fogo\". Será que ouvir mais piadas faria com que eu não risse tão facilmente?",
+      "title": "Preocupações de Danica..."
+    },
+    {
+      "text": "Gosto de todo prato preparado com dedicação, que realce ao máximo o sabor natural dos ingredientes. Transformar bons ingredientes em uma comida ruim é um desperdício de recursos que beira o crime. É por isso que o \"Manual de Serviços Domésticos da Corte de Postelnitskaya\" reúne uma enorme variedade de receitas. Não preparo prato algum de qualquer jeito.",
+      "title": "Comida Favorita..."
+    },
+    {
+      "text": "Mais do que a comida em si, é sua procedência que realmente merece atenção. Pessoalmente, fico com a atenção redobrada diante de qualquer refeição que tenha passado pelas mãos de Vesna.",
+      "title": "Comida que Odeia..."
+    },
+    {
+      "text": "Você se importa de eu adicionar essa receita ao Manual de Tarefas Domésticas da Corte de Postelnitskaya?",
+      "title": "Recebendo Presentes — I"
+    },
+    { "text": "Você se esforçou. Posso sentir o gosto.", "title": "Recebendo Presentes — II" },
+    {
+      "text": "Cozinhar está entre os deveres mais básicos de uma empregada. Deixe isso comigo na próxima vez.",
+      "title": "Recebendo Presentes — III"
+    },
+    {
+      "text": "Feliz aniversário. Preparei o cardápio de hoje com base nas suas preferências alimentares, então deve ser do seu agrado. Além disso, notei que as barras das suas roupas e das de sua pequena companheira de viagem ficaram molhadas com a neve derretida. Já deixei roupas macias e folgadas no vestiário para que fiquem à vontade. Cuidarei das peças que tirarem e, amanhã cedo, elas serão devolvidas ao quarto de hóspedes bem passadas e perfumadas, como novas. Por isso, hoje, deixe as preocupações de lado, relaxe e aproveite esse momento que é só seu.\nEu? Agradeço a preocupação. Passar este dia tranquilamente ao seu lado também é, para mim, uma rara oportunidade de poder relaxar.",
+      "title": "Aniversário..."
+    },
+    { "text": "Preciso ser ágil e estar sempre em perseguição.", "title": "Sentimentos sobre a Ascensão - Introdução" },
+    {
+      "text": "Devo manter a mão firme no serviço e permanecer firme diante da mudança.",
+      "title": "Sentimentos sobre a Ascensão - Desenvolvimento"
+    },
+    {
+      "text": "As velas devem queimar até a altura exata, as cortinas devem cair na medida exata, e cada passo deve soar no momento exato... Nada pode estar fora do lugar.",
+      "title": "Sentimentos sobre a Ascensão - Auge"
+    },
+    {
+      "text": "Há limites para o que a habilidade, por si só, pode alcançar. Mas a convicção pode se tornar o machado que parte uma geleira ao meio. E agora que compartilhamos essa convicção, você não precisa enfrentar sozinh{M#o}{F#a} as provações que {M#o}{F#a} aguardam.",
+      "title": "Sentimentos sobre a Ascensão - Conclusão"
+    }
   ],
   "Durin": [
     {
@@ -2533,7 +2907,11 @@
     },
     {
       "text": "Noelle ainda não é oficialmente uma cavaleira, hein? Quanto tempo já faz? Eu jurava que ela já teria passado nos testes de seleção... Será que Varka está guardando algum tipo de Julgamento especial só para ela? O título de cavaleira dela vai ter que ser bem comprido para acompanhar a duração do treinamento...",
-      "title": "Sobre Noelle..."
+      "title": "Sobre Noelle: Julgamento"
+    },
+    {
+      "text": "Se pensar bem... Talvez a razão para Noelle ter virado Cavaleira seja similar a razão de eu e Klee termos entrado aos Cavaleiros de Favonius cedo. Para alguns, um título serve como uma forma de controle, mas para outros é um fardo. Haha. Nossos mestres devem estar com muito na cabeça. Felizmente tudo funcionou no fim, não foi?",
+      "title": "Sobre Noelle: Razões"
     },
     {
       "text": "O que mais chama atenção na Eula é o som das botas dela batendo por todo canto. Quando está com pressa, dá para ouvir o \"tum-tum-tum\" de um andar de distância. Bem como o estilo de luta dela, barulhento e certeiro, uma impressão tão profunda que é impossível esquecer.",
@@ -3651,6 +4029,200 @@
       "title": "Sentimentos sobre a Ascensão - Conclusão"
     }
   ],
+  "Valeriy": [
+    {
+      "text": "Valeriy, comandante do Batalhão de Missões Especiais da Guarda Real de Granadeiros do Arsenal do Palácio, 1º Regimento, apresentando-me para o serviço. Posso lutar na linha de frente, realizar reconhecimento em força bem no interior de território hostil ou proteger pessoal e instalações estratégicas. Pessoalmente, prefiro formar uma equipe com seus companheiros e superar qualquer desafio por meio de uma coordenação impecável.",
+      "title": "Olá..."
+    },
+    {
+      "text": "De acordo com o cronograma, está na hora de verificar o progresso do treinamento de cada unidade.",
+      "title": "Bate-papo - Cronograma"
+    },
+    {
+      "text": "Já decidiu qual será o próximo destino? Não deixe de preparar um plano de contingência e fazer um reconhecimento do terreno antes. Se precisar de ajuda, posso dar uma mão.",
+      "title": "Bate-papo - Planos de Contingência"
+    },
+    {
+      "text": "Numa batalha prolongada, é essencial aprender a usar apenas a força necessária em cada golpe. É assim que você preserva suas energias.",
+      "title": "Bate-papo - Força na Medida"
+    },
+    {
+      "text": "Em Snezhnaya, quase nunca temos chuva de verdade. A maior parte da umidade vira neve. Os soldados do meu batalhão e eu preferimos assim. Um frio seco é muito mais revigorante do que umidade e lama.",
+      "title": "Quando Está Chovendo..."
+    },
+    {
+      "text": "Que barulho bom, esse trovão. Parece até o estrondo das cargas de detonação explodindo nas minas.",
+      "title": "Quando Está Trovejando..."
+    },
+    {
+      "text": "O tempo está ótimo e a visibilidade, excelente. Mas isso também significa que qualquer vigia escondido por aí pode nos observar de muito longe. O que não é exatamente bom para nós.",
+      "title": "Quando Faz Sol..."
+    },
+    {
+      "text": "O vento forte faz as chamas ganharem força e leva a fumaça para longe. Com um tempo desses, se precisar de uma fogueira para cozinhar, é melhor cavar um buraco para uma fogueira de escoteiro sem fumaça.",
+      "title": "A Ventania Está Chegando..."
+    },
+    {
+      "text": "O calor seco é um inimigo ancestral da humanidade... Um inimigo que ainda não consigo vencer...",
+      "title": "No Deserto..."
+    },
+    {
+      "text": "De pé e pontual, como sempre. Se todo mundo fosse como você, o mundo seria perfeito, pelo menos na minha opinião. É claro que os relojoeiros ficariam todos sem emprego.",
+      "title": "Bom dia..."
+    },
+    {
+      "text": "O que você acha? Fazemos uma fogueira e preparamos uma refeição quente de verdade ou nos viramos com as rações?",
+      "title": "Boa Tarde..."
+    },
+    {
+      "text": "Depois que escurece, fica mais fácil aquietar a mente e se concentrar, então é um bom horário para trabalhos minuciosos. Preciso de seis minutos para verificar o escudo e o canhão. Se tiver alguma arma ou equipamento que precise de manutenção, deixe comigo.",
+      "title": "Boa noite..."
+    },
+    {
+      "text": "Já está na hora. Pensando no amanhã, é melhor você ir dormir. Deixe a vigília noturna comigo. Ah, mais uma coisa. Não se assuste se acordar e encontrar a fogueira apagada e meu casaco cobrindo você. A luz costuma atrair encrenca depois do anoitecer. É melhor permanecermos escondidos.",
+      "title": "Boa noite..."
+    },
+    {
+      "text": "Em um campo de batalha convencional, as regras de engajamento costumam ser bem claras. Mas proteger pessoal e instalações importantes ou coletar informações é outra história. Em missões assim, os soldados muitas vezes têm dificuldade para descobrir onde ficam os \"limites razoáveis\" ou sequer qual seria uma \"abordagem à prova de falhas\". Todas as nossas habilidades são constantemente postas à prova. Foi por isso que selecionamos a dedo soldados de todos os tipos, com talentos variados, entre a Guarda Real de Granadeiros, e formamos o Batalhão de Missões Especiais. Individualmente, meus homens são combatentes extraordinários, mas o que vale ainda mais é a capacidade de adaptação deles e a experiência em resolver todo tipo de problema. Somos mais ou menos uma mistura de soldados, agentes secretos e detetives especializados em crimes graves.",
+      "title": "Sobre Valeriy - O Batalhão de Missões Especiais"
+    },
+    {
+      "text": "Já faz muito tempo que ocupo o posto de major. Oportunidades de promoção? Existem, sim. Mas não tenho o menor interesse em ficar enfurnado num escritório ou num posto de comando. Preciso ver pessoalmente as condições na linha de frente para posicionar as tropas com precisão e eficiência. Além disso, acho muito mais gratificante liderar soldados excepcionais em batalhas contra monstros poderosos. E, considerando os padrões do Batalhão de Missões Especiais, já é difícil encontrar soldados qualificados o bastante para preencher nossas fileiras. Pensando bem, isso significa que o tamanho do batalhão e o meu posto continuarão exatamente como estão por um bom tempo.",
+      "title": "Sobre Valeriy - Major"
+    },
+    {
+      "text": "Em termos de força bruta, nem todo o meu batalhão seria capaz de superar {M#um guerreiro}{F#uma guerreira} do seu calibre. Quanto aos seus feitos, são lendários — e tão numerosos que dariam para cobrir todo o seu uniforme de medalhas... Por isso, você tem o meu respeito.",
+      "title": "Sobre Nós - Caminhos Diferentes"
+    },
+    {
+      "text": "Quando se trata de nossos objetivos de longo prazo, acredito que pensamos da mesma forma. Nossos informes de inteligência dizem que você ajuda as pessoas comuns em todas as nações por onde passa e se esforça para manter seus assentamentos em segurança. Eu busco fazer o mesmo. Um soldado derrota o inimigo não por honra ou glória, mas para garantir uma vida pacífica aos seus compatriotas. Se isso for útil, sinta-se à vontade para contar com minha experiência na administração da sua equipe. Quem sabe, um dia ela não se torne ainda mais formidável...",
+      "title": "Sobre Nós - Objetivos em Comum"
+    },
+    {
+      "text": "Ser reconhecido pelos deuses e receber o direito de empunhar o poder elemental é uma honra. Mesmo sem ele, eu teria aperfeiçoado minhas habilidades de combate até me tornar o combatente que sou hoje. Condicionamento físico básico, domínio de diferentes armas... Um soldado não pode se dar ao luxo de negligenciar nenhum desses aspectos.",
+      "title": "Sobre a Visão..."
+    },
+    {
+      "text": "O treinamento usando o peso do próprio corpo é muito popular entre os soldados e mineradores de Snezhnaya. Muitos deles vestem o uniforme completo, equipam-se com tudo e veem quantas barras conseguem fazer ou quantas flexões com um braço só conseguem completar. Há também umas danças feitas de cócoras que trabalham bastante o abdômen e as pernas... Quer me ver fazer uma? Desculpe decepcionar, mas eu realmente não faço ideia de como.",
+      "title": "Algo para Compartilhar..."
+    },
+    {
+      "text": "O exército regular e os Druzhnas têm, cada um, sua própria banda militar, e os padrões são rigorosíssimos em todos os aspectos. Já assisti aos ensaios. De vez em quando, o maestro dá uma bronca daquelas em algum soldado por tocar desafinado, mas eu não ouço diferença nenhuma... Será que não tenho ouvido para música?",
+      "title": "Coisas Interessantes..."
+    },
+    {
+      "text": "Como oficial de campo, estou muito distante das questões de estratégia em grande escala. Mas, pelo que ouço dos meus companheiros de farda e do povo, há muito percebo o quanto Vossa Majestade, a Tsaritsa, sacrificou por Snezhnaya. Sem dúvidas, ela conduzirá esta nação rumo ao melhor futuro possível. Por isso, minha principal obrigação é manter o Batalhão de Missões Especiais sempre em estado de prontidão máxima, preparado para qualquer missão que Vossa Majestade ordenar. Se ela der a ordem, conduzirei todo o batalhão ao campo de batalha mais perigoso que existe e consideraremos isso a maior das honras.",
+      "title": "Sobre a Tsaritsa..."
+    },
+    {
+      "text": "Quando Danica, a Governanta do Palácio, transmite ordens às tropas regulares, geralmente é um coronel quem vai se encontrar com ela. Eu imaginava que a senhorita Danica fosse extremamente rígida e exigente, do tipo que confere cada mínimo detalhe. Por isso, antes da nossa última operação conjunta, preparei-me a fundo e reservei tempo extra para a tarefa. Para minha surpresa, ela cuidou de tudo com uma eficiência extraordinária. Terminamos em um quinto do tempo que eu havia previsto, e ela manteve a elegância e a compostura do começo ao fim. Sem dúvida, ela merece estar ao lado de Vossa Majestade...",
+      "title": "Sobre Danica..."
+    },
+    {
+      "text": "O Capitão não fazia parte da minha cadeia de comando, mas o Batalhão de Missões Especiais teve a honra de lutar ao lado de suas tropas em várias ocasiões. É impossível exagerar a influência que ele exerce sobre os soldados de Snezhnaya. Quando eu ainda estava no treinamento básico, os manuais e regulamentos que usávamos já haviam sido aprimorados por ele, e muitos combatentes notáveis aprenderam seu ofício sob sua tutela... Quando soubemos do que ele fez em Natlan, meus camaradas e eu ficamos arrasados... mas também sentimos orgulho dele. Se os soldados de Snezhnaya precisam de um exemplo a seguir, quem poderia ser, senão O Capitão?",
+      "title": "Sobre Capitano..."
+    },
+    {
+      "text": "A senhorita Sandrone talvez seja a melhor especialista que existe em aprimorar Cruzadores Terrestres. A série Legião Bosco dela oferece um desempenho geral quase 70% superior ao dos modelos padrão de produção. Sob a mesma armadura, são praticamente máquinas novas. Alguns dos meus soldados foram temporariamente transferidos para o comando dela e participaram da defesa do Escritório de Design de Experimentos de Kuuvahki em Nod-Krai. Todos voltaram nutrindo o mais profundo respeito por ela. Sem dúvidas, ela é uma Mensageira excepcional, tão talentosa no comando quanto na pesquisa.",
+      "title": "Sobre Marionette..."
+    },
+    {
+      "text": "Ouvi dizer que o Conselheiro Tartaglia nasceu plebeu. Ainda não tive a oportunidade de conversar longamente com ele... Mas, pelo que pude observar, ele é um homem franco e trata bem os subordinados. A julgar pelas recentes transferências de pessoal, os soldados de maior confiança do Capitão agora estão sob o comando dele. Gostaria de conhecê-lo melhor. Simplesmente nunca surgiu a oportunidade certa... É só desafiá-lo para um duelo? Você está falando sério?",
+      "title": "Sobre Childe..."
+    },
+    {
+      "text": "A Comandante Vesna e eu servimos em ramos diferentes, então duvido que um simples major como eu tenha causado alguma impressão nela. Comparadas às tropas regulares, a mobilidade e a capacidade de romper linhas das Druzhna são incomparáveis, embora elas tivessem dificuldade para aproveitar essas vantagens numa batalha estática e entrincheirada. Não que precisem se preocupar com isso. Afinal, são a guarda pessoal de Vossa Majestade. Não vale a pena incomodá-las com confrontos comuns. Ainda assim, às vezes vejo a Comandante Vesna em... eventos promocionais? Não entendo muito bem o que ela faz por lá.",
+      "title": "Sobre Vesna..."
+    },
+    {
+      "text": "O Batalhão de Missões Especiais tem muitas atribuições. Uma delas é \"manter as pessoas importantes trabalhando sem parar\". Como você já viu, o senhor Mitya tem pouquíssima paciência para uma rotina bem organizada. Com a maioria das pessoas, eu poderia usar métodos bem menos \"educados\". Mas até alguém como eu, que não leva jeito nenhum para os estudos, consegue perceber que o trabalho dele é de uma importância enorme. Portanto, não devo pegar pesado demais com ele.",
+      "title": "Sobre Mitya - Respeito"
+    },
+    {
+      "text": "Depois de tudo o que passamos, o Sr. Mitya agora me chama de amigo. Sinto-me honrado. Entre todos os meus amigos, é por ele que tenho a mais alta estima. Alguns oficiais e nobres dariam uma fortuna para \"comprar\" essa distinção. Mas amizade não se mede, assim como não se mede o laço entre camaradas que se abrigaram na mesma cratera de explosão. O Sr. Mitya deu a Snezhnaya algo que ninguém mais poderia dar. Preciso fazer o máximo para mantê-lo seguro e lhe proporcionar um lugar onde possa trabalhar sem ser incomodado... Embora... Preciso encontrar uma maneira de fazê-lo entender o quanto fazer tudo o que bem entende atrapalha o cronograma geral...",
+      "title": "Sobre Mitya - Amigos"
+    },
+    {
+      "text": "Ao contrário do que muitos imaginam, eu também cresci numa aldeia remota... Por que eu faria de um jovem de valor, que trabalha incansavelmente pelo povo e vive aceitando casos do lado dúbio da lei, um inimigo? Desde que ele não passe dos limites, não tenho nem base legal nem vontade pessoal de prendê-lo. Isso não significa que eu considere os Rokot completamente inofensivos. Por enquanto, porém, eles ainda trabalham pelo bem de Snezhnaya. Então, não são meus inimigos.",
+      "title": "Sobre Alyosha..."
+    },
+    {
+      "text": "A voz daquela cantora realmente tem um tipo de \"magia\". Até alguém que entende tão pouco de arte quanto eu se comove com suas canções. Às vezes, chego a compreender um pouco por que o Sr. Mitya age como age... Compreender, veja bem. Não aprovar. Prazos não são negociáveis. Não vou conceder a ele nem meia hora a mais por causa disso.",
+      "title": "Sobre Vodyanitsa..."
+    },
+    {
+      "text": "Ao acompanhar o Capitão, o Batalhão de Missões Especiais certa vez se deparou com a força expedicionária dos Cavaleiros de Favonius. Naquele dia, observei de longe o Grande Mestre deles em combate. Sua força era de tirar o fôlego, e ele brandia as duas espadas sem se poupar, como se a ideia de economizar energia sequer lhe passasse pela cabeça... Ou talvez ele seja tão poderoso que não precise fazê-lo. Se ao menos não fosse tão chegado a bebidas fortes... meu respeito por ele facilmente dobraria.",
+      "title": "Sobre Varka..."
+    },
+    {
+      "text": "Alguns colegas de famílias abastadas já me descreveram como \"sério demais, do tipo que organiza até o tempo de folga e não tem passatempo que se preze\". Não estão totalmente errados. Minha origem familiar não era nem de longe tão ilustre quanto a da maioria dos oficiais. Para falar a verdade, vivíamos passando bastante dificuldades. Mas foi justamente isso que fez muitos soldados sentirem que eu era um dos seus. Então, depois de me formar na Academia Militar Real e ingressar, como oficial júnior, na companhia de assalto que combatia com mais ferocidade no 1º Regimento de Granadeiros, conquistei rapidamente a confiança de toda a tropa, e juntos construímos um registro sólido de serviços em combate...",
+      "title": "Mais sobre Valeriy - I"
+    },
+    {
+      "text": "A maioria dos soldados confia em um oficial que sabe comandar e leva seu dever a sério. Se, além disso, ele entende as dificuldades dos soldados e ajuda sempre que pode, então é tudo o que eles poderiam desejar. Infelizmente, pouquíssimos oficiais estão à altura disso. Naquela época, o comandante da nossa companhia era um nobre. Ele era absurdamente severo com seus soldados, mas, por outro lado, completamente incompetente. Sob seu comando, um acidente ou uma derrota sucedia o outro.",
+      "title": "Mais sobre Valeriy - II"
+    },
+    {
+      "text": "Por isso, foi um grande alívio ver que, quando assumi o comando da companhia, todos os soldados me apoiaram integralmente. Não demorou para que nossa companhia de assalto começasse a superar todas as expectativas. Mais tarde, ela se tornou o núcleo do Batalhão de Missões Especiais. Com o passar dos anos, nossas responsabilidades aumentaram consideravelmente, e passamos a receber missões cada vez mais difíceis. Isso me deu bastante prática na administração do tempo e na coordenação das escalas de diferentes unidades. Talvez seja por isso que também nos confiaram a guarda do Arsenal do Palácio. Por enquanto, a rotação habitual das unidades foi suspensa, e nós efetivamente nos tornamos a guarda permanente do Arsenal. Considerando a importância do local, não poderia haver demonstração de confiança maior.",
+      "title": "Mais sobre Valeriy - III"
+    },
+    {
+      "text": "Sinceramente, eu estaria mentindo se dissesse que me alistei no exército \"puramente para servir a Snezhnaya, sem pensar em mim mesmo\". Passei toda a infância nas minas e conheci dificuldades de sobra. É claro que sonhava em... subir na hierarquia, conquistar uma vida de riqueza e privilégios e livrar minha família das preocupações com dinheiro... Mais tarde, minha visão de mundo mudou. Lutei ao lado dos meus companheiros em várias batalhas amargas contra monstros e encontrei algo... que deu à minha vida um significado maior que Mora. Talvez minha família tenha menos joias para usar por causa dessa escolha. Mas Snezhnaya ganhou um escudo que permanece firme sob o vento e a neve. Um escudo que protege meu lar e o lar de tantos outros.",
+      "title": "Mais sobre Valeriy - IV"
+    },
+    {
+      "text": "Antes da batalha, todo soldado quer saber das \"condições de vitória\". Poucas perspectivas são mais empolgantes do que derrubar o comandante inimigo e fazer suas forças ruírem. Eu também já me superestimei. Treinei como um louco, na esperança de seguir o exemplo dos heróis que lideravam na linha de frente. Mas uma derrota me ensinou os limites da força mortal. Contra inimigos além da nossa compreensão, a força da unidade é nosso escudo mais seguro. Desde então, dedico-me a coordenar cada tarefa com precisão, mantendo a unidade em seu melhor estado e ajudando-a a evoluir. Cada soldado assume de bom grado seu lugar como a engrenagem de uma máquina. E, quando avançamos, o equilíbrio da batalha muda conosco.",
+      "title": "Mais sobre Valeriy - V"
+    },
+    {
+      "text": "Você já observou de perto o Cristal Kresnik? É um combustível essencial, mas também uma bela obra da natureza. O brilho e os padrões são de uma delicadeza incrível... E não são só esses cristais. Ágatas, jade, pérolas... Cada um tem uma textura própria. Até eu consigo apreciar a beleza deles, e não sou nenhum artista. Colecionar minerais, estudá-los e desenhar seus padrões era um dos meus \"jogos\" favoritos na infância. Hoje em dia ainda gosto disso. Mas já vendi todas as pedras preciosas de valor e mandei a Mora e os suprimentos para casa. Agora me viro com pedras comuns.",
+      "title": "Passatempos de Valeriy"
+    },
+    {
+      "text": "Tem gente que simplesmente não consegue cumprir um cronograma. Aí, quando alguma coisa dá errado, guarda tudo para si e tenta resolver sozinho. Isso só traz dor de cabeça para quem fica responsável pelo cronograma... Já falei isso inúmeras vezes: todo trabalho e toda operação devem seguir o cronograma. Se acontecer qualquer imprevisto, avisem a todos os envolvidos o quanto antes, para que o restante da equipe possa reorganizar seus horários. Ah, já estou acostumado a resolver esse tipo de problema pelos outros. Só queria que ensinassem essa regra tão simples como uma habilidade básica para a vida.",
+      "title": "Preocupações de Valeriy"
+    },
+    {
+      "text": "Os cozinheiros carregam as rações militares de gordura e sal para concentrar o máximo de energia. Se você come muito disso, acaba perdendo o apetite. Por isso, no dia a dia, prefiro pratos levemente temperados, com um toque azedinho ou uma doçura natural. Sopa de peixe, por exemplo, ou todo tipo de conserva.",
+      "title": "Comida Favorita..."
+    },
+    {
+      "text": "As pessoas de Snezhnaya gostam de uma boa bebida. Algumas das histórias mais absurdas chegaram até a sair da nação. Mas nem todos nós conseguimos beber como peixe e continuar nadando, especialmente quando se trata de destilados tão fortes quanto água de fogo. Dois copos já podem ser suficientes para atrapalhar seus deveres. Já vi inúmeros casos nas minas e no exército. Portanto, se você precisa beber, é melhor escolher algo de baixo teor alcoólico e suave, como Noturno Nevado ainda na garrafa original. Quanto àqueles que destilam bebidas clandestinamente para torná-las ainda mais fortes, eles merecem uma punição severa.",
+      "title": "Comida que Odeia..."
+    },
+    {
+      "text": "Quando a coisa aperta na linha de frente, uma refeição dessas vale uma caixa inteira de munição.",
+      "title": "Recebendo Presentes — I"
+    },
+    {
+      "text": "Não há nada de errado com o \"adequado\". Mantenha esse padrão e você seria {M#um bom cozinheiro}{F#uma boa cozinheira} do exército.",
+      "title": "Recebendo Presentes — II"
+    },
+    {
+      "text": "Dá para comer... mas consumir esse tipo de coisa com frequência faz mal à saúde. Também não precisa se forçar a comer.",
+      "title": "Recebendo Presentes — III"
+    },
+    {
+      "text": "No exército de Snezhnaya, quando um soldado faz aniversário, seus camaradas trazem suas melhores comidas e bebidas para prepararem um banquete juntos. Ao me ajudar, você ajudou todo o Batalhão de Missões Especiais. Isso faz de você {M#um}{F#uma} camarada de cada soldado do batalhão. Mas um banquete preparado pelo batalhão inteiro seria comida demais para você. Por isso, pedi que cada companhia contribuísse com um único prato que a representasse. Espero que isso demonstre o respeito que todos têm por você... e o meu também.",
+      "title": "Aniversário..."
+    },
+    {
+      "text": "...E eu achando que você ia pegar mais pesado comigo.",
+      "title": "Sentimentos sobre a Ascensão - Introdução"
+    },
+    {
+      "text": "Ainda não é o bastante. É preciso elevar ainda mais o nível.",
+      "title": "Sentimentos sobre a Ascensão - Desenvolvimento"
+    },
+    {
+      "text": "Considerando o poder de combate de soldados comuns, eu diria que valho por uma companhia inteira... mas não posso me contentar com isso.",
+      "title": "Sentimentos sobre a Ascensão - Auge"
+    },
+    {
+      "text": "Viver aventuras ao seu lado me forjou de um jeito que nenhum treinamento comum conseguiria. Agora tenho confiança para lutar ao seu lado nas batalhas mais ferozes e ajudar você a derrubar os comandantes inimigos.",
+      "title": "Sentimentos sobre a Ascensão - Conclusão"
+    }
+  ],
   "Varesa": [
     {
       "text": "Uh... Olá! Sou Varesa do Coletivo da Fartura! Sou uma guerreira, e também cuido de um pomar... se você gosta de comida, ou se quiser comprar frutas frescar aos lotes, ou... ou se você gosta de histórias de heróis, então definitivamente deveríamos sair junt{M#o}{F#a}s! Te mostrarei todas as comidas boas por aqui, te dar frutas da melhor qualidade de toda nossa tribo, e te contar todas as histórias mais legais sobre os maiores heróis da história!",
@@ -3924,7 +4496,11 @@
     },
     {
       "text": "Até eu fiquei surpreso com a força inata dela. Ouvi dizer que ela está treinando a usar espada com a Jean agora. Depois que ela tiver dominado tanto o estilo da espada de uma e duas mãos, será que ela poderá herdar meu... Hã? Ela jogou a espada direto para o teto da última vez? Certo então... acho que vamos precisar agendar mais algumas sessões de treinamento para ela.",
-      "title": "Sobre a Noelle..."
+      "title": "Sobre Noelle: Poder"
+    },
+    {
+      "text": "Na verdade, fizemos várias rodadas de discussão sobre que título devíamos conceder a Noelle. Imagine só: todo cavaleiro que ela já ajudou queria incorporar um elemento de seu caso nela... Mas no final ela acabou fazendo sua escolha, haha! De qualquer forma, estamos felizes por ela. Obrigado por ajudar a fazer isso acontecer, Cavaleir{F#a}{M#o} Honorável!",
+      "title": "Sobre Noelle: Título Cavalheiresco"
     },
     {
       "text": "Parece que todos os dias esse pirralho está causando algum tipo de confusão... Eu costumava pensar que ele era como eu quando eu era mais jovem — ansioso para lutar contra adversários fortes e conquistar glória... Mas, na verdade, ele só gosta da parte da luta e não se importa com a glória. *Suspiro* Bem, pelo menos quando ele está lutando contra o inimigo, isso mantém ele ocupado. Caso não, ele ficaria cavando armadilhas para me emboscar por tédio.",

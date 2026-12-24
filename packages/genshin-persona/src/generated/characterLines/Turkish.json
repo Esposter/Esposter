@@ -324,6 +324,218 @@
       "title": "Yükseltme Hakkında: Sonuç"
     }
   ],
+  "Anastasya": [
+    {
+      "text": "Ben, tüm Snezhnaya'nın Çariçe'si, Hükümdarı ve Koruyucusu Anastasya Feodorovna Snezhnaya olarak seni selamlıyorum... Boş versene, bu tam bir vakit kaybı. Sen bana kısaca \"Nastasya\" diyebilirsin.",
+      "title": "Merhaba"
+    },
+    { "text": "Bak. Bu dünya hâlâ güzel bir yer.", "title": "Sohbet: Manzara" },
+    {
+      "text": "Kederin de kendine has bir huzuru olabilir. Kalplerimize yerleşir ama yine de bize yakın olanları sevmemize engel olmaz.",
+      "title": "Sohbet: Keder"
+    },
+    {
+      "text": "Rüzgarın keskinliği usul usul azalıyor... Kışın gazabı sebepsiz yere uyanmaz. Mevsiminin son demlerini yaşadığının farkında.",
+      "title": "Sohbet: Sert Kış"
+    },
+    { "text": "Yağmuru sevmiyorsan onu dondurabilirim.", "title": "Yağmur Yağdığında" },
+    {
+      "text": "Kar yağıyor. Snezhnaya'da böyle zamanlarda insanlar ateşin etrafında toplanır, ısınmak için birbirlerine sokulurlar.",
+      "title": "Kar Yağdığında"
+    },
+    { "text": "Ayaz ve güneş... Muhteşem bir gün.", "title": "Güneş Açtığında" },
+    {
+      "text": "Çöl ile karlı ovalar aslında birbirine çok benziyor. Uçsuz bucaksız, vakur ve ıssız... Bir zamanlar buralara hükmeden tanrı bile, sevgisi uğruna derin bir kasvete gömülmüş.",
+      "title": "Çölde"
+    },
+    {
+      "text": "Günaydın. Danica'ya söyleyelim de bize ferahlatıcı bir çay ve atıştırmalık bir şeyler hazırlasın.",
+      "title": "Günaydın"
+    },
+    { "text": "İyi günler. Uykun mu var? Öyleyse biraz kestir. Ben yürüyüşe çıkacağım.", "title": "İyi Günler" },
+    {
+      "text": "İyi akşamlar. Zaman nasıl da akıp gitmiş. Yakında istirahate çekilsek iyi olur.",
+      "title": "İyi Akşamlar"
+    },
+    {
+      "text": "İyi geceler. En parlak rüyalar, tıpkı yağan yumuşacık kar gibi usulca yastığına konsun.",
+      "title": "İyi Geceler"
+    },
+    {
+      "text": "Hizmetkarlarımdan önce uyanmak adetimdir. İlgilenmem gereken resmi bir işim yoksa, birkaç ham kristal seçer ve loş ışıkta onları usulca yontarım. Kristallerin içi dışı birdir; ne yalan söylerler ne de dalkavukluk ederler. Niyetlerini okumaya çalışmanıza gerek kalmaz. Oyma bıçağını vurduğunuz an, ne kadar sert ya da kırılgan oldukları hemen ortaya çıkar.",
+      "title": "Anastasya Hakkında: Mücevherler"
+    },
+    {
+      "text": "Monomakh'ın tacı, omuzlarıma ağır bir yük bindiriyor... O, sevginin sonsuz bağışlama ve hoşgörüden geldiğine inanırdı. Ancak gözyaşı döküp affetmek çok kolaydır. Ben ne unuturum ne de affederim, zira benim görevim halkım için daha iyi bir dünya inşa etmektir.",
+      "title": "Anastasya Hakkında: Bir Çariçenin Görevi"
+    },
+    {
+      "text": "Bırak başkaları ne derse desin. Sen benim günahlarıma ve ideallerime tanıklık ettin, ben de senin yedi ulusu aşarken gösterdiğin sönmek bilmeyen coşkuna ve ihtişamına. Şimdi fırtına dindi ve dünya bir kez daha insanlığa ait... En azından öngörülebilir gelecek için. Gel, yeni şafağın doğuşunu izlerken iki yoldaş olarak yolculuğumuza devam edelim.",
+      "title": "Hakkımızda: Tanık"
+    },
+    {
+      "text": "Kimsenin bir daha gözyaşı dökmeyeceği bir dünyaya ulaşmamıza hâlâ çok yol var, biliyorum. Semavi İlkeler yok olsa bile acılar son bulmayacak ve Hiçlik tehdidi başımızda beklemeye devam edecek. Ama neyse ki bu dünyada sen, ben ve huzur içinde yaşamanın özlemini çeken daha nice insan var. Hayat devam ettiği sürece mutluluk da hep var olacak. Önümüzdeki ihtimaller sınırsız... Gerçekten de sınırsız.",
+      "title": "Hakkımızda: Gelecek"
+    },
+    {
+      "text": "Yıldız Kilidi... Üçüncü Gökten Gelenin bu dünyaya bıraktığı bir miras. Hayal kurmaya cüret eden hiçbir çocuk, kaderin kaprislerine ve acımasızlığına boyun eğmek zorunda kalmamalı. Ya da bir başkasının bencil ve açgözlü hırsları uğruna \"Köken Tanrısı\" olmamalı.",
+      "title": "Yıldız Kilidi Hakkında"
+    },
+    {
+      "text": "\"Fatui\" ismi Vit'in fikriydi. Beni isyanla suçlayan birkaç Fey lordu bana \"budala bir sonradan görme\" lakabını takmıştı. Başta Vit'in bu ismi onlarla alay etmek için seçtiğini düşünmüştüm. Ancak daha sonra bana, bu terimin Universitas Magistrorum tarafından \"aşkınlığı\" simgelemek için kullanıldığını söyledi... Ah, benim zeki çocuklarım.",
+      "title": "Paylaşılacak Bir Bilgi: Fatui"
+    },
+    {
+      "text": "Geçen gün Danica, \"Korkunç Kanlı Knezna\" ifadesinin \"Gürleyen Knezna\" olarak çevrildiği bir Inazuma romanı getirdi. Kelimenin yanlış anlaşıldığı bana çok bariz gelmişti... Ama üzerine tekrar düşününce, belki de o ulusta \"gök gürültüsü\" gerçekten de ürkütücü bir ihtişamı simgeliyordur.",
+      "title": "Paylaşılacak Bir Bilgi: Gök Gürültüsü"
+    },
+    {
+      "text": "Snezhnaya'da Buz Perisi Çiçeği adında bir bitki vardır, kar fırtınası ne kadar acımasız olursa olsun mevsimi geldiğinde çiçek açar. Vesyushka bana bunun, çiçeklerin dilinde \"direnç\" ve \"sönmeyen umut\" anlamına geldiğini söyledi. Çiçeklerin dili ülkemize Fontaine'den girmiş olsa ve Monomakh'ın döneminde böyle bir deyişi hiç duymamış olsam da, bu gerçekten mükemmel bir tasvir. Mevsim değiştiğinde buza ve kara gömülen toprak, tam da bunun sayesinde çok daha büyük bir coşkuyla hayata dönüyor.",
+      "title": "İlginç Şeyler"
+    },
+    {
+      "text": "Vit, benim güzel çocuğum... Bana ait olması gereken suçların ve cezanın büyük bir kısmını o sırtlandı ama bir kez bile gözyaşı dökmedi. Kimsenin bir daha ağlamayacağı yeni bir dünya dışında, bahşedebileceğim hiçbir ödül onun bu fedakarlığına layık değil.",
+      "title": "Soytarı Hakkında"
+    },
+    { "text": "Dünya bir kahraman daha kazandı, bense bir çocuk daha kaybettim.", "title": "Yüzbaşı Hakkında" },
+    { "text": "Zandik sadıktı, bu konuda söyleyeceklerim bu kadar.", "title": "Doktor Hakkında" },
+    {
+      "text": "O minik güvercin sarayıma süzülüp geldiğinde, ilk başta onu ve ay ışığını Zapolyarny Sarayı'nda tutmak istedim. Ama şarkısı çok parlak, çok uzaktı; tıpkı berrak, esintisiz bir gecede beyaz huş ağaçlarının altına dökülen ay gibi.\nÖzgürce uç Golubushka. Sevgi herkesindir, tıpkı şarkılar ve ay ışığı gibi.",
+      "title": "Küçük Hanım Hakkında"
+    },
+    {
+      "text": "Habercilerin kendi hedeflerinin peşinden gitmelerine itirazım yok. Zaten Taş Yuva'nın asıl amacı da sevdiklerini yitirmiş, yuvasız kalmış çocuklara kucak açmaktı. Ne var ki karşılıksız sevgi, nihayetinde gerçek dışı bir idealden ibarettir. Sevgi, beraberinde kaçınılmaz olarak fedakarlığı da getirir ve bunun bedelini ancak ödeyenler bilir... Madem Taş Yuva'nın bağımsızlığı uğruna kendini feda etmeye razı, o halde buna müsaade edeceğim.",
+      "title": "Yaver Hakkında"
+    },
+    {
+      "text": "Mirko Radovidovich doğuştan bir politikacı. Onunla sohbet ederken her sözünü ciddiye almana, hele o samimiyetsiz laf kalabalığından derin anlamlar çıkarmaya çalışmana hiç lüzum yok. Beş yüz yıldır iktidar koridorlarında ustalıkla yolunu buluyor. Doğrular ve yalanlar, onun için büyük bir marifetle kullandığı araçlardan ibaret.\nYine de sadakatinden şüphe etmemize gerek yok. Çevirdiği tüm entrikalar, verdiği tavizler, acımasızlığı ve ihtirası... Hepsini bu ulusa ve halkına adıyor. Görmemi istemediği o nahoş pazarlık kozlarına ve gizli emellerine gelince, onlara göz yummayı tercih ediyorum.",
+      "title": "Horoz Hakkında"
+    },
+    {
+      "text": "Marinochka... Genç Mary-Ann Guillotin. İlk geldiğinde şimdikine kıyasla çok daha içine kapanıktı. Araştırmalarına gömülüp bütün gün kendini Cephanelik Sarayı'na kapatırdı. Onu ancak meslektaşları sabrını taşırdığında, dert yanmak için soluğu yanımda aldığında görürdüm. Son zamanlarda, bir şey söyleyip aslında bambaşka bir şey kastetme huyu epey törpülendi. Sebebini bilmiyorum ama bu değişim ona çok yakıştı.\nAh, tabii. Bu arada hamur işlerinde de epey marifetlidir. Böyle konularda bir Fontaineliye her zaman güvenebilirsin.",
+      "title": "Kukla Hakkında"
+    },
+    {
+      "text": "Çoğu kişi nefreti, ruha eziyet etmekten başka işe yaramayan, ızdırap dolu bir yük olarak görür. Oysa Rosalyne için nefret, onu hayatta tutan alevdi. Aşk, nefreti asla dindiremez; ama o, aşkını da hiçbir zaman yitirmemişti. Aksine aşkını o nefretin içine saklamış, ikisinin de bütün içtenliğiyle alev alev yanmasına izin vermişti. Öyle ki artık birini diğerinden ayıramaz olmuştu.\nSon nefesine dek durmaksızın sevdi, durmaksızın nefret etti; ışığı kovalayan bir güve gibi, yükselen alevlerin içinde yanıp kül oldu. Kim bilir, belki de kendisini bundan daha mutlu bir sonun beklemediğini çoktan biliyordu.",
+      "title": "Güzel Hanımefendi Hakkında"
+    },
+    {
+      "text": "İnsanlar genellikle Feofan Sergeyevich'i içten içe kıskanır. Maliye Bakanlığı koltuğunun sadece lüks bir yaşam ve sınırsız sefadan ibaret olduğunu sanırlar. Bir dönem hali o kadar perişandı ki, işi gücü ve sigarayı bırakıp yurt dışında on beş günlük bir tatile çıkmasını emrettim. İdari görevlerini de uzun zamandır onun koltuğuna göz diken, kendilerini pek bir kurnaz ve maharetli sanan birkaç yetkiliye paylaştırdım. Neticede, Feofan'ın makamında ancak üç gün dayanabildiler. Dördüncü günün akşamında, canlarını bağışlamam için yalvardıkları istifa mektupları önüme özenle dizilmişti bile. Feofan döndüğünde gözünü zarar raporuna dikip tam yedi gün boyunca aralıksız sigara içti. O gün bugündür onu bir daha asla tatile çıkmaya zorlamadım.",
+      "title": "Madrabaz Hakkında"
+    },
+    {
+      "text": "Fazla hırslı olmak insana zarar verebilir. Kazanmaya fazla hevesli olan biri gerçek becerilerini sergilemekte aceleci davranır, bu da düşmanına kendi sınırlarını erkenden açık etmekten başka işe yaramaz. Savaşı sevmekle savaşta usta olmak aynı şey değildir. Ajax hâlâ çok toy ama en azından çabuk öğreniyor.",
+      "title": "Asilzade Hakkında"
+    },
+    { "text": "Haddinden fazla içiyor.", "title": "Barbatos Hakkında" },
+    {
+      "text": "Özür dilerim. Morax'ın geçmişiyle ilgili sorularının hiçbirini yanıtlayamam. Bu, onunla aramızda yaptığımız sözleşmenin bir parçası. Üstelik bunlar, ben daha dünyaya gelmeden çok önce yaşanmış, tanıklık edemeyeceğim tarihi olaylar.\nOnun hakkındaki fikrimi öğrenmek istersen, cevabım oldukça basit: Liyue'yi koruma iradesine ve kuvvetine sonuna kadar güvenebilirsin.",
+      "title": "Morax Hakkında"
+    },
+    {
+      "text": "İster tanrı ister insan olsun, sonsuz bir mutluluğu arzulayan herkes geri dönüşü olmayan acılara ve ızdıraplara katlanmak zorunda kalmıştır.\nPeki ama sonsuzluk nedir? Eğer bedeli sevgiden vazgeçmek, fani dünyanın mutluluğundan el çekmek, insanın kendi kalbinden kopmasıysa... Bu sonsuzluğun, onları en başta acıya sürükleyen kaderden ne farkı kalır ki?\nDostumun kız kardeşini uyandırmış olman büyük bir talih... Bu dünyanın yaratıcısının hâlâ o trajik, kadim rüyasında uyuyor olması ise çok yazık.",
+      "title": "Beelzebul Hakkında"
+    },
+    {
+      "text": "Kutsanmış Bilge, Mahakusaladhamma mı? Bir dakika, bunda bir tuhaflık var. Benim hatırladığım Buer... Hımm...",
+      "title": "Buer Hakkında"
+    },
+    { "text": "Merhametli ve nazik, acımasız ve zayıf... Kendisi dostumdu.", "title": "Egeria Hakkında" },
+    {
+      "text": "Bir zamanlar sadece Egeria'nın peşinden giden zarif bir hizmetkardı... Ama sonrasında muazzam bir plan kurdu. Snezhnayalıların sıkça dediği gibi, bilgeler ağlarken aptallar sevinir. Fazla zekiydi ve kendine karşı fazla acımasızdı. Sahip olduğu tüm gözyaşlarını döktü. Evet, işte Tüm Suların Hanımı böyle biriydi.",
+      "title": "Focalors Hakkında"
+    },
+    {
+      "text": "Bu adı taşıyanların her biri, fani bedenleriyle güneşi tutuşturmaya yeltenen gözü pek savaşçılardı. Mavuika da bir istisna değil.",
+      "title": "Haborym Hakkında"
+    },
+    {
+      "text": "Pek çok ulusu dolaştıktan sonra bile hayatını bana adamayı seçti. Bu yüzden ben de ona aynı ölçüde güven duyarak özel işlerimi kendisine emanet ediyorum.\nDanechka'da kusur bulabileceğim tek bir şey varsa... O da benim yanımda fazlasıyla çekingen davranması. Görgü kurallarına olan bağlılığı büyükannesininkini bile aşıyor. Bir keresinde ona yanımda bu kadar resmi olmamasını söylemiştim. Hemen eğilip özür diledi ve bunu düzeltmek için elinden geleni yapacağını söyledi... Ardından da her zamankinden daha resmi davranmaya başladı.",
+      "title": "Danica Hakkında"
+    },
+    {
+      "text": "Derler ki yağlı bir gulaşın tadı, kadife eldivenlerle doyasıya çıkmaz. Oysa iş tamamen terbiyeye ve tekniğe bağlıdır. Bu konuda Vesyushka'nın üstüne yoktur. İştahı hiç eksik olmasa da parmaklarına tek bir damla leke bulaşmaz...\nElbette yalnızca onun sofra adabından bahsetmiyorum.",
+      "title": "Vesna Hakkında"
+    },
+    {
+      "text": "Sessiz, titiz ve çalışkan bir araştırmacı. Bana her rapor verdiğinde davranışları o kadar düzgün ki onda en ufak bir kusur bulamıyorum.\n... Hımm? Değerlendirmemde eksik bir şey mi var?",
+      "title": "Mitya Hakkında"
+    },
+    {
+      "text": "Sesi hem hüzünlü hem de berrak, tıpkı sessizce süzülen bir kış deresi gibi. Su İfritleri bana hangi gözle bakarsa baksın, en azından bu genç kızın şarkısı sevgimi hak ediyor.",
+      "title": "Vodyanitsa Hakkında"
+    },
+    {
+      "text": "Annesinin dansını görmüştüm. Ölçülü, hafif ve zarifti; suya usulca düşen kar taneleri gibi. Onun dansı ise bambaşka. Kararlı ve tutkulu; her şeyini, hatta canını bile sahneye adıyor. Piruet yaparken ne sevgiye ne de nefrete yer bırakıyor.\nBu yüzden ona kimsenin unvanını devretmek niyetinde değilim. En azından şimdilik.",
+      "title": "Odette Hakkında"
+    },
+    {
+      "text": "Tahta ilk çıktığımda, Tysyatsky benimle görüşmek için Snezhnograd'a gelen ilk lordlar arasındaydı. Getirdiğim her reformu açıkça destekledi. Karşılığında tek dileği, unvanını korumak ve Snezhnaya için Prota'yı korumaya devam etmekti.\nOnun gibi eski soyluların her zaman bazı gizli saplantıları olur. Bu saplantılar Snezhnaya'nın çocuklarına zarar vermediği sürece, onun dilediği gibi davranmasına izin vermekte bir sakınca yok.",
+      "title": "Noy Hakkında"
+    },
+    {
+      "text": "Anastasya Feodorovna Snezhnaya adlı hükümdar, soğuk ve mesafeli biridir. Nastasya'ya gelince... Onun hakkında görülebilecek her şeyi bizzat gördün. Ee, nereden başlamamı istersin?",
+      "title": "Anastasya Hakkında Daha Fazlası: I"
+    },
+    {
+      "text": "Snezhnayalılarla yeterince sık kahve içtiysen, karlı havalarda içlerini ısıtmak için fincanlarına bolca Ateş Suyu ve Smetana ekleme alışkanlıklarını muhtemelen biliyorsundur. Ben ise kahvemi sade içmeye daha alışkınım. O saf ve acı tat, tam olarak ne içtiğini unutmayacağın kadar zihnini açık tutar. Tabii buna alışkın değilsen şekerlik hemen elinin altında. Lütfen çekinme.",
+      "title": "Anastasya Hakkında Daha Fazlası: II"
+    },
+    {
+      "text": "Bence sevgi üzerine edilen boş laflar anlamsızdır. Dünyanın bütün zarif sözleri bir araya gelse de çorak bir ruhu örtemez. Sevgiden en çok bahsedenler, muhtemelen hiç kimseyi gerçekten sevmemiştir. Onlar sadece kendi kurdukları romantik hayallerin sarhoşluğuna kapılmışlardır.\nGerçek sevgi, kar taneleri gibi yeryüzüne inmeli; kanlı canlı her varlığın omzuna usulca konmalı. İster gönlündeki kişiyi sev, ister bu koca dünyayı; eyleme dökülen sevgi, hayallerde yaşanan sevgiden her zaman çok daha zordur.",
+      "title": "Anastasya Hakkında Daha Fazlası: III"
+    },
+    {
+      "text": "Semavi İlkeler ile konuştuktan sonra, her bakımdan birbirimize zıt olduğumuza ve aramızda uzlaşmaya asla yer olmadığına artık her zamankinden daha çok eminim. Dünyayı derinden sevdiğini iddia ediyor ama aynı nefeste, kendimizi savunacak irademiz ve kuvvetimiz olsun ya da olmasın, kendi yarattıklarının dünyanın kaderi üzerine asla kumar oynayamayacağını söylüyor. Bu dünyayı koruyan duvarları sayısız insanın kanıyla ördü. Şimdiyse o duvarlar yerle bir olurken, kılıcını kendini kurtarmak isteyen bizlere doğrultuyor. Yalnızca benim sevgimin doğru ve hakiki olduğunu iddia edecek değilim fakat onun kanunlarının yanlış olduğunu çok iyi biliyorum.\nOnun bir geleceği yok ama bu dünyada yaşayanları hâlâ bekleyen bir yarın var. Eğer mutlu bir hayat sürebilirlerse, bu sevginin zaferi olacak. Evet, ben buna inanıyorum. Mutluluğun önüne geçen hiçbir şey sevgi olamaz.",
+      "title": "Anastasya Hakkında Daha Fazlası: IV"
+    },
+    {
+      "text": "Kusura bakma, lafı bu kadar ağır bir konuya getirmek istememiştim. Bu meseleleri halkımla konuşmaya dilim varmıyor; benim yüzümden zaten yeterince acı çektiler. Sen yedi ulusu bir uçtan bir uca dolaştın, sayısız insanın sevincine de kederine de tanık oldun ancak yüreğindeki ateş hâlâ harıl harıl yanıyor. Kimseden onay beklemiyorum ama belki sen, yaptıklarımı anlayabilirsin.\n... Ah. O kadar uzun konuştuk ki kahvemiz soğumuş. Birer fincan daha içelim. Lütfen benimkine de bir kaşık şeker ekle.",
+      "title": "Anastasya Hakkında Daha Fazlası: V"
+    },
+    {
+      "text": "Bu dünyayı bütünüyle seviyorum. Burada yaşayan herkesin mutlu olmasını dilerdim.",
+      "title": "Anastasya'nın Sevdikleri"
+    },
+    {
+      "text": "Semavi İlkeler'in hâlâ hayatta olması... Ha, anladım. Daha önemsiz bir şeyden bahsediyorsun, değil mi? Bir düşüneyim... Hah, buldum. Tören Kurulundaki o Domovoy bakanın bana uygun gördüğü resmi unvan son yıllarda uzadıkça uzadı... Öyle bir hal aldı ki artık kendim bile aklımda tutamıyorum. Neyse ki Danica bu işin altından her seferinde başarıyla kalkıyor. Hem zaten imparatorluk adabına göre kendimi bizzat tanıtmama da gerek yok.",
+      "title": "Anastasya'nın Sorunları"
+    },
+    {
+      "text": "Ballı fırınlanmış elmalar. Turşu eşliğinde yahni. Buz Yemişi suyu. Ve kahve... Yarım litresinden sadece beş küçük fincan çıkacak şekilde demlenmiş, sert bir kahve. Epey dinç tutuyor. Bir ara mutlaka denemelisin.",
+      "title": "En Sevdiği Yemek"
+    },
+    {
+      "text": "Dallarda olgunlaşan meyveler, tarlalarda yeşeren ekinler, dört bir diyardan gelen hayvanlar... Hepsi dünyanın bize sunduğu birer nimettir ve onları sevinçle, şükranla kucaklamalıyız.\nDemek istediğim şu: Yiyecekler, bizi hayatta tutmak, bize sıcaklık ve huzur vermek için vardır; kibri tatmin etmek için değil. Sırf görüntü uğruna yemek malzemelerinin paramparça doğranıp asıl tatlarını bile alamayacağın kadar koyu soslara bulandığı yemeklere pek tahammülüm yoktur... Kilolarca pahalı malzemeyi tüketip hepsini haşlayarak tek kaşıklık bir çorbaya indirgeme alışkanlığına da... Böyle şeyler canımı sıkıyor.",
+      "title": "En Sevmediği Yemek"
+    },
+    { "text": "Çok beğendim. Nezaketin için teşekkür ederim.", "title": "Hediye Alma: I" },
+    { "text": "Teşekkür ederim. Umarım çok zahmet olmamıştır.", "title": "Hediye Alma: II" },
+    {
+      "text": "Demek bu dünyayı reddetmek için kullanacağın güç bu... Hımm? Bu... Yiyecek mi? Benim için, öyle mi?",
+      "title": "Hediye Alma: III"
+    },
+    {
+      "text": "\"Nice Senelere. Gökyüzün hep masmavi ve pırıl pırıl olsun, gülüşünden hep sevgi taşsın. Bir zamanlar yalnız ve minnettar bir kalbi sevince boğan o güzel kalbin, ömür boyu mutlu ve sağlıklı kalsın.\"\nŞimdi bir kez daha, bu defa kendi sözlerimle söyleyeyim: Nice senelere. Her yarının, dününden daha mutlu geçsin.",
+      "title": "Doğum Günü"
+    },
+    {
+      "text": "Bu yolda yalnız kendim için değil, yanımda duran herkes için ilerliyorum... Ve tabii göğüs gerdikleri o dondurucu soğuk için.",
+      "title": "Yükseltme Hakkında: Giriş"
+    },
+    {
+      "text": "Öyle bir dünyada yaşıyoruz ki, herkes her şeyden ötürü birbirine karşı suçlu. En büyük suçlu ise benim.",
+      "title": "Yükseltme Hakkında: Gelişme"
+    },
+    {
+      "text": "Yine de şunu söyleyeceğim; yaşamalı, inanmalı ve sevmeliyiz. Yaşamalıyız, hem de mutlu yaşamalıyız. Mutluluğun mümkün olduğuna inanmalıyız.",
+      "title": "Yükseltme Hakkında: Zirve"
+    },
+    {
+      "text": "Gel. Katıl bana, kaynayan gözyaşlarımızla Eski Dünyanın kaskatı buzlarını eritelim.",
+      "title": "Yükseltme Hakkında: Sonuç"
+    }
+  ],
   "Columbina": [
     {
       "text": "Bana Columbina, Kuutar veya Ay Tanrıçası diyebilirsin... Nasıl istersen. Birçok ismim olmasına alışkınım. Ne zaman ihtiyacın olursa ayın lütfunu bahşedebilirim sana.",
@@ -675,6 +887,180 @@
       "title": "Yükseltme Hakkında: Zirve"
     },
     { "text": "Dualarımızı duy yüce Lordumuz. Rüzgar rehberimiz olsun.", "title": "Yükseltme Hakkında: Sonuç" }
+  ],
+  "Danica": [
+    {
+      "text": "Ben Zapolyarny Sarayı Baş Hizmetçisi Danica. Uzun zamandır bu anı bekliyordum. Birlikte geçireceğimiz süre zarfında, Majestelerinin emrettiği üzere hareket edecek ve rahatın için her türlü imkanı sunacağım. Bir arzun olursa bana söylemekten çekinme.",
+      "title": "Merhaba"
+    },
+    {
+      "text": "Tozların birikmesine göz yummak tembelliğe davetiye çıkarmaktır, üstelik temizlik dediğin toz almakla bitmez.",
+      "title": "Sohbet: Toz Birikmesi"
+    },
+    {
+      "text": "Bir hizmetkar gücün merkezine ne kadar yakınsa, arka planda kalmayı o kadar iyi bilmeli ve sözü eylemlerine bırakmalıdır.",
+      "title": "Sohbet: Arka Planda Kalmak"
+    },
+    { "text": "Öhöm, lütfen ciddi durumlarda şaka yapmaktan kaçın.", "title": "Sohbet: Şakalar" },
+    { "text": "Yollar kaygan. Dikkatli ilerle.", "title": "Yağmur Yağdığında" },
+    {
+      "text": "Eğitimli bir hizmetçi, ne kadar ani olursa olsun yüksek sesler karşısında soğukkanlılığını yitirmez.",
+      "title": "Yıldırım Düştüğünde"
+    },
+    { "text": "Böylesine derin bir karda gerçekler bile gömülüp gider.", "title": "Kar Yağdığında" },
+    {
+      "text": "Güneş sıcak gelse bile Snezhnaya'da çamaşırları kurutmak için dışarı asmanı pek tavsiye etmem. Yoksa elinde sadece buz kalıpları kalır.",
+      "title": "Güneş Açtığında"
+    },
+    {
+      "text": "Merak etme, eteğimin ucu hem iyice sağlamlaştırıldı hem de ağırlıkla desteklendi.",
+      "title": "Rüzgar Şiddetlendiğinde"
+    },
+    { "text": "Gerçekten bana ait olan o yol, bu uçsuz bucaksız kum denizinde başladı.", "title": "Çölde" },
+    {
+      "text": "Sabah havalandırması tamamlandı. Dikkatimi gerektiren herhangi bir konu varsa bana haber ver.",
+      "title": "Günaydın"
+    },
+    {
+      "text": "Güneş çoktan tepeye çıktı. Belki de şöyle ferahlatıcı bir fincan siyah çayın tam sırasıdır.",
+      "title": "İyi Günler"
+    },
+    {
+      "text": "Ertesi gün için pek çok saray hazırlığı gece tamamlanmalıdır. Hım? Evet, hizmet işleri, elbette. Eğer belirli bir düzeyde gizlilik gerektiren görevleri kastediyorsan... Onlar için gecenin karanlığını beklememe hiç gerek yok. İcabına günün herhangi bir saatinde bakabilirim.",
+      "title": "İyi Akşamlar"
+    },
+    { "text": "Seni daha fazla tutmayayım. İyi geceler.", "title": "İyi Geceler" },
+    {
+      "text": "Stajyer hizmetçileri eğitirken onlara hep şunu tembihlerim: Kıdemsiz hizmetçilerin altın kuralı, asla kendi başına hareket etmemektir. İşgüzarca bir duyarlılık ve aşırı heves, çoğu zaman hadlerini aşmalarına ve uygunsuz durumlara yol açar. Ne kadar iyi niyetli olursa olsun, görünüşte parlak olan fikirler eninde sonunda tam tersi bir etki yaratabilir.",
+      "title": "Danica Hakkında: Talimat"
+    },
+    {
+      "text": "Bir hizmetçinin en yüce ideali, görünmez bir destek olmaktır. Görev başındayken bir saat kadar dakik, bir gölge kadar sessiz ve bir heykel kadar soğukkanlı olmalı; bu diyarın donmuş topraklarına meydan okuyan aşılmaz ve sarsılmaz bir tabiatla, Majestelerinin iktidarını tek kelime dahi etmeden ayakta tutmalıdır.",
+      "title": "Danica Hakkında: En Yüce İdeal"
+    },
+    {
+      "text": "Görevimin kendine has doğası gereği, saray meselelerine burnunu sokmak için havadan sudan konuşmaya kalkışan pek çok kişi olur. Haliyle, farklı niyetlerle bu şekilde burnunu sokanların derhal önünü keserim. Ancak sen son derece zarif bir konuksun ve sohbetlerimizi oldukça keyifli buldum. Doğrusunu istersen, sohbetimizi biraz daha uzatmaktan hiç rahatsız olmam.",
+      "title": "Hakkımızda: Sohbet"
+    },
+    {
+      "text": "İlk karşılaşmamızdaki o düşmanca tavrım için lütfen kusuruma bakma. Defalarca şahit olduğum üzere, konu hayatta kalmak olunca kişinin gerçek yüzü ister istemez ortaya çıkıveriyor. Kara kışın ortasında yakacak odun azaldığında kimi elindekini başkasıyla paylaşır, kimi de sadece kendini düşünür. Bu işin doğrusu ya da yanlışı yok. Bıçak kemiğe dayandığında nasıl birine dönüşeceğimizi hiçbirimiz bilemeyiz. Ama sen, sıcacık ocağın başında güvende kalmak varken zayıflar uğruna kar fırtınasına göğüs germeyi seçtin... İşte bu yüzden sana sonsuz saygı duyuyorum. Çariçe bunu benden istememiş olsaydı bile, seve seve senin yanında durur ve bizi bekleyen her türlü fırtınaya seninle birlikte göğüs gererdim.",
+      "title": "Hakkımızda: Saygı"
+    },
+    {
+      "text": "Majesteleri bir keresinde Yıldız Kilidimi gördüğünde, kusursuz yüzeyinin altında adeta gizli bir yıldırım yattığını söylemişti. Taze yağmış karların altına gömülmüşçesine sessizce uyuyan; her an açığa çıkıp en uzun, en karanlık geceleri bile aydınlatmaya hazır.",
+      "title": "Yıldız Kilidi Hakkında"
+    },
+    {
+      "text": "Ne zaman içime bir huzursuzluk çökse, dip köşe temizliğe girişir ve büyük bir titizlikle her eşyayı milimetresi milimetresine yerine yerleştiririm. Bu her zaman kafamı rahatlatır.",
+      "title": "Paylaşılacak Bir Bilgi"
+    },
+    {
+      "text": "Buz Yüzgeçli Balinalar insanlara karşı dost canlısıdır ama avlanırken sergiledikleri zarif ve bir o kadar da ölümcül doğaları, üstün avcılar olarak tüm okyanusa hükmetmelerine yetecek kadar heybetlidir. Ha? Saçımın şekli sana bir Buz Yüzgeçli Balinayı mı hatırlattı? O kadar benziyor mu? Hım...",
+      "title": "İlginç Şeyler"
+    },
+    {
+      "text": "Majestelerinin ebedi ışıltısı yanında bir faninin kısacık ömrü, karlı bir gecede titreyip sönen bir mum ışığı misali cılız kalır. Yine de Majestelerinin Feylere olan adanmışlığı ve bu dondurucu soğuk diyarın her karışına duyduğu kutsal görev bilinciyle harmanlanan o gözlerinde, her fani hayatın yansıyan ışığını görebilirsiniz... Işığa ve sıcaklığa böylesine hasret kalınan bu uçsuz bucaksız ve ıssız tundrada \"görülmek\" bile başlı başına bir sevgi biçimidir.",
+      "title": "Çariçe Hakkında"
+    },
+    {
+      "text": "Kendisi Druzhna Komutanı. Duruşu asil, kuvveti olağanüstü ve Majestelerine olan sadakati tartışılmaz. Bu açıklamayı bir saray hizmetkarı sıfatıyla yapıyorum, tamamen tarafsız ve kişisel ön yargılardan bütünüyle uzak.",
+      "title": "Vesna Hakkında: Tarafsız Açıklama"
+    },
+    {
+      "text": "Bilindiği üzere Feyler uzun ömürlü bir türdür. Yüz yaşını geçtiklerinde bile genç sayılırlar. İnsan yaşına vuracak olursak Vesna'nın aklı ve davranışları olsa olsa bir çocuk seviyesindedir. Tıpkı bir çocuk gibi onun zırvalıkları da çoğu zaman zararsızdır, kolayca göz ardı edilebilir. Ama ben otururken yine gizlice saçımı taburenin ayağına bağlarsa o atkuyruğunu kökünden kesip toz püskülü yapacağım... Öhöm, kusura bakma. Bu yalnızca benim kişisel görüşüm.",
+      "title": "Vesna Hakkında: Kişisel Görüş"
+    },
+    {
+      "text": "Küçükken, sonsuz bir ömrüm olsa dilediğim her şeyi başarmanın sadece zamana bağlı olacağını sanırdım. Bunun ne kadar ağır bir bedeli olduğunu, ancak hocamın sırrını öğrendiğimde anladım: Bildiğin ve sevdiğin her şey elinden birer birer kayıp giderken, zamanın o bitmek bilmeyen ızdırabına tek başına göğüs germek... Savaş maharetimi tamamen ona borçluyum. Ama daha da önemlisi o dondurucu kış gecesinde bana, bir faninin bile inandığı değerler uğruna nasıl dimdik durabileceğini ve kaybın o ağır yükünü nasıl omuzlayacağını öğreten oydu. Onun izinden gittiğim sürece ölüm onu benden koparamaz, çünkü o hep kalbimde yaşıyor.",
+      "title": "Yüzbaşı Hakkında"
+    },
+    {
+      "text": "Sarayda Majesteleri ile olan toplantılarından sonra Vesna'ya vermek için sık sık küçük pastalar getirir. Bir keresinde ben yanlarından geçerken Vesna bana dil çıkarıp o alaycı ses tonuyla \"küçük kardeşim\" demişti. O zamandan beri Lord Horoz ziyarete geldiğinde bana da bir porsiyon getirir oldu. Valilik görevinin yanı sıra çok nazik bir büyüğümüz olduğunu da kanıtladı. Her seferinde benim payımı da Vesna mideye indirse bile bu ince düşüncesi hoşuma gidiyor. Hıh, umurumda olduğundan değil tabii. Hepsi onun olsun.",
+      "title": "Horoz Hakkında"
+    },
+    {
+      "text": "Doğal olarak Fagio ile konuşacak çok daha fazla şeyim var. Ancak ne yazık ki Sandrone ona bir dil modülü takmamış, bu yüzden şimdilik çoğunlukla baş hareketleri ve el kol işaretleriyle iletişim kuruyoruz.",
+      "title": "Kukla Hakkında"
+    },
+    { "text": "Sumeru'da bile onun seviyesinde bir araştırmacıya kolay kolay rastlanmaz.", "title": "Mitya Hakkında" },
+    {
+      "text": "Binbaşı Valeriy'nin onun izini sürmekte bu kadar zorlanması da o yüzdendir herhalde. Peh...",
+      "title": "Valeriy Hakkında"
+    },
+    {
+      "text": "Bayan Vodyanitsa'nın huyunu suyunu düşününce, Vesna ile çok iyi anlaşacaklarına eminim. Tek temennim bu ikisinin kafa kafaya verip ortalığı birbirine katmaması. En azından sarayın içinde ya da Majestelerinin huzurunda yapmasınlar. Temizliğini üstlenmek istemediğim türden işler de var.",
+      "title": "Vodyanitsa Hakkında"
+    },
+    {
+      "text": "Çölde \"Alevli Yele\"yi tanımayan yoktur. Çoğu paralı asker gibi bizim dostluğumuz da kılıçlarımızın çarpışmasıyla başladı. Çok açık sözlü biridir, bugün bile hâlâ mektuplaşırız. Birbirimize karşı resmiyete kaçmamıza, laflarımızı tartıp biçmemize gerek olmuyor. Birbirimize \"kardeşim\" ya da \"dostum\" diye hitap etmek, paralı askerler arasındaki en büyük güven göstergesidir.",
+      "title": "Dehya Hakkında"
+    },
+    {
+      "text": "Bir keresinde Fontaine'in Cendre Nehri'nde, olay yerindeki tüm kanıtların tamamen aleyhime olduğu bir davaya karışmıştım. Sorumlu Adli Tıp Temizlikçisi olan Bayan Emilie gece gündüz demeden çalıştı; yeni deliller bulup sonunda adımı temize çıkardı. Bu olayın ardından kendisine teşekkür etmek için bir hediye vermek istedim ama nazikçe geri çevirdi. Sadece görevini yaptığını, illa teşekkür etmek istiyorsam basit bir çiçeğin yeterli olacağını söyledi. İşte dostluğumuz da böylece, tek bir Gölmavisi Zambağı ile başladı.",
+      "title": "Emilie Hakkında"
+    },
+    {
+      "text": "Ben Zapolyarny Sarayı'nın mevcut Baş Hizmetçisi Danica Postelnitskaya. Bilmek istediğin başka bir şey var mı? Bir hizmetçinin görevi yalnızca çay ikram etmek değil, aynı zamanda misafirlerimizin aklına takılan her türlü soruyu yanıtlamaktır. Ucu saray sırlarına dokunmadığı sürece, yardımcı olmaktan memnuniyet duyarım.",
+      "title": "Danica Hakkında Daha Fazlası: I"
+    },
+    {
+      "text": "Postelnitskaya ailesinin Majesteleriyle olan bağları, anneannemin kuşağına kadar uzanır. Kendimi bildim bileli anneannem ve annem, Majestelerinin ailemize gösterdiği lütufları dilinden düşürmezdi. Bana saray adabını büyük bir titizlikle öğrettiler ve benden ne beklendiğini tekrar tekrar aşıladılar: Çariçe'ye hizmet etmeye layık bir hizmetçi olmak. Ne var ki onların bu katı beklentileri, gençlik yıllarımda içimdeki asi ruhu ateşledi. Bu yol bana zorla dayatılmış gibi hissediyordum, bu yüzden hayatımda ilk kez onların sözünden çıktım ve esasen ne istediğimi tüm kalbimle sorgulamaya başladım.",
+      "title": "Danica Hakkında Daha Fazlası: II"
+    },
+    {
+      "text": "Ergenlik yıllarımın başında dünyam, sarayın süslü pencerelerinden görebildiklerimle sınırlıydı. Dışarı çıkıp bu diyarın karlı tundralarının ötesinde hayatın gerçekten nasıl olduğunu görmeye hep can atardım ama ailem buna her defasında şiddetle karşı çıkardı. İnatçı büyükannemin nihayet yelkenleri suya indirmesini sağlayan şey ise bizzat Majestelerinden gelen cesaret verici bir söz oldu. Gelgelelim annemin aklında bambaşka planlar vardı. Birkaç gün zorluk çekince gözyaşları içinde koşa koşa eve döneceğimden emin bir şekilde beni Druzhna seçmelerine yazdırdı. Herhalde hizmetçi olmadan önce kendisinin de tüm itirazlara göğüs gerip bir maceracı olduğunu unutmuştu. Gerisini anlatmama bile gerek yok; Druzhna değerlendirmesini alnımın akıyla geçmekle kalmadım, aynı zamanda Yüzbaşı'nın öğrencisi oldum.",
+      "title": "Danica Hakkında Daha Fazlası: III"
+    },
+    {
+      "text": "Maceracı hayatı, doğanın zorluklarına göğüs germek ve açık havada uyumak demektir. Ama annem benim istikrarlı bir ortamda büyümemi istediği için Snezhnaya'ya tek başına geri dönmüş. Babamdan pek bahsetmezdi. Onun adını geçmişte bırakmaya epey kararlı gibiydi. Paralı asker olmak için Sumeru'ya gitmeye karar verdiğimde, kimse elimden tutmadı. Annemin tek yaptığı, babamın paralı asker grubunu nerede bulabileceğimi söylemek oldu. Oraya ulaşıp ulaşamayacağım ve aralarında kalma hakkını kazanıp kazanamayacağım... Tamamen bana kalmıştı.\nAnnem, kılıçların çarpıştığı, kum fırtınalarının dinmediği o yıllara belki de dönüp bakmak istemiyordu ama babamın savaş alanındaki marifetinden bir an bile şüphe etmedi. Snezhnaya'da güvenli, korunaklı bir hayatım vardı ama bir sığınaktan çıkıp başka birine sığınmaya hiç niyetim yoktu. Babamın paralı asker grubu, çöldeki yolculuğumun yalnızca başlangıç noktasıydı. Beni fırtınaların içinden asıl çekip çıkaran şey, kendi içimde bilediğim kuvvetti.",
+      "title": "Danica Hakkında Daha Fazlası: IV"
+    },
+    {
+      "text": "Paralı asker olarak geçen sekiz yılımda Sumeru'nun çöllerini ve yağmur ormanlarını adım adım aştım, Fontaine'de kıyamet kehanetine vakıf oldum, Liyue'de tanrısallığın hiç bitmeyen rüyasına dair anlatılanları dinledim ve Inazuma'da fırtınaların hırpaladığı denizlere bizzat tanıklık ettim...\nİnsanlar, ister insan eliyle ister başka türlü yaşanmış olsun, her felakete mantıklı bir açıklama bulmaya çabalar; sebebini kavrarlarsa bir dahakine önüne geçebileceklerini düşünürler. Oysa hep gözden kaçan bir gerçek var: Bu dünyanın kuralları doğrudan göklerden gelir, bu yüzden de özünde akla meydan okur. Majestelerine her zaman derin bir saygı beslemişimdir ancak çıktığım bu yolculukta, onun verdiği mücadelenin ne kadar değerli olduğunu iyice anladım. Snezhnaya'ya geri dönmeyi işte bu yüzden seçtim.",
+      "title": "Danica Hakkında Daha Fazlası: V"
+    },
+    {
+      "text": "Buzda balık tutarken bazı balıkçılar, buzu kırar kırmaz ilk iş olarak deliğe biraz Ateş Suyu dökerler. İnanışa göre, önce Su Hükümdarına hürmet gösterilmezse balıklar oltaya gelmezmiş. Ama Fontaine'de gördüklerimden yola çıkarsak, bence suya birkaç dilim pasta atmak çok daha isabetli olur.",
+      "title": "Danica'nın Hobileri"
+    },
+    {
+      "text": "Liyue'de seyahat ederken çok ilginç bir söz öğrendim: \"Çivi çiviyi söker.\" Belki de tahammül eşiğimi yükseltmek için daha çok şakaya maruz kalmam gerekiyordur, ne dersin? Çevrende espri yapmayı seven biri var mı hiç? Bu teoriyi test etmek istiyorum.",
+      "title": "Danica'nın Sorunları"
+    },
+    {
+      "text": "Özenle hazırlanan ve malzemelerinin gerçek lezzetini ortaya çıkaran her yemeği severim. Kaliteli yemek malzemelerinden kötü bir öğün çıkarmak, neredeyse suç sayılabilecek düzeyde bir kaynak israfıdır. Postelnitskaya Saray İdaresi El Kitabında bu kadar devasa bir tarif koleksiyonu yer almasının sebebi de tam olarak budur. Tek bir yemekte bile kolaya kaçmayı reddediyorum.",
+      "title": "En Sevdiği Yemek"
+    },
+    {
+      "text": "Asıl dikkat edilmesi gereken şey yiyeceğin kendisi değil, nereden geldiğidir. Kendi tecrübelerime dayanarak söylüyorum, Vesna'nın elinin değdiği her türlü yemeğe son derece temkinli yaklaşırım.",
+      "title": "En Sevmediği Yemek"
+    },
+    {
+      "text": "Bu tarifi \"Postelnitskaya Saray İdaresi El Kitabı\"na eklememin bir sakıncası var mı?",
+      "title": "Hediye Alma: I"
+    },
+    { "text": "Buna çok emek vermişsin. Tadından belli oluyor.", "title": "Hediye Alma: II" },
+    {
+      "text": "Yemek pişirmek bir hizmetçinin temel görevlerinden biridir. Bir dahaki sefere bana bırak.",
+      "title": "Hediye Alma: III"
+    },
+    {
+      "text": "Nice senelere. Bugünün menüsünü damak zevkine göre hazırladım, beğeneceğinden eminim. Bir de kar yüzünden hem senin hem de yoldaşının kıyafetlerinin biraz ıslandığını fark ettim, bu yüzden izninizi almasam da soyunma odasına yumuşacık, rahat ev kıyafetleri bıraktım. Kıyafetlerinizle ben ilgilenirim, yarın sabah yıkanıp ütülenmiş halde misafir odanıza getirtirim. Sen bugün tüm dertlerini bir kenara bırak ve gönlünce dinlen.\nHım? Ben mi? Ha, merak etme. Seninle böyle sakin bir gün geçirmek, benim için de ender bulunan bir dinlenme fırsatı.",
+      "title": "Doğum Günü"
+    },
+    { "text": "Adımlarım çevik olmalı ve takibi asla bırakmamalıyım.", "title": "Yükseltme Hakkında: Giriş" },
+    {
+      "text": "Görev başında soğukkanlılığımı korumalı, değişim karşısında ise dimdik durmalıyım.",
+      "title": "Yükseltme Hakkında: Gelişme"
+    },
+    {
+      "text": "Mumlar milimi milimine aynı boyda yanmalı, perdeler kusursuz bir ölçüyle süzülmeli ve her bir adım tam vaktinde yankılanmalı... En ufak bir aksaklığa bile yer yok.",
+      "title": "Yükseltme Hakkında: Zirve"
+    },
+    {
+      "text": "Sadece beceriyle başarılabilecek şeylerin bir sınırı vardır. Ancak kararlılık, buz dağlarını ikiye ayırabilecek bir baltaya dönüşebilir. Madem artık aynı kararlılığı paylaşıyoruz, önündeki zorluklara tek başına göğüs germene gerek yok.",
+      "title": "Yükseltme Hakkında: Sonuç"
+    }
   ],
   "Durin": [
     {
@@ -2430,7 +2816,7 @@
       "title": "İlginç Şeyler"
     },
     {
-      "text": "Varka'nın ilaçlara karşı direnci gün geçtikçe artıyor. Birkaç gün önce onun için hazırladığım karışım anca yanaklarına renk vermeye yetti. İçtikten sonra bana ters ters bakmasaydı içine ilaç koyduğumdan bile şüphe edecektim. *iç çeker*... Keşke hâlâ Nod-Krai'de olsaydık da içine o Kuuvahki bitkilerinden biraz katabilseydim...",
+      "text": "Varka'nın ilaçlara karşı direnci gün geçtikçe artıyor. Birkaç gün önce onun için hazırladığım karışım anca yanaklarına renk vermeye yetti. İçtikten sonra bana ters ters bakmasaydı içine ilaç koyduğumdan bile şüphe edecektim. *iç çeker*... Keşke hâlâ Nod-Krai'da olsaydık da içine o Kuuvahki bitkilerinden biraz katabilseydim...",
       "title": "Varka Hakkında: İlaca Karşı Direnç"
     },
     {
@@ -2455,7 +2841,11 @@
     },
     {
       "text": "Noelle hâlâ resmi bir Şövalye olamadı demek. Ne kadar zaman geçti yahu? Seçme imtihanlarını kesin geçmiştir sanıyordum... Yoksa Varka sırf ona özel bir imtihan falan mı hazırladı? O kadar eğitimden sonra şövalyelik unvanı öyle uzun bir şey olmalı ki harcadığı emeğe değsin...",
-      "title": "Noelle Hakkında"
+      "title": "Noelle Hakkında: İmtihanlar"
+    },
+    {
+      "text": "Şöyle bir düşününce... Belki de Noelle'in ancak şimdi Şövalye yapılmasının nedeni, Klee ve benim erkenden birliğe alınma nedenimize epey benziyor olabilir. Şövalyelik unvanı kimilerini dizginlemek için bir gereklilikken, kimileri içinse lüzumsuz bir yüktür. Hah. Büyük Kumandanlarımızın kafası kim bilir ne kadar doluydu... Neyse ki sonunda her şey tatlıya bağlandı, değil mi?",
+      "title": "Noelle Hakkında: Nedenler"
     },
     {
       "text": "Eula'nın en dikkat çeken özelliği, etrafta dolanırken çizmelerinin çıkardığı sestir. Acelesi olduğunda o \"tak tak tak\" sesleri bir kat yukarıdan duyulur. Tıpkı dövüş tarzı gibi gürültülü ve içe işleyen, unutulması imkansız bir izlenim bırakır.",
@@ -2820,7 +3210,7 @@
       "title": "Doğum Günü"
     },
     {
-      "text": "\"Grup bir anda paniğe kapıldı, büyük bir şaşkınlık içinde Nicole'e bakakaldılar, ta ki sessizliği bozan o soruya kadar: 'Alice'i mi bayılttın? Bunu neden yaptın Nicole?'\"",
+      "text": "\"Grup bir anda paniğe kapıldı, büyük bir şaşkınlık içinde Nicole'a bakakaldılar, ta ki sessizliği bozan o soruya kadar: 'Alice'i mi bayılttın? Bunu neden yaptın Nicole?'\"",
       "title": "Yükseltme Hakkında: Giriş"
     },
     {
@@ -3531,6 +3921,194 @@
       "title": "Yükseltme Hakkında: Sonuç"
     }
   ],
+  "Valeriy": [
+    {
+      "text": "Cephanelik Sarayı Kraliyet Bombacı Muhafızları Birinci Alay, Özel Operasyon Taburu Komutanı Valeriy göreve hazır. Ön saflarda savaşabilir, düşman topraklarının derinliklerinde silahlı keşif yapabilir veya kilit personeli ve yapıları koruyabilirim. Şahsen, yoldaşlarınla sıkı bir koordinasyon sağlayarak her zorluğun üstesinden gelecek bir takım kurmayı tercih ederim.",
+      "title": "Merhaba"
+    },
+    {
+      "text": "Programa göre şimdi tüm birliklerin eğitim ilerlemesini kontrol etme zamanı.",
+      "title": "Sohbet: Program"
+    },
+    {
+      "text": "Sonraki hedefe karar verdin mi? Mutlaka bir acil durum planı hazırla ve önden keşif yap. Yardıma ihtiyacın olursa destek olabilirim.",
+      "title": "Sohbet: Acil Durum Planları"
+    },
+    {
+      "text": "Uzun soluklu bir savaşta, en az güçle en yüksek etkiyi yaratma sanatında ustalaşmak esastır. Bu şekilde gücünü koruyabilirsin.",
+      "title": "Sohbet: Ölçülü Güç"
+    },
+    {
+      "text": "Snezhnaya'da yağmurun tek başına yağdığı pek görülmez. Havadaki nemin çoğu kara dönüşür. Taburumdaki askerler de ben de böylesini tercih ederiz. Çünkü kuru soğuk insanı rutubet ve çamurdan çok daha zinde tutar.",
+      "title": "Yağmur Yağdığında"
+    },
+    {
+      "text": "Ah, gök gürültüsünün şu hoş sesi... Bana madenlerdeki patlayıcı sesini hatırlatıyor.",
+      "title": "Yıldırım Düştüğünde"
+    },
+    {
+      "text": "Hava güzel, görüş mesafesi mükemmel. Ama öte yandan bu, gizli bir gözcünün bizi çok uzaktan bile fark edebileceği anlamına da geliyor.",
+      "title": "Güneş Açtığında"
+    },
+    {
+      "text": "Kuvvetli rüzgar alevleri harlar ve dumanı çok uzaklara taşır. Böyle bir havada yemek pişirmek için ateşe ihtiyacın olursa, en iyisi önce bir çukur kazıp dumansız bir \"izci ateşi\" yakmaktır.",
+      "title": "Rüzgar Şiddetlendiğinde"
+    },
+    {
+      "text": "Kuru sıcak, insanlığın kadim düşmanıdır... Henüz üstesinden gelemediğim bir düşman...",
+      "title": "Çölde"
+    },
+    {
+      "text": "Uyanmışsın, hem de tam zamanında. Herkes senin gibi olsaydı dünya harika bir yer olurdu... En azından ben öyle düşünüyorum. Tabii o zaman da bütün saatçiler işsiz kalırdı.",
+      "title": "Günaydın"
+    },
+    {
+      "text": "Değerlendirmen nedir? Ateş yakıp düzgün, sıcak bir yemek mi pişirelim, yoksa kumanyayla mı idare edelim?",
+      "title": "İyi Günler"
+    },
+    {
+      "text": "Hava kararınca zihni sakinleştirmek ve odaklanmak daha kolaydır. Dikkat gerektiren işler için en uygun zaman. Kalkanı ve topu kontrol etmem altı dakikamı alır. Ha, eğer bakıma ihtiyacı olan ekipmanın veya silahın varsa bana bırak.",
+      "title": "İyi Akşamlar"
+    },
+    {
+      "text": "Zamanı geldi, yarın için artık yatsan iyi edersin. Gece nöbetini bana bırak. Ha, bir şey daha, uyandığında kamp ateşini sönmüş ve paltomu üzerinde bulursan şaşırma. Hava karardıktan sonra ışık, istenmeyen belaları çekebilir. Gizli kalmakta fayda var.",
+      "title": "İyi Geceler"
+    },
+    {
+      "text": "Geleneksel bir savaş alanında angajman kuralları genellikle nettir. Ancak kilit personeli ve yapıları korumak ya da istihbarat toplamak bambaşka bir meseledir. Bu tip görevlerde askerler genelde \"makul sınırların\" ne olduğunu veya \"kusursuz bir yaklaşımın\" nasıl olması gerektiğini kestirmekte zorlanır. Tüm becerilerimiz her an sınanıyor. İşte tam da bu yüzden Kraliyet Bombacı Muhafızları arasından çeşitli yeteneklere sahip farklı askerleri özenle seçerek Özel Operasyon Taburunu kurduk. Adamlarımın her biri tek başına harika birer savaşçıdır ama asıl değerli olan şey, duruma uyum sağlama kabiliyetleri ve her türlü sorunun üstesinden gelebilme tecrübeleridir. Yani biz aslında asker, gizli ajan ve ağır suç dedektifi karışımı gibiyiz.",
+      "title": "Valeriy Hakkında: Özel Operasyon Taburu"
+    },
+    {
+      "text": "Uzun zamandır binbaşı rütbesindeyim. Terfi fırsatları oluyor mu? Oluyor tabii. Ama bir ofise ya da komuta merkezine hapsolmaya hiç niyetim yok. Birlikleri doğru ve etkili şekilde konuşlandırmak için cephedeki koşulları kendi gözlerimle görmem gerek. Üstün yetenekli askerlere liderlik etmeyi daha tatmin edici buluyorum. Üstelik Özel Operasyon Taburunun standartları göz önüne alındığında, şu anki halimizle bile taburumuzu dolduracak kadar nitelikli asker bulmakta zorlanıyoruz. Uzun lafın kısası, hem taburumun asker sayısı hem de rütbem uzunca bir süre daha olduğu gibi kalacak.",
+      "title": "Valeriy Hakkında: Binbaşı"
+    },
+    {
+      "text": "Bütün taburum toplansa bile senin kalibrendeki bir savaşçıyı yalnızca bilek gücü ile alt edemez. Başarılarına gelince, her biri efsanevi ve sayıca o kadar çoklar ki tüm üniforman madalyalarla dolup taşardı... Bunun için sana saygı duyuyorum.",
+      "title": "Hakkımızda: Farklı Yollar"
+    },
+    {
+      "text": "Uzun vadeli hedeflerimiz açısından ortak bir noktada olduğumuzu düşünüyorum. İstihbarat raporlarımız, ziyaret ettiğin her ulusta sıradan insanlara yardım ettiğini ve onların yerleşim yerlerini güvende tutmak için çabaladığını gösteriyor. Ben de aynısını yapmaya çalışıyorum. Bir asker, düşmanı onur veya şan için değil, yurttaşlarına huzurlu bir yaşam sağlamak için alt eder. Eğer yardımı dokunacaksa takımını yönetme konusunda benim tecrübelerimden faydalanabilirsin. Kim bilir, belki bir gün daha da güçlü hale gelir...",
+      "title": "Hakkımızda: Ortak Hedefler"
+    },
+    {
+      "text": "Tanrıların takdirini kazanıp element gücünü kullanma hakkı bahşedilmesi bir onur nişanıdır. Ancak bu Önsezi olmasaydı bile tam olarak bugün olduğum savaşçı olana dek savaş becerilerimi geliştirirdim. Temel fiziksel kondisyon, farklı silahlarda ustalık... Bir asker bunlardan hiçbirini ihmal etme lüksüne sahip değildir.",
+      "title": "Önsezi Hakkında"
+    },
+    {
+      "text": "Vücut ağırlığı antrenmanları Snezhnaya'daki askerler ve madenciler arasında oldukça popülerdir. Çoğu tam üniforma ve teçhizat kuşanıp kaç tane barfiks ya da tek kolla şınav çekebildiğine bakar. Bir de çömelerek yapılan danslar vardır ki karın bölgesini ve bacakları epey sağlam çalıştırır... Sana göstermemi mi istiyorsun? Seni hayal kırıklığına uğratmak istemezdim ama şahsen ben o şekilde antrenman yapmıyorum.",
+      "title": "Paylaşılacak Bir Bilgi"
+    },
+    {
+      "text": "Standart ordunun ve Druzhna'nın her bakımdan katı standartlara sahip, kendilerine ait birer askeri bandosu var. Onları prova yaparken izledim. Bazen şef, uyumsuz çaldığı için askerin birini fena halde azarladı fakat ben hiç fark edemedim... Hiç müzik kulağım olmadığı anlamına mı geliyor bu?",
+      "title": "İlginç Şeyler"
+    },
+    {
+      "text": "Bir saha subayı olarak büyük stratejik meselelere oldukça uzağım. Fakat silah arkadaşlarımın ve halkın söylediklerinden yola çıkarak, Majesteleri Çariçe'nin Snezhnaya için ne büyük fedakarlıklar yaptığını uzun zamandır hissediyorum. Kendisi bu ulusu kesinlikle mümkün olan en iyi geleceğe taşıyacaktır. Bu yüzden en önemli görevim, Özel Operasyon Taburunu her an en iyi şekilde hazır tutmak ve Majestelerinin emredeceği her türlü göreve taburun intikal edebilmesini sağlamaktır. Emir verdiği takdirde bütün tabura var olan en tehlikeli savaş alanında önderlik eder ve bunu en büyük onurumuz sayarım.",
+      "title": "Çariçe Hakkında"
+    },
+    {
+      "text": "Sarayın Baş Hizmetçisi Danica, normal birliklere emirleri iletirken genellikle bir albay ile muhatap olur. Onun her detayı kontrol eden, son derece katı ve titiz biri olduğu izlenimini edinmiştim. Bu yüzden son ortak operasyonumuzdan önce kapsamlı bir hazırlık yapmak için fazladan vakit ayırdım. Her şeyi müthiş bir verimlilikle hallederek beni şaşırttı. İşi öngördüğüm sürenin beşte biri kadar bir vakitte bitirdik, kendisi başından sonuna kadar zarafetini ve duruşunu korudu. Majestelerinin yanındaki yerini kesinlikle hak ediyor...",
+      "title": "Danica Hakkında"
+    },
+    {
+      "text": "Yüzbaşı benim emir komuta zincirimde değildi ama Özel Operasyon Taburu, birkaç kez onun birliklerinin yanında görev yapma şerefine nail oldu. Askerlerimizin üzerindeki etkisi ne kadar anlatılsa azdır. Ben temel eğitimdeyken kullandığımız kılavuzlar ve yönetmelikler onun tarafından geliştirilmişti ve birçok seçkin savaşçı, işin inceliklerini ondan öğrendi... Natlan'da yaşananların haberi geldiğinde yoldaşlarımla hepimiz kahrolduk... Ama onunla gurur da duyduk. Eğer Snezhnaya askerlerinin örnek alabilecekleri birine ihtiyaçları varsa, bu ondan başka kim olabilir ki?",
+      "title": "Yüzbaşı Hakkında"
+    },
+    {
+      "text": "Leydi Sandrone, Kara Kruvazörlerini geliştirme konusunda alanının en iyisi olabilir. Onun Bosco Lejyonu serisi, standart üretim modellerinden neredeyse yüzde yetmiş daha iyi performans veriyor. Sadece aynı zırhla kaplılar, onun dışında neredeyse yepyeni makinalar. Askerlerimden bazıları onun emrine verildi ve Nod-Krai'daki Deneysel Tasarım Bürosunun savunmasında savaştılar, her biri ona karşı derin bir saygıyla geri döndü. Açıkça görülüyor ki araştırmada olduğu kadar komutada da yetenekli, olağanüstü bir Haberci kendisi.",
+      "title": "Kukla Hakkında"
+    },
+    {
+      "text": "Konsey Üyesi Tartaglia'nın halktan biri olarak doğduğunu duydum. Onunla henüz uzun uzadıya konuşma fırsatım olmadı... Ama gördüğüm kadarıyla astlarına iyi davranan, açık sözlü bir adam. Son personel atamalarına bakılırsa Yüzbaşı'nın en çok güvendiği askerler artık onun emrinde. Onunla tanışmak isterim. Ama elime uygun bir fırsat hiç geçmedi... Gidip ona dövüşmek için meydan mı okuyayım? C-Ciddi misin?",
+      "title": "Asilzade Hakkında"
+    },
+    {
+      "text": "Komutan Vesna ile farklı şubelerde görev alıyoruz, bu yüzden benim gibi sıradan bir binbaşının onda pek bir iz bıraktığını sanmıyorum. Bizim gibi sıradan askerler, Druzhna'nın hareket kabiliyeti ve cephe yarma yeteneğiyle boy ölçüşemez. Gerçi durağan, siperli bir savaşta bunu sahaya yansıtmakta zorlanabilirler. Tabii bunu dert etmelerine gerek yok, ne de olsa onlar Majestelerinin şahsi muhafızları. Sıradan çatışmalarla onları uğraştırmaya değmez. Yine de bazen Komutan Vesna'yı... Tanıtım etkinliklerinde görüyorum. Oradaki amacını tam olarak anlayamıyorum.",
+      "title": "Vesna Hakkında"
+    },
+    {
+      "text": "Özel Operasyon Taburunun birçok görevi var, bunlardan biri de \"önemli kişilerin saat gibi çalışmasını sağlamak\". Gördüğün gibi Bay Mitya'nın düzenli bir rutine pek tahammülü yok. Çoğu kişiye karşı pek de \"kibar\" sayılmayacak yöntemler kullanabilirdim. Ama benim gibi akademik konulara pek kafası basmayan biri bile onun yaptığı işin son derece önemli olduğunu anlayabilir. Bu yüzden, ona fazla yüklenmemeliyim.",
+      "title": "Mitya Hakkında: Saygı"
+    },
+    {
+      "text": "Yaşadığımız onca olayın ardından Bay Mitya artık beni arkadaşı olarak görüyor. Bundan şeref duyarım. Tüm arkadaşlarım arasında en çok saygı duyduğum kişi kendisi. Bazı subaylar ve soylular, bu ayrıcalığı \"satın almak\" için bir servet ödeyebilirler. Fakat dostluk, tıpkı aynı top çukuruna sığınan silah arkadaşları arasındaki bağ gibi, ölçülemez bir şeydir. Bay Mitya, Snezhnaya'ya başka hiç kimsenin veremeyeceği bir şey verdi. Onu güvende tutmaya ve ona hiçbir şekilde rahatsız edilmeden çalışabileceği bir yer sağlamaya azami özeni göstermeliyim... Gerçi... Kafasına estiği gibi davranmasının genel programı ne kadar kötü aksattığını ona anlatmanın bir yolunu da bulmam lazım...",
+      "title": "Mitya Hakkında: Arkadaşlar"
+    },
+    {
+      "text": "Çoğu kişinin sandığının aksine, ben de ücra bir köyde büyüdüm... Halk için yorulmak bilmeden çalışan ve yasal olarak gri alanlarda kalan konuları çözmeye gönüllü, iyi bir genç adamı neden kendime düşman edineyim? Çizgiyi aşmadığı sürece onu tutuklamak için ne resmi bir gerekçem ne de kişisel bir isteğim olabilir. Tabii bu, Rokot'u tamamen zararsız bulduğum anlamına gelmiyor. Ancak şimdilik hâlâ Snezhnaya'nın iyiliği için çalışıyorlar. Onlar benim düşmanım değil.",
+      "title": "Alyosha Hakkında"
+    },
+    {
+      "text": "Bazı şarkıcıların sesinde gerçekten de bir tür \"büyü\" oluyor, o da buna güzel bir örnek. Benim gibi sanattan pek anlamayan biri bile onun şarkılarından etkileniyor. Hatta bazen, Bay Mitya'nın neden böyle davrandığını biraz da olsa anlayabildiğimi fark ediyorum... Sadece anlayabildiğimi söyledim yalnız, onayladığımı değil. Teslim tarihleri tartışmaya kapalıdır. Bu yüzden ona fazladan yarım saat bile süre tanımayacağım.",
+      "title": "Vodyanitsa Hakkında"
+    },
+    {
+      "text": "Özel Operasyon Taburu, Yüzbaşı'ya eşlik ederken bir keresinde Favonius Şövalyeleri keşif birliği ile karşılaşmıştı. O gün, Büyük Kumandanlarının dövüşünü uzaktan izledim. Kuvveti karşısında hayrete düştüm. Çift kılıcını hiç sakınmadan savuruyordu, sanki kuvvetini idareli kullanma düşüncesi aklının ucundan bile geçmiyordu... Ya da belki o kadar güçlü ki buna ihtiyacı yok. Keşke sert içkilere bu kadar düşkün olmasaydı... Ona duyduğum saygı rahatlıkla iki katına çıkardı.",
+      "title": "Varka Hakkında"
+    },
+    {
+      "text": "Varlıklı ailelerden gelen birkaç meslektaşım bir zamanlar beni \"fazlasıyla ciddi, izindeyken bile zamanını planlayan ve bahsetmeye değer hiçbir hobisi olmayan biri\" olarak tanımlamıştı. Haksız da değiller. Ailemin geçmişi çoğu subayınki kadar gösterişli değil. Açıkçası, maddi olarak oldukça sıkıntı içindeydik. Fakat er ve erbaşların birçoğunun beni onlardan biri gibi hissetmesini sağlayan şey de tam olarak buydu. Bu yüzden Kraliyet Harp Akademisinden mezun olduktan ve 1. Bombacı Muhafız Alayının en çetin savaşan taarruz bölüğüne alt rütbeli bir subay olarak katıldıktan sonra, kısa sürede askerlerle iyi bir bağ kurdum ve savaşta önemli sonuçlar aldık...",
+      "title": "Valeriy Hakkında Daha Fazlası: I"
+    },
+    {
+      "text": "Yetkin bir şekilde komuta eden ve görevini ciddiye alan bir subaya çoğu asker güvenir. Askerlerin sıkıntılarını anlayan ve onlara mümkün olduğunca yardım eden birine her şeyden fazla ihtiyaçları vardır. Ne yazık ki çok az subay bu beklentiyi karşılar. Eski bölük komutanımız bir soyluydu. Askerlerine karşı aşırı sertti fakat kendisi acınası derecede beceriksiz biriydi. Birbiri ardına kazalara veya yenilgilere sebep oldu.",
+      "title": "Valeriy Hakkında Daha Fazlası: II"
+    },
+    {
+      "text": "Bölüğün komutasını devraldığımda her askerin arkamda durması bana büyük bir güven vermişti. Kısa süre içinde taarruz bölüğümüz beklenenden fazlasını başarır hale geldi. Bu bölük daha sonra Özel Operasyon Taburunun çekirdeğini oluşturdu. Takip eden yıllarda sorumluluklarımız önemli ölçüde arttı ve giderek daha zor görevler aldık. Bu sayede zamanı yönetme, farklı birlikleri ve programlarını koordine etme konusunda bolca tecrübe kazandım. Belki de bu yüzden, Cephanelik Sarayı'nın muhafızlığı da bize emanet edildi. Birliklerin standart görev değişimi şimdilik askıya alındı, bu da bizi fiilen Cephaneliğin özel muhafızları haline getiriyor. Bu görevin önemi göz önüne alındığında, bundan daha büyük bir güven göstergesi olamazdı.",
+      "title": "Valeriy Hakkında Daha Fazlası: III"
+    },
+    {
+      "text": "Açıkçası orduya \"kendimi hiç düşünmeden, sadece Snezhnaya'ya hizmet etmek için\" katıldığımı söylersem yalan söylemiş olurum. Bütün çocukluğum madenlerde geçti, ben de payıma düşen zorlukları yaşadım. Tabii ki rütbe atlayıp zengin ve ayrıcalıklı bir hayat yaşamayı, ailemi de maddi sıkıntılardan kurtarmayı hayal ediyordum... Fakat sonradan bakış açım değişti. Yoldaşlarımla birlikte canavarlara karşı zorlu savaşlarda mücadele ettim ve... Hayatıma Moradan daha fazla anlam katan yeni bir motivasyon kaynağı buldum. Belki de bu seçimim yüzünden ailemin takacak fazla mücevheri olmadı. Ama Snezhnaya, rüzgara ve kara karşı dimdik duran bir kalkan kazandı. Hem kendi evini hem de başkalarının evini koruyan bir kalkan.",
+      "title": "Valeriy Hakkında Daha Fazlası: IV"
+    },
+    {
+      "text": "Savaştan önce her asker \"zafer koşullarını\" bilmek ister. Düşman komutanını saf dışı bırakıp ordusunu bozguna uğratmaktan daha heyecan verici çok az şey vardır. Bir zamanlar ben de kendimi fazla abartırdım. Cephenin en ön saflarında savaşan kahramanlara özenir, deli gibi idman yapardım. Fakat yaşadığım tek bir yenilgi, bana ölümlü bir insanın kuvvet sınırlarını öğretti. Anlayışımızın ötesindeki düşmanlara karşı en sağlam kalkanımız, birliğimizin kuvvetidir. O zamandan beri kendimi her görevi isabetli bir şekilde koordine etmeye, birliği en iyi durumunda tutmaya ve birliğin gelişmesine yardımcı olmaya adadım. Her asker, makinadaki bir dişli olarak yerini almaya hazır olmalıdır. Böylelikle biz ilerledikçe savaşın dengesi de bizimle birlikte değişir.",
+      "title": "Valeriy Hakkında Daha Fazlası: V"
+    },
+    {
+      "text": "Kresnik Kristaline hiç yakından baktın mı? Temel bir yakıt ama aynı zamanda doğanın güzel bir eseri. Parlaklığı ve desenleri çok zarif... Sadece o kristaller de değil üstelik. Akik, yeşim, inciler... Her birinin kendine has bir dokusu var. Sanatçı olmasam da ben bile onların güzelliğini takdir edebiliyorum. Mineral toplamak, incelemek ve desenlerini çizmek en sevdiğim çocukluk \"oyunlarımdan\" biriydi. Gerçi eve Mora ve erzak gönderebilmek için elimdeki tüm değerli taşları sattım ama bugün bile hâlâ hoşuma gider. Artık sıradan taşlarla idare ediyorum.",
+      "title": "Valeriy'nin Hobileri"
+    },
+    {
+      "text": "Bazı insanlar programlara bir türlü uyamıyor. Sonra bir şeyler ters gittiğinde bunu saklayıp tek başlarına halletmeye çalışıyorlar. Bu da programı yöneten kişi için sonu gelmeyen sorunlar yaratıyor... Bunu defalarca söyledim. Tüm işler ve operasyonlar belirlenen takvime göre yürütülmelidir. Beklenmedik bir durum olursa ilgili herkesi en kısa sürede bilgilendirin ki takımın geri kalanı programlarını buna göre ayarlayabilsin. Ah, başkaları için bu sorunları çözmeye alışkınım. Ama bu basit kural herkese temel bir yaşam becerisi olarak öğretilse keşke.",
+      "title": "Valeriy'nin Sorunları"
+    },
+    {
+      "text": "Aşçılar daha fazla enerji versin diye askeri kumanyalarda genelde haddinden fazla yağ ve tuz kullanırlar. Bunlardan çok yediğinde de iştahın kapanmaya başlar. Bu yüzden günlük öğünlerde hafif mayhoş veya doğal tatlılığı olan, az baharatlı yemekleri tercih ederim. Mesela balık çorbası veya her türlü sebze turşusu.",
+      "title": "En Sevdiği Yemek"
+    },
+    {
+      "text": "Snezhnayalılar içmeyi sever. Hatta başka ülkelerde bile nam salan bazı çılgın hikayeler var. Ancak herkes hem şişede balık olup hem de denizde yüzemez, özellikle de Ateş Suyu gibi kuvvetli içkiler söz konusu olduğunda. Birkaç kadeh dahi kişinin görevlerini aksatması için yeterli olabilir. Madenlerde ve orduda bunun sayısız örneğini gördüm. Bu yüzden illa içmen gerekiyorsa, orijinal üreticisinden Karlı Noktürn gibi düşük alkollü ve hafif bir şeyler içmeni tavsiye ederim. İçkileri daha da kuvvetli yapmak için kaçak yollarla damıtanlara gelince, onlar ağır bir cezayı hak ediyor.",
+      "title": "En Sevmediği Yemek"
+    },
+    {
+      "text": "Cephede işler zorlaştığında böyle bir yemek, koca bir sandık mermiye bedeldir.",
+      "title": "Hediye Alma: I"
+    },
+    {
+      "text": "\"İdare eder\" olmasında bir sorun yok. Bu standardı korursan, senden iyi bir ordu aşçısı olur.",
+      "title": "Hediye Alma: II"
+    },
+    {
+      "text": "Öhöm... Şey... Yenilebilir... Ancak düzenli tüketmek sağlık açısından riskli olabilir. Sen de yemek için kendini zorlama.",
+      "title": "Hediye Alma: III"
+    },
+    {
+      "text": "Snezhnaya ordusunda bir askerin doğum günü geldiğinde yoldaşları birlikte bir ziyafet hazırlamak için en iyi yiyecek ve içeceklerini ortaya koyarlar. Bana yardım ederek tüm Özel Operasyon Taburuna yardım etmiş oldun. Bu da taburdaki her askeri senin yoldaşın yapar. Ancak bütün bir taburun hazırlayacağı bir ziyafet, yiyebileceğinden çok daha fazlası olurdu, haha. Bu yüzden her bölükten, kendilerini temsil eden tek bir yemek hazırlamasını istedim. Onların ve benim sana olan saygımızın bir ifadesi olarak görmen dileğiyle.",
+      "title": "Doğum Günü"
+    },
+    { "text": "... Ben de bana karşı daha sert olursun sanıyordum.", "title": "Yükseltme Hakkında: Giriş" },
+    { "text": "Hâlâ yeterli değil. Çıta daha da yükseltilmeli.", "title": "Yükseltme Hakkında: Gelişme" },
+    {
+      "text": "Ortalama bir askerin savaş kuvvetini baz alırsak, kendimi \"tek kişilik bölük\" seviyesinde görüyorum... Ama bununla yetinemem.",
+      "title": "Yükseltme Hakkında: Zirve"
+    },
+    {
+      "text": "Seninle maceraya atılmak, beni sıradan hiçbir eğitimin yapamayacağı şekilde güçlendirdi. Artık en şiddetli savaşlarda yanında savaşabileceğime ve düşman komutanlarını alt etmene yardımcı olabileceğime eminim.",
+      "title": "Yükseltme Hakkında: Sonuç"
+    }
+  ],
   "Varesa": [
     {
       "text": "Şey... Merhaba! Ben Bereket Kolektifinden Varesa! Hem savaşçıyım hem de bir meyve bahçesine bakıyorum... Yemek yemeyi seviyorsan ya da şöyle bir araba dolusu taze meyve satın almak istiyorsan... Ya da kahramanlık hikayelerine meraklıysan mutlaka birlikte takılmalıyız! Sana buraların en lezzetli yemeklerini tattırıp kabilemizin en taze meyvelerini vereceğim. Üstüne bir de tarihimizdeki en büyük kahramanların heyecan verici hikayelerini anlatacağım!",
@@ -3807,7 +4385,11 @@
     },
     {
       "text": "Doğuştan gelen kuvvetine ben bile şaşırdım. Duyduğuma göre şimdilerde Jean'den kılıç kullanmayı öğreniyormuş. Hem tek elli hem de çift elli kılıç stillerinde ustalaştıktan sonra acaba benim... Ne? Geçen sefer kılıcını tavana mı fırlattı? Peki o zaman... Sanırım onun için programa birkaç talim daha eklememiz gerekecek.",
-      "title": "Noelle Hakkında"
+      "title": "Noelle Hakkında: Kuvvet"
+    },
+    {
+      "text": "Aslında Noelle'e hangi unvanı vereceğimizi kendi aramızda defalarca tartıştık. Görülmeye değer bir manzaraydı: Bugüne kadar yardımına koştuğu her şövalye, aralarında geçen olaydan bir parçayı o unvana sıkıştırmaya çalışıyordu... Yine de iş son karara gelince ağırlığını koymayı çok iyi bildi, hahaha! Öyle ya da böyle, hepimiz onun adına mutluyuz. Bunun gerçekleşmesindeki yardımın için sana da teşekkürler Fahri Şövalye!",
+      "title": "Noelle Hakkında: Şövalye Unvanı"
     },
     {
       "text": "O haylaz her gün yeni bir kargaşa çıkarıyor sanki... Eskiden onu kendi gençliğime benzetirdim; o da güçlü düşmanlarla savaşmaya ve zafer kazanmaya hevesli sanırdım... Meğerse sadece dövüş kısmı ilgisini çekiyormuş, zafer umurunda bile değilmiş. *iç çeker* Neyse, en azından düşmanlarla savaşmak onu oyalıyor. Yoksa can sıkıntısından beni pusuya düşürmelik tuzaklar kazıp dururdu.",
@@ -4075,7 +4657,7 @@
       "title": "Vesna Hakkında Daha Fazlası: I"
     },
     {
-      "text": "Biz Druzhnalar, Çariçe'nin şahsi muhafızlarıyız ve doğrudan Majestelerine bağlıyız. Görevlerimiz sadece canavar tehditlerini bertaraf edip savaşa girmekle sınırlı kalmaz, askeri meselelerin çok daha ötesine uzanır. Majestelerinin iktidarı ve onuru söz konusu olduğunda, çağrısına koşulsuz şartsız uymak ve yoluna çıkan tüm engelleri ortadan kaldırmak bizim boynumuzun borcudur.\nAncak Semavi İlkeler'e karşı yürütülen büyük girişim devam ederken Majesteleri haliyle her şeye yetişmekte biraz zorlanıyor. Bu yüzden sular durulana kadar eğlenceli işlerde... Öhöm, yani kurdele kesme törenleri ve ziyafetlere onun adına katılmak gibi daha ufak tefek meselelerde de kendisine seve seve yardım ederim.",
+      "text": "Druzhna olarak bizler Çariçe'nin şahsi muhafızlarıyız ve doğrudan Majestelerine bağlıyız. Görevlerimiz sadece canavar tehditlerini bertaraf edip savaşa girmekle sınırlı kalmaz, askeri meselelerin çok daha ötesine uzanır. Majestelerinin iktidarı ve onuru söz konusu olduğunda, çağrısına koşulsuz şartsız uymak ve yoluna çıkan tüm engelleri ortadan kaldırmak bizim boynumuzun borcudur.\nAncak Semavi İlkeler'e karşı yürütülen büyük girişim devam ederken Majesteleri haliyle her şeye yetişmekte biraz zorlanıyor. Bu yüzden sular durulana kadar eğlenceli işlerde... Öhöm, yani kurdele kesme törenleri ve ziyafetlere onun adına katılmak gibi daha ufak tefek meselelerde de kendisine seve seve yardım ederim.",
       "title": "Vesna Hakkında Daha Fazlası: II"
     },
     {
@@ -4083,7 +4665,7 @@
       "title": "Vesna Hakkında Daha Fazlası: III"
     },
     {
-      "text": "Çar Monomakh'ın fedakarlığının ardından Snezhnaya büyük bir çalkantı dönemi geçirdi. Atalarım Çariçe'nin yanında dimdik durdu. Peki ben bugün burada onların gösterdiği yolda yürürken, gerçekten de bu mirasın hakkını verecek kuvvete sahip miyim? Hehe, aklındaki soruyu dile getirdim, değil mi? Pekala, şimdi de benim aklımdaki cevabı söyleme sırası sende. Hadi bakalım!",
+      "text": "Çar Monomakh'ın fedakarlığının ardından Snezhnaya büyük bir çalkantı dönemi geçirdi. Atalarım Çariçe'nin yanında dimdik durdu, şanımız ise aldı yürüdü. Peki ben bugün burada onların gösterdiği yolda yürürken, gerçekten de bu mirasın hakkını verecek kuvvete sahip miyim? Hehe, aklındaki soruyu dile getirdim, değil mi? Pekala, şimdi de benim aklımdaki cevabı söyleme sırası sende. Hadi bakalım!",
       "title": "Vesna Hakkında Daha Fazlası: IV"
     },
     {

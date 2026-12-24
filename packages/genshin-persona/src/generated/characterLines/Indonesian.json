@@ -336,6 +336,221 @@
       "title": "Perasaan Tentang Ascension: Konklusi"
     }
   ],
+  "Anastasya": [
+    {
+      "text": "Aku, Anastasya Feodorovna Snezhnaya, Tsaritsa, Penguasa dan Pelindung seluruh Snezhnaya, dengan ini menyampaikan salam ... Ah, sudahlah. Tak perlu membuang waktu. Panggil aku Nastasya saja.",
+      "title": "Halo"
+    },
+    { "text": "Lihatlah. Dunia ini masih indah.", "title": "Berbincang: Pemandangan" },
+    {
+      "text": "Kesedihan pun bisa terasa tenang. Ia berdiam di hati kita, tapi tidak menghalangi kita untuk tetap menyayangi orang-orang di hadapan kita.",
+      "title": "Berbincang: Duka"
+    },
+    {
+      "text": "Angin yang menusuk mulai reda ... Musim dingin tidak mengamuk tanpa sebab. Ia tahu waktunya hampir usai.",
+      "title": "Berbincang: Musim Dingin yang Kejam"
+    },
+    { "text": "Kalau kamu tidak suka hujan, aku bisa membekukannya.", "title": "Ketika Turun Hujan" },
+    {
+      "text": "Salju turun. Di Snezhnaya, pada saat seperti ini, orang-orang biasanya berkumpul di dekat perapian dan saling merapat agar hangat.",
+      "title": "Ketika Turun Salju"
+    },
+    { "text": "Embun beku dan sinar matahari. Hari yang indah.", "title": "Ketika Matahari Bersinar" },
+    {
+      "text": "Padang pasir dan padang salju sebenarnya lumayan mirip kok. Sama-sama luas, sunyi, dan tandus. Bahkan dewa yang dulu memerintah di sini pun tenggelam dalam kesedihan mendalam demi cinta.",
+      "title": "Di Padang Pasir"
+    },
+    {
+      "text": "Selamat pagi. Bagaimana kalau kita minta Danica menyiapkan teh dan camilan yang menyegarkan?",
+      "title": "Selamat Pagi"
+    },
+    {
+      "text": "Selamat siang. Mengantuk? Kalau begitu, tidurlah sebentar. Aku mau berjalan-jalan dulu.",
+      "title": "Selamat Siang"
+    },
+    { "text": "Selamat malam. Tak terasa hari sudah larut. Sebaiknya kita beristirahat.", "title": "Selamat Malam" },
+    {
+      "text": "Selamat tidur. Semoga mimpi-mimpi yang paling indah singgah di sisimu selembut salju.",
+      "title": "Selamat Tidur"
+    },
+    {
+      "text": "Aku sudah terbiasa bangun lebih pagi daripada para pelayanku. Kalau tidak ada urusan resmi, aku akan pilih sedikit kristal mentah dan mengukirnya perlahan di bawah cahaya remang. Kristal itu jujur. Tidak berbohong, tidak menjilat juga. Kita tak perlu menebak apa maksudnya. Begitu pisau ukir menyentuh permukaannya, kita langsung tahu sekeras atau serapuh apa kristal itu.",
+      "title": "Tentang Anastasya: Permata"
+    },
+    {
+      "text": "Mahkota Monomakh terasa berat di kepalaku ... Raja itu menganggap cinta sebagai pengampunan dan kesabaran tanpa akhir. Menangis dan memaafkan itu mudah. Tapi aku tidak memaafkan ataupun mengampuni, karena tugasku adalah membahagiakan rakyatku.",
+      "title": "Tentang Anastasya: Tugas Seorang Tsaritsa"
+    },
+    {
+      "text": "Biarkan orang lain berkata sesuka hati. Kamu sudah menyaksikan dosa dan cita-citaku. Aku pun melihat kejayaan dan semangatmu yang tak pernah padam selama perjalananmu melintasi tujuh bangsa. Kini badai salju telah reda dan dunia, yah setidaknya untuk sementara ini, berada di tangan manusia. Jadi, mari berjalan bersama sebagai teman dan menyaksikan dunia menyambut fajar yang baru.",
+      "title": "Tentang Kita: Saksi"
+    },
+    {
+      "text": "Aku tahu kok, dunia tempat tak seorang pun perlu menangis lagi memang masih jauh. Bahkan kalau Prinsip Langit lenyap, penderitaan tidak akan langsung hilang begitu saja. Ancaman Abyss pun masih membayangi. Untungnya, dunia ini punya kamu, aku, dan masih banyak orang yang ingin hidup damai. Selama masih ada kehidupan, di sana ada kebahagiaan. Masih begitu banyak kemungkinan di depan kita ... Ya, benar-benar tanpa batas.",
+      "title": "Tentang Kita: Masa Depan"
+    },
+    {
+      "text": "Stellar Linchpin ... Warisan Descender Ketiga bagi dunia ini. Anak-anak yang punya impian harusnya tidak tunduk pada takdir yang muram, berubah-ubah, dan kejam. Apalagi sampai harus menjadi \"allogene\" demi ambisi serakah orang lain.",
+      "title": "Tentang Stellar Linchpin"
+    },
+    {
+      "text": "Nama \"Fatui\" itu ide Vit. Dulu, ada bangsawan peri menuduhku memberontak dan memanggilku \"pendatang bodoh yang tak tahu diri\". Aku memakai nama itu karena mengira Vit ingin menyindir mereka. Akhirnya dia baru memberitahuku kalau di Universitas Magistrorum, istilah itu justru melambangkan \"pelampauan batas\" ... Ah, anak-anakku memang cerdas.",
+      "title": "Berbagi Cerita: Fatui"
+    },
+    {
+      "text": "Beberapa hari lalu, Danica membawa pulang novel dari Inazuma. Di situ, \"Knyazhna sang Darah yang Mengerikan\" diterjemahkan menjadi \"Knyazhna yang Menggelegar\". Jelas ada yang salah baca. Tapi kalau kupikir lagi, di bangsa itu, petir mungkin memang melambangkan keagungan yang menakutkan.",
+      "title": "Berbagi Cerita: Petir"
+    },
+    {
+      "text": "Di Snezhnaya ada bunga yang namanya Frostfairy Flower. Sedahsyat apa pun badai saljunya, bunga itu tetap mekar pada waktunya. Menurut Vesyushka, dalam bahasa bunga, artinya \"ketabahan yang tak tergoyahkan\" dan \"harapan yang tak pernah padam\". Memang, kebiasaan memberi makna pada bunga baru masuk ke bangsa kami dari Fontaine. Pada masa Monomakh, aku belum pernah mendengarnya. Tapi makna itu cocok sekali. Tanah yang tertimbun es dan salju pun akan dipenuhi kehidupan lagi ketika musim berganti.",
+      "title": "Kisah Menarik"
+    },
+    {
+      "text": "Vit, anakku ... Dia sudah menanggung terlalu banyak dosa dan hukuman yang harusnya kutanggung. Tapi dia tidak pernah meneteskan air mata satu kali pun. Tidak ada hadiah yang pantas kuberikan kepadanya, selain dunia baru, di mana tidak ada satu orang pun yang perlu menangis lagi.",
+      "title": "Tentang The Jester"
+    },
+    {
+      "text": "Dunia mendapatkan satu orang pahlawan sekali lagi, dan aku kehilangan satu orang anak sekali lagi.",
+      "title": "Tentang The Captain"
+    },
+    { "text": "Zandik itu setia. Hanya itu yang ingin kukatakan.", "title": "Tentang The Doctor" },
+    {
+      "text": "Ketika Golubushka, merpati kecilku, datang ke istanaku, awalnya aku ingin menahannya bersama cahaya bulannya di Winter Palace. Tapi nyanyiannya cerah sekali, sekaligus jauh, bagai sinar bulan di antara pohon White Birch di malam yang jernih dan tak berangin.\nLebih baik kubiarkan dia terbang bebas. Cinta milik semua orang. Begitu pula nyanyian dan cahaya bulan.",
+      "title": "Tentang The Damselette"
+    },
+    {
+      "text": "Aku tidak keberatan kalau para Harbinger punya cita-cita sendiri. Lagi pula, House of the Hearth awalnya didirikan untuk melindungi anak-anak terlantar yang kehilangan orang-orang tersayang. Tapi cinta tanpa batas pada akhirnya hanyalah cita-cita yang tak realistis. Cinta selalu menuntut pengorbanan, dan hanya orang yang berkorbanlah yang tahu berapa besar harganya ... Karena dia bersedia mengorbankan diri demi kemandirian House of the Hearth, akan kuizinkan.",
+      "title": "Tentang The Knave"
+    },
+    {
+      "text": "Mirko Radovidovich memang politikus sejati. Saat ngobrol dengannya, tidak perlu menganggap semua ucapannya serius, apalagi mencari makna di balik kata-kata manisnya yang tidak tulus. Sudah lima ratus tahun dia berkecimpung di dunia kekuasaan. Baginya, benar atau bohong itu sama saja. Dua-duanya cuma alat yang bisa dia pakai sesuka hatinya.\nTapi kesetiaannya tidak perlu diragukan. Semua siasat, kompromi, kekejaman, dan ambisinya, semuanya dia curahkan untuk bangsa ini dan rakyatnya. Soal tawar-menawar kotor dan rencana tersembunyi yang tidak mau dia tunjukkan padaku, aku tinggal pura-pura tidak tahu.",
+      "title": "Tentang The Rooster"
+    },
+    {
+      "text": "Marinochka ... Mary-Ann Guillotin yang muda. Waktu baru tiba, dia jauh lebih tertutup dari sekarang. Seharian dia mengurung diri di Armory Palace untuk meneliti. Kalau rekan-rekannya membuatnya kesal, dia baru datang berlari ke aku untuk mengeluh. Belakangan, dia juga jauh lebih jarang berkata lain dari yang sebenarnya dia rasakan. Entah kenapa, tapi perubahan itu cocok untuknya.\nOh, ya. Rupanya dia pandai juga membuat kue. Untuk urusan seperti itu, orang Fontaine memang bisa diandalkan.",
+      "title": "Tentang Marionette"
+    },
+    {
+      "text": "Orang sering bilang kebencian itu beban yang cuma menyiksa jiwa. Tapi bagi Rosalyne, justru kebencian itu adalah api yang membuatnya terus bertahan. Cinta tidak pernah bisa meredakan kebencian. Lagi pula, dia juga tidak pernah kehilangan cintanya. Cinta itu tersembunyi di balik kebenciannya, sama membara dan tulusnya, sampai dia sendiri tidak bisa membedakan keduanya.\nSampai akhirnya, dia terus mencintai dan membenci dengan sepenuh hati. Seperti ngengat yang mengejar api, dia pun habis terbakar dalam kobarannya. Mungkin ... hanya mungkin ... sejak awal memang tidak ada akhir yang bisa membuatnya lebih bahagia daripada itu.",
+      "title": "Tentang The Fair Lady"
+    },
+    {
+      "text": "Banyak orang yang diam-diam iri terhadap Feofan Sergeyevich. Mereka kira jabatan Menteri Keuangan berarti hidup mewah dan bisa bersenang-senang sesuka hati. Pernah suatu kali, dia terlihat kacau sekali sampai aku suruh dia berhenti bekerja dan merokok dulu, lalu berlibur ke bangsa lain selama setengah bulan. Tugasnya kubagikan ke para pejabat yang sudah lama mengincar jabatannya dan merasa diri mereka mumpuni. Ternyata mereka cuma bertahan tiga hari di kantor Feofan. Di malam hari keempat, surat pengunduran diri mereka sudah tersusun rapi di mejaku. Semuanya memohon agar nyawanya diselamatkan. Begitu pulang, Feofan melihat laporan kerugian itu dan merokok terus selama tujuh hari. Sejak itu, aku tidak pernah memaksanya berlibur lagi.",
+      "title": "Tentang Regrator"
+    },
+    {
+      "text": "Terlalu ingin menang juga bisa berbahaya. Kalau terburu-buru ingin menang, kita justru terlalu cepat menunjukkan semua kemampuan kita. Akhirnya, lawan sudah tahu persis sampai di mana batas kita. Suka bertarung dan pandai bertarung itu dua hal berbeda. Ajax masih muda, tapi setidaknya dia cepat belajar.",
+      "title": "Tentang Childe"
+    },
+    { "text": "Sebaiknya dia kurangi minum-minumnya.", "title": "Tentang Barbatos" },
+    {
+      "text": "Maaf. Kalau kamu mau tahu masa lalu Morax, aku tidak bisa cerita banyak. Itu bagian dari kontrakku dengannya. Lagi pula, semua peristiwa itu terjadi jauh sebelum aku lahir. Aku sendiri tidak pernah menyaksikannya.\nTapi kalau kamu mau tahu pendapatku tentang dia, jawabannya sederhana. Kamu bisa percaya sepenuhnya pada tekad dan kemampuannya untuk melindungi Liyue.",
+      "title": "Tentang Morax"
+    },
+    {
+      "text": "Baik dewa maupun manusia, mungkin setelah mengalami luka yang tidak bisa dipulihkan, mereka baru akan mulai mendambakan kebahagiaan yang abadi.\nTapi apa sebenarnya keabadian itu? Kalau harus mengorbankan cinta, kebahagiaan di dunia fana, bahkan hati manusia itu sendiri ... apa bedanya keabadian semacam itu dengan takdir yang sudah membuat mereka menderita?\nUntungnya, kalian berhasil membangunkan adik perempuan sahabatku. Sayangnya, pencipta dunia ini masih tertidur dalam mimpi lamanya yang menyedihkan.",
+      "title": "Tentang Beelzebul"
+    },
+    {
+      "text": "Yang Diberkahi Kebijaksanaan, Mahakusaladhamma ...? Tunggu, kayaknya ada yang aneh. Buer yang aku ingat dulu dahulu ....",
+      "title": "Tentang Buer"
+    },
+    { "text": "Penyayang, baik hati, kejam, lemah ... Dia temanku.", "title": "Tentang Egeria" },
+    {
+      "text": "Siapa yang sangka pelayan lembut yang dulu ikut Egeria bisa menyusun rencana sehebat itu ... Di Snezhnaya ada pepatah: orang bijak menangis, orang bodoh bersukacita. Dia terlalu cerdas, tapi juga terlalu kejam pada dirinya sendiri. Dia sudah menumpahkan semua air matanya. Ya, itulah Ratu Segala Perairan.",
+      "title": "Tentang Focalors"
+    },
+    {
+      "text": "Nama itu selalu disandang para pejuang yang berani menyalakan matahari dengan tubuh fana mereka. Mavuika pun demikian.",
+      "title": "Tentang Haborym"
+    },
+    {
+      "text": "Dia sudah berkelana ke berbagai bangsa, tapi pada akhirnya tetap memercayakan hidupnya padaku. Maka aku pun akan membalasnya dengan kepercayaan yang sama besar, dengan menyerahkan urusan pribadiku padanya.\nHanya saja ... Danechka itu terlalu canggung kalau sedang di depanku. Tata kramanya bahkan lebih ketat daripada neneknya. Aku sudah bilang agar dia tidak perlu terus bersikap sekaku itu. Eh, dia malah langsung membungkuk minta maaf dan berjanji akan berusaha memperbaikinya. Setelah itu ... dia malah jadi makin kaku lagi.",
+      "title": "Tentang Danica"
+    },
+    {
+      "text": "Orang sering bilang, mana bisa menikmati semur berminyak sambil memakai sarung tangan beludru yang bersih? Menurutku, itu cuma soal tata krama dan keterampilan. Vesyushka ahli sekali dalam hal seperti itu. Makanan tidak pernah mengotori jari-jarinya, dan selera makannya selalu bagus.\nTentu saja, aku bukan cuma sedang memuji tata krama makannya.",
+      "title": "Tentang Vesna"
+    },
+    {
+      "text": "Pelajar yang pendiam, teliti, dan rajin. Setiap kali melapor kepadaku, tutur kata dan sikapnya selalu begitu rapi. Sulit mencari kesalahan darinya.\nHmm? Apa ada yang terlewat dari penilaianku?",
+      "title": "Tentang Mitya"
+    },
+    {
+      "text": "Nyanyiannya sedih, tapi juga jernih, seperti aliran sungai kecil di musim dingin. Entah bagaimana para Imp Air melihatku, tapi nyanyian gadis itu tetap pantas aku cintai.",
+      "title": "Tentang Vodyanitsa"
+    },
+    {
+      "text": "Aku pernah melihat tarian ibunya. Tenang, ringan, dan anggun, seperti salju yang jatuh ke permukaan air. Tapi tarian Odette berbeda. Tegas dan membara, seolah dia mencurahkan seluruh hidupnya di atas panggung. Langkahnya memang berputar, tapi dia tidak menyisakan ruang sedikit pun untuk mundur, baik dalam cinta maupun kebencian.\nKarena itu, aku tidak berniat membiarkannya mewarisi gelar siapa pun. Setidaknya, belum untuk sekarang.",
+      "title": "Tentang Odette"
+    },
+    {
+      "text": "Saat aku baru naik takhta, Grand Duke Tysyatsky termasuk bangsawan pertama yang datang menghadap ke Snezhnograd. Dia terang-terangan mendukung setiap perubahan yang kujalankan. Sebagai gantinya, dia hanya meminta agar gelarnya tetap dipertahankan dan dia boleh terus menjaga Prota untuk Snezhnaya.\nBangsawan setua dia pasti menyimpan keinginan yang tidak ingin diperlihatkan kepada orang lain. Selama keinginan itu tidak membahayakan rakyat Snezhnaya, biarkan saja dia bertindak menurut keyakinannya.",
+      "title": "Tentang Noy"
+    },
+    {
+      "text": "Penguasa bernama Anastasya Feodorovna Snezhnaya itu dingin dan menjaga jarak. Tapi Nastasya ... hampir semua tentang dirinya sudah kamu lihat sendiri. Jadi, kamu ingin aku mulai dari mana?",
+      "title": "Mengenal Anastasya: I"
+    },
+    {
+      "text": "Kalau kamu pernah minum kopi bersama orang Snezhnaya, pasti tahu mereka suka menambahkan banyak Fire-Water dan Smetana supaya tubuh tetap hangat di tengah salju. Aku sendiri lebih suka kopi tanpa campuran apa pun. Pahitnya terasa murni, bisa membuatmu terjaga dan benar-benar sadar apa yang sedang kamu minum. Tapi kalau tidak terbiasa, ada gula di situ. Silakan ambil saja sesukamu.",
+      "title": "Mengenal Anastasya: II"
+    },
+    {
+      "text": "Menurutku, cinta yang hanya dengan mulut kosong itu tidak ada artinya. Mau seindah apa pun kata-kata yang dipakai untuk memuji atau mengulangnya, semua itu tidak bisa menutupi hati yang hampa. Orang yang terus mengumbar kata cinta mungkin justru belum pernah benar-benar mencintai. Mereka hanya larut dalam khayalan romantis yang membuat mereka sendiri tersentuh.\nCinta harus jatuh ke permukaan tanah, seperti salju yang jatuh di pundak setiap orang. Terlepas dari cinta terhadap seseorang yang ada di hati kita, atau kepada seluruh dunia, membuktikannya lewat tindakan itu jauh lebih sulit daripada sekadar membayangkannya.",
+      "title": "Mengenal Anastasya: III"
+    },
+    {
+      "text": "Setelah bicara dengan Prinsip Langit, aku makin yakin kalau segala semua kuperjuangkan bertolak belakang dengannya. Kami tidak akan pernah bisa berdamai. Dia bilang dia mencintai dunia ini, tapi dia berkata dengan tenang kalau dia tidak akan membiarkan ciptaannya ikut mempertaruhkan nasib dunia, entah mereka punya tekad dan kekuatan untuk melindungi diri atau tidak. Dia membangun tembok pelindung dari darah begitu banyak orang. Begitu tembok itu terancam runtuh dan manusia berusaha menyelamatkan diri, dia justru ingin membunuh mereka semua. Aku tidak akan bilang: cuma cintaku yang benar. Tapi aku tahu satu hal, hukum yang dia ciptakan itu salah.\nDia sudah tidak memiliki hari esok, tapi orang di dunia ini berbeda. Membiarkan mereka hidup bahagia, itulah kemenangan cinta. Ya, itulah yang kupikirkan. Kalau tidak membawa kebahagiaan, itu bukan cinta.",
+      "title": "Mengenal Anastasya: IV"
+    },
+    {
+      "text": "Maaf, aku malah mengajakmu ngobrol panjang lebar soal topik berat tanpa sadar. Aku tidak mau membahas ini dengan rakyatku. Mereka sudah terlalu banyak menanggung duka demi aku. Kamu sudah menjelajahi tujuh bangsa dan menyaksikan banyak sekali suka duka, tapi semangatmu masih belum padam. Aku tidak sedang meminta persetujuanmu, tapi mungkin kamu bisa mengerti kenapa aku mengambil jalan ini.\nKita sudah mengobrol lama sekali, sampai-sampai kopinya dingin. Tambah satu cangkir lagi, ya. Tolong satu sendok gula juga untuk kopiku.",
+      "title": "Mengenal Anastasya: V"
+    },
+    {
+      "text": "Aku mencintai seluruh dunia ini. Aku ingin semua makhluk di dalamnya bahagia.",
+      "title": "Hobi Anastasya"
+    },
+    {
+      "text": "Prinsip Langit masih hidup ... Oh, ternyata bukan hal seberat itu yang kamu tanyakan? Biar kupikir dulu ya ... Ah, ya. Gelar resmiku yang disusun menteri Domovoy dari Biro Upacara makin panjang dari tahun ke tahun, sampai aku sendiri tidak hafal lagi. Untung Danica selalu ingat. Lagian, tata krama istana juga tidak mengharuskanku memperkenalkan diri dengan gelar sepanjang itu.",
+      "title": "Kekhawatiran Anastasya"
+    },
+    {
+      "text": "Apel panggang madu. Daging rebus dengan acar. Air buah Rimecurrant. Dan kopi ... kopi yang pekat sekali. Satu pon bubuk kopi cuma untuk lima cangkir kecil. Rasanya benar-benar buat kamu segar. Kamu harus coba kapan-kapan.",
+      "title": "Makanan Favorit"
+    },
+    {
+      "text": "Buah-buahan di pohon, sayuran di ladang, sampai hewan ternak, semuanya itu bahan makanan berharga yang diberikan dunia ini. Kita harus menerimanya dengan rasa syukur.\nMakanan ada untuk menghidupi, memberi kehangatan, dan menghibur hati orang-orang. Bukan untuk memuaskan gengsi. Hidangan yang bahannya dipotong-potong cuma demi tampilan, lalu disiram saus kental sampai rasa aslinya hilang, atau masakan yang menghabiskan puluhan kilogram bahan mahal hanya untuk menghasilkan seteguk sup ... semua itu membuatku jemu dan kesal.",
+      "title": "Makanan yang Tidak Disukai"
+    },
+    { "text": "Indah sekali. Terima kasih sudah kepikiran aku.", "title": "Menerima Hadiah: I" },
+    { "text": "Terima kasih sudah repot-repot.", "title": "Menerima Hadiah: II" },
+    {
+      "text": "Oh, begitu ... Jadi, dengan kekuatan ini kamu ingin menolak dunia ini ... Hmm? Tunggu, ini makanan? Untukku?",
+      "title": "Menerima Hadiah: III"
+    },
+    {
+      "text": "\"Selamat ulang tahun. Semoga langitmu selalu cerah dan senyummu selalu memancarkan cahaya cinta. Semoga hati yang pernah membawa kebahagiaan bagi hati lain yang kesepian namun penuh rasa syukur itu, juga selalu sehat dan bahagia.\"\nKalau begitu, aku ucapkan sekali lagi ya. Selamat ulang tahun! Semoga kamu lebih bahagia besok daripada kemarin.",
+      "title": "Ulang Tahun"
+    },
+    {
+      "text": "Aku terus maju bukan cuma demi diriku sendiri, tapi juga demi mereka yang berdiri bersamaku ... demi semua penderitaan yang mereka tanggung di tengah kedinginan.",
+      "title": "Perasaan Tentang Ascension: Permulaan"
+    },
+    {
+      "text": "Kita hidup di dunia tempat semua orang punya salah terhadap sesamanya, dalam segala hal ... Dan akulah yang paling bersalah.",
+      "title": "Perasaan Tentang Ascension: Persiapan"
+    },
+    {
+      "text": "Meski begitu, aku tetap akan bilang: kita harus hidup, percaya, dan mencintai. Kita harus terus hidup, dan hidup bahagia. Kita harus percaya kalau kebahagiaan itu sangat mungkin terjadi.",
+      "title": "Perasaan Tentang Ascension: Klimaks"
+    },
+    {
+      "text": "Mari. Berdirilah bersamaku. Dengan air mata kita yang membara, kita lelehkan es yang membelenggu dunia lama.",
+      "title": "Perasaan Tentang Ascension: Konklusi"
+    }
+  ],
   "Columbina": [
     {
       "text": "Kamu bisa memanggilku Columbina, atau Kuutar, atau Dewi Bulan ... terserah kamu saja. Aku sudah terbiasa dipanggil apa pun. Berkat rembulan menyertaimu, kapan pun kamu membutuhkannya.",
@@ -700,6 +915,174 @@
     },
     {
       "text": "Dalam nama Archon aku berdoa, kiranya angin membimbing langkahku!",
+      "title": "Perasaan Tentang Ascension: Konklusi"
+    }
+  ],
+  "Danica": [
+    {
+      "text": "Aku Danica, Kepala Pelayan Zapolyarny Palace. Sudah lama aku menantikan pertemuan ini. Selama kita bersama, aku akan menjalankan perintah Yang Mulia dan memastikan segala keperluanmu terpenuhi. Kalau butuh sesuatu, jangan sungkan beri tahu aku.",
+      "title": "Halo"
+    },
+    {
+      "text": "Debu yang menumpuk adalah awal dari kemalasan. Dan membersihkan dengan benar berarti harus membersihkan lebih dari debu saja.",
+      "title": "Berbincang: Debu yang Menumpuk"
+    },
+    {
+      "text": "Makin dekat seorang pelayan dengan pusat kekuasaan, makin penting supaya dia tidak menonjol dan membiarkan hasil pekerjaannya yang berbicara.",
+      "title": "Berbincang: Tidak Menarik Perhatian"
+    },
+    { "text": "Ehem, tolong jangan bercanda kalau situasinya sedang serius.", "title": "Berbincang: Lelucon" },
+    { "text": "Jalannya licin. Hati-hati, ya.", "title": "Ketika Turun Hujan" },
+    {
+      "text": "Pelayan yang terlatih tidak akan panik cuma karena suara keras, meskipun datang tiba-tiba.",
+      "title": "Ketika Petir Menyambar"
+    },
+    { "text": "Di bawah salju setebal ini, bahkan kebenaran pun bisa terkubur.", "title": "Ketika Turun Salju" },
+    {
+      "text": "Meski mataharinya terasa hangat, sebaiknya jangan jemur pakaian di luar di Snezhnaya. Bukannya kering, nanti pakaianmu malah jadi bongkahan es.",
+      "title": "Ketika Matahari Bersinar"
+    },
+    { "text": "Jangan khawatir. Ujung rokku sudah diperkuat dan diberi pemberat.", "title": "Ketika Angin Berembus" },
+    { "text": "Jalanku yang sesungguhnya dimulai dari hamparan pasir yang luas ini.", "title": "Di Padang Pasir" },
+    {
+      "text": "Ventilasi pagi sudah selesai. Kalau masih ada yang perlu diurus, silakan beri tahu aku.",
+      "title": "Selamat Pagi"
+    },
+    {
+      "text": "Matahari sudah bersinar cerah. Bagaimana kalau kita minum teh hitam yang menyegarkan?",
+      "title": "Selamat Siang"
+    },
+    {
+      "text": "Banyak persiapan istana untuk besok yang harus dibereskan malam ini. Hmm? Ya, tentu saja aku lagi bahas soal urusan rumah tangga. Kalau maksudmu tugas-tugas yang harus dirahasiakan ... aku tidak perlu menunggu malam untuk itu. Kapan pun bisa aku tangani.",
+      "title": "Selamat Malam"
+    },
+    { "text": "Aku tidak akan menahanmu lebih lama lagi. Selamat malam.", "title": "Selamat Tidur" },
+    {
+      "text": "Saat melatih pelayan baru, aku selalu mengingatkan mereka satu aturan utama: jangan bertindak sendiri tanpa perintah. Terlalu bersemangat membantu justru bisa membuat mereka lancang dan melampaui batas. Ide yang kelihatannya bagus pun bisa berakibat sebaliknya, meski niatnya baik.",
+      "title": "Tentang Danica: Pelatihan"
+    },
+    {
+      "text": "Cita-cita tertinggi seorang pelayan adalah menjadi penopang yang tak terlihat. Saat bekerja, dia harus setepat jam, sehening bayangan, dan setenang patung. Tanpa banyak bicara, dia harus menjaga wibawa Yang Mulia dengan keteguhan yang tak tergoyahkan, sekuat tanah beku di bangsa ini.",
+      "title": "Tentang Danica: Cita-cita Tertinggi"
+    },
+    {
+      "text": "Karena pekerjaanku lumayan khusus, banyak orang yang mencoba mengorek urusan istana lewat obrolan santai. Tentu saja, pertanyaan yang punya maksud tersembunyi seperti itu langsung aku hentikan hanya dalam dua atau tiga kalimat. Tapi kamu berbeda. Kamu tahu batas, dan mengobrol denganmu juga menyenangkan. Kalau mau, kita bisa lanjut mengobrol sedikit lagi.",
+      "title": "Tentang Kita: Percakapan"
+    },
+    {
+      "text": "Maaf kalau sikapku kurang ramah waktu pertama kali kita bertemu. Aku sudah sering melihat bagaimana keadaan genting menunjukkan sifat asli seseorang. Saat musim dingin dan kayu bakar mulai habis, ada yang memilih berbagi, ada juga yang mengambil semuanya untuk diri sendiri. Sulit mengatakan mana yang benar dan salah. Kita pun belum tentu tahu akan jadi orang seperti apa saat terdesak. Tapi kamu ... meski bisa tetap aman di dekat perapian, kamu memilih menerjang badai salju untuk menolong mereka yang lemah. Karena itu, aku benar-benar menghormatimu. Bahkan tanpa perintah Yang Mulia, aku akan berdiri di sisimu dengan senang hati, menghadapi badai apa pun yang datang.",
+      "title": "Tentang Kita: Rasa Hormat"
+    },
+    {
+      "text": "Yang Mulia pernah melihat Stellar Linchpin milikku dan bilang kalau seperti ada kilat tersembunyi di bawah permukaannya yang bening. Seperti tertimbun salju yang baru turun, kilat itu diam menunggu, siap menyambar kapan saja dan menerangi malam yang paling panjang dan gelap sekalipun.",
+      "title": "Tentang Stellar Linchpin"
+    },
+    {
+      "text": "Kalau pikiranku lagi kacau, aku biasanya bersihkan semuanya sampai tuntas. Setiap barang harus ada di tempat yang pas, bahkan sampai hitungan milimeter. Entah kenapa, setelah itu pikiranku selalu jauh lebih tenang.",
+      "title": "Berbagi Cerita"
+    },
+    {
+      "text": "Frostfin Whale biasanya ramah pada manusia. Tapi saat berburu, mereka begitu anggun sekaligus mematikan. Tak heran kalau mereka menjadi predator puncak yang menguasai lautan. Hmm? Rambutku mirip Frostfin Whale? Memangnya semirip itu? Huh ....",
+      "title": "Kisah Menarik"
+    },
+    {
+      "text": "Di samping cahaya abadi Yang Mulia, hidup manusia yang singkat tampak begitu kecil, seperti nyala lilin yang hampir padam pada malam bersalju. Tapi di mata Yang Mulia, cahaya setiap kehidupan tetap terpancar. Begitu pula kasihnya kepada kaum peri dan tanggung jawabnya atas setiap jengkal tanah dingin ini ... Di tundra seluas ini, tempat cahaya dan kehangatan begitu langka, sekadar dilihat dan diperhatikan saja sudah merupakan bentuk cinta.",
+      "title": "Tentang Tsaritsa"
+    },
+    {
+      "text": "Dia Komandan Druzhna. Sosoknya berwibawa, kekuatannya luar biasa, dan kesetiaannya kepada Yang Mulia tak perlu diragukan. Ini penilaianku sebagai pelayan istana, ya. Benar-benar objektif, tanpa pendapat pribadi sedikit pun.",
+      "title": "Tentang Vesna: Penilaian Objektif"
+    },
+    {
+      "text": "Seperti yang kamu tahu, kaum peri berumur panjang. Usia lebih dari seratus tahun saja masih dianggap muda. Kalau disetarakan dengan usia manusia, cara berpikir dan tingkah laku Vesna itu mungkin masih setingkat anak kecil. Biasanya, ocehannya tidak berbahaya, jadi tidak perlu ditanggapi. Tapi kalau dia sekali lagi diam-diam mengikat rambutku ke kaki bangku waktu aku sedang duduk, aku bakal potong kuncir rambutnya dan dijadikan kemoceng ... Ehem, maaf. Itu hanya pendapat pribadiku.",
+      "title": "Tentang Vesna: Pendapat Pribadi"
+    },
+    {
+      "text": "Waktu kecil, aku kira kalau bisa hidup selamanya, semua keinginan tinggal menunggu waktu untuk bisa terwujud. Tapi setelah mengetahui rahasia guruku, aku baru paham harga yang harus dibayar. Kita harus menanggung siksaan waktu yang tak berakhir, seorang diri, sementara semua yang kita kenal dan sayangi perlahan menghilang. Aku memang belajar seluruh kemampuan bertarung darinya. Tapi yang lebih penting, di suatu malam musim dingin yang menggigit, dia mengajarkan bagaimana manusia biasa pun bisa teguh memegang keyakinannya dan menghadapi kehilangan. Selama aku terus berjalan di jalan yang dia tunjukkan, kematian tidak akan benar-benar merenggut dia dariku. Dia akan selalu ada di dalam hatiku.",
+      "title": "Tentang The Captain"
+    },
+    {
+      "text": "Setiap selesai melapor kepada Yang Mulia di istana, beliau biasanya membawakan kue kecil untuk Vesna. Suatu hari, saat aku lewat, Vesna malah mengejekku dengan memanggil \"adik kecil\". Sejak itu, setiap berkunjung, Rooster ikut membawakan kue untukku. Rupanya, selain menjadi wali kota, beliau juga tetua yang sangat baik hati. aku menghargai perhatiannya, meskipun Vesna selalu memakan bagianku juga. Hmph, bukan berarti aku peduli. Biar saja dia ambil.",
+      "title": "Tentang The Rooster"
+    },
+    {
+      "text": "Tentu saja, ada banyak hal yang ingin aku bahas dengan Fagio. Sayangnya, Sandrone tidak pasangkan modul bahasa untuknya. Jadi, untuk sekarang kami lebih banyak berkomunikasi lewat anggukan dan gerakan tangan.",
+      "title": "Tentang Marionette"
+    },
+    { "text": "Bahkan di Sumeru pun, peneliti sekelas dia sulit ditemukan.", "title": "Tentang Mitya" },
+    { "text": "Pantas saja Mayor Valeriy sampai kesulitan cari dia. Pfft ....", "title": "Tentang Valeriy" },
+    {
+      "text": "Kalau melihat sifat Nona Vodyanitsa, aku rasa dia pasti cocok dengan Vesna. Semoga mereka tidak sampai bekerja sama membuat ulah. Setidaknya, jangan di dalam istana atau di hadapan Yang Mulia. Ada kekacauan yang mending tidak perlu aku bereskan.",
+      "title": "Tentang Vodyanitsa"
+    },
+    {
+      "text": "Semua orang di gurun tahu julukan \"Flame-Mane\". Aku kenal Dehya gara-gara kami sempat bertarung. Orangnya blak-blakan, sampai sekarang kami juga masih berkirim surat. Tidak perlu basa-basi atau pilih-pilih kata. Kami bahkan saling panggil \"sahabat\". Di antara tentara bayaran, itu tanda kepercayaan paling tinggi.",
+      "title": "Tentang Dehya"
+    },
+    {
+      "text": "Aku pernah terseret kasus di Fleuve Cendre, Fontaine. Bukti di lokasi kejadian waktu itu justru memberatkanku. Nona Emilie, Petugas Pembersih Forensik, bekerja siang malam sampai akhirnya menemukan bukti baru yang membebaskanku dari tuduhan. Setelah itu, aku ingin kasih dia hadiah sebagai ucapan terima kasih, tapi dia menolak dengan sopan. Katanya, itu memang tugasnya. Kalau aku tetap ingin berterima kasih, cukup berikan satu tangkai bunga saja. Jadi, perkenalan kami bermula dari sekuntum Lakelight Lily.",
+      "title": "Tentang Emilie"
+    },
+    {
+      "text": "Danica Postelnitskaya, Kepala Pelayan istana saat ini. Ada lagi yang ingin kamu tahu? Menjawab pertanyaan tamu juga bagian dari tugasku. Selama bukan rahasia istana, aku akan memberi jawaban dengan senang hati ... sekaligus menyuguhkan teh hangat.",
+      "title": "Mengenal Danica: I"
+    },
+    {
+      "text": "Hubungan keluarga Postelnitskaya dengan Yang Mulia sudah terjalin sejak zaman nenekku. Dari kecil, nenek dan ibu terus bercerita tentang kebaikan Yang Mulia kepada keluarga kami. Mereka mengajariku tata krama istana, lalu berkali-kali mengingatkan agar aku menjadi pelayan yang pantas melayani beliau. Tapi didikan yang terlalu ketat itu justru membuatku memberontak saat remaja. Aku pun berhenti mengikuti jalan yang sudah disiapkan untukku, lalu mulai memikirkan apa sebenarnya yang kuinginkan.",
+      "title": "Mengenal Danica: II"
+    },
+    {
+      "text": "Waktu masih remaja, duniaku sepertinya cuma sebatas jendela-jendela berukir di istana. Aku selalu ingin keluar untuk melihat dunia di balik salju dan badai. Berkat dorongan Yang Mulia, nenekku yang keras kepala akhirnya memberi izin. Tapi ibuku punya rencana lain. Dia mendaftarkan aku ke seleksi Druzhna. Dia yakin aku pasti akan merengek pulang sambil menangis setelah latihan berat beberapa hari. Sepertinya dia lupa, sebelum menjadi pelayan, dia sendiri pernah nekat jadi petualang, meski banyak yang tidak setuju dengannya. Hasilnya? Aku bukan cuma lulus seleksi, tapi juga jadi murid The Captain.",
+      "title": "Mengenal Danica: III"
+    },
+    {
+      "text": "Hidup sebagai petualang seringkali berarti makan dan tidur ala kadarnya. Ibu kembali sendiri ke Snezhnaya supaya aku bisa tumbuh dengan tenang. Dia jarang membicarakan ayah, seolah sengaja meninggalkan nama itu di masa lalu. Saat aku memutuskan jadi tentara bayaran di Sumeru, ibu tidak mengatur jalan hidupku. Dia cuma memberitahuku lokasi markas kelompok ayah. Bisa sampai ke sana dan bertahan atau tidak, itu semuanya tergantung aku.\nIbu mungkin tidak mau mengingat masa-masa saat pedang dan pasir menjadi bagian hidupnya. Tapi dia tidak pernah meragukan kehebatan ayah di medan perang. Waktu aku meninggalkan rumah yang nyaman di Snezhnaya, aku tidak sedang mencari tempat berlindung yang baru. Pasukan ayah cuma titik awal perjalananku. Yang membawaku melewati badai pasir adalah sayap yang aku tumbuhkan sendiri, sedikit demi sedikit.",
+      "title": "Mengenal Danica: IV"
+    },
+    {
+      "text": "Selama delapan tahun jadi tentara bayaran, aku menjelajahi padang pasir dan hutan hujan Sumeru yang saling berseberangan, mendengar ramalan kiamat Fontaine, menyimak kisah mimpi panjang di bangsa para dewa di Liyue, dan melihat lautan Inazuma yang dipenuhi badai petir ....\nOrang selalu ingin mencari penjelasan di balik bencana alam dan ulah manusia, seolah-olah kalau bisa penyebabnya, semua bisa dicegah. Padahal aturan langit memang tidak masuk akal. Dulu, aku cuma merasa berutang budi kepada Yang Mulia. Tapi lewat perjalanan ini, aku akhirnya benar-benar paham cita-cita besar beliau. Itulah alasanku memilih pulang ke Snezhnaya.",
+      "title": "Mengenal Danica: V"
+    },
+    {
+      "text": "Ada nelayan tua yang langsung menuang sedikit Fire-Water begitu melubangi es. Katanya, ikan cuma mau memakan umpan setelah memberi persembahan ke Archon Hydro. Tapi dari pengalamanku di Fontaine, kurasa menuang kue-kue kecil justru lebih manjur.",
+      "title": "Hobi Danica ...."
+    },
+    {
+      "text": "Waktu di Liyue, aku pernah dengar pepatah \"racun dilawan dengan racun\". Kalau begitu, semakin sering dengar lelucon bisa membuatku jadi semakin susah tertawa ya? Kamu punya teman yang suka melawak? Aku ingin coba, siapa tahu berhasil.",
+      "title": "Kekhawatiran Danica ...."
+    },
+    {
+      "text": "Aku suka masakan yang dibuat sepenuh hati dan benar-benar menonjolkan rasa asli bahannya. Kalau bahan bagus sampai jadi makanan tidak enak, itu pemborosan yang hampir sama buruknya dengan kejahatan. Makanya, di \"Panduan Tata Graha Istana Postelnitskaya\" ada banyak sekali resep. Tidak ada satu pun hidangan yang kubuat asal-asalan.",
+      "title": "Makanan Favorit"
+    },
+    {
+      "text": "Bagiku, yang harus diwaspadai bukan cuma makanannya, tapi juga dari mana asalnya. Apalagi kalau makanan itu pernah ditangani Vesna. Aku pasti akan ekstra hati-hati.",
+      "title": "Makanan yang Tidak Disukai"
+    },
+    {
+      "text": "Aku boleh tambahkan resep ini ke \"Panduan Tata Graha Istana Postelnitskaya\"?",
+      "title": "Menerima Hadiah: I"
+    },
+    { "text": "Terasa sekali, kamu buatnya sungguh-sungguh.", "title": "Menerima Hadiah: II" },
+    { "text": "Memasak itu tugas dasar pelayan. Lain kali, serahkan saja ke aku.", "title": "Menerima Hadiah: III" },
+    {
+      "text": "Selamat ulang tahun! Menu hari ini kususun sesuai seleramu, jadi semoga cocok, ya. Oh iya, aku lihat ujung bajumu dan baju teman kecilmu terkena air salju. Aku sudah siapkan pakaian santai yang lembut dan longgar di ruang ganti. Baju kalian akan kuurus, besok pagi kukembalikan ke kamar dalam keadaan disetrika rapi dan harum seperti baru. Jadi untuk hari ini, tidak usah pikirkan yang lain-lain. Santai saja dan nikmati harimu!\nAku? Terima kasih sudah perhatian. Menemanimu melewati hari ini dengan tenang juga jadi kesempatan langka bagiku untuk bersantai.",
+      "title": "Ulang Tahun"
+    },
+    {
+      "text": "Aku harus melangkah cepat dan sigap dalam pengejaran.",
+      "title": "Perasaan Tentang Ascension: Permulaan"
+    },
+    {
+      "text": "Aku harus stabil dalam melayani dan sigap di hadapan marabahaya.",
+      "title": "Perasaan Tentang Ascension: Persiapan"
+    },
+    {
+      "text": "Terang lilin harus terbakar di ketinggian yang tepat, panjang tirai harus jatuh di ukuran yang tepat, dan bunyi langkah semuanya berderap di saat yang tepat ... Tidak ada yang boleh salah.",
+      "title": "Perasaan Tentang Ascension: Klimaks"
+    },
+    {
+      "text": "Kemampuan saja ada batasnya. Tapi tekad yang kuat bisa jadi kapak yang membelah gunung es jadi dua. Sekarang kita punya tekad yang sama, jadi kamu tidak perlu menghadapi semua tantangan yang menanti sendirian.",
       "title": "Perasaan Tentang Ascension: Konklusi"
     }
   ],
@@ -2524,7 +2907,11 @@
     },
     {
       "text": "Noelle masih belum jadi knight resmi ya? Sudah berapa lama? Aku kira dia sudah lulus ujian seleksi ... Apa jangan-jangan Varka menunggu ujian khusus buat dia? Gelar knight-nya bakal panjang sekali kalau disesuaikan sama durasi latihannya ....",
-      "title": "Tentang Noelle"
+      "title": "Tentang Noelle: Ujian"
+    },
+    {
+      "text": "Kalau dipikir lagi ... alasan Noelle baru diangkat menjadi knight sekarang mungkin justru mirip dengan alasan aku dan Klee bergabung dengan Knights of Favonius lebih awal. Bagi sebagian orang, gelar knight bisa menjadi pengingat untuk menahan diri. Tapi bagi yang lain, justru jadi beban yang tidak perlu. Hah, para Grand Master kita pasti sudah memikirkan banyak hal. Untung semuanya berakhir baik, ya?",
+      "title": "Tentang Noelle: Alasan"
     },
     {
       "text": "Yang paling menonjol dari Eula adalah suara sepatu bot-nya yang menghentak waktu berjalan. Kalau dia lagi buru-buru, kamu bisa denger suara \"duk-duk-duk\" bahkan dari lantai yang berbeda. Mirip sekali kayak gaya bertarungnya, keras dan menusuk, kesan yang begitu mendalam sampai tidak bisa dilupakan.",
@@ -3636,6 +4023,191 @@
       "title": "Perasaan Tentang Ascension: Konklusi"
     }
   ],
+  "Valeriy": [
+    {
+      "text": "Valeriy dari Resimen Grenadier Pengawal Pertama, Ketua Batalyon Penugasan Khusus, melapor untuk bertugas. Aku bisa bertempur di garis depan, melakukan pengintaian tempur jauh ke wilayah musuh, atau melindungi personel dan fasilitas penting. Kalau boleh memilih, aku ingin membentuk tim sama rekan-rekanmu dan menghadapi setiap tantangan melalui koordinasi yang erat.",
+      "title": "Halo"
+    },
+    { "text": "Sesuai jadwal, sekarang waktunya mengecek progres latihan setiap unit.", "title": "Berbincang: Jadwal" },
+    {
+      "text": "Sudah menentukan tujuan berikutnya? Jangan lupa siapkan rencana cadangan dan lakukan pengintaian lebih dulu. Kalau butuh bantuan, aku bisa bantu.",
+      "title": "Berbincang: Rencana Cadangan"
+    },
+    {
+      "text": "Dalam pertempuran panjang, kita harus tahu seberapa besar tenaga yang benar-benar dibutuhkan untuk setiap serangan. Begitulah cara menghemat tenaga.",
+      "title": "Berbincang: Kekuatan Terukur"
+    },
+    {
+      "text": "Di Snezhnaya, jarang ada hujan tanpa salju. Sebagian besar uap air berubah jadi salju. Aku dan prajurit di batalyon lebih suka begitu. Dingin yang kering jauh lebih menyegarkan daripada udara lembap dan tanah becek.",
+      "title": "Ketika Turun Hujan"
+    },
+    {
+      "text": "Suara gunturnya enak didengar. Mengingatkanku tentang suara bahan peledak di tambang.",
+      "title": "Ketika Petir Menyambar"
+    },
+    {
+      "text": "Cuacanya bagus, jarak pandang juga jelas sekali. Tapi itu berarti pengintai yang bersembunyi bisa mengawasi kita dari jauh. Belum tentu hal baik untuk kita.",
+      "title": "Ketika Matahari Bersinar"
+    },
+    {
+      "text": "Angin kencang membuat api menyala lebih besar dan membawa asap jauh sekali. Kalau mau masak di cuaca seperti ini, sebaiknya gali lubang api pengintai yang tidak berasap.",
+      "title": "Ketika Angin Berembus"
+    },
+    {
+      "text": "Panas kering adalah musuh lama umat manusia ... Aku masih belum bisa mengalahkannya ....",
+      "title": "Di Padang Pasir"
+    },
+    {
+      "text": "Bangun tepat waktu. Kalau semua orang seperti kamu, dunia ini akan sempurna, setidaknya bagiku. Tentu saja, semua pembuat jam juga akan kehilangan pekerjaan.",
+      "title": "Selamat Pagi"
+    },
+    {
+      "text": "Menurutmu bagaimana? Kita nyalakan api dan masak makanan panas yang layak, atau cukup makan ransum saja?",
+      "title": "Selamat Siang"
+    },
+    {
+      "text": "Setelah malam, pikiran lebih mudah tenang dan fokus. Cocok sekali untuk pekerjaan yang butuh ketelitian. Aku perlu enam menit untuk memeriksa perisai dan meriam. Kalau ada senjata atau perlengkapanmu yang perlu dirawat, serahkan saja padaku.",
+      "title": "Selamat Malam"
+    },
+    {
+      "text": "Sudah waktunya. Supaya besok lebih segar, sebaiknya kamu istirahat sekarang. Biar aku yang berjaga malam. Oh, satu lagi. Kalau nanti bangun dan api unggunnya sudah padam, lalu jaketku ada di atasmu, jangan kaget. Cahaya di malam hari sering mengundang masalah yang tidak perlu. Lebih aman kalau kita tetap tersembunyi.",
+      "title": "Selamat Tidur"
+    },
+    {
+      "text": "Di medan perang konvensional, aturan pertempurannya biasanya jelas. Tapi melindungi personel dan fasilitas penting atau mengumpulkan intelijen itu lain cerita. Dalam misi yang seperti itu, prajurit sering sulit menentukan sampai mana \"batas yang wajar\", atau cara apa yang benar-benar \"pasti aman\". Semua kemampuan kami terus diuji. Karena itu, kami memilih prajurit dengan berbagai keahlian dari Resimen Grenadier Pengawal dan membentuk Batalyon Penugasan Khusus. Kemampuan bertarung mereka memang luar biasa, tapi yang lebih berharga adalah kemampuan beradaptasi dan pengalaman dalam menyelesaikan berbagai masalah. Bisa dibilang kami itu gabungan prajurit, agen rahasia, dan detektif kasus berat.",
+      "title": "Tentang Valeriy: Batalyon Penugasan Khusus"
+    },
+    {
+      "text": "Sudah lama aku berpangkat mayor. Peluang naik pangkat? Ada sih. Tapi aku tidak mau terkurung di kantor atau pos komando. Aku perlu melihat sendiri kondisi di garis depan supaya bisa mengerahkan pasukan secara tepat dan efektif. Memimpin prajurit hebat melawan monster kuat juga terasa jauh lebih memuaskan. Selain itu, standar Batalyon Penugasan Khusus tinggi sekali. Mau mencari prajurit yang memenuhi syarat untuk mengisi formasi sekarang saja sudah sulit. Kalau dipikir-pikir, ukuran batalyon dan pangkatku mungkin akan tetap begini cukup lama.",
+      "title": "Tentang Valeriy: Mayor"
+    },
+    {
+      "text": "Kalau hanya bicara soal kekuatan, bahkan seluruh batalyon tidak akan sanggup mengalahkan petarung sehebat kamu. Pencapaianmu juga sudah jadi legenda, sampai-sampai seluruh seragammu bisa penuh dengan medali ... Karena itu, aku menghormatimu.",
+      "title": "Tentang Kita: Jalan yang Berbeda"
+    },
+    {
+      "text": "Kalau bicara soal tujuan jangka panjang, aku yakin kita sejalan. Menurut intelijen kami, di setiap bangsa yang kamu datangi, kamu aktif membantu orang biasa dan berusaha menjaga tempat tinggal mereka supaya tetap aman. Aku juga berusaha melakukan hal yang sama. Seorang prajurit yang mengalahkan musuh bukan demi kehormatan atau kejayaan, tapi supaya rakyatnya bisa hidup tenang. Kalau berguna, silakan pakai pengalamanku untuk mengatur timmu. Siapa tahu, suatu hari nanti timmu bisa jadi jauh lebih tangguh ....",
+      "title": "Tentang Kita: Tujuan Bersama"
+    },
+    {
+      "text": "Diakui para dewa dan diberi hak untuk menggunakan kekuatan elemental adalah sebuah kehormatan. Tapi kalaupun aku tidak mendapatkan kekuatan ini, aku tetap akan mengasah kemampuan tempurku sampai setara dengan diriku yang sekarang. Kondisi fisik dasar, kemampuan memakai berbagai senjata ... tidak ada satu pun yang boleh diabaikan oleh seorang prajurit.",
+      "title": "Tentang Vision"
+    },
+    {
+      "text": "Latihan beban tubuh populer sekali di kalangan prajurit dan penambang Snezhnaya. Banyak yang pakai seragam dan perlengkapan lengkap dan mencoba berapa banyak pull-up atau push-up satu tangan yang sanggup mereka lakukan. Ada juga tarian sambil berjongkok yang bagus sekali buat melatih otot inti dan kaki ... Mau lihat aku mencobanya? Maaf mengecewakan, tapi aku benar-benar tidak bisa.",
+      "title": "Berbagi Cerita"
+    },
+    {
+      "text": "Tentara reguler dan Druzhna sama-sama punya band militer sendiri, standarnya juga ketat sekali dalam segala hal. Aku pernah lihat mereka latihan. Kadang konduktornya memarahi prajurit karena mainnya meleset dari nada, tapi aku sama sekali tidak dengar bedanya ... Apa itu berarti aku memang tidak peka sama musik ya?",
+      "title": "Kisah Menarik"
+    },
+    {
+      "text": "Sebagai perwira lapangan, aku cukup jauh dari masalah strategi besar. Tapi dari percakapan sesama perwira dan rakyat, sudah lama aku tahu betapa banyak yang sudah Yang Mulia Tsaritsa berikan untuk Snezhnaya. Beliau pasti akan membawa bangsa ini ke masa depan terbaik. Jadi, tugas utamaku adalah menjaga Batalyon Penugasan Khusus selalu dalam kesiapan tempur terbaik dan siap menjalankan misi apa pun dari Yang Mulia. Begitu beliau memberi perintah, aku akan membawa seluruh batalyon ke medan perang yang paling berbahaya sekalipun. Itu akan jadi kehormatan terbesar bagi kami.",
+      "title": "Tentang Tsaritsa"
+    },
+    {
+      "text": "Kalau Kepala Pelayan Istana, Nona Danica, menyampaikan perintah ke unit reguler, biasanya yang menemuinya itu seorang kolonel. Awalnya aku kira dia itu ketat dan teliti sekali, tipe yang akan periksa setiap detailnya. Jadi sebelum operasi gabungan kami yang terakhir kalinya, aku menyiapkan semuanya baik-baik dan sengaja menyisihkan waktu tambahan. Ternyata, dia menangani semuanya dengan efisien sekali. Kami selesai hanya dalam seperlima waktu yang aku perkirakan. Selama prosesnya, dia tetap anggun dan tenang. Memang dia pantas berada di sisi Yang Mulia ....",
+      "title": "Tentang Danica"
+    },
+    {
+      "text": "The Captain memang bukan atasanku langsung, tapi Batalyon Penugasan Khusus pernah beberapa kali mendapatkan kehormatan untuk bertugas bersama pasukannya. Pengaruhnya terhadap prajurit Snezhnaya benar-benar luar biasa. Bahkan waktu aku masih menjalani pelatihan dasar, buku panduan dan peraturan yang kami pakai sudah disempurnakan olehnya. Banyak petarung hebat juga belajar langsung darinya ... Waktu mendengar apa yang dia lakukan di Natlan, aku dan semua rekanku benar-benar terpukul ... tapi kami juga bangga terhadapnya. Kalau prajurit Snezhnaya butuh seorang panutan, siapa lagi kalau bukan The Captain?",
+      "title": "Tentang The Captain"
+    },
+    {
+      "text": "Nona Sandrone mungkin orang terbaik dalam urusan meningkatkan Landcruiser. Seri Bosco Legion buatannya memiliki performa keseluruhan hampir tujuh puluh persen lebih tinggi daripada model produksi standar. Bisa dibilang itu mesin baru yang hanya memakai zirah yang sama. Beberapa prajuritku pernah ditugaskan di bawah komandonya dan ikut mempertahankan Biro Desain Eksperimental di Nod-Krai. Semuanya pulang dengan rasa hormat yang dalam terhadapnya. Jelas sekali dia itu Harbinger yang luar biasa, sama berbakatnya dalam memimpin dan melakukan riset.",
+      "title": "Tentang Marionette"
+    },
+    {
+      "text": "Aku dengar Anggota Dewan Tartaglia berasal dari keluarga biasa ya. Aku belum pernah bicara panjang sama dia ... Tapi dari yang kulihat, dia orang yang berterus terang dan memperlakukan bawahannya dengan baik. Kalau melihat pemindahan personel belakangan ini, prajurit paling dipercaya The Captain sekarang bertugas di bawahnya. Aku memang ingin berkenalan dengannya, cuma belum pernah ada kesempatan yang tepat ... Langsung ajak dia duel? Serius?",
+      "title": "Tentang Childe"
+    },
+    {
+      "text": "Komandan Vesna dan aku bertugas di cabang yang berbeda, jadi aku ragu mayor biasa seperti aku akan meninggalkan kesan sedikit pun baginya. Dibandingkan pasukan reguler, mobilitas dan kemampuan menerobos Druzhna benar-benar tak tertandingi. Tapi kemampuan itu sulit dimanfaatkan dalam pertempuran posisi yang statis dan mengakar. Bukan berarti mereka perlu khawatir soal itu. Mereka itu pengawal pribadi Yang Mulia. Pertempuran biasa tidak cukup penting sampai perlu melibatkan mereka. Tapi kadang aku melihat Komandan Vesna hadir di ... acara promosi? Aku kurang mengerti apa tujuannya di sana.",
+      "title": "Tentang Vesna"
+    },
+    {
+      "text": "Batalyon Penugasan Khusus punya banyak tugas. Salah satunya adalah \"menjaga orang penting tetap bekerja seperti jarum jam\". Seperti yang sudah kamu lihat, Tuan Mitya tidak terlalu cocok dengan rutinitas yang teratur. Kalau orang lain, aku bisa pakai cara yang sedikit kurang \"sopan\". Tapi meski aku tidak paham soal akademik, aku tetap tahu pekerjaan Tuan Mitya itu penting sekali. Jadi, aku tidak seharusnya terlalu keras terhadapnya.",
+      "title": "Tentang Mitya: Respek ...."
+    },
+    {
+      "text": "Setelah semua yang kami lalui, Tuan Mitya sekarang menganggap aku temannya. Aku merasa terhormat. Dari semua temanku, dia orang yang paling kuhormati. Mungkin ada perwira atau bangsawan yang rela bayar mahal untuk \"membeli\" sebutan itu. Tapi persahabatan tidak bisa diukur, sama seperti ikatan kawan seperjuangan yang pernah berlindung di lubang ledakan yang sama. Tuan Mitya sudah memberikan sesuatu untuk Snezhnaya yang tidak bisa diberikan orang lain. Aku harus menjaganya sebaik mungkin dan memberinya tempat kerja yang benar-benar bebas gangguan ... Tapi ... aku tetap harus mencari cara supaya dia paham seberapa parah kebiasaannya yang sesuka hati bisa mengacaukan seluruh jadwal ....",
+      "title": "Tentang Mitya: Teman ...."
+    },
+    {
+      "text": "Beda dari dugaan banyak orang, aku juga tumbuh besar di desa terpencil ... Jadi kenapa aku harus memusuhi pemuda baik yang terus bekerja demi rakyat biasa dan menangani kasus yang berada di wilayah abu-abu hukum? Selama dia tidak melewati batas, aku tidak punya dasar resmi ataupun keinginan pribadi untuk menangkapnya. Bukan berarti aku menganggap Rokot sepenuhnya tidak berbahaya ya. Tapi untuk sekarang, mereka masih bekerja demi Snezhnaya. Mereka bukan musuhku.",
+      "title": "Tentang Alyosha"
+    },
+    {
+      "text": "Suara penyanyi itu memang punya semacam \"sihir\". Bahkan orang yang sama sekali tidak paham seni seperti aku bisa tersentuh oleh nyanyiannya. Kadang aku merasa lumayan mengerti kenapa Tuan Mitya bertindak begitu ... Mengerti, ya. Bukan menyetujui. Tenggat waktu tidak bisa ditawar. Hanya karena aku mengerti, bukan berarti dia dapat tambahan waktu setengah jam.",
+      "title": "Tentang Vodyanitsa"
+    },
+    {
+      "text": "Saat mendampingi The Captain, Batalyon Penugasan Khusus pernah bertemu pasukan ekspedisi Knights of Favonius. Hari itu, aku melihat Grand Master mereka bertarung dari kejauhan. Kekuatannya luar biasa, dia memakai dua pedang dengan bebas, rasanya seperti ... menghemat tenaga bahkan tidak pernah terlintas di pikirannya ... Atau mungkin dia memang terlalu kuat sampai tidak perlu memikirkannya ya. Kalau saja dia tidak terlalu suka dengan minuman keras ... rasa hormatku padanya pasti jadi dua kali lipat.",
+      "title": "Tentang Varka"
+    },
+    {
+      "text": "Beberapa rekanku yang berasal dari keluarga kaya pernah bilang aku \"terlalu serius, bahkan saat cuti, dia masih membagi waktu dan tidak punya hobi yang benar-benar digemari\". Mereka tidak salah sih. Latar belakang keluargaku tidak secemerlang kebanyakan perwira. Terus terang, dulu kami lumayan kesulitan. Tapi justru itulah, banyak prajurit biasa merasa aku sama seperti mereka. Jadi setelah lulus dari Akademi Militer Kerajaan dan masuk ke kompi penyerbu paling tangguh di Resimen Grenadier Pertama sebagai perwira junior, aku cepat akrab dengan seluruh prajurit. Kami juga berhasil mencatat hasil tempur yang lumayan cemerlang ....",
+      "title": "Mengenal Valeriy: I"
+    },
+    {
+      "text": "Bagi kebanyakan prajurit, selama seorang perwira bisa memimpin dengan baik dan benar-benar menjalankan tugasnya, mereka akan percaya padanya. Kalau perwira itu juga memahami kesulitan mereka dan mau membantu sebisanya, itu sudah lebih dari yang bisa diharapkan. Sayangnya, perwira yang seperti itu jarang sekali. Komandan kompi kami waktu itu seorang bangsawan. Dia keras sekali terhadap prajuritnya tanpa alasan, tapi dirinya sendiri benar-benar tidak kompeten. Akibatnya, kecelakaan dan kekalahan terus terjadi.",
+      "title": "Mengenal Valeriy: II"
+    },
+    {
+      "text": "Untungnya, waktu aku mengambil alih kompi itu, semua prajurit mendukungku sepenuhnya. Tidak lama kemudian, kompi penyerbu kami mulai menyelesaikan lebih banyak operasi daripada yang diperkirakan. Kompi itu kemudian menjadi inti Batalyon Penugasan Khusus. Selama beberapa tahun berikutnya, tanggung jawab kami terus bertambah dan tugas yang kami terima juga makin sulit. Dari situ, aku mendapat banyak latihan dalam mengatur waktu dan mengatur jadwal setiap unit. Mungkin itu juga alasan kami akhirnya dipercaya menjaga Armory Palace. Sistem rotasi unit yang biasa dipakai dihentikan sementara untuk sekarang, jadi kami efektif menjadi pasukan penjaga tetap Armory Palace. Mengingat betapa pentingnya tempat itu, tidak ada bentuk kepercayaan yang lebih besar daripada ini.",
+      "title": "Mengenal Valeriy: III"
+    },
+    {
+      "text": "Terus terang, kalau kubilang dulu aku masuk militer \"murni demi mengabdi pada Snezhnaya tanpa memikirkan diri sendiri\", itu bohong. Seluruh masa kecilku kuhabiskan di tambang, hidup kami juga cukup sulit. Tentu saja aku pernah bermimpi ... terus naik pangkat, hidup kaya dan terhormat, lalu membebaskan keluargaku dari masalah uang ... Tapi kemudian pandanganku berubah. Setelah melewati beberapa pertempuran sengit melawan monster bersama rekan seperjuangan, aku menemukan sesuatu ... yang membuat hidupku terasa lebih berarti daripada Mora. Mungkin karena pilihan ini, keluargaku jadi punya perhiasan yang lebih sedikit. Tapi Snezhnaya mendapatkan satu perisai yang tetap berdiri kokoh di tengah angin dan salju. Perisai yang bukan hanya melindungi rumahku, tapi juga rumah orang lain.",
+      "title": "Mengenal Valeriy: IV"
+    },
+    {
+      "text": "Sebelum bertempur, hal pertama yang ingin diketahui setiap prajurit adalah \"syarat kemenangan\". Salah satu yang paling membangkitkan semangat tentu saja menjatuhkan komandan tertinggi musuh sampai seluruh pasukannya kacau. Dulu aku juga pernah terlalu menganggap diriku sendiri hebat. Aku berlatih seperti orang gila dan berharap bisa meniru pahlawan yang memimpin langsung dari garis depan. Tapi satu kekalahan membuatku sadar tentang batas kekuatan manusia, bahwa: Saat menghadapi musuh yang berada di luar pemahaman kita, kekuatan tim adalah perisai yang paling bisa diandalkan. Sejak itu, aku fokus mengatur setiap tugas tim seakurat mungkin, menjaga tim selalu dalam kondisi terbaik, dan terus mengembangkannya. Setiap prajurit rela mengambil tempatnya sebagai roda gigi. Dan saat kami maju, jalannya pertempuran akan ikut maju bersama langkah kami.",
+      "title": "Mengenal Valeriy: V"
+    },
+    {
+      "text": "Pernah lihat Kresnik Kristall dari dekat? Itu memang bahan bakar penting, tapi juga karya alam yang indah. Kilau dan polanya luar biasa ... Dan, bukan cuma kristal itu. Batu akik, giok, mutiara ... semuanya punya tekstur yang berbeda. Bahkan orang yang tidak punya bakat seni seperti aku masih bisa menikmati keindahannya. Mengumpulkan mineral, mengamatinya, lalu menggambar polanya, itu salah satu \"permainan\" yang paling kusukai waktu kecil. Sampai sekarang pun masih kulakukan. Tapi semua batu permata yang berharga sudah kujual, lalu Mora dan persediaannya kukirim ke rumah. Jadi sekarang, aku cukup pakai batu biasa.",
+      "title": "Hobi Valeriy"
+    },
+    {
+      "text": "Ada saja orang yang tidak bisa mengikuti jadwal. Begitu terjadi masalah, malah dipendam sendiri dan coba dibereskan sendiri. Akhirnya orang yang mengatur jadwal yang jadi kerepotan ... Sudah berkali-kali aku bilang. Semua pekerjaan dan operasi harus berjalan sesuai jadwal. Kalau ada hal tak terduga, beri tahu semua orang terkait secepat mungkin supaya anggota tim lain bisa segera menyesuaikan jadwal mereka. Hah ... aku memang sudah biasa membereskan masalah orang lain. Tapi tetap saja, aku berharap aturan sesederhana ini diajarkan ke semua orang sebagai keterampilan dasar hidup.",
+      "title": "Kekhawatiran Valeriy"
+    },
+    {
+      "text": "Juru masak suka memasukkan terlalu banyak lemak dan garam ke ransum tentara supaya energinya lebih tinggi. Kalau terlalu sering makan begitu, lama-lama selera makan bisa jadi terganggu. Jadi untuk makanan sehari-hari, aku lebih suka hidangan berbumbu ringan, sedikit asam, atau punya rasa manis alami. Misalnya sup ikan atau sayuran acar.",
+      "title": "Makanan Favorit"
+    },
+    {
+      "text": "Orang Snezhnaya memang suka minum. Ada cerita yang lumayan keterlaluan bahkan sampai tersebar ke bangsa lain. Tapi tidak semua orang Snezhnaya bisa minum seperti ikan lalu tetap berenang, apalagi kalau berhadapan dengan minuman sekuat Fire-Water. Dua gelas saja bisa membuat tugas terbengkalai. Aku sudah melihat contoh yang tak terhitung banyaknya, baik di tambang maupun militer. Jadi kalau memang harus minum, pilihan yang lebih baik adalah minuman berkadar alkohol rendah dan rasanya ringan, seperti Snowy Nocturne dalam kemasan aslinya. Kalau untuk orang yang menyuling minuman keras secara ilegal untuk membuatnya semakin pekat, mereka pantas mendapat hukuman berat.",
+      "title": "Makanan yang Tidak Disukai"
+    },
+    {
+      "text": "Saat keadaan di garis depan sedang berat, makanan seperti ini nilainya setara satu peti yang penuh dengan peluru meriam.",
+      "title": "Menerima Hadiah: I"
+    },
+    {
+      "text": "Tidak ada yang salah dengan \"cukup baik\". Kalau bisa terus menjaga standar ini, kamu akan jadi juru masak tentara yang baik.",
+      "title": "Menerima Hadiah: II"
+    },
+    {
+      "text": "Masih bisa dimakan sih ... tapi kalau makanan seperti ini dimakan terus, kesehatanmu bisa terganggu. Kamu juga tidak perlu paksakan diri untuk memakannya.",
+      "title": "Menerima Hadiah: III"
+    },
+    {
+      "text": "Di militer Snezhnaya, setiap kali seorang prajurit berulang tahun, rekan seperjuangannya akan mengeluarkan makanan dan minuman terbaik yang mereka punya untuk menyiapkan jamuan bersama. Kamu sudah membantuku, berarti kamu juga sudah membantu seluruh Batalyon Penugasan Khusus. Artinya, seluruh anggota batalyon juga rekan seperjuanganmu. Tapi kalau satu batalyon menyiapkan jamuan untukmu, jumlahnya pasti terlalu banyak untuk dihabiskan. Jadi aku minta setiap kompi menyiapkan satu hidangan yang mewakili mereka. Kuharap kamu bisa merasakan rasa hormat dari seluruh anggota batalyon dan dariku.",
+      "title": "Ulang Tahun"
+    },
+    { "text": "Padahal kukira kamu akan lebih keras padaku.", "title": "Perasaan Tentang Ascension: Permulaan" },
+    { "text": "Masih belum cukup. Standarnya harus dinaikkan lagi.", "title": "Perasaan Tentang Ascension: Persiapan" },
+    {
+      "text": "Kalau dibandingkan dengan prajurit biasa, kekuatanku sudah bisa dibilang setara \"satu kompi\" pasukan ... tapi aku belum puas sampai di situ.",
+      "title": "Perasaan Tentang Ascension: Klimaks"
+    },
+    {
+      "text": "Bertualang denganmu menempaku dengan cara yang tidak mungkin dicapai lewat latihan biasa. Sekarang aku sangat yakin bisa bertarung di sisimu dalam pertempuran paling sengit dan membantumu menjatuhkan komandan musuh.",
+      "title": "Perasaan Tentang Ascension: Konklusi"
+    }
+  ],
   "Varesa": [
     {
       "text": "Um, halo! Aku Varesa dari Berlimpah Jaya! Aku itu seorang pejuang, juga harus mengurus kebun! Kalau kalian suka makan, atau kalian mau beli buah segar dari keretanya langsung, atau ... atau kalau kalian suka dengar kisah pahlawan, kita perlu nongkrong kapan-kapan! Aku bisa tunjukkan semua makanan yang enak di sekitar sini, bisa berikan buah terbaik yang ada di suku kami, dan cerita soal kisah pahlawan paling keren sepanjang sejarah!",
@@ -3906,7 +4478,11 @@
     },
     {
       "text": "Bahkan aku saja bisa terkejut dengan kekuatannya dari lahir. Aku dengar dia sedang belajar teknik pedang dari Jean sekarang. Setelah dia menguasai gaya pedang satu-tangan dan dua-tangan, apa mungkin dia bisa mewarisi ... Eh? Pedangnya pernah langsung terbang ke langit-langit? Baiklah ... Berarti kita harus jadwalkan beberapa kali sesi latihan lagi dengannya.",
-      "title": "Tentang Noelle"
+      "title": "Tentang Noelle: Kekuatan"
+    },
+    {
+      "text": "Kami sampai berkali-kali berdiskusi soal gelar yang cocok untuk Noelle. Wah, ramai banget waktu itu! Setiap Knight yang pernah dibantunya ingin memasukkan kisah mereka ke dalam gelar itu ... Tapi Noelle benar-benar bersikeras dengan pilihan akhirnya, haha! Yang jelas, kami semua ikut senang. Dan terima kasih juga sudah membantu mewujudkannya, Honorary Knight!",
+      "title": "Tentang Noelle: Gelar Knight"
     },
     {
       "text": "Kayaknya si bocah itu selalu ada saja gebrakannya beberapa hari sekali ... Aku selalu merasa dia itu versi diriku yang lebih muda, penasaran mau melawan musuh kuat dan menang ... Tapi ternyata, dia cuma suka bagian gebuk-gebuknya saja, tidak peduli menang dan kalah. *huff* Yah setidaknya waktu sedang melawan musuh, waktunya jadi tersita. Kalau tidak, dia pasti bakal membuat perangkap untuk menjebakku cuma karena dia bosan!",
