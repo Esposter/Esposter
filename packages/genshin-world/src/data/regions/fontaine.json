@@ -7060,7 +7060,7 @@
     },
     {
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "day": { "position": { "x": 2494.86, "z": -5102.55 }, "rotation": -2.7341 },
+      "day": { "position": { "x": 2494.87, "z": -5102.55 }, "rotation": -2.7341 },
       "id": "21134",
       "nameTextId": "3269256432",
       "talkId": "7408119"

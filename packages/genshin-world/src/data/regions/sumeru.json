@@ -27473,7 +27473,7 @@
     },
     {
       "areaId": "ardravi-valley",
-      "day": { "position": { "x": -3244.77, "z": -4049.32 }, "rotation": 0 },
+      "day": { "position": { "x": -3244.76, "z": -4049.32 }, "rotation": 0 },
       "id": "20897",
       "nameTextId": "3885130984",
       "talkId": "7322601"
@@ -27718,7 +27718,7 @@
     },
     {
       "areaId": "land-of-lower-setekh",
-      "day": { "position": { "x": -4217.22, "z": -5280.32 }, "rotation": 0 },
+      "day": { "position": { "x": -4217.21, "z": -5280.32 }, "rotation": 0 },
       "id": "4269",
       "nameTextId": "3459596744",
       "talkId": "7323608"
@@ -27788,7 +27788,7 @@
     },
     {
       "areaId": "land-of-lower-setekh",
-      "day": { "position": { "x": -3882.66, "z": -5357.88 }, "rotation": 0 },
+      "day": { "position": { "x": -3882.65, "z": -5357.88 }, "rotation": 0 },
       "id": "4392",
       "nameTextId": "1323596808",
       "talkId": "7319312"
@@ -27802,7 +27802,7 @@
     },
     {
       "areaId": "land-of-lower-setekh",
-      "day": { "position": { "x": -3719.03, "z": -5387.66 }, "rotation": -0.359 },
+      "day": { "position": { "x": -3719.02, "z": -5387.66 }, "rotation": -0.359 },
       "id": "4256",
       "nameTextId": "2852094296",
       "talkId": "7319310"

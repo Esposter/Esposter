@@ -12418,7 +12418,7 @@
     },
     {
       "areaId": "narukami-island",
-      "day": { "position": { "x": -4439.13, "z": 2554.04 }, "rotation": -0.237 },
+      "day": { "position": { "x": -4439.12, "z": 2554.04 }, "rotation": -0.237 },
       "id": "30068",
       "nameTextId": "2216900733",
       "talkId": "7002603"
@@ -12453,7 +12453,7 @@
     },
     {
       "areaId": "narukami-island",
-      "day": { "position": { "x": -4465.23, "z": 2586.92 }, "rotation": 0 },
+      "day": { "position": { "x": -4465.22, "z": 2586.92 }, "rotation": 0 },
       "id": "20568",
       "nameTextId": "3172528200",
       "talkId": "4006332"
@@ -12481,7 +12481,7 @@
     },
     {
       "areaId": "narukami-island",
-      "day": { "position": { "x": -4472.94, "z": 2523.67 }, "rotation": -2.0455 },
+      "day": { "position": { "x": -4472.93, "z": 2523.67 }, "rotation": -2.0455 },
       "id": "30163",
       "nameTextId": "516003104",
       "talkId": "4006338"
@@ -13034,7 +13034,7 @@
     },
     {
       "areaId": "seirai-island",
-      "day": { "position": { "x": -6227.32, "z": 2565.26 }, "rotation": 2.4971 },
+      "day": { "position": { "x": -6227.31, "z": 2565.26 }, "rotation": 2.4971 },
       "id": "20433",
       "nameTextId": "1573732397",
       "talkId": "7222001"
@@ -13216,14 +13216,14 @@
     },
     {
       "areaId": "narukami-island",
-      "day": { "position": { "x": -4698.51, "z": 3203.34 }, "rotation": -1.8468 },
+      "day": { "position": { "x": -4698.51, "z": 3203.35 }, "rotation": -1.8468 },
       "id": "30272",
       "nameTextId": "1328547216",
       "talkId": "7250111"
     },
     {
       "areaId": "narukami-island",
-      "day": { "position": { "x": -4697.98, "z": 3202.61 }, "rotation": -2.5555 },
+      "day": { "position": { "x": -4697.97, "z": 3202.62 }, "rotation": -2.5555 },
       "id": "30273",
       "nameTextId": "3699021296",
       "talkId": "7250111"
@@ -13356,21 +13356,21 @@
     },
     {
       "areaId": "narukami-island",
-      "day": { "position": { "x": -5014.2, "z": 3212.95 }, "rotation": 1.1414 },
+      "day": { "position": { "x": -5014.19, "z": 3212.95 }, "rotation": 1.1414 },
       "id": "20402",
       "nameTextId": "3605259581",
       "talkId": "50427"
     },
     {
       "areaId": "narukami-island",
-      "day": { "position": { "x": -5038.45, "z": 3226.86 }, "rotation": 0 },
+      "day": { "position": { "x": -5038.45, "z": 3226.87 }, "rotation": 0 },
       "id": "20400",
       "nameTextId": "3800855717",
       "talkId": "50425"
     },
     {
       "areaId": "narukami-island",
-      "day": { "position": { "x": -4999.38, "z": 3160.56 }, "rotation": -0.913 },
+      "day": { "position": { "x": -4999.37, "z": 3160.56 }, "rotation": -0.913 },
       "id": "20412",
       "nameTextId": "708609293",
       "talkId": "50601"
@@ -13433,7 +13433,7 @@
     },
     {
       "areaId": "narukami-island",
-      "day": { "position": { "x": -4892.69, "z": 3094.98 }, "rotation": 0 },
+      "day": { "position": { "x": -4892.68, "z": 3094.98 }, "rotation": 0 },
       "id": "12134",
       "nameTextId": "4051652741",
       "talkId": "34818"

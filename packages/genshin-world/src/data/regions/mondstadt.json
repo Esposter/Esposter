@@ -15873,7 +15873,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "day": { "position": { "x": 134.95, "z": -403.55 }, "rotation": 1.4118 },
+      "day": { "position": { "x": 134.96, "z": -403.55 }, "rotation": 1.4118 },
       "id": "30266",
       "nameTextId": "3862519136",
       "talkId": "4008809"
@@ -15908,7 +15908,7 @@
     },
     {
       "areaId": "windwail-highland",
-      "day": { "position": { "x": 125.83, "z": -400.04 }, "rotation": 0 },
+      "day": { "position": { "x": 125.84, "z": -400.04 }, "rotation": 0 },
       "id": "30251",
       "nameTextId": "1978460448",
       "talkId": "4008807"
@@ -16146,7 +16146,7 @@
     },
     {
       "areaId": "starfell-valley",
-      "day": { "position": { "x": 516.86, "z": -159.4 }, "rotation": 0 },
+      "day": { "position": { "x": 516.87, "z": -159.4 }, "rotation": 0 },
       "id": "10094",
       "nameTextId": "2164255797",
       "talkId": "1020021"
@@ -16668,6 +16668,13 @@
       "id": "20216",
       "nameTextId": "4203040813",
       "talkId": "7012801"
+    },
+    {
+      "areaId": "windrest-peak",
+      "day": { "position": { "x": 1934.1, "z": -650.16 }, "rotation": 0 },
+      "id": "22477",
+      "nameTextId": "3396325712",
+      "talkId": "7009101"
     },
     {
       "areaId": "dragonspine",

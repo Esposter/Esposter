@@ -1516,6 +1516,139 @@
   ],
   "residents": [
     {
+      "areaId": "paha-isle",
+      "day": { "position": { "x": 1373.32, "z": -10851.32 }, "rotation": -3.1416 },
+      "id": "22222",
+      "nameTextId": "4067248432",
+      "talkId": "7610801"
+    },
+    {
+      "areaId": "paha-isle",
+      "day": { "position": { "x": 1688.34, "z": -11166.74 }, "rotation": -1.5708 },
+      "id": "22223",
+      "nameTextId": "388178032",
+      "talkId": "7610801"
+    },
+    {
+      "areaId": "paha-isle",
+      "day": { "position": { "x": 1132.94, "z": -11238.55 }, "rotation": -3.1416 },
+      "id": "22224",
+      "nameTextId": "4068672680",
+      "talkId": "7610802"
+    },
+    {
+      "areaId": "paha-isle",
+      "day": { "position": { "x": 1629.59, "z": -11219.22 }, "rotation": 0 },
+      "id": "22225",
+      "nameTextId": "3827873080",
+      "talkId": "7610803"
+    },
+    {
+      "areaId": "hiisi-island",
+      "day": { "position": { "x": 20.62, "z": -12042.28 }, "rotation": 0 },
+      "id": "22256",
+      "nameTextId": "3148786840",
+      "talkId": "7610804"
+    },
+    {
+      "areaId": "hiisi-island",
+      "day": { "position": { "x": 17.87, "z": -12040.36 }, "rotation": 0 },
+      "id": "22257",
+      "nameTextId": "228347192",
+      "talkId": "7610805"
+    },
+    {
+      "areaId": "hiisi-island",
+      "day": { "position": { "x": 22.55, "z": -12045.21 }, "rotation": 0 },
+      "id": "22258",
+      "nameTextId": "1979152824",
+      "talkId": "7610806"
+    },
+    {
+      "areaId": "hiisi-island",
+      "day": { "position": { "x": 29.46, "z": -12046.37 }, "rotation": 0 },
+      "id": "22259",
+      "nameTextId": "3904325800",
+      "talkId": "7610807"
+    },
+    {
+      "areaId": "hiisi-island",
+      "day": { "position": { "x": 27.83, "z": -12045.02 }, "rotation": 0 },
+      "id": "22260",
+      "nameTextId": "3995127968",
+      "talkId": "7610808"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 399.96, "z": -10396.67 }, "rotation": 0 },
+      "id": "22217",
+      "nameTextId": "3777436968",
+      "talkId": "7608804"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 368.38, "z": -10408.96 }, "rotation": 0 },
+      "id": "22214",
+      "nameTextId": "1713169896",
+      "talkId": "7608803"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 545.38, "z": -10310.86 }, "rotation": -1.0004 },
+      "id": "21963",
+      "nameTextId": "1808860320",
+      "talkId": "7602603"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 545.69, "z": -10342.82 }, "rotation": 0 },
+      "id": "7120",
+      "nameTextId": "3481357424",
+      "talkId": "7602604"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 500.79, "z": -10457.21 }, "rotation": 3.003 },
+      "id": "7186",
+      "nameTextId": "773254440",
+      "talkId": "7602610"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 888.62, "z": -10402.5 }, "rotation": 0 },
+      "id": "21964",
+      "nameTextId": "3210141040",
+      "talkId": "7602605"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 888.52, "z": -10302.68 }, "rotation": 0 },
+      "id": "7185",
+      "nameTextId": "1350808960",
+      "talkId": "7602613"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 937.01, "z": -10406.77 }, "rotation": 2.1673 },
+      "id": "7188",
+      "nameTextId": "801694856",
+      "talkId": "7602611"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 324.12, "z": -10499.18 }, "rotation": 0 },
+      "id": "22253",
+      "nameTextId": "3636347296",
+      "talkId": "7608805"
+    },
+    {
+      "areaId": "lempo-isle",
+      "day": { "position": { "x": 555.15, "z": -10365.03 }, "rotation": -0.4286 },
+      "id": "7187",
+      "nameTextId": "3758570728",
+      "talkId": "7602612"
+    },
+    {
       "areaId": "lempo-isle",
       "day": { "position": { "x": -268.66, "z": -10543.67 }, "rotation": 3.0899 },
       "id": "7086",

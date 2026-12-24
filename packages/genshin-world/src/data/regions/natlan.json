@@ -5086,14 +5086,21 @@
   "residents": [
     {
       "areaId": "basin-of-unnumbered-flames",
-      "day": { "position": { "x": -3748.05, "z": -10361.6 }, "rotation": -1.5122 },
+      "day": { "position": { "x": -3748.04, "z": -10361.6 }, "rotation": -1.5122 },
       "id": "6000",
       "nameTextId": "2573868320",
       "talkId": "60600001"
     },
     {
       "areaId": "toyac-springs",
-      "day": { "position": { "x": -4818.09, "z": -9577.39 }, "rotation": 0 },
+      "day": { "position": { "x": -4648.32, "z": -10007.58 }, "rotation": 0 },
+      "id": "6486",
+      "nameTextId": "4280667264",
+      "talkId": "7518601"
+    },
+    {
+      "areaId": "toyac-springs",
+      "day": { "position": { "x": -4818.09, "z": -9577.38 }, "rotation": 0 },
       "id": "6259",
       "nameTextId": "1861923840",
       "talkId": "7510427"
@@ -5149,7 +5156,7 @@
     },
     {
       "areaId": "ochkanatlan",
-      "day": { "position": { "x": -2295.79, "z": -11137.55 }, "rotation": 0 },
+      "day": { "position": { "x": -2295.79, "z": -11137.54 }, "rotation": 0 },
       "id": "6359",
       "nameTextId": "2038219032",
       "talkId": "7516201"
@@ -5286,6 +5293,76 @@
       "id": "6406",
       "nameTextId": "2544308640",
       "talkId": "7516106"
+    },
+    {
+      "areaId": "atocpan",
+      "day": { "position": { "x": -4705.43, "z": -11164.48 }, "rotation": 0 },
+      "id": "6485",
+      "nameTextId": "3742377280",
+      "talkId": "7522104"
+    },
+    {
+      "areaId": "atocpan",
+      "day": { "position": { "x": -4672.66, "z": -11736.01 }, "rotation": 0 },
+      "id": "21892",
+      "nameTextId": "949241216",
+      "talkId": "7522605"
+    },
+    {
+      "areaId": "atocpan",
+      "day": { "position": { "x": -4646.98, "z": -11736.87 }, "rotation": 0 },
+      "id": "21894",
+      "nameTextId": "1378114800",
+      "talkId": "7522607"
+    },
+    {
+      "areaId": "atocpan",
+      "day": { "position": { "x": -4667.84, "z": -11714.83 }, "rotation": 0 },
+      "id": "21893",
+      "nameTextId": "2816073192",
+      "talkId": "7522606"
+    },
+    {
+      "areaId": "atocpan",
+      "day": { "position": { "x": -4645.49, "z": -11717.04 }, "rotation": 0 },
+      "id": "21895",
+      "nameTextId": "2048416112",
+      "talkId": "7522608"
+    },
+    {
+      "areaId": "atocpan",
+      "day": { "position": { "x": -4885.16, "z": -11471.44 }, "rotation": 0 },
+      "id": "21890",
+      "nameTextId": "215223536",
+      "talkId": "7522602"
+    },
+    {
+      "areaId": "atocpan",
+      "day": { "position": { "x": -4985.47, "z": -11357.24 }, "rotation": 0 },
+      "id": "21891",
+      "nameTextId": "3900979440",
+      "talkId": "7522604"
+    },
+    {
+      "areaId": "atocpan",
+      "day": { "position": { "x": -4640.7, "z": -11659.67 }, "rotation": 0 },
+      "id": "21911",
+      "nameTextId": "993022160",
+      "talkId": "7522609"
+    },
+    {
+      "areaId": "atocpan",
+      "day": { "position": { "x": -4722.25, "z": -11713.92 }, "rotation": 0 },
+      "id": "21910",
+      "nameTextId": "54526184",
+      "talkId": "7522603"
+    },
+    {
+      "areaId": "easybreeze-holiday-resort",
+      "day": { "position": { "x": -1210.83, "z": -16019.17 }, "rotation": 0.3472 },
+      "id": "20339",
+      "nameTextId": "1636702469",
+      "talkId": "7217701"
     },
     {
       "areaId": "basin-of-unnumbered-flames",

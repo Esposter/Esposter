@@ -20605,7 +20605,7 @@
     },
     {
       "areaId": "minlin",
-      "day": { "position": { "x": -854.15, "z": -2861.1 }, "rotation": 2.1402 },
+      "day": { "position": { "x": -854.14, "z": -2861.1 }, "rotation": 2.1402 },
       "id": "30126",
       "nameTextId": "977228813",
       "talkId": "7165807"
@@ -20773,7 +20773,7 @@
     },
     {
       "areaId": "bishui-plain",
-      "day": { "position": { "x": -91.91, "z": -2069.54 }, "rotation": -2.7857 },
+      "day": { "position": { "x": -91.9, "z": -2069.54 }, "rotation": -2.7857 },
       "id": "30130",
       "nameTextId": "3901182037",
       "talkId": "7165813"
@@ -20794,7 +20794,7 @@
     },
     {
       "areaId": "bishui-plain",
-      "day": { "position": { "x": -152.51, "z": -1951.61 }, "rotation": -1.2791 },
+      "day": { "position": { "x": -152.5, "z": -1951.61 }, "rotation": -1.2791 },
       "id": "2308",
       "nameTextId": "1970166925",
       "talkId": "6230801"
@@ -20892,7 +20892,7 @@
     },
     {
       "areaId": "bishui-plain",
-      "day": { "position": { "x": -359.01, "z": -1530.18 }, "rotation": -2.0743 },
+      "day": { "position": { "x": -359, "z": -1530.18 }, "rotation": -2.0743 },
       "id": "30038",
       "nameTextId": "606334181",
       "talkId": "7065201"
@@ -20927,7 +20927,7 @@
     },
     {
       "areaId": "minlin",
-      "day": { "position": { "x": -819.27, "z": -2887.94 }, "rotation": 1.1442 },
+      "day": { "position": { "x": -819.26, "z": -2887.94 }, "rotation": 1.1442 },
       "id": "20041",
       "nameTextId": "2025828741",
       "talkId": "7100203"
@@ -21592,31 +21592,45 @@
     },
     {
       "areaId": "sea-of-clouds",
-      "day": { "position": { "x": -2548.18, "z": -1534.12 }, "rotation": -2.4318 },
-      "id": "20105",
-      "nameTextId": "3034804253",
-      "talkId": "50301"
+      "day": { "position": { "x": -2506.95, "z": -1652.66 }, "rotation": 0 },
+      "id": "2003008",
+      "nameTextId": "1657724941",
+      "talkId": "101604"
     },
     {
       "areaId": "sea-of-clouds",
-      "day": { "position": { "x": -2519.83, "z": -1662.9 }, "rotation": 0 },
+      "day": { "position": { "x": -2508.45, "z": -1652.64 }, "rotation": 0 },
       "id": "2003009",
       "nameTextId": "2782841957",
       "talkId": "101604"
     },
     {
       "areaId": "sea-of-clouds",
-      "day": { "position": { "x": -2509.05, "z": -1672.04 }, "rotation": -2.9812 },
+      "day": { "position": { "x": -2512.9, "z": -1652.78 }, "rotation": 0 },
       "id": "2003010",
       "nameTextId": "4175512989",
       "talkId": "101604"
     },
     {
       "areaId": "sea-of-clouds",
-      "day": { "position": { "x": -2514.02, "z": -1654.81 }, "rotation": 0 },
-      "id": "2003008",
-      "nameTextId": "1657724941",
+      "day": { "position": { "x": -2510.4, "z": -1652.68 }, "rotation": 0 },
+      "id": "2003011",
+      "nameTextId": "1370555533",
       "talkId": "101604"
+    },
+    {
+      "areaId": "sea-of-clouds",
+      "day": { "position": { "x": -2511.26, "z": -1652.78 }, "rotation": 0 },
+      "id": "2003012",
+      "nameTextId": "442936781",
+      "talkId": "101604"
+    },
+    {
+      "areaId": "sea-of-clouds",
+      "day": { "position": { "x": -2548.18, "z": -1534.12 }, "rotation": -2.4318 },
+      "id": "20105",
+      "nameTextId": "3034804253",
+      "talkId": "50301"
     },
     {
       "areaId": "sea-of-clouds",
@@ -21638,20 +21652,6 @@
       "id": "10321",
       "nameTextId": "697602309",
       "talkId": "102532"
-    },
-    {
-      "areaId": "sea-of-clouds",
-      "day": { "position": { "x": -2510.77, "z": -1653.01 }, "rotation": 0 },
-      "id": "2003011",
-      "nameTextId": "1370555533",
-      "talkId": "101604"
-    },
-    {
-      "areaId": "sea-of-clouds",
-      "day": { "position": { "x": -2500.85, "z": -1661.37 }, "rotation": 1.3282 },
-      "id": "2003012",
-      "nameTextId": "442936781",
-      "talkId": "101604"
     },
     {
       "areaId": "sea-of-clouds",
@@ -22117,7 +22117,7 @@
     },
     {
       "areaId": "chenyu-vale-upper-vale",
-      "day": { "position": { "x": 182.81, "z": -3026.69 }, "rotation": 0 },
+      "day": { "position": { "x": 182.82, "z": -3026.69 }, "rotation": 0 },
       "id": "2319",
       "nameTextId": "89831556",
       "talkId": "6231901"
