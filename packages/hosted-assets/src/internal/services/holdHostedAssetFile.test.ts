@@ -2,6 +2,7 @@ import { holdHostedAssetFile } from "#src/internal/services/holdHostedAssetFile"
 import { TEST_MODEL_URL } from "#src/services/constants.test";
 import { createMockCache } from "@esposter/db-mock/cache";
 import { noop } from "@esposter/shared";
+import { getEventListeners } from "node:events";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(holdHostedAssetFile, () => {
@@ -9,6 +10,24 @@ describe(holdHostedAssetFile, () => {
 
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  test("a reused signal releases its listeners after failed and successful reads", async () => {
+    expect.hasAssertions();
+
+    const cache = createMockCache();
+    const { signal } = new AbortController();
+    const failure = new Error("offline");
+    vi.spyOn(cache, "match").mockRejectedValueOnce(failure);
+    await expect(holdHostedAssetFile(cache, TEST_MODEL_URL, noop, signal)).rejects.toBe(failure);
+    expect(getEventListeners(signal, "abort")).toHaveLength(0);
+
+    await cache.put(TEST_MODEL_URL, new Response(modelText));
+    await Promise.all([
+      holdHostedAssetFile(cache, TEST_MODEL_URL, noop, signal),
+      holdHostedAssetFile(cache, TEST_MODEL_URL, noop, signal),
+    ]);
+    expect(getEventListeners(signal, "abort")).toHaveLength(0);
   });
 
   test("a store asked for an object already in flight joins that store, so one fetch serves both", async () => {

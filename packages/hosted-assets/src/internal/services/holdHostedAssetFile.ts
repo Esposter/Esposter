@@ -4,8 +4,7 @@ import { HOSTED_ASSETS_FETCH_TIMEOUT_MS } from "#src/services/constants";
 import { getResultAsync, noop, readFileResponse, withFinalizerAsync } from "@esposter/shared";
 
 interface StoreInFlight {
-  // The signal of each caller waiting on the store, undefined for a caller that cannot cancel
-  callerSignals: (AbortSignal | undefined)[];
+  callers: number;
   controller: AbortController;
   store: Promise<Blob>;
 }
@@ -20,18 +19,22 @@ const forgetStore = (url: string, controller: AbortController): void => {
 const awaitStore = (url: string, inFlight: StoreInFlight, signal?: AbortSignal): Promise<Blob> => {
   if (!signal) return inFlight.store;
   const { promise: aborted, reject: rejectAborted } = Promise.withResolvers<Blob>();
-  signal.addEventListener(
-    "abort",
+  const onAbort = (): void => {
+    rejectAborted(signal.reason);
+    inFlight.callers--;
+    if (inFlight.callers === 0) {
+      forgetStore(url, inFlight.controller);
+      inFlight.controller.abort(signal.reason);
+    }
+  };
+  signal.addEventListener("abort", onAbort, { once: true });
+  const store = withFinalizerAsync(
+    () => inFlight.store,
     () => {
-      rejectAborted(signal.reason);
-      if (inFlight.callerSignals.every((callerSignal) => callerSignal?.aborted === true)) {
-        forgetStore(url, inFlight.controller);
-        inFlight.controller.abort(signal.reason);
-      }
+      signal.removeEventListener("abort", onAbort);
     },
-    { once: true },
   );
-  return Promise.race([inFlight.store, aborted]);
+  return Promise.race([store, aborted]);
 };
 
 const startStore = (
@@ -65,7 +68,7 @@ const startStore = (
       forgetStore(url, controller);
     },
   );
-  const inFlight: StoreInFlight = { callerSignals: [signal], controller, store };
+  const inFlight: StoreInFlight = { callers: 1, controller, store };
   storesInFlight.set(url, inFlight);
   return inFlight;
 };
@@ -82,7 +85,7 @@ export const holdHostedAssetFile = async (
   signal?.throwIfAborted();
   const inFlight = storesInFlight.get(url);
   if (inFlight) {
-    inFlight.callerSignals.push(signal);
+    inFlight.callers++;
     const blob = await awaitStore(url, inFlight, signal);
     onChunk(blob.size);
     return blob;
