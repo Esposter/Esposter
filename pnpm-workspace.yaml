@@ -111,10 +111,10 @@ catalog:
   "@vitest/snapshot": ^5.1.2
   "@vitest/spy": ^5.1.2
   "@vitest/utils": ^5.1.2
-  "@vizejs/native": ^0.932.0
-  "@vizejs/nuxt": ^0.932.0
-  "@vizejs/unplugin": ^0.932.0
-  "@vizejs/vite-plugin": ^0.932.0
+  "@vizejs/native": ^0.935.0
+  "@vizejs/nuxt": ^0.935.0
+  "@vizejs/unplugin": ^0.935.0
+  "@vizejs/vite-plugin": ^0.935.0
   "@vue/compiler-core": 3.6.0-rc.19
   "@vue/server-renderer": 3.6.0-rc.19
   "@vue/test-utils": ^2.6.0
@@ -189,7 +189,7 @@ catalog:
   vite-plus: ^1.12.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
-  vize: ^0.932.0
+  vize: ^0.935.0
   # @TODO: https://github.com/vuejs/core/issues/16747 — drop every exact Vue pin and the renovate.json hold once a release carries that fix; vize already emits the newest candidate's createIf (https://github.com/ubugeeei-prod/vize/issues/14953)
   vue: 3.6.0-rc.19
   vue-router: ^5.7.6
