@@ -13,6 +13,8 @@ import {
 } from "#src/services/genshinAssets/shared/constants";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readComponentMaterials } from "#src/services/genshinAssets/shared/readComponentMaterials";
+import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
+import { readVouchedProvenance } from "#src/services/provenance/readVouchedProvenance";
 import { writeProvenance } from "#src/services/provenance/writeProvenance";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
 import { runAnimeStudio } from "#src/services/recreation/animeStudio/runAnimeStudio";
@@ -28,6 +30,9 @@ import { basename, join } from "node:path";
 // Disassembler read. A raw export is written unparsed, since AnimeStudio's parser refuses some of the game's shaders,
 // The login stone's among them, and drops whatever it refuses even from a raw export
 export const extractComponentShaders = async (component: DerivedAssetComponent): Promise<string[]> => {
+  const { root, shaders: directory } = getComponentDirectory(component);
+  // An export of another game version is refused before anything is written, since the stamp names the install's
+  await readVouchedProvenance(root, await readGameVersion());
   const materials = await readComponentMaterials(component);
   const shaderPathIds = new Set(materials.map(({ shaderPathId }) => shaderPathId));
   const shaders = await readIndexedAssets(
@@ -35,7 +40,6 @@ export const extractComponentShaders = async (component: DerivedAssetComponent):
     GENSHIN_ANIMESTUDIO_OPTIONS,
   );
   const blocks = [...new Set([...shaders.map(({ block }) => block), DEFERRED_SHADING_BLOCK])].toSorted();
-  const { shaders: directory } = getComponentDirectory(component);
   await rm(directory, { force: true, recursive: true });
   const summary: string[] = [];
   for (const block of blocks) {

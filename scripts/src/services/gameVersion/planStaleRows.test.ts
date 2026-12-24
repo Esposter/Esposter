@@ -57,6 +57,25 @@ describe(planStaleRows, () => {
     ]);
   });
 
+  test("the map is planned before the extraction that reads it, and the extraction before the export made from it", async () => {
+    expect.hasAssertions();
+
+    const commands = [`avatar ${TEST_FILENAME}`, `extract ${TEST_FILENAME}`, "map"];
+    for (const [index, command] of commands.entries())
+      writeFileSync(
+        getSidecarPath(join(directory, `${TEST_FILENAME}${index}.json`)),
+        JSON.stringify(createStamp(command, OLD_VERSION)),
+      );
+
+    const rows = await readStaleRows(INSTALL_VERSION, [directory], []);
+
+    expect(planStaleRows(rows)).toStrictEqual([
+      { commands: ["map"], heading: "Map" },
+      { commands: [`extract ${TEST_FILENAME}`], heading: "Extractions" },
+      { commands: [`avatar ${TEST_FILENAME}`], heading: "Exports made from an extraction" },
+    ]);
+  });
+
   test("a command no kind lists is planned last under its own heading", async () => {
     expect.hasAssertions();
 

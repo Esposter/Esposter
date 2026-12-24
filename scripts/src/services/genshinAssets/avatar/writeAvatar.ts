@@ -23,8 +23,10 @@ import {
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readComponentLayout } from "#src/services/genshinAssets/shared/readComponentLayout";
 import { readComponentRoots } from "#src/services/genshinAssets/shared/readComponentRoots";
+import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { readObjectNames } from "#src/services/genshinAssets/shared/readObjectNames";
 import { toObjectKey } from "#src/services/genshinAssets/shared/toObjectKey";
+import { readVouchedProvenance } from "#src/services/provenance/readVouchedProvenance";
 import { writeStampedFiles } from "#src/services/provenance/writeStampedFiles";
 import { parseCabMap } from "#src/services/recreation/animeStudio/parseCabMap";
 import { InvalidOperationError, Operation, withFinalizerAsync } from "@esposter/shared";
@@ -41,6 +43,8 @@ export const writeAvatar = async (component: DerivedAssetComponent): Promise<str
   const source = AVATAR_SOURCE_MAP[component];
   if (!source) throw new InvalidOperationError(Operation.Create, component, "has no game model to write as an avatar");
   const directory = getComponentDirectory(component);
+  // An export of another game version is refused before anything is written, since the stamp names the install's
+  await readVouchedProvenance(directory.root, await readGameVersion());
   const rig = await exportRig(source.block, source.name, directory.root);
   const cabMap = parseCabMap(await readFile(CAB_MAP_PATH));
   const { objects } = await readComponentLayout(component);

@@ -166,6 +166,26 @@ When the installed game's version changes, every output stamped with another ver
 - **WHEN** the plan command runs
 - **THEN** it prints the extraction's command before the fit's
 
+#### Scenario: The map is planned before the extraction that reads it, and the extraction before the export made from it
+
+- **GIVEN** a stale map, a stale extraction and a stale export made from that extraction
+- **WHEN** the plan command runs
+- **THEN** it prints the map's command, then the extraction's, then the export's
+
+#### Scenario: A layout of exports stamped with another game version is refused
+
+- **GIVEN** a component whose extraction is stamped with another game version
+- **WHEN** its witness layout is written
+- **THEN** the run is refused, naming both versions
+- **AND** no layout is written
+
+#### Scenario: A layout of exports with no stamp is refused
+
+- **GIVEN** a component whose extraction holds no stamp
+- **WHEN** its witness layout is written
+- **THEN** the run is refused
+- **AND** no layout is written
+
 #### Scenario: A writer run with the flag regenerates a record stamped with another version
 
 - **GIVEN** a record several writers merge into, stamped with another game version

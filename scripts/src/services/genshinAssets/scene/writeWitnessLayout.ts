@@ -13,12 +13,14 @@ import { nameMeshPlacements } from "#src/services/genshinAssets/shared/nameMeshP
 import { readAssetNames } from "#src/services/genshinAssets/shared/readAssetNames";
 import { readComponentMaterials } from "#src/services/genshinAssets/shared/readComponentMaterials";
 import { readComponentPlacements } from "#src/services/genshinAssets/shared/readComponentPlacements";
+import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { selectFinestLevels } from "#src/services/genshinAssets/shared/selectFinestLevels";
 import { toRightHanded } from "#src/services/genshinAssets/shared/toRightHanded";
 import { toRightHandedRotation } from "#src/services/genshinAssets/shared/toRightHandedRotation";
 import { parseTerrainTileName } from "#src/services/genshinAssets/world/parseTerrainTileName";
 import { readWorldOptions } from "#src/services/genshinAssets/world/readWorldOptions";
 import { readWorldOrigin } from "#src/services/genshinAssets/world/readWorldOrigin";
+import { readVouchedProvenance } from "#src/services/provenance/readVouchedProvenance";
 import { writeStampedFiles } from "#src/services/provenance/writeStampedFiles";
 import { encodeNonFiniteFloat, WITNESS_LAYOUT_FILE_NAME } from "genshin-world/sceneExport";
 import { existsSync } from "node:fs";
@@ -37,6 +39,8 @@ export const writeWitnessLayout = async (
   roots?: readonly string[],
 ): Promise<string> => {
   const directory = getComponentDirectory(component);
+  // An export of another game version is refused before anything is written, since the stamp names the install's
+  await readVouchedProvenance(directory.root, await readGameVersion());
   const checkHasFile = (type: AssetType, name: string, extension: string): boolean =>
     existsSync(join(directory.assets, type, `${name}.${extension}`));
   const world = await readWorldOptions(component);

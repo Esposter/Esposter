@@ -12,7 +12,9 @@ import {
 } from "#src/services/genshinAssets/shared/constants";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readComponentMaterials } from "#src/services/genshinAssets/shared/readComponentMaterials";
+import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { readSceneLayout } from "#src/services/genshinAssets/shared/readSceneLayout";
+import { readVouchedProvenance } from "#src/services/provenance/readVouchedProvenance";
 import { writeStampedFiles } from "#src/services/provenance/writeStampedFiles";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
 import { getOrCreate } from "@esposter/shared";
@@ -28,6 +30,8 @@ const CHANNEL_NAMES = ["R", "G", "B", "A"];
 // Inventoried (openspec/specs/genshin/scene-derivation/design.md)
 export const writeComponentInventory = async (component: DerivedAssetComponent): Promise<string> => {
   const directory = getComponentDirectory(component);
+  // An export of another game version is refused before anything is written, since the stamp names the install's
+  await readVouchedProvenance(directory.root, await readGameVersion());
   const [materials, { gameObjectDrawingMap }, terrainSplats] = await Promise.all([
     readComponentMaterials(component),
     readSceneLayout(directory.layout),

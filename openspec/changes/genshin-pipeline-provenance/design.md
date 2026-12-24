@@ -72,7 +72,7 @@ As built, the one writer, the one reader and the sidecar pair exist, and every w
 | File                                                                        | Role after the change                                                                                               |
 | :-------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------ |
 | `scripts/src/services/producerStamp/readProducerStaleness.ts`               | Reads the stamp's commit, from the one reader                                                                       |
-| `scripts/src/services/genshinAssets/scene/writeWitnessLayout.ts`            | Stamps the witness layout with a sidecar                                                                            |
+| `scripts/src/services/genshinAssets/scene/writeWitnessLayout.ts`            | Refuses an extraction with no stamp or another version's, and stamps the witness layout with a sidecar              |
 | `scripts/src/services/genshinAssets/materials/writeComponentInventory.ts`   | Stamps the inventory with a sidecar                                                                                 |
 | `scripts/src/services/genshinAssets/avatar/writeAvatar.ts`                  | Stamps the avatar's binary and manifest, each with a sidecar                                                        |
 | `scripts/src/services/genshinAssets/shared/writeWorldData.ts`               | Stamps each fit record with a sidecar, whose command names the record                                               |
