@@ -18,29 +18,29 @@ import { GameSourceKind } from "genshin-interface";
 export const reference: ComponentReference = {
   sources: {
     atmosphereShader: {
-      block: "00/12903389.blk",
+      block: "00/12321956.blk",
       kind: GameSourceKind.Shader,
       name: "Shader#0",
       pathId: "-5017021742717319217",
       role: "The sky dome: its gradient, top and bottom colours front and back of the sun, halos, stars and scattering, ported to createSkyNode from its decompiled vertex and pixel programs",
     },
     bloomShader: {
-      block: "00/12903389.blk",
+      block: "00/12321956.blk",
       kind: GameSourceKind.Shader,
       name: "Shader#90",
       role: "The bloom: the threshold prefilter, the downsamples and blurs, the four levels composed and the last pass mixing it in",
     },
     cloudLayerShader: {
-      block: "00/12903389.blk",
+      block: "00/12321956.blk",
       kind: GameSourceKind.Shader,
       name: "Shader#8",
       pathId: "5100823853164162496",
       role: "The cloud layer Enviro_Cloud_Layer_Mat draws over the sky on Cloud_LOD0, a dome 0.94 across and 1.35 high: a weather map, a scrolled Voronoi density bent by curl, a normal map lighting each cloud between its light and dark colours, and cirrus wisps, its coverage, opacity and colours set at run time",
     },
     cloudParticleShader: {
-      block: "00/12903389.blk",
+      block: "00/12321956.blk",
       kind: GameSourceKind.Shader,
-      name: "Shader#10",
+      name: "Shader#11",
       pathId: "7325196393018652092",
       role: "The three cloud emitters' particles: atlas, curl, age dissolve, light and dark colours, rim",
     },
@@ -158,14 +158,14 @@ export const reference: ComponentReference = {
       role: "The login's arrangement of towers, bridges, pillars and door at 0.4 scale",
     },
     stoneShader: {
-      block: "00/12903389.blk",
+      block: "00/12321956.blk",
       kind: GameSourceKind.Shader,
       name: "LoginScene_* materials' shader",
       pathId: "-8796901447730824398",
       role: "The stone, miHoYo/Scene/Login Base: AnimeStudio's parser refuses it, so its programs come from its unparsed raw export (Shader:Export); its material's properties are a physically based set, specular and rim-lit with no outline, fitted per family (fitLoginStone) into createStoneMaterial",
     },
     uberShader: {
-      block: "00/12903389.blk",
+      block: "00/12321956.blk",
       kind: GameSourceKind.Shader,
       name: "Shader#88",
       role: "The frame after the scene: the bloom added, the white balance, the bloom's tone curve and the sRGB encode, with the 3D table only on the wide-range path",

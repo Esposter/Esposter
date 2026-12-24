@@ -120,7 +120,7 @@ export const skyTopic: ReferenceTopic = {
     },
     {
       method:
-        "rank and sky on login-door-recording, then the extract's inventory and the decompiled programs of the shader Enviro_Cloud_Layer_Mat names (Shader#8 in 00/12903389.blk), and Cloud_LOD0's bounds",
+        "rank and sky on login-door-recording, then the extract's inventory and the decompiled programs of the shader Enviro_Cloud_Layer_Mat names (Shader#8 in 00/12321956.blk), and Cloud_LOD0's bounds",
       outcome: InvestigationOutcome.Found,
       result:
         "The dusk's clear sky is its largest term a light can reach (0.084 of its 0.52 over the top third, 0.052 over the middle), yet its mean stands on the recording's (#a96f7c against #a86d7b): what is off is the thin cloud, the wisps and the rays over it, which no shape of the sky draws. The login draws a cloud layer the scene lacks: Cloud_LOD0, a dome 0.94 across and 1.35 high, under Enviro_Cloud_Layer_Mat, whose pixel program reads a weather map over the dome's coordinates, a Voronoi density map scrolled at two scales and bent by a curl texture, a normal map lighting each cloud between its light and dark colours toward and away from the sun, and a wisps texture whose alpha over the wisps' coverage blends cirrus in. Its coverage, opacity, height, tiling, wisps' coverage and four colours are the environment system's _ES_ values, set at run time from no asset, so they are measured hour by hour as the sky's colours are",
