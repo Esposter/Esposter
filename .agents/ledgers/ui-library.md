@@ -4,19 +4,20 @@ Each unit read against the `ui-library` skill, its design pass walked, and its s
 
 | Unit | Notes |
 | --- | --- |
-| `apps/web/app/components/App`, `apps/web/app/components/Nuxt`, `apps/web/app/layouts`, `apps/web/app/App.vue` | the first page header: the breadcrumbs and the page overflow menu arrive here; `Dock/PageLink`, `ProductGroups` |
-| `apps/web/app/pages` | the gem and the globe are canvases and stay as they are; one neutral button per provider, told apart by its own mark; Home's resources gain a context menu |
-| `apps/web/app/components/Clicker`, `apps/web/app/pages/clicker.vue` | the game canvases are untouched |
-| `apps/web/app/components/User` | the post cards on it are the posts unit's |
-| `apps/web/app/pages/user` | `IntroductionCard`, `ProfileCard`, `LinkedAccountsCard`, `SessionsCard`, `Settings`; the post cards on it are the posts unit's |
-| `apps/web/app/components/Visual`, `apps/web/app/components/About` | the gem and the globe are canvases and stay as they are |
-| `apps/web/app/components/Login` | one neutral button per provider, told apart by its own mark |
-| `apps/web/app/components/Resource/Blade`, `apps/web/app/components/Resource/Explorer`, `apps/web/app/components/Resource/Overview.vue` | the first page header: the breadcrumbs and the page overflow menu arrive here; `Survey`, `TodoList`, `Note`, `Program`, `Webpage`, `Email`, `Blueprint`; `Create`, `VersionHistory` and the loose dialogs; `pages/view` |
-| `apps/web/app/components/Resource` | `Survey`, `TodoList`, `Note`, `Program`, `Webpage`, `Email`, `Blueprint`; `Create`, `VersionHistory` and the loose dialogs; `pages/view` |
-| `apps/web/app/components/Resource/Create`, `apps/web/app/components/Resource/Home`, `apps/web/app/components/Resource/RecycleBin`, `apps/web/app/components/Resource/VersionHistory` | Home's resources gain a context menu |
+| `apps/web/app/components/App`, `apps/web/app/components/Nuxt`, `apps/web/app/layouts`, `apps/web/app/App.vue` | `Dock/PageLink`, `ProductGroups` |
+| `apps/web/app/pages` — the rest | Include the resource viewers under `pages/view`. |
+| `apps/web/app/components/Clicker`, `apps/web/app/pages/clicker.vue` | The game canvases are untouched. |
+| `apps/web/app/pages/user` | `IntroductionCard`, `ProfileCard`, `LinkedAccountsCard`, `SessionsCard`, `Settings` |
+| `apps/web/app/components/Visual`, `apps/web/app/components/About` | The gem and the globe stay on their canvases. |
+| `apps/web/app/components/Login` | Each provider has a neutral button identified by its own mark. |
+| `apps/web/app/components/Resource/Blade`, `apps/web/app/components/Resource/Explorer`, `apps/web/app/components/Resource/Overview.vue` | Check the resource page header against the app shell. |
+| `apps/web/app/components/Resource` — the rest | `Survey`, `TodoList`, `Note`, `Program`, `Webpage`, `Email`, `Blueprint` and the loose dialogs |
+| `apps/web/app/components/Resource/Create`, `apps/web/app/components/Resource/Home`, `apps/web/app/components/Resource/RecycleBin`, `apps/web/app/components/Resource/VersionHistory` | Home's resources gain a context menu. |
 
-Notes on a tree several units share:
+### Shared notes
 
+- The posts unit owns the post cards in `components/User` and `pages/user`.
+- The app shell and resource pages share the first page header with its breadcrumbs and overflow menu.
 - `apps/web/app/pages/index.vue`, `pages/post`, `components/Post`, `components/RichTextEditor`: the landing page is the post feed; the editor is themed from outside
 - `apps/web/app/components/Resource/Sheet`, `components/Dataset`: a sheet column gains a context menu
 - `apps/web/app/components/Resource/Dashboard`, `components/Dashboard`: the chart engines are themed from outside

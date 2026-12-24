@@ -4,6 +4,7 @@ import type { UnitCoverage } from "#src/models/sweeps/ledgerCoverage/UnitCoverag
 
 import { LedgerEventType } from "#src/models/sweeps/ledgerCoverage/LedgerEventType";
 import { UnitState } from "#src/models/sweeps/ledgerCoverage/UnitState";
+import { checkIsUnitPathHeld } from "#src/services/sweeps/ledgerCoverage/checkIsUnitPathHeld";
 import { getLatestSample } from "#src/services/sweeps/ledgerCoverage/getLatestSample";
 import { getUnitPaths } from "#src/services/sweeps/ledgerCoverage/getUnitPaths";
 import { mergeSortedIndexes } from "#src/services/sweeps/ledgerCoverage/mergeSortedIndexes";
@@ -63,7 +64,7 @@ export const getLedgerCoverage = (
 
     changedPaths ??= readChangedPaths(sample.date);
     const touched = changedPaths;
-    const isChanged = getUnitPaths(unit).some((path) => touched.has(path));
+    const isChanged = getUnitPaths(unit).some((path) => checkIsUnitPathHeld(path, unit, units, touched));
     return { state: isChanged ? UnitState.Open : UnitState.Sampled, unit };
   });
 };

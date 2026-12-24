@@ -76,6 +76,8 @@ The test is whether a human would ever want to read it on GitHub. If the answer 
 
 ## Sweep coverage
 
+A table row marked **the rest** covers the files below its directory after excluding the files and subtrees named in other rows. A change confined to those exclusions leaves the sampled remainder alone. A note on the remainder becomes stale when no files remain. File-based questions still count each tracked file once, independently of the notes table.
+
 A folder sweep dates the files that existed in the sweep's Git tree and still belong to the question. An ordinary trailer identifies that tree by its recording commit. A carried trailer supplies the original author's day, so coverage uses the newest first-parent commit whose author date is on or before that day. An exact file trailer can carry a verdict to a renamed path. A folder reopen reaches the currently tracked files in scope.
 
 ```mermaid

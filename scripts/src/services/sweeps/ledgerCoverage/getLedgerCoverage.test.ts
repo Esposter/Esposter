@@ -171,6 +171,24 @@ describe(getLedgerCoverage, () => {
     ).toStrictEqual([{ state: UnitState.Open, unit }]);
   });
 
+  test.each([
+    [["c/x/a.ts", "c/f.ts"], UnitState.Sampled],
+    [["c/x/a.ts", "c/xy/a.ts"], UnitState.Open],
+  ] as const)("only changes outside named rows reopen the rest of a directory: %j", (paths, state) => {
+    expect.hasAssertions();
+
+    const rest = "`c` — the rest";
+    const named = "`c` — `x`, `f.ts`";
+    expect(
+      getLedgerCoverage(ledger, [rest, named], [getSample(earlier, 0)], {
+        readChangedPaths: () => getChangedPathSet(paths),
+      }),
+    ).toStrictEqual([
+      { state, unit: rest },
+      { state: UnitState.Open, unit: named },
+    ]);
+  });
+
   test("keeps a sampled unit sampled when a commit touches a path that only shares its prefix", () => {
     expect.hasAssertions();
 
