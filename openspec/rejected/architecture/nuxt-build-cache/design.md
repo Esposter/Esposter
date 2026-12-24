@@ -1,15 +1,13 @@
 # Nuxt build cache
 
-`experimental.buildCache` tars `.nuxt` under a hash of `srcDir/**` plus config and, on a hit, skips the Vue bundler outright.
+`experimental.buildCache` keeps the Vue and the server builds under `node_modules/.cache/nuxt/builds` and restores each one when nothing it read has changed.
 
 ## Why not
 
-**It would be the only cache in front of the app build, and keyed on less than the build reads.** The app build runs on every push, and Nuxt's hash covers `srcDir/**` and its config, not the server code, the public files or the packages' built output the build also reads. A commit confined to `server/**` or `public/**` falls outside that hash, where a hit would skip the Vue bundle and still run Nitro.
+**It saves time only where nobody waits.** An unchanged app builds in about half the time on a local machine, and a build after one changed page takes as long as a cold one. CI and the deploys start from an empty checkout, so a hit there needs the cache carried from run to run: tens of megabytes for each build and environment, restored and saved each time, against an app build that takes well under a minute on a runner. CI's app build is never the job a push waits for, and a deploy spends most of its time elsewhere.
 
-**That sliver is bought against correctness.** A marker key that is wrong costs a rebuild. A tar restored against Nuxt's own hash of config objects ships a bundle that does not match the source, and says nothing about having done so.
-
-**There is nothing underneath it.** `optimizeDeps` is the dev server's, and a production Rolldown build keeps no incremental state, so the bundler layer has no cache to enable at all.
+**Its correctness is not the reason.** A build with the cache on picked up a changed setting, a changed server file and a changed package's output, and left no old value behind. The same content with new file times, as a fresh checkout has, was still restored.
 
 ## The revisit trigger
 
-A commit shape confined to `server/**` becoming common enough to measure, **and** a key derived from tracked file content rather than from Nuxt's config hash.
+A changed page building faster than a cold build, or the app build becoming the longest step of a deploy.
