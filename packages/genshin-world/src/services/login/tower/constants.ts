@@ -22,12 +22,11 @@ export const LOGIN_FACADE_CUT_ATTRIBUTE = "facadeCut";
 // (openspec/changes/genshin-recreation-passes/design.md)
 export const LOGIN_TOWER_NORMAL_DETAIL_WAVELENGTH = 2.5648;
 export const LOGIN_TOWER_NORMAL_DETAIL_AMPLITUDE = 0.1619;
-// The towers' grain over the facade's shades: their exports' structure less the facade's own over their pixels (the
-// Surface pass's terms, variance then bands finest first), each divided by their mean lightness of 0.6187 squared, and
-// By the share of a target the first fit's reading realised (0.22, the bridges' 0.185 to 0.264). At a pixel's 0.0712
-// Metres at the towers' depth. The octave amplitudes that reproduce these are solved by `computeSurfaceOctaves`
+// The towers' grain over the facade's shades: the targets `genshin:parity grain login --family Towers` settles, as the
+// Door's are (`LOGIN_DOOR_SURFACE_DETAIL`). At a pixel's 0.0712 metres at the towers' depth. The octave amplitudes that
+// Reproduce these are solved by `computeSurfaceOctaves`
 export const LOGIN_TOWER_SURFACE_DETAIL: SurfaceDetail = {
-  bands: [0.00071959, 0.00028423, 0.00023539, 0.00009561],
+  bands: [0.00064628749, 0.00029761316, 0.00090289244, 0.000080300807],
   metresPerTexel: 0.0712,
-  variance: 0.00367214,
+  variance: 0.0034950324,
 };

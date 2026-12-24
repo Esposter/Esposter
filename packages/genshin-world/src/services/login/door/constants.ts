@@ -14,16 +14,16 @@ export const LOGIN_DOOR_PANEL_STRENGTH = 0.6;
 export const LOGIN_DOOR_PANEL_MATERIAL = "LoginScene_Door02";
 // The procedural normal detail the door's frame and panel lean their normals by: a cell as wide as the lobe its
 // Exported normal map holds across the most high-pass boxes (`readTextureWavelength`, 13 texels, 0.0354 metres), and
-// The amplitude that brings our mean lean to the exports' bend of 4.7203 degrees, solved at that wavelength
+// The amplitude that brings our mean lean to the exports' bend, solved at that wavelength
 // (openspec/changes/genshin-recreation-passes/design.md)
 export const LOGIN_DOOR_NORMAL_DETAIL_WAVELENGTH = 0.0354;
-export const LOGIN_DOOR_NORMAL_DETAIL_AMPLITUDE = 0.00321;
+export const LOGIN_DOOR_NORMAL_DETAIL_AMPLITUDE = 0.003245;
 // The door's grain over its relief: the targets `genshin:parity grain login --family Door` settles, a damped Newton
 // Over the structure terms the door's own render reads (`fitSurfaceGrain`, `solveResidualsByNewton`), from the first
 // Fit's targets. At a pixel's 0.0199 metres at the door's depth. The octave amplitudes that reproduce these are solved
 // By `computeSurfaceOctaves`
 export const LOGIN_DOOR_SURFACE_DETAIL: SurfaceDetail = {
-  bands: [0.0023766767, 0.00029254949, 0.0012959495, 0.000083161192],
+  bands: [0.0021783745, 0.00027716595, 0.00044371518, 0.000076084812],
   metresPerTexel: 0.0199,
-  variance: 0.0054557945,
+  variance: 0.0053543052,
 };

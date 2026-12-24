@@ -145,7 +145,7 @@ drawn away from the reference shows on its own row.
 | `login-dawn-title/Door`                |     3.1% |   4.72 |  7.62% | 0.5100 |
 | `login-dawn-title/Walkway`             |    12.7% |  10.53 | 10.38% | 0.5895 |
 | `login-dawn-title/Bridges`             |     2.3% |  11.11 |  8.93% | 0.5626 |
-| `login-dawn-title/Towers`              |    34.8% |  10.52 |  8.80% | 0.5083 |
+| `login-dawn-title/Towers`              |    34.8% |  10.52 |  8.80% | 0.5084 |
 | `login-dawn-title/sky`                 |    47.1% |   3.95 |  6.65% | 0.3617 |
 | `login-day-title/frame`                |   100.0% |   4.35 | 10.41% | 0.4839 |
 | `login-day-title/Door`                 |     3.5% |   4.96 |  5.95% | 0.4504 |
