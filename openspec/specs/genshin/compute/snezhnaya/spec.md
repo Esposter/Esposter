@@ -20,9 +20,9 @@ The Snezhnaya ground fit SHALL hold its features within the gate read from the g
 - **WHEN** the ground fit is considered
 - **THEN** the fit waits for the centre's place in the game's data
 
-### Requirement: The Everfrozen Earth location's seven landmarks
+### Requirement: The Everfrozen Earth location's nine landmarks
 
-The Everfrozen Earth location's seven landmarks SHALL each be tied to a named mesh of the extracted game before its camera is solved from them.
+The Everfrozen Earth location's nine landmarks SHALL each be tied to a named mesh of the extracted game before its camera is solved from them.
 
 #### Scenario: A landmark with no mesh blocks the camera
 
@@ -36,7 +36,7 @@ The Everfrozen Earth camera SHALL be written only when its landmarks reproject w
 
 #### Scenario: A pose whose landmarks reproject beyond 2 pixels is not written
 
-- **GIVEN** a camera pose is solved on the seven landmarks
+- **GIVEN** a camera pose is solved on the nine landmarks
 - **WHEN** the landmarks reproject more than 2 pixels root mean square off the reference
 - **THEN** the pose is not written
 
