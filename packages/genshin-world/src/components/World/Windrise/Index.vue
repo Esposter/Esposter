@@ -458,6 +458,8 @@ const characterPackReader = computed(() =>
 );
 // The tiles the terrain draws, which it writes each frame and what reads the ground compares against what it last read
 const terrainDraws = createTerrainSelection(TILE_SELECTION_CAPACITY);
+// How many tiles a ground arriving under them has built again in place, which the grass redraws its capture by
+const terrainRebuildCount = ref(0);
 // The ground under the camera from above, which the grass redraws as the camera moves and grows on, and the rain's
 // Splashes stand on
 const groundCapture = createGroundCapture(GRASS_CAPTURE_SIZE, GRASS_CAPTURE_RESOLUTION);
@@ -545,6 +547,7 @@ defineExpose({
           :water-uniforms
           :wind-uniforms
           @ready="settleTerrain()"
+          @rebuild="terrainRebuildCount++"
         />
       </SceneGroup>
       <WorldGrass
@@ -559,6 +562,7 @@ defineExpose({
         :rings="grassRings"
         :terrain-draws
         :terrain-options
+        :terrain-rebuild-count
         :water-uniforms
         :wind-uniforms
       />

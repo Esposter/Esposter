@@ -1,3 +1,6 @@
+// The height the ground capture reads where no ground is drawn, in metres: far under any region's sea, so a point next
+// To it is under the water however little of it is blended in
+export const EMPTY_GROUND_HEIGHT = -10_000;
 // An impostor's textures are this many texels along their longer side
 export const IMPOSTOR_RESOLUTION = 256;
 // A tree hands its mesh to its impostor this many of its heights from the eye, crossing over a band this share of that

@@ -24,6 +24,7 @@ export const useTerrainReceive = ({
   getRing,
   getScene,
   index,
+  onTileRebuilt,
   renderer,
   terrainMaterial,
   terrainOptions,
@@ -40,6 +41,8 @@ export const useTerrainReceive = ({
   getRing: (level: number) => TerrainRing;
   getScene: () => Scene | undefined;
   index: BufferAttribute;
+  // A tile has taken the place of the one held under its key, as a ground arriving under it builds it again
+  onTileRebuilt: () => void;
   renderer: Pick<WebGPURenderer, "compileAsync">;
   terrainMaterial: Material;
   terrainOptions: TerrainOptions;
@@ -47,11 +50,17 @@ export const useTerrainReceive = ({
   tileStreamer: TileStreamer<Mesh | number>;
 }) => {
   const { finestTileSize } = terrainOptions;
+  // Hands a tile to the streamer, which holds it from now on, telling of one that takes another's place
+  const receiveTile = (key: number, tile: Mesh | number) => {
+    const isRebuilt = tileStreamer.has(key);
+    tileStreamer.receive(key, tile);
+    if (isRebuilt) onTileRebuilt();
+  };
   return async (terrainTile: PlantedTerrainTile) => {
     const { key, plantColors, plantMatrices } = terrainTile;
     if (!checkIsNear(key)) {
       getRing(getTerrainTileLevel(key)).add(terrainTile);
-      tileStreamer.receive(key, key);
+      receiveTile(key, key);
       return;
     }
     const size = finestTileSize * 2 ** getTerrainTileLevel(key);
@@ -91,6 +100,6 @@ export const useTerrainReceive = ({
     }
     mesh.visible = false;
     tileGroup.add(mesh);
-    tileStreamer.receive(key, mesh);
+    receiveTile(key, mesh);
   };
 };

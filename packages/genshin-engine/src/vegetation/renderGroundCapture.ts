@@ -3,13 +3,15 @@ import type { GroundCapture } from "#src/models/vegetation/GroundCapture";
 import type { Scene, Vector3Like } from "three";
 import type { Renderer } from "three/webgpu";
 
+import { EMPTY_GROUND_HEIGHT } from "#src/vegetation/constants";
 import { Color } from "three";
 
-const CLEAR_COLOR = new Color();
+const CLEAR_COLOR = new Color(0, 0, 0);
 const previousClearColor = new Color();
 // Redraws the capture centred on a world position: the camera stands above the highest ground at the scene's
 // Coordinates, which are the world's less the floating origin, and the scene is drawn through the capture's material
-// With no background. An empty texel is black, which the grass reads as no ground to grow on
+// With no background. An empty texel, whose tile has not arrived, is black and far below any ground, so a point blended
+// Between it and drawn ground reads as under the water, where no grass grows, rather than up in the air
 export const renderGroundCapture = (
   renderer: Renderer,
   scene: Scene,
@@ -30,7 +32,7 @@ export const renderGroundCapture = (
   const previousBackgroundNode = scene.backgroundNode;
   scene.overrideMaterial = material;
   scene.backgroundNode = null;
-  renderer.setClearColor(CLEAR_COLOR, 0);
+  renderer.setClearColor(CLEAR_COLOR, EMPTY_GROUND_HEIGHT);
   renderer.setRenderTarget(renderTarget);
   renderer.clear();
   renderer.render(scene, camera);

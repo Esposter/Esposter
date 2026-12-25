@@ -49,6 +49,8 @@ interface Props {
   // The tiles the terrain draws, so the capture is redrawn when the ground under it changes
   terrainDraws: TerrainSelection;
   terrainOptions: TerrainOptions;
+  // How many tiles have been built again in place, each a change under the capture that the drawn tiles do not tell
+  terrainRebuildCount: number;
   waterUniforms: WaterUniforms;
   windUniforms: WindUniforms;
 }
@@ -65,6 +67,7 @@ const {
   rings,
   terrainDraws,
   terrainOptions,
+  terrainRebuildCount,
   waterUniforms,
   windUniforms,
 } = defineProps<Props>();
@@ -118,15 +121,18 @@ const eye = new Vector3();
 const captureCenter = new Vector3();
 const clipFromWorld = new Matrix4();
 let hasCapture = false;
+let capturedRebuildCount = 0;
 const capturedDraws = createTerrainSelection(TILE_SELECTION_CAPACITY);
-// The capture is redrawn only when the camera has crossed part of it or a tile drawn under it has come or gone. The
-// Terrain draws its tiles all round the eye, so turning the camera never changes them and never redraws the capture
+// The capture is redrawn only when the camera has crossed part of it, or a tile drawn under it has come, gone or been
+// Built again. The terrain draws its tiles all round the eye, so turning the camera never changes them and never
+// Redraws the capture
 useSceneFrame(({ camera }) => {
   if (!camera) return;
   eye.copy(camera.position).add(origin);
   cameraGround.value.set(eye.x, eye.z);
   if (
     !hasCapture ||
+    capturedRebuildCount !== terrainRebuildCount ||
     computeGroundDistance(eye, captureCenter) > GRASS_RECAPTURE_DISTANCE ||
     checkTerrainDrawsChanged(terrainOptions, capturedDraws, terrainDraws, captureCenter, GRASS_CAPTURE_SIZE / 2)
   ) {
@@ -139,6 +145,7 @@ useSceneFrame(({ camera }) => {
     );
     capturedDraws.keys.set(terrainDraws.keys.subarray(0, terrainDraws.count));
     capturedDraws.count = terrainDraws.count;
+    capturedRebuildCount = terrainRebuildCount;
     hasCapture = true;
   }
   // Visibility and shading must sample the same ground, including on the first frame after a jump.

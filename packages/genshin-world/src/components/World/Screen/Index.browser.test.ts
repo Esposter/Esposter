@@ -13,19 +13,35 @@ import { beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
 
-// Each pixel's luminance in the screenshot, from nought to one
-const readLuminances = async (): Promise<number[]> => {
+// The screenshot's pixels, and none where the browser gives no context to read them by
+const readPixels = async (): Promise<ImageData | undefined> => {
   const screenshot = await page.screenshot({ save: false });
   const response = await fetch(`data:image/png;base64,${screenshot}`);
   const bitmap = await createImageBitmap(await response.blob());
   const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
   const context = canvas.getContext("2d");
-  if (!context) return [];
+  if (!context) return undefined;
   context.drawImage(bitmap, 0, 0);
-  const { data } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+  return context.getImageData(0, 0, bitmap.width, bitmap.height);
+};
+// The mean luminance of each block of the screenshot, from nought to one. A block is wider than a blade of grass sways,
+// So the wind moves no block's mean far, while ground that has not arrived moves every block it is missing from
+const readBlockLuminances = async (): Promise<number[]> => {
+  const pixels = await readPixels();
+  if (!pixels) return [];
+  const { data, height, width } = pixels;
+  const blockSize = 40;
   const luminances: number[] = [];
-  for (let index = 0; index < data.length; index += 4)
-    luminances.push(((data[index] ?? 0) + (data[index + 1] ?? 0) + (data[index + 2] ?? 0)) / 3 / 255);
+  for (let blockRow = 0; blockRow + blockSize <= height; blockRow += blockSize)
+    for (let blockColumn = 0; blockColumn + blockSize <= width; blockColumn += blockSize) {
+      let sum = 0;
+      for (let row = blockRow; row < blockRow + blockSize; row++)
+        for (let column = blockColumn; column < blockColumn + blockSize; column++) {
+          const offset = (row * width + column) * 4;
+          sum += takeOne(data, offset) + takeOne(data, offset + 1) + takeOne(data, offset + 2);
+        }
+      luminances.push(sum / (blockSize ** 2 * 3 * 255));
+    }
   return luminances;
 };
 
@@ -124,9 +140,9 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
         props: { ...props, heldMinutes: WINDRISE_START_MINUTES },
       });
       await readiness.promise;
-      const readyLuminances = await readLuminances();
+      const readyLuminances = await readBlockLuminances();
       await waitForFrames(settleFrameCount);
-      const settledLuminances = await readLuminances();
+      const settledLuminances = await readBlockLuminances();
       // The water under a ground still streaming in differs from the ground by far more than the clouds, the
       // Ripples and the grass move in a second
       const meanDifference =

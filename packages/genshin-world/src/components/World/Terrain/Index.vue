@@ -65,7 +65,7 @@ const {
   waterUniforms,
   windUniforms,
 } = defineProps<Props>();
-const emit = defineEmits<{ ready: [] }>();
+const emit = defineEmits<{ ready: []; rebuild: [] }>();
 const { camera, renderer, scene } = useSceneContext();
 const { cellsPerSide } = terrainOptions;
 const morphEye = uniform(new Vector3());
@@ -125,6 +125,7 @@ const receiveTile = useTerrainReceive({
   getRing,
   getScene: () => scene,
   index,
+  onTileRebuilt: () => emit("rebuild"),
   renderer,
   terrainMaterial,
   terrainOptions,
