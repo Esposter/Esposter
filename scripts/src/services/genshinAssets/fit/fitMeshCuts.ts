@@ -3,6 +3,7 @@ import type { StatueSection, StatueStack } from "genshin-engine";
 
 import { castContourRay } from "#src/services/genshinAssets/fit/castContourRay";
 import { computeContourSpread } from "#src/services/genshinAssets/fit/computeContourSpread";
+import { FULL_TURN } from "#src/services/genshinAssets/fit/constants";
 import { numberMeshEdges } from "#src/services/genshinAssets/fit/numberMeshEdges";
 import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 import { traceContourRuns } from "#src/services/genshinAssets/fit/traceContourRuns";
@@ -16,7 +17,6 @@ import {
 } from "#src/services/genshinAssets/shared/constants";
 import { Color, Matrix4, Quaternion, Triangle, Vector3 } from "three";
 
-const FULL_TURN = Math.PI * 2;
 // A mesh as the statue kit's stacks along one axis, read off the mesh itself and not off points spread over it: it is
 // Cut level at each section's middle, where the kit stands the section's ring, and each run of its contours
 // (`traceContourRuns`) is a stack, turned so its first angle faces the way it spreads widest. A ring's radius at an

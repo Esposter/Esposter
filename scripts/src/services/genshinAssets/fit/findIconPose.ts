@@ -2,6 +2,7 @@ import type { IconGrid } from "#src/models/genshinAssets/fit/IconGrid";
 import type { MeshPose } from "#src/models/genshinAssets/fit/MeshPose";
 import type { PaintedMesh } from "#src/models/genshinAssets/fit/PaintedMesh";
 
+import { FULL_TURN } from "#src/services/genshinAssets/fit/constants";
 import { findBestShift } from "#src/services/genshinAssets/fit/findBestShift";
 import { projectMesh } from "#src/services/genshinAssets/fit/projectMesh";
 import { scoreIconPose } from "#src/services/genshinAssets/fit/scoreIconPose";
@@ -12,7 +13,6 @@ import {
 } from "#src/services/genshinAssets/weapons/constants";
 import { Quaternion, Vector3 } from "three";
 
-const FULL_TURN = Math.PI * 2;
 const TOWARD_VIEWER = new Vector3(0, 0, 1);
 // What each round of the refining shrinks its steps by
 const STEP_SHRINK = 0.65;
