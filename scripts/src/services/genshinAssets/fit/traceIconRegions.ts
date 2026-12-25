@@ -15,12 +15,18 @@ import {
 import { createSeededRandom } from "genshin-engine";
 import { Color, SRGBColorSpace } from "three";
 
-// The cells of a map within reach of a cell on a grid `cells` wide, itself among them
+// The cells of a map within reach of a cell on a grid `cells` wide, itself among them. A reach past either edge of the
+// Grid is no cell, not the next row's cell at the other edge
 const getNear = <T>(cellMap: ReadonlyMap<number, T>, cell: number, cells: number): T[] => {
   const near: T[] = [];
+  const cellRow = Math.floor(cell / cells);
+  const cellColumn = cell % cells;
   for (let row = -WEAPON_ICON_COLOUR_REACH; row <= WEAPON_ICON_COLOUR_REACH; row++)
     for (let column = -WEAPON_ICON_COLOUR_REACH; column <= WEAPON_ICON_COLOUR_REACH; column++) {
-      const value = cellMap.get(cell + row * cells + column);
+      const nearRow = cellRow + row;
+      const nearColumn = cellColumn + column;
+      if (nearRow < 0 || nearRow >= cells || nearColumn < 0 || nearColumn >= cells) continue;
+      const value = cellMap.get(nearRow * cells + nearColumn);
       if (value !== undefined) near.push(value);
     }
   return near;
