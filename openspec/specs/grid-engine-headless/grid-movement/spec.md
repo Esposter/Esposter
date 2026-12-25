@@ -34,6 +34,28 @@ The engine SHALL report a position blocked when its tile is blocking, when no ti
 - **WHEN** the tile is checked
 - **THEN** the tile is blocked
 
+### Requirement: Pressure gates control entry
+
+The engine SHALL allow entry through an otherwise open gate only while every linked plate holds a character at its committed position. A change to a plate SHALL leave accepted steps intact. The engine SHALL reject a link unless its two endpoints are distinct open tiles.
+
+#### Scenario: One character holds the gate for another
+
+- **GIVEN** a character approaching a plate and another waiting at its gate
+- **WHEN** the first character finishes stepping onto the plate
+- **THEN** the second may begin crossing
+- **AND** teleporting the first away during the crossing lets the second finish and leave
+
+#### Scenario: Two plates hold one gate
+
+- **GIVEN** both plates are occupied
+- **WHEN** one holder steps away
+- **THEN** the gate closes to new arrivals when that step finishes
+
+#### Scenario: Invalid links
+
+- **WHEN** a link uses the same tile twice or either endpoint is blocked, missing or outside the grid
+- **THEN** creation reports an invalid grid and identifies the offending position
+
 ### Requirement: A moving character blocks the tile it has left
 
 The engine SHALL keep a moving character blocking the tile it has left until its step is committed, and SHALL make characters block each other.

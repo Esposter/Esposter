@@ -53,6 +53,8 @@ engine.move("player", Direction.Right).match(
 
 Time is passed by `update`, in milliseconds, and the default speed is four tiles a second.
 
+To make a cooperative gate, pass `pressureGates: [{ gate: { x: 3, y: 0 }, plate: { x: 1, y: 0 } }]` on a grid with both tiles open. Have one character stand on the plate while another enters the gate. Link several plates to the same gate to require all of them. A character already crossing can finish if a holder steps away.
+
 ## <a name="key-exports">🧩 Key Exports</a>
 
 | Export                | Kind      | Purpose                                                                                                                                 |

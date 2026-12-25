@@ -9,8 +9,12 @@ import { checkIsGridValid } from "#src/internal/services/checkIsGridValid";
 import { createEngine } from "#src/internal/services/createEngine";
 import { Result as ResultFactory } from "neverthrow";
 
-export const createGridEngine = ({ characters = [], tiles }: GridEngineConfig): Result<GridEngine, GridEngineError> =>
-  checkIsGridValid(tiles).andThen(() => {
+export const createGridEngine = ({
+  characters = [],
+  pressureGates = [],
+  tiles,
+}: GridEngineConfig): Result<GridEngine, GridEngineError> =>
+  checkIsGridValid(tiles, pressureGates).andThen(() => {
     const state: GridEngineState = {
       characters: new Map(),
       listeners: {
@@ -20,6 +24,7 @@ export const createGridEngine = ({ characters = [], tiles }: GridEngineConfig): 
         positionChangeFinished: new Set(),
         positionChangeStarted: new Set(),
       },
+      pressureGates,
       tiles,
     };
     return ResultFactory.combine(characters.map((character) => addCharacter(state, character))).map(() =>

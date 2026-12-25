@@ -20,7 +20,11 @@ flowchart TD
   listeners["Listeners run<br/>a move in the same direction takes the rest of the update"]
   sprite["Binding writes the sprite<br/>pixel, depth and frame"]
   frame -->|"update with delta"| advance
-  advance --> reached
+  advance --> entry{"New step?"}
+  entry -->|no| reached
+  entry -->|yes| allowed{"Tile open, unoccupied and all linked plates held?"}
+  allowed -->|yes| reached
+  allowed -->|no| sprite
   reached -->|no| sprite
   reached -->|yes| commit
   commit -->|"same update"| finished
@@ -44,7 +48,7 @@ Paths relative to the repository root.
 | `packages/grid-engine-headless/src/internal/services/spendDistance.ts`     | Grows a step and commits it when full, carrying the distance past its end        |
 | `packages/grid-engine-headless/src/internal/services/commitStep.ts`        | Commits a step and emits its finish, ending the run when no move waits           |
 | `packages/grid-engine-headless/src/internal/services/teleportCharacter.ts` | Places a character at once, stopping its step and its run                        |
-| `packages/grid-engine-headless/src/internal/services/checkIsBlocked.ts`    | The collision rule: blocking, absent and outside tiles, and other characters     |
+| `packages/grid-engine-headless/src/internal/services/checkIsBlocked.ts`    | Checks terrain, occupied tiles and pressure gates                                |
 
 ## Behaviour kept from grid-engine
 
@@ -52,6 +56,7 @@ grid-engine's source is not in the installed package, which ships minified bundl
 
 - **Movement.** A character advances by its speed in tiles per second against the scene's update delta, and its default speed is four tiles per second. A step's progress is a value from zero to a thousand on the way to the next tile. An update that carries a step past that value drops the excess, and the next step starts from zero on the following update, so the time a run takes depends on the update's delta: one update of a second commits one tile where four updates of a quarter second commit four. The core carries the excess into the next step, as the Decisions record.
 - **Collision.** A tile blocks when the collision property the config names is set on a tile of any layer at that position. A position with no tile on any layer blocks too, which is the documented default. Characters block each other by default, and a moving character also blocks the tile it has left until it has left it.
+- **Pressure gates.** Each link pairs a gate and a plate on distinct open tiles. A gate admits a new step while every linked plate has a character standing on it. Collision reads committed positions directly, so walking on or off changes the gate at step completion and teleporting changes it immediately. A reserved destination cannot press a plate. A gate closing during a crossing leaves the accepted step intact and allows the character to leave. The engine has no gate timer or separate switch state.
 - **Facing.** A character faces the direction of its last step or turn. A move into a blocked tile turns the character without moving it. A move while the character is already moving is ignored.
 - **Events.** `positionChangeStarted` fires when a step starts and `positionChangeFinished` when it is committed. `movementStarted` and `movementStopped` bracket a run of steps. `directionChanged` fires on a facing change that is not part of a step, once per change.
 - **Teleport.** `setPosition` places the character at once, stops any movement, and emits the position events, as documented.
@@ -98,6 +103,7 @@ export interface CharacterConfig {
 // A tile is blocking (true), open (false), or absent on every layer (undefined), and an absent tile blocks
 export interface GridEngineConfig {
   characters?: CharacterConfig[];
+  pressureGates?: readonly { gate: Position; plate: Position }[];
   tiles: readonly (readonly (boolean | undefined)[])[];
 }
 

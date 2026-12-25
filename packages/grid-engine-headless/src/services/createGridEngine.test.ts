@@ -64,6 +64,81 @@ describe(createGridEngine, () => {
     for (let index = 0; index < updateCount; index += 1) engine.update(splitMs);
   };
 
+  test("a plate opens its gate on arrival and releasing it lets an accepted crossing finish", () => {
+    expect.hasAssertions();
+
+    const plate = { x: 1, y: 0 };
+    const gate = { x: 3, y: 0 };
+    const startPosition = { x: 2, y: 0 };
+    const engine = readEngine({
+      characters: [{ id: FIRST_ID }, { id: SECOND_ID, startPosition }],
+      pressureGates: [{ gate, plate }],
+      tiles: CORRIDOR_TILES,
+    });
+    unwrap(engine.move(FIRST_ID, Direction.Right));
+    unwrap(engine.move(SECOND_ID, Direction.Right));
+    engine.update(STEP_DURATION_MS / 2);
+
+    expect(engine.checkIsBlocked(gate)).toBe(true);
+
+    engine.update(STEP_DURATION_MS / 2);
+
+    expect(unwrap(engine.readCharacter(SECOND_ID)).position).toStrictEqual(startPosition);
+    expect(engine.checkIsBlocked(gate)).toBe(false);
+
+    unwrap(engine.move(SECOND_ID, Direction.Right));
+    engine.update(STEP_DURATION_MS / 2);
+    unwrap(engine.setPosition(FIRST_ID, { x: 0, y: 0 }));
+    engine.update(STEP_DURATION_MS / 2);
+
+    expect(unwrap(engine.readCharacter(SECOND_ID)).position).toStrictEqual(gate);
+
+    unwrap(engine.move(SECOND_ID, Direction.Right));
+    engine.update(STEP_DURATION_MS);
+
+    expect(engine.checkIsBlocked(gate)).toBe(true);
+  });
+
+  test("a gate with two plates closes when either holder finishes stepping off", () => {
+    expect.hasAssertions();
+
+    const gate = { x: 2, y: 0 };
+    const firstPlate = { x: 0, y: 0 };
+    const secondPlate = { x: 4, y: 0 };
+    const engine = readEngine({
+      characters: [{ id: FIRST_ID }, { id: SECOND_ID, startPosition: secondPlate }],
+      pressureGates: [
+        { gate, plate: firstPlate },
+        { gate, plate: secondPlate },
+      ],
+      tiles: CORRIDOR_TILES,
+    });
+    unwrap(engine.move(SECOND_ID, Direction.Right));
+    engine.update(STEP_DURATION_MS / 2);
+
+    expect(engine.checkIsBlocked(gate)).toBe(false);
+
+    engine.update(STEP_DURATION_MS / 2);
+
+    expect(engine.checkIsBlocked(gate)).toBe(true);
+  });
+
+  test.each([
+    { x: 0, y: 0 },
+    { x: 1, y: 0 },
+    { x: 2, y: 0 },
+    { x: 3, y: 0 },
+  ])("rejects a plate on its own gate, a wall, a missing tile or outside the grid: %j", (plate) => {
+    expect.hasAssertions();
+
+    const result = createGridEngine({
+      pressureGates: [{ gate: { x: 0, y: 0 }, plate }],
+      tiles: [[false, true, undefined]],
+    });
+
+    expect(readError(result)).toStrictEqual({ kind: GridEngineErrorKind.InvalidGrid, position: plate });
+  });
+
   test("a blocking tile blocks", () => {
     expect.hasAssertions();
 
