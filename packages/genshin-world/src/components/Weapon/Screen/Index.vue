@@ -6,8 +6,10 @@ import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { RarityRequiredExpsMap } from "#src/models/weapon/RarityRequiredExpsMap";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
+import type { WeaponModel } from "#src/models/weapon/WeaponModel";
 import type { GameText } from "genshin-text";
 
+import WeaponScene from "#src/components/Weapon/Scene/Index.vue";
 import WeaponScreenAscend from "#src/components/Weapon/Screen/Ascend/Index.vue";
 import WeaponScreenCells from "#src/components/Weapon/Screen/Cells/Index.vue";
 import WeaponScreenEnhance from "#src/components/Weapon/Screen/Enhance/Index.vue";
@@ -28,7 +30,7 @@ import { getWeaponMaxLevel } from "#src/services/weapon/getWeaponMaxLevel";
 import { WeaponTypeNameGameTextKeyMap } from "#src/services/weapon/WeaponTypeNameGameTextKeyMap";
 import { GameScreen, WeaponMenu, WeaponMenuTab } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
-import { computed } from "vue";
+import { computed, onMounted } from "vue";
 
 interface Props {
   // The adventure rank the player holds, which an Ascend's next phase requires
@@ -49,6 +51,8 @@ interface Props {
   weaponDataMap: ReadonlyMap<number, WeaponData>;
   // The growth curves a weapon's base ATK and secondary attribute are read along, by each curve's name
   weaponGrowCurveMap: ReadonlyMap<string, readonly number[]>;
+  // The open weapon's fitted shape, hung behind the menu, or none for a weapon the game's files pair with no mesh
+  weaponModel?: undefined | WeaponModel;
 }
 
 const inventory = defineModel<Inventory>("inventory", { required: true });
@@ -65,8 +69,9 @@ const {
   rarityRequiredExpsMap,
   weaponDataMap,
   weaponGrowCurveMap,
+  weaponModel,
 } = defineProps<Props>();
-const emit = defineEmits<{ close: [] }>();
+const emit = defineEmits<{ close: []; ready: [] }>();
 // The weapon the screen opens on, read from its bag entry, where its state is kept
 const weapon = computed(() => getBagWeapon(inventory.value.items, entryId));
 const weaponData = computed(() => getWeaponData(weaponDataMap, weapon.value.id));
@@ -154,6 +159,10 @@ const { act, isActionDisabled, pendingMora } = useWeaponActions({
   weaponData,
   weaponDataMap: () => weaponDataMap,
 });
+// A screen with no weapon to draw is ready as it stands
+onMounted(() => {
+  if (!weaponModel) emit("ready");
+});
 </script>
 
 <template>
@@ -162,6 +171,7 @@ const { act, isActionDisabled, pendingMora } = useWeaponActions({
     ascension materials or the refinement slots), the Required line's Mora and the tab's action beneath. The
     weapon's rarity and refinement rank are read aloud beside the picture -->
   <GameScreen class="weapon-screen" role="dialog" aria-modal="true" :aria-label="name">
+    <WeaponScene v-if="weaponModel" :key="weapon.id" :weapon-model @ready="emit('ready')" />
     <!-- The weapon's kind in the reader's language, the word its header puts before the slash -->
     <WeaponMenu
       v-model:tab="openTab"

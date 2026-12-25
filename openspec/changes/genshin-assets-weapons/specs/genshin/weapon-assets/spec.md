@@ -121,6 +121,12 @@ The weapon screen SHALL draw the picked weapon's fitted blade behind its grid, o
 - **WHEN** the screen is drawn
 - **THEN** the backdrop shows no blade
 
+#### Scenario: The weapon turns at the game's measured speed
+
+- **GIVEN** a picked weapon's blade stands behind the grid
+- **WHEN** the screen stays open
+- **THEN** the blade turns about the vertical at the speed the game turns it
+
 ### Requirement: The weapon fits take each held weapon from the game's exports
 
 The weapon fits SHALL take each held weapon's mesh, its row and its standby clip from the game's own exports, so that no mesh or grip is guessed from a weapon's name.
@@ -143,6 +149,12 @@ The weapon fits SHALL take each held weapon's mesh, its row and its standby clip
 - **GIVEN** a held weapon's mesh is a thin blade
 - **WHEN** its shape is fitted
 - **THEN** it is fitted as blades, not as one stack
+
+#### Scenario: A guard's wings stand apart from its middle
+
+- **GIVEN** a held weapon's guard has gaps between its wings and its middle
+- **WHEN** its shape is fitted
+- **THEN** the gaps stay open in the fitted shape
 
 #### Scenario: A kind's grip is read from its standby clip's hand curves
 

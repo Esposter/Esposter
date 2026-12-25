@@ -18,3 +18,16 @@ export const ENHANCE_MATERIAL_LIMIT = 40;
 export const DIVIDER_OPACITY = 0.16;
 // The dot the game's Current line opens on, which each passive row draws as its bullet instead
 export const CURRENT_DOT_REGEX = /^·/u;
+// How the game hangs a weapon behind its screen, matched to the 1920 by 864 still of Silver Light. Its longest side,
+// The tassel past the pommel laid out, spans 806 of the still's 864 pixels. The point the weapon hangs about stands
+// 0.445 of that side from the tip and 44 pixels under the still's middle, and the tip is swung 35 degrees to the left
+// Of straight down. Every weapon takes the sword's measures, provisional for a kind no still shows
+export const WEAPON_MODEL_LENGTH_SHARE: number = 806 / 864;
+export const WEAPON_MODEL_MIDDLE_SHARE = 0.445;
+export const WEAPON_MODEL_DROP_SHARE: number = 44 / 864;
+export const WEAPON_MODEL_TILT_DEGREES = 35;
+// The lens the weapon is drawn through, long enough that a blade held flat to it reads as flat
+export const WEAPON_MODEL_CAMERA_DISTANCE = 4;
+export const WEAPON_MODEL_CAMERA_FOV = 25;
+// The frames a weapon's canvas draws before it is still: the first compiles its material's pipeline
+export const WEAPON_MODEL_READY_FRAME_COUNT = 10;

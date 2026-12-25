@@ -110,12 +110,12 @@ committed.
 | `sumeru-city-location`                 | `WorldScreen`               |                                                                          23.87% | 0.271 | 21.33% | 0.6945 |
 | `title-splash`                         | `SplashTitle`               |                                                                           0.20% | 1.000 |  0.01% | 0.0089 |
 | `title-splash-mainland`                | `SplashTitle`               |                                                                           1.89% | 0.991 |  0.89% | 0.0807 |
-| `weapon-screen`                        | `WeaponScreen`              |                                                                           2.00% | 0.897 |  0.94% | 0.0832 |
-| `weapon-screen-ascend`                 | `WeaponScreen`              |                                                                           1.86% | 0.827 |  0.85% | 0.0741 |
+| `weapon-screen`                        | `WeaponScreen`              |                                                                           1.91% | 0.962 |  0.63% | 0.0825 |
+| `weapon-screen-ascend`                 | `WeaponScreen`              |                                                                           2.46% | 0.778 |  1.25% | 0.0895 |
 | `weapon-screen-at-cap`                 | `WeaponScreen`              |  pending: the recording zooms over the state, so no whole-screen frame shows it |       |        |        |
 | `weapon-screen-many-fodder`            | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
 | `weapon-screen-rank-five`              | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
-| `weapon-screen-refine`                 | `WeaponScreen`              |                                                                           2.40% | 0.941 |  0.59% | 0.0875 |
+| `weapon-screen-refine`                 | `WeaponScreen`              |                                                                           2.98% | 0.888 |  1.04% | 0.1025 |
 | `weapon-screen-two-star`               | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
 | `windrise-statue-day`                  | `WorldScreen`               |                                                                          26.00% | 0.318 | 26.37% | 0.7571 |
 | `wish-screen`                          | `WishScreen`                |                                                                           9.02% | 0.627 |  6.18% | 0.2759 |

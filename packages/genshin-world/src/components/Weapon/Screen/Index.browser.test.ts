@@ -85,6 +85,26 @@ describe("weaponScreen", () => {
     );
   });
 
+  test("the picked weapon's blade stands behind the grid", async () => {
+    expect.hasAssertions();
+
+    const { container } = await render(WeaponScreenContainer, { props });
+    const scene = container.querySelector(".weapon-scene");
+    const menu = container.querySelector(".weapon-menu");
+
+    expect(scene?.querySelector("canvas")).not.toBeNull();
+    // A later sibling at the same level is painted over an earlier one
+    expect(scene?.nextElementSibling).toBe(menu);
+  });
+
+  test("a picked weapon with no fitted blade shows the plain backdrop", async () => {
+    expect.hasAssertions();
+
+    const { container } = await render(WeaponScreenContainer, { props: { ...props, ...variants.twoStar } });
+
+    expect(container.querySelector(".weapon-scene")).toBeNull();
+  });
+
   // Its frame is wider than 16:9, so the window it is drawn in must hold the rightmost of its pieces
   test("the weapon screen's pieces stay inside the window's width", async () => {
     expect.hasAssertions();
