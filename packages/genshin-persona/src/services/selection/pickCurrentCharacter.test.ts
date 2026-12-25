@@ -3,8 +3,8 @@ import type { pickCharacterByLore as basePickCharacterByLore } from "#src/servic
 import type { readTypeSafeKey as baseReadTypeSafeKey } from "#src/services/selection/readTypeSafeKey";
 import type { ChoiceResponse } from "@typesafe-ai/sdk";
 
+import { createCharacter } from "#src/services/cards/createCharacter.test";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { createCharacter } from "#src/services/createCharacter.test";
 import { pickCurrentCharacter } from "#src/services/selection/pickCurrentCharacter";
 import { describe, expect, test, vi } from "vitest";
 

@@ -1,7 +1,7 @@
 import type { Card } from "#src/models/Card";
 
+import { formatCard } from "#src/services/cards/formatCard";
 import { CONTEXT_HEADLINE_PREFIX } from "#src/services/constants";
-import { formatCard } from "#src/services/formatCard";
 import { describe, expect, test } from "vitest";
 
 describe(formatCard, () => {

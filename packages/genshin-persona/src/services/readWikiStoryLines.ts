@@ -1,6 +1,6 @@
 import type { WikiStoryLine } from "#src/models/WikiStoryLine";
 
-import { CharacterNameTravelerTwinMap } from "#src/services/CharacterNameTravelerTwinMap";
+import { CharacterNameTravelerTwinMap } from "#src/services/cards/CharacterNameTravelerTwinMap";
 import { parseWikiStoryLines } from "#src/services/parseWikiStoryLines";
 import { parseWikiTravelerLines } from "#src/services/parseWikiTravelerLines";
 import { readWikiPageText } from "#src/services/readWikiPageText";

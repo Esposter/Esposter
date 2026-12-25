@@ -1,6 +1,6 @@
 import type { PcmClip } from "#src/models/PcmClip";
 
-import { CharacterNameTravelerTwinMap } from "#src/services/CharacterNameTravelerTwinMap";
+import { CharacterNameTravelerTwinMap } from "#src/services/cards/CharacterNameTravelerTwinMap";
 import { cutOpeningTurn } from "#src/services/cutOpeningTurn";
 
 // What of a line's clip is the character's own voice: all of it, except for a player twin, whose every line is a

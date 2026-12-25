@@ -1,6 +1,6 @@
 import type { PersonaStatus } from "#types";
 
-import { getPersonaCharacter } from "#src/services/getPersonaCharacter";
+import { getPersonaCharacter } from "#src/services/cards/getPersonaCharacter";
 import { readSessionNameplate } from "#src/services/readSessionNameplate";
 import { readStdinSessionId } from "#src/services/readStdinSessionId";
 import { registerQuietExit } from "#src/services/registerQuietExit";

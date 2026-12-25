@@ -4,7 +4,7 @@ import { GameLanguageCharacterLinesLoaderMap } from "#src/generated/GameLanguage
 import { TravelerGender } from "#src/generated/genshinText/models/TravelerGender";
 import { fillLinePlaceholders } from "#src/generated/genshinText/services/fillLinePlaceholders";
 import { getCanonicalLanguage } from "#src/generated/genshinText/services/getCanonicalLanguage";
-import { CharacterNameTravelerTwinMap } from "#src/services/CharacterNameTravelerTwinMap";
+import { CharacterNameTravelerTwinMap } from "#src/services/cards/CharacterNameTravelerTwinMap";
 import { DEFAULT_LANGUAGE } from "#src/services/constants";
 import { getPlainLineText } from "#src/services/getPlainLineText";
 import { readGenshinDb } from "#src/services/roster/readGenshinDb";

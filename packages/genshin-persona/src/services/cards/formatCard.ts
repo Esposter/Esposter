@@ -1,7 +1,7 @@
 import type { Card } from "#src/models/Card";
 
+import { formatPersonaCard } from "#src/services/cards/formatPersonaCard";
 import { CONTEXT_HEADLINE_PREFIX } from "#src/services/constants";
-import { formatPersonaCard } from "#src/services/formatPersonaCard";
 
 // The card as the model reads it, and as the skill's command prints it
 export const formatCard = ({ description, headline, note, personaCard }: Card): string =>

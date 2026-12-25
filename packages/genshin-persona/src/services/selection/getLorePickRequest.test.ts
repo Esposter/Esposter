@@ -4,9 +4,9 @@ import type { PersonaCard } from "#src/models/PersonaCard";
 import type { PickRecord } from "#src/models/PickRecord";
 
 import english from "#src/localizations/english";
+import { createCharacter } from "#src/services/cards/createCharacter.test";
 import { HABIT_SEPARATOR, LORE_PICK_INSTRUCTIONS } from "#src/services/constants";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { createCharacter } from "#src/services/createCharacter.test";
 import { getBirthdayNote } from "#src/services/selection/getBirthdayNote";
 import { getLorePickRequest } from "#src/services/selection/getLorePickRequest";
 import { describe, expect, test } from "vitest";

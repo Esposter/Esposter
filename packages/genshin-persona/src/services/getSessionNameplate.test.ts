@@ -1,8 +1,8 @@
 import type { Nameplate } from "#src/models/Nameplate";
 import type { PickRecord } from "#src/models/PickRecord";
 
+import { createCharacter } from "#src/services/cards/createCharacter.test";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { createCharacter } from "#src/services/createCharacter.test";
 import { getSessionNameplate } from "#src/services/getSessionNameplate";
 import { describe, expect, test } from "vitest";
 

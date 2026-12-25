@@ -1,9 +1,9 @@
 import { VoiceRequestType } from "#src/models/VoiceRequestType";
+import { readPersonaCard } from "#src/services/cards/readPersonaCard";
 import { checkIsSilent } from "#src/services/checkIsSilent";
 import { deliverVoiceRequest } from "#src/services/deliverVoiceRequest";
 import { getSpeechRequest } from "#src/services/getSpeechRequest";
 import { parseHookInput } from "#src/services/parseHookInput";
-import { readPersonaCard } from "#src/services/readPersonaCard";
 import { readSessionCharacterName } from "#src/services/readSessionCharacterName";
 import { readStdin } from "#src/services/readStdin";
 import { readVoiceLanguage } from "#src/services/readVoiceLanguage";

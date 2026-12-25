@@ -1,9 +1,9 @@
+import { getCard } from "#src/services/cards/getCard";
+import { readPersonaCard } from "#src/services/cards/readPersonaCard";
 import { deliverWarmRequest } from "#src/services/deliverWarmRequest";
-import { getCard } from "#src/services/getCard";
 import { getSessionStartOutput } from "#src/services/getSessionStartOutput";
 import { readInterfaceLanguage } from "#src/services/readInterfaceLanguage";
 import { readLocalization } from "#src/services/readLocalization";
-import { readPersonaCard } from "#src/services/readPersonaCard";
 import { readReplyLanguage } from "#src/services/readReplyLanguage";
 import { readStdinSessionId } from "#src/services/readStdinSessionId";
 import { readVoiceRemark } from "#src/services/readVoiceRemark";

@@ -4,8 +4,8 @@ import type { ResolvedLocalization } from "#src/models/ResolvedLocalization";
 import { GameLanguageGameTextLoaderMap } from "#src/generated/genshinText/generated/GameLanguageGameTextLoaderMap";
 import { getCanonicalLanguage } from "#src/generated/genshinText/services/getCanonicalLanguage";
 import english from "#src/localizations/english";
+import { readPersonaModule } from "#src/services/cards/readPersonaModule";
 import { DEFAULT_LANGUAGE, LOCALIZATIONS_DIRECTORY } from "#src/services/constants";
-import { readPersonaModule } from "#src/services/readPersonaModule";
 
 // The words that are ours in the interface language: the language's own module over English's, merged per string so
 // A language that has translated its spinner and not its verbs' output shows each in the language it has, beside the

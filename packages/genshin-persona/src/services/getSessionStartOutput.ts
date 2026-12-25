@@ -1,8 +1,8 @@
 import type { Card } from "#src/models/Card";
 import type { SessionStartOutput } from "#src/models/SessionStartOutput";
 
+import { formatCard } from "#src/services/cards/formatCard";
 import { DEFAULT_LANGUAGE, NAMEPLATE_PREFIX } from "#src/services/constants";
-import { formatCard } from "#src/services/formatCard";
 import { getReplyLanguageInstruction } from "#src/services/getReplyLanguageInstruction";
 
 // The whole card is context for the model; the person sees the nameplate, the note, the plugin's remarks and the

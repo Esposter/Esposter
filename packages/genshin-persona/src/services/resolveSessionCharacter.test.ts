@@ -4,8 +4,8 @@ import type { pickCurrentCharacter as basePickCurrentCharacter } from "#src/serv
 import type { readPickRecords as baseReadPickRecords } from "#src/services/selection/readPickRecords";
 import type { writePickRecords as baseWritePickRecords } from "#src/services/selection/writePickRecords";
 
+import { createCharacter } from "#src/services/cards/createCharacter.test";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { createCharacter } from "#src/services/createCharacter.test";
 import { resolveSessionCharacter } from "#src/services/resolveSessionCharacter";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 

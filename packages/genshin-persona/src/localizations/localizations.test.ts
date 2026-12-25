@@ -2,9 +2,9 @@ import type { Localization } from "#src/models/Localization";
 
 import { GameLanguages } from "#src/generated/genshinText/models/GameLanguage";
 import english from "#src/localizations/english";
+import { readPersonaCard } from "#src/services/cards/readPersonaCard";
+import { readPersonaModule } from "#src/services/cards/readPersonaModule";
 import { DEFAULT_LANGUAGE, LOCALIZATIONS_DIRECTORY } from "#src/services/constants";
-import { readPersonaCard } from "#src/services/readPersonaCard";
-import { readPersonaModule } from "#src/services/readPersonaModule";
 import { readGenshinDb } from "#src/services/roster/readGenshinDb";
 import { describe, expect, test } from "vitest";
 

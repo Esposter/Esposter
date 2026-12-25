@@ -1,9 +1,9 @@
 import type { PersonaCard } from "#src/models/PersonaCard";
 
 import english from "#src/localizations/english";
+import { createCharacter } from "#src/services/cards/createCharacter.test";
+import { getCard } from "#src/services/cards/getCard";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { createCharacter } from "#src/services/createCharacter.test";
-import { getCard } from "#src/services/getCard";
 import { readLocalization } from "#src/services/readLocalization";
 import { describe, expect, test } from "vitest";
 

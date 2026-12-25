@@ -1,5 +1,5 @@
+import { getPersonaCardName } from "#src/services/cards/getPersonaCardName";
 import { MODULE_EXTENSION } from "#src/services/constants";
-import { getPersonaCardName } from "#src/services/getPersonaCardName";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
