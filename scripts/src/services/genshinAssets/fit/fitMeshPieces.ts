@@ -35,10 +35,9 @@ export const fitMeshPieces = (
         sum + computeTriangleArea(vertices[first] ?? ORIGIN, vertices[second] ?? ORIGIN, vertices[third] ?? ORIGIN),
       0,
     );
-    const sampleCount = Math.min(
-      options.sampleCount,
-      Math.max(STACK_FIT_MIN_SAMPLE_COUNT, Math.ceil(area * options.sampleDensity)),
-    );
+    // A piece of no area is read by the floor alone: a density of Infinity makes its zero area NaN, not points
+    const wantedSampleCount = area > 0 ? Math.ceil(area * options.sampleDensity) : 0;
+    const sampleCount = Math.min(options.sampleCount, Math.max(STACK_FIT_MIN_SAMPLE_COUNT, wantedSampleCount));
     const pointSamples = sampleMeshSurface(vertices, pieceFaces, sampleCount, random);
     const points = pointSamples.map(({ point }) => point);
     const colours = pointSamples.map(({ face, weights }) => readFaceColour(pieceFaceIndices[face] ?? 0, weights));
