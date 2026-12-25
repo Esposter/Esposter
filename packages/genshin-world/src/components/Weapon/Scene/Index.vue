@@ -34,11 +34,9 @@ const isDrawn = ref(false);
 const cameraLookAt: [number, number, number] = [0, 0, 0];
 const cameraPosition: [number, number, number] = [0, 0, WEAPON_MODEL_CAMERA_DISTANCE];
 const lightPosition: [number, number, number] = [-2, 4, 5];
-const mirrorPosition = computed((): [number, number, number] => [
-  0,
-  -WEAPON_MODEL_VIEW_HEIGHT * (mirrorDropShare ?? 0),
-  0,
-]);
+// The mirrored weapon's group stands on the floor and is flipped there, and the weapon in it is lifted back to where it
+// Hangs over that floor
+const floorHeight = computed(() => -WEAPON_MODEL_VIEW_HEIGHT * (mirrorDropShare ?? 0));
 </script>
 
 <template>
@@ -53,8 +51,10 @@ const mirrorPosition = computed((): [number, number, number] => [
       <ScenePerspectiveCamera :fov="WEAPON_MODEL_CAMERA_FOV" :look-at="cameraLookAt" :position="cameraPosition" />
       <SceneAmbientLight :intensity="1" />
       <SceneDirectionalLight :intensity="1.7" :position="lightPosition" />
-      <SceneGroup v-if="mirrorDropShare" :position="mirrorPosition" :scale="[1, -1, 1]">
-        <WeaponModelPiece :length-share :weapon-shape />
+      <SceneGroup v-if="mirrorDropShare" :position="[0, floorHeight, 0]" :scale="[1, -1, 1]">
+        <SceneGroup :position="[0, -floorHeight, 0]">
+          <WeaponModelPiece :length-share :weapon-shape />
+        </SceneGroup>
       </SceneGroup>
       <WeaponModelPiece
         :length-share
