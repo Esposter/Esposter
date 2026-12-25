@@ -88,7 +88,14 @@ describe(createGridEngine, () => {
 
     unwrap(engine.move(SECOND_ID, Direction.Right));
     engine.update(STEP_DURATION_MS / 2);
+
+    expect(engine.checkIsBlocked(gate)).toBe(true);
+    expect(engine.checkIsGateClosed(gate)).toBe(false);
+
     unwrap(engine.setPosition(FIRST_ID, { x: 0, y: 0 }));
+
+    expect(engine.checkIsGateClosed(gate)).toBe(true);
+
     engine.update(STEP_DURATION_MS / 2);
 
     expect(unwrap(engine.readCharacter(SECOND_ID)).position).toStrictEqual(gate);

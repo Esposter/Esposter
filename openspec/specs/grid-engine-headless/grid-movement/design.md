@@ -56,7 +56,7 @@ grid-engine's source is not in the installed package, which ships minified bundl
 
 - **Movement.** A character advances by its speed in tiles per second against the scene's update delta, and its default speed is four tiles per second. A step's progress is a value from zero to a thousand on the way to the next tile. An update that carries a step past that value drops the excess, and the next step starts from zero on the following update, so the time a run takes depends on the update's delta: one update of a second commits one tile where four updates of a quarter second commit four. The core carries the excess into the next step, as the Decisions record.
 - **Collision.** A tile blocks when the collision property the config names is set on a tile of any layer at that position. A position with no tile on any layer blocks too, which is the documented default. Characters block each other by default, and a moving character also blocks the tile it has left until it has left it.
-- **Pressure gates.** Each link pairs a gate and a plate on distinct open tiles. A gate admits a new step while every linked plate has a character standing on it. Collision reads committed positions directly, so walking on or off changes the gate at step completion and teleporting changes it immediately. A reserved destination cannot press a plate. A gate closing during a crossing leaves the accepted step intact and allows the character to leave. The engine has no gate timer or separate switch state.
+- **Pressure gates.** Each link pairs a gate and a plate on distinct open tiles. A gate admits a new step while every linked plate has a character standing on it. Collision reads committed positions directly, so walking on or off changes the gate at step completion and teleporting changes it immediately. A reserved destination cannot press a plate. A gate closing during a crossing leaves the accepted step intact and allows the character to leave. The renderer and collision use the same gate query. It reports false on an unlinked tile and ignores characters in the doorway. The engine has no gate timer or separate switch state.
 - **Facing.** A character faces the direction of its last step or turn. A move into a blocked tile turns the character without moving it. A move while the character is already moving is ignored.
 - **Events.** `positionChangeStarted` fires when a step starts and `positionChangeFinished` when it is committed. `movementStarted` and `movementStopped` bracket a run of steps. `directionChanged` fires on a facing change that is not part of a step, once per change.
 - **Teleport.** `setPosition` places the character at once, stops any movement, and emits the position events, as documented.
@@ -140,6 +140,7 @@ export interface GridEngine {
   addCharacter: (config: CharacterConfig) => Result<void, GridEngineError>;
   checkHasCharacter: (id: string) => boolean;
   checkIsBlocked: (position: Position) => boolean;
+  checkIsGateClosed: (position: Position) => boolean;
   move: (id: string, direction: Direction) => Result<void, GridEngineError>;
   on: <TEvent extends keyof GridEngineEvents>(
     event: TEvent,
@@ -154,7 +155,7 @@ export interface GridEngine {
 export const createGridEngine: (config: GridEngineConfig) => Result<GridEngine, GridEngineError>;
 ```
 
-The engine's members are `checkHasCharacter` and `checkIsBlocked`, since the naming rule refuses `is` and `has` on a function.
+The engine's queries are `checkHasCharacter`, `checkIsBlocked` and `checkIsGateClosed`, since the naming rule refuses `is` and `has` on a function.
 
 ## Layout
 

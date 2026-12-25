@@ -45,6 +45,12 @@ The engine SHALL allow entry through an otherwise open gate only while every lin
 - **THEN** the second may begin crossing
 - **AND** teleporting the first away during the crossing lets the second finish and leave
 
+#### Scenario: An open gate is occupied
+
+- **GIVEN** every linked plate is held
+- **WHEN** a character starts crossing the gate
+- **THEN** the gate still reads open while the occupied tile blocks another character
+
 #### Scenario: Two plates hold one gate
 
 - **GIVEN** both plates are occupied

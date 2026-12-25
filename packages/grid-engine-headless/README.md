@@ -53,7 +53,7 @@ engine.move("player", Direction.Right).match(
 
 Time is passed by `update`, in milliseconds, and the default speed is four tiles a second.
 
-To make a cooperative gate, pass `pressureGates: [{ gate: { x: 3, y: 0 }, plate: { x: 1, y: 0 } }]` on a grid with both tiles open. Have one character stand on the plate while another enters the gate. Link several plates to the same gate to require all of them. A character already crossing can finish if a holder steps away.
+To make a cooperative gate, pass `pressureGates: [{ gate: { x: 3, y: 0 }, plate: { x: 1, y: 0 } }]` on a grid with both tiles open. Have one character stand on the plate while another enters the gate. Link several plates to the same gate to require all of them. A character already crossing can finish if a holder steps away. Use `engine.checkIsGateClosed(gate)` to draw the gate. An occupied doorway blocks movement even while the gate is open.
 
 ## <a name="key-exports">🧩 Key Exports</a>
 

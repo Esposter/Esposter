@@ -11,6 +11,7 @@ export interface GridEngine {
   addCharacter: (config: CharacterConfig) => Result<void, GridEngineError>;
   checkHasCharacter: (id: string) => boolean;
   checkIsBlocked: (position: Position) => boolean;
+  checkIsGateClosed: (position: Position) => boolean;
   move: (id: string, direction: Direction) => Result<void, GridEngineError>;
   on: <TEvent extends keyof GridEngineEvents>(
     event: TEvent,
