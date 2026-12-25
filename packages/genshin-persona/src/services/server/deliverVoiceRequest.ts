@@ -1,5 +1,6 @@
 import type { VoiceRequest } from "#src/models/VoiceRequest";
 
+import { encodeVoiceRequest } from "#src/services/server/encodeVoiceRequest";
 import { reachVoiceServer } from "#src/services/server/reachVoiceServer";
 
 // One request handed to the synthesizer and left with it, spawning one first when nothing listens: the hooks',
@@ -11,7 +12,7 @@ export const deliverVoiceRequest = async (request: VoiceRequest): Promise<void> 
   if (!socket) return;
 
   await new Promise<void>((resolve) => {
-    socket.write(`${JSON.stringify(request)}\n`, () => {
+    socket.write(encodeVoiceRequest(request), () => {
       socket.destroy();
       resolve();
     });
