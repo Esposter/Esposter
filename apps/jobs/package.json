@@ -31,7 +31,6 @@
     "drizzle-orm": "catalog:",
     "fflate": "catalog:",
     "node-html-parser": "catalog:",
-    "temporal-polyfill": "catalog:",
     "web-push": "catalog:",
     "zod": "catalog:"
   },

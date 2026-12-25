@@ -1,6 +1,6 @@
 import type { NuxtConfig } from "nuxt/schema";
 
-import { BUILD_ASSETS_DIRECTORY, TEMPORAL_POLYFILL_BASE_URL } from "#configuration/constants";
+import { BUILD_ASSETS_DIRECTORY } from "#configuration/constants";
 import { PWA_PUBLIC_FOLDER_PATH } from "#shared/services/app/constants";
 
 export const app: NonNullable<NuxtConfig["app"]> = {
@@ -240,14 +240,6 @@ export const app: NonNullable<NuxtConfig["app"]> = {
       },
     ],
     script: [
-      {
-        // @TODO: https://webstatus.dev/features/temporal
-        // Safari ships no Temporal, nor does any iOS browser. Modules read it while they load, and the bundler
-        // Evaluates a shared chunk before the entry's own body, so the polyfill runs ahead of the bundle in the same
-        // Queue rather than inside it. It leaves a native Temporal alone
-        defer: true,
-        src: `/${TEMPORAL_POLYFILL_BASE_URL}/global.js`,
-      },
       {
         // @TODO: https://webstatus.dev/features/requestidlecallback
         // Safari ships no requestIdleCallback, nor does any iOS browser. The Genshin login synthesizes its cloud

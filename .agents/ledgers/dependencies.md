@@ -147,7 +147,6 @@ Every catalog entry, each with its verdict: kept, replaced by the platform or by
 | `rou3` | Keep — framework | h3's own router, the unjs base nuxt-security-module reuses |
 | `sharp` | Keep — engine | image processing |
 | `superjson` | Keep — spec | tRPC's wire transformer |
-| `temporal-polyfill` | Keep — hold | until every target ships `Temporal` |
 | `three` | Keep — engine | the 3D engine |
 | `three-mesh-bvh` | Keep — engine | the landmark collider's bounding volume hierarchy |
 | `tinybench` | Keep — tooling | the bench runner under Vitest's benchmark mode, driven directly by the smoke provider in `@esposter/shared-node` |

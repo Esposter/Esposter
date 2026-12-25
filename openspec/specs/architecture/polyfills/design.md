@@ -4,7 +4,7 @@ A polyfill installs a global that a browser the app supports does not ship yet. 
 
 ## Which browsers, and what that decides
 
-The app supports the current release of each major browser engine, and nothing older. So an API every current engine ships is used directly, whatever its age — `Promise.try` from the day the last engine shipped it — and a finding asking for the older form it replaces "for compatibility" is answered with this section. An API one current engine still lacks is used anyway and polyfilled here, which is how `Temporal` runs in Safari. The code is never written down to an older platform; the gap is closed beside it, and deleted when the engine catches up.
+The app supports the current release of each major browser engine, and nothing older. So an API every current engine ships is used directly, whatever its age — `Promise.try` from the day the last engine shipped it — and a finding asking for the older form it replaces "for compatibility" is answered with this section. An API one current engine still lacks is used anyway and polyfilled here, which is how `requestIdleCallback` runs in Safari. The code is never written down to an older platform; the gap is closed beside it, and deleted when the engine catches up.
 
 ## A head script, never a plugin or an import
 
@@ -24,7 +24,7 @@ flowchart LR
 - **Served under `/polyfills/`**, named after the global it installs. A package's global build is served from its own install through a Nitro `publicAssets` entry in `apps/web/configuration/nitro.ts`, so its version is the lockfile's and no copy of it is committed. A polyfill we write ourselves goes in a `polyfills` folder under `apps/web/public`.
 - **It leaves a native global alone**, so the script turns into a no-op as browsers ship the feature, before anyone deletes it.
 - **A `@TODO` on its entry** links the feature's [Web Platform Status](https://webstatus.dev) page and names the browsers that still lack it. The script is deleted, with any dependency it alone uses, once the feature is Baseline.
-- **A web worker polyfills itself.** A worker has its own global, which the head script never reaches, so a worker that reads the global imports the package's global entry (`temporal-polyfill/global`) on its first line.
+- **A web worker polyfills itself.** A worker has its own global, which the head script never reaches, so a worker that reads the global imports its polyfill on its first line.
 
 ## What a polyfill is not for
 

@@ -126,7 +126,6 @@
     "read-excel-file": "catalog:",
     "superjson": "catalog:",
     "survey-expression": "workspace:*",
-    "temporal-polyfill": "catalog:",
     "three": "catalog:",
     "unicode-emoji-json": "catalog:",
     "uuid": "catalog:",

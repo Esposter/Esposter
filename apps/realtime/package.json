@@ -30,7 +30,6 @@
     "@esposter/db-schema": "workspace:*",
     "@esposter/shared": "workspace:*",
     "drizzle-orm": "catalog:",
-    "temporal-polyfill": "catalog:",
     "uuid": "catalog:",
     "zod": "catalog:"
   },

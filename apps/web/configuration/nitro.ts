@@ -2,7 +2,6 @@
 import type { NuxtConfig } from "nuxt/schema";
 
 import { compatibilityDate } from "#configuration/compatibilityDate";
-import { TEMPORAL_POLYFILL_BASE_URL } from "#configuration/constants";
 import { getCloudflareEnvironment } from "#configuration/getCloudflareEnvironment";
 import { getDependencyDirectory } from "#configuration/getDependencyDirectory";
 import { getEnvironmentWrangler } from "#configuration/wrangler";
@@ -55,14 +54,9 @@ export const nitro: NonNullable<NuxtConfig["nitro"]> = {
       }
     },
   },
-  // The Workers runtime has no Temporal, and server modules read it as they load, so it is installed before the entry.
-  // Vue's feature flags are defined before it loads too, which the dev server's external copy of Vue is not given
-  polyfills: [
-    "temporal-polyfill/global",
-    createRequire(import.meta.url).resolve("../server/polyfills/vueFeatureFlags.ts"),
-  ],
+  // Vue's feature flags are defined before it loads, which the dev server's external copy of Vue is not given
+  polyfills: [createRequire(import.meta.url).resolve("../server/polyfills/vueFeatureFlags.ts")],
   preset: "cloudflare_module",
-  // A package polyfill is served from its own install under `/polyfills/`, so its version is the lockfile's
   publicAssets: [
     // Each Genshin region's data is served from the world package's own copy, so a region is fetched and released
     // By reach rather than bundled
@@ -70,6 +64,5 @@ export const nitro: NonNullable<NuxtConfig["nitro"]> = {
     { baseURL: PDF_CMAP_BASE_URL, dir: join(pdfjsDistDirectory, "cmaps") },
     { baseURL: PDF_STANDARD_FONT_DATA_BASE_URL, dir: join(pdfjsDistDirectory, "standard_fonts") },
     { baseURL: PDF_WASM_BASE_URL, dir: join(pdfjsDistDirectory, "wasm") },
-    { baseURL: TEMPORAL_POLYFILL_BASE_URL, dir: getDependencyDirectory("temporal-polyfill") },
   ],
 };

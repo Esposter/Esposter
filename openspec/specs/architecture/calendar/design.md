@@ -14,7 +14,7 @@ A day on a calendar has no time zone: the 25th is the 25th wherever the reader i
 - **An event** starts at an instant. The event calendar files it under the day it starts on in the reader's zone, which only the browser knows, so the views render on the client alone behind a skeleton — a server render would file an evening event under the wrong day for half the world.
 - **A rendered date** follows [date and time display](../date-time-display/design.md), which covers a plain date with no instant of its own.
 
-The month grid is Vuetify 0's `createCalendar`, on the plain adapter it brings for `Date`s, which imports no Temporal. Vuetify 0's date adapter is not installed: it is written against a Temporal polyfill of its own, a second copy of Temporal beside the platform's. The components use the platform's Temporal for their days. Where the platform has none — Safari, and so every browser on iOS, until Temporal is [Baseline](https://webstatus.dev/features/temporal) — `temporal-polyfill` installs it ahead of the bundle, per [polyfills](../polyfills/design.md).
+The month grid is Vuetify 0's `createCalendar`, on the plain adapter it brings for `Date`s, which imports no Temporal. Vuetify 0's date adapter is not installed: it is written against a Temporal polyfill of its own, a second copy of Temporal beside the platform's. The components use the platform's Temporal for their days, which every supported browser ships.
 
 Weeks start on Monday, ISO 8601's first day. The reader's locale could say otherwise, but only the browser knows it, and a grid the server rendered with Sunday first would be redrawn under the reader's pointer.
 

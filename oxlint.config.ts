@@ -414,18 +414,7 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "import/no-relative-parent-imports": "off",
     "import/no-unassigned-import": [
       "error",
-      {
-        allow: [
-          "**/*.css",
-          "**/*.d.ts",
-          "**/*.i18n",
-          "apexcharts/features/*",
-          "crossws",
-          "phaser",
-          "temporal-polyfill/global",
-          "vue-phaserjs",
-        ],
-      },
+      { allow: ["**/*.css", "**/*.d.ts", "**/*.i18n", "apexcharts/features/*", "crossws", "phaser", "vue-phaserjs"] },
     ],
     "import/prefer-default-export": "off",
     "import/unambiguous": "off",

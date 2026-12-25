@@ -60,7 +60,6 @@ const knipConfiguration: KnipConfig = {
         // Nuxt loads it by name when `nuxt analyze` turns `build.analyze` on, for the dependency score's bundle column,
         // So nothing in the app imports it
         "rollup-plugin-visualizer",
-        "temporal-polyfill",
       ],
     },
     // Each Durable Object's schema has its own drizzle config, which `db:gen` passes to drizzle-kit by path
