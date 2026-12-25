@@ -33,7 +33,7 @@ flowchart TD
 ## Notes
 
 - **No torch landmark yet.** Its landmark, with its warm light, is specified in [the Snezhnaya proposal](../../../changes/genshin-snezhnaya/proposal.md)'s "What Changes" item "Each settlement's Kresnik's Torch shows as a warm light", and its geometry is exported but unplaced (`packages/genshin-world/src/services/snezhnaya/createKresnikTorchGeometry.ts`).
-- **The night's clouds are flat and stepped.** The game's stand in soft banks along the horizon, which the same tasks' 3.4 waits on.
+- **The clouds overhead are still flat and stepped.** The banks along the horizon are soft and painted ([sky and time](../sky-and-time/design.md)), placed by a seed whose largest stands behind the ridge right of the palace, where the game's does in the wiki's image. The few small clouds above them keep the sky's own stepped noise, where the game's are soft.
 - **The torch's colours and light are not set.** Its stone, its flame and the nation's shade colours are not chosen, and the torch's light does not reach the scene, since a point light is not one of the lighting model's shared uniforms (no `PointLight` in `packages/genshin-engine/src` or `packages/genshin-world/src`).
 
 ## Sources

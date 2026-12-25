@@ -17,12 +17,14 @@ import {
   instancedBufferAttribute,
   max,
   mix,
+  modelWorldMatrix,
   saturate,
   smoothstep,
   step,
   texture,
   uniform,
   uv,
+  vec4,
 } from "three/tsl";
 import { SpriteNodeMaterial } from "three/webgpu";
 
@@ -58,10 +60,10 @@ const PLACE_SIZE = 3;
 export const createCloudBandSprite = (
   atlas: Texture,
   clouds: readonly CloudPlacement[],
-  { aspect, spriteCount }: CloudBandSpriteOptions,
+  { aspect, isBehindLand, spriteCount }: CloudBandSpriteOptions,
   skyUniforms: SkyUniforms,
 ): CloudBandSprite => {
-  const { cloudCoverage, cloudSunBrighten, sunDirection } = skyUniforms;
+  const { cloudCoverage, cloudOpacity, cloudSunBrighten, sunDirection } = skyUniforms;
   const columns = getCloudAtlasColumns(spriteCount);
   const places = clouds.map(({ position }): [number, number, number] => [...position]);
   // A cloud's cell is `aspect` times as wide as it is tall
@@ -78,7 +80,7 @@ export const createCloudBandSprite = (
   const cover = uniform(1);
   const mask = texture(atlas, uv().add(instancedBufferAttribute(cells)).div(columns));
   const place = instancedBufferAttribute<"vec3">(positions);
-  const direction = place.sub(cameraPosition).normalize();
+  const direction = modelWorldMatrix.mul(vec4(place, 1)).xyz.sub(cameraPosition).normalize();
   const elevation = asin(clamp(direction.y, -1, 1)).mul(2 / Math.PI);
   const sunCosine = direction.dot(sunDirection);
   const { lit, shade } = getCloudSunColors(skyUniforms, sunCosine);
@@ -94,7 +96,9 @@ export const createCloudBandSprite = (
   material.colorNode = cloudColor;
   material.opacityNode = smoothstep(EDGE_FADE_START, EDGE_FADE_END, mask.r)
     .mul(smoothstep(0, 1, saturate(elevation.add(BELOW_FADE_START).mul(BELOW_FADE_SCALE))))
-    .mul(step(instancedBufferAttribute<"float">(ranks), cover));
+    .mul(step(instancedBufferAttribute<"float">(ranks), cover))
+    .mul(cloudOpacity);
+  if (isBehindLand) material.depthNode = float(1);
   material.alphaTest = DROPPED_COVERAGE;
   const sprite = new Sprite(material);
   sprite.center.set(0.5, 0);

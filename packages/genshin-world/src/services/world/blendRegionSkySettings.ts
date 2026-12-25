@@ -10,6 +10,7 @@ export const blendRegionSkySettings = (
   amount: number,
   settings: RegionSkySettings,
 ): void => {
+  settings.cloudBankCover = MathUtils.lerp(from.cloudBankCover, to.cloudBankCover, amount);
   settings.cloudCoverage = MathUtils.lerp(from.cloudCoverage, to.cloudCoverage, amount);
   settings.cloudOpacity = MathUtils.lerp(from.cloudOpacity, to.cloudOpacity, amount);
   settings.fogBaseHeight = MathUtils.lerp(from.fogBaseHeight, to.fogBaseHeight, amount);

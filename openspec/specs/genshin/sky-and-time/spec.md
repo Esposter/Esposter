@@ -94,6 +94,22 @@ The outlines and the rims of the open world SHALL dim with the light that falls 
 - **WHEN** an object is shown at midnight
 - **THEN** its outline is dimmed as the ground beside it is
 
+### Requirement: A region's cloud banks stand along its horizon
+
+A region whose sky has cloud banks SHALL show them as soft painted clouds along the horizon, behind all land, at the same distance from the eye wherever it goes. A region whose sky has none SHALL show none.
+
+#### Scenario: Cloud banks keep their distance from the eye
+
+- **GIVEN** a region whose sky has cloud banks
+- **WHEN** the camera moves across it
+- **THEN** the banks stand as far from the eye as before
+
+#### Scenario: A sky without cloud banks shows none
+
+- **GIVEN** a region whose sky has no cloud banks
+- **WHEN** its horizon is seen
+- **THEN** no painted cloud stands along it
+
 ### Requirement: The sky shows a gradient, sun, moon, stars and stepped clouds
 
 The sky SHALL show a gradient, a sun and a moon, stars and stepped clouds in the region's colours, and the clouds SHALL have hard edges and stepped shading.

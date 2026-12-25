@@ -1,23 +1,19 @@
 import type { LoginClouds } from "#src/models/login/LoginClouds";
 import type { LoginCloudsData } from "#src/models/login/LoginCloudsData";
 import type { LoginWalkway } from "#src/models/login/LoginWalkway";
-import type { CloudSprite, SkyUniforms } from "genshin-engine";
+import type { SkyUniforms } from "genshin-engine";
 import type { UniformNode } from "three/webgpu";
 
 import { LoginCloudBand } from "#src/models/login/LoginCloudBand";
+import { createLoginCloudAtlas } from "#src/services/login/cloud/createLoginCloudAtlas";
 import { LoginCloudBandMap } from "#src/services/login/cloud/LoginCloudBandMap";
 import { LOGIN_CLOUD_SEA_ROW } from "#src/services/login/scene/constants";
 import { takeOne } from "@esposter/shared";
-import { createCloudAtlasTexture, createCloudBandSprite, placeCloudBand } from "genshin-engine";
+import { createCloudBandSprite, placeCloudBand } from "genshin-engine";
 import { Group, MathUtils } from "three";
 
-// The texels each painted cloud's cell is drawn at in its band's atlas
-const CLOUD_CELL_SIZE = 256;
 // The band heaped under the walkway, the sea of cloud that scrolls past with it
 const SEA_BAND = LoginCloudBand.Bottom;
-// A fitted loop as the data file holds it, its points as pairs
-const toLoops = (loops: number[][][]): [number, number][][] =>
-  loops.map((loop) => loop.map(([x = 0, y = 0]): [number, number] => [x, y]));
 // The login sky's clouds: each band's painted clouds, fitted from its emitter's atlas, drawn once into an atlas of our
 // Own and scattered as billboards, one sprite a band, lit and shaded in the sky's cloud colours at the hour. The sea's
 // Clouds scroll with the world, each wrapped round the camera within the sea's row, so as many stand ahead as behind;
@@ -37,12 +33,9 @@ export const createLoginClouds = (
   const disposables: { dispose: () => void }[] = [];
   let sea: { depths: number[]; places: [number, number, number][] } | undefined;
   const seaLength = LOGIN_CLOUD_SEA_ROW.count * LOGIN_CLOUD_SEA_ROW.length;
-  for (const [band, { aspect, sprites: fittedSprites }] of Object.entries(clouds)) {
-    const sprites = fittedSprites.map(({ lit, outline }): CloudSprite => ({
-      lit: toLoops(lit),
-      outline: toLoops(outline),
-    }));
-    const atlas = createCloudAtlasTexture(sprites, CLOUD_CELL_SIZE);
+  for (const [band, bandClouds] of Object.entries(clouds)) {
+    const { aspect, sprites } = bandClouds;
+    const atlas = createLoginCloudAtlas(bandClouds);
     // The highest each cloud may stand: under the walkway for a sea's cloud that does not clear it to its side
     const placements = placeCloudBand(LoginCloudBandMap[band], sprites.length).map((placement) => ({
       ceiling:

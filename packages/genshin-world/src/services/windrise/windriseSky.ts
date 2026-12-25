@@ -128,6 +128,7 @@ export const WINDRISE_SKY: RegionSky = {
     },
   ],
   settings: {
+    cloudBankCover: 0,
     cloudCoverage: 0.42,
     cloudOpacity: 1,
     fogBaseHeight: 0,

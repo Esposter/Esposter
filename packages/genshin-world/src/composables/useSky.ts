@@ -58,11 +58,13 @@ export const useSky = ({
   const skyState = { ...createSkyState(), shape };
   const fromSettings: RegionSkySettings = { ...settings };
   const fromSkyState = createSkyState();
+  const cloudBankCover = shallowRef(settings.cloudBankCover);
   const cloudCoverage = shallowRef(settings.cloudCoverage);
   const fogDensity = shallowRef(settings.fogDensity);
   let transitionSeconds = WEATHER_TRANSITION_SECONDS;
   const writeSettings = (amount: number) => {
     blendRegionSkySettings(fromSettings, regionSky.settings, amount, settings);
+    cloudBankCover.value = settings.cloudBankCover;
     cloudCoverage.value = settings.cloudCoverage;
     fogDensity.value = settings.fogDensity;
     fogUniforms.baseHeight.value = settings.fogBaseHeight;
@@ -114,5 +116,5 @@ export const useSky = ({
     gradient.dispose();
   });
 
-  return { cloudCoverage, fogDensity, gameClock };
+  return { cloudBankCover, cloudCoverage, fogDensity, gameClock };
 };

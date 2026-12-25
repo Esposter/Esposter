@@ -143,7 +143,8 @@ export const SNEZHNAYA_SKY: RegionSky = {
     },
   ],
   settings: {
-    cloudCoverage: 0.32,
+    cloudBankCover: 1,
+    cloudCoverage: 0.24,
     cloudOpacity: 0.5,
     fogBaseHeight: 0,
     fogDensity: 0.0015,

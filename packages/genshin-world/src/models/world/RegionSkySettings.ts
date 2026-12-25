@@ -1,7 +1,9 @@
-// What a region's sky holds at every hour: how much of it its fair weather's clouds cover and how much of the sky they
-// Hide, how far up the horizon's colour reaches as a share of a right angle, its haze's density at its base height, how
-// Fast it thins above that and how far from the eye it starts, and how much of the world's colour grade it takes
+// What a region's sky holds at every hour: the share of the cloud banks along its horizon it draws, how much of it its
+// Fair weather's clouds cover overhead and how much of the sky either hides, how far up the horizon's colour reaches as
+// A share of a right angle, its haze's density at its base height, how fast it thins above that and how far from the eye
+// It starts, and how much of the world's colour grade it takes
 export interface RegionSkySettings {
+  cloudBankCover: number;
   cloudCoverage: number;
   cloudOpacity: number;
   fogBaseHeight: number;

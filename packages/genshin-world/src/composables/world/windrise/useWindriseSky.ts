@@ -57,7 +57,7 @@ export const useWindriseSky = ({
   sunLight,
   windUniforms,
 }: WindriseSkyOptions) => {
-  const { cloudCoverage, fogDensity, gameClock } = useSky({
+  const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useSky({
     checkIsHeld,
     getRegionId,
     scene,
@@ -81,5 +81,5 @@ export const useWindriseSky = ({
   watch(getHeldMinutes, (minutes) => {
     if (minutes !== undefined) gameClock.minutes = minutes;
   });
-  return { cloudCoverage, fogDensity, gameClock };
+  return { cloudBankCover, cloudCoverage, fogDensity, gameClock };
 };

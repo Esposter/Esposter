@@ -42,6 +42,7 @@ import FishingSceneFloat from "#src/components/Fishing/Scene/Float/Index.vue";
 import FishingSceneRod from "#src/components/Fishing/Scene/Rod/Index.vue";
 import FishingSceneSplash from "#src/components/Fishing/Scene/Splash/Index.vue";
 import QuestBeam from "#src/components/Quest/Beam/Index.vue";
+import WorldCloudBanks from "#src/components/World/CloudBanks/Index.vue";
 import WorldCritter from "#src/components/World/Critter/Index.vue";
 import WorldEnemies from "#src/components/World/Enemies/Index.vue";
 import WorldFrostbearingTree from "#src/components/World/FrostbearingTree/Index.vue";
@@ -418,7 +419,7 @@ waterUniforms.underwaterFogColor.value.set(UNDERWATER_FOG_COLOR);
 waterUniforms.underwaterFogDensity.value = UNDERWATER_FOG_DENSITY;
 const skyUniforms = createSkyUniforms();
 const cameraArea = useCameraArea(origin, catalogue);
-const { cloudCoverage, fogDensity, gameClock } = useWindriseSky({
+const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useWindriseSky({
   checkIsHeld: () => Boolean(isHeld) || heldMinutes !== undefined || (witness?.isClockHeld.value ?? false),
   enemyMap,
   fogUniforms,
@@ -519,6 +520,8 @@ defineExpose({
   <SceneObject :object="sun" />
   <SceneObject :object="sun.target" />
   <SceneObject :object="hemisphere" />
+  <!-- The sky's own, which keep their distance from the eye, so outside the floating origin's group -->
+  <WorldCloudBanks :cover="witness?.isAlone.value ? 0 : cloudBankCover" :region-data-map :sky-uniforms />
   <SceneObject v-if="witness" :object="witness.parts" />
   <!-- Everything placed in the world is in this group, which the floating origin offsets -->
   <WorldOriginGroup :group="worldGroup">
