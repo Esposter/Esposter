@@ -19,4 +19,4 @@ No spec delta: this is a refactor of how existing lists are declared, and no beh
 
 - Changing any display order. The order each list encodes stays as it is.
 - A subset of a set's members chosen for one purpose, which stays a list.
-- The `genshin-world` boundary question the same review raised, which is task 4.1 of the [genshin data publishes](../../genshin-data-publishes/tasks.md) change, beside the level coefficient records it concerns.
+- The `genshin-world` boundary question the same review raised, which is task 4.1 of the [genshin data publishes](../2026-12-25-genshin-data-publishes/tasks.md) change, beside the level coefficient records it concerns.
