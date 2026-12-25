@@ -3,12 +3,12 @@ import type { RegionSky } from "#src/models/world/RegionSky";
 import { Color } from "three";
 
 // Snezhnaya's sky. The night is fitted to Everfrozen Earth's reference (ParityReferenceMap's everfrozen-earth-location)
-// At its solved camera: its zenith, horizon and clouds, and how high the horizon reaches, to the open sky, and its light
-// To the snow, whose colour is the night light of the region's environment profile. Its haze is solved from how much of
-// Each surface seen in both images it hides, by the surface's distance and height, never from the frame's mean colours,
-// Which the city's lit windows and snowy roofs brighten. Provisional: the other hours' colours are that profile's at its
-// Key hours (ESP_Zd70_General, block 00/10418262.blk), each field's role told by how it moves over the day, and the
-// Strengths are Windrise's at the same hours
+// At its solved camera: its zenith, horizon and clouds, and how high the horizon reaches, to the open sky, and its
+// Light to the snow, whose colour is the night light of the region's environment profile. Its haze is solved from how
+// Much of each surface seen in both images it hides, by the surface's distance and height. It is never solved from the
+// Frame's mean colours, which the city's lit windows and snowy roofs brighten. Provisional: the other hours' colours
+// Are that profile's at its key hours (ESP_Zd70_General, block 00/10418262.blk), each field's role told by how it moves
+// Over the day, and the strengths are Windrise's at the same hours
 export const SNEZHNAYA_SKY: RegionSky = {
   keyframes: [
     {
