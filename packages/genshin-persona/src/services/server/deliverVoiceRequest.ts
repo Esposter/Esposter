@@ -1,6 +1,6 @@
 import type { VoiceRequest } from "#src/models/VoiceRequest";
 
-import { reachVoiceServer } from "#src/services/reachVoiceServer";
+import { reachVoiceServer } from "#src/services/server/reachVoiceServer";
 
 // One request handed to the synthesizer and left with it, spawning one first when nothing listens: the hooks',
 // Which the display and the session start wait on, so nothing here waits for the engine to load or the line to be

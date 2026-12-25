@@ -1,10 +1,12 @@
-import { connectVoiceServer } from "#src/services/connectVoiceServer";
 import { VOICE_LOG_PATH } from "#src/services/constants";
 import { deleteVoiceState } from "#src/services/runtime/deleteVoiceState";
+import { connectVoiceServer } from "#src/services/server/connectVoiceServer";
 import { rmSync } from "node:fs";
 import { describe, expect, test, vi } from "vitest";
 
-vi.mock(import("#src/services/connectVoiceServer"), () => ({ connectVoiceServer: vi.fn<typeof connectVoiceServer>() }));
+vi.mock(import("#src/services/server/connectVoiceServer"), () => ({
+  connectVoiceServer: vi.fn<typeof connectVoiceServer>(),
+}));
 vi.mock(import("node:fs"), () => ({ rmSync: vi.fn<typeof rmSync>() }));
 
 describe(deleteVoiceState, () => {

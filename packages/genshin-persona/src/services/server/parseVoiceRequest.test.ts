@@ -1,6 +1,6 @@
 import { VoiceLanguage } from "#src/models/VoiceLanguage";
 import { VoiceRequestType } from "#src/models/VoiceRequestType";
-import { parseVoiceRequest } from "#src/services/parseVoiceRequest";
+import { parseVoiceRequest } from "#src/services/server/parseVoiceRequest";
 import { describe, expect, test } from "vitest";
 
 describe(parseVoiceRequest, () => {

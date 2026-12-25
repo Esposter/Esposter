@@ -1,12 +1,12 @@
 import { VoiceRequestType } from "#src/models/VoiceRequestType";
 import { readPersonaCard } from "#src/services/cards/readPersonaCard";
-import { deliverVoiceRequest } from "#src/services/deliverVoiceRequest";
-import { getSpeechRequest } from "#src/services/getSpeechRequest";
 import { readVoiceLanguage } from "#src/services/language/readVoiceLanguage";
 import { parseHookInput } from "#src/services/parseHookInput";
 import { checkIsSilent } from "#src/services/playback/checkIsSilent";
 import { readStdin } from "#src/services/readStdin";
 import { registerQuietExit } from "#src/services/registerQuietExit";
+import { deliverVoiceRequest } from "#src/services/server/deliverVoiceRequest";
+import { getSpeechRequest } from "#src/services/server/getSpeechRequest";
 import { readSessionCharacterName } from "#src/services/session/readSessionCharacterName";
 
 // The MessageDisplay hook, run on every flushed piece of a reply and waited on by the display, so it does the least

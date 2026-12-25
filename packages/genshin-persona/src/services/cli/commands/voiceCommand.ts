@@ -7,7 +7,6 @@ import { readPersonaCard } from "#src/services/cards/readPersonaCard";
 import { getCurrentCharacter } from "#src/services/cli/getCurrentCharacter";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { getCharacterReference } from "#src/services/clips/getCharacterReference";
-import { connectVoiceServer } from "#src/services/connectVoiceServer";
 import {
   MODELS_DIRECTORY,
   RUNTIME_MANIFEST_PATH,
@@ -16,8 +15,6 @@ import {
   VOICE_PROOF_TEXT,
   VOICE_STATUS_SEPARATOR,
 } from "#src/services/constants";
-import { getSpeechRequest } from "#src/services/getSpeechRequest";
-import { getWarmRequest } from "#src/services/getWarmRequest";
 import { checkIsVoiceLanguage } from "#src/services/language/checkIsVoiceLanguage";
 import { readVoiceLanguage } from "#src/services/language/readVoiceLanguage";
 import { VoiceLanguageNameMap } from "#src/services/language/VoiceLanguageNameMap";
@@ -30,7 +27,10 @@ import { deleteVoiceDevice } from "#src/services/runtime/deleteVoiceDevice";
 import { installVoiceRuntime } from "#src/services/runtime/installVoiceRuntime";
 import { readVoiceDevice } from "#src/services/runtime/readVoiceDevice";
 import { readVoiceRuntime } from "#src/services/runtime/readVoiceRuntime";
-import { sendVoiceRequest } from "#src/services/sendVoiceRequest";
+import { connectVoiceServer } from "#src/services/server/connectVoiceServer";
+import { getSpeechRequest } from "#src/services/server/getSpeechRequest";
+import { getWarmRequest } from "#src/services/server/getWarmRequest";
+import { sendVoiceRequest } from "#src/services/server/sendVoiceRequest";
 import { defineCommand } from "citty";
 
 export const voiceCommand: SubCommandsDef[string] = defineCommand({

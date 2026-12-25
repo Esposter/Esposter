@@ -18,8 +18,6 @@ import {
   VOICE_IDLE_TIMEOUT_MS,
   VOICE_STATUS_SEPARATOR,
 } from "#src/services/constants";
-import { listenVoiceSocket } from "#src/services/listenVoiceSocket";
-import { parseVoiceRequest } from "#src/services/parseVoiceRequest";
 import { createAudioPlayer } from "#src/services/playback/createAudioPlayer";
 import { createReplyQueue } from "#src/services/replies/createReplyQueue";
 import { createSpokenLineReader } from "#src/services/replies/createSpokenLineReader";
@@ -27,7 +25,9 @@ import { createVoiceSynthesizer } from "#src/services/runtime/createVoiceSynthes
 import { readVoiceDevice } from "#src/services/runtime/readVoiceDevice";
 import { readVoiceRuntime } from "#src/services/runtime/readVoiceRuntime";
 import { writeVoiceDevice } from "#src/services/runtime/writeVoiceDevice";
-import { writeVoiceLog } from "#src/services/writeVoiceLog";
+import { listenVoiceSocket } from "#src/services/server/listenVoiceSocket";
+import { parseVoiceRequest } from "#src/services/server/parseVoiceRequest";
+import { writeVoiceLog } from "#src/services/server/writeVoiceLog";
 import { createServer } from "node:net";
 
 // The address is bound before the engine loads, so a second hook finds it taken rather than loading a second engine;

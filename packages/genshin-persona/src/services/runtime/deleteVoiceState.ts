@@ -1,6 +1,6 @@
 import { VoiceRequestType } from "#src/models/VoiceRequestType";
-import { connectVoiceServer } from "#src/services/connectVoiceServer";
 import { VOICE_STATE_PATHS } from "#src/services/constants";
+import { connectVoiceServer } from "#src/services/server/connectVoiceServer";
 import { rmSync } from "node:fs";
 
 // A running synthesizer is stopped first, since the weights it holds open cannot be deleted under it

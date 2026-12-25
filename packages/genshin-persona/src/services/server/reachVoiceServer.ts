@@ -1,8 +1,8 @@
 import type { Socket } from "node:net";
 
 import { MESSAGE_DISPLAY_HOOK_TIMEOUT_MS, VOICE_RETRY_INTERVAL_MS } from "#src/services/constants";
-import { openVoiceSocket } from "#src/services/openVoiceSocket";
-import { spawnVoiceServer } from "#src/services/spawnVoiceServer";
+import { openVoiceSocket } from "#src/services/server/openVoiceSocket";
+import { spawnVoiceServer } from "#src/services/server/spawnVoiceServer";
 import { setTimeout } from "node:timers/promises";
 
 // A connection to a running synthesizer at once; otherwise one is spawned and asked again every interval until it

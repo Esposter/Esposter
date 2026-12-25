@@ -1,7 +1,7 @@
 import type { Server } from "node:net";
 
-import { checkIsVoiceServerRunning } from "#src/services/checkIsVoiceServerRunning";
 import { VOICE_SOCKET_PATH } from "#src/services/constants";
+import { checkIsVoiceServerRunning } from "#src/services/server/checkIsVoiceServerRunning";
 import { rmSync } from "node:fs";
 
 // The server bound to the one address, or false when another server holds it — the race between two hooks that
