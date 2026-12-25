@@ -30,3 +30,4 @@ Chronological, one line per feature.
 - **Monster roster expansion** — differentiated stat archetypes, 2–3 move kits per species, and level-scaled weighted encounters.
 - **Milestone achievements** — captures, levels, collection, and chests evaluated from the save payload on each manual save.
 - **Hosted assets** — every file the game's engine reads is a hosted object, so the app's bundle holds none of them.
+- **Pressure gates** — Each map declares its own gates. John’s patrol opens the passage south of the plate on Home.

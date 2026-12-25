@@ -8,6 +8,7 @@ import { TileProperty } from "#src/models/dungeons/tilemap/TileProperty";
 import { HOME_PRESSURE_GATE } from "#src/services/dungeons/gridEngine/constants";
 import { createWorldGridEngine } from "#src/services/dungeons/gridEngine/createWorldGridEngine";
 import { getObjectUnitPosition } from "#src/services/dungeons/tilemap/getObjectUnitPosition";
+import { TilemapPressureGateMap } from "#src/services/dungeons/tilemap/TilemapPressureGateMap";
 import { takeOne } from "@esposter/shared";
 import { GridEngineErrorKind } from "grid-engine-headless";
 import { err, ok } from "neverthrow";
@@ -30,6 +31,12 @@ const createTilemap = (layers: { isDrawn: boolean; name: string; tile: boolean |
 describe(createWorldGridEngine, () => {
   const POSITION = { x: 0, y: 0 };
 
+  test.each([TilemapKey.HomeBuilding1, TilemapKey.HomeBuilding2])("the indoor map %s has no pressure gates", (key) => {
+    expect.hasAssertions();
+
+    expect(TilemapPressureGateMap[key]).toStrictEqual([]);
+  });
+
   test("the patrol John walks crosses an open plate that unlocks the Home passage", () => {
     expect.hasAssertions();
 
@@ -50,7 +57,7 @@ describe(createWorldGridEngine, () => {
     } as unknown as Tilemaps.Tilemap;
     const patrol = home.layers.flatMap((layer) => layer.layers ?? []).find(({ name }) => name === NpcId.John);
     const path = patrol?.objects.map((object) => getObjectUnitPosition(tilemap, object));
-    const engine = createWorldGridEngine(tilemap, TilemapKey.Home).match(
+    const engine = createWorldGridEngine(tilemap, TilemapPressureGateMap[TilemapKey.Home]).match(
       (gridEngine) => gridEngine,
       (error) => expect.fail(error.kind),
     );
@@ -72,9 +79,9 @@ describe(createWorldGridEngine, () => {
       { isDrawn: true, name: LayerName.Collision, tile: true },
     ]);
 
-    expect(
-      createWorldGridEngine(tilemap, TilemapKey.HomeBuilding1).map((gridEngine) => gridEngine.checkIsBlocked(POSITION)),
-    ).toStrictEqual(ok(true));
+    expect(createWorldGridEngine(tilemap, []).map((gridEngine) => gridEngine.checkIsBlocked(POSITION))).toStrictEqual(
+      ok(true),
+    );
   });
 
   test("a position whose tiles are all open is open", () => {
@@ -85,9 +92,9 @@ describe(createWorldGridEngine, () => {
       { isDrawn: true, name: LayerName.Collision, tile: false },
     ]);
 
-    expect(
-      createWorldGridEngine(tilemap, TilemapKey.HomeBuilding1).map((gridEngine) => gridEngine.checkIsBlocked(POSITION)),
-    ).toStrictEqual(ok(false));
+    expect(createWorldGridEngine(tilemap, []).map((gridEngine) => gridEngine.checkIsBlocked(POSITION))).toStrictEqual(
+      ok(false),
+    );
   });
 
   test("a layer that was never drawn is refused by its name", () => {
@@ -95,8 +102,8 @@ describe(createWorldGridEngine, () => {
 
     const tilemap = createTilemap([{ isDrawn: false, name: LayerName.Ground, tile: false }]);
 
-    expect(
-      createWorldGridEngine(tilemap, TilemapKey.HomeBuilding1).map((gridEngine) => gridEngine.checkIsBlocked(POSITION)),
-    ).toStrictEqual(err({ kind: GridEngineErrorKind.InvalidGrid, layer: LayerName.Ground }));
+    expect(createWorldGridEngine(tilemap, []).map((gridEngine) => gridEngine.checkIsBlocked(POSITION))).toStrictEqual(
+      err({ kind: GridEngineErrorKind.InvalidGrid, layer: LayerName.Ground }),
+    );
   });
 });

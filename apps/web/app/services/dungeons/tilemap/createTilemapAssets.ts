@@ -6,6 +6,7 @@ import { getPositionId } from "#src/services/dungeons/direction/getPositionId";
 import { createWorldGridEngine } from "#src/services/dungeons/gridEngine/createWorldGridEngine";
 import { getObjects } from "#src/services/dungeons/scene/world/getObjects";
 import { TilemapMetadataMap } from "#src/services/dungeons/tilemap/TilemapMetadataMap";
+import { TilemapPressureGateMap } from "#src/services/dungeons/tilemap/TilemapPressureGateMap";
 import { useWorldSceneStore } from "#src/store/dungeons/world/scene";
 
 export const createTilemapAssets = (newTilemap: Tilemaps.Tilemap) => {
@@ -24,7 +25,7 @@ export const createTilemapAssets = (newTilemap: Tilemaps.Tilemap) => {
     }
   }
 
-  createWorldGridEngine(tilemap.value, tilemapKey.value).match((newGridEngine) => {
+  createWorldGridEngine(tilemap.value, TilemapPressureGateMap[tilemapKey.value]).match((newGridEngine) => {
     gridEngine.value = markRaw(newGridEngine);
   }, console.error);
 };

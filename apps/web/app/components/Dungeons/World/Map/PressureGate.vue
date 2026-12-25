@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import type { GridEngine } from "grid-engine-headless";
+import type { GridEngine, Position } from "grid-engine-headless";
 
-import { HOME_PRESSURE_GATE } from "#src/services/dungeons/gridEngine/constants";
 import { useWorldSceneStore } from "#src/store/dungeons/world/scene";
 import { onUpdate, Rectangle } from "vue-phaserjs";
 
 interface Props {
   engine: GridEngine;
+  gate: Position;
+  plate: Position;
 }
 
-const { engine } = defineProps<Props>();
+const { engine, gate, plate } = defineProps<Props>();
 const worldSceneStore = useWorldSceneStore();
 const { tilemap } = storeToRefs(worldSceneStore);
-const { gate, plate } = HOME_PRESSURE_GATE;
 const isClosed = ref(engine.checkIsGateClosed(gate));
 const color = computed(() => (isClosed.value ? 0xf3b54d : 0x58e4be));
 const depth = computed(() => tilemap.value.layers.length - 1);
