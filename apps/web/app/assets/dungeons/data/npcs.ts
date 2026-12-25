@@ -8,7 +8,12 @@ import { MovementPattern } from "#src/models/dungeons/npc/MovementPattern";
 
 const NpcMap: Record<NpcId, SetOptional<Except<Npc, "id">, "frame" | "movementPattern">> = {
   [NpcId.John]: {
-    effects: [{ messages: ["Make sure you read the signposts for helpful tips!"], type: EffectType.Message }],
+    effects: [
+      {
+        messages: ["Watch the brass plate on my patrol.", "When I step on it, the gate by the fence opens!"],
+        type: EffectType.Message,
+      },
+    ],
     frame: 20,
     movementPattern: MovementPattern.Clockwise,
   },

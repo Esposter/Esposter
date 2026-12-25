@@ -141,3 +141,19 @@ Each step taken in an encounter area SHALL increase the chance of a wild battle,
 - **GIVEN** the skip-encounters setting is on
 - **WHEN** the player walks through an encounter area
 - **THEN** no wild battle starts
+
+### Requirement: Home patrol gate
+
+Home SHALL show a brass pressure plate on John's patrol and a gate in the passage south of it. The plate and gate SHALL show when the gate admits entry. Other maps SHALL omit the gate.
+
+#### Scenario: The patrol opens a crossing
+
+- **GIVEN** the player is waiting beside the closed gate
+- **WHEN** John reaches the plate
+- **THEN** the markers turn turquoise, the bar lifts and the player can enter
+- **AND** the player can finish crossing if John steps off
+
+#### Scenario: Entering a building
+
+- **WHEN** the player enters either Home building
+- **THEN** the plate and gate disappear and the indoor grid uses its own terrain

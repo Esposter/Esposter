@@ -9,7 +9,7 @@ import { onCreate, onShutdown, Tilemap } from "vue-phaserjs";
 
 const worldSceneStore = useWorldSceneStore();
 const { releaseGridEngine } = worldSceneStore;
-const { tilemapKey } = storeToRefs(worldSceneStore);
+const { gridEngine, tilemapKey } = storeToRefs(worldSceneStore);
 // Runs on every tilemap the component builds, so the bounds follow the tilemap's own size rather than a number kept
 // Here
 const initializeBounds = (scene: SceneWithPlugins, tilemap: Tilemaps.Tilemap) => {
@@ -38,4 +38,5 @@ onShutdown((scene) => {
       initializeBounds(scene, tilemap);
     }"
   />
+  <DungeonsWorldMapPressureGate v-if="gridEngine && tilemapKey === TilemapKey.Home" :engine="gridEngine" />
 </template>

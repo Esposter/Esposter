@@ -24,7 +24,7 @@ export const createTilemapAssets = (newTilemap: Tilemaps.Tilemap) => {
     }
   }
 
-  createWorldGridEngine(tilemap.value).match((newGridEngine) => {
+  createWorldGridEngine(tilemap.value, tilemapKey.value).match((newGridEngine) => {
     gridEngine.value = markRaw(newGridEngine);
   }, console.error);
 };
