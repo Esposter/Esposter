@@ -4,16 +4,15 @@ import { fitCutMeshPieces } from "#src/services/genshinAssets/fit/fitCutMeshPiec
 import { toStackMesh } from "#src/services/genshinAssets/fit/toStackMesh";
 import { describe, expect, test } from "vitest";
 
-const CELL_METRES = 0.02;
-// The surface of a flat shape drawn in cells, each a character of its rows, the first row the highest: a wall wherever
-// A filled cell meets an empty one, and a front and a back
-const toCellMesh = (rows: readonly string[]): { faces: Vector[]; vertices: Vector[] } => {
+// The surface of a flat shape drawn in cells of the given side, each a character of its rows, the first row the
+// Highest: a wall wherever a filled cell meets an empty one, and a front and a back
+const toCellMesh = (rows: readonly string[], cellMetres: number): { faces: Vector[]; vertices: Vector[] } => {
   const faces: Vector[] = [];
   const vertices: Vector[] = [];
   const checkIsFilled = (column: number, row: number): boolean => rows[row]?.[column] === "#";
   const pushWall = (corners: readonly Vector[]): void => {
     const offset = vertices.length;
-    for (const [x, y, z] of corners) vertices.push([x * CELL_METRES, y * CELL_METRES, z * CELL_METRES]);
+    for (const [x, y, z] of corners) vertices.push([x * cellMetres, y * cellMetres, z * cellMetres]);
     faces.push([offset, offset + 1, offset + 2], [offset, offset + 2, offset + 3]);
   };
   for (const [row, cells] of rows.entries())
@@ -72,22 +71,27 @@ const toCellMesh = (rows: readonly string[]): { faces: Vector[]; vertices: Vecto
 const readFaceColour = (): Vector => [1, 1, 1];
 
 describe(fitCutMeshPieces, () => {
+  const cellMetres = 0.02;
+
   test("a guard's wings stand apart from its middle", () => {
     expect.hasAssertions();
 
-    const { faces, vertices } = toCellMesh([
-      "    #    ",
-      "#   #   #",
-      "#   #   #",
-      "#########",
-      "    #    ",
-      "    #    ",
-      "    #    ",
-      "    #    ",
-      "    #    ",
-      "    #    ",
-      "    #    ",
-    ]);
+    const { faces, vertices } = toCellMesh(
+      [
+        "    #    ",
+        "#   #   #",
+        "#   #   #",
+        "#########",
+        "    #    ",
+        "    #    ",
+        "    #    ",
+        "    #    ",
+        "    #    ",
+        "    #    ",
+        "    #    ",
+      ],
+      cellMetres,
+    );
     const stacks = fitCutMeshPieces(vertices, faces, readFaceColour);
 
     // The two wings, the middle between them, and the blade with the bar it runs into
@@ -97,11 +101,11 @@ describe(fitCutMeshPieces, () => {
   test("a blade is one stack along its length", () => {
     expect.hasAssertions();
 
-    const { faces, vertices } = toCellMesh(["##########"]);
+    const { faces, vertices } = toCellMesh(["##########"], cellMetres);
     const stacks = fitCutMeshPieces(vertices, faces, readFaceColour);
 
     expect(stacks.map(({ sections }) => sections.reduce((sum, { height }) => sum + height, 0))).toStrictEqual([
-      expect.closeTo(CELL_METRES * 10),
+      expect.closeTo(cellMetres * 10),
     ]);
   });
 
@@ -111,8 +115,8 @@ describe(fitCutMeshPieces, () => {
     const stacks = fitCutMeshPieces(
       [
         [0, 0, 0],
-        [CELL_METRES, 0, 0],
-        [CELL_METRES, 1, 0],
+        [cellMetres, 0, 0],
+        [cellMetres, 1, 0],
         [0, 1, 0],
       ],
       [
@@ -124,6 +128,6 @@ describe(fitCutMeshPieces, () => {
 
     const widths = toStackMesh(stacks).vertices.map(([x]) => x);
 
-    expect(Math.max(...widths) - Math.min(...widths)).toBeCloseTo(CELL_METRES);
+    expect(Math.max(...widths) - Math.min(...widths)).toBeCloseTo(cellMetres);
   });
 });
