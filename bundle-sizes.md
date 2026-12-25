@@ -4,19 +4,19 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4802493 | 4689.9 |
-| genshin-world              | **/*.d.ts                     | 2914359 | 2846.1 |
+| genshin-world              | **/*.js                       | 4890723 | 4776.1 |
+| genshin-world              | **/*.d.ts                     | 2922802 | 2854.3 |
 | @esposter/db               | **/*.js                       |  898367 |  877.3 |
-| genshin-interface          | **/*.d.ts                     |  709327 |  692.7 |
-| genshin-interface          | **/*.js                       |  694235 |  678.0 |
+| genshin-interface          | **/*.d.ts                     |  714632 |  697.9 |
+| genshin-interface          | **/*.js                       |  699641 |  683.2 |
 | genshin-text               | **/*.js                       |  644591 |  629.5 |
 | genshin-engine             | **/*.js                       |  376171 |  367.4 |
-| genshin-world              | index.d.ts                    |  302095 |  295.0 |
-| genshin-world              | style.css                     |  280098 |  273.5 |
+| genshin-world              | style.css                     |  321019 |  313.5 |
+| genshin-world              | index.d.ts                    |  302667 |  295.6 |
 | @esposter/db-schema        | **/*.js                       |  251938 |  246.0 |
-| genshin-world              | index.js                      |  249233 |  243.4 |
+| genshin-world              | index.js                      |  249688 |  243.8 |
 | vue-phaserjs               | **/*.d.ts                     |  222884 |  217.7 |
-| genshin-interface          | style.css                     |  199750 |  195.1 |
+| genshin-interface          | style.css                     |  200641 |  195.9 |
 | vue-threejs-headless       | **/*.d.ts                     |  139005 |  135.7 |
 | genshin-engine             | **/*.d.ts                     |  137331 |  134.1 |
 | @esposter/shared           | **/*.js                       |  136836 |  133.6 |
@@ -50,15 +50,15 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | hosted-assets              | **/*.js                       |   20989 |   20.5 |
 | math-expression-compiler   | index.d.ts                    |   20971 |   20.5 |
 | vue-survey-engine-headless | index.js                      |   19983 |   19.5 |
-| genshin-interface          | index.d.ts                    |   19119 |   18.7 |
+| genshin-interface          | index.d.ts                    |   19280 |   18.8 |
 | math-expression-compiler   | index.js                      |   18922 |   18.5 |
 | vue-block-editor-headless  | index.d.ts                    |   17146 |   16.7 |
 | trpc-nuxt-module           | **/*.js                       |   16398 |   16.0 |
 | @esposter/shared-node      | **/*.js                       |   15835 |   15.5 |
 | grid-engine-headless       | **/*.js                       |   15553 |   15.2 |
 | survey-expression          | index.d.ts                    |   15150 |   14.8 |
+| genshin-interface          | index.js                      |   15111 |   14.8 |
 | vue-block-editor-headless  | index.js                      |   15047 |   14.7 |
-| genshin-interface          | index.js                      |   15022 |   14.7 |
 | genshin-world              | definitions.js                |   14954 |   14.6 |
 | genshin-world              | definitions.d.ts              |   14953 |   14.6 |
 | @esposter/shared           | index.d.ts                    |   14708 |   14.4 |
@@ -189,4 +189,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 184 files, 15000899 bytes, 14649.3 KiB, 14.31 MiB
+**Total:** 184 files, 15151372 bytes, 14796.3 KiB, 14.45 MiB
