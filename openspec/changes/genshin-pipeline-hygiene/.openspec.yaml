@@ -2,6 +2,7 @@ schema: spec-driven
 affected_areas: [genshin]
 x-phase: 0
 x-model: claude-haiku-5-5
+x-waiting: "genshin-pipeline-provenance task 1.2, whose stamped fits its last three tasks move"
 x-touches:
   [
     "packages/shared-node/src/services/cache/**",
