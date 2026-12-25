@@ -18,7 +18,7 @@ export const readWikiJson = async <T>(
   });
   const bytes = await readBoundedBody(response.body, maxBytes);
   if (!bytes) return undefined;
-
-  const json: unknown = await new Response(bytes).json();
-  return checkIs(json) ? json : undefined;
+  // A body that is not JSON, such as a maintenance or challenge page, or an empty one, reads as absent too
+  const [settled] = await Promise.allSettled([new Response(bytes).json()]);
+  return settled?.status === "fulfilled" && checkIs(settled.value) ? settled.value : undefined;
 };
