@@ -1,7 +1,7 @@
 import type { Character } from "#src/models/Character";
 
-import { readStateFile } from "#src/services/readStateFile";
 import { getRosterCachePath } from "#src/services/roster/getRosterCachePath";
+import { readStateFile } from "#src/services/state/readStateFile";
 
 export const readRosterCache = (version: string, language: string): Character[] | undefined => {
   const cachePath = getRosterCachePath(version, language);

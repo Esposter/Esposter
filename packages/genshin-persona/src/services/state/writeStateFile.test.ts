@@ -1,5 +1,5 @@
 import { TEST_FILENAME } from "#src/services/constants.test";
-import { writeStateFile } from "#src/services/writeStateFile";
+import { writeStateFile } from "#src/services/state/writeStateFile";
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

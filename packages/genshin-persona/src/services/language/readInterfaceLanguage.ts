@@ -2,7 +2,7 @@ import type { GameLanguage } from "#src/generated/genshinText/models/GameLanguag
 
 import { checkIsGameLanguage } from "#src/generated/genshinText/services/checkIsGameLanguage";
 import { DEFAULT_LANGUAGE, INTERFACE_LANGUAGE_PATH } from "#src/services/constants";
-import { readStateFile } from "#src/services/readStateFile";
+import { readStateFile } from "#src/services/state/readStateFile";
 
 // The language every word the plugin writes is in. The game's fifteen are a list the plugin carries rather than
 // One it asks the data package for, so the state file is checked against it exactly on the session-start path, where

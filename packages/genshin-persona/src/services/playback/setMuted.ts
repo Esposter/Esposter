@@ -1,5 +1,5 @@
 import { MUTED_PATH } from "#src/services/constants";
-import { writeStateFile } from "#src/services/writeStateFile";
+import { writeStateFile } from "#src/services/state/writeStateFile";
 import { rmSync } from "node:fs";
 
 export const setMuted = (isMuted: boolean): void => {
