@@ -16,8 +16,10 @@ export const createGroundCapture = (size: number, resolution: number): GroundCap
   camera.rotation.x = -Math.PI / 2;
   camera.layers.set(TERRAIN_LAYER);
   const material = new MeshBasicNodeMaterial();
-  // @TODO: no upstream issue — mrdoob/three.js draws an opaque mesh's override material as a transparent one, blending
-  // Each colour by the alpha, here a height, so snow on a hill reads as green enough for grass
+  // @TODO: no upstream issue — mrdoob/three.js takes issues from its prior contributors alone for now, and the
+  // Reproduction to file is https://gist.github.com/Q16solver/e00d5997dac7418e46042d702eca2391. It blends an opaque
+  // Mesh's override material, multiplying each colour by the alpha, here a height, so snow on a hill reads as green
+  // Enough for grass
   material.blending = NoBlending;
   material.outputNode = vec4(attribute("color", "vec3"), positionWorld.y);
   return { camera, center: uniform(new Vector2()), material, renderTarget, size };

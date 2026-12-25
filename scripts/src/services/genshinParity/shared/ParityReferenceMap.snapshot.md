@@ -22,7 +22,7 @@ committed.
 | `character-weapons`                    | `CharacterScreen`           |                                                                           2.53% | 0.954 |  0.80% | 0.1003 |
 | `character-weapons-tabs`               | `CharacterScreen`           |                                                                           0.89% | 0.976 |  0.30% | 0.0453 |
 | `cooking-screen`                       | `CookingScreen`             |                                                                           1.17% | 0.938 |  0.53% | 0.0540 |
-| `court-of-fontaine-location`           | `WorldScreen`               |                                                                          21.15% | 0.224 | 16.61% | 0.6791 |
+| `court-of-fontaine-location`           | `WorldScreen`               |                                                                          20.46% | 0.420 | 15.45% | 0.6914 |
 | `crafting-strongbox`                   | `CraftingStrongbox`         |                                        pending: no screenshot of the screen yet |       |        |        |
 | `crafting-table`                       | `CraftingScreen`            |                                           pending: its recording is not on disk |       |        |        |
 | `dialogue-choices-line`                | `DialogueTalk`              |                                                                           8.70% | 0.925 |  1.94% | 0.2502 |
@@ -30,7 +30,7 @@ committed.
 | `dialogue-choices-speaker`             | `DialogueTalk`              |                                                                           6.37% | 0.798 |  4.63% | 0.2878 |
 | `dialogue-line`                        | `DialogueTalk`              |                                                                           8.52% | 0.987 |  1.64% | 0.2789 |
 | `dialogue-paimon-line`                 | `DialogueTalk`              |                                                                           8.56% | 0.962 |  1.36% | 0.2339 |
-| `everfrozen-earth-location`            | `WorldScreen`               |                                                                          25.51% | 0.223 | 21.60% | 0.7348 |
+| `everfrozen-earth-location`            | `WorldScreen`               |                                                                           5.80% | 0.313 |  4.46% | 0.2748 |
 | `exit-prompt`                          | `MenuExit`                  |                                                                           1.59% | 0.999 |  1.24% | 0.1205 |
 | `expedition-screen`                    | `ExpeditionScreen`          |                                                                           1.56% | 0.934 |  0.44% | 0.0674 |
 | `fishing-screen`                       | `FishingScreen`             |                                                                           0.05% | 0.998 |  0.03% | 0.0035 |
@@ -48,12 +48,12 @@ committed.
 | `hud-stamina-climb`                    | `HudScreen`                 |                                                                           0.62% | 0.787 |  0.75% | 0.0629 |
 | `hud-world-keys`                       | `HudScreen`                 |                                                                           2.07% | 0.983 |  1.52% | 0.1296 |
 | `hud-world-pickup`                     | `HudScreen`                 |                                                                           2.69% | 0.864 |  1.34% | 0.1277 |
-| `inazuma-city-location`                | `WorldScreen`               |                                                                          18.59% | 0.212 | 16.73% | 0.6035 |
+| `inazuma-city-location`                | `WorldScreen`               |                                                                          19.46% | 0.400 | 15.99% | 0.6467 |
 | `interaction-prompts-jueyun-chili`     | `InteractionPromptList`     |                                                                           4.63% | 0.954 |  1.79% | 0.2034 |
 | `interaction-prompts-pickup`           | `InteractionPromptList`     |                                                                           5.07% | 0.937 |  2.64% | 0.2181 |
 | `inventory-food`                       | `InventoryScreen`           |                                                                           3.00% | 0.994 |  1.96% | 0.1851 |
 | `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.38% | 0.855 |  2.06% | 0.2405 |
-| `liyue-harbor-location`                | `WorldScreen`               |                                                                          19.84% | 0.391 | 17.24% | 0.6757 |
+| `liyue-harbor-location`                | `WorldScreen`               |                                                                          22.15% | 0.253 | 18.73% | 0.7381 |
 | `loading-startup`                      | `LoadingStartup`            |                                                                           0.07% | 0.765 |  0.04% | 0.0027 |
 | `login-dawn-title`                     | `LoginScreen`               |                                                                          10.83% | 0.460 |  7.81% | 0.4328 |
 | `login-day-title`                      | `LoginScreen`               |                                                                          12.91% | 0.336 |  9.95% | 0.4660 |
@@ -83,12 +83,12 @@ committed.
 | `menu-world-level-prompt-hover`        | `MenuWorldLevelPrompt`      |                                      pending: no screenshot of this variant yet |       |        |        |
 | `menu-world-level-prompt-pressed`      | `MenuWorldLevelPrompt`      |                                      pending: no screenshot of this variant yet |       |        |        |
 | `menu-world-level-prompt-revert`       | `MenuWorldLevelPrompt`      |                                      pending: no screenshot of this variant yet |       |        |        |
-| `mondstadt-city-location`              | `WorldScreen`               |                                                                          22.94% | 0.314 | 20.86% | 0.6845 |
-| `nasha-town-location`                  | `WorldScreen`               |                                                                          32.68% | 0.291 | 27.56% | 0.7918 |
+| `mondstadt-city-location`              | `WorldScreen`               |                                                                          22.29% | 0.338 | 18.83% | 0.6995 |
+| `nasha-town-location`                  | `WorldScreen`               |                                                                          28.77% | 0.331 | 22.42% | 0.7653 |
 | `paimon-menu`                          | `MenuPaimon`                |                                                                           3.73% | 0.930 |  1.92% | 0.2058 |
 | `paimons-bargains-screen`              | `PaimonsBargainsScreen`     |                                                                           5.96% | 0.735 |  3.25% | 0.2717 |
 | `party-screen`                         | `PartyScreen`               |                                                                           4.26% | 0.366 |  2.51% | 0.1582 |
-| `people-of-the-springs-location`       | `WorldScreen`               |                                                                          22.29% | 0.222 | 17.64% | 0.7110 |
+| `people-of-the-springs-location`       | `WorldScreen`               |                                                                          23.77% | 0.449 | 18.42% | 0.7351 |
 | `props-fixture`                        | `PropsFixture`              |                                                                           0.00% | 1.000 |  0.00% | 0.0000 |
 | `publisher-splash`                     | `SplashPublisher`           |                                                                           0.07% | 1.000 |  0.01% | 0.0036 |
 | `quest-screen`                         | `QuestScreen`               |                                                                           2.11% | 0.941 |  1.02% | 0.1004 |
@@ -107,7 +107,7 @@ committed.
 | `splash-title-korean`                  | `SplashTitle`               |                                      pending: no screenshot of this variant yet |       |        |        |
 | `statue-blessing`                      | `StatueScreen`              |                                                                           4.96% | 0.939 |  4.07% | 0.2347 |
 | `statue-worship`                       | `StatueWorship`             |                                                                           2.29% | 0.755 |  1.29% | 0.1511 |
-| `sumeru-city-location`                 | `WorldScreen`               |                                                                          23.87% | 0.271 | 21.33% | 0.6945 |
+| `sumeru-city-location`                 | `WorldScreen`               |                                                                          23.08% | 0.391 | 18.86% | 0.6991 |
 | `title-splash`                         | `SplashTitle`               |                                                                           0.20% | 1.000 |  0.01% | 0.0089 |
 | `title-splash-mainland`                | `SplashTitle`               |                                                                           1.89% | 0.991 |  0.89% | 0.0807 |
 | `weapon-screen`                        | `WeaponScreen`              |                                                                           1.90% | 0.962 |  0.64% | 0.0820 |
@@ -117,7 +117,7 @@ committed.
 | `weapon-screen-rank-five`              | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
 | `weapon-screen-refine`                 | `WeaponScreen`              |                                                                           2.88% | 0.886 |  0.96% | 0.1008 |
 | `weapon-screen-two-star`               | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
-| `windrise-statue-day`                  | `WorldScreen`               |                                                                          26.00% | 0.318 | 26.37% | 0.7571 |
+| `windrise-statue-day`                  | `WorldScreen`               |                                                                          25.53% | 0.407 | 25.75% | 0.7512 |
 | `wish-screen`                          | `WishScreen`                |                                                                           9.02% | 0.627 |  6.18% | 0.2759 |
 | `world-level-dialog`                   | `MenuWorldLevelDialog`      |                                                                           5.74% | 0.864 |  1.72% | 0.1914 |
 | `world-level-dialog-lowered`           | `MenuWorldLevelDialog`      |                                      pending: no screenshot of this variant yet |       |        |        |
@@ -133,8 +133,8 @@ drawn away from the reference shows on its own row.
 
 | Layer                                  | Coverage | Colour |   Tone |   FLIP |
 | :------------------------------------- | -------: | -----: | -----: | -----: |
-| `court-of-fontaine-location/frame`     |   100.0% |  15.37 | 16.61% | 0.6791 |
-| `court-of-fontaine-location/sky`       |   100.0% |  15.37 | 16.61% | 0.6791 |
+| `court-of-fontaine-location/frame`     |   100.0% |  14.39 | 15.45% | 0.6914 |
+| `court-of-fontaine-location/sky`       |   100.0% |  14.39 | 15.45% | 0.6914 |
 | `everfrozen-earth-location/frame`      |   100.0% |  25.24 | 19.17% | 0.6961 |
 | `everfrozen-earth-location/sky`        |   100.0% |  25.24 | 19.17% | 0.6961 |
 | `inazuma-city-location/frame`          |   100.0% |  12.18 | 16.73% | 0.6035 |
@@ -177,17 +177,18 @@ drawn away from the reference shows on its own row.
 | `login-night-title/Bridges`            |     2.3% |  16.80 |  7.92% | 0.5129 |
 | `login-night-title/Towers`             |    37.0% |  10.28 |  7.52% | 0.4236 |
 | `login-night-title/sky`                |    48.3% |   3.41 |  5.64% | 0.3006 |
-| `mondstadt-city-location/frame`        |   100.0% |  17.86 | 20.87% | 0.6846 |
-| `mondstadt-city-location/sky`          |   100.0% |  17.86 | 20.87% | 0.6846 |
-| `nasha-town-location/frame`            |   100.0% |  21.40 | 27.56% | 0.7918 |
-| `nasha-town-location/sky`              |   100.0% |  21.40 | 27.56% | 0.7918 |
+| `mondstadt-city-location/frame`        |   100.0% |  14.09 | 18.83% | 0.6995 |
+| `mondstadt-city-location/Ground`       |    87.1% |  12.92 | 17.43% | 0.6885 |
+| `mondstadt-city-location/sky`          |    12.9% |  24.71 | 28.31% | 0.7732 |
+| `nasha-town-location/frame`            |   100.0% |  17.85 | 22.42% | 0.7653 |
+| `nasha-town-location/sky`              |   100.0% |  17.85 | 22.42% | 0.7653 |
 | `people-of-the-springs-location/frame` |   100.0% |  16.47 | 17.64% | 0.7110 |
 | `people-of-the-springs-location/sky`   |   100.0% |  16.47 | 17.64% | 0.7110 |
 | `sumeru-city-location/frame`           |   100.0% |  14.45 | 21.33% | 0.6945 |
 | `sumeru-city-location/sky`             |   100.0% |  14.45 | 21.33% | 0.6945 |
-| `windrise-statue-day/frame`            |   100.0% |  25.91 | 26.37% | 0.7571 |
-| `windrise-statue-day/Statue`           |     0.8% |  36.89 | 14.16% | 0.6831 |
-| `windrise-statue-day/Oak`              |    32.5% |  24.80 | 25.20% | 0.7258 |
-| `windrise-statue-day/Paving`           |     0.5% |  44.07 | 14.30% | 0.7552 |
-| `windrise-statue-day/Ground`           |    58.8% |  29.89 | 25.32% | 0.7613 |
-| `windrise-statue-day/sky`              |     7.4% |  41.95 | 42.02% | 0.8697 |
+| `windrise-statue-day/frame`            |   100.0% |  25.75 | 25.75% | 0.7512 |
+| `windrise-statue-day/Statue`           |     0.8% |  35.86 | 13.27% | 0.6801 |
+| `windrise-statue-day/Oak`              |    32.5% |  28.65 | 27.34% | 0.7266 |
+| `windrise-statue-day/Paving`           |     0.5% |  40.90 | 12.99% | 0.7441 |
+| `windrise-statue-day/Ground`           |    58.8% |  28.26 | 23.27% | 0.7518 |
+| `windrise-statue-day/sky`              |     7.4% |  40.53 | 40.71% | 0.8624 |
