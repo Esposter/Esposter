@@ -21,7 +21,6 @@ import { computeJumpLandmarkTextKey } from "#src/services/map/computeJumpLandmar
 import { tapActionKey } from "#src/services/shared/tapActionKey";
 import { ABYSS_ENTRANCE_INTERACTABLE_ID, ABYSS_ENTRANCE_POSITION } from "#src/services/spiralAbyss/constants";
 import { computeStatueInteractables } from "#src/services/statue/computeStatueInteractables";
-import { OCULUS_REGION_ID } from "#src/services/statue/constants";
 import { getStatueRegionId } from "#src/services/statue/getStatueRegionId";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
@@ -214,10 +213,10 @@ export const useWorldInteractables = ({
     if (!checkIsWorldInPlay()) return;
     const interactable = readInteraction(inputState, delta);
     const touchedOculus = findTouchedOculus();
-    if (touchedOculus) collectOculus(OCULUS_REGION_ID, touchedOculus);
+    if (touchedOculus) collectOculus(touchedOculus.regionId, touchedOculus.place);
     const isNearStatue = interactionPrompts.value.interactables.some(
       ({ id, kind }) =>
-        kind === InteractionKind.Activate && unlockedLandmarkIds.value.has(id) && getStatueRegionId(id) !== undefined,
+        kind === InteractionKind.Activate && unlockedLandmarkIds.value.has(id) && Boolean(getStatueRegionId(id)),
     );
     stepAutoRecover({ deltaSeconds: delta, getMaxHealth: getMemberMaxHealth, isNearStatue, party });
     dispatchInteraction(interactable);

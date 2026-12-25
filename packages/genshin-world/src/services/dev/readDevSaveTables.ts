@@ -53,7 +53,12 @@ export const readDevSaveTables = async (
     materialDataMap,
     nameText,
     reliquaryPieceEntryMap: createReliquaryPieceEntryMap(reliquarySets),
-    waypointLandmarks: regionLandmarks.flat().filter((landmark) => landmark.kind === LandmarkKind.TeleportWaypoint),
+    unlockableLandmarks: regionLandmarks
+      .flat()
+      .filter(
+        (landmark) =>
+          landmark.kind === LandmarkKind.StatueOfTheSeven || landmark.kind === LandmarkKind.TeleportWaypoint,
+      ),
     weaponDataMap: statTables.weaponDataMap,
   };
 };

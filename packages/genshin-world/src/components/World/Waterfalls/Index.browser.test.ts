@@ -1,6 +1,7 @@
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 
 import WaterfallScene from "#src/components/World/Waterfalls/Index.vue";
+import { RegionId } from "#src/models/shared/RegionId";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createWaterUniforms } from "genshin-engine";
 import { Mesh, Vector3 } from "three";
@@ -14,7 +15,7 @@ describe("worldWaterfallsScene", () => {
     const region: LoadedRegion = {
       enemyCamps: [],
       goToPlaces: [],
-      id: "id",
+      id: RegionId.Mondstadt,
       landmarks: [],
       outcropPlaces: [],
       regionPalettes: {},

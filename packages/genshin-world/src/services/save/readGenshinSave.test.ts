@@ -17,6 +17,7 @@ import { DestroyRule } from "#src/models/inventory/DestroyRule";
 import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
 import { QuestId } from "#src/models/quest/QuestId";
+import { RegionId } from "#src/models/shared/RegionId";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { COMMISSION_UNLOCK_RANK, COMMISSIONS_PER_DAY } from "#src/services/commission/constants";
 import { getFishingStockKey } from "#src/services/fishing/getFishingStockKey";
@@ -68,7 +69,7 @@ describe(readGenshinSave, () => {
   const FROSTBEARING_TREE_PROGRESS = { heldCounts: { 1001: 3 }, level: 2 };
   // A region's statues offered to: the Oculi held toward its next level and the level it has reached, and one Oculus
   // Found in it
-  const STATUE_REGION_ID = "1";
+  const STATUE_REGION_ID = RegionId.Mondstadt;
   const STATUE_REGION_PROGRESS = { claimedLevel: 0, heldCount: 1, level: 2 };
   const FOUND_OCULUS_ID = "2";
   // A Seelie settled in its court and a puzzle solved, each by its id

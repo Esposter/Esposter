@@ -4,6 +4,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { WorldEffectKind } from "#src/models/effects/WorldEffectKind";
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { ENERGY_DROP_SECONDS } from "#src/services/effects/constants";
 import { STURDY_HEALTH } from "#src/services/enemy/constants.test";
 import { createSturdyEnemy } from "#src/services/enemy/createSturdyEnemy.test";
@@ -13,7 +14,6 @@ import { createKitCombatant } from "#src/services/kit/createKitCombatant.test";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { dealKitEnemyDamage } from "#src/services/kit/dealKitEnemyDamage";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
-import { NATLAN_REGION_ID } from "#src/services/natlan/constants";
 import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test } from "vitest";
 
@@ -31,7 +31,7 @@ const createNatlanTeam = () => {
         if (event.kind === KitEventKind.NightsoulBurst) bursts.push(event);
       },
     },
-    { level: 90, regionId: NATLAN_REGION_ID },
+    { level: 90, regionId: RegionId.Natlan },
   );
   const context = createKitTestContext(striker, {
     characterIdCombatantMap: new Map([[striker.characterId, striker]]),

@@ -1,4 +1,5 @@
 import { ChestKind } from "#src/models/chest/ChestKind";
+import { RegionId } from "#src/models/shared/RegionId";
 
 // A timed monument goes out this many seconds after it was last lit
 // Provisional: a recording of a timed monument going out, on the roadmap's References sought list, until then
@@ -39,7 +40,7 @@ export const TIME_TRIAL_CHEST_KIND = ChestKind.Exquisite;
 export const SEELIE_FOLLOW_DISTANCE = 10;
 // The region whose Shrines of Depths the world holds: the shrines the map marks in Mondstadt, and the keys that open
 // Them are the ones of the same region, the region's key being the one a shrine names by its region
-export const SHRINE_REGION_ID = "mondstadt";
+export const SHRINE_REGION_ID = RegionId.Mondstadt;
 // The chest an open Shrine of Depths holds: the Shrine of Depths page gives each shrine a Luxurious chest, so it is not
 // Provisional, and the chests change opens it as it opens any Luxurious chest
 export const SHRINE_CHEST_KIND = ChestKind.Luxurious;

@@ -1,7 +1,7 @@
 import type { Catalogue } from "genshin-world";
 
 import { findResidentAreaId } from "#src/services/genshinAssets/residents/findResidentAreaId";
-import { WorldLayer } from "genshin-world/definitions";
+import { RegionId, WorldLayer } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 // An area whose outline is the square between the two x values and z from 0 to 100
@@ -22,7 +22,7 @@ const square = (id: string, minX: number, maxX: number) => ({
 
 describe(findResidentAreaId, () => {
   const catalogue: Catalogue = {
-    regions: [{ areas: [square("a", 0, 100), square("b", 100, 200)], id: "a", name: "a" }],
+    regions: [{ areas: [square("a", 0, 100), square("b", 100, 200)], id: RegionId.Mondstadt, name: "a" }],
   };
   // The east landmark is the nearest to a place in the west area's east edge, which the outline files under the west
   // Area

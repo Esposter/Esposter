@@ -2,6 +2,7 @@ import type { ChestPlace } from "#src/models/chest/ChestPlace";
 import type { CooldownGroupReadyAtMap } from "#src/models/gadget/CooldownGroupReadyAtMap";
 import type { GadgetRow } from "#src/models/gadget/GadgetRow";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { GroundPoint, InputState } from "genshin-engine";
 import type { Object3D } from "three";
 import type { Ref } from "vue";
@@ -37,9 +38,9 @@ export const useWorldGadgets = ({
   settledSeelieIds,
 }: {
   characterBody: Object3D;
-  getRegionChestPlaces: (regionId: string) => readonly ChestPlace[];
-  getRegionIdAt: (position: GroundPoint) => string;
-  getRegionPuzzlePlaces: (regionId: string) => readonly PuzzlePlace[];
+  getRegionChestPlaces: (regionId: "" | RegionId) => readonly ChestPlace[];
+  getRegionIdAt: (position: GroundPoint) => "" | RegionId;
+  getRegionPuzzlePlaces: (regionId: "" | RegionId) => readonly PuzzlePlace[];
   inputState: InputState;
   openedChestIds: Readonly<Ref<ReadonlySet<string>>>;
   // Places the gadget the player used at the feet it was used at, in the home realm or the open world

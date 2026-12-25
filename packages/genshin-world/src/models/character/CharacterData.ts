@@ -7,6 +7,7 @@ import { BodyType } from "#src/models/character/BodyType";
 import { characterAscensionPhaseSchema } from "#src/models/character/CharacterAscensionPhase";
 import { growAttributeSchema } from "#src/models/character/GrowAttribute";
 import { Element } from "#src/models/shared/Element";
+import { RegionId } from "#src/models/shared/RegionId";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { MAX_RARITY } from "#src/services/shared/constants";
 import { z } from "zod";
@@ -25,7 +26,7 @@ export interface CharacterData {
   initialWeaponId: number;
   nameTextId: string;
   rarity: number;
-  regionId?: string | undefined;
+  regionId?: RegionId | undefined;
   weaponType: WeaponType;
 }
 
@@ -39,6 +40,6 @@ export const characterDataSchema = z.object({
   initialWeaponId: z.int().positive(),
   nameTextId: z.string().min(1),
   rarity: z.int().min(1).max(MAX_RARITY),
-  regionId: z.string().min(1).optional(),
+  regionId: z.enum(RegionId).optional(),
   weaponType: z.enum(WeaponType),
 }) satisfies z.ZodType<CharacterData>;

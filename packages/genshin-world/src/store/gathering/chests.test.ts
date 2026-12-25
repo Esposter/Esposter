@@ -9,6 +9,7 @@ import { ChestKind } from "#src/models/chest/ChestKind";
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { SeelieState } from "#src/models/puzzle/SeelieState";
+import { RegionId } from "#src/models/shared/RegionId";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
 import { getGameDataRecord } from "#src/services/data/getGameDataRecord";
@@ -60,7 +61,7 @@ const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, 
   const worldAdventureRankStore = useWorldAdventureRankStore();
   vi.spyOn(worldAdventureRankStore, "gainWorldAdventureExp").mockImplementation(() => {});
   // The scene's region chest map, which the session hands in as a getter and each record enters as it arrives
-  const regionChestMap = shallowReactive(new Map<string, ChestPlace[]>());
+  const regionChestMap = shallowReactive(new Map<RegionId, ChestPlace[]>());
   const worldChestsStore = useWorldChestsStore();
   worldChestsStore.start({ getRegionChestMap: () => regionChestMap, openedChestIds: new Set(), random: () => 0 });
   const { chestInteractables, openedChestIds } = storeToRefs(worldChestsStore);
@@ -75,7 +76,7 @@ describe(useWorldChestsStore, () => {
 
   const SEELIE_ID = "a";
   const SEELIE_CHEST_ID = `${SEELIE_CHEST_ID_PREFIX}${SEELIE_ID}`;
-  const LIYUE_REGION_ID = "a";
+  const LIYUE_REGION_ID = RegionId.Liyue;
   const LIYUE_CHEST_ID = "b";
   const gameDataBaseUrl = "a";
   const LIYUE_CHESTS_URL = getHostedAssetUrl(gameDataBaseUrl, getGameDataRecord(GameDataKeys.chests.liyue));

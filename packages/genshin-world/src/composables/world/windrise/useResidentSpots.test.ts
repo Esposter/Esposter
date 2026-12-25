@@ -5,6 +5,7 @@ import type { Camera } from "three";
 import type { SceneClock } from "vue-threejs-headless";
 
 import { useResidentSpots } from "#src/composables/world/windrise/useResidentSpots";
+import { RegionId } from "#src/models/shared/RegionId";
 import { DAY_END_MINUTES, DAY_START_MINUTES } from "#src/services/resident/constants";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
@@ -27,7 +28,7 @@ vi.mock(import("vue-threejs-headless"), async (importOriginal) => ({
 const createRegionData = (resident: Resident): RegionData => ({
   enemyCamps: [],
   goToPlaces: [],
-  id: "id",
+  id: RegionId.Mondstadt,
   landmarks: [],
   outcropPlaces: [],
   residents: [resident],

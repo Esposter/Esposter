@@ -41,6 +41,14 @@ describe(toStatueLevelRow, () => {
     });
   });
 
+  test("should pay nothing at a level that names no reward", () => {
+    expect.hasAssertions();
+
+    const levelRow: ExcelCityLevelupRow = { actionVec: [], cityId: 3, consumeItem: {}, level: 1, sceneId: 3 };
+
+    expect(toStatueLevelRow(levelRow, undefined).rewards).toStrictEqual([]);
+  });
+
   test("should give no stamina to a level without an improve-stamina action", () => {
     expect.hasAssertions();
 

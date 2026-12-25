@@ -19,7 +19,7 @@ flowchart TD
 
 ## The fit
 
-Mondstadt is the first region fitted. The waypoints command writes the Teleport Waypoints of the regions `WAYPOINT_REGIONS` names (`scripts/src/services/genshinAssets/shared/constants.ts`, which holds `mondstadt` alone), and the Statues of the New Moon of the regions `NEW_MOON_STATUE_REGIONS` names (`nod-krai`, whose statues the official map labels with the Statue of The Seven's label in its own map area).
+The waypoints command writes every region's Teleport Waypoints and statues in one pass over `RegionId`, the closed set of the world's regions (`packages/genshin-world/src/models/shared/RegionId.ts`). Each region's row of `InteractiveMapRegionMap` names its area on the official map and the kind of statue the map's statue label marks there: the Statue of The Seven, or in Nod-Krai the Statue of the New Moon. The table is keyed by `RegionId`, so a region added to the set fails the typecheck until it has its row (`scripts/src/services/genshinAssets/points/InteractiveMapRegionMap.ts`).
 
 - **Only ground waypoints pair.** A waypoint is a point the official map labels as a Teleport Waypoint on the ground layer, within the region's own map area. Waypoints on a floor under the ground are never listed (`scripts/src/services/genshinAssets/fit/toPairedLandmarks.ts`). Each one is matched to a transport point of the scene under the fitted similarity, within the fit's bar (`INTERACTIVE_MAP_FIT_BAR` in `scripts/src/services/genshinAssets/points/constants.ts`, used at `scripts/src/services/genshinAssets/fit/toPairedLandmarks.ts`), and a transport point no waypoint pairs with gives none.
 - **Each waypoint carries its arrival.** `toLandmarkArrival` carries the transport point's place and turn round the world's origin into the region's axes, as every other place is, and takes its height over the world's ground at that place (`scripts/src/services/genshinAssets/shared/toLandmarkArrival.ts`). The waypoint's own position, rotation and height offset are that arrival's values, so the place it stands at and the place a jump lands are the same.
@@ -44,30 +44,33 @@ Mondstadt is the first region fitted. The waypoints command writes the Teleport 
 
 ## Key files
 
-| File                                                                       | Role                                                                                                  |
-| :------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/services/transPoint/computeLandmarkPointId.ts` | A landmark's scene point: a statue's by its map, a waypoint's by its id                               |
-| `scripts/src/services/genshinAssets/fit/toPairedLandmarks.ts`              | Pairs each ground label of one kind with a transport point and builds its landmark                    |
-| `scripts/src/services/genshinAssets/fit/fitRegionWaypoints.ts`             | Writes each fitted region's waypoints into its region file and landmarks file                         |
-| `scripts/src/services/genshinAssets/commands/waypointsCommand.ts`          | The `waypoints` command of `genshin:assets`                                                           |
-| `scripts/src/services/genshinAssets/shared/toLandmarkArrival.ts`           | A transport point as a landmark's arrival                                                             |
-| `scripts/src/services/genshinAssets/fit/fitRegionLandmarks.ts`             | Gives each statue its arrival from its scene point                                                    |
-| `scripts/src/services/genshinAssets/world/readSceneTransportPoints.ts`     | Reads every transport point of the scene                                                              |
-| `scripts/src/services/genshinAssets/shared/constants.ts`                   | `WAYPOINT_REGIONS` and `NEW_MOON_STATUE_REGIONS`, the regions whose waypoints and statues are written |
-| `scripts/src/services/genshinAssets/points/constants.ts`                   | `INTERACTIVE_MAP_FIT_BAR` and the waypoint's label on the official map                                |
-| `packages/genshin-world/src/models/world/WaypointLandmark.ts`              | The Teleport Waypoint landmark, its arrival required                                                  |
-| `packages/genshin-world/src/models/world/StatueOfTheNewMoonLandmark.ts`    | The Statue of the New Moon landmark, its arrival required                                             |
-| `packages/genshin-world/src/models/world/LandmarkArrival.ts`               | A landmark's arrival: place, turn and height                                                          |
-| `packages/genshin-world/src/models/world/BaseLandmark.ts`                  | The fields every landmark has, and the optional arrival                                               |
-| `packages/genshin-world/src/services/map/constants.ts`                     | `JUMP_LANDMARK_KINDS`, the kinds a jump lands at                                                      |
-| `packages/genshin-world/src/services/map/computeJumpPose.ts`               | Where a jump lands and which way it faces                                                             |
-| `packages/genshin-world/src/store/world/map.ts`                            | Unlocks landmarks, reads every region's jump landmarks once, and offers the unlocked ones             |
-| `packages/genshin-world/src/data/regions/mondstadt.json`                   | Mondstadt's landmarks, its waypoints among them                                                       |
+| File                                                                       | Role                                                                                      |
+| :------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/services/transPoint/computeLandmarkPointId.ts` | A landmark's scene point: a statue's by its map, a waypoint's by its id                   |
+| `scripts/src/services/genshinAssets/fit/toPairedLandmarks.ts`              | Pairs each ground label of one kind with a transport point and builds its landmark        |
+| `scripts/src/services/genshinAssets/fit/fitRegionWaypoints.ts`             | Writes each fitted region's waypoints and statues into its region file and landmarks file |
+| `scripts/src/services/genshinAssets/commands/waypointsCommand.ts`          | The `waypoints` command of `genshin:assets`                                               |
+| `scripts/src/services/genshinAssets/shared/toLandmarkArrival.ts`           | A transport point as a landmark's arrival                                                 |
+| `scripts/src/services/genshinAssets/fit/fitRegionLandmarks.ts`             | Gives each statue its arrival from its scene point                                        |
+| `scripts/src/services/genshinAssets/world/readSceneTransportPoints.ts`     | Reads every transport point of the scene                                                  |
+| `scripts/src/services/genshinAssets/points/InteractiveMapRegionMap.ts`     | Each region's area on the official map and the kind of statue it holds                    |
+| `packages/genshin-world/src/models/shared/RegionId.ts`                     | The closed set of regions every per-region table is keyed by                              |
+| `packages/genshin-world/src/services/world/parsePointLandmarkId.ts`        | Reads a waypoint's or a statue's region, kind and scene point from its id                 |
+| `scripts/src/services/genshinAssets/points/constants.ts`                   | `INTERACTIVE_MAP_FIT_BAR` and the waypoint's label on the official map                    |
+| `packages/genshin-world/src/models/world/WaypointLandmark.ts`              | The Teleport Waypoint landmark, its arrival required                                      |
+| `packages/genshin-world/src/models/world/StatueOfTheNewMoonLandmark.ts`    | The Statue of the New Moon landmark, its arrival required                                 |
+| `packages/genshin-world/src/models/world/LandmarkArrival.ts`               | A landmark's arrival: place, turn and height                                              |
+| `packages/genshin-world/src/models/world/BaseLandmark.ts`                  | The fields every landmark has, and the optional arrival                                   |
+| `packages/genshin-world/src/services/map/constants.ts`                     | `JUMP_LANDMARK_KINDS`, the kinds a jump lands at                                          |
+| `packages/genshin-world/src/services/map/computeJumpPose.ts`               | Where a jump lands and which way it faces                                                 |
+| `packages/genshin-world/src/store/world/map.ts`                            | Unlocks landmarks, reads every region's jump landmarks once, and offers the unlocked ones |
+| `packages/genshin-world/src/data/regions/mondstadt.json`                   | Mondstadt's landmarks, its waypoints among them                                           |
 
 ## Notes
 
-- **A waypoint's first unlock pays its point's reward.** `computeLandmarkPointId` keys each waypoint, and each Statue of the New Moon, by the point its id ends in (`packages/genshin-world/src/services/transPoint/computeLandmarkPointId.ts`), so its Primogems and Adventure EXP are the point's row, as the [map unlocking](../map-unlocking/design.md) page sets out, and the waypoints in points 1865 to 2051 pay nothing (`{data-root}/genshin-parity/text/ExcelBinOutput/TransPointRewardConfigData.json` holds no row for those points, and `packages/genshin-world/src/data/regions/mondstadt.json` holds the waypoints in that range, identified by the number after each id's last hyphen). The transport-point achievement counts only the statue `LandmarkIdStatuePointIdMap` names (`packages/genshin-world/src/services/statue/computeUnlockedStatuePointIds.ts`, over a map that holds only `windrise-statue-of-the-seven`), so a waypoint's unlock counts toward it not at all.
-- **A further region joins `WAYPOINT_REGIONS` once its map fit is checked**, in `scripts/src/services/genshinAssets/shared/constants.ts`.
+- **A waypoint's first unlock pays its point's reward.** `computeLandmarkPointId` keys each waypoint and each statue by the point its id ends in (`packages/genshin-world/src/services/transPoint/computeLandmarkPointId.ts`), so its Primogems and Adventure EXP are the point's row, as the [map unlocking](../map-unlocking/design.md) page sets out, and the waypoints in points 1865 to 2051 pay nothing (`{data-root}/genshin-parity/text/ExcelBinOutput/TransPointRewardConfigData.json` holds no row for those points, and `packages/genshin-world/src/data/regions/mondstadt.json` holds the waypoints in that range, identified by the number after each id's last hyphen). The transport-point achievement counts only a Statue of The Seven (`packages/genshin-world/src/store/world/map.ts`), so a waypoint's unlock counts toward it not at all.
+- **An id says what it names.** A waypoint's or a statue's id is its region, its kind's word and its scene point, such as `mondstadt-seven-statue-4`, written by `toPointLandmarkId` and read back by `parsePointLandmarkId` (`packages/genshin-world/src/services/world/`). The save holds ids alone and is read before any region is, so a statue is told from a waypoint, and its region known, with no region loaded.
+- **A statue its prefab places keeps that place.** Windrise's statue stands where its prefab does (`scripts/src/services/genshinAssets/fit/fitRegionLandmarks.ts`), so the waypoints command leaves it as it is and writes the others at their transport points.
 
 ## Sources
 

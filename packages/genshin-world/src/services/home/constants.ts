@@ -1,5 +1,7 @@
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 
+import { RegionId } from "#src/models/shared/RegionId";
+
 // The lowest rank a Trust Rank or an Adeptal Energy rank can read as, the first row of each table
 export const HOME_MINIMUM_RANK = 1;
 // The Adventure Rank the Serenitea Pot opens the realm at, and below which it does not
@@ -41,7 +43,7 @@ export const HOME_TUBBY_NPC_ID = 13276;
 // Provisional, made up until the PC exports the realm layout: the region a pot set down in the open world is in, which
 // The realm returns the player to, the island's ground and radius, the spawn the player lands at, and the two standing
 // Points
-export const HOME_STAND_IN_POT_REGION_ID = "mondstadt";
+export const HOME_STAND_IN_POT_REGION_ID = RegionId.Mondstadt;
 export const HOME_REALM_GROUND_HEIGHT = 0;
 export const HOME_REALM_ISLAND_RADIUS = 40;
 export const HOME_REALM_SPAWN: WorldJumpPose = { heightOffset: 0, point: { x: 0, z: 0 }, yaw: 0 };

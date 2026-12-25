@@ -12,6 +12,7 @@ import { ARCHITECTURE_VIEW_METRES } from "#src/services/genshinAssets/world/cons
 import { readCapitalWorldPlace } from "#src/services/genshinAssets/world/readCapitalWorldPlace";
 import { selectArchitectureInView } from "#src/services/genshinAssets/world/selectArchitectureInView";
 import { selectLostArchitectureInView } from "#src/services/genshinAssets/world/selectLostArchitectureInView";
+import { checkIsRegionId } from "genshin-world/definitions";
 
 // A component's scene hierarchy as the tree command prints it: its tops, or the subtrees named, kept to a block and
 // Pruned to a depth, then its lost fathers and unplaced spawns and, for a capital, the architecture in its view
@@ -36,7 +37,7 @@ export const composeTreeReport = async (
     `unplaced spawns: ${unplacedSpawnCount} tops collapsed at the origin, dropped from the witness`,
     `lost fathers: ${lostFathers.length}`,
   ];
-  if (RegionCapitalMap[component]) {
+  if (checkIsRegionId(component) && RegionCapitalMap[component]) {
     const place = await readCapitalWorldPlace(component);
     const placements = await readComponentPlacements(component, { isCopied: true });
     lines.push(

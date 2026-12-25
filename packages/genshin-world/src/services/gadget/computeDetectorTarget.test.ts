@@ -2,6 +2,7 @@ import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 
 import { GadgetKind } from "#src/models/gadget/GadgetKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { computeDetectorTarget } from "#src/services/gadget/computeDetectorTarget";
 import {
   CHEST_PLACES,
@@ -22,7 +23,7 @@ describe(computeDetectorTarget, () => {
   test("a compass points to the nearest box in its city", () => {
     expect.hasAssertions();
 
-    const compass = createGadgetRow({ region: "a" });
+    const compass = createGadgetRow({ region: RegionId.Mondstadt });
 
     expect(
       computeDetectorTarget(compass, {
@@ -72,7 +73,7 @@ describe(computeDetectorTarget, () => {
   test("a gadget that is not a detector points to nothing, though it names a city", () => {
     expect.hasAssertions();
 
-    const device = createGadgetRow({ kind: GadgetKind.Device, region: "a" });
+    const device = createGadgetRow({ kind: GadgetKind.Device, region: RegionId.Mondstadt });
 
     expect(
       computeDetectorTarget(device, {

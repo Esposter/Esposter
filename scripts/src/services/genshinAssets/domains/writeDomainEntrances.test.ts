@@ -12,7 +12,7 @@ import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWo
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { GameTextKey } from "genshin-text";
-import { DomainKind, LandmarkKind } from "genshin-world/definitions";
+import { DomainKind, LandmarkKind, RegionId } from "genshin-world/definitions";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/genshinAssets/shared/readCatalogueAreaPlaceMap"));
@@ -56,10 +56,10 @@ describe(writeDomainEntrances, () => {
     landmarks: [{ areaId: "starfell-valley", id: "mondstadt-city", position: { x: 0, z: 0 } }],
   };
   const liyue: RegionDataFile = { landmarks: [] };
-  const mondstadtFile = { data: mondstadt, file: "regions/mondstadt.json", region: "mondstadt" };
-  const liyueFile = { data: liyue, file: "regions/liyue.json", region: "liyue" };
+  const mondstadtFile = { data: mondstadt, file: "regions/mondstadt.json", region: RegionId.Mondstadt };
+  const liyueFile = { data: liyue, file: "regions/liyue.json", region: RegionId.Liyue };
   // The official map point nearest the entrance is Mondstadt's, as it is in the game's fit
-  const regionMapPoints = [{ position: { x: 1473.92, z: -321.24 }, region: "mondstadt" }];
+  const regionMapPoints = [{ position: { x: 1473.92, z: -321.24 }, region: RegionId.Mondstadt }];
 
   beforeEach(() => {
     vi.mocked(readFittedRegions).mockResolvedValue({
@@ -72,7 +72,9 @@ describe(writeDomainEntrances, () => {
     });
     vi.mocked(readWorldGroundHeight).mockResolvedValue(() => 0);
     vi.mocked(readDomainEntrancePoints).mockResolvedValue({ "282": point });
-    vi.mocked(readCatalogueAreaPlaceMap).mockResolvedValue(new Map([[5, { areaId: "bishui-plain", region: "liyue" }]]));
+    vi.mocked(readCatalogueAreaPlaceMap).mockResolvedValue(
+      new Map([[5, { areaId: "bishui-plain", region: RegionId.Liyue }]]),
+    );
     vi.mocked(readExcelTable).mockReturnValue([entry]);
     vi.mocked(writeRegionData).mockResolvedValue("");
   });

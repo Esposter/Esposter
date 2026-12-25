@@ -4,6 +4,7 @@ import type { GatheringPlace } from "#src/models/gathering/GatheringPlace";
 import type { OreHit } from "#src/models/gathering/OreHit";
 import type { Interactable } from "#src/models/interaction/Interactable";
 import type { KitBody } from "#src/models/kit/KitBody";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
 import type { WorldDrop } from "#src/models/world/WorldDrop";
 
@@ -60,7 +61,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const gatheringPlaceIdPickedAtMap = shallowRef<ReadonlyMap<string, Temporal.Instant>>(new Map());
   // The scene's region material source map, read where the sources are derived, since the scene mounts after the
   // Session starts
-  const getRegionMaterialSourceMap = shallowRef<() => ReadonlyMap<string, MaterialSourcePlace[]> | undefined>();
+  const getRegionMaterialSourceMap = shallowRef<() => ReadonlyMap<RegionId, MaterialSourcePlace[]> | undefined>();
   // The material sources picked up this session, which the save does not hold, so a reload places them again
   const pickedMaterialSourceIds = shallowRef<ReadonlySet<string>>(new Set());
   // The material sources of every region loaded so far, which stay once loaded, the crystalflies picked up whole and
@@ -229,7 +230,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     }
   };
   const start = (starting: {
-    getRegionMaterialSourceMap: () => ReadonlyMap<string, MaterialSourcePlace[]> | undefined;
+    getRegionMaterialSourceMap: () => ReadonlyMap<RegionId, MaterialSourcePlace[]> | undefined;
   }) => {
     getRegionMaterialSourceMap.value = starting.getRegionMaterialSourceMap;
     // A drop is taken first, then a material source, and a gathering point is the general case of a pick up

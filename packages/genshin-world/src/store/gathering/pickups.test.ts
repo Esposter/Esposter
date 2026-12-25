@@ -5,6 +5,7 @@ import type { WorldStaticTables } from "#src/models/world/WorldStaticTables";
 
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
+import { RegionId } from "#src/models/shared/RegionId";
 import { MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
@@ -19,7 +20,7 @@ describe(useWorldPickupsStore, () => {
   const GROUND_HEIGHT = 1;
 
   const setUpPickups = (
-    regionMaterialSourceMap = new Map<string, MaterialSourcePlace[]>(),
+    regionMaterialSourceMap = new Map<RegionId, MaterialSourcePlace[]>(),
     overrides: Partial<WorldSessionContext & WorldStaticTables> = {},
   ) => {
     const worldSessionStore = startTestWorldSession(overrides);
@@ -87,8 +88,8 @@ describe(useWorldPickupsStore, () => {
     // The source lies in the second region, so a pick up that reads only the first region would miss it
     const { worldPickupsStore, worldSessionStore } = setUpPickups(
       new Map([
-        ["", []],
-        [" ", [CRAB]],
+        [RegionId.Liyue, []],
+        [RegionId.Mondstadt, [CRAB]],
       ]),
       { materialDataMap, nameText: { "1": "Crab" } },
     );

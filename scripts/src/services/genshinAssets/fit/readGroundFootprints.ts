@@ -34,7 +34,7 @@ export const readGroundFootprints = async (
         id,
         position: { x, z },
       } = landmark;
-      const isCapital = Object.values(RegionCapitalMap).some(({ landmarkId }) => landmarkId === id);
+      const isCapital = Object.values(RegionCapitalMap).some((capital) => capital?.landmarkId === id);
       if (isCapital) {
         const areas = await readCityAreas();
         const place = toCapitalWorldPlace({ x, z }, origin);

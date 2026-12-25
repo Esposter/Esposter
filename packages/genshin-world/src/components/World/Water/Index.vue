@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { FogUniforms, LightUniforms, SkyUniforms, WaterUniforms } from "genshin-engine";
 
@@ -24,7 +25,7 @@ interface Props {
   // The world coordinate the scene's origin stands on, which the floating origin moves
   origin: Vector3;
   // The regions in reach, each with the still waters the game places in it
-  regionDataMap: ReadonlyMap<string, LoadedRegion>;
+  regionDataMap: ReadonlyMap<RegionId, LoadedRegion>;
   // The level of the world's one sea
   seaLevel: number;
   skyUniforms: SkyUniforms;

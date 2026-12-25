@@ -5,6 +5,7 @@ import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceL
 import WorldLandmarksScene from "#src/components/World/Landmarks/Index.vue";
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { OfferingKind } from "#src/models/offering/OfferingKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
@@ -25,7 +26,7 @@ describe("worldLandmarksScene", () => {
   const offeringRegion: LoadedRegion = {
     enemyCamps: [],
     goToPlaces: [],
-    id: "id",
+    id: RegionId.Mondstadt,
     landmarks: [offering],
     outcropPlaces: [],
     regionPalettes: {},
@@ -140,7 +141,7 @@ describe("worldLandmarksScene", () => {
     const region: LoadedRegion = {
       enemyCamps: [],
       goToPlaces: [],
-      id: "id",
+      id: RegionId.Mondstadt,
       landmarks: [entrance],
       outcropPlaces: [],
       regionPalettes: {},

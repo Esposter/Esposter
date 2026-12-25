@@ -36,8 +36,8 @@ Nasha Town's port and main street, a Statue of the New Moon, the Frostmoon Encla
 | `packages/genshin-engine/src/noise/createSimplexNoise.ts`               | The detail noise each isle's ground tunes                        |
 | `packages/genshin-world/src/models/world/StatueOfTheNewMoonLandmark.ts` | The Statue of the New Moon landmark, its arrival required        |
 | `scripts/src/services/genshinAssets/fit/toPairedLandmarks.ts`           | Pairs a map label's ground points with transport points, by kind |
-| `scripts/src/services/genshinAssets/fit/fitRegionWaypoints.ts`          | Writes each region's waypoints and Statues of the New Moon       |
-| `scripts/src/services/genshinAssets/shared/constants.ts`                | `NEW_MOON_STATUE_REGIONS`, the regions whose statues are written |
+| `scripts/src/services/genshinAssets/fit/fitRegionWaypoints.ts`          | Writes each region's waypoints and statues                       |
+| `scripts/src/services/genshinAssets/points/InteractiveMapRegionMap.ts`  | Each region's kind of statue, the New Moon's in Nod-Krai         |
 
 **Still to build, in order:**
 

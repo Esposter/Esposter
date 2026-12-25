@@ -8,7 +8,7 @@ import type { ExcelFishSkillRow } from "#src/models/genshinAssets/fishing/ExcelF
 import type { ExcelFishStockRow } from "#src/models/genshinAssets/fishing/ExcelFishStockRow";
 import type { ExcelMonsterRow } from "#src/models/genshinAssets/fishing/ExcelMonsterRow";
 import type { GameDataBuild } from "#src/models/shared/GameDataBuild";
-import type { Fish } from "genshin-world";
+import type { Fish, RegionId } from "genshin-world";
 
 import { toFish } from "#src/services/genshinAssets/fishing/toFish";
 import { toFishCategory } from "#src/services/genshinAssets/fishing/toFishCategory";
@@ -25,7 +25,7 @@ import { GameDataset } from "genshin-world/definitions";
 // The fish, their rods, skills, baits, proficiency and each fish's catch reward, and each region's pools built as the
 // Fishing dataset's records, the pools filed by the region their city lies in. A pool whose city no region holds is
 // Left out and counted in the notes. A bait's fish are joined from the dump, its pools' fish or its tags' fish
-export const buildFishingTables = (cityRegionMap: ReadonlyMap<number, string>): GameDataBuild => {
+export const buildFishingTables = (cityRegionMap: ReadonlyMap<number, RegionId>): GameDataBuild => {
   const stocks = new Map(
     readExcelTable<ExcelFishStockRow>("FishStockExcelConfigData").map((stock) => [stock.id, stock]),
   );

@@ -144,6 +144,7 @@ export const roundTripGenshinSave = async (savedState: GenshinSaveState): Promis
     characterBody: { position: { x: 0, z: 0 } },
     foundOculusIds: savedState.foundOculusIds,
     getMapCamera: () => ({ facing: 0, x: 0, yaw: 0, z: 0 }),
+    getRegionOculusMap: () => undefined,
     regionStatueProgressMap: savedState.regionStatueProgressMap,
   });
   const worldTrialsStore = useWorldTrialsStore();

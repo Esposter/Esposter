@@ -1,4 +1,5 @@
 import type { DumpedCity } from "#src/models/genshinText/DumpedCity";
+import type { RegionId } from "genshin-world";
 
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
@@ -7,9 +8,9 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Regions is refused
 export const toCityRegionMap = (
   cities: readonly DumpedCity[],
-  areaPlaceMap: ReadonlyMap<number, { region: string }>,
-): Map<number, string> => {
-  const cityRegionMap = new Map<number, string>();
+  areaPlaceMap: ReadonlyMap<number, { region: RegionId }>,
+): Map<number, RegionId> => {
+  const cityRegionMap = new Map<number, RegionId>();
   for (const { areaIdVec, cityId } of cities) {
     const regions = [...new Set(areaIdVec.flatMap((areaId) => areaPlaceMap.get(areaId)?.region ?? []))];
     if (regions.length > 1)

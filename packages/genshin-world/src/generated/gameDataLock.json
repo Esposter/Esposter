@@ -3032,6 +3032,18 @@
       "scope": "stats/weapons",
       "sha256": "be37745544fa772e5c89675cff9f9f325b24b08fa9d5a353907d6ea015752e7a"
     },
+    "statueLevels/fontaine": {
+      "bytes": 1811,
+      "extension": ".json",
+      "scope": "statueLevels/fontaine",
+      "sha256": "6182e1977c12ba7cad4632dd62a7f746a626755149ea8e9f74442d0e0ca1516b"
+    },
+    "statueLevels/inazuma": {
+      "bytes": 1808,
+      "extension": ".json",
+      "scope": "statueLevels/inazuma",
+      "sha256": "3a7d054e9a76d65faf966657131673e09db8ba69e5f98d88fa3c6d3ae53a0a91"
+    },
     "statueLevels/liyue": {
       "bytes": 1905,
       "extension": ".json",
@@ -3043,6 +3055,30 @@
       "extension": ".json",
       "scope": "statueLevels/mondstadt",
       "sha256": "7278dd3b97c7759b7306265d919a4de83ff851a835f0e68a2a3a73b39832d9eb"
+    },
+    "statueLevels/natlan": {
+      "bytes": 1820,
+      "extension": ".json",
+      "scope": "statueLevels/natlan",
+      "sha256": "fa589970703a53c8e208e0243c2bdfa8be82dccf16e4527816c10a61f17de0ab"
+    },
+    "statueLevels/nod-krai": {
+      "bytes": 1820,
+      "extension": ".json",
+      "scope": "statueLevels/nod-krai",
+      "sha256": "4e31d73966ffe3a711db247d8a209f9eaa039ad90d280b8d3c44d59b61e3a820"
+    },
+    "statueLevels/snezhnaya": {
+      "bytes": 1817,
+      "extension": ".json",
+      "scope": "statueLevels/snezhnaya",
+      "sha256": "44b3bebc1be69c6fa6244549f195a50167f356e7088fb74d7bee6efda0f64c22"
+    },
+    "statueLevels/sumeru": {
+      "bytes": 1811,
+      "extension": ".json",
+      "scope": "statueLevels/sumeru",
+      "sha256": "2ab4350e319a1485ab601cc5235757107d6cecf8414ce39113a6823f811da717"
     },
     "tipText/ChineseSimplified": {
       "bytes": 107369,

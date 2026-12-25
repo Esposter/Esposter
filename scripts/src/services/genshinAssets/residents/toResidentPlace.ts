@@ -1,5 +1,5 @@
 import type { ResidentPlacement } from "#src/models/genshinAssets/residents/ResidentPlacement";
-import type { SceneGroupPlace } from "genshin-world";
+import type { RegionId, SceneGroupPlace } from "genshin-world";
 
 import { toRegionAxesPlace } from "#src/services/genshinAssets/shared/toRegionAxesPlace";
 
@@ -7,6 +7,6 @@ import { toRegionAxesPlace } from "#src/services/genshinAssets/shared/toRegionAx
 export const toResidentPlace = (
   npcId: number,
   { position, rotationY = 0 }: SceneGroupPlace,
-  region: string,
+  region: RegionId,
   origin: readonly [number, number, number],
 ): ResidentPlacement => ({ npcId, region, ...toRegionAxesPlace(position, rotationY, origin) });

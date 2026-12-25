@@ -4,6 +4,7 @@ import type { OreHit } from "#src/models/gathering/OreHit";
 import type { KitBody } from "#src/models/kit/KitBody";
 
 import { useMiningOutcrops } from "#src/composables/world/session/useMiningOutcrops";
+import { RegionId } from "#src/models/shared/RegionId";
 import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { startTestAdventureRank } from "#src/store/progression/adventureRank.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
@@ -38,8 +39,8 @@ describe(useMiningOutcrops, () => {
     startTestAdventureRank(30);
     const worldPickupsStore = useWorldPickupsStore();
     const breakOre = vi.spyOn(worldPickupsStore, "breakOre").mockImplementation(() => {});
-    const mining = useMiningOutcrops({ kitRandom: () => 0, regionIds: ref<string[]>([]), savedMinedOutcrops });
-    mining.placesMap.value = new Map([["mondstadt", places]]);
+    const mining = useMiningOutcrops({ kitRandom: () => 0, regionIds: ref<RegionId[]>([]), savedMinedOutcrops });
+    mining.placesMap.value = new Map([[RegionId.Mondstadt, places]]);
     return { breakOre, mining, now };
   };
 

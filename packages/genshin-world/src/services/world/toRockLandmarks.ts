@@ -1,3 +1,4 @@
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { RockLandmark } from "#src/models/world/RockLandmark";
 import type { RockRecord } from "#src/models/world/RockRecord";
 
@@ -6,7 +7,7 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // A rocks record as its rock landmarks, one for each place a rock stands in. A hull no place stands is drawn nowhere,
 // And a place whose hull the record does not hold is a broken record, so it is an error rather than a rock left out
-export const toRockLandmarks = (regionId: string, { hulls, placements }: RockRecord): RockLandmark[] =>
+export const toRockLandmarks = (regionId: RegionId, { hulls, placements }: RockRecord): RockLandmark[] =>
   placements.map(({ hull, position, rotation, scale }, index) => {
     const boxes = hulls[hull];
     if (boxes === undefined)

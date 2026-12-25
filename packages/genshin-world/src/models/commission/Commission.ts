@@ -1,5 +1,6 @@
 import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKind";
 import { CommissionKind } from "#src/models/commission/CommissionKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { z } from "zod";
 
 // One daily task of the game's table: where it is set, the radius it begins and ends in, what finishes it and how far,
@@ -18,7 +19,7 @@ export interface Commission {
   newGroupIds: number[];
   oldGroupIds: number[];
   poolId: number;
-  preferredRegion: string;
+  preferredRegion: RegionId;
   questId: string;
   rewardTier: number;
 }
@@ -35,7 +36,7 @@ export const commissionSchema = z.object({
   newGroupIds: z.array(z.int().positive()),
   oldGroupIds: z.array(z.int().positive()),
   poolId: z.int().positive(),
-  preferredRegion: z.string().min(1),
+  preferredRegion: z.enum(RegionId),
   questId: z.string(),
   rewardTier: z.int().positive(),
 }) satisfies z.ZodType<Commission>;

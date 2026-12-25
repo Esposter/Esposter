@@ -4,6 +4,7 @@ import type { LoftsRecord } from "#src/models/world/LoftsRecord";
 
 import WorldLofts from "#src/components/World/Lofts/Index.vue";
 import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
+import { RegionId } from "#src/models/shared/RegionId";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createLandmarkCollider, createLightUniforms } from "genshin-engine";
 import { BatchedMesh, DataTexture, Vector3 } from "three";
@@ -11,7 +12,7 @@ import { assert, describe, expect, test } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
 
 describe("worldLoftsScene", () => {
-  const REGION_ID = "id";
+  const REGION_ID = RegionId.Snezhnaya;
   const MESH = "a";
   // A slab ten metres square and two high, placed five metres up
   const lofts: LoftsRecord = {
@@ -40,7 +41,7 @@ describe("worldLoftsScene", () => {
     expect.hasAssertions();
 
     const landmarkCollider = createLandmarkCollider();
-    const regionDataMap = shallowRef<ReadonlyMap<string, LoadedRegion>>(
+    const regionDataMap = shallowRef<ReadonlyMap<RegionId, LoadedRegion>>(
       new Map([[REGION_ID, { ...createLoadedRegion(REGION_ID), lofts }]]),
     );
     const sceneExportMap = shallowRef<ReadonlyMap<string, SceneExport>>(new Map());

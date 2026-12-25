@@ -29,7 +29,7 @@ import { PINNED_TOOL_DOWNLOAD_TIMEOUT_MS, WORLD_DATA_DIRECTORY } from "#src/serv
 import { MEBIBYTE } from "@esposter/shared";
 import { CACHE_ROOT, WINDOWS_ANIMESTUDIO_DIRECTORY } from "@esposter/shared-node/cache";
 import { MUSIC_NOISE_BAND_CENTRES, SOUND_EFFECT_FRAME_LENGTH } from "genshin-engine";
-import { GameDataset } from "genshin-world/definitions";
+import { GameDataset, RegionId } from "genshin-world/definitions";
 import { dirname, join } from "node:path";
 
 // What the game's own files are exported into: scratch like every other, kept outside the repository and never
@@ -515,20 +515,14 @@ export const ORIGIN_TOLERANCE_METRES = 0.001;
 // How near a placed point's nearest official map point must lie, in game units, for the point to be filed in that map
 // Point's region: about nine in ten placed NPCs lie within about twenty of it
 export const REGION_MAX_DISTANCE = 100;
-// The regions whose Teleport Waypoints the waypoints command writes into their region data. A region joins the list
-// Once its Map fit passes its bar, one at a time, and a region in it whose fit is over the bar writes none
-export const WAYPOINT_REGIONS: readonly string[] = [DerivedAssetComponent.Mondstadt, DerivedAssetComponent.Liyue];
-// The regions whose Statues of the New Moon the waypoints command writes: Nod-Krai, whose statues the official map
-// Labels As Statues of The Seven in its own map area, each paired with the scene's transport point it stands at
-export const NEW_MOON_STATUE_REGIONS: readonly string[] = [DerivedAssetComponent.NodKrai];
 // The regions whose ley line blossoms are placed as their outcrop places: the regions the dump's section order table
 // Names Sections for. Fontaine, Natlan, Snezhnaya and Nod-Krai wait on that table, so their blossoms stay out until it
 // Names them
-export const OUTCROP_REGIONS: readonly string[] = [
-  DerivedAssetComponent.Mondstadt,
-  DerivedAssetComponent.Liyue,
-  DerivedAssetComponent.Inazuma,
-  DerivedAssetComponent.Sumeru,
+export const OUTCROP_REGIONS: readonly RegionId[] = [
+  RegionId.Mondstadt,
+  RegionId.Liyue,
+  RegionId.Inazuma,
+  RegionId.Sumeru,
 ];
 // A cloud atlas holds its painted clouds in two columns of four rows, each traced on a grid of four texels and kept
 // Within one grid cell of it; a texel is the cloud where its alpha passes half, and its lit crown where its red (the

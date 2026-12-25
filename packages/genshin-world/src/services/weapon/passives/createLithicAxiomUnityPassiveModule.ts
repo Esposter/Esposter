@@ -1,7 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { LIYUE_REGION_ID } from "#src/services/weapon/passives/constants";
+import { RegionId } from "#src/models/shared/RegionId";
 import { takeOne } from "@esposter/shared";
 
 // Lithic Axiom: Unity at its rank: the wielder's ATK and CRIT Rate each rise by the rank's amount for every member of
@@ -12,7 +12,7 @@ export const createLithicAxiomUnityPassiveModule = (params: number[]): PassiveMo
   const criticalRatePerMember = takeOne(params, 1);
   return {
     getPassiveBonuses: (_combatant, _healthShare, deployedCombatants) => {
-      const count = deployedCombatants.filter(({ regionId }) => regionId === LIYUE_REGION_ID).length;
+      const count = deployedCombatants.filter(({ regionId }) => regionId === RegionId.Liyue).length;
       return [
         { amount: attackPercentPerMember * count, attribute: Attribute.AttackPercent },
         { amount: criticalRatePerMember * count, attribute: Attribute.CriticalRate },

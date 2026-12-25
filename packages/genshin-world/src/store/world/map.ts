@@ -16,7 +16,6 @@ import { computeUnlockedJumpLandmarks } from "#src/services/map/computeUnlockedJ
 import { MAP_REFERENCE_ZOOM_METRES } from "#src/services/map/constants";
 import { findNearestTeleportWaypoint } from "#src/services/map/findNearestTeleportWaypoint";
 import { readMapSubareaLabels } from "#src/services/map/readMapSubareaLabels";
-import { LandmarkIdStatuePointIdMap } from "#src/services/statue/LandmarkIdStatuePointIdMap";
 import { computeHiddenTransPointIds } from "#src/services/transPoint/computeHiddenTransPointIds";
 import { computeLandmarkPointId } from "#src/services/transPoint/computeLandmarkPointId";
 import { readOpenWorldTransPointRewards } from "#src/services/transPoint/readOpenWorldTransPointRewards";
@@ -171,10 +170,9 @@ export const useWorldMapStore = defineStore("world/map", () => {
     events.emit("questEvent", { kind: QuestObjectiveKind.Interact, targetId: landmarkId });
     if (transPointId !== undefined)
       events.emit("questEvent", { kind: QuestObjectiveKind.Interact, targetId: String(transPointId) });
-    const pointId = LandmarkIdStatuePointIdMap[landmarkId];
-    if (pointId !== undefined)
+    if (transPointId !== undefined && landmark?.kind === LandmarkKind.StatueOfTheSeven)
       events.emit("achievementEvents", [
-        { kind: AchievementEventKind.TransPointUnlocked, quantity: 1, targetId: String(pointId) },
+        { kind: AchievementEventKind.TransPointUnlocked, quantity: 1, targetId: String(transPointId) },
       ]);
     onUnlock?.();
   };

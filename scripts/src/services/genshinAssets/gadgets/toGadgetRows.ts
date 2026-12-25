@@ -1,5 +1,5 @@
 import type { ConfigWidgetRow } from "#src/models/genshinAssets/gadgets/ConfigWidgetRow";
-import type { GadgetRow } from "genshin-world";
+import type { GadgetRow, RegionId } from "genshin-world";
 
 import { ConfigWidgetTypeGadgetKindMap } from "#src/services/genshinAssets/gadgets/ConfigWidgetTypeGadgetKindMap";
 import { toGatherItemId } from "#src/services/genshinAssets/gadgets/toGatherItemId";
@@ -10,10 +10,10 @@ import { toGatherItemId } from "#src/services/genshinAssets/gadgets/toGatherItem
 export const toGadgetRows = (
   widgets: Record<string, ConfigWidgetRow>,
   pointTypeItemIdMap: ReadonlyMap<number, number>,
-  cityRegionMap: ReadonlyMap<number, string>,
+  cityRegionMap: ReadonlyMap<number, RegionId>,
 ): GadgetRow[] =>
   Object.entries(widgets)
-    .flatMap(([id, widget]) => {
+    .flatMap(([id, widget]): GadgetRow[] => {
       const kind = ConfigWidgetTypeGadgetKindMap[widget.$type];
       const cityRegion = widget.allowCityId === undefined ? undefined : cityRegionMap.get(widget.allowCityId);
       return kind === undefined

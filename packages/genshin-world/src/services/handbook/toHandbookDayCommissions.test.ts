@@ -2,11 +2,12 @@ import type { Commission } from "#src/models/commission/Commission";
 
 import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKind";
 import { CommissionKind } from "#src/models/commission/CommissionKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { toHandbookDayCommissions } from "#src/services/handbook/toHandbookDayCommissions";
 import { GameTextKey } from "genshin-text";
 import { describe, expect, test } from "vitest";
 
-const createCommission = (id: number, preferredRegion: string): Commission => ({
+const createCommission = (id: number, preferredRegion: RegionId): Commission => ({
   centerPosition: "",
   enterDistance: 40,
   exitDistance: 60,
@@ -28,7 +29,11 @@ describe(toHandbookDayCommissions, () => {
   const RANK = 12;
   const NO_POINTS = 0;
   const ONE_POINT = 1;
-  const tasks = [createCommission(2, "liyue"), createCommission(3, "natlan"), createCommission(4, "mondstadt")];
+  const tasks = [
+    createCommission(2, RegionId.Liyue),
+    createCommission(3, RegionId.Natlan),
+    createCommission(4, RegionId.Mondstadt),
+  ];
   const slice = { bonuses: [], rewardTiers: [], tasks };
 
   test("the Commissions tab lists the dealt commissions with their preferred region", () => {

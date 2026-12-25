@@ -1,3 +1,4 @@
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { RegionSkySettings } from "#src/models/world/RegionSkySettings";
 import type { GameClock, SkyTargets, WindUniforms } from "genshin-engine";
 import type { Scene } from "three";
@@ -27,7 +28,7 @@ interface SkyOptions {
   // Whether the clock stands still this frame, as a tool holding the witness's clock asks, so one view draws one frame
   checkIsHeld?: () => boolean;
   // The region whose sky is drawn, empty until it is known
-  getRegionId: () => string;
+  getRegionId: () => "" | RegionId;
   // The scene the sky is the background of
   scene: Scene;
   skyTargets: SkyTargets;

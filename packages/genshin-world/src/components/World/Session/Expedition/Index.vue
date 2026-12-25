@@ -6,7 +6,7 @@ import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldExpeditionStore } from "#src/store/progression/expedition";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { useWorldStatuesStore } from "#src/store/world/statues";
+import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
 
 const worldExpeditionStore = useWorldExpeditionStore();
@@ -29,8 +29,8 @@ const {
   wallet,
   worldNow,
 } = useWorldScreenContext();
-const worldStatuesStore = useWorldStatuesStore();
-const { regionStatueProgressMap } = storeToRefs(worldStatuesStore);
+const worldMapStore = useWorldMapStore();
+const { unlockedLandmarkIds } = storeToRefs(worldMapStore);
 const worldTablesStore = useWorldTablesStore();
 const { gameDataBaseUrl } = storeToRefs(worldTablesStore);
 </script>
@@ -52,7 +52,7 @@ const { gameDataBaseUrl } = storeToRefs(worldTablesStore);
     :name-text
     :now="worldNow"
     :random="kitContext.random"
-    :region-statue-progress-map
+    :unlocked-landmark-ids
     :wallet
     @close="closeScreen()"
     @update:inventory="(nextInventory) => setInventory(nextInventory)"

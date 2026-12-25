@@ -3,6 +3,7 @@ import type { WorldArea } from "#src/models/genshinAssets/world/WorldArea";
 import { WorldAreaType } from "#src/models/genshinAssets/world/WorldAreaType";
 import { OPEN_WORLD_SCENE_ID } from "#src/services/genshinAssets/shared/constants";
 import { toCatalogueAreaPlaceMap } from "#src/services/genshinAssets/shared/toCatalogueAreaPlaceMap";
+import { RegionId } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 const createArea = (
@@ -17,8 +18,8 @@ const createArea = (
 
 describe(toCatalogueAreaPlaceMap, () => {
   const regions = [
-    { areas: [{ id: "a", name: "a" }], id: "a" },
-    { areas: [{ id: "b", name: "b" }], id: "b" },
+    { areas: [{ id: "a", name: "a" }], id: RegionId.Liyue },
+    { areas: [{ id: "b", name: "b" }], id: RegionId.Mondstadt },
   ];
   const textMap = new Map([
     ["1", "a"],
@@ -37,8 +38,8 @@ describe(toCatalogueAreaPlaceMap, () => {
       }),
     ).toStrictEqual(
       new Map([
-        [1, { areaId: "a", region: "a" }],
-        [5, { areaId: "b", region: "b" }],
+        [1, { areaId: "a", region: RegionId.Liyue }],
+        [5, { areaId: "b", region: RegionId.Mondstadt }],
       ]),
     );
   });

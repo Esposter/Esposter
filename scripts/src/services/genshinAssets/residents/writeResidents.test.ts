@@ -12,7 +12,7 @@ import { readCatalogueRegions } from "#src/services/genshinAssets/shared/readCat
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { readTalkConfigs } from "#src/services/genshinText/readTalkConfigs";
-import { SceneGroupSource } from "genshin-world/definitions";
+import { RegionId, SceneGroupSource } from "genshin-world/definitions";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/gameData/readPublishedGameData"));
@@ -26,7 +26,7 @@ vi.mock(import("#src/services/genshinText/readTalkConfigs"));
 
 describe(writeResidents, () => {
   const AREA_ID = "a";
-  const REGION = "b";
+  const REGION = RegionId.Mondstadt;
   const REGION_FILE = `regions/${REGION}.json`;
   const IDENTITY_TRANSFORM = { mirrored: false, offset: { x: 0, z: 0 }, scale: 1, turn: 0 };
   // The file holds a resident no placement supplies, so the residents the writer computes differ from it and a write is

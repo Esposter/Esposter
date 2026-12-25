@@ -1,6 +1,8 @@
 import type { GameDataKey } from "#src/generated/gameDataKeys";
 import type { ChestPlace } from "#src/models/chest/ChestPlace";
+import type { OculusPlace } from "#src/models/oculus/OculusPlace";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
@@ -10,6 +12,7 @@ import type { Vector3 } from "three";
 import type { Ref } from "vue";
 
 import { GameDataKeys } from "#src/generated/gameDataKeys";
+import { oculusPlaceSchema } from "#src/models/oculus/OculusPlace";
 import { puzzlePlaceSchema } from "#src/models/puzzle/PuzzlePlace";
 import { materialSourcePlaceSchema } from "#src/models/wildlife/MaterialSourcePlace";
 import { regionGroundSchema } from "#src/models/world/RegionGround";
@@ -48,7 +51,7 @@ export const useRegionData = (
   catalogue: Catalogue,
   isWorldReady: Ref<boolean>,
 ) => {
-  const regionDataMap = shallowReactive(new Map<string, LoadedRegion>());
+  const regionDataMap = shallowReactive(new Map<RegionId, LoadedRegion>());
   // Each ground laid over Windrise's, by its lock key, with the domain its key names, set once as it arrives and kept
   // After
   const regionGroundMap = shallowReactive(new Map<string, LaidGround>());
@@ -66,21 +69,25 @@ export const useRegionData = (
     );
   };
   // Each region's chest record by its id, set once as the region comes within reach and kept after, as its ground is
-  const regionChestMap = shallowReactive(new Map<string, ChestPlace[]>());
+  const regionChestMap = shallowReactive(new Map<RegionId, ChestPlace[]>());
   // Each region's puzzle places by its id, set and kept as its chests are
-  const regionPuzzlePlaceMap = shallowReactive(new Map<string, PuzzlePlace[]>());
+  const regionPuzzlePlaceMap = shallowReactive(new Map<RegionId, PuzzlePlace[]>());
   // Each region's material sources by its id, set and kept as its chests are
-  const regionMaterialSourceMap = shallowReactive(new Map<string, MaterialSourcePlace[]>());
+  const regionMaterialSourceMap = shallowReactive(new Map<RegionId, MaterialSourcePlace[]>());
+  // Each region's Oculi by its id, set and kept as its chests are
+  const regionOculusMap = shallowReactive(new Map<RegionId, OculusPlace[]>());
   const groundKeys = selectLaidGroundKeys(gameDataLockKeys);
   const pendingGroundKeys = new Set<string>();
   const pendingChestRegionIds = new Set<string>();
   const pendingPuzzleRegionIds = new Set<string>();
   const pendingMaterialSourceRegionIds = new Set<string>();
-  // The lock's chest, puzzle and material source keys by region id, where a region the lock holds no record for has
-  // None
-  const chestKeys: Partial<Record<string, GameDataKey>> = GameDataKeys.chests;
-  const puzzleKeys: Partial<Record<string, GameDataKey>> = GameDataKeys.puzzles;
-  const materialSourceKeys: Partial<Record<string, GameDataKey>> = GameDataKeys.materialSources;
+  const pendingOculusRegionIds = new Set<string>();
+  // The lock's chest, puzzle, material source and Oculus keys by region id. A region without its record fails the
+  // Typecheck
+  const chestKeys: Record<RegionId, GameDataKey> = GameDataKeys.chests;
+  const puzzleKeys: Record<RegionId, GameDataKey> = GameDataKeys.puzzles;
+  const materialSourceKeys: Record<RegionId, GameDataKey> = GameDataKeys.materialSources;
+  const oculusKeys: Record<RegionId, GameDataKey> = GameDataKeys.oculi;
   const pendingRegionIds = new Set<string>();
   const wantedRegionIds = new Set<string>();
   // The regions the camera stands in as of the last check, the only ones the world waits on
@@ -120,21 +127,19 @@ export const useRegionData = (
       ),
     )();
   };
-  // A region's record, by the lock's key for it, fetched once it comes within reach and kept after. A region the lock
-  // Holds no key for has none
+  // A region's record, by the lock's key for it, fetched once it comes within reach and kept after
   const requestRegionRecord = <TRecord>(
-    keys: Partial<Record<string, GameDataKey>>,
+    keys: Record<RegionId, GameDataKey>,
     pendingIds: Set<string>,
-    recordMap: Map<string, TRecord>,
-    id: string,
+    recordMap: Map<RegionId, TRecord>,
+    id: RegionId,
     read: (key: GameDataKey) => Promise<TRecord>,
   ) => {
-    const key = keys[id];
-    if (key === undefined || recordMap.has(id) || pendingIds.has(id)) return;
+    if (recordMap.has(id) || pendingIds.has(id)) return;
     requestLoad(
       pendingIds,
       id,
-      () => read(key),
+      () => read(keys[id]),
       (record) => {
         recordMap.set(id, record);
       },
@@ -189,6 +194,9 @@ export const useRegionData = (
       requestRegionRecord(materialSourceKeys, pendingMaterialSourceRegionIds, regionMaterialSourceMap, id, (key) =>
         readRegionPlaces(gameDataBaseUrl, key, materialSourcePlaceSchema),
       );
+      requestRegionRecord(oculusKeys, pendingOculusRegionIds, regionOculusMap, id, (key) =>
+        readRegionPlaces(gameDataBaseUrl, key, oculusPlaceSchema),
+      );
       if (regionDataMap.has(id) || pendingRegionIds.has(id)) continue;
       requestLoad(
         pendingRegionIds,
@@ -210,6 +218,7 @@ export const useRegionData = (
     regionDataMap,
     regionGroundMap,
     regionMaterialSourceMap,
+    regionOculusMap,
     regionPuzzlePlaceMap,
   };
 };

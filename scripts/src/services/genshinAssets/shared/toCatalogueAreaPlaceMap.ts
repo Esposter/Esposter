@@ -1,4 +1,5 @@
 import type { WorldArea } from "#src/models/genshinAssets/world/WorldArea";
+import type { RegionId } from "genshin-world";
 
 import { toOpenWorldLevelOneAreaIdsByName } from "#src/services/genshinAssets/shared/toOpenWorldLevelOneAreaIdsByName";
 
@@ -11,9 +12,9 @@ export const toCatalogueAreaPlaceMap = ({
   textMap,
 }: {
   areas: readonly Pick<WorldArea, "areaID1" | "areaNameTextMapHash" | "areaType" | "sceneID">[];
-  regions: readonly { areas: readonly { id: string; name: string }[]; id: string }[];
+  regions: readonly { areas: readonly { id: string; name: string }[]; id: RegionId }[];
   textMap: ReadonlyMap<string, string>;
-}): Map<number, { areaId: string; region: string }> => {
+}): Map<number, { areaId: string; region: RegionId }> => {
   const placeMap = new Map(
     regions.flatMap(({ areas: catalogueAreas, id: region }) =>
       catalogueAreas.map(({ id: areaId, name }) => [name, { areaId, region }] as const),

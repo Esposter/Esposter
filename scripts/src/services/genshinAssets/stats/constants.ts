@@ -2,7 +2,7 @@ import { AssociationRegionId } from "#src/models/genshinAssets/stats/Association
 import { QualityTypeRarity } from "#src/models/genshinAssets/stats/QualityTypeRarity";
 import { AVATAR_TALENT_DIRECTORY, GAME_TEXT_DIRECTORY } from "#src/services/genshinText/constants";
 import { REPOSITORY_ROOT } from "#src/services/shared/constants";
-import { DestroyRule, Element, GameDataset, WeaponType } from "genshin-world/definitions";
+import { DestroyRule, Element, GameDataset, RegionId, WeaponType } from "genshin-world/definitions";
 import { join } from "node:path";
 
 // The world package's generated folder, which holds the committed loader maps
@@ -21,17 +21,17 @@ export const QualityTypeRarityMap: Readonly<Record<string, number>> = {
 // The catalogue region each association the game files a character under names: a nation's own, and the Fatui and
 // Snezhnaya's two associations counted as Snezhnaya's, as the wiki counts the Fatui. Every other association, the
 // Traveler's and a visitor's, names none
-export const AssociationRegionIdMap: Readonly<Record<string, string>> = {
-  [AssociationRegionId.AssociationTypeFatui]: "snezhnaya",
-  [AssociationRegionId.AssociationTypeFontaine]: "fontaine",
-  [AssociationRegionId.AssociationTypeInazuma]: "inazuma",
-  [AssociationRegionId.AssociationTypeLiyue]: "liyue",
-  [AssociationRegionId.AssociationTypeMondstadt]: "mondstadt",
-  [AssociationRegionId.AssociationTypeNatlan]: "natlan",
-  [AssociationRegionId.AssociationTypeNodkrai]: "nod-krai",
-  [AssociationRegionId.AssociationTypeSnezhnaya]: "snezhnaya",
-  [AssociationRegionId.AssociationTypeSnezhnayaStar]: "snezhnaya",
-  [AssociationRegionId.AssociationTypeSumeru]: "sumeru",
+export const AssociationRegionIdMap: Readonly<Record<string, RegionId>> = {
+  [AssociationRegionId.AssociationTypeFatui]: RegionId.Snezhnaya,
+  [AssociationRegionId.AssociationTypeFontaine]: RegionId.Fontaine,
+  [AssociationRegionId.AssociationTypeInazuma]: RegionId.Inazuma,
+  [AssociationRegionId.AssociationTypeLiyue]: RegionId.Liyue,
+  [AssociationRegionId.AssociationTypeMondstadt]: RegionId.Mondstadt,
+  [AssociationRegionId.AssociationTypeNatlan]: RegionId.Natlan,
+  [AssociationRegionId.AssociationTypeNodkrai]: RegionId.NodKrai,
+  [AssociationRegionId.AssociationTypeSnezhnaya]: RegionId.Snezhnaya,
+  [AssociationRegionId.AssociationTypeSnezhnayaStar]: RegionId.Snezhnaya,
+  [AssociationRegionId.AssociationTypeSumeru]: RegionId.Sumeru,
 };
 // The character table's playable characters, apart from its test and retired rows
 export const PLAYABLE_AVATAR_USE_TYPE = "AVATAR_FORMAL";

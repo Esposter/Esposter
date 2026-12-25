@@ -6,7 +6,6 @@ import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { Element } from "#src/models/shared/Element";
 import { RegionId } from "#src/models/shared/RegionId";
-import { LandmarkIdStatuePointId } from "#src/models/statue/LandmarkIdStatuePointId";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createCharacter } from "#src/services/character/createCharacter";
 import { ENEMY_CAMP_MEMBER } from "#src/services/enemy/constants.test";
@@ -70,7 +69,7 @@ describe(useWorldCombatStore, () => {
       savedCharacters: characterIds.map((characterId) => createCharacter(characterId, statTables.characterDataMap)),
       savedParty: createParty(characterIds),
       startingCharacterIdKitMap: new Map(characterIds.map((characterId) => [characterId, TRAVELER_KIT])),
-      unlockedLandmarkIds: new Set([LandmarkIdStatuePointId.WindriseStatueOfTheSeven]),
+      unlockedLandmarkIds: new Set(["mondstadt-seven-statue-4"]),
     });
     const { kitContext } = worldCombatStore;
     const amount = 1;
@@ -91,6 +90,7 @@ describe(useWorldCombatStore, () => {
       characterBody: { position: { x: 0, z: 0 } },
       foundOculusIds: new Set(),
       getMapCamera: () => ({ facing: 0, x: 0, yaw: 0, z: 0 }),
+      getRegionOculusMap: () => undefined,
       regionStatueProgressMap: new Map([[RegionId.Mondstadt, { claimedLevel: 0, heldCount: 0, level: 10 }]]),
     });
     await flushReads();

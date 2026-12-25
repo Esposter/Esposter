@@ -18,6 +18,7 @@ import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
 import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { Seelie } from "#src/models/puzzle/Seelie";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { ElementalSight } from "#src/models/sight/ElementalSight";
 import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
 import type { Wildlife } from "#src/models/wildlife/Wildlife";
@@ -170,7 +171,7 @@ interface Props {
   // The game's enemy tables, which the camps spawn their enemies from
   enemyTables: EnemyTables;
   // The fishing-area props of each region, by its id, each drawn as a stand-in once its region is in reach
-  fishingProps: Readonly<Record<string, FishingPropPlace[]>>;
+  fishingProps: Readonly<Partial<Record<RegionId, FishingPropPlace[]>>>;
   // The reel's pieces as the cast stands: the fish at the lure, the lure, and a strike's splash
   fishingScene: FishingScene;
   // The Frostbearing Trees the official map marks, each stood in at its place
@@ -368,6 +369,7 @@ const {
   regionDataMap,
   regionGroundMap,
   regionMaterialSourceMap,
+  regionOculusMap,
   regionPuzzlePlaceMap,
 } = useRegionData(origin, regionDataBaseUrl, gameDataBaseUrl, catalogue, isWorldReady);
 // The game's own exports of Windrise and of each region in reach, where the host serves them, lit as our stand-ins are
@@ -391,7 +393,9 @@ const laidGrounds = computed<LaidGround[]>(() => [...regionGroundMap.values()]);
 watch(laidGrounds, (grounds) => Object.assign(terrainOptions, createWindriseTerrainOptions(baseGrounds, grounds)));
 // The fishing-area props of the regions in reach, each region's drawn once its data is in reach, as its ground is laid
 // Over the same reach
-const loadedFishingProps = computed(() => Object.entries(fishingProps).filter(([region]) => regionDataMap.has(region)));
+const loadedFishingProps = computed(() =>
+  Array.from(regionDataMap.keys(), (region) => [region, fishingProps[region] ?? []] as const),
+);
 const fogUniforms = createFogUniforms();
 const postUniforms = createPostUniforms();
 // The sight's mask: the drops, the residents and the enemies, drawn in the colours the sight lights them, which the
@@ -511,6 +515,7 @@ defineExpose({
   regionDataMap,
   regionGroundMap,
   regionMaterialSourceMap,
+  regionOculusMap,
   regionPuzzlePlaceMap,
   residentSpots,
 });

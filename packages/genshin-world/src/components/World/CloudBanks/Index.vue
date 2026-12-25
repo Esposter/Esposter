@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { SkyUniforms } from "genshin-engine";
 
@@ -13,7 +14,7 @@ interface Props {
   // The share of the banks' clouds drawn
   cover: number;
   // The regions in reach, one of whose painted clouds the banks are drawn from
-  regionDataMap: ReadonlyMap<string, LoadedRegion>;
+  regionDataMap: ReadonlyMap<RegionId, LoadedRegion>;
   skyUniforms: SkyUniforms;
 }
 

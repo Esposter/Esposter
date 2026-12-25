@@ -1,5 +1,6 @@
 import type { RegionData } from "#src/models/world/RegionData";
 
+import { RegionId } from "#src/models/shared/RegionId";
 import { computeQuestClueTrailEnds } from "#src/services/elementalSight/computeQuestClueTrailEnds";
 import { describe, expect, test } from "vitest";
 
@@ -7,7 +8,7 @@ describe(computeQuestClueTrailEnds, () => {
   const regionData: RegionData = {
     enemyCamps: [],
     goToPlaces: [{ id: "place", position: { x: 30, z: 40 }, radius: 10 }],
-    id: "region",
+    id: RegionId.Mondstadt,
     landmarks: [],
     outcropPlaces: [],
     residents: [],

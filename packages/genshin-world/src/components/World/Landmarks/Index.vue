@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { SceneExport } from "#src/models/scene/SceneExport";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { WindriseStatue } from "#src/models/windrise/WindriseStatue";
 import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
 import type { Landmark } from "#src/models/world/Landmark";
@@ -54,7 +55,7 @@ interface Props {
   lightUniforms: LightUniforms;
   rampTexture: DataTexture;
   // The regions in reach, each with the palettes its buildings are drawn in
-  regionDataMap: ReadonlyMap<string, LoadedRegion>;
+  regionDataMap: ReadonlyMap<RegionId, LoadedRegion>;
   // The game's own exports the world draws, by component, in place of each landmark standing within a family of theirs
   // Its kind stands in for, which stays mounted, unseen, so the body and the camera still collide with ours
   sceneExportMap: ReadonlyMap<string, SceneExport>;

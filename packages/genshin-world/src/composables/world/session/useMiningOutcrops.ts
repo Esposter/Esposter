@@ -2,6 +2,7 @@ import type { GatheringPlace } from "#src/models/gathering/GatheringPlace";
 import type { MinedOutcrop } from "#src/models/gathering/MinedOutcrop";
 import type { OreHit } from "#src/models/gathering/OreHit";
 import type { KitBody } from "#src/models/kit/KitBody";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { Ref } from "vue";
 
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
@@ -33,7 +34,7 @@ export const useMiningOutcrops = ({
   savedMinedOutcrops,
 }: {
   kitRandom: () => number;
-  regionIds: Readonly<Ref<string[]>>;
+  regionIds: Readonly<Ref<RegionId[]>>;
   savedMinedOutcrops: readonly MinedOutcrop[];
 }) => {
   const worldFrameStore = useWorldFrameStore();
@@ -48,10 +49,10 @@ export const useMiningOutcrops = ({
   const worldTablesStore = useWorldTablesStore();
   const { getWorldNow, runInSession } = worldSessionStore;
   // Each region's places, read as the world loads it. A region no publish wrote holds none, so it draws none
-  const placesMap = shallowRef(new Map<string, GatheringPlace[]>());
-  const requestedRegionIds = new Set<string>();
+  const placesMap = shallowRef(new Map<RegionId, GatheringPlace[]>());
+  const requestedRegionIds = new Set<RegionId>();
   // Each region's day's draw: the 06:00 it was drawn at, and the places drawn
-  const drawnMap = shallowRef(new Map<string, { at: Temporal.Instant; placeIds: string[] }>());
+  const drawnMap = shallowRef(new Map<RegionId, { at: Temporal.Instant; placeIds: string[] }>());
   const minedAtMap = shallowRef(new Map(savedMinedOutcrops.map(({ id, minedAt }) => [id, minedAt] as const)));
   const brokenShareMap = shallowRef(new Map<string, number>());
   const standingMiningOutcrops = shallowRef<GatheringPlace[]>([]);

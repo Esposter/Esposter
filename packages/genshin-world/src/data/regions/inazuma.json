@@ -12357,6 +12357,465 @@
       "kind": "Building",
       "position": { "x": -4942.86, "z": 3135.69 },
       "rotation": 0
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": 41.16, "position": { "x": -4323.02, "z": 2636.3 }, "rotation": 2.4264 },
+      "heightOffset": 41.16,
+      "id": "inazuma-seven-statue-234",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -4323.02, "z": 2636.3 },
+      "rotation": 2.4264
+    },
+    {
+      "areaId": "kannazuka",
+      "arrival": { "heightOffset": 9.27, "position": { "x": -5423.5, "z": 1966.09 }, "rotation": 0.1863 },
+      "heightOffset": 9.27,
+      "id": "inazuma-seven-statue-235",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -5423.5, "z": 1966.09 },
+      "rotation": 0.1863
+    },
+    {
+      "areaId": "yashiori-island",
+      "arrival": { "heightOffset": 15.16, "position": { "x": -5598.83, "z": 948.89 }, "rotation": 1.7773 },
+      "heightOffset": 15.16,
+      "id": "inazuma-seven-statue-236",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -5598.83, "z": 948.89 },
+      "rotation": 1.7773
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": -11.5, "position": { "x": -6318.19, "z": 2756.17 }, "rotation": -0.919 },
+      "heightOffset": -11.5,
+      "id": "inazuma-seven-statue-293",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -6318.19, "z": 2756.17 },
+      "rotation": -0.919
+    },
+    {
+      "areaId": "tsurumi-island",
+      "arrival": { "heightOffset": -15.38, "position": { "x": -8025.57, "z": 2002.25 }, "rotation": 0.3627 },
+      "heightOffset": -15.38,
+      "id": "inazuma-seven-statue-316",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -8025.57, "z": 2002.25 },
+      "rotation": 0.3627
+    },
+    {
+      "areaId": "watatsumi-island",
+      "arrival": { "heightOffset": 16.19, "position": { "x": -5721.49, "z": -691.85 }, "rotation": 0.1745 },
+      "heightOffset": 16.19,
+      "id": "inazuma-seven-statue-318",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -5721.49, "z": -691.85 },
+      "rotation": 0.1745
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": -16.08, "position": { "x": -4415.61, "z": 2374.4 }, "rotation": 2.6201 },
+      "heightOffset": -16.08,
+      "id": "inazuma-waypoint-241",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4415.61, "z": 2374.4 },
+      "rotation": 2.6201
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": 33.05, "position": { "x": -4942.86, "z": 3135.69 }, "rotation": 2.1112 },
+      "heightOffset": 33.05,
+      "id": "inazuma-waypoint-242",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4942.86, "z": 3135.69 },
+      "rotation": 2.1112
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": 215.51, "position": { "x": -4387.54, "z": 3108.51 }, "rotation": -2.5194 },
+      "heightOffset": 215.51,
+      "id": "inazuma-waypoint-244",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4387.54, "z": 3108.51 },
+      "rotation": -2.5194
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": 74.87, "position": { "x": -4287.2, "z": 2950.76 }, "rotation": -1.8786 },
+      "heightOffset": 74.87,
+      "id": "inazuma-waypoint-245",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4287.2, "z": 2950.76 },
+      "rotation": -1.8786
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": 47.71, "position": { "x": -4467.07, "z": 3311.64 }, "rotation": -0.9131 },
+      "heightOffset": 47.71,
+      "id": "inazuma-waypoint-246",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4467.07, "z": 3311.64 },
+      "rotation": -0.9131
+    },
+    {
+      "areaId": "kannazuka",
+      "arrival": { "heightOffset": 6.03, "position": { "x": -5209.16, "z": 2169.93 }, "rotation": 0.9299 },
+      "heightOffset": 6.03,
+      "id": "inazuma-waypoint-247",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5209.16, "z": 2169.93 },
+      "rotation": 0.9299
+    },
+    {
+      "areaId": "kannazuka",
+      "arrival": { "heightOffset": -17.9, "position": { "x": -5045.06, "z": 1967.03 }, "rotation": -1.3186 },
+      "heightOffset": -17.9,
+      "id": "inazuma-waypoint-248",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5045.06, "z": 1967.03 },
+      "rotation": -1.3186
+    },
+    {
+      "areaId": "kannazuka",
+      "arrival": { "heightOffset": 8.07, "position": { "x": -5445.35, "z": 2126 }, "rotation": 0.1419 },
+      "heightOffset": 8.07,
+      "id": "inazuma-waypoint-249",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5445.35, "z": 2126 },
+      "rotation": 0.1419
+    },
+    {
+      "areaId": "kannazuka",
+      "arrival": { "heightOffset": 135.59, "position": { "x": -5775.51, "z": 1889.44 }, "rotation": -1.4281 },
+      "heightOffset": 135.59,
+      "id": "inazuma-waypoint-250",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5775.51, "z": 1889.44 },
+      "rotation": -1.4281
+    },
+    {
+      "areaId": "kannazuka",
+      "arrival": { "heightOffset": 45.4, "position": { "x": -5541.93, "z": 2020.99 }, "rotation": 0.4636 },
+      "heightOffset": 45.4,
+      "id": "inazuma-waypoint-251",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5541.93, "z": 2020.99 },
+      "rotation": 0.4636
+    },
+    {
+      "areaId": "yashiori-island",
+      "arrival": { "heightOffset": -27, "position": { "x": -5429, "z": 1266.15 }, "rotation": 0.1047 },
+      "heightOffset": -27,
+      "id": "inazuma-waypoint-252",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5429, "z": 1266.15 },
+      "rotation": 0.1047
+    },
+    {
+      "areaId": "yashiori-island",
+      "arrival": { "heightOffset": -26.19, "position": { "x": -6013.26, "z": 1132.24 }, "rotation": -1.9818 },
+      "heightOffset": -26.19,
+      "id": "inazuma-waypoint-253",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6013.26, "z": 1132.24 },
+      "rotation": -1.9818
+    },
+    {
+      "areaId": "kannazuka",
+      "arrival": { "heightOffset": 7.3, "position": { "x": -5513.02, "z": 1749.62 }, "rotation": 0.0907 },
+      "heightOffset": 7.3,
+      "id": "inazuma-waypoint-254",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5513.02, "z": 1749.62 },
+      "rotation": 0.0907
+    },
+    {
+      "areaId": "yashiori-island",
+      "arrival": { "heightOffset": -11.29, "position": { "x": -5465.83, "z": 696.98 }, "rotation": 0.4327 },
+      "heightOffset": -11.29,
+      "id": "inazuma-waypoint-255",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5465.83, "z": 696.98 },
+      "rotation": 0.4327
+    },
+    {
+      "areaId": "yashiori-island",
+      "arrival": { "heightOffset": -12.86, "position": { "x": -5374.98, "z": 926.59 }, "rotation": -0.2604 },
+      "heightOffset": -12.86,
+      "id": "inazuma-waypoint-256",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5374.98, "z": 926.59 },
+      "rotation": -0.2604
+    },
+    {
+      "areaId": "yashiori-island",
+      "arrival": { "heightOffset": 117.32, "position": { "x": -5802.34, "z": 1138.65 }, "rotation": -2.7735 },
+      "heightOffset": 117.32,
+      "id": "inazuma-waypoint-257",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5802.34, "z": 1138.65 },
+      "rotation": -2.7735
+    },
+    {
+      "areaId": "yashiori-island",
+      "arrival": { "heightOffset": -27.8, "position": { "x": -5303.99, "z": 1471.25 }, "rotation": 0.4718 },
+      "heightOffset": -27.8,
+      "id": "inazuma-waypoint-258",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5303.99, "z": 1471.25 },
+      "rotation": 0.4718
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": 1.35, "position": { "x": -4649.31, "z": 2857.41 }, "rotation": 2.3629 },
+      "heightOffset": 1.35,
+      "id": "inazuma-waypoint-296",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4649.31, "z": 2857.41 },
+      "rotation": 2.3629
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": 0.68, "position": { "x": -4687.92, "z": 3162.68 }, "rotation": -2.6768 },
+      "heightOffset": 0.68,
+      "id": "inazuma-waypoint-298",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4687.92, "z": 3162.68 },
+      "rotation": -2.6768
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": -1.28, "position": { "x": -3664.42, "z": 2855.39 }, "rotation": 2.0042 },
+      "heightOffset": -1.28,
+      "id": "inazuma-waypoint-301",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -3664.42, "z": 2855.39 },
+      "rotation": 2.0042
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": -0.47, "position": { "x": -4891.49, "z": 2965.09 }, "rotation": 2.7237 },
+      "heightOffset": -0.47,
+      "id": "inazuma-waypoint-302",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4891.49, "z": 2965.09 },
+      "rotation": 2.7237
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": 1.5, "position": { "x": -4546.8, "z": 2782.96 }, "rotation": 2.1337 },
+      "heightOffset": 1.5,
+      "id": "inazuma-waypoint-305",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4546.8, "z": 2782.96 },
+      "rotation": 2.1337
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": 43.48, "position": { "x": -5097.99, "z": 3225.15 }, "rotation": -1.4429 },
+      "heightOffset": 43.48,
+      "id": "inazuma-waypoint-306",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5097.99, "z": 3225.15 },
+      "rotation": -1.4429
+    },
+    {
+      "areaId": "kannazuka",
+      "arrival": { "heightOffset": -21.86, "position": { "x": -5644.24, "z": 2206.16 }, "rotation": -0.1692 },
+      "heightOffset": -21.86,
+      "id": "inazuma-waypoint-307",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5644.24, "z": 2206.16 },
+      "rotation": -0.1692
+    },
+    {
+      "areaId": "watatsumi-island",
+      "arrival": { "heightOffset": -22.32, "position": { "x": -5835.37, "z": -209.39 }, "rotation": -0.302 },
+      "heightOffset": -22.32,
+      "id": "inazuma-waypoint-319",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5835.37, "z": -209.39 },
+      "rotation": -0.302
+    },
+    {
+      "areaId": "watatsumi-island",
+      "arrival": { "heightOffset": -13.82, "position": { "x": -5890.47, "z": -511.52 }, "rotation": -2.6296 },
+      "heightOffset": -13.82,
+      "id": "inazuma-waypoint-320",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5890.47, "z": -511.52 },
+      "rotation": -2.6296
+    },
+    {
+      "areaId": "watatsumi-island",
+      "arrival": { "heightOffset": -24.58, "position": { "x": -5446.73, "z": -501.28 }, "rotation": -2.3829 },
+      "heightOffset": -24.58,
+      "id": "inazuma-waypoint-321",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5446.73, "z": -501.28 },
+      "rotation": -2.3829
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": -26.05, "position": { "x": -6133.91, "z": 2917.77 }, "rotation": -0.3176 },
+      "heightOffset": -26.05,
+      "id": "inazuma-waypoint-324",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6133.91, "z": 2917.77 },
+      "rotation": -0.3176
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": -12.97, "position": { "x": -6583.98, "z": 2437.03 }, "rotation": 1.9246 },
+      "heightOffset": -12.97,
+      "id": "inazuma-waypoint-325",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6583.98, "z": 2437.03 },
+      "rotation": 1.9246
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": -26.45, "position": { "x": -6167.66, "z": 2417.54 }, "rotation": 2.4863 },
+      "heightOffset": -26.45,
+      "id": "inazuma-waypoint-326",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6167.66, "z": 2417.54 },
+      "rotation": 2.4863
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": 18.66, "position": { "x": -6279.29, "z": 2624.45 }, "rotation": -0.8586 },
+      "heightOffset": 18.66,
+      "id": "inazuma-waypoint-327",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6279.29, "z": 2624.45 },
+      "rotation": -0.8586
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": 20.53, "position": { "x": -6273.13, "z": 2918.68 }, "rotation": -1.3938 },
+      "heightOffset": 20.53,
+      "id": "inazuma-waypoint-328",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6273.13, "z": 2918.68 },
+      "rotation": -1.3938
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": -8.13, "position": { "x": -6179.72, "z": 3176.84 }, "rotation": 1.1684 },
+      "heightOffset": -8.13,
+      "id": "inazuma-waypoint-329",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6179.72, "z": 3176.84 },
+      "rotation": 1.1684
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": -26.65, "position": { "x": -6466.83, "z": 3205.19 }, "rotation": -0.8608 },
+      "heightOffset": -26.65,
+      "id": "inazuma-waypoint-330",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6466.83, "z": 3205.19 },
+      "rotation": -0.8608
+    },
+    {
+      "areaId": "narukami-island",
+      "arrival": { "heightOffset": -0.67, "position": { "x": -4436.43, "z": 2545.81 }, "rotation": 1.8277 },
+      "heightOffset": -0.67,
+      "id": "inazuma-waypoint-331",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -4436.43, "z": 2545.81 },
+      "rotation": 1.8277
+    },
+    {
+      "areaId": "watatsumi-island",
+      "arrival": { "heightOffset": -18.98, "position": { "x": -5665.53, "z": 48.01 }, "rotation": 0.3875 },
+      "heightOffset": -18.98,
+      "id": "inazuma-waypoint-332",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -5665.53, "z": 48.01 },
+      "rotation": 0.3875
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": 190.43, "position": { "x": -6460.71, "z": 2903.41 }, "rotation": -2.4024 },
+      "heightOffset": 190.43,
+      "id": "inazuma-waypoint-365",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6460.71, "z": 2903.41 },
+      "rotation": -2.4024
+    },
+    {
+      "areaId": "seirai-island",
+      "arrival": { "heightOffset": 285.22, "position": { "x": -6674.83, "z": 2984.72 }, "rotation": -1.7661 },
+      "heightOffset": 285.22,
+      "id": "inazuma-waypoint-366",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -6674.83, "z": 2984.72 },
+      "rotation": -1.7661
+    },
+    {
+      "areaId": "tsurumi-island",
+      "arrival": { "heightOffset": -23.1, "position": { "x": -8157.94, "z": 1836.65 }, "rotation": 0.015 },
+      "heightOffset": -23.1,
+      "id": "inazuma-waypoint-380",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -8157.94, "z": 1836.65 },
+      "rotation": 0.015
+    },
+    {
+      "areaId": "tsurumi-island",
+      "arrival": { "heightOffset": -20.12, "position": { "x": -7938.2, "z": 1544.03 }, "rotation": 1.0339 },
+      "heightOffset": -20.12,
+      "id": "inazuma-waypoint-381",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -7938.2, "z": 1544.03 },
+      "rotation": 1.0339
+    },
+    {
+      "areaId": "tsurumi-island",
+      "arrival": { "heightOffset": 17.65, "position": { "x": -8105.6, "z": 1339.1 }, "rotation": 0.9633 },
+      "heightOffset": 17.65,
+      "id": "inazuma-waypoint-382",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -8105.6, "z": 1339.1 },
+      "rotation": 0.9633
+    },
+    {
+      "areaId": "tsurumi-island",
+      "arrival": { "heightOffset": 56.69, "position": { "x": -7896.84, "z": 1289.21 }, "rotation": 2.0602 },
+      "heightOffset": 56.69,
+      "id": "inazuma-waypoint-383",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -7896.84, "z": 1289.21 },
+      "rotation": 2.0602
+    },
+    {
+      "areaId": "tsurumi-island",
+      "arrival": { "heightOffset": 23.13, "position": { "x": -8397.62, "z": 1345.24 }, "rotation": 1.7063 },
+      "heightOffset": 23.13,
+      "id": "inazuma-waypoint-384",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -8397.62, "z": 1345.24 },
+      "rotation": 1.7063
+    },
+    {
+      "areaId": "tsurumi-island",
+      "arrival": { "heightOffset": 13.75, "position": { "x": -8176.88, "z": 1569.68 }, "rotation": 1.042 },
+      "heightOffset": 13.75,
+      "id": "inazuma-waypoint-432",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -8176.88, "z": 1569.68 },
+      "rotation": 1.042
+    },
+    {
+      "areaId": "tsurumi-island",
+      "arrival": { "heightOffset": -0.53, "position": { "x": -8579.81, "z": 1331.21 }, "rotation": -2.6293 },
+      "heightOffset": -0.53,
+      "id": "inazuma-waypoint-435",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -8579.81, "z": 1331.21 },
+      "rotation": -2.6293
     }
   ],
   "residents": [

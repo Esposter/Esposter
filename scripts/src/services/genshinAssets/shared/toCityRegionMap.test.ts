@@ -1,6 +1,7 @@
 import type { DumpedCity } from "#src/models/genshinText/DumpedCity";
 
 import { toCityRegionMap } from "#src/services/genshinAssets/shared/toCityRegionMap";
+import { RegionId } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 describe(toCityRegionMap, () => {
@@ -10,9 +11,9 @@ describe(toCityRegionMap, () => {
   const PAHA_ISLE_AREA_ID = 70;
   const VOLKODLAK_TUNDRA_AREA_ID = 55;
   const LUNAR_AREA_ID = 99;
-  const areaPlaceMap = new Map([
-    [PAHA_ISLE_AREA_ID, { areaId: "c", region: "a" }],
-    [VOLKODLAK_TUNDRA_AREA_ID, { areaId: "d", region: "b" }],
+  const areaPlaceMap = new Map<number, { areaId: string; region: RegionId }>([
+    [PAHA_ISLE_AREA_ID, { areaId: "c", region: RegionId.NodKrai }],
+    [VOLKODLAK_TUNDRA_AREA_ID, { areaId: "d", region: RegionId.Snezhnaya }],
   ]);
 
   test("a city is filed under the region its areas lie in, and a city none of whose areas a region holds has none", () => {
@@ -26,8 +27,8 @@ describe(toCityRegionMap, () => {
 
     expect(toCityRegionMap(cities, areaPlaceMap)).toStrictEqual(
       new Map([
-        [NOD_KRAI_CITY_ID, "a"],
-        [SNEZHNAYA_CITY_ID, "b"],
+        [NOD_KRAI_CITY_ID, RegionId.NodKrai],
+        [SNEZHNAYA_CITY_ID, RegionId.Snezhnaya],
       ]),
     );
   });
@@ -40,7 +41,7 @@ describe(toCityRegionMap, () => {
     ];
 
     expect(() => toCityRegionMap(cities, areaPlaceMap)).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: city 7, has areas in a, b]`,
+      `[InvalidOperationError: Invalid operation: Read, name: city 7, has areas in nod-krai, snezhnaya]`,
     );
   });
 });

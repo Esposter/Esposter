@@ -3,6 +3,7 @@ import type { InteractiveMapRegionFit } from "#src/models/genshinAssets/points/I
 import type { SimilarityTransform } from "#src/models/genshinAssets/points/SimilarityTransform";
 import type { RegionDataFile } from "#src/models/genshinAssets/residents/RegionDataFile";
 import type { RegionMapPoint } from "#src/services/genshinAssets/residents/classifyPlacementRegion";
+import type { RegionId } from "genshin-world";
 
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import { readFittedMapPoints } from "#src/services/genshinAssets/points/readFittedMapPoints";
@@ -17,7 +18,7 @@ import { readWorldOrigin } from "#src/services/genshinAssets/world/readWorldOrig
 export const readFittedRegions = async (): Promise<{
   origin: [number, number, number];
   points: InteractiveMapPoint[];
-  regionFiles: { data: RegionDataFile; file: string; region: string }[];
+  regionFiles: { data: RegionDataFile; file: string; region: RegionId }[];
   regionFits: InteractiveMapRegionFit[];
   regionMapPoints: RegionMapPoint[];
   transform: SimilarityTransform;

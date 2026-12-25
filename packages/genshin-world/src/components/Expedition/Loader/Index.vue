@@ -7,7 +7,6 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
-import type { StatueRegionProgressSave } from "#src/models/statue/StatueProgressSave";
 import type { GameText } from "genshin-text";
 
 import ExpeditionScreen from "#src/components/Expedition/Screen/Index.vue";
@@ -35,18 +34,16 @@ interface Props {
   nameText: Readonly<Record<string, string>>;
   now: Temporal.Instant;
   random: () => number;
-  // The Statues of The Seven the save holds, by region, which the places they open are read from
-  regionStatueProgressMap: ReadonlyMap<string, StatueRegionProgressSave>;
+  // The landmarks the player has unlocked, whose Statues of The Seven open the places they name
+  unlockedLandmarkIds: ReadonlySet<string>;
 }
 
 const expeditions = defineModel<Expedition[]>("expeditions", { required: true });
 const inventory = defineModel<Inventory>("inventory", { required: true });
 const wallet = defineModel<Wallet>("wallet", { required: true });
-const { characterPassiveGroupIdMap, gameDataBaseUrl, regionStatueProgressMap } = defineProps<Props>();
+const { characterPassiveGroupIdMap, gameDataBaseUrl, unlockedLandmarkIds } = defineProps<Props>();
 const emit = defineEmits<{ close: [] }>();
-const unlockedStatuePointIds = computed(() =>
-  computeUnlockedStatuePointIds(Object.fromEntries(regionStatueProgressMap)),
-);
+const unlockedStatuePointIds = computed(() => computeUnlockedStatuePointIds(unlockedLandmarkIds));
 // The places and the limit's steps are read when the screen opens, and the screen is drawn once both have arrived
 const places = ref<ExpeditionPlace[]>();
 const expeditionLimitAdds = ref<ExpeditionLimitAdd[]>();

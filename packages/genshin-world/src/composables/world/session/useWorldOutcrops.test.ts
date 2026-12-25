@@ -14,6 +14,7 @@ import { Currency } from "#src/models/inventory/Currency";
 import { OutcropKind } from "#src/models/leyLine/OutcropKind";
 import { OutcropStage } from "#src/models/leyLine/OutcropStage";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { readAdventureRankTables } from "#src/services/adventureRank/readAdventureRankTables";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
@@ -42,7 +43,7 @@ const enemyTables = await readEnemyTables(GAME_DATA_LOCAL_BASE_URL);
 const regionCityIds = await readRegionCityIds(GAME_DATA_LOCAL_BASE_URL);
 
 // A region's fitted ley line blossom places, as its region data file holds them
-const readOutcropPlaces = async (regionId: string): Promise<OutcropPlacement[]> =>
+const readOutcropPlaces = async (regionId: RegionId): Promise<OutcropPlacement[]> =>
   (await readRegionDataFile(regionId)).outcropPlaces;
 
 describe(useWorldOutcrops, () => {
@@ -73,18 +74,20 @@ describe(useWorldOutcrops, () => {
     { claimCount: 1, condensedResinCount: 0, resin: 20 },
     { claimCount: 2, condensedResinCount: 0, resin: 40 },
   ];
-  // A region no city is named for, so no publish is read for it and its kinds are set by hand
-  const FIXTURE_REGION_ID = "id";
+  // A region whose city the session is given none of, so no publish is read for it and its kinds are set by hand
+  const FIXTURE_REGION_ID = RegionId.Natlan;
+  const fixtureRegionCityIds = { ...regionCityIds };
+  delete fixtureRegionCityIds[FIXTURE_REGION_ID];
   // The regions whose blossoms the official map places, each one's kinds read from its own publish
-  const NEWLY_FITTED_REGION_IDS = ["liyue", "inazuma", "sumeru"];
+  const NEWLY_FITTED_REGION_IDS = [RegionId.Liyue, RegionId.Inazuma, RegionId.Sumeru];
   // A region's first resonance, which unlocks its city
   const FIRST_RESONANCE = { claimedLevel: 0, heldCount: 0, level: 1 };
 
   // A region's outcrops over the world's stores, with a held wallet of resin and the setters writing back. The camps
   // The outcrops fight spawn into the enemy map the way the world spawns them, at WORLD_LEVEL
-  const startOutcrops = (resin: number, placesMap: Ref<Map<string, OutcropPlacement[]>>) => {
+  const startOutcrops = (resin: number, placesMap: Ref<Map<RegionId, OutcropPlacement[]>>) => {
     const worldSessionStore = startTestWorldSession(
-      { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, regionCityIds },
+      { gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL, regionCityIds: fixtureRegionCityIds },
       { inventory: { ...EMPTY_INVENTORY }, wallet: { ...EMPTY_WALLET, [Currency.OriginalResin]: resin } },
     );
     const { events } = worldSessionStore;
@@ -138,7 +141,7 @@ describe(useWorldOutcrops, () => {
   // A region's outcrops with its kinds set and the day drawn, so the Revelation waits at the first place. The fixture
   // Region is no city's, so its kinds are set by hand and none is read
   const createOutcrops = (resin = BlossomClaimResinMap[BlossomKind.LeyLine] * 2) => {
-    const context = startOutcrops(resin, ref(new Map([[FIXTURE_REGION_ID, PLACEMENTS]])));
+    const context = startOutcrops(resin, ref(new Map<RegionId, OutcropPlacement[]>([[FIXTURE_REGION_ID, PLACEMENTS]])));
     context.outcrops.kindRulesMap.value = new Map([[FIXTURE_REGION_ID, KIND_RULES]]);
     context.outcrops.drawDayOutcrops(epoch, () => 0);
     return context;
@@ -154,7 +157,7 @@ describe(useWorldOutcrops, () => {
   test("each region's kinds are read once the region is entered, not before", async () => {
     expect.hasAssertions();
 
-    const placesMap = ref(new Map<string, OutcropPlacement[]>());
+    const placesMap = ref(new Map<RegionId, OutcropPlacement[]>());
     const { outcrops } = startOutcrops(0, placesMap);
     await waitForSynchronizedFunctions();
 
@@ -186,7 +189,7 @@ describe(useWorldOutcrops, () => {
     expect.hasAssertions();
 
     const places = await readOutcropPlaces(regionId);
-    const placesMap = ref(new Map<string, OutcropPlacement[]>());
+    const placesMap = ref(new Map<RegionId, OutcropPlacement[]>());
     const { enemyMap, outcrops } = startOutcrops(0, placesMap);
     const worldStatuesStore = useWorldStatuesStore();
     const { regionStatueProgressMap } = storeToRefs(worldStatuesStore);
@@ -384,7 +387,10 @@ describe(useWorldOutcrops, () => {
   test("a region holding only found Oculi does not unlock its city's kinds", () => {
     expect.hasAssertions();
 
-    const { outcrops } = startOutcrops(0, ref(new Map([[FIXTURE_REGION_ID, PLACEMENTS]])));
+    const { outcrops } = startOutcrops(
+      0,
+      ref(new Map<RegionId, OutcropPlacement[]>([[FIXTURE_REGION_ID, PLACEMENTS]])),
+    );
     const kindRules: OutcropKindRule[] = [
       { kind: OutcropKind.Revelation, playerLevel: 1, unlockCityIds: [3], worldLevelRewards: MORA_WORLD_LEVEL_REWARDS },
     ];
@@ -409,9 +415,9 @@ describe(useWorldOutcrops, () => {
     // The other region's place stands nearer the claimed one than the fixture region's second place does, and holds no
     // Kind
     const context = createOutcrops();
-    context.placesMap.value = new Map([
-      [" ", [{ id: 3, position: { x: 10, z: 0 } }]],
+    context.placesMap.value = new Map<RegionId, OutcropPlacement[]>([
       [FIXTURE_REGION_ID, PLACEMENTS],
+      [RegionId.Mondstadt, [{ id: 3, position: { x: 10, z: 0 } }]],
     ]);
     await clearOutcrop(context);
     const { outcrops } = context;

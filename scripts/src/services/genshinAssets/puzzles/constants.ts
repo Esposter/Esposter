@@ -1,6 +1,6 @@
 import type { MonumentKindTiming } from "#src/models/genshinAssets/puzzles/MonumentKindTiming";
 
-import { Element } from "genshin-world/definitions";
+import { Element, RegionId } from "genshin-world/definitions";
 
 // The element an Elemental Monument is lit by where the wiki gives none. Its monument page names seven element variants
 // And shows only Pyro's temporary monument, so Pyro stands in.
@@ -17,23 +17,23 @@ export const ELEMENTAL_MONUMENT_WIKI_TIMING: MonumentKindTiming = {};
 export const SHRINE_KEY_NAME_REGEX: RegExp = /^(?<regionName>.+) Shrine of Depths Key$/u;
 // Each region a Shrine of Depths key can name, by the name the key's English name gives it, as the slug the world's
 // Regions take. A key naming a region not here is left out and noted, never guessed at
-export const SHRINE_KEY_REGIONS: Readonly<Record<string, string>> = {
-  Fontaine: "fontaine",
-  Inazuma: "inazuma",
-  Liyue: "liyue",
-  Mondstadt: "mondstadt",
-  Natlan: "natlan",
-  Snezhnaya: "snezhnaya",
-  Sumeru: "sumeru",
+export const SHRINE_KEY_REGIONS: Readonly<Record<string, RegionId>> = {
+  Fontaine: RegionId.Fontaine,
+  Inazuma: RegionId.Inazuma,
+  Liyue: RegionId.Liyue,
+  Mondstadt: RegionId.Mondstadt,
+  Natlan: RegionId.Natlan,
+  Snezhnaya: RegionId.Snezhnaya,
+  Sumeru: RegionId.Sumeru,
 };
 // The Seelie page's count of each region's own Seelie, Electro Seelie included, from its Locations list. Its sub-areas
 // Count apart, the Chasm and Chenyu Vale from Liyue and the Dragonspine, Windrest Peak and Temple of Space from
 // Mondstadt, so a region's published count can differ from its wiki count by theirs
-export const SEELIE_WIKI_COUNTS: Readonly<Record<string, number>> = {
-  fontaine: 68,
-  inazuma: 110,
-  liyue: 81,
-  mondstadt: 51,
-  snezhnaya: 13,
-  sumeru: 154,
+export const SEELIE_WIKI_COUNTS: Readonly<Partial<Record<RegionId, number>>> = {
+  [RegionId.Fontaine]: 68,
+  [RegionId.Inazuma]: 110,
+  [RegionId.Liyue]: 81,
+  [RegionId.Mondstadt]: 51,
+  [RegionId.Snezhnaya]: 13,
+  [RegionId.Sumeru]: 154,
 };

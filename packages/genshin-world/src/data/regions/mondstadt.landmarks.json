@@ -86,6 +86,60 @@
     },
     {
       "areaId": "windwail-highland",
+      "arrival": { "heightOffset": 6.58, "position": { "x": -35.94, "z": -688.41 }, "rotation": 0.6981 },
+      "heightOffset": 6.58,
+      "id": "mondstadt-seven-statue-3",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -35.94, "z": -688.41 },
+      "rotation": 0.6981
+    },
+    {
+      "areaId": "galesong-hill",
+      "heightOffset": 0.79,
+      "id": "mondstadt-seven-statue-4",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": 44.38, "z": -0.51 },
+      "rotation": -1.5708,
+      "arrival": { "heightOffset": 0.79, "position": { "x": 44.38, "z": -0.51 }, "rotation": -1.5708 }
+    },
+    {
+      "areaId": "starfell-valley",
+      "arrival": { "heightOffset": -1.24, "position": { "x": 674.55, "z": 62.97 }, "rotation": 1.8326 },
+      "heightOffset": -1.24,
+      "id": "mondstadt-seven-statue-7",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": 674.55, "z": 62.97 },
+      "rotation": 1.8326
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "arrival": { "heightOffset": 34, "position": { "x": 757.73, "z": -1444.31 }, "rotation": -0.3491 },
+      "heightOffset": 34,
+      "id": "mondstadt-seven-statue-29",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": 757.73, "z": -1444.31 },
+      "rotation": -0.3491
+    },
+    {
+      "areaId": "dragonspine",
+      "arrival": { "heightOffset": 57.34, "position": { "x": -714.87, "z": -243.82 }, "rotation": -2.4543 },
+      "heightOffset": 57.34,
+      "id": "mondstadt-seven-statue-204",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -714.87, "z": -243.82 },
+      "rotation": -2.4543
+    },
+    {
+      "areaId": "windrest-peak",
+      "arrival": { "heightOffset": 10.09, "position": { "x": 1420.15, "z": -1184.66 }, "rotation": -2.2706 },
+      "heightOffset": 10.09,
+      "id": "mondstadt-seven-statue-1885",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": 1420.15, "z": -1184.66 },
+      "rotation": -2.2706
+    },
+    {
+      "areaId": "windwail-highland",
       "arrival": { "heightOffset": 6.54, "position": { "x": 102.88, "z": -399.62 }, "rotation": 2.6529 },
       "heightOffset": 6.54,
       "id": "mondstadt-waypoint-5",
@@ -470,15 +524,6 @@
       "kind": "TeleportWaypoint",
       "position": { "x": 1710.29, "z": -757.33 },
       "rotation": 2.4772
-    },
-    {
-      "areaId": "galesong-hill",
-      "heightOffset": 0.79,
-      "id": "windrise-statue-of-the-seven",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": 44.38, "z": -0.51 },
-      "rotation": -1.5708,
-      "arrival": { "heightOffset": 0.79, "position": { "x": 44.38, "z": -0.51 }, "rotation": -1.5708 }
     }
   ]
 }

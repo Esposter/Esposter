@@ -1,3 +1,4 @@
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 
 import { offeringPlaceRecordSchema } from "#src/models/offering/OfferingPlaceRecord";
@@ -11,7 +12,7 @@ import { z } from "zod";
 // Holds no places for has none
 export const readRegionOfferingLandmarks = async (
   gameDataBaseUrl: string,
-  regionId: string,
+  regionId: RegionId,
 ): Promise<OfferingLandmark[]> => {
   const key = `offeringPlaces/${regionId}`;
   if (!checkIsGameDataKey(key)) return [];

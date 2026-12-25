@@ -2,6 +2,7 @@ import type { SkyTargets } from "genshin-engine";
 import type { SceneClock } from "vue-threejs-headless";
 
 import { useSky } from "#src/composables/useSky";
+import { RegionId } from "#src/models/shared/RegionId";
 import { SNEZHNAYA_SKY } from "#src/services/snezhnaya/snezhnayaSky";
 import { WINDRISE_SKY } from "#src/services/windrise/windriseSky";
 import {
@@ -27,8 +28,8 @@ const step = (delta: number) => {
   for (const [callback] of useSceneFrame.mock.calls) callback({ camera: undefined, delta, elapsed: 0 });
 };
 // The sky mounted in a region, its clock held so a frame moves no hour on
-const setUp = (startRegionId: string) => {
-  const regionId = ref(startRegionId);
+const setUp = (startRegionId: "" | RegionId) => {
+  const regionId = ref<"" | RegionId>(startRegionId);
   const skyTargets: SkyTargets = {
     fogUniforms: createFogUniforms(),
     hemisphere: new HemisphereLight(),
@@ -61,7 +62,7 @@ describe(useSky, () => {
     expect.hasAssertions();
 
     const { regionId, sky } = setUp("");
-    regionId.value = "snezhnaya";
+    regionId.value = RegionId.Snezhnaya;
     await nextTick();
 
     expect(sky?.fogDensity.value).toBe(SNEZHNAYA_SKY.settings.fogDensity);
@@ -70,9 +71,9 @@ describe(useSky, () => {
   test("blends another region's haze in over the time a weather takes to change", async () => {
     expect.hasAssertions();
 
-    const { regionId, skyTargets } = setUp("windrise");
+    const { regionId, skyTargets } = setUp(RegionId.Mondstadt);
     const { baseHeight, startDistance } = skyTargets.fogUniforms;
-    regionId.value = "snezhnaya";
+    regionId.value = RegionId.Snezhnaya;
     await nextTick();
     const startDistances = [startDistance.value];
     for (let half = 0; half < 2; half++) {

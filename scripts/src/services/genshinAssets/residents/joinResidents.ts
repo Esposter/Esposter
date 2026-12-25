@@ -1,7 +1,7 @@
 import type { ResidentJoin } from "#src/models/genshinAssets/residents/ResidentJoin";
 import type { ResidentPlacement } from "#src/models/genshinAssets/residents/ResidentPlacement";
 import type { GroundPoint } from "genshin-engine";
-import type { Resident, ResidentSpot } from "genshin-world";
+import type { RegionId, Resident, ResidentSpot } from "genshin-world";
 
 // Each NPC placed in a region as a resident of it, at the place of its first birth record there, which is its day spot.
 // Its night spot is the one the map gives it, and none otherwise, since the game's records give no second place to tell
@@ -13,7 +13,7 @@ export const joinResidents = (
   placements: readonly ResidentPlacement[],
   nameTextIdMap: ReadonlyMap<number, string>,
   talkIdMap: ReadonlyMap<number, number>,
-  getAreaId: (region: string, position: GroundPoint) => string | undefined,
+  getAreaId: (region: RegionId, position: GroundPoint) => string | undefined,
   craftingBenchNpcIds: ReadonlySet<number>,
   nightSpotMap: ReadonlyMap<number, ResidentSpot>,
 ): ResidentJoin => {

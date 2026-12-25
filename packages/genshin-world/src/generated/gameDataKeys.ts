@@ -583,7 +583,16 @@ export const GameDataKeys = {
     weaponLevelRequiredExps: "stats/weaponLevelRequiredExps",
     weapons: "stats/weapons",
   },
-  statueLevels: { liyue: "statueLevels/liyue", mondstadt: "statueLevels/mondstadt" },
+  statueLevels: {
+    fontaine: "statueLevels/fontaine",
+    inazuma: "statueLevels/inazuma",
+    liyue: "statueLevels/liyue",
+    mondstadt: "statueLevels/mondstadt",
+    natlan: "statueLevels/natlan",
+    "nod-krai": "statueLevels/nod-krai",
+    snezhnaya: "statueLevels/snezhnaya",
+    sumeru: "statueLevels/sumeru",
+  },
   tips: "tips",
   tipText: {
     ChineseSimplified: "tipText/ChineseSimplified",

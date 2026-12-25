@@ -1,5 +1,6 @@
-import { MAX_FOUND_OCULUS_COUNT, MAX_SAVE_ID_LENGTH, MAX_STATUE_REGION_COUNT } from "#src/services/save/constants";
-import { createRecordSchema, createUniquePrimitiveArraySchema } from "@esposter/shared";
+import { RegionId } from "#src/models/shared/RegionId";
+import { MAX_FOUND_OCULUS_COUNT, MAX_SAVE_ID_LENGTH } from "#src/services/save/constants";
+import { createUniquePrimitiveArraySchema } from "@esposter/shared";
 import { z } from "zod";
 
 // A region's statues as the save holds them: the Oculi held toward its next level, the level it has reached, and the
@@ -18,11 +19,7 @@ export const statueProgressSaveSchema = z.object({
   foundOculusIds: createUniquePrimitiveArraySchema(z.string().min(1).max(MAX_SAVE_ID_LENGTH)).max(
     MAX_FOUND_OCULUS_COUNT,
   ),
-  regions: createRecordSchema(
-    z.string().min(1).max(MAX_SAVE_ID_LENGTH),
-    statueRegionProgressSaveSchema,
-    MAX_STATUE_REGION_COUNT,
-  ),
+  regions: z.partialRecord(z.enum(RegionId), statueRegionProgressSaveSchema),
 });
 
 export type StatueProgressSave = z.infer<typeof statueProgressSaveSchema>;

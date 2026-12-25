@@ -11,6 +11,7 @@ import { CombatTalent } from "#src/models/character/CombatTalent";
 import { CommissionFinishKind } from "#src/models/commission/CommissionFinishKind";
 import { CommissionKind } from "#src/models/commission/CommissionKind";
 import { Currency } from "#src/models/inventory/Currency";
+import { RegionId } from "#src/models/shared/RegionId";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { COMMISSIONS_PER_DAY, LONG_TERM_MAJOR_VERSION, LONG_TERM_RESIN_COST } from "#src/services/commission/constants";
 import { createEmptyBands } from "#src/services/commission/createEmptyBands.test";
@@ -68,7 +69,7 @@ describe(useWorldCommissionClaims, () => {
     newGroupIds: [],
     oldGroupIds: [],
     poolId: 1001,
-    preferredRegion: "preferredRegion",
+    preferredRegion: RegionId.Mondstadt,
     questId: "",
     rewardTier: REWARD_TIER,
   };

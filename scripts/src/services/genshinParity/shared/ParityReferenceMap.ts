@@ -1133,7 +1133,7 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
         {
           areaId: "galesong-hill",
           heightOffset: 0.79,
-          id: "windrise-statue-of-the-seven",
+          id: "mondstadt-seven-statue-4",
           kind: "StatueOfTheSeven",
           position: { x: 44.38, z: -0.51 },
           rotation: -1.5708,

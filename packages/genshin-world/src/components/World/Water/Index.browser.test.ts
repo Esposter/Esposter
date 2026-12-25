@@ -1,5 +1,6 @@
 import WaterScene from "#src/components/World/Water/Index.vue";
 import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
+import { RegionId } from "#src/models/shared/RegionId";
 import { WATER_SURFACE_SIZE } from "#src/services/constants";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createFogUniforms, createLightUniforms, createSkyUniforms, createWaterUniforms } from "genshin-engine";
@@ -59,7 +60,9 @@ describe("worldWaterScene", () => {
         },
         lightUniforms: createLightUniforms(),
         origin: new Vector3(),
-        regionDataMap: new Map([["id", { ...createLoadedRegion("id"), waters: [{ level, outline }] }]]),
+        regionDataMap: new Map([
+          [RegionId.Mondstadt, { ...createLoadedRegion(RegionId.Mondstadt), waters: [{ level, outline }] }],
+        ]),
         seaLevel: 0,
         skyUniforms: createSkyUniforms(),
         waterUniforms: createWaterUniforms(),

@@ -5,9 +5,8 @@ import type { TransPointReward } from "#src/models/transPoint/TransPointReward";
 import { OculusKind } from "#src/models/oculus/OculusKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { flushReads } from "#src/services/shared/flushReads.test";
-import { OCULUS_REGION_ID, OCULUS_TOUCH_RADIUS } from "#src/services/statue/constants";
+import { OCULUS_TOUCH_RADIUS } from "#src/services/statue/constants";
 import { readStatueLevels } from "#src/services/statue/readStatueLevels";
-import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
 import { readOpenWorldTransPointRewards } from "#src/services/transPoint/readOpenWorldTransPointRewards";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
@@ -17,16 +16,8 @@ import { useWorldStatuesStore } from "#src/store/world/statues";
 import { takeOne } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
-import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
+import { describe, expect, onTestFinished, test, vi } from "vitest";
 
-const FOUND_OCULUS_ID = "a";
-const UNFOUND_OCULUS_ID = "b";
-const PLACES: OculusPlace[] = [
-  { id: FOUND_OCULUS_ID, kind: OculusKind.Anemoculus, position: { x: 0, z: 0 } },
-  { id: UNFOUND_OCULUS_ID, kind: OculusKind.Anemoculus, position: { x: 1, z: 0 } },
-];
-
-vi.mock(import("#src/services/statue/readOculusPlaces"), () => ({ readOculusPlaces: () => Promise.resolve(PLACES) }));
 vi.mock(import("#src/services/statue/readStatueLevels"));
 vi.mock(import("#src/services/transPoint/readOpenWorldTransPointRewards"));
 
@@ -39,7 +30,14 @@ const activateStatue = (id: string) => ({
 });
 
 describe(useWorldStatuesStore, () => {
+  const FOUND_OCULUS_ID = "a";
+  const UNFOUND_OCULUS_ID = "b";
+  const PLACES: OculusPlace[] = [
+    { id: FOUND_OCULUS_ID, kind: OculusKind.Anemoculus, position: { x: 0, z: 0 } },
+    { id: UNFOUND_OCULUS_ID, kind: OculusKind.Anemoculus, position: { x: 1, z: 0 } },
+  ];
   const FAR_X = -100;
+  const STATUE_LANDMARK_ID = "mondstadt-seven-statue-4";
   const start = async (characterPosition = { x: FAR_X, z: 0 }) => {
     startTestWorldSession();
     const worldStatuesStore = useWorldStatuesStore();
@@ -47,6 +45,7 @@ describe(useWorldStatuesStore, () => {
       characterBody: { position: characterPosition },
       foundOculusIds: new Set([FOUND_OCULUS_ID]),
       getMapCamera: () => ({ facing: 0, x: 0, yaw: 0, z: 0 }),
+      getRegionOculusMap: () => new Map([[RegionId.Liyue, PLACES]]),
       regionStatueProgressMap: new Map(),
     });
     await flushReads();
@@ -62,12 +61,15 @@ describe(useWorldStatuesStore, () => {
     expect(worldStatuesStore.findTouchedOculus()).toBeUndefined();
   });
 
-  test("an unfound Oculus within the touch radius is the one the body touches", async () => {
+  test("an Oculus found counts for the region it stands in", async () => {
     expect.hasAssertions();
 
     const worldStatuesStore = await start({ x: 1 + OCULUS_TOUCH_RADIUS, z: 0 });
 
-    expect(worldStatuesStore.findTouchedOculus()?.id).toBe(UNFOUND_OCULUS_ID);
+    expect(worldStatuesStore.findTouchedOculus()).toStrictEqual({
+      place: takeOne(PLACES, 1),
+      regionId: RegionId.Liyue,
+    });
   });
 
   test("an Oculus the save names as found is not touched", async () => {
@@ -98,9 +100,7 @@ describe(useWorldStatuesStore, () => {
     const { regionStatueProgressMap } = storeToRefs(worldStatuesStore);
     const worldSessionStore = useWorldSessionStore();
     const { stop } = worldStatuesStore;
-    const statueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
-    assert.exists(statueLandmarkId);
-    worldStatuesStore.resonateStatue(statueLandmarkId);
+    worldStatuesStore.resonateStatue(STATUE_LANDMARK_ID);
 
     worldSessionStore.stop();
     stop();
@@ -120,19 +120,17 @@ describe(useWorldStatuesStore, () => {
     const worldMapStore = useWorldMapStore();
     const worldInteractionStore = useWorldInteractionStore();
     const { dispatchInteraction } = worldInteractionStore;
-    const statueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
-    assert.exists(statueLandmarkId);
 
-    dispatchInteraction(activateStatue(statueLandmarkId));
+    dispatchInteraction(activateStatue(STATUE_LANDMARK_ID));
     await flushReads();
 
-    expect(worldMapStore.unlockedLandmarkIds.has(statueLandmarkId)).toBe(false);
+    expect(worldMapStore.unlockedLandmarkIds.has(STATUE_LANDMARK_ID)).toBe(false);
     expect(worldStatuesStore.regionStatueProgressMap.size).toBe(0);
 
     rewardsRead.resolve([]);
     await flushReads();
 
-    expect(worldMapStore.unlockedLandmarkIds.has(statueLandmarkId)).toBe(true);
+    expect(worldMapStore.unlockedLandmarkIds.has(STATUE_LANDMARK_ID)).toBe(true);
     expect(worldStatuesStore.regionStatueProgressMap.size).toBe(1);
   });
 
@@ -151,16 +149,14 @@ describe(useWorldStatuesStore, () => {
     const worldSessionStore = useWorldSessionStore();
     const worldInteractionStore = useWorldInteractionStore();
     const { dispatchInteraction } = worldInteractionStore;
-    const statueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
-    assert.exists(statueLandmarkId);
 
-    dispatchInteraction(activateStatue(statueLandmarkId));
+    dispatchInteraction(activateStatue(STATUE_LANDMARK_ID));
     await flushReads();
     worldSessionStore.stop();
     rewardsRead.resolve([]);
     await flushReads();
 
-    expect(worldMapStore.unlockedLandmarkIds.has(statueLandmarkId)).toBe(false);
+    expect(worldMapStore.unlockedLandmarkIds.has(STATUE_LANDMARK_ID)).toBe(false);
     expect(worldStatuesStore.regionStatueProgressMap.size).toBe(0);
   });
 
@@ -173,7 +169,7 @@ describe(useWorldStatuesStore, () => {
     const { foundOculusIds } = storeToRefs(worldStatuesStore);
     const worldSessionStore = useWorldSessionStore();
     const { stop } = worldStatuesStore;
-    worldStatuesStore.collectOculus(OCULUS_REGION_ID, takeOne(PLACES, 1));
+    worldStatuesStore.collectOculus(RegionId.Liyue, takeOne(PLACES, 1));
 
     worldSessionStore.stop();
     stop();

@@ -1,6 +1,6 @@
 import type { ExcelFishPoolRow } from "#src/models/genshinAssets/fishing/ExcelFishPoolRow";
 import type { ExcelFishStockRow } from "#src/models/genshinAssets/fishing/ExcelFishStockRow";
-import type { FishingPool } from "genshin-world";
+import type { FishingPool, RegionId } from "genshin-world";
 
 import { toFishingPool } from "#src/services/genshinAssets/fishing/toFishingPool";
 
@@ -9,7 +9,7 @@ import { toFishingPool } from "#src/services/genshinAssets/fishing/toFishingPool
 export const toFishingPoolsByRegion = (
   poolRows: readonly ExcelFishPoolRow[],
   stocks: ReadonlyMap<number, ExcelFishStockRow>,
-  cityRegionMap: ReadonlyMap<number, string>,
+  cityRegionMap: ReadonlyMap<number, RegionId>,
 ): { regionPools: Record<string, FishingPool[]>; skippedPools: number } => {
   const regionPools: Record<string, FishingPool[]> = {};
   let skippedPools = 0;

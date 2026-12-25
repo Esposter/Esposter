@@ -1,4 +1,5 @@
 import { toRegionCityIds } from "#src/services/genshinAssets/leyLine/toRegionCityIds";
+import { RegionId } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 describe(toRegionCityIds, () => {
@@ -8,11 +9,11 @@ describe(toRegionCityIds, () => {
     expect(
       toRegionCityIds(
         new Map([
-          [1, "a"],
-          [7, "b"],
+          [1, RegionId.Mondstadt],
+          [7, RegionId.NodKrai],
         ]),
       ),
-    ).toStrictEqual({ a: 1, b: 7 });
+    ).toStrictEqual({ mondstadt: 1, "nod-krai": 7 });
   });
 
   test("throws for a region holding two cities, which the world reads one city of", () => {
@@ -21,12 +22,12 @@ describe(toRegionCityIds, () => {
     expect(() =>
       toRegionCityIds(
         new Map([
-          [1, "a"],
-          [9, "a"],
+          [1, RegionId.Mondstadt],
+          [9, RegionId.Mondstadt],
         ]),
       ),
     ).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: a, holds cities 1 and 9]`,
+      `[InvalidOperationError: Invalid operation: Read, name: mondstadt, holds cities 1 and 9]`,
     );
   });
 });

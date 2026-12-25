@@ -1,4 +1,5 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type {
   FogUniforms,
   LightUniforms,
@@ -28,7 +29,7 @@ interface WindriseSkyOptions {
   // The game's minute of the day the clock is held at, in place of its running from the region's start
   getHeldMinutes: () => number | undefined;
   // The region the camera stands in, whose sky is drawn, empty until it is known
-  getRegionId: () => string;
+  getRegionId: () => "" | RegionId;
   hemisphere: HemisphereLight;
   lightUniforms: LightUniforms;
   postUniforms: PostUniforms;

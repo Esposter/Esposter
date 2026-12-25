@@ -5,6 +5,7 @@ import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { ReliquaryPieceEntry } from "#src/models/reliquary/ReliquaryPieceEntry";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
 import type { Catalogue } from "#src/models/world/Catalogue";
+import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
 import type { GameText } from "genshin-text";
 
@@ -20,6 +21,7 @@ export interface DevSaveTables {
   materialDataMap: ReadonlyMap<number, MaterialData>;
   nameText: Readonly<Record<string, string>>;
   reliquaryPieceEntryMap: ReadonlyMap<number, ReliquaryPieceEntry>;
-  waypointLandmarks: WaypointLandmark[];
+  // The world's Statues of The Seven and Teleport Waypoints, the landmarks a save unlocks by name
+  unlockableLandmarks: (StatueLandmark | WaypointLandmark)[];
   weaponDataMap: ReadonlyMap<number, WeaponData>;
 }

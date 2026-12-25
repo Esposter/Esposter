@@ -86,8 +86,8 @@
     },
     {
       "areaId": "wavechaser-plain",
-      "arrival": { "heightOffset": -0.13, "position": { "x": 3674.53, "z": -10948.39 }, "rotation": -0.2972 },
-      "heightOffset": -0.13,
+      "arrival": { "heightOffset": 19.87, "position": { "x": 3674.53, "z": -10948.39 }, "rotation": -0.2972 },
+      "heightOffset": 19.87,
       "id": "nod-krai-new-moon-statue-1614",
       "kind": "StatueOfTheNewMoon",
       "position": { "x": 3674.53, "z": -10948.39 },
@@ -95,8 +95,8 @@
     },
     {
       "areaId": "ashveil-peak",
-      "arrival": { "heightOffset": -3.97, "position": { "x": 4186.13, "z": -11137.17 }, "rotation": 0.555 },
-      "heightOffset": -3.97,
+      "arrival": { "heightOffset": -3.96, "position": { "x": 4186.13, "z": -11137.17 }, "rotation": 0.555 },
+      "heightOffset": -3.96,
       "id": "nod-krai-new-moon-statue-1615",
       "kind": "StatueOfTheNewMoon",
       "position": { "x": 4186.13, "z": -11137.17 },
@@ -104,12 +104,732 @@
     },
     {
       "areaId": "dunanna-pit",
-      "arrival": { "heightOffset": -30.33, "position": { "x": 3613.63, "z": -10227.66 }, "rotation": -3.1416 },
-      "heightOffset": -30.33,
+      "arrival": { "heightOffset": -26.87, "position": { "x": 3613.63, "z": -10227.66 }, "rotation": -3.1416 },
+      "heightOffset": -26.87,
       "id": "nod-krai-new-moon-statue-1752",
       "kind": "StatueOfTheNewMoon",
       "position": { "x": 3613.63, "z": -10227.66 },
       "rotation": -3.1416
+    },
+    {
+      "areaId": "hiisi-island",
+      "arrival": { "heightOffset": 10.71, "position": { "x": -35.35, "z": -11658.53 }, "rotation": -0.3557 },
+      "heightOffset": 10.71,
+      "id": "nod-krai-waypoint-1545",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -35.35, "z": -11658.53 },
+      "rotation": -0.3557
+    },
+    {
+      "areaId": "hiisi-island",
+      "arrival": { "heightOffset": 9.52, "position": { "x": 42.05, "z": -11791.73 }, "rotation": -0.3557 },
+      "heightOffset": 9.52,
+      "id": "nod-krai-waypoint-1546",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 42.05, "z": -11791.73 },
+      "rotation": -0.3557
+    },
+    {
+      "areaId": "hiisi-island",
+      "arrival": { "heightOffset": 74.74, "position": { "x": 171.52, "z": -12021.21 }, "rotation": -0.4959 },
+      "heightOffset": 74.74,
+      "id": "nod-krai-waypoint-1547",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 171.52, "z": -12021.21 },
+      "rotation": -0.4959
+    },
+    {
+      "areaId": "hiisi-island",
+      "arrival": { "heightOffset": -24.74, "position": { "x": -95.88, "z": -11820.1 }, "rotation": -2.8763 },
+      "heightOffset": -24.74,
+      "id": "nod-krai-waypoint-1549",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -95.88, "z": -11820.1 },
+      "rotation": -2.8763
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -22.1, "position": { "x": 1215.01, "z": -10817.85 }, "rotation": 0.4538 },
+      "heightOffset": -22.1,
+      "id": "nod-krai-waypoint-1555",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1215.01, "z": -10817.85 },
+      "rotation": 0.4538
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -24.3, "position": { "x": 1254.81, "z": -10968.65 }, "rotation": 0.6981 },
+      "heightOffset": -24.3,
+      "id": "nod-krai-waypoint-1556",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1254.81, "z": -10968.65 },
+      "rotation": 0.6981
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -23.4, "position": { "x": 1142.92, "z": -11092.35 }, "rotation": 0.7989 },
+      "heightOffset": -23.4,
+      "id": "nod-krai-waypoint-1557",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1142.92, "z": -11092.35 },
+      "rotation": 0.7989
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -25.6, "position": { "x": 943.01, "z": -11166.85 }, "rotation": -1.5708 },
+      "heightOffset": -25.6,
+      "id": "nod-krai-waypoint-1558",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 943.01, "z": -11166.85 },
+      "rotation": -1.5708
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -23.37, "position": { "x": 1252.53, "z": -11370.09 }, "rotation": -0.9886 },
+      "heightOffset": -23.37,
+      "id": "nod-krai-waypoint-1559",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1252.53, "z": -11370.09 },
+      "rotation": -0.9886
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -74.2, "position": { "x": 1379.01, "z": -11437.55 }, "rotation": -1.3963 },
+      "heightOffset": -74.2,
+      "id": "nod-krai-waypoint-1560",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1379.01, "z": -11437.55 },
+      "rotation": -1.3963
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -133.9, "position": { "x": 1426.01, "z": -11454.85 }, "rotation": 0 },
+      "heightOffset": -133.9,
+      "id": "nod-krai-waypoint-1561",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1426.01, "z": -11454.85 },
+      "rotation": 0
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": 3.3, "position": { "x": 1509.75, "z": -10857.6 }, "rotation": -0.9376 },
+      "heightOffset": 3.3,
+      "id": "nod-krai-waypoint-1562",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1509.75, "z": -10857.6 },
+      "rotation": -0.9376
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": 9.62, "position": { "x": 1699.53, "z": -11141.6 }, "rotation": 0 },
+      "heightOffset": 9.62,
+      "id": "nod-krai-waypoint-1563",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1699.53, "z": -11141.6 },
+      "rotation": 0
+    },
+    {
+      "areaId": "hiisi-island",
+      "arrival": { "heightOffset": -114.71, "position": { "x": 130.48, "z": -12435.19 }, "rotation": -0.632 },
+      "heightOffset": -114.71,
+      "id": "nod-krai-waypoint-1565",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 130.48, "z": -12435.19 },
+      "rotation": -0.632
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -27.29, "position": { "x": 1654.19, "z": -10582.25 }, "rotation": 1.5285 },
+      "heightOffset": -27.29,
+      "id": "nod-krai-waypoint-1568",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1654.19, "z": -10582.25 },
+      "rotation": 1.5285
+    },
+    {
+      "areaId": "hiisi-island",
+      "arrival": { "heightOffset": -88.29, "position": { "x": 4.4, "z": -11730.79 }, "rotation": -0.1554 },
+      "heightOffset": -88.29,
+      "id": "nod-krai-waypoint-1571",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 4.4, "z": -11730.79 },
+      "rotation": -0.1554
+    },
+    {
+      "areaId": "hiisi-island",
+      "arrival": { "heightOffset": -26.4, "position": { "x": 388.01, "z": -12055.85 }, "rotation": -2.4086 },
+      "heightOffset": -26.4,
+      "id": "nod-krai-waypoint-1572",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 388.01, "z": -12055.85 },
+      "rotation": -2.4086
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": 152.4, "position": { "x": 1397.1, "z": -11005.28 }, "rotation": -1.5011 },
+      "heightOffset": 152.4,
+      "id": "nod-krai-waypoint-1578",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1397.1, "z": -11005.28 },
+      "rotation": -1.5011
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 1.18, "position": { "x": -24.2, "z": -10637.22 }, "rotation": -2.3486 },
+      "heightOffset": 1.18,
+      "id": "nod-krai-waypoint-1579",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -24.2, "z": -10637.22 },
+      "rotation": -2.3486
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": -29.47, "position": { "x": 588.53, "z": -10535.17 }, "rotation": -0.624 },
+      "heightOffset": -29.47,
+      "id": "nod-krai-waypoint-1580",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 588.53, "z": -10535.17 },
+      "rotation": -0.624
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 45.96, "position": { "x": 357.04, "z": -10491.61 }, "rotation": -3.0129 },
+      "heightOffset": 45.96,
+      "id": "nod-krai-waypoint-1581",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 357.04, "z": -10491.61 },
+      "rotation": -3.0129
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": -0.75, "position": { "x": 962.47, "z": -10458.45 }, "rotation": -0.3965 },
+      "heightOffset": -0.75,
+      "id": "nod-krai-waypoint-1582",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 962.47, "z": -10458.45 },
+      "rotation": -0.3965
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": -8.15, "position": { "x": 460.61, "z": -10515.09 }, "rotation": -3.0933 },
+      "heightOffset": -8.15,
+      "id": "nod-krai-waypoint-1583",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 460.61, "z": -10515.09 },
+      "rotation": -3.0933
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 112.85, "position": { "x": 636.64, "z": -10475.01 }, "rotation": 0.2878 },
+      "heightOffset": 112.85,
+      "id": "nod-krai-waypoint-1584",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 636.64, "z": -10475.01 },
+      "rotation": 0.2878
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": -21.34, "position": { "x": 314.01, "z": -10100.85 }, "rotation": 3.0476 },
+      "heightOffset": -21.34,
+      "id": "nod-krai-waypoint-1585",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 314.01, "z": -10100.85 },
+      "rotation": 3.0476
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": -379.55, "position": { "x": 247.01, "z": -10287.85 }, "rotation": -2.0531 },
+      "heightOffset": -379.55,
+      "id": "nod-krai-waypoint-1586",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 247.01, "z": -10287.85 },
+      "rotation": -2.0531
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": 130.2, "position": { "x": 1242.51, "z": -11171.85 }, "rotation": -2.6196 },
+      "heightOffset": 130.2,
+      "id": "nod-krai-waypoint-1587",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1242.51, "z": -11171.85 },
+      "rotation": -2.6196
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": 124.41, "position": { "x": 1319.83, "z": -11110.55 }, "rotation": -1.0944 },
+      "heightOffset": 124.41,
+      "id": "nod-krai-waypoint-1588",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1319.83, "z": -11110.55 },
+      "rotation": -1.0944
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": 150.46, "position": { "x": 1340.03, "z": -11195.88 }, "rotation": 2.5691 },
+      "heightOffset": 150.46,
+      "id": "nod-krai-waypoint-1589",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1340.03, "z": -11195.88 },
+      "rotation": 2.5691
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": 181.84, "position": { "x": 1452.94, "z": -11225.4 }, "rotation": 2.1057 },
+      "heightOffset": 181.84,
+      "id": "nod-krai-waypoint-1590",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1452.94, "z": -11225.4 },
+      "rotation": 2.1057
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "arrival": { "heightOffset": -23.73, "position": { "x": 3056.81, "z": -11025.75 }, "rotation": -2.5275 },
+      "heightOffset": -23.73,
+      "id": "nod-krai-waypoint-1665",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3056.81, "z": -11025.75 },
+      "rotation": -2.5275
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "arrival": { "heightOffset": 114.68, "position": { "x": 3345.26, "z": -10719.15 }, "rotation": -1.0134 },
+      "heightOffset": 114.68,
+      "id": "nod-krai-waypoint-1666",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3345.26, "z": -10719.15 },
+      "rotation": -1.0134
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "arrival": { "heightOffset": 16.02, "position": { "x": 3432.29, "z": -10828.86 }, "rotation": -0.7194 },
+      "heightOffset": 16.02,
+      "id": "nod-krai-waypoint-1667",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3432.29, "z": -10828.86 },
+      "rotation": -0.7194
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "arrival": { "heightOffset": 7.83, "position": { "x": 3527.51, "z": -10813.95 }, "rotation": -1.3211 },
+      "heightOffset": 7.83,
+      "id": "nod-krai-waypoint-1668",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3527.51, "z": -10813.95 },
+      "rotation": -1.3211
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "arrival": { "heightOffset": -19.03, "position": { "x": 3636.72, "z": -10759.08 }, "rotation": -1.659 },
+      "heightOffset": -19.03,
+      "id": "nod-krai-waypoint-1669",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3636.72, "z": -10759.08 },
+      "rotation": -1.659
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "arrival": { "heightOffset": 25, "position": { "x": 3552.05, "z": -10994.58 }, "rotation": 2.4274 },
+      "heightOffset": 25,
+      "id": "nod-krai-waypoint-1670",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3552.05, "z": -10994.58 },
+      "rotation": 2.4274
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": -15.17, "position": { "x": 3739.23, "z": -11335.95 }, "rotation": 2.7128 },
+      "heightOffset": -15.17,
+      "id": "nod-krai-waypoint-1671",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3739.23, "z": -11335.95 },
+      "rotation": 2.7128
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": -26.88, "position": { "x": 3863.91, "z": -11532.54 }, "rotation": -0.0648 },
+      "heightOffset": -26.88,
+      "id": "nod-krai-waypoint-1672",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3863.91, "z": -11532.54 },
+      "rotation": -0.0648
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": 33.43, "position": { "x": 3978.83, "z": -10808.57 }, "rotation": -1.2052 },
+      "heightOffset": 33.43,
+      "id": "nod-krai-waypoint-1673",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3978.83, "z": -10808.57 },
+      "rotation": -1.2052
+    },
+    {
+      "areaId": "ashveil-peak",
+      "arrival": { "heightOffset": -26.88, "position": { "x": 4370.56, "z": -10812.38 }, "rotation": -2.658 },
+      "heightOffset": -26.88,
+      "id": "nod-krai-waypoint-1674",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 4370.56, "z": -10812.38 },
+      "rotation": -2.658
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": 40.96, "position": { "x": 3927.83, "z": -11042.24 }, "rotation": -1.1523 },
+      "heightOffset": 40.96,
+      "id": "nod-krai-waypoint-1675",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3927.83, "z": -11042.24 },
+      "rotation": -1.1523
+    },
+    {
+      "areaId": "ashveil-peak",
+      "arrival": { "heightOffset": -2.9, "position": { "x": 4466.98, "z": -11553.8 }, "rotation": -0.6187 },
+      "heightOffset": -2.9,
+      "id": "nod-krai-waypoint-1676",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 4466.98, "z": -11553.8 },
+      "rotation": -0.6187
+    },
+    {
+      "areaId": "ashveil-peak",
+      "arrival": { "heightOffset": 2.25, "position": { "x": 4330.66, "z": -11228.12 }, "rotation": -1.9285 },
+      "heightOffset": 2.25,
+      "id": "nod-krai-waypoint-1677",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 4330.66, "z": -11228.12 },
+      "rotation": -1.9285
+    },
+    {
+      "areaId": "ashveil-peak",
+      "arrival": { "heightOffset": 13.73, "position": { "x": 4454.38, "z": -11368.8 }, "rotation": -0.9285 },
+      "heightOffset": 13.73,
+      "id": "nod-krai-waypoint-1678",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 4454.38, "z": -11368.8 },
+      "rotation": -0.9285
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": -7.04, "position": { "x": 3839.36, "z": -10782.63 }, "rotation": -0.0584 },
+      "heightOffset": -7.04,
+      "id": "nod-krai-waypoint-1679",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3839.36, "z": -10782.63 },
+      "rotation": -0.0584
+    },
+    {
+      "areaId": "ashveil-peak",
+      "arrival": { "heightOffset": 13.99, "position": { "x": 4028.87, "z": -11165.09 }, "rotation": 1.8175 },
+      "heightOffset": 13.99,
+      "id": "nod-krai-waypoint-1680",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 4028.87, "z": -11165.09 },
+      "rotation": 1.8175
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 0.63, "position": { "x": -454.23, "z": -10634 }, "rotation": -1.0432 },
+      "heightOffset": 0.63,
+      "id": "nod-krai-waypoint-1681",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -454.23, "z": -10634 },
+      "rotation": -1.0432
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 83.35, "position": { "x": -252.53, "z": -10804.29 }, "rotation": -1.3556 },
+      "heightOffset": 83.35,
+      "id": "nod-krai-waypoint-1682",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -252.53, "z": -10804.29 },
+      "rotation": -1.3556
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": -219.45, "position": { "x": 3447.33, "z": -11044.09 }, "rotation": 0 },
+      "heightOffset": -219.45,
+      "id": "nod-krai-waypoint-1698",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3447.33, "z": -11044.09 },
+      "rotation": 0
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": -28.98, "position": { "x": 3803.08, "z": -10938.16 }, "rotation": -1.4418 },
+      "heightOffset": -28.98,
+      "id": "nod-krai-waypoint-1707",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3803.08, "z": -10938.16 },
+      "rotation": -1.4418
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": -2.58, "position": { "x": 352.01, "z": -10395.85 }, "rotation": 0 },
+      "heightOffset": -2.58,
+      "id": "nod-krai-waypoint-1712",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 352.01, "z": -10395.85 },
+      "rotation": 0
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": -9.58, "position": { "x": -350.61, "z": -11285.19 }, "rotation": 1.157 },
+      "heightOffset": -9.58,
+      "id": "nod-krai-waypoint-1719",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -350.61, "z": -11285.19 },
+      "rotation": 1.157
+    },
+    {
+      "areaId": "hiisi-island",
+      "arrival": { "heightOffset": -0.12, "position": { "x": -297.32, "z": -12327.76 }, "rotation": -0.8917 },
+      "heightOffset": -0.12,
+      "id": "nod-krai-waypoint-1724",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -297.32, "z": -12327.76 },
+      "rotation": -0.8917
+    },
+    {
+      "areaId": "hiisi-island",
+      "arrival": { "heightOffset": -26.49, "position": { "x": -95.94, "z": -12048.2 }, "rotation": 0.7854 },
+      "heightOffset": -26.49,
+      "id": "nod-krai-waypoint-1725",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -95.94, "z": -12048.2 },
+      "rotation": 0.7854
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 1.65, "position": { "x": -85.73, "z": -10978.18 }, "rotation": 0.6757 },
+      "heightOffset": 1.65,
+      "id": "nod-krai-waypoint-1726",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -85.73, "z": -10978.18 },
+      "rotation": 0.6757
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 5.1, "position": { "x": -171.03, "z": -11152.36 }, "rotation": 0.746 },
+      "heightOffset": 5.1,
+      "id": "nod-krai-waypoint-1727",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -171.03, "z": -11152.36 },
+      "rotation": 0.746
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 0.17, "position": { "x": 26.99, "z": -11013.19 }, "rotation": -0.7454 },
+      "heightOffset": 0.17,
+      "id": "nod-krai-waypoint-1728",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 26.99, "z": -11013.19 },
+      "rotation": -0.7454
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 25.76, "position": { "x": 245.63, "z": -10829.96 }, "rotation": 0.1486 },
+      "heightOffset": 25.76,
+      "id": "nod-krai-waypoint-1729",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 245.63, "z": -10829.96 },
+      "rotation": 0.1486
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 2.13, "position": { "x": -229.21, "z": -10724.89 }, "rotation": 0.3845 },
+      "heightOffset": 2.13,
+      "id": "nod-krai-waypoint-1730",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -229.21, "z": -10724.89 },
+      "rotation": 0.3845
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 56.87, "position": { "x": 214.44, "z": -10618.79 }, "rotation": 1.5745 },
+      "heightOffset": 56.87,
+      "id": "nod-krai-waypoint-1731",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 214.44, "z": -10618.79 },
+      "rotation": 1.5745
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 49.85, "position": { "x": 406.76, "z": -10366.39 }, "rotation": 1.4461 },
+      "heightOffset": 49.85,
+      "id": "nod-krai-waypoint-1732",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 406.76, "z": -10366.39 },
+      "rotation": 1.4461
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 101.97, "position": { "x": 609.25, "z": -10212.74 }, "rotation": -0.9198 },
+      "heightOffset": 101.97,
+      "id": "nod-krai-waypoint-1733",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 609.25, "z": -10212.74 },
+      "rotation": -0.9198
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -24.14, "position": { "x": 1412.48, "z": -10471.51 }, "rotation": -0.1254 },
+      "heightOffset": -24.14,
+      "id": "nod-krai-waypoint-1734",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1412.48, "z": -10471.51 },
+      "rotation": -0.1254
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": 3.51, "position": { "x": 9.55, "z": -10489.27 }, "rotation": -1.0775 },
+      "heightOffset": 3.51,
+      "id": "nod-krai-waypoint-1735",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 9.55, "z": -10489.27 },
+      "rotation": -1.0775
+    },
+    {
+      "areaId": "lempo-isle",
+      "arrival": { "heightOffset": -9.58, "position": { "x": -164.77, "z": -10924.58 }, "rotation": 1.1166 },
+      "heightOffset": -9.58,
+      "id": "nod-krai-waypoint-1736",
+      "kind": "TeleportWaypoint",
+      "position": { "x": -164.77, "z": -10924.58 },
+      "rotation": 1.1166
+    },
+    {
+      "areaId": "ashveil-peak",
+      "arrival": { "heightOffset": -482.11, "position": { "x": 4491.9, "z": -11167.74 }, "rotation": -1.0916 },
+      "heightOffset": -482.11,
+      "id": "nod-krai-waypoint-1742",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 4491.9, "z": -11167.74 },
+      "rotation": -1.0916
+    },
+    {
+      "areaId": "dunanna-pit",
+      "arrival": { "heightOffset": -40.01, "position": { "x": 3771.09, "z": -9729.95 }, "rotation": 3.0974 },
+      "heightOffset": -40.01,
+      "id": "nod-krai-waypoint-1770",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3771.09, "z": -9729.95 },
+      "rotation": 3.0974
+    },
+    {
+      "areaId": "dunanna-pit",
+      "arrival": { "heightOffset": -377.57, "position": { "x": 3775.7, "z": -9924.92 }, "rotation": -3.131 },
+      "heightOffset": -377.57,
+      "id": "nod-krai-waypoint-1772",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3775.7, "z": -9924.92 },
+      "rotation": -3.131
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "arrival": { "heightOffset": -25.83, "position": { "x": 3552.88, "z": -10618.38 }, "rotation": -3.0933 },
+      "heightOffset": -25.83,
+      "id": "nod-krai-waypoint-1803",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3552.88, "z": -10618.38 },
+      "rotation": -3.0933
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": -26.9, "position": { "x": 3381.17, "z": -11119.02 }, "rotation": -1.134 },
+      "heightOffset": -26.9,
+      "id": "nod-krai-waypoint-1829",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3381.17, "z": -11119.02 },
+      "rotation": -1.134
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": -27.01, "position": { "x": 3592.06, "z": -11294.78 }, "rotation": -1.2338 },
+      "heightOffset": -27.01,
+      "id": "nod-krai-waypoint-1830",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3592.06, "z": -11294.78 },
+      "rotation": -1.2338
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "arrival": { "heightOffset": 9.77, "position": { "x": 3263.09, "z": -10821.39 }, "rotation": -1.0264 },
+      "heightOffset": 9.77,
+      "id": "nod-krai-waypoint-1831",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3263.09, "z": -10821.39 },
+      "rotation": -1.0264
+    },
+    {
+      "areaId": "paha-isle",
+      "arrival": { "heightOffset": -123.4, "position": { "x": 1458.6, "z": -10754.61 }, "rotation": -1.3104 },
+      "heightOffset": -123.4,
+      "id": "nod-krai-waypoint-1866",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 1458.6, "z": -10754.61 },
+      "rotation": -1.3104
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": 50.51, "position": { "x": 3784.05, "z": -10974.48 }, "rotation": -1.4638 },
+      "heightOffset": 50.51,
+      "id": "nod-krai-waypoint-1873",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3784.05, "z": -10974.48 },
+      "rotation": -1.4638
+    },
+    {
+      "areaId": "ashveil-peak",
+      "arrival": { "heightOffset": 67.21, "position": { "x": 4323.23, "z": -11047.55 }, "rotation": -2.5999 },
+      "heightOffset": 67.21,
+      "id": "nod-krai-waypoint-1953",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 4323.23, "z": -11047.55 },
+      "rotation": -2.5999
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "arrival": { "heightOffset": -137.22, "position": { "x": 3641.33, "z": -10718.05 }, "rotation": 1.0139 },
+      "heightOffset": -137.22,
+      "id": "nod-krai-waypoint-1954",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3641.33, "z": -10718.05 },
+      "rotation": 1.0139
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": 9.97, "position": { "x": 3649.87, "z": -11041.04 }, "rotation": -0.7606 },
+      "heightOffset": 9.97,
+      "id": "nod-krai-waypoint-1956",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3649.87, "z": -11041.04 },
+      "rotation": -0.7606
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": -6.28, "position": { "x": 3838.65, "z": -11187.45 }, "rotation": -1.4915 },
+      "heightOffset": -6.28,
+      "id": "nod-krai-waypoint-1957",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3838.65, "z": -11187.45 },
+      "rotation": -1.4915
+    },
+    {
+      "areaId": "wavechaser-plain",
+      "arrival": { "heightOffset": 54.89, "position": { "x": 4156.37, "z": -10935.97 }, "rotation": -3.0592 },
+      "heightOffset": 54.89,
+      "id": "nod-krai-waypoint-1960",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 4156.37, "z": -10935.97 },
+      "rotation": -3.0592
+    },
+    {
+      "areaId": "dunanna-pit",
+      "arrival": { "heightOffset": -309.19, "position": { "x": 3845.66, "z": -9645.17 }, "rotation": 1.5715 },
+      "heightOffset": -309.19,
+      "id": "nod-krai-waypoint-2155",
+      "kind": "TeleportWaypoint",
+      "position": { "x": 3845.66, "z": -9645.17 },
+      "rotation": 1.5715
     }
   ]
 }

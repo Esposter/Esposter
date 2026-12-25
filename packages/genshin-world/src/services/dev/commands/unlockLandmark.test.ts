@@ -3,7 +3,6 @@ import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
 
 import { DevUnlockKind } from "#src/models/dev/DevUnlockKind";
 import { RegionId } from "#src/models/shared/RegionId";
-import { LandmarkIdStatuePointId } from "#src/models/statue/LandmarkIdStatuePointId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { unlockLandmark } from "#src/services/dev/commands/unlockLandmark";
@@ -17,7 +16,7 @@ describe(unlockLandmark, () => {
   const MONDSTADT_NAME = "Mondstadt";
   const UNKNOWN_NAME = "Zzz";
   const WAYPOINT_ID = "id";
-  const STATUE_LANDMARK_ID: string = LandmarkIdStatuePointId.WindriseStatueOfTheSeven;
+  const STATUE_LANDMARK_IDS = ["mondstadt-seven-statue-4", "mondstadt-seven-statue-5"];
   const area: CatalogueArea = {
     id: AREA_ID,
     layer: WorldLayer.Surface,
@@ -38,7 +37,10 @@ describe(unlockLandmark, () => {
   };
   const tables = {
     catalogue: { regions: [{ areas: [area], id: RegionId.Mondstadt, name: MONDSTADT_NAME }] },
-    waypointLandmarks: [waypoint],
+    unlockableLandmarks: [
+      waypoint,
+      ...STATUE_LANDMARK_IDS.map((id) => ({ ...waypoint, id, kind: LandmarkKind.StatueOfTheSeven })),
+    ],
   };
 
   test("each writes the same save field the game's own act writes", () => {
@@ -51,7 +53,7 @@ describe(unlockLandmark, () => {
       unlockLandmark(EMPTY_GENSHIN_SAVE, { kind: DevUnlockKind.Region, name: MONDSTADT_NAME }, tables),
     ).toStrictEqual({
       ok: true,
-      save: { ...EMPTY_GENSHIN_SAVE, unlockedLandmarks: [STATUE_LANDMARK_ID] },
+      save: { ...EMPTY_GENSHIN_SAVE, unlockedLandmarks: STATUE_LANDMARK_IDS },
       value: MONDSTADT_NAME,
     });
   });

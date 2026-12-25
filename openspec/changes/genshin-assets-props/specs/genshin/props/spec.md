@@ -68,12 +68,6 @@ The world SHALL offer the unopened chests of each region's chest record while th
 - **WHEN** the player comes near one of its unopened chests
 - **THEN** the chest is offered to open on F
 
-#### Scenario: A region with no published chest record offers no chest
-
-- **GIVEN** the player is in a region whose chest record is not published
-- **WHEN** the player is in that region
-- **THEN** no chest is offered there
-
 ### Requirement: A region's teleport waypoints stand in the world once its map fit passes
 
 The world SHALL stand a region's teleport waypoints in the world only once that region's map fit has passed its bar and its waypoints are written.

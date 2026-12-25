@@ -8,6 +8,7 @@ import type { OutcropKindRule } from "#src/models/leyLine/OutcropKindRule";
 import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { BlossomClaimOffer } from "#src/models/originalResin/BlossomClaimOffer";
 import type { BlossomClaimPrompt } from "#src/models/originalResin/BlossomClaimPrompt";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { Object3D } from "three";
 import type { Ref } from "vue";
 
@@ -65,7 +66,7 @@ export const useWorldOutcrops = ({
   characterBody: Object3D;
   enemyMap: ReadonlyMap<string, Enemy>;
   kitRandom: () => number;
-  placesMap: Readonly<Ref<ReadonlyMap<string, OutcropPlacement[]>>>;
+  placesMap: Readonly<Ref<ReadonlyMap<RegionId, OutcropPlacement[]>>>;
 }) => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
@@ -96,19 +97,21 @@ export const useWorldOutcrops = ({
   const regionIdOfPlace = computed(
     () =>
       new Map(
-        [...placesMap.value].flatMap(([regionId, places]) => places.map(({ id }): [number, string] => [id, regionId])),
+        [...placesMap.value].flatMap(([regionId, places]) =>
+          places.map(({ id }): [number, RegionId] => [id, regionId]),
+        ),
       ),
   );
   // Every loaded region's places by their id, so a touch finds the place of each waiting outcrop without a scan
   const placeOfId = computed(() => new Map(placements.value.map((place) => [place.id, place] as const)));
   // Each loaded region's kinds, read by the key its publish wrote once the region is entered, never at the world's
   // First screen. A region no city is named for, or no publish wrote, opens no kind
-  const kindRulesMap = shallowRef<ReadonlyMap<string, OutcropKindRule[]>>(new Map());
-  const requestedRegionIds = new Set<string>();
+  const kindRulesMap = shallowRef<ReadonlyMap<RegionId, OutcropKindRule[]>>(new Map());
+  const requestedRegionIds = new Set<RegionId>();
   watchImmediate(placesMap, (places) => {
     for (const regionId of places.keys()) {
       const cityId = worldTablesStore.regionCityIds[regionId];
-      if (cityId === undefined || requestedRegionIds.has(regionId)) continue;
+      if (!cityId || requestedRegionIds.has(regionId)) continue;
       requestedRegionIds.add(regionId);
       const regionKey: `leyLine/regions/${string}` = `leyLine/regions/${cityId}`;
       if (checkIsGameDataKey(regionKey))

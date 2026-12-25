@@ -8,7 +8,6 @@ import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
 import { QuestId } from "#src/models/quest/QuestId";
 import { genshinSaveSchema } from "#src/models/save/GenshinSave";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
-import { RegionId } from "#src/models/shared/RegionId";
 import { SCRIPTED_FRAME_MS } from "#src/services/dev/constants";
 import { createDevRegistry } from "#src/services/dev/createDevRegistry";
 import { stepFramesUntil } from "#src/services/dev/stepFramesUntil";
@@ -23,7 +22,6 @@ import {
 } from "#src/services/inventory/constants";
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
 import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
-import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
@@ -337,11 +335,9 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const { sessionDriver } = createSession();
       const mounted = await sessionDriver.mount();
       // Mondstadt's statue, opened the way the world opens it: its levels are read, then the worship screen shows
-      const mondstadtStatueLandmarkId = RegionIdStatueLandmarkIdMap[RegionId.Mondstadt];
-      assert.exists(mondstadtStatueLandmarkId);
       const worldStatuesStore = useWorldStatuesStore(sessionDriver.pinia);
       const { openWorship } = worldStatuesStore;
-      openWorship(mondstadtStatueLandmarkId);
+      openWorship("mondstadt-seven-statue-4");
       const opened = await stepFramesUntil(sessionDriver.frame, () =>
         document.querySelector('[role="dialog"]') ? true : undefined,
       );

@@ -18,7 +18,7 @@ import { Currency } from "#src/models/inventory/Currency";
 import { QuestId, QuestIds } from "#src/models/quest/QuestId";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
-import { LandmarkIdStatuePointId } from "#src/models/statue/LandmarkIdStatuePointId";
+import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { readMondstadtExplorationAreas } from "#src/services/exploration/readMondstadtExplorationAreas";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
@@ -30,7 +30,6 @@ import { REPUTATION_WEEKLY_CLAIM_LIMIT } from "#src/services/reputation/constant
 import { readMondstadtReputation } from "#src/services/reputation/readMondstadtReputation";
 import { readReputationFunctionTextIds } from "#src/services/reputation/readReputationFunctionTextIds";
 import { flushReads } from "#src/services/shared/flushReads.test";
-import { LandmarkIdStatuePointIdMap } from "#src/services/statue/LandmarkIdStatuePointIdMap";
 import { readOpenWorldTransPointRewards } from "#src/services/transPoint/readOpenWorldTransPointRewards";
 import { readOpenWorldTransPointUnlocks } from "#src/services/transPoint/readOpenWorldTransPointUnlocks";
 import { readRegionData } from "#src/services/world/readRegionData";
@@ -44,7 +43,7 @@ import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { GameTextKey } from "genshin-text";
 import { storeToRefs } from "pinia";
-import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { computed, shallowRef } from "vue";
 
 vi.mock(import("#src/services/exploration/readMondstadtExplorationAreas"));
@@ -86,7 +85,7 @@ describe(useWorldMapStore, () => {
     vi.unstubAllGlobals();
   });
 
-  const REGION_ID = "a";
+  const REGION_ID = RegionId.Mondstadt;
   const REGION_DATA_BASE_URL = "";
   const GAME_DATA_BASE_URL = " ";
   const AREA_ID = "b";
@@ -623,15 +622,14 @@ describe(useWorldMapStore, () => {
   test("first unlock of Windrise's statue", async () => {
     expect.hasAssertions();
 
-    const statuePointId = LandmarkIdStatuePointIdMap[LandmarkIdStatuePointId.WindriseStatueOfTheSeven];
-    assert.exists(statuePointId);
+    const statuePointId = 4;
     vi.mocked(readOpenWorldTransPointRewards).mockResolvedValue([
       { adventureExp: TRANS_POINT_ADVENTURE_EXP, pointId: statuePointId, primogems: TRANS_POINT_PRIMOGEMS },
     ]);
     const { activateLandmark, gainWorldAdventureExp, wallet } = createWorldMap();
     await flushReads();
 
-    activateLandmark(LandmarkIdStatuePointId.WindriseStatueOfTheSeven);
+    activateLandmark(`mondstadt-seven-statue-${statuePointId}`);
     await flushReads();
 
     expect(wallet.value).toStrictEqual(transPointWallet);

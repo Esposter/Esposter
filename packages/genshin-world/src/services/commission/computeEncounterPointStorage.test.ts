@@ -2,6 +2,7 @@ import type { CommissionDay } from "#src/models/commission/CommissionDay";
 import type { CommissionSlice } from "#src/models/commission/CommissionSlice";
 
 import { CommissionKind } from "#src/models/commission/CommissionKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { computeEncounterPointStorage } from "#src/services/commission/computeEncounterPointStorage";
 import { createCommission } from "#src/services/commission/createCommission.test";
 import { describe, expect, test } from "vitest";
@@ -20,7 +21,7 @@ describe(computeEncounterPointStorage, () => {
         kind: CommissionKind.Quest,
         nameTextId: "",
         poolId: 0,
-        preferredRegion: "",
+        preferredRegion: RegionId.Mondstadt,
         rewardTier: 0,
       }),
     ),

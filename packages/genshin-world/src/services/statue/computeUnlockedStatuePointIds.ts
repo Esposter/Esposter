@@ -1,15 +1,12 @@
-import type { StatueProgressSave } from "#src/models/statue/StatueProgressSave";
+import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { parsePointLandmarkId } from "#src/services/world/parsePointLandmarkId";
 
-import { LandmarkIdStatuePointIdMap } from "#src/services/statue/LandmarkIdStatuePointIdMap";
-import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
-
-// The scene points of the Statues of The Seven the save has resonated with, the points an expedition's condition may
-// Name. A region is resonated once it holds a level, and its statue is the landmark its map names
-export const computeUnlockedStatuePointIds = (regions: StatueProgressSave["regions"]): ReadonlySet<number> =>
+// The scene points of the Statues of The Seven among the unlocked landmarks, the points an expedition's condition may
+// Name
+export const computeUnlockedStatuePointIds = (unlockedLandmarkIds: Iterable<string>): ReadonlySet<number> =>
   new Set(
-    Object.entries(regions).flatMap(([regionId, { level }]) => {
-      const landmarkId = RegionIdStatueLandmarkIdMap[regionId];
-      const statuePointId = landmarkId === undefined ? undefined : LandmarkIdStatuePointIdMap[landmarkId];
-      return level === 0 || statuePointId === undefined ? [] : [statuePointId];
+    [...unlockedLandmarkIds].flatMap((landmarkId) => {
+      const name = parsePointLandmarkId(landmarkId);
+      return name?.kind === LandmarkKind.StatueOfTheSeven ? [name.pointId] : [];
     }),
   );

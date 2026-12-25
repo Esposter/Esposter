@@ -2,6 +2,7 @@ import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
 import type { Catalogue } from "#src/models/world/Catalogue";
 
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { computeExplorationProgress } from "#src/services/exploration/computeExplorationProgress";
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
@@ -31,8 +32,8 @@ describe(placeExplorationDoings, () => {
             weathers: [],
           },
         ],
-        id: "made-up-region",
-        name: "Made-up Region",
+        id: RegionId.Mondstadt,
+        name: "",
       },
     ],
   };

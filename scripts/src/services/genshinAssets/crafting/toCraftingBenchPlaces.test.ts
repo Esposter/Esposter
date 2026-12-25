@@ -5,13 +5,13 @@ import {
   MONDSTADT_CRAFTING_BENCH_NPC_ID,
 } from "#src/services/genshinAssets/crafting/constants";
 import { toCraftingBenchPlaces } from "#src/services/genshinAssets/crafting/toCraftingBenchPlaces";
-import { GameDataset, SceneGroupMemberKind, SceneGroupSource } from "genshin-world/definitions";
+import { GameDataset, RegionId, SceneGroupMemberKind, SceneGroupSource } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 describe(toCraftingBenchPlaces, () => {
   const origin = [100, 0, 20] as const;
   // The map points are in the game's axes, as the bench's place is
-  const regionMapPoints = [{ position: { x: 112, z: -48 }, region: "mondstadt" }];
+  const regionMapPoints = [{ position: { x: 112, z: -48 }, region: RegionId.Mondstadt }];
   const sceneGroups: SceneGroups = {
     buildings: {},
     groups: {
@@ -38,7 +38,7 @@ describe(toCraftingBenchPlaces, () => {
     expect.hasAssertions();
 
     expect(
-      toCraftingBenchPlaces(sceneGroups, origin, [{ position: { x: 9000, z: 9000 }, region: "liyue" }]).objects,
+      toCraftingBenchPlaces(sceneGroups, origin, [{ position: { x: 9000, z: 9000 }, region: RegionId.Liyue }]).objects,
     ).toStrictEqual({});
   });
 });

@@ -19,9 +19,9 @@ interface Props {
 
 defineProps<Props>();
 // The Blessing's Restorative Power and auto-recover, which the session's combat and frame read too, and the statues
-// Resonated with, which the Blessing counts
+// Unlocked, which the Blessing counts
 const worldRestorativePowerStore = useWorldRestorativePowerStore();
-const { autoRecoverSetting, resonatedRegionIds, restorativePower } = storeToRefs(worldRestorativePowerStore);
+const { autoRecoverSetting, restorativePower, unlockedStatueCount } = storeToRefs(worldRestorativePowerStore);
 // The statues' worship, which the worship screen shows once a statue is opened
 const worldStatuesStore = useWorldStatuesStore();
 const { worshipLevels, worshipRegionId } = storeToRefs(worldStatuesStore);
@@ -52,7 +52,7 @@ const getLevel = (characterId: number) => characters.value.find(({ id }) => id =
     :get-now="getWorldNow"
     :now="worldNow"
     :party
-    :statue-count="resonatedRegionIds.length"
+    :statue-count="unlockedStatueCount"
     @close="closeScreen()"
     @worship="screenKind = ScreenKind.Worship"
   />

@@ -1,5 +1,6 @@
 import CloudBanksScene from "#src/components/World/CloudBanks/Index.vue";
 import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
+import { RegionId } from "#src/models/shared/RegionId";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createSkyUniforms } from "genshin-engine";
 import { Sprite } from "three";
@@ -33,7 +34,7 @@ describe("worldCloudBanksScene", () => {
       h(ScenePerspectiveCamera, { position }),
       h(CloudBanksScene, {
         cover: 1,
-        regionDataMap: new Map([["id", { ...createLoadedRegion("id"), cloudBank }]]),
+        regionDataMap: new Map([[RegionId.Mondstadt, { ...createLoadedRegion(RegionId.Mondstadt), cloudBank }]]),
         skyUniforms: createSkyUniforms(),
       }),
       h(frameProbe),
@@ -57,7 +58,7 @@ describe("worldCloudBanksScene", () => {
     const { scene, screen } = await mountScene(
       h(CloudBanksScene, {
         cover: 0,
-        regionDataMap: new Map([["id", createLoadedRegion("id")]]),
+        regionDataMap: new Map([[RegionId.Mondstadt, createLoadedRegion(RegionId.Mondstadt)]]),
         skyUniforms: createSkyUniforms(),
       }),
     );

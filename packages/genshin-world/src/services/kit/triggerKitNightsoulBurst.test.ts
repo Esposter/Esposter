@@ -5,13 +5,13 @@ import type { KitEvent } from "#src/models/kit/KitEvent";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { IANSAN_CHARACTER_ID } from "#src/services/kit/characters/iansanKit";
 import { createKitTestContext } from "#src/services/kit/createKitTestContext.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { triggerKitNightsoulBurst } from "#src/services/kit/triggerKitNightsoulBurst";
-import { NATLAN_REGION_ID } from "#src/services/natlan/constants";
 import { createParty } from "#src/services/party/createParty";
 import { stepPartyCooldowns } from "#src/services/party/stepPartyCooldowns";
 import { takeOne } from "@esposter/shared";
@@ -27,7 +27,7 @@ const stepTeamSeconds = (context: KitContext, seconds: number) => {
 
 // A team of the given size, its members from the given region, each with a kit that records the Nightsoul bursts the
 // Team's kits hear, which the first member's kit alone records, since every kit of the team hears each one
-const createTeam = (size: number, regionId = NATLAN_REGION_ID) => {
+const createTeam = (size: number, regionId: RegionId = RegionId.Natlan) => {
   const bursts: KitEvent[] = [];
   const members: Combatant[] = Array.from({ length: size }, (_value, index) => ({
     ascension: 0,
@@ -66,7 +66,7 @@ describe(triggerKitNightsoulBurst, () => {
   test("a party with no Natlan member triggers no Nightsoul burst", () => {
     expect.hasAssertions();
 
-    const { bursts, context, members } = createTeam(2, "mondstadt");
+    const { bursts, context, members } = createTeam(2, RegionId.Mondstadt);
     triggerKitNightsoulBurst(ENEMY, takeOne(members), context);
 
     expect(bursts).toHaveLength(0);

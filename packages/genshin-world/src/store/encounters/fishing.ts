@@ -8,6 +8,7 @@ import type { FishingUnlock } from "#src/models/fishing/FishingUnlock";
 import type { FishProficient } from "#src/models/fishing/FishProficient";
 import type { FishReward } from "#src/models/fishing/FishReward";
 import type { FishRod } from "#src/models/fishing/FishRod";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { InputState } from "genshin-engine";
 
 import { FishingPhase } from "#src/models/fishing/FishingPhase";
@@ -52,7 +53,7 @@ import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
-const getNoRegionIds = (): string[] => [];
+const getNoRegionIds = (): RegionId[] => [];
 const getNoRandom = (): number => 0;
 // The fishing of the world: the points in reach and whether fishing is open at them, the one cast held while a point is
 // Fished, and the catch it puts in the bag. Each stock's catches are held until they return, so a stock refills fish by
@@ -69,10 +70,10 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
   const worldTablesStore = useWorldTablesStore();
   const { getWorldNow, onWorldReady, runInSession, setInventory } = worldSessionStore;
   // The regions in reach and the random draw, which the session sets as it starts
-  let getRegionIds: () => string[] = getNoRegionIds;
+  let getRegionIds: () => RegionId[] = getNoRegionIds;
   let random: () => number = getNoRandom;
-  const fishingPoints = shallowRef<Readonly<Record<string, FishingPointPlace[]>>>({});
-  const fishingProps = shallowRef<Readonly<Record<string, FishingPropPlace[]>>>({});
+  const fishingPoints = shallowRef<Readonly<Partial<Record<RegionId, FishingPointPlace[]>>>>({});
+  const fishingProps = shallowRef<Readonly<Partial<Record<RegionId, FishingPropPlace[]>>>>({});
   const pools = shallowRef<Readonly<Record<string, FishingPool[]>>>({});
   const fishMap = shallowRef<ReadonlyMap<number, Fish>>(new Map());
   const baits = shallowRef<FishBait[]>([]);
@@ -220,7 +221,7 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
     savedFishingCatchAts,
   }: {
     checkIsPaused: () => boolean;
-    getRegionIds: () => string[];
+    getRegionIds: () => RegionId[];
     inputState: InputState;
     random: () => number;
     savedFishingCatchAts: ReadonlyMap<string, readonly Temporal.Instant[]>;

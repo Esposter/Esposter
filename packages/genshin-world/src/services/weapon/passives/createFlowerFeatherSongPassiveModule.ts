@@ -1,7 +1,7 @@
 import type { PassiveModule } from "#src/models/kit/PassiveModule";
 
 import { Attribute } from "#src/models/character/Attribute";
-import { NATLAN_REGION_ID } from "#src/services/natlan/constants";
+import { RegionId } from "#src/models/shared/RegionId";
 import { takeOne } from "@esposter/shared";
 
 // The counted members the passive's Elemental Mastery needs, as its text gives them
@@ -17,7 +17,7 @@ export const createFlowerFeatherSongPassiveModule = (params: number[]): PassiveM
       const count = deployedCombatants.filter(
         (member) =>
           member.characterId !== combatant.characterId &&
-          (member.regionId === NATLAN_REGION_ID || member.element !== combatant.element),
+          (member.regionId === RegionId.Natlan || member.element !== combatant.element),
       ).length;
       return [
         { amount: attackPercentPerMember * count, attribute: Attribute.AttackPercent },

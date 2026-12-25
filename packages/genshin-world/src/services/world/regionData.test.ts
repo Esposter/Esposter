@@ -4,6 +4,7 @@ import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
+import { RegionIds } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { regionDataSchema } from "#src/models/world/RegionData";
 import { readGameData } from "#src/services/data/readGameData";
@@ -11,12 +12,14 @@ import { readGameDataIndex } from "#src/services/data/readGameDataIndex";
 import { readWeeklyBossDomains } from "#src/services/domains/readWeeklyBossDomains";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { readResidentBodies } from "#src/services/resident/readResidentBodies";
+import { MAX_UNLOCKED_LANDMARK_COUNT } from "#src/services/save/constants";
 import {
   checkIsJumpKind,
   JUMP_LANDMARK_KINDS,
   REGION_LANDMARKS_SUFFIX,
   regionLandmarksSchema,
 } from "#src/services/world/JumpLandmark";
+import { parsePointLandmarkId } from "#src/services/world/parsePointLandmarkId";
 import { jsonDateParse } from "@esposter/shared";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -47,6 +50,32 @@ describe("regionData", () => {
     const regionIds = await Promise.all(filenames.map(async (filename) => (await readRegionFile(filename)).id));
 
     expect(regionIds).toStrictEqual(filenames.map((filename) => filename.replace(/\.json$/u, "")));
+  });
+
+  test("every region has a place to travel to", async () => {
+    expect.hasAssertions();
+
+    const regions = await Promise.all((await readRegionFilenames()).map((filename) => readRegionFile(filename)));
+    const jumpLandmarkIds = regions.flatMap(({ landmarks }) =>
+      landmarks.filter(({ kind }) => checkIsJumpKind(kind)).map(({ id }) => id),
+    );
+    const kindsByRegion = Array.from(
+      RegionIds,
+      (regionId) =>
+        new Set(
+          jumpLandmarkIds.flatMap((id) => {
+            const name = parsePointLandmarkId(id);
+            return name?.regionId === regionId ? [name.kind] : [];
+          }),
+        ),
+    );
+
+    expect(kindsByRegion.map((kinds) => [kinds.has(LandmarkKind.TeleportWaypoint), kinds.size])).toStrictEqual(
+      Array.from(RegionIds, () => [true, 2]),
+    );
+    // A save holds every one of them once the player has unlocked them all
+    expect(new Set(jumpLandmarkIds).size).toBe(jumpLandmarkIds.length);
+    expect(jumpLandmarkIds.length).toBeLessThanOrEqual(MAX_UNLOCKED_LANDMARK_COUNT);
   });
 
   test("every region's landmarks file holds its jump landmarks, as its data file does", async () => {

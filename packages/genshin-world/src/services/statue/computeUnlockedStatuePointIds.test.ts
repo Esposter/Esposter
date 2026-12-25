@@ -1,5 +1,3 @@
-import type { StatueProgressSave } from "#src/models/statue/StatueProgressSave";
-
 import { ExpeditionRegion } from "#src/models/expedition/ExpeditionRegion";
 import { checkIsExpeditionPlaceOpen } from "#src/services/expedition/checkIsExpeditionPlaceOpen";
 import { computeUnlockedStatuePointIds } from "#src/services/statue/computeUnlockedStatuePointIds";
@@ -19,25 +17,22 @@ describe(computeUnlockedStatuePointIds, () => {
     region: ExpeditionRegion.Mondstadt,
     statuePointId: STATUE_POINT_ID,
   };
-  const checkIsPlaceOpen = (regions: StatueProgressSave["regions"]): boolean =>
+  const checkIsPlaceOpen = (unlockedLandmarkIds: string[]): boolean =>
     checkIsExpeditionPlaceOpen(place, {
       adventureRank: RANK_LEVEL,
       completedQuestIds: new Set(),
-      unlockedStatuePointIds: computeUnlockedStatuePointIds(regions),
+      unlockedStatuePointIds: computeUnlockedStatuePointIds(unlockedLandmarkIds),
     });
 
   test("a place opens when its statue is resonated", () => {
     expect.hasAssertions();
 
-    expect(checkIsPlaceOpen({ mondstadt: { claimedLevel: 0, heldCount: 0, level: 1 } })).toBe(true);
+    expect(checkIsPlaceOpen([`mondstadt-seven-statue-${STATUE_POINT_ID}`])).toBe(true);
   });
 
   test("a place whose statue is not resonated stays closed", () => {
     expect.hasAssertions();
 
-    expect([
-      checkIsPlaceOpen({ mondstadt: { claimedLevel: 0, heldCount: 0, level: 0 } }),
-      checkIsPlaceOpen({}),
-    ]).toStrictEqual([false, false]);
+    expect(checkIsPlaceOpen([`mondstadt-waypoint-${STATUE_POINT_ID}`])).toBe(false);
   });
 });

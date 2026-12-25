@@ -25,6 +25,7 @@ import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { ReputationBountyHunt } from "#src/models/reputation/ReputationBountyHunt";
 import type { ReputationProgress } from "#src/models/reputation/ReputationProgress";
 import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { ShopPurchase } from "#src/models/shop/ShopPurchase";
 import type { AbyssProgress } from "#src/models/spiralAbyss/AbyssProgress";
 import type { StatueRegionProgressSave } from "#src/models/statue/StatueProgressSave";
@@ -87,7 +88,7 @@ export interface GenshinSaveState {
   processingJobs: Record<number, ProcessingJob>;
   quests: ReadonlyMap<string, QuestProgress>;
   queuedTipIds: readonly number[];
-  regionStatueProgressMap: ReadonlyMap<string, StatueRegionProgressSave>;
+  regionStatueProgressMap: ReadonlyMap<RegionId, StatueRegionProgressSave>;
   reputation: ReputationProgress;
   reputationBountyClaimedAts: readonly Temporal.Instant[];
   reputationBountyHunt?: ReputationBountyHunt | undefined;

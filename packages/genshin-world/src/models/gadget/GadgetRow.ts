@@ -1,4 +1,5 @@
 import { GadgetKind } from "#src/models/gadget/GadgetKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { z } from "zod";
 
 // A gadget as the widget config gives it: its item id, its kind, whether it can be equipped on Z, its cooldown in
@@ -18,7 +19,7 @@ export interface GadgetRow {
   maxCountByPlayer: number;
   maxCountInScene: number;
   maxPoints: number;
-  region: string;
+  region: "" | RegionId;
 }
 
 export const gadgetRowSchema = z.object({
@@ -32,5 +33,5 @@ export const gadgetRowSchema = z.object({
   maxCountByPlayer: z.int().nonnegative(),
   maxCountInScene: z.int().nonnegative(),
   maxPoints: z.int().nonnegative(),
-  region: z.string(),
+  region: z.union([z.literal(""), z.enum(RegionId)]),
 }) satisfies z.ZodType<GadgetRow>;

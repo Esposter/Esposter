@@ -4,16 +4,16 @@ import type { DeployedCombatant } from "#src/models/kit/DeployedCombatant";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
 import { Element } from "#src/models/shared/Element";
+import { RegionId } from "#src/models/shared/RegionId";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
-import { NATLAN_REGION_ID } from "#src/services/natlan/constants";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { createFlowerFeatherSongPassiveModule } from "#src/services/weapon/passives/createFlowerFeatherSongPassiveModule";
 import { describe, expect, test } from "vitest";
 
 const TRAVELER_KIT = await readCharacterKit(GAME_DATA_LOCAL_BASE_URL, TRAVELER_CHARACTER_ID);
-const createMember = (characterId: number, element: Element, regionId?: string): DeployedCombatant =>
+const createMember = (characterId: number, element: Element, regionId?: RegionId): DeployedCombatant =>
   createDeployedCombatant(
     {
       ascension: 0,
@@ -41,7 +41,7 @@ describe(createFlowerFeatherSongPassiveModule, () => {
     const deployedCombatants = [
       createDeployedCombatant(wielder, { isOnField: true }),
       createMember(1, Element.Hydro),
-      createMember(2, Element.Pyro, NATLAN_REGION_ID),
+      createMember(2, Element.Pyro, RegionId.Natlan),
       createMember(3, Element.Pyro),
     ];
 
@@ -57,7 +57,7 @@ describe(createFlowerFeatherSongPassiveModule, () => {
     const deployedCombatants = [
       createDeployedCombatant(wielder, { isOnField: true }),
       createMember(1, Element.Hydro),
-      createMember(2, Element.Pyro, NATLAN_REGION_ID),
+      createMember(2, Element.Pyro, RegionId.Natlan),
       createMember(3, Element.Cryo),
     ];
 
@@ -70,7 +70,7 @@ describe(createFlowerFeatherSongPassiveModule, () => {
   test("the wielder is not counted toward its own team", () => {
     expect.hasAssertions();
 
-    const natlanWielder: Combatant = createMember(TRAVELER_CHARACTER_ID, Element.Pyro, NATLAN_REGION_ID);
+    const natlanWielder: Combatant = createMember(TRAVELER_CHARACTER_ID, Element.Pyro, RegionId.Natlan);
 
     expect(
       flowerFeatherSongPassiveModule.getPassiveBonuses?.(

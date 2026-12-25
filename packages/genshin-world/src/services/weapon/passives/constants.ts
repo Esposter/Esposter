@@ -13,8 +13,6 @@ export const TEACHINGS_OF_THE_FOREST_HITBOX: KitHitbox = {
   offset: { x: 0, z: 0 },
   shape: { kind: "circle", radius: 1.6 },
 };
-// Liyue's region id, which Lithic Axiom: Unity counts its party from
-export const LIYUE_REGION_ID = "liyue";
 // The status ids of the passives whose helpers and suites read their statuses back by id
 export const AZURE_TEARDROP_RISE_ID = "azureTeardropRise";
 export const BOUNDLESS_BLESSING_ID = "boundlessBlessing";

@@ -3,6 +3,7 @@ import type { ReputationBountyHunt } from "#src/models/reputation/ReputationBoun
 
 import { ArchiveSection } from "#src/models/archive/ArchiveSection";
 import { CombatTalent } from "#src/models/character/CombatTalent";
+import { RegionId } from "#src/models/shared/RegionId";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { mergeGenshinSave } from "#src/services/save/mergeGenshinSave";
 import { INITIAL_WISH_PITY } from "#src/services/wish/constants";
@@ -34,7 +35,7 @@ describe(mergeGenshinSave, () => {
   const OTHER_CLEARED_CAMP = { id: "b", position: { x: 3, z: 4 } };
   const SHARED_OCULUS_ID = "2";
   const GUEST_OCULUS_ID = "3";
-  const REGION_ID = "a";
+  const REGION_ID = RegionId.Mondstadt;
   const SEELIE_ID = "a";
   const OTHER_SEELIE_ID = "b";
   const PUZZLE_ID = "c";

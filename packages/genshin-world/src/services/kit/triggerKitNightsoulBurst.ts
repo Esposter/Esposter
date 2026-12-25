@@ -3,8 +3,8 @@ import type { Combatant } from "#src/models/kit/Combatant";
 import type { KitContext } from "#src/models/kit/KitContext";
 
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { emitKitEvent } from "#src/services/kit/emitKitEvent";
-import { NATLAN_REGION_ID } from "#src/services/natlan/constants";
 import { getDeployedCombatants } from "#src/services/party/getDeployedCombatants";
 import { takeOne } from "@esposter/shared";
 
@@ -17,7 +17,7 @@ const NIGHTSOUL_BURST_INTERVAL_SECONDS = [0, 18, 12, 9, 9];
 export const triggerKitNightsoulBurst = (enemy: Enemy, striker: Combatant, context: KitContext): void => {
   const { characterIdCombatantMap, party } = context;
   const natlanCount = getDeployedCombatants(party, characterIdCombatantMap).filter(
-    ({ regionId }) => regionId === NATLAN_REGION_ID,
+    ({ regionId }) => regionId === RegionId.Natlan,
   ).length;
   if (natlanCount === 0 || party.step.nightsoulBurstCooldownSeconds > 0) return;
   party.step.nightsoulBurstCooldownSeconds = takeOne(NIGHTSOUL_BURST_INTERVAL_SECONDS, Math.min(natlanCount, 4));

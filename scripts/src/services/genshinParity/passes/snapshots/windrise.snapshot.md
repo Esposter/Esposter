@@ -6,7 +6,7 @@
 | Layout | Grass | 0 | 0.0200 | m | yes |
 | Layout | Trees | 0 | 0.0200 | m | yes |
 | Layout | windrise-great-oak root | 0.0027 | 0.0500 | m | yes |
-| Layout | windrise-statue-of-the-seven root | 0.0005 | 0.0500 | m | yes |
+| Layout | mondstadt-seven-statue-4 root | 0.0005 | 0.0500 | m | yes |
 | Layout | Statue row across | 0 | 0.0200 | m | yes |
 | Layout | Statue row up | 0 | 0.0200 | m | yes |
 | Layout | Oak row across | 0 | 0.0200 | m | yes |

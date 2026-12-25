@@ -1,5 +1,6 @@
 import type { AchievementEvent } from "#src/models/achievement/AchievementEvent";
 import type { RegionCityIds } from "#src/models/leyLine/RegionCityIds";
+import type { RegionId } from "#src/models/shared/RegionId";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 
@@ -7,12 +8,12 @@ import { AchievementEventKind } from "#src/models/achievement/AchievementEventKi
 // Joined city table names the region by. A level that does not rise, and a region the table names no city for, emit
 // Nothing
 export const computeStatueLevelEvents = (
-  regionId: string,
+  regionId: RegionId,
   previousLevel: number,
   level: number,
   regionCityIds: RegionCityIds,
 ): AchievementEvent[] => {
-  const cityId: number | undefined = regionCityIds[regionId];
-  if (cityId === undefined || level <= previousLevel) return [];
+  const cityId = regionCityIds[regionId];
+  if (!cityId || level <= previousLevel) return [];
   return [{ kind: AchievementEventKind.StatueLevelReached, quantity: level, targetId: String(cityId) }];
 };

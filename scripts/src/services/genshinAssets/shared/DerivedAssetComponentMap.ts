@@ -230,7 +230,7 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
       ],
       regionLandmarks: [
         { id: "windrise-great-oak", pathId: "6733514611168788700" },
-        { id: "windrise-statue-of-the-seven", pathId: "1660930449232041872" },
+        { id: "mondstadt-seven-statue-4", pathId: "1660930449232041872" },
       ],
       streams: [
         {

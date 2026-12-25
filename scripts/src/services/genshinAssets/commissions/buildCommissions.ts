@@ -3,7 +3,7 @@ import type { ExcelDailyTaskLevelRow } from "#src/models/genshinAssets/commissio
 import type { ExcelDailyTaskRewardRow } from "#src/models/genshinAssets/commissions/ExcelDailyTaskRewardRow";
 import type { ExcelDailyTaskRow } from "#src/models/genshinAssets/commissions/ExcelDailyTaskRow";
 import type { ExcelRewardPreviewRow } from "#src/models/genshinAssets/shared/ExcelRewardPreviewRow";
-import type { RewardItem } from "genshin-world";
+import type { RegionId, RewardItem } from "genshin-world";
 
 import { checkLevelBands } from "#src/services/genshinAssets/commissions/checkLevelBands";
 import { toCommissionTask } from "#src/services/genshinAssets/commissions/toCommissionTask";
@@ -17,7 +17,7 @@ import { COMMISSION_RANK_BAND_COUNT, commissionSliceSchema, GameDataset } from "
 // Each band's items are the preview's items with a count drawn from its range, so the world's claim draws them.
 // Published as one record a region, each task filed under the region its city is named for, with the main quest its
 // City opens with when the dump names one, and a city no region is named for left out
-export const buildCommissions = (cityRegionMap: ReadonlyMap<number, string>): Record<string, unknown> => {
+export const buildCommissions = (cityRegionMap: ReadonlyMap<number, RegionId>): Record<string, unknown> => {
   const previewIdRowMap = new Map(
     readExcelTable<ExcelRewardPreviewRow>("RewardPreviewExcelConfigData").map((preview) => [preview.id, preview]),
   );

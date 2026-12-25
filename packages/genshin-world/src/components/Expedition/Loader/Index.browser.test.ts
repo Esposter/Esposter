@@ -34,7 +34,7 @@ describe("expeditionLoader", () => {
         nameText: {},
         now: Temporal.Instant.fromEpochMilliseconds(0),
         random: () => 0,
-        regionStatueProgressMap: new Map(),
+        unlockedLandmarkIds: new Set<string>(),
         wallet: EMPTY_WALLET,
       },
     });

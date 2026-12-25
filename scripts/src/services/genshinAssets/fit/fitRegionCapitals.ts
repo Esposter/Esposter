@@ -68,7 +68,9 @@ export const fitRegionCapitals = async ({ isDryRun }: DryRunOptions): Promise<Ga
   const areas = readExcelTable<WorldArea>(WORLD_AREAS_TABLE_NAME);
   return mergeGameDataBuilds(
     await Promise.all(
-      Object.entries(RegionCapitalMap).map(async ([region, { areaNames, landmarkId }]) => {
+      Object.entries(RegionCapitalMap).map(async ([region, capital]) => {
+        if (!capital) return { notes: [], objects: {} };
+        const { areaNames, landmarkId } = capital;
         const regionFile = join(GameDataset.Regions, `${region}.json`);
         const regionData = parseMachineJson<{ landmarks: { id: string; kind: string }[] }>(
           await readWorldRecordToRewrite(regionFile),

@@ -1,6 +1,5 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { RegionId } from "#src/models/shared/RegionId";
-import { LandmarkIdStatuePointId } from "#src/models/statue/LandmarkIdStatuePointId";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import {
   AUTO_RECOVER_THRESHOLD_DEFAULT_PERCENT,
@@ -25,7 +24,7 @@ describe(useWorldRestorativePowerStore, () => {
     const worldMapStore = useWorldMapStore();
     const { activateLandmark } = worldMapStore;
     start(new Set());
-    activateLandmark(LandmarkIdStatuePointId.WindriseStatueOfTheSeven);
+    activateLandmark("mondstadt-seven-statue-4");
     // The statue is unlocked once the rewards it pays are read
     await flushReads();
 
@@ -46,7 +45,7 @@ describe(useWorldRestorativePowerStore, () => {
     const worldRestorativePowerStore = useWorldRestorativePowerStore();
     const { autoRecoverSetting, resonatedRegionIds, restorativePower } = storeToRefs(worldRestorativePowerStore);
     const { start, stop } = worldRestorativePowerStore;
-    start(new Set([LandmarkIdStatuePointId.WindriseStatueOfTheSeven]));
+    start(new Set(["mondstadt-seven-statue-4"]));
     autoRecoverSetting.value = { isOn: true, thresholdPercent: AUTO_RECOVER_THRESHOLD_MAXIMUM_PERCENT };
     stop();
     start(new Set());

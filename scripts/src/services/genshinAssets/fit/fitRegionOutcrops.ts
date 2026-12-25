@@ -5,7 +5,6 @@ import { InteractiveMapRegionMap } from "#src/services/genshinAssets/points/Inte
 import { readFittedRegions } from "#src/services/genshinAssets/residents/readFittedRegions";
 import { OUTCROP_REGIONS } from "#src/services/genshinAssets/shared/constants";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
-import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // The Ley Line Blossoms of the official map in each region of OUTCROP_REGIONS, written into its region's data as its
 // Outcrop places, replacing the places an earlier run wrote. A dry run counts them and writes nothing
@@ -15,9 +14,8 @@ export const fitRegionOutcrops = async ({ isDryRun }: DryRunOptions): Promise<st
     regionFiles
       .filter(({ region }) => OUTCROP_REGIONS.includes(region))
       .map(async ({ data, file, region }) => {
-        const mapRegion = InteractiveMapRegionMap[region];
-        if (!mapRegion) throw new InvalidOperationError(Operation.Read, region, "has no region on the official map");
-        const outcropPlaces = toOutcropPlaces({ areaId: mapRegion.areaId, mapPoints: points, origin, transform });
+        const { areaId } = InteractiveMapRegionMap[region];
+        const outcropPlaces = toOutcropPlaces({ areaId, mapPoints: points, origin, transform });
         await writeRegionData(file, { ...data, outcropPlaces }, { isDryRun });
         return `${region}: ${outcropPlaces.length} outcrop places placed`;
       }),

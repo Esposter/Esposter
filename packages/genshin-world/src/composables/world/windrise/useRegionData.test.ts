@@ -9,6 +9,7 @@ import { useRegionData } from "#src/composables/world/windrise/useRegionData";
 import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { ChestKind } from "#src/models/chest/ChestKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
 import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
@@ -64,10 +65,8 @@ describe(useRegionData, () => {
   });
 
   // The regions are the lock's own, so each one's chest record is named by its key
-  const NEAR_REGION_ID = "mondstadt";
-  const FAR_REGION_ID = "liyue";
-  // Dragonspine lies in reach beside Mondstadt, and the lock holds no chest record for it
-  const NO_RECORD_REGION_ID = "dragonspine";
+  const NEAR_REGION_ID = RegionId.Mondstadt;
+  const FAR_REGION_ID = RegionId.Liyue;
   const FAR_POSITION = { x: 10_050, z: 10_050 };
   const CHEST = { id: "id", kind: ChestKind.Common, position: { x: 10, z: 10 } };
   const PUZZLE_PLACE = { id: "id", kind: PuzzleKind.Seelie, position: { x: 10, z: 10 } };
@@ -75,7 +74,6 @@ describe(useRegionData, () => {
   const catalogue: Catalogue = {
     regions: [
       { areas: [createArea("id", createSquare(0, 0))], id: NEAR_REGION_ID, name: NEAR_REGION_ID },
-      { areas: [createArea("id", createSquare(0, 0))], id: NO_RECORD_REGION_ID, name: NO_RECORD_REGION_ID },
       {
         areas: [createArea("id", createSquare(FAR_POSITION.x, FAR_POSITION.z))],
         id: FAR_REGION_ID,
@@ -112,21 +110,7 @@ describe(useRegionData, () => {
     });
   });
 
-  test("a region with no published chest record offers no chest", async () => {
-    expect.hasAssertions();
-
-    vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const { regionChestMap } = useRegionData(new Vector3(), "", "game-data", catalogue, ref(true));
-    renderFrame(onBeforeRender);
-    await flushReads();
-
-    expect({
-      calls: vi.mocked(readRegionChestPlaces).mock.calls,
-      hasNoRecordRegion: regionChestMap.has(NO_RECORD_REGION_ID),
-    }).toStrictEqual({ calls: [["game-data", GameDataKeys.chests[NEAR_REGION_ID]]], hasNoRecordRegion: false });
-  });
-
-  test("a region's puzzle places are read by its key once in reach, and a region with no key reads none", async () => {
+  test("a region's puzzle places are read by its key once in reach", async () => {
     expect.hasAssertions();
 
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
@@ -144,15 +128,10 @@ describe(useRegionData, () => {
         .mock.calls.filter(([, key]) => key.startsWith("puzzles/"))
         .map(([gameDataBaseUrl, key]) => [gameDataBaseUrl, key]),
       nearPlaces: regionPuzzlePlaceMap.get(NEAR_REGION_ID),
-      noRecordPlaces: regionPuzzlePlaceMap.has(NO_RECORD_REGION_ID),
-    }).toStrictEqual({
-      calls: [["game-data", GameDataKeys.puzzles[NEAR_REGION_ID]]],
-      nearPlaces: [PUZZLE_PLACE],
-      noRecordPlaces: false,
-    });
+    }).toStrictEqual({ calls: [["game-data", GameDataKeys.puzzles[NEAR_REGION_ID]]], nearPlaces: [PUZZLE_PLACE] });
   });
 
-  test("a region's material sources are read by its key once in reach, and a keyless region reads none", async () => {
+  test("a region's material sources are read by its key once in reach", async () => {
     expect.hasAssertions();
 
     const materialSourceKeys: string[] = Object.values(GameDataKeys.materialSources);
@@ -174,7 +153,6 @@ describe(useRegionData, () => {
         .map(([gameDataBaseUrl, key]) => [gameDataBaseUrl, key]),
       keys: [...regionMaterialSourceMap.keys()],
       nearPlaces: regionMaterialSourceMap.get(NEAR_REGION_ID),
-      noRecordPlaces: regionMaterialSourceMap.has(NO_RECORD_REGION_ID),
     }).toStrictEqual({
       calls: [
         ["game-data", GameDataKeys.materialSources[NEAR_REGION_ID]],
@@ -182,7 +160,6 @@ describe(useRegionData, () => {
       ],
       keys: [NEAR_REGION_ID, FAR_REGION_ID],
       nearPlaces: [MATERIAL_SOURCE],
-      noRecordPlaces: false,
     });
   });
 

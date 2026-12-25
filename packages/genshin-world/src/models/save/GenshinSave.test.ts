@@ -7,6 +7,7 @@ import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
 import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { partySaveSchema } from "#src/models/party/PartySave";
 import { genshinSaveSchema } from "#src/models/save/GenshinSave";
+import { RegionIds } from "#src/models/shared/RegionId";
 import { MAX_ADVENTURE_RANK } from "#src/services/adventureRank/constants";
 import { MAX_MINOR_AFFIX_COUNT } from "#src/services/artifact/constants";
 import { COMMISSIONS_PER_DAY, MAX_ENCOUNTER_HALF_POINTS } from "#src/services/commission/constants";
@@ -47,7 +48,6 @@ import {
   MAX_SHOP_PURCHASE_COUNT,
   MAX_SHOWN_TIP_COUNT,
   MAX_SOLVED_PUZZLE_COUNT,
-  MAX_STATUE_REGION_COUNT,
   MAX_STORED_INVENTORY_ITEM_COUNT,
   MAX_TRAVELER_NAME_LENGTH,
   MAX_UNLOCKED_LANDMARK_COUNT,
@@ -315,8 +315,8 @@ describe("genshinSaveSchema", () => {
           String(index).padStart(MAX_SAVE_ID_LENGTH, "0"),
         ),
         regions: Object.fromEntries(
-          Array.from({ length: MAX_STATUE_REGION_COUNT }, (_value, index) => [
-            String(index).padStart(MAX_SAVE_ID_LENGTH, "0"),
+          Array.from(RegionIds, (regionId) => [
+            regionId,
             { claimedLevel: maxNumber, heldCount: maxNumber, level: maxNumber },
           ]),
         ),

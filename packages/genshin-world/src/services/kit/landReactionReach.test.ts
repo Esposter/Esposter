@@ -12,6 +12,7 @@ import { TransformativeReactionType } from "#src/models/combat/TransformativeRea
 import { EnemyState } from "#src/models/enemy/EnemyState";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
 import { Element } from "#src/models/shared/Element";
+import { RegionId } from "#src/models/shared/RegionId";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { applyElement } from "#src/services/combat/aura/applyElement";
@@ -32,7 +33,6 @@ import { createKitTestContext } from "#src/services/kit/createKitTestContext.tes
 import { landReactionReach } from "#src/services/kit/landReactionReach";
 import { levelCoefficientTables } from "#src/services/kit/levelCoefficientTables.test";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
-import { NATLAN_REGION_ID } from "#src/services/natlan/constants";
 import { createDeployedCombatant } from "#src/services/party/createDeployedCombatant.test";
 import { createParty } from "#src/services/party/createParty";
 import { describe, expect, test, vi } from "vitest";
@@ -315,7 +315,7 @@ describe(landReactionReach, () => {
           if (event.kind === KitEventKind.NightsoulBurst) bursts.push(event);
         },
       },
-      regionId: NATLAN_REGION_ID,
+      regionId: RegionId.Natlan,
     };
     const natlanContext = createKitTestContext(natlanCombatant, {
       characterIdCombatantMap: new Map([[natlanCombatant.characterId, natlanCombatant]]),

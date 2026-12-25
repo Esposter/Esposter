@@ -3,6 +3,7 @@ import type { ChestPlace } from "#src/models/chest/ChestPlace";
 import type { DroppedItem } from "#src/models/enemy/DroppedItem";
 import type { Interactable } from "#src/models/interaction/Interactable";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
+import type { RegionId } from "#src/models/shared/RegionId";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
@@ -50,7 +51,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   const worldTablesStore = useWorldTablesStore();
   const { events, setInventory, setWallet } = worldSessionStore;
   // The scene's region chest map, read where the chests are derived, since the scene mounts after the session starts
-  const getRegionChestMap = shallowRef<() => ReadonlyMap<string, ChestPlace[]> | undefined>();
+  const getRegionChestMap = shallowRef<() => ReadonlyMap<RegionId, ChestPlace[]> | undefined>();
   const openedChestIds = shallowRef<ReadonlySet<string>>(new Set());
   // The camps' chest locks as the Enemies component writes them, and each time trial's lock until it is solved
   const campLockSources = shallowRef<ChestLockSource[]>([]);
@@ -133,7 +134,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
     }
   };
   const start = (starting: {
-    getRegionChestMap: () => ReadonlyMap<string, ChestPlace[]> | undefined;
+    getRegionChestMap: () => ReadonlyMap<RegionId, ChestPlace[]> | undefined;
     openedChestIds: ReadonlySet<string>;
     random: () => number;
   }) => {

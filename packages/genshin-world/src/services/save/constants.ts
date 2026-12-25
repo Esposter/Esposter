@@ -11,6 +11,7 @@ import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currencies } from "#src/models/inventory/Currency";
 import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
+import { RegionIds } from "#src/models/shared/RegionId";
 import { MAX_ADVENTURE_RANK } from "#src/services/adventureRank/constants";
 import { MAX_MINOR_AFFIX_COUNT } from "#src/services/artifact/constants";
 import { COMMISSIONS_PER_DAY, MAX_ENCOUNTER_HALF_POINTS } from "#src/services/commission/constants";
@@ -48,7 +49,7 @@ export const MAX_TRAVELER_NAME_LENGTH = 32;
 export const MAX_PARTY_TEAM_NAME_LENGTH = 32;
 // The most of each list a save may hold: a landmark or quest is unique, and a player holds fewer characters
 // Than the bound
-export const MAX_UNLOCKED_LANDMARK_COUNT = 512;
+export const MAX_UNLOCKED_LANDMARK_COUNT = 1024;
 // The chests a player opens once each, so the bound is every chest the world's regions hold at once with room to spare
 export const MAX_OPENED_CHEST_COUNT = 4096;
 // The one-time domains a player clears once each: only those enter the save, so the bound is every domain the game has
@@ -77,9 +78,6 @@ export const MAX_ABYSS_CYCLE_COUNT = 256;
 export const MAX_ABYSS_CHAMBER_COUNT = 24;
 // The character trials' stages: the dump holds 120 of them, and the cap leaves headroom over that
 export const MAX_CHARACTER_TRIAL_STAGE_COUNT = 256;
-// The regions a player's statues are held in, one entry each, bounded by the game's nations and borderlands with room
-// To spare
-export const MAX_STATUE_REGION_COUNT = 32;
 // The offerings a player holds progress in, one entry each, bounded by the game's offerings with room to spare
 const MAX_OFFERING_COUNT = 32;
 // The kinds of item an offering holds at once, one entry each, bounded by the widest level's two kinds with room to
@@ -393,7 +391,7 @@ export const MAX_GENSHIN_SAVE_LENGTH: number =
     }) +
   MAX_CHARACTER_COUNT * getListEntryLength(MAX_SAVE_NUMBER) +
   MAX_FOUND_OCULUS_COUNT * getListEntryLength(MAX_SAVE_ID) +
-  MAX_STATUE_REGION_COUNT * getRecordEntryLength({ heldCount: MAX_SAVE_NUMBER, level: MAX_SAVE_NUMBER }) +
+  RegionIds.size * getRecordEntryLength({ heldCount: MAX_SAVE_NUMBER, level: MAX_SAVE_NUMBER }) +
   MAX_OFFERING_COUNT * getRecordEntryLength({ heldCounts: {}, level: MAX_SAVE_NUMBER }) +
   MAX_OFFERING_COUNT * MAX_OFFERING_ITEM_KIND_COUNT * getRecordEntryLength(MAX_SAVE_NUMBER) +
   Object.keys(ArchiveSection).length * MAX_ARCHIVE_ENTRY_COUNT * getListEntryLength(MAX_SAVE_NUMBER) +

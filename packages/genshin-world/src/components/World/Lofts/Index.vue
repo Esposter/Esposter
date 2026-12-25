@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { SceneExport } from "#src/models/scene/SceneExport";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { LoftsRecord } from "#src/models/world/LoftsRecord";
 import type { Lamp, LandmarkCollider, LightUniforms, PlacedGeometry } from "genshin-engine";
@@ -26,7 +27,7 @@ interface Props {
   lightUniforms: LightUniforms;
   rampTexture: DataTexture;
   // The regions in reach, each with the lofts of what the game places in it
-  regionDataMap: ReadonlyMap<string, LoadedRegion>;
+  regionDataMap: ReadonlyMap<RegionId, LoadedRegion>;
   // The game's own exports the world draws in place of ours, by component: a region whose export stands here draws its
   // Parts itself, so ours are not drawn, and the body and the camera still collide with them
   sceneExportMap: ReadonlyMap<string, SceneExport>;
@@ -36,7 +37,7 @@ interface RegionLofts {
   lamps: Lamp[];
   meshes: BatchedMesh[];
   placedLofts: PlacedGeometry[];
-  regionId: string;
+  regionId: RegionId;
 }
 
 const { landmarkCollider, lightUniforms, rampTexture, regionDataMap } = defineProps<Props>();
@@ -57,7 +58,7 @@ const glowingLoftMaterial = own(createToonMaterial({ ...loftOptions, isGlowing: 
 // Each region's lofts, kept by its record while it is in reach, so a region already in reach is not built again as
 // Another arrives. A build is timed as the load step `lofts`
 const recordRegionLoftsMap = new Map<LoftsRecord, RegionLofts>();
-const getRegionLofts = (regionId: string, record: LoftsRecord): RegionLofts => {
+const getRegionLofts = (regionId: RegionId, record: LoftsRecord): RegionLofts => {
   let regionLofts = recordRegionLoftsMap.get(record);
   if (!regionLofts) {
     const start = performance.now();

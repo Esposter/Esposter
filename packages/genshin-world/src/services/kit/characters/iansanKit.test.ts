@@ -6,6 +6,7 @@ import type { KitStrike } from "#src/models/kit/KitStrike";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { Attribute } from "#src/models/character/Attribute";
+import { RegionId } from "#src/models/shared/RegionId";
 import { computeCharacterAttributes } from "#src/services/character/computeCharacterAttributes";
 import { DAMAGE_BONUS_ATTRIBUTES } from "#src/services/combat/damage/constants";
 import { castKitAction } from "#src/services/kit/castKitAction.test";
@@ -24,7 +25,6 @@ import { KitEffectKind } from "#src/services/kit/KitEffectKind";
 import { readCharacterKit } from "#src/services/kit/readCharacterKit";
 import { stepKitSeconds } from "#src/services/kit/stepKitSeconds.test";
 import { triggerKitNightsoulBurst } from "#src/services/kit/triggerKitNightsoulBurst";
-import { NATLAN_REGION_ID } from "#src/services/natlan/constants";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { describe, expect, test } from "vitest";
 
@@ -69,7 +69,7 @@ const createWarmingUpIansan = (ascension: number) => {
       { attribute: Attribute.BaseHealth, value: 10_000 },
       { attribute: Attribute.BaseAttack, value: 1000 },
     ]),
-    regionId: NATLAN_REGION_ID,
+    regionId: RegionId.Natlan,
   };
   const context = landIansanBurst(combatant);
   triggerKitNightsoulBurst({} as Enemy, combatant, context);

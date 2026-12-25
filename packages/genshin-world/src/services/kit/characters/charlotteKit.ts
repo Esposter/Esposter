@@ -11,6 +11,7 @@ import type { KitRecordReader } from "#src/models/kit/KitRecordReader";
 import { Attribute } from "#src/models/character/Attribute";
 import { AttackTag } from "#src/models/combat/AttackTag";
 import { KitEventKind } from "#src/models/kit/KitEventKind";
+import { RegionId } from "#src/models/shared/RegionId";
 import {
   ASCENSION_4,
   CONSTELLATION_1,
@@ -36,7 +37,6 @@ import { takeOne } from "@esposter/shared";
 
 export const CHARLOTTE_CHARACTER_ID = 10_000_088;
 const ASCENSION_4_BONUS_PER_MEMBER = 0.05;
-const FONTAINE_REGION_ID = "fontaine";
 // Spiritbreath Thorn's cooldown starts when it strikes, as gcsim (MIT) charlotte/charge.go gives it
 // https://github.com/genshinsim/gcsim/tree/v2.47.2/internal/characters/charlotte
 const THORN_COOLDOWN_STATUS_ID = "charlotte-thorn-cooldown";
@@ -193,7 +193,7 @@ export const createCharlotteKitBehaviour = ({
       // Association names
       if (combatant.ascension < ASCENSION_4) return [];
       const otherMembers = deployedCombatants.filter(({ characterId }) => characterId !== combatant.characterId);
-      const fontaineCount = otherMembers.filter(({ regionId }) => regionId === FONTAINE_REGION_ID).length;
+      const fontaineCount = otherMembers.filter(({ regionId }) => regionId === RegionId.Fontaine).length;
       return [
         { amount: ASCENSION_4_BONUS_PER_MEMBER * fontaineCount, attribute: Attribute.HealingBonus },
         {

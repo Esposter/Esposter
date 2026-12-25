@@ -4,6 +4,7 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
 
+import { RegionIds } from "#src/models/shared/RegionId";
 import { toAchievementProgressMap } from "#src/services/save/toAchievementProgressMap";
 import { toArchiveProgressMap } from "#src/services/save/toArchiveProgressMap";
 import { toCharacters } from "#src/services/save/toCharacters";
@@ -138,7 +139,12 @@ export const readGenshinSave = (
     processingJobs: toProcessingJobs(cooking.processingJobs),
     quests: new Map(Object.entries(quests)),
     queuedTipIds: tips.queued,
-    regionStatueProgressMap: new Map(Object.entries(statues.regions)),
+    regionStatueProgressMap: new Map(
+      [...RegionIds].flatMap((regionId) => {
+        const progress = statues.regions[regionId];
+        return progress ? [[regionId, progress] as const] : [];
+      }),
+    ),
     reputation,
     reputationBountyClaimedAts: reputationBountyClaimedAts.map((claimedAt) => Temporal.Instant.from(claimedAt)),
     reputationBountyHunt,

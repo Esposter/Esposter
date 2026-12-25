@@ -7,6 +7,7 @@ import type { RiverCoursePoint, WaterfallSheet, WaterSurface } from "genshin-eng
 
 import { enemyCampSchema } from "#src/models/enemy/EnemyCamp";
 import { outcropPlacementSchema } from "#src/models/leyLine/OutcropPlacement";
+import { RegionId } from "#src/models/shared/RegionId";
 import { goToPlaceSchema } from "#src/models/world/GoToPlace";
 import { landmarkSchema } from "#src/models/world/Landmark";
 import { residentSchema } from "#src/models/world/Resident";
@@ -23,7 +24,7 @@ import { z } from "zod";
 export interface RegionData {
   enemyCamps: EnemyCamp[];
   goToPlaces: GoToPlace[];
-  id: string;
+  id: RegionId;
   landmarks: Landmark[];
   outcropPlaces: OutcropPlacement[];
   residents: Resident[];
@@ -36,7 +37,7 @@ export const regionDataSchema = z.object({
   enemyCamps: createUniqueArraySchema(enemyCampSchema, "id"),
   // A region no quest reaches a place in has none
   goToPlaces: z.array(goToPlaceSchema).default([]),
-  id: z.string().min(1),
+  id: z.enum(RegionId),
   landmarks: createUniqueArraySchema(landmarkSchema, "id"),
   // A region no ley line blossom is placed in has none
   outcropPlaces: z.array(outcropPlacementSchema).default([]),

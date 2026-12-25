@@ -19914,6 +19914,78 @@
     },
     {
       "areaId": "bishui-plain",
+      "arrival": { "heightOffset": -23.35, "position": { "x": -604.22, "z": -1520.24 }, "rotation": 1.6693 },
+      "heightOffset": -23.35,
+      "id": "liyue-seven-statue-72",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -604.22, "z": -1520.24 },
+      "rotation": 1.6693
+    },
+    {
+      "areaId": "sea-of-clouds",
+      "arrival": { "heightOffset": -13.73, "position": { "x": -1903.37, "z": -1526.6 }, "rotation": -1.2032 },
+      "heightOffset": -13.73,
+      "id": "liyue-seven-statue-73",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -1903.37, "z": -1526.6 },
+      "rotation": -1.2032
+    },
+    {
+      "areaId": "minlin",
+      "arrival": { "heightOffset": 181.62, "position": { "x": -1125.72, "z": -2741.72 }, "rotation": -0.5549 },
+      "heightOffset": 181.62,
+      "id": "liyue-seven-statue-74",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -1125.72, "z": -2741.72 },
+      "rotation": -0.5549
+    },
+    {
+      "areaId": "lisha",
+      "arrival": { "heightOffset": 48.86, "position": { "x": -2242.94, "z": -2245.85 }, "rotation": 2.6184 },
+      "heightOffset": 48.86,
+      "id": "liyue-seven-statue-75",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -2242.94, "z": -2245.85 },
+      "rotation": 2.6184
+    },
+    {
+      "areaId": "qiongji-estuary",
+      "arrival": { "heightOffset": 103.37, "position": { "x": -1259.26, "z": -1012.08 }, "rotation": 2.2486 },
+      "heightOffset": 103.37,
+      "id": "liyue-seven-statue-182",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -1259.26, "z": -1012.08 },
+      "rotation": 2.2486
+    },
+    {
+      "areaId": "the-chasm",
+      "arrival": { "heightOffset": 26.17, "position": { "x": -2567.95, "z": -3265.26 }, "rotation": 2.9478 },
+      "heightOffset": 26.17,
+      "id": "liyue-seven-statue-442",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -2567.95, "z": -3265.26 },
+      "rotation": 2.9478
+    },
+    {
+      "areaId": "chenyu-vale-upper-vale",
+      "arrival": { "heightOffset": 55.18, "position": { "x": 108.68, "z": -2735.25 }, "rotation": 0.2249 },
+      "heightOffset": 55.18,
+      "id": "liyue-seven-statue-947",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": 108.68, "z": -2735.25 },
+      "rotation": 0.2249
+    },
+    {
+      "areaId": "chenyu-vale-southern-mountain",
+      "arrival": { "heightOffset": 180.39, "position": { "x": -284.38, "z": -3591.03 }, "rotation": 0.1467 },
+      "heightOffset": 180.39,
+      "id": "liyue-seven-statue-948",
+      "kind": "StatueOfTheSeven",
+      "position": { "x": -284.38, "z": -3591.03 },
+      "rotation": 0.1467
+    },
+    {
+      "areaId": "bishui-plain",
       "arrival": { "heightOffset": 0.75, "position": { "x": -316.35, "z": -1474.55 }, "rotation": 0.8585 },
       "heightOffset": 0.75,
       "id": "liyue-waypoint-76",

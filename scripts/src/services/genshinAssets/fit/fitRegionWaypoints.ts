@@ -2,17 +2,10 @@ import type { DryRunOptions } from "#src/models/shared/DryRunOptions";
 
 import { selectFittedRegions } from "#src/services/genshinAssets/fit/selectFittedRegions";
 import { toPairedLandmarks } from "#src/services/genshinAssets/fit/toPairedLandmarks";
-import {
-  INTERACTIVE_MAP_STATUE_LABEL_ID,
-  INTERACTIVE_MAP_WAYPOINT_LABEL_ID,
-} from "#src/services/genshinAssets/points/constants";
 import { InteractiveMapRegionMap } from "#src/services/genshinAssets/points/InteractiveMapRegionMap";
 import { readFittedRegions } from "#src/services/genshinAssets/residents/readFittedRegions";
-import {
-  CATALOGUE_PATH,
-  NEW_MOON_STATUE_REGIONS,
-  WAYPOINT_REGIONS,
-} from "#src/services/genshinAssets/shared/constants";
+import { CATALOGUE_PATH } from "#src/services/genshinAssets/shared/constants";
+import { DerivedAssetComponentMap } from "#src/services/genshinAssets/shared/DerivedAssetComponentMap";
 import { orderLandmarks } from "#src/services/genshinAssets/shared/orderLandmarks";
 import { readCatalogueRegions } from "#src/services/genshinAssets/shared/readCatalogueRegions";
 import { readRegionData } from "#src/services/genshinAssets/shared/readRegionData";
@@ -20,25 +13,16 @@ import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWo
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readSceneTransportPoints } from "#src/services/genshinAssets/world/readSceneTransportPoints";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { LandmarkKind } from "genshin-world/definitions";
+import { LandmarkKind, PointLandmarkKindIdWordMap, RegionIds } from "genshin-world/definitions";
 
-// The kinds the official map's labels pair, each with the label it is read from and the word its id carries. A Statue
-// Of the Seven's label holds the Statues of the New Moon of Nod-Krai's map area, as the map files them
-const WAYPOINT_PAIRING = {
-  idWord: "waypoint",
-  kind: LandmarkKind.TeleportWaypoint,
-  labelId: INTERACTIVE_MAP_WAYPOINT_LABEL_ID,
-} as const;
-const NEW_MOON_STATUE_PAIRING = {
-  idWord: "new-moon-statue",
-  kind: LandmarkKind.StatueOfTheNewMoon,
-  labelId: INTERACTIVE_MAP_STATUE_LABEL_ID,
-} as const;
-const PAIRED_LANDMARK_KINDS = new Set<string | undefined>([NEW_MOON_STATUE_PAIRING.kind, WAYPOINT_PAIRING.kind]);
-// The Teleport Waypoints of each region in WAYPOINT_REGIONS and the Statues of the New Moon of each in
-// NEW_MOON_STATUE_REGIONS, written into its region's data as landmarks of their own kinds, replacing the ones an
-// Earlier run wrote. Each is paired with the scene's transport point it stands at, and only the official map points of
-// The region's own map area are paired. A dry run counts them and writes nothing
+// The landmarks `fitRegionLandmarks` stands where their prefab does, nearer than the point a jump lands at
+const prefabLandmarkIds: ReadonlySet<string> = new Set(
+  Object.values(DerivedAssetComponentMap).flatMap(({ world }) => world?.regionLandmarks?.map(({ id }) => id) ?? []),
+);
+// Every region's Teleport Waypoints and statues, written into its data as landmarks of their own kinds in place of the
+// Ones an earlier run wrote. Each is paired with the scene's transport point it stands at, from the official map points
+// Of the region's own map area. A statue whose prefab places it is left as it stands, and a region whose map fit is
+// Over its bar holds none, so its earlier run's are replaced by none. A dry run counts them and writes nothing
 export const fitRegionWaypoints = async ({ isDryRun }: DryRunOptions): Promise<string> => {
   const [{ origin, points, regionFits, transform }, getWorldHeight, transportPoints] = await Promise.all([
     readFittedRegions(),
@@ -46,37 +30,26 @@ export const fitRegionWaypoints = async ({ isDryRun }: DryRunOptions): Promise<s
     readSceneTransportPoints(),
   ]);
   const catalogueRegions = await readCatalogueRegions();
-  // A region whose map fit is over its bar writes no waypoints, so the ones an earlier run wrote are replaced by none.
-  // Every region of the two lists is read, not only those the fit placed, since a region it matched nothing in still
-  // Holds the earlier run's waypoints
-  const fittedWaypointRegions = selectFittedRegions(regionFits, WAYPOINT_REGIONS);
+  const fittedRegions = new Set(selectFittedRegions(regionFits, [...RegionIds]));
   const reports = await Promise.all(
-    [...WAYPOINT_REGIONS, ...NEW_MOON_STATUE_REGIONS].map(async (region) => {
+    Array.from(RegionIds, async (region) => {
       const { data, file } = await readRegionData(region);
-      const mapRegion = InteractiveMapRegionMap[region];
-      if (!mapRegion) throw new InvalidOperationError(Operation.Read, region, "has no region on the official map");
+      const { areaId, statueKind } = InteractiveMapRegionMap[region];
       const areas = catalogueRegions.find(({ id }) => id === region)?.areas;
       if (!areas) throw new InvalidOperationError(Operation.Read, CATALOGUE_PATH, `has no region ${region}`);
-      const pair = (pairing: typeof NEW_MOON_STATUE_PAIRING | typeof WAYPOINT_PAIRING) =>
-        toPairedLandmarks({
-          ...pairing,
-          areas,
-          getWorldHeight,
-          mapPoints: points.filter(({ area_id }) => area_id === mapRegion.areaId),
-          origin,
-          region,
-          transform,
-          transportPoints,
-        });
-      const waypoints = fittedWaypointRegions.includes(region) ? pair(WAYPOINT_PAIRING) : [];
-      const statues = NEW_MOON_STATUE_REGIONS.includes(region) ? pair(NEW_MOON_STATUE_PAIRING) : [];
+      const mapPoints = points.filter(({ area_id }) => area_id === areaId);
+      const paired = (fittedRegions.has(region) ? [LandmarkKind.TeleportWaypoint, statueKind] : []).flatMap((kind) =>
+        toPairedLandmarks({ areas, getWorldHeight, kind, mapPoints, origin, region, transform, transportPoints }),
+      );
       const landmarks = orderLandmarks([
-        ...data.landmarks.filter(({ kind }) => !PAIRED_LANDMARK_KINDS.has(kind)),
-        ...waypoints,
-        ...statues,
+        ...data.landmarks.filter(
+          ({ id, kind }) => prefabLandmarkIds.has(id) || !kind || !(kind in PointLandmarkKindIdWordMap),
+        ),
+        ...paired.filter(({ id }) => !prefabLandmarkIds.has(id)),
       ]);
       await writeRegionData(file, { ...data, landmarks }, { isDryRun });
-      return `${region}: ${waypoints.length} waypoints and ${statues.length} Statues of the New Moon placed`;
+      const waypointCount = paired.filter(({ kind }) => kind === LandmarkKind.TeleportWaypoint).length;
+      return `${region}: ${waypointCount} waypoints and ${paired.length - waypointCount} statues placed`;
     }),
   );
   return isDryRun ? [...reports, "nothing written"].join("\n") : reports.join("\n");

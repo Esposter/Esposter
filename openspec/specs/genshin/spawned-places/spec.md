@@ -74,13 +74,6 @@ The fit report SHALL list each region in turn, Mondstadt first, with its matched
 - **THEN** the shortfall is printed as it stands
 - **AND** no Oculus is added to fill it
 
-#### Scenario: Snezhnaya with no matched points
-
-- **GIVEN** Snezhnaya holds no transport points in the scene
-- **WHEN** the report is printed
-- **THEN** Snezhnaya matches no points (see Open)
-- **AND** its residual is reported as none
-
 ### Requirement: Published Oculi are the ground ones, with no height
 
 The published Oculi SHALL be those on the ground, each with its map id, its kind and its position in game coordinates, and no height SHALL be published for any of them.
@@ -99,5 +92,3 @@ The published Oculi SHALL be those on the ground, each with its map id, its kind
 - **AND** no height is published for it
 
 ## Open
-
-- [ ] **Snezhnaya holds no transport points in the scene** — no source yet: the dump's transport points for Snezhnaya's areas were not counted, and `{data-root}/genshin-parity/references/interactive-map/fit.json` shows only its zero matches; the statue-kind points in `{data-root}/genshin-parity/text/BinOutput/Scene/Point/scene3_point.json` name area ids (7001, 7004, 7101 and others) that `{data-root}/genshin-parity/text/ExcelBinOutput/WorldAreaConfigData.json` does not hold, so their share is unread.

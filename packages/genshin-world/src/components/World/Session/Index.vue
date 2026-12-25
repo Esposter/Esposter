@@ -3,6 +3,7 @@ import type WorldCharacter from "#src/components/World/Character/Index.vue";
 import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
 import type { OutcropPlacement } from "#src/models/leyLine/OutcropPlacement";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { WorldScreenProps } from "#src/models/world/WorldScreenProps";
 import type { WorldTables } from "#src/models/world/WorldTables";
 
@@ -317,14 +318,15 @@ const worldArchiveStore = useWorldArchiveStore();
 const { start: startArchive, stop: stopArchive } = worldArchiveStore;
 startArchive({ archiveKillsMap: savedState.archiveKillsMap, archiveProgressMap: savedState.archiveProgressMap });
 onUnmounted(stopArchive);
-// The statues' Oculi and resonances, which pay their levels as the bag's offers do, with the Oculi of the
-// Region published. They start before the save watches them, as the chests do
+// The statues' Oculi and resonances, which pay their levels as the bag's offers do, with the Oculi of
+// The regions in reach. They start before the save watches them, as the chests do
 const worldStatuesStore = useWorldStatuesStore();
 const { start: startStatues, stop: stopStatues } = worldStatuesStore;
 startStatues({
   characterBody,
   foundOculusIds: savedState.foundOculusIds,
   getMapCamera: () => mapCamera.value,
+  getRegionOculusMap: () => windrise.value?.regionOculusMap,
   regionStatueProgressMap: savedState.regionStatueProgressMap,
 });
 onUnmounted(stopStatues);
@@ -526,9 +528,9 @@ const { campLockSources, openedChestIds } = storeToRefs(worldChestsStore);
 // The gadget equipped to the quick-use slot, which Z uses once its cooldown group is ready
 const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen } = useWorldGadgets({
   characterBody,
-  getRegionChestPlaces: (regionId) => windrise.value?.regionChestMap.get(regionId) ?? [],
+  getRegionChestPlaces: (regionId) => (regionId && windrise.value?.regionChestMap.get(regionId)) || [],
   getRegionIdAt: (position) => findRegionIdAt(catalogue, position.x, position.z),
-  getRegionPuzzlePlaces: (regionId) => windrise.value?.regionPuzzlePlaceMap.get(regionId) ?? [],
+  getRegionPuzzlePlaces: (regionId) => (regionId && windrise.value?.regionPuzzlePlaceMap.get(regionId)) || [],
   inputState,
   openedChestIds,
   placeUsedGadget,
@@ -719,10 +721,10 @@ const loadedRegionIds = computed(() => [...(windrise.value?.regionDataMap.keys()
 const outcropPlacesMap = computed(
   () =>
     new Map(
-      Array.from(windrise.value?.regionDataMap ?? [], ([regionId, { outcropPlaces }]): [string, OutcropPlacement[]] => [
-        regionId,
-        outcropPlaces,
-      ]),
+      Array.from(
+        windrise.value?.regionDataMap ?? [],
+        ([regionId, { outcropPlaces }]): [RegionId, OutcropPlacement[]] => [regionId, outcropPlaces],
+      ),
     ),
 );
 // The mining outcrops of each region the world has loaded, drawn at the daily reset and struck as the ores are

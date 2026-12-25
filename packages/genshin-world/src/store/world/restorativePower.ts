@@ -1,4 +1,5 @@
 import type { Party } from "#src/models/party/Party";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { AutoRecoverDwell } from "#src/models/statue/AutoRecoverDwell";
 import type { AutoRecoverSetting } from "#src/models/statue/AutoRecoverSetting";
 import type { RestorativePower } from "#src/models/statue/RestorativePower";
@@ -12,6 +13,7 @@ import {
   AUTO_RECOVER_THRESHOLD_MAXIMUM_PERCENT,
   RESTORATIVE_POWER_PER_STATUE,
 } from "#src/services/statue/constants";
+import { countUnlockedStatues } from "#src/services/statue/countUnlockedStatues";
 import { getResonatedRegionIds } from "#src/services/statue/getResonatedRegionIds";
 import { getTravelerElementBonusLines } from "#src/services/statue/getTravelerElementBonusLines";
 import { regenerateRestorativePower } from "#src/services/statue/regenerateRestorativePower";
@@ -19,7 +21,7 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldMapStore } from "#src/store/world/map";
 import { defineStore } from "pinia";
-import { computed, shallowRef, watch } from "vue";
+import { computed, ref, shallowRef, watch } from "vue";
 
 const createAutoRecoverSetting = (): AutoRecoverSetting => ({
   isOn: false,
@@ -34,7 +36,9 @@ export const useWorldRestorativePowerStore = defineStore("world/restorativePower
   const worldQuestsStore = useWorldQuestsStore();
   const worldSessionStore = useWorldSessionStore();
   const { getWorldNow } = worldSessionStore;
-  const resonatedRegionIds = shallowRef<string[]>([]);
+  // The region of each Statue of The Seven unlocked, in the order they were, and how many statues of either kind are
+  const resonatedRegionIds = shallowRef<RegionId[]>([]);
+  const unlockedStatueCount = ref(0);
   // The Restorative Power the Statue's Blessing holds, full to the statues resonated with once the session starts
   const restorativePower = shallowRef<RestorativePower>({ amount: 0, changedAt: Temporal.Now.instant() });
   // Auto-recover as the Blessing sets it, off at its starting threshold, and the stand by a statue's base it runs
@@ -72,28 +76,27 @@ export const useWorldRestorativePowerStore = defineStore("world/restorativePower
     if (autoRecoverStep.isDue)
       restorativePower.value = autoRecoverParty(
         party,
-        regenerateRestorativePower(restorativePower.value, resonatedRegionIds.value.length, getWorldNow()),
+        regenerateRestorativePower(restorativePower.value, unlockedStatueCount.value, getWorldNow()),
         autoRecoverSetting.value.thresholdPercent / AUTO_RECOVER_THRESHOLD_MAXIMUM_PERCENT,
         (characterId) => getMaxHealth(characterId) ?? 0,
       );
   };
+  const setUnlockedLandmarkIds = (landmarkIds: ReadonlySet<string>) => {
+    resonatedRegionIds.value = getResonatedRegionIds(landmarkIds);
+    unlockedStatueCount.value = countUnlockedStatues(landmarkIds);
+  };
   const start = (unlockedLandmarkIdSet: ReadonlySet<string>) => {
-    resonatedRegionIds.value = getResonatedRegionIds(unlockedLandmarkIdSet);
+    setUnlockedLandmarkIds(unlockedLandmarkIdSet);
     restorativePower.value = {
-      amount: RESTORATIVE_POWER_PER_STATUE * resonatedRegionIds.value.length,
+      amount: RESTORATIVE_POWER_PER_STATUE * unlockedStatueCount.value,
       changedAt: getWorldNow(),
     };
-    stopLandmarkWatch = watch(
-      () => worldMapStore.unlockedLandmarkIds,
-      (landmarkIds) => {
-        resonatedRegionIds.value = getResonatedRegionIds(landmarkIds);
-      },
-    );
+    stopLandmarkWatch = watch(() => worldMapStore.unlockedLandmarkIds, setUnlockedLandmarkIds);
   };
   const stop = () => {
     stopLandmarkWatch?.();
     stopLandmarkWatch = undefined;
-    resonatedRegionIds.value = [];
+    setUnlockedLandmarkIds(new Set());
     restorativePower.value = { amount: 0, changedAt: Temporal.Now.instant() };
     autoRecoverSetting.value = createAutoRecoverSetting();
     autoRecoverDwell = { isRecovered: false, seconds: 0 };
@@ -108,5 +111,6 @@ export const useWorldRestorativePowerStore = defineStore("world/restorativePower
     stop,
     travelerBonusLines,
     travelerElement,
+    unlockedStatueCount,
   };
 });

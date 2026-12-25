@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { SceneExport } from "#src/models/scene/SceneExport";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { LightUniforms, SkyUniforms, WaterUniforms } from "genshin-engine";
 
@@ -12,7 +13,7 @@ import { SceneMesh, useSceneOwned } from "vue-threejs-headless";
 interface Props {
   lightUniforms: LightUniforms;
   // The regions in reach, each with the rivers the game places in it
-  regionDataMap: ReadonlyMap<string, LoadedRegion>;
+  regionDataMap: ReadonlyMap<RegionId, LoadedRegion>;
   // The game's own exports the world draws in place of ours, by component: a region whose export stands here draws its
   // Rivers itself, so its courses are left out
   sceneExportMap: ReadonlyMap<string, SceneExport>;

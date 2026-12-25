@@ -14,7 +14,7 @@ describe(computeStatueInteractables, () => {
     const statue: StatueLandmark = {
       areaId: "areaId",
       heightOffset: 0,
-      id: "windrise-statue-of-the-seven",
+      id: "mondstadt-seven-statue-4",
       kind: LandmarkKind.StatueOfTheSeven,
       position: { x: 1, z: 2 },
       rotation: 0,
@@ -22,7 +22,7 @@ describe(computeStatueInteractables, () => {
 
     expect(computeStatueInteractables([statue], WORSHIP_NAME, () => GROUND_HEIGHT)).toStrictEqual([
       {
-        id: "windrise-statue-of-the-seven",
+        id: "mondstadt-seven-statue-4",
         kind: InteractionKind.Activate,
         name: WORSHIP_NAME,
         position: { x: 1, y: GROUND_HEIGHT, z: 2 },

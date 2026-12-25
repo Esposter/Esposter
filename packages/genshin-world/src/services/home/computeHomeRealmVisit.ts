@@ -1,4 +1,5 @@
 import type { HomeRealmVisit } from "#src/models/home/HomeRealmVisit";
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { Vector3Like } from "three";
 
 import { computeStandingPose } from "#src/services/map/computeStandingPose";
@@ -8,5 +9,5 @@ import { computeStandingPose } from "#src/services/map/computeStandingPose";
 export const computeHomeRealmVisit = (
   standing: { position: Vector3Like; yaw: number },
   groundHeight: number,
-  regionId: string,
+  regionId: RegionId,
 ): HomeRealmVisit => ({ pose: computeStandingPose(standing, groundHeight), regionId });

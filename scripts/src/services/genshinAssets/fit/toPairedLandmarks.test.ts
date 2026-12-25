@@ -8,7 +8,7 @@ import {
   INTERACTIVE_MAP_STATUE_LABEL_ID,
   INTERACTIVE_MAP_WAYPOINT_LABEL_ID,
 } from "#src/services/genshinAssets/points/constants";
-import { LandmarkKind } from "genshin-world/definitions";
+import { LandmarkKind, RegionId } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 const createMapPoint = (overrides: Partial<InteractiveMapPoint>): InteractiveMapPoint => ({
@@ -31,19 +31,14 @@ describe(toPairedLandmarks, () => {
     { x: -100, z: 100 },
   ];
   const TRANSPORT_POINT: SceneTransportPoint = { height: 30, id: "7", position: { x: 150, z: 300 }, turnDegrees: 90 };
-  const WAYPOINT_PAIRING = {
-    idWord: "waypoint",
-    kind: LandmarkKind.TeleportWaypoint,
-    labelId: INTERACTIVE_MAP_WAYPOINT_LABEL_ID,
-  } as const;
   const landmarksAt = (mapPoints: InteractiveMapPoint[]) =>
     toPairedLandmarks({
-      ...WAYPOINT_PAIRING,
       areas: [],
       getWorldHeight: () => 5,
+      kind: LandmarkKind.TeleportWaypoint,
       mapPoints,
       origin: ORIGIN,
-      region: "a",
+      region: RegionId.NodKrai,
       transform: IDENTITY_TRANSFORM,
       transportPoints: [TRANSPORT_POINT],
     });
@@ -53,12 +48,12 @@ describe(toPairedLandmarks, () => {
 
     expect(
       toPairedLandmarks({
-        ...WAYPOINT_PAIRING,
         areas: [{ id: "a", outline: AREA_OUTLINE }],
         getWorldHeight: () => 5,
+        kind: LandmarkKind.TeleportWaypoint,
         mapPoints: [createMapPoint({})],
         origin: ORIGIN,
-        region: "a",
+        region: RegionId.NodKrai,
         transform: IDENTITY_TRANSFORM,
         transportPoints: [TRANSPORT_POINT],
       }),
@@ -67,7 +62,7 @@ describe(toPairedLandmarks, () => {
         areaId: "a",
         arrival: { heightOffset: 5, position: { x: 50, z: -100 }, rotation: -1.5708 },
         heightOffset: 5,
-        id: "a-waypoint-7",
+        id: "nod-krai-waypoint-7",
         kind: LandmarkKind.TeleportWaypoint,
         position: { x: 50, z: -100 },
         rotation: -1.5708,
@@ -82,12 +77,10 @@ describe(toPairedLandmarks, () => {
       toPairedLandmarks({
         areas: [{ id: "a", outline: AREA_OUTLINE }],
         getWorldHeight: () => 5,
-        idWord: "new-moon-statue",
         kind: LandmarkKind.StatueOfTheNewMoon,
-        labelId: INTERACTIVE_MAP_STATUE_LABEL_ID,
         mapPoints: [createMapPoint({ label_id: INTERACTIVE_MAP_STATUE_LABEL_ID })],
         origin: ORIGIN,
-        region: "a",
+        region: RegionId.NodKrai,
         transform: IDENTITY_TRANSFORM,
         transportPoints: [TRANSPORT_POINT],
       }),
@@ -96,7 +89,7 @@ describe(toPairedLandmarks, () => {
         areaId: "a",
         arrival: { heightOffset: 5, position: { x: 50, z: -100 }, rotation: -1.5708 },
         heightOffset: 5,
-        id: "a-new-moon-statue-7",
+        id: "nod-krai-new-moon-statue-7",
         kind: LandmarkKind.StatueOfTheNewMoon,
         position: { x: 50, z: -100 },
         rotation: -1.5708,

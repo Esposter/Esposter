@@ -1,3 +1,4 @@
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { CatalogueArea } from "#src/models/world/CatalogueArea";
 import type { Vector3 } from "three";
@@ -15,14 +16,14 @@ export interface CameraArea {
   // Whether the camera stands in one of the area's cities
   isInCity: Readonly<ShallowRef<boolean>>;
   // The region of the last area the camera stood in, which a stretch between outlines keeps, and empty before the first
-  regionId: Readonly<ShallowRef<string>>;
+  regionId: Readonly<ShallowRef<"" | RegionId>>;
 }
 // Where the camera stands on the map, which the weather and the sky are drawn by. It is rechecked only once the camera
 // Has moved a stretch, as region data's reach is
 export const useCameraArea = (origin: Vector3, catalogue: Catalogue): CameraArea => {
   const area = shallowRef<CatalogueArea>();
   const isInCity = shallowRef(false);
-  const regionId = shallowRef("");
+  const regionId = shallowRef<"" | RegionId>("");
   const areaIdRegionIdMap = new Map(
     catalogue.regions.flatMap(({ areas, id }) => areas.map(({ id: areaId }) => [areaId, id] as const)),
   );

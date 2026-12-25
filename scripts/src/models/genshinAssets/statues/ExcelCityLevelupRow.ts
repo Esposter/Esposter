@@ -8,6 +8,7 @@ export interface ExcelCityLevelupRow {
   // Empty on level 1, which takes none: the dump writes an empty object for a default count and item
   consumeItem: { itemId?: number; itemNum?: number };
   level: number;
-  rewardID: number;
+  // Left out where the level pays nothing
+  rewardID?: number;
   sceneId: number;
 }

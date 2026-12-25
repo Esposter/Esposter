@@ -1,3 +1,4 @@
+import type { RegionId } from "#src/models/shared/RegionId";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 
 import { readRegionOfferingLandmarks } from "#src/services/offering/readRegionOfferingLandmarks";
@@ -14,7 +15,7 @@ import { readRegionRockLandmarks } from "#src/services/world/readRegionRockLandm
 export const readLoadedRegion = async (
   regionDataBaseUrl: string,
   gameDataBaseUrl: string,
-  id: string,
+  id: RegionId,
 ): Promise<LoadedRegion> => {
   const regionData = await readRegionData(regionDataBaseUrl, id);
   const [regionPalettes, rockLandmarks, offeringLandmarks, lofts, cloudBank] = await Promise.all([

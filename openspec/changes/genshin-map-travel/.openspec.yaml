@@ -1,0 +1,15 @@
+schema: spec-driven
+affected_areas: [genshin]
+x-phase: 3
+x-model: claude-opus-5-6
+x-touches:
+  [
+    "packages/genshin-world/src/models/shared/RegionId.ts",
+    "packages/genshin-world/src/services/map/**",
+    "packages/genshin-world/src/services/statue/**",
+    "packages/genshin-world/src/services/world/**",
+    "packages/genshin-world/src/components/Map/**",
+    "packages/genshin-world/src/components/Hud/Minimap/**",
+    "packages/genshin-world/src/data/regions/**",
+    "scripts/src/services/genshinAssets/fit/**",
+  ]
