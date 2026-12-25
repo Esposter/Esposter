@@ -144,7 +144,7 @@ Each step taken in an encounter area SHALL increase the chance of a wild battle,
 
 ### Requirement: Home patrol gate
 
-Home SHALL show a brass pressure plate on John's patrol and a gate in the passage south of it. The plate and gate SHALL show when the gate admits entry. Other maps SHALL omit the gate.
+Home SHALL show a brass pressure plate on John's patrol and a gate in the passage south of it. The plate and gate SHALL stay on Home whether or not the gate admits entry: they are brass while the gate is closed and turquoise while it admits entry. Other maps SHALL omit the gate.
 
 #### Scenario: The patrol opens a crossing
 
