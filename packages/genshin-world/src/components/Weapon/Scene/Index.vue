@@ -36,7 +36,7 @@ const cameraPosition: [number, number, number] = [0, 0, WEAPON_MODEL_CAMERA_DIST
 const lightPosition: [number, number, number] = [-2, 4, 5];
 const mirrorPosition = computed((): [number, number, number] => [
   0,
-  -2 * WEAPON_MODEL_VIEW_HEIGHT * (mirrorDropShare ?? 0),
+  -WEAPON_MODEL_VIEW_HEIGHT * (mirrorDropShare ?? 0),
   0,
 ]);
 </script>
