@@ -5,6 +5,7 @@ import { createCharacterFit } from "#src/services/genshinAssets/fit/createCharac
 import { createCharacterMotionEntry } from "#src/services/genshinAssets/fit/createCharacterMotionEntry";
 import { createInterfaceRectsEntry } from "#src/services/genshinAssets/fit/createInterfaceRectsEntry";
 import { createRegionFit } from "#src/services/genshinAssets/fit/createRegionFit";
+import { createRegionLoftsFit } from "#src/services/genshinAssets/fit/createRegionLoftsFit";
 import { createRegionPlantsFit } from "#src/services/genshinAssets/fit/createRegionPlantsFit";
 import { createRegionRocksFit } from "#src/services/genshinAssets/fit/createRegionRocksFit";
 import { createRegionRuinsFit } from "#src/services/genshinAssets/fit/createRegionRuinsFit";
@@ -71,7 +72,8 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
   [DerivedAssetComponent.PlayerGirl]: createMotionFit(DerivedAssetComponent.PlayerGirl),
   [DerivedAssetComponent.Props]: fitProps,
   [DerivedAssetComponent.Snezhnaya]: createRegionFit(DerivedAssetComponent.Snezhnaya, {
-    ...createRegionPlantsRocksFits(DerivedAssetComponent.Snezhnaya),
+    lofts: createRegionLoftsFit(DerivedAssetComponent.Snezhnaya),
+    plants: createRegionPlantsFit(DerivedAssetComponent.Snezhnaya),
     statue: () => fitRegionStatue(DerivedAssetComponent.Snezhnaya),
   }),
   [DerivedAssetComponent.Sumeru]: createRegionFit(DerivedAssetComponent.Sumeru, {

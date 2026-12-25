@@ -474,6 +474,33 @@ export const WALKWAY_RAISED_DECIMALS = 3;
 export const HULL_CELL_SIZE = 1;
 // How many meshes a hull fit reads at once
 export const HULL_MESH_READ_CONCURRENCY = 4;
+// A built mesh's lofts. Each piece of it is read as `LOFT_SAMPLE_COUNT` points, and a point is off the other surface
+// Past the piece's tolerance, `LOFT_TOLERANCE_SHARE` of its size and no less than `LOFT_MIN_TOLERANCE` metres. A loft's
+// Face is drawn where `LOFT_FACE_COVER_SHARE` of it lies on the mesh. A piece is halved, to `LOFT_MAX_DEPTH` halvings,
+// While more than `LOFT_MAX_MISS_SHARE` of its points are off or its distance is past half its tolerance, and the
+// Halves are kept where they bring the distance under `LOFT_HALVING_GAIN` of the whole's. A loft's triangles are
+// Charged against its fit, `LOFT_TRIANGLE_COST` of them as much as one tolerance, and a piece of less than
+// `LOFT_MIN_AREA_SHARE` of its mesh's surface, or `LOFT_MIN_AREA` square metres, is left out as trim
+export const LOFT_SAMPLE_COUNT = 120;
+export const LOFT_SEED = 1;
+export const LOFT_MIN_TOLERANCE = 0.15;
+export const LOFT_TOLERANCE_SHARE = 0.03;
+export const LOFT_FACE_COVER_SHARE = 0.6;
+export const LOFT_MAX_DEPTH = 5;
+export const LOFT_MAX_MISS_SHARE = 0.05;
+export const LOFT_HALVING_GAIN = 0.5;
+export const LOFT_TRIANGLE_COST = 25;
+// A loft within this share of the tolerance of its piece lies on it
+export const LOFT_EXACT_SHARE = 0.05;
+export const LOFT_MIN_AREA = 1.5;
+export const LOFT_MIN_AREA_SHARE = 0.001;
+// A loft's outline keeps at most this many corners, and none whose loss moves less than this share of its area
+export const LOFT_MAX_CORNERS = 8;
+export const LOFT_CORNER_AREA_SHARE = 0.01;
+// A loft is cut at up to this many heights, no nearer each other than this many metres
+export const LOFT_MAX_CUTS = 24;
+export const LOFT_MIN_CUT_HEIGHT = 0.25;
+export const LOFT_OUTLINE_DECIMALS = 3;
 // How far a ratio's cross-ratio in the fitted data may stray from its reference's: a pixel off at each end of widths
 // About two hundred pixels across moves it by about a hundredth
 export const ARRANGEMENT_CROSS_RATIO_TOLERANCE = 0.01;

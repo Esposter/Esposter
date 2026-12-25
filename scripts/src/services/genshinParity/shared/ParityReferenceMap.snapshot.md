@@ -30,7 +30,7 @@ committed.
 | `dialogue-choices-speaker`             | `DialogueTalk`              |                                                                           6.37% | 0.798 |  4.63% | 0.2878 |
 | `dialogue-line`                        | `DialogueTalk`              |                                                                           8.52% | 0.987 |  1.64% | 0.2789 |
 | `dialogue-paimon-line`                 | `DialogueTalk`              |                                                                           8.56% | 0.962 |  1.36% | 0.2339 |
-| `everfrozen-earth-location`            | `WorldScreen`               |                                                                          21.38% | 0.243 | 19.17% | 0.6961 |
+| `everfrozen-earth-location`            | `WorldScreen`               |                                                                          23.39% | 0.247 | 19.65% | 0.6830 |
 | `exit-prompt`                          | `MenuExit`                  |                                                                           1.59% | 0.999 |  1.24% | 0.1205 |
 | `expedition-screen`                    | `ExpeditionScreen`          |                                                                           1.56% | 0.934 |  0.44% | 0.0674 |
 | `fishing-screen`                       | `FishingScreen`             |                                                                           0.05% | 0.998 |  0.03% | 0.0035 |

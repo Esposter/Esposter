@@ -476,21 +476,26 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
     source: "yt-nWBqOXWZuFg.mp4 at 29s",
   },
   // Everfrozen Earth from the wiki's location image at 1080 high: Snezhnograd on its plateau seen from a railway
-  // Viaduct, at night under the stars, its spires read by eye at the reference's pixels. The Genshin logo in the
-  // Corner is left out of the region scored
+  // Viaduct, at night under the stars, its tips read off the reference enlarged. The Genshin logo in the corner is left
+  // Out of the region scored
   "everfrozen-earth-location": {
     component: DerivedAssetComponent.Snezhnaya,
     landmarks: {
-      centreTowerApex: [983, 488],
-      leftTowerTop: [712, 466],
-      rightSpireLeft: [1231, 482],
-      rightSpireRight: [1242, 482],
-      spireBaseLeft: [909, 448],
-      spireBaseRight: [947, 448],
-      spireTip: [927, 398],
+      boilerChimneyTop: [809.8, 548.9],
+      citySpireLeft: [1049.8, 514],
+      citySpireRight: [1076.2, 543.9],
+      fatuiTowerTop: [711.9, 467],
+      palaceSpireLeft: [882, 463.8],
+      palaceSpireRight: [953.7, 430.8],
+      palaceStarTip: [927.2, 358],
+      stationStarTip: [983.7, 462],
+      theatreSpireLeft: [1231.5, 482],
     },
     // Provisional: midnight, the night frame's held minute, as it has no sun whose shadows could solve it
-    props: { heldMinutes: 0 },
+    props: {
+      cameraPose: { fov: 45, heading: -137.6, pitch: 7.365, position: [6662.722, 18.868, -9048.637] },
+      heldMinutes: 0,
+    },
     region: { height: 920, width: 1920, x: 0, y: 0 },
     screen: "WorldScreen",
     wikiTitle: "File:Everfrozen Earth.png",

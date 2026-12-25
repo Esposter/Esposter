@@ -50,10 +50,6 @@ export const PaletteFamilyMap: Record<PaletteRegion, Record<string, string[]>> =
       "Area_Ndkl_Build_Common_Dianti_01",
     ],
   },
-  [PaletteRegion.Snezhnaya]: {
-    // The walls of its station, its opera house and its city gate, the texture covering the largest share of it
-    brick: ["Area_Zd_Build_ZDB_Hongzhuan_01_T4"],
-  },
   [PaletteRegion.Sumeru]: {
     // The plots the city's tiers stand on
     terrace: [

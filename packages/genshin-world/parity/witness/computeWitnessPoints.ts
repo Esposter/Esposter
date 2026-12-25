@@ -1,8 +1,8 @@
 import type { SceneWitness } from "#src/models/scene/SceneWitness";
-import type { Object3D } from "three";
 
+import { readWitnessPlacements } from "#parity/witness/readWitnessPlacements";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { Box3, Vector3 } from "three";
+import { Vector3 } from "three";
 
 // Each landmark's place in the world as the witness draws it, in three's axes: a share of its part's bounding box along
 // Each axis (0 its least corner, 1 its greatest), the part named by its mesh: the placement of it standing nearest the
@@ -12,21 +12,18 @@ export const computeWitnessPoints = (
   landmarks: readonly { mesh: string; near?: [number, number, number]; share: [number, number, number] }[],
 ): [number, number, number][] => {
   parts.updateWorldMatrix(true, true);
+  const placements = parts.children.flatMap((familyGroup) => readWitnessPlacements(familyGroup));
   return landmarks.map(({ mesh, near, share }) => {
-    const candidates: Object3D[] = [];
-    parts.traverse((object) => {
-      if (object.name === mesh) candidates.push(object);
-    });
+    const candidates = placements.filter((placement) => placement.mesh === mesh);
     const nearPoint = near ? new Vector3(...near) : undefined;
-    const part = nearPoint
+    const placement = nearPoint
       ? candidates.toSorted(
-          (firstCandidate, secondCandidate) =>
-            firstCandidate.getWorldPosition(new Vector3()).distanceTo(nearPoint) -
-            secondCandidate.getWorldPosition(new Vector3()).distanceTo(nearPoint),
+          (firstPlacement, secondPlacement) =>
+            firstPlacement.position.distanceTo(nearPoint) - secondPlacement.position.distanceTo(nearPoint),
         )[0]
       : candidates[0];
-    if (!part) throw new InvalidOperationError(Operation.Read, mesh, "not a part the witness draws");
-    const { max, min } = new Box3().setFromObject(part);
+    if (!placement) throw new InvalidOperationError(Operation.Read, mesh, "not a part the witness draws");
+    const { max, min } = placement.box;
     return new Vector3(...share).multiply(max.clone().sub(min)).add(min).toArray();
   });
 };

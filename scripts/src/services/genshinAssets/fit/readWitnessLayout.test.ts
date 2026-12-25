@@ -68,14 +68,14 @@ describe(readWitnessLayout, () => {
     await expect(readWitnessLayout(DerivedAssetComponent.Inazuma)).resolves.toStrictEqual(LAYOUT);
   });
 
-  test("a witness layout's unbounded float is read back as the number the writer took", async () => {
+  test("a witness layout's unbounded float and colour are read back as the numbers the writer took", async () => {
     expect.hasAssertions();
 
     const MATERIAL_NAME = "a";
     const layout = {
       materials: {
         [MATERIAL_NAME]: {
-          colors: {},
+          colors: { _ObjTiling: [0, 0, Infinity, 0] },
           floats: { _CausticDepth: Infinity },
           keywords: [],
           name: MATERIAL_NAME,

@@ -145,6 +145,7 @@
     "playwright": "catalog:",
     "sharp": "catalog:",
     "three": "catalog:",
+    "three-mesh-bvh": "catalog:",
     "type-fest": "catalog:",
     "vite": "catalog:"
   }

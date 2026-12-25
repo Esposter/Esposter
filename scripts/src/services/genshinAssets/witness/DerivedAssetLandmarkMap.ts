@@ -149,12 +149,56 @@ export const DerivedAssetLandmarkMap: Record<DerivedAssetComponent, Record<strin
   [DerivedAssetComponent.RealmOfFarakhkert]: {},
   [DerivedAssetComponent.SeaOfClouds]: {},
   [DerivedAssetComponent.SeiraiIsland]: {},
-  // Snezhnograd's seven landmarks (ParityReferenceMap's everfrozen-earth-location: its spires and towers) name no mesh.
-  // So all seven are dropped.
-  // The extraction holds five house pieces and three stair pieces 128 to 148 metres off the capital.
-  // None is a spire or tower.
-  // Its layout dumps name sentry posts that no OBJ exports.
-  [DerivedAssetComponent.Snezhnaya]: {},
+  // Snezhnograd's tips against the sky (ParityReferenceMap's everfrozen-earth-location): the star over the Zapolyarny
+  // Palace and two of its spires, the station tower's star, the statue over the Fatui's hall, one of the theatre's two
+  // Needles, two of the city's spires and a boiler works' chimney. Each is finer than a corner the solve could snap to,
+  // So its pixel is read off the reference enlarged. The station's two turrets are left out, since their domes stand
+  // Over the turret's mesh and are not exported, and so is the theatre's nearer needle, whose tip the reference fades
+  [DerivedAssetComponent.Snezhnaya]: {
+    boilerChimneyTop: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_Common_Huolu_01_Lod0",
+      near: [7774.8, 169.6, -8082.1],
+      share: [0.398, 1, 0.415],
+    },
+    citySpireLeft: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Jianta_01_Lod0",
+      near: [7616.4, 234.3, -7846],
+      share: [0.5, 1, 0.5],
+    },
+    citySpireRight: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Jianta_01_Lod0",
+      near: [7677.4, 216.7, -7715.4],
+      share: [0.5, 1, 0.5],
+    },
+    fatuiTowerTop: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Yurenzhong_Zhujian_02_Lod0",
+      share: [0.281, 1, 0.658],
+    },
+    palaceSpireLeft: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Zhutou_04_Lod0",
+      near: [7938.5, 322, -7811.4],
+      share: [0.492, 1, 0.489],
+    },
+    palaceSpireRight: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Zhutou_04_Lod0",
+      near: [7888.1, 385.3, -7720.2],
+      share: [0.493, 1, 0.488],
+    },
+    palaceStarTip: { isInterior: true, mesh: "Area_Zd_Build_ZDB_POI_Chengbao_02_B_Lod0", share: [0.51, 1, 0.508] },
+    stationStarTip: { isInterior: true, mesh: "Area_Zd_Build_ZDB_POI_Chezhan_08_C_Vo", share: [0.494, 1, 0.496] },
+    theatreSpireLeft: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Gejuyuan_06_Vo",
+      near: [7441.5, 272, -7726],
+      share: [0.5, 1, 0.5],
+    },
+  },
   [DerivedAssetComponent.StarfellValley]: {},
   // Sumeru City's nine landmarks are named (ParityReferenceMap's sumeru-city-location).
   // They are the terrace spire's base, tip and wings, and the harbour minaret's collar, dome and finial.

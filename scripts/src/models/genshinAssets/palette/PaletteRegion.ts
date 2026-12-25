@@ -6,7 +6,6 @@ export const PaletteRegion = {
   Mondstadt: "mondstadt",
   Natlan: "natlan",
   NodKrai: "nod-krai",
-  Snezhnaya: "snezhnaya",
   Sumeru: "sumeru",
 } as const;
 export type PaletteRegion = (typeof PaletteRegion)[keyof typeof PaletteRegion];
