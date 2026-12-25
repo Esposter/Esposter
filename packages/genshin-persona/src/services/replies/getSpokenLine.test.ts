@@ -1,4 +1,4 @@
-import { getSpokenLine } from "#src/services/getSpokenLine";
+import { getSpokenLine } from "#src/services/replies/getSpokenLine";
 import { describe, expect, test } from "vitest";
 
 describe(getSpokenLine, () => {

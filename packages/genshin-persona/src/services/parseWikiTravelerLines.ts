@@ -1,9 +1,9 @@
 import type { TravelerTwin } from "#src/models/TravelerTwin";
 import type { WikiStoryLine } from "#src/models/WikiStoryLine";
 
-import { getPlainLineText } from "#src/services/getPlainLineText";
 import { getWikiFileStem } from "#src/services/getWikiFileStem";
 import { parseWikiTemplateLines } from "#src/services/parseWikiTemplateLines";
+import { getPlainLineText } from "#src/services/replies/getPlainLineText";
 import { sliceWikiTemplate } from "#src/services/sliceWikiTemplate";
 
 // The Traveler's story template names a file per twin for every line, and every line is a dialogue with Paimon:

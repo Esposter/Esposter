@@ -6,7 +6,7 @@ import { fillLinePlaceholders } from "#src/generated/genshinText/services/fillLi
 import { getCanonicalLanguage } from "#src/generated/genshinText/services/getCanonicalLanguage";
 import { CharacterNameTravelerTwinMap } from "#src/services/cards/CharacterNameTravelerTwinMap";
 import { DEFAULT_LANGUAGE } from "#src/services/constants";
-import { getPlainLineText } from "#src/services/getPlainLineText";
+import { getPlainLineText } from "#src/services/replies/getPlainLineText";
 import { readGenshinDb } from "#src/services/roster/readGenshinDb";
 
 // Every line the character speaks in the interface language, as a person reads it; `checkIsOwnVoiceLine` is the

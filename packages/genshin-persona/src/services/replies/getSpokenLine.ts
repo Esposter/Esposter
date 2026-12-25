@@ -1,6 +1,6 @@
 import { checkIsReadable } from "#src/services/checkIsReadable";
-import { collapseWhitespace } from "#src/services/collapseWhitespace";
-import { getLineContent } from "#src/services/getLineContent";
+import { collapseWhitespace } from "#src/services/replies/collapseWhitespace";
+import { getLineContent } from "#src/services/replies/getLineContent";
 
 // A spoken line may be a list item, so its marker is layout rather than words
 const LIST_MARKER_REGEX = /^(?:[-+]|\d+\.)\s+/u;

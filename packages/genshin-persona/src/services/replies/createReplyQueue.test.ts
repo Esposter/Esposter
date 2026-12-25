@@ -3,7 +3,7 @@ import type { Mock } from "vitest";
 
 import { VoiceStatus } from "#src/models/VoiceStatus";
 import { TURNLESS_PIECE } from "#src/services/constants";
-import { createReplyQueue } from "#src/services/createReplyQueue";
+import { createReplyQueue } from "#src/services/replies/createReplyQueue";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 type Run = (piece: ReplyPiece, checkIsSuperseded: () => boolean) => Promise<VoiceStatus>;

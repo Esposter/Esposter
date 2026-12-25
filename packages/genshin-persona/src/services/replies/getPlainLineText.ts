@@ -1,4 +1,4 @@
-import { collapseWhitespace } from "#src/services/collapseWhitespace";
+import { collapseWhitespace } from "#src/services/replies/collapseWhitespace";
 
 // Templates, tags and bold markers dropped, a link reduced to its label
 const WIKI_MARKUP_REGEX = /\{\{[^}]*\}\}|<[^>]+>|'''/gu;

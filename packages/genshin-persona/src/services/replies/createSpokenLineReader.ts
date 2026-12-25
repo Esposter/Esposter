@@ -1,7 +1,7 @@
 import type { SpeechRequest } from "#src/models/SpeechRequest";
 
-import { getLineContent } from "#src/services/getLineContent";
-import { getSpokenLine } from "#src/services/getSpokenLine";
+import { getLineContent } from "#src/services/replies/getLineContent";
+import { getSpokenLine } from "#src/services/replies/getSpokenLine";
 
 // An opening fence is three or more backticks or tildes where a line's content begins; a backtick fence's info string
 // Holds no backtick, so inline code that starts a line is not one

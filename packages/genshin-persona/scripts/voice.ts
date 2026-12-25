@@ -17,8 +17,6 @@ import {
 } from "#src/services/constants";
 import { createAudioPlayer } from "#src/services/createAudioPlayer";
 import { createClipDecoder } from "#src/services/createClipDecoder";
-import { createReplyQueue } from "#src/services/createReplyQueue";
-import { createSpokenLineReader } from "#src/services/createSpokenLineReader";
 import { createVoiceSynthesizer } from "#src/services/createVoiceSynthesizer";
 import { getWavBytes } from "#src/services/getWavBytes";
 import { listenVoiceSocket } from "#src/services/listenVoiceSocket";
@@ -26,6 +24,8 @@ import { parseVoiceRequest } from "#src/services/parseVoiceRequest";
 import { readReferenceClip } from "#src/services/readReferenceClip";
 import { readVoiceDevice } from "#src/services/readVoiceDevice";
 import { readVoiceRuntime } from "#src/services/readVoiceRuntime";
+import { createReplyQueue } from "#src/services/replies/createReplyQueue";
+import { createSpokenLineReader } from "#src/services/replies/createSpokenLineReader";
 import { writeVoiceDevice } from "#src/services/writeVoiceDevice";
 import { writeVoiceLog } from "#src/services/writeVoiceLog";
 import { createServer } from "node:net";

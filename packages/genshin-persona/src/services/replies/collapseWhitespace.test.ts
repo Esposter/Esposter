@@ -1,4 +1,4 @@
-import { collapseWhitespace } from "#src/services/collapseWhitespace";
+import { collapseWhitespace } from "#src/services/replies/collapseWhitespace";
 import { describe, expect, test } from "vitest";
 
 describe(collapseWhitespace, () => {

@@ -161,36 +161,36 @@ A reply that cannot be spoken is not spoken, and nothing waits on it without a b
 
 ## Key files
 
-| File                                                              | Role                                                                                                                                       |
-| :---------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-persona/mod/register.ts`                        | The MessageDisplay event, gated on the dub and mute files, handed to the speak script unchanged                                            |
-| `packages/genshin-persona/scripts/speak.ts`                       | The MessageDisplay hook: the gates, the piece's markdown and its place in the reply, handed over and left                                  |
-| `packages/genshin-persona/src/services/deliverVoiceRequest.ts`    | A request handed to the synthesizer and left with it, the server spawned first when nothing listens                                        |
-| `packages/genshin-persona/src/services/deliverWarmRequest.ts`     | The warm request the SessionStart hook hands over, once a voice is set up and would be heard                                               |
-| `packages/genshin-persona/src/services/getWarmRequest.ts`         | What a warm synthesizes: one short word, nothing kept                                                                                      |
-| `packages/genshin-persona/scripts/voice.ts`                       | The resident synthesizer: the socket, the load, the turn queue, the spoken lines read in its order, the idle exit                          |
-| `packages/genshin-persona/src/services/reachVoiceServer.ts`       | A connection to a running synthesizer, else one spawned and asked again until it binds                                                     |
-| `packages/genshin-persona/src/services/sendVoiceRequest.ts`       | A request answered — the `voice` verb's, which reports the status and the device                                                           |
-| `packages/genshin-persona/src/services/createReplyQueue.ts`       | One turn's pieces in the order written, a missing one held for, a newer turn replacing what waits, the running one told                    |
-| `packages/genshin-persona/src/services/checkHasWeights.ts`        | Whether the cache holds every declared variant's graph, read before the verb's foreground load                                             |
-| `packages/genshin-persona/src/services/createVoiceSynthesizer.ts` | The engine on the first rung that loads, moved down by a silent synthesis or one the GPU provider fails, and the whole-line synthesis      |
-| `packages/genshin-persona/src/services/deleteSupersededModels.ts` | Every checkpoint the model id no longer names, removed where the one in use lands                                                          |
-| `packages/genshin-persona/src/services/checkIsAudible.ts`         | Whether a clip has a frame loud enough to hear, with no pause required                                                                     |
-| `packages/genshin-persona/src/services/checkIsSpeech.ts`          | What a synthesis has to sound like to count as spoken                                                                                      |
-| `packages/genshin-persona/src/services/getVoiceDeviceLadder.ts`   | The device ladder the platform's own rungs make, or the CPU alone for a platform with none                                                 |
-| `packages/genshin-persona/src/services/readVoiceDevice.ts`        | The rung the last synthesizer spoke on, where the next starts                                                                              |
-| `packages/genshin-persona/src/services/readReferenceClip.ts`      | The character's clip, fetched from the wiki on first use and cached                                                                        |
-| `packages/genshin-persona/src/services/installVoiceRuntime.ts`    | The runtime manifest and lockfile copied and `npm ci` run with scripts off                                                                 |
-| `packages/genshin-persona/runtime/package.json`                   | The one package the engine needs, moved by Renovate like any other                                                                         |
-| `packages/genshin-persona/src/services/createSpokenLineReader.ts` | A message's pieces read in index order: the blockquote lines out of each, the fence a message is inside carried from one piece to the next |
-| `packages/genshin-persona/src/services/getLineContent.ts`         | A reply line past its indentation and blockquote markers, the one prefix the spoken line and the fence are both read past                  |
-| `packages/genshin-persona/src/services/getSpokenLine.ts`          | One line of a reply as it is read: the blockquote's prefix and the markup stripped, nothing for a line not read                            |
-| `packages/genshin-persona/src/services/checkIsReadable.ts`        | What the engine can read: a Latin letter in it, and no letter of another script                                                            |
-| `packages/genshin-persona/src/services/checkIsSilent.ts`          | Muted, or a volume of zero — no reply sent and no engine woken                                                                             |
-| `packages/genshin-persona/output-styles/in-character.md`          | The spoken channel's one rule, and how much of a reply the ask makes it: a blockquote line is a spoken line, and nothing else              |
-| `packages/genshin-persona/src/services/createAudioPlayer.ts`      | The desktop's stock player, one process per reading, fed a temp WAV path per clip and answering each                                       |
-| `packages/genshin-persona/src/services/constants.ts`              | The state directory's voice half, the engine's variants, the device ladder, the budgets and timeouts                                       |
-| `scripts/src/voiceMatch/synthesizer.bench.ts`                     | The synthesizer timed per sentence shape on this host, through the runner's runtime; off once committed                                    |
+| File                                                                      | Role                                                                                                                                       |
+| :------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-persona/mod/register.ts`                                | The MessageDisplay event, gated on the dub and mute files, handed to the speak script unchanged                                            |
+| `packages/genshin-persona/scripts/speak.ts`                               | The MessageDisplay hook: the gates, the piece's markdown and its place in the reply, handed over and left                                  |
+| `packages/genshin-persona/src/services/deliverVoiceRequest.ts`            | A request handed to the synthesizer and left with it, the server spawned first when nothing listens                                        |
+| `packages/genshin-persona/src/services/deliverWarmRequest.ts`             | The warm request the SessionStart hook hands over, once a voice is set up and would be heard                                               |
+| `packages/genshin-persona/src/services/getWarmRequest.ts`                 | What a warm synthesizes: one short word, nothing kept                                                                                      |
+| `packages/genshin-persona/scripts/voice.ts`                               | The resident synthesizer: the socket, the load, the turn queue, the spoken lines read in its order, the idle exit                          |
+| `packages/genshin-persona/src/services/reachVoiceServer.ts`               | A connection to a running synthesizer, else one spawned and asked again until it binds                                                     |
+| `packages/genshin-persona/src/services/sendVoiceRequest.ts`               | A request answered — the `voice` verb's, which reports the status and the device                                                           |
+| `packages/genshin-persona/src/services/replies/createReplyQueue.ts`       | One turn's pieces in the order written, a missing one held for, a newer turn replacing what waits, the running one told                    |
+| `packages/genshin-persona/src/services/checkHasWeights.ts`                | Whether the cache holds every declared variant's graph, read before the verb's foreground load                                             |
+| `packages/genshin-persona/src/services/createVoiceSynthesizer.ts`         | The engine on the first rung that loads, moved down by a silent synthesis or one the GPU provider fails, and the whole-line synthesis      |
+| `packages/genshin-persona/src/services/deleteSupersededModels.ts`         | Every checkpoint the model id no longer names, removed where the one in use lands                                                          |
+| `packages/genshin-persona/src/services/checkIsAudible.ts`                 | Whether a clip has a frame loud enough to hear, with no pause required                                                                     |
+| `packages/genshin-persona/src/services/checkIsSpeech.ts`                  | What a synthesis has to sound like to count as spoken                                                                                      |
+| `packages/genshin-persona/src/services/getVoiceDeviceLadder.ts`           | The device ladder the platform's own rungs make, or the CPU alone for a platform with none                                                 |
+| `packages/genshin-persona/src/services/readVoiceDevice.ts`                | The rung the last synthesizer spoke on, where the next starts                                                                              |
+| `packages/genshin-persona/src/services/readReferenceClip.ts`              | The character's clip, fetched from the wiki on first use and cached                                                                        |
+| `packages/genshin-persona/src/services/installVoiceRuntime.ts`            | The runtime manifest and lockfile copied and `npm ci` run with scripts off                                                                 |
+| `packages/genshin-persona/runtime/package.json`                           | The one package the engine needs, moved by Renovate like any other                                                                         |
+| `packages/genshin-persona/src/services/replies/createSpokenLineReader.ts` | A message's pieces read in index order: the blockquote lines out of each, the fence a message is inside carried from one piece to the next |
+| `packages/genshin-persona/src/services/replies/getLineContent.ts`         | A reply line past its indentation and blockquote markers, the one prefix the spoken line and the fence are both read past                  |
+| `packages/genshin-persona/src/services/replies/getSpokenLine.ts`          | One line of a reply as it is read: the blockquote's prefix and the markup stripped, nothing for a line not read                            |
+| `packages/genshin-persona/src/services/checkIsReadable.ts`                | What the engine can read: a Latin letter in it, and no letter of another script                                                            |
+| `packages/genshin-persona/src/services/checkIsSilent.ts`                  | Muted, or a volume of zero — no reply sent and no engine woken                                                                             |
+| `packages/genshin-persona/output-styles/in-character.md`                  | The spoken channel's one rule, and how much of a reply the ask makes it: a blockquote line is a spoken line, and nothing else              |
+| `packages/genshin-persona/src/services/createAudioPlayer.ts`              | The desktop's stock player, one process per reading, fed a temp WAV path per clip and answering each                                       |
+| `packages/genshin-persona/src/services/constants.ts`                      | The state directory's voice half, the engine's variants, the device ladder, the budgets and timeouts                                       |
+| `scripts/src/voiceMatch/synthesizer.bench.ts`                             | The synthesizer timed per sentence shape on this host, through the runner's runtime; off once committed                                    |
 
 ## Notes
 

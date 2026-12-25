@@ -1,4 +1,4 @@
-import { createSpokenLineReader } from "#src/services/createSpokenLineReader";
+import { createSpokenLineReader } from "#src/services/replies/createSpokenLineReader";
 import { describe, expect, test } from "vitest";
 
 describe(createSpokenLineReader, () => {

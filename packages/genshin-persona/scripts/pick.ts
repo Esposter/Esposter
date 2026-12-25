@@ -5,8 +5,8 @@ import { readInterfaceLanguage } from "#src/services/language/readInterfaceLangu
 import { readLocalization } from "#src/services/language/readLocalization";
 import { readReplyLanguage } from "#src/services/language/readReplyLanguage";
 import { readStdinSessionId } from "#src/services/readStdinSessionId";
-import { readVoiceRemark } from "#src/services/readVoiceRemark";
 import { registerQuietExit } from "#src/services/registerQuietExit";
+import { readVoiceRemark } from "#src/services/replies/readVoiceRemark";
 import { readRoster } from "#src/services/roster/readRoster";
 import { formatLoreChart } from "#src/services/selection/formatLoreChart";
 import { formatUpcomingBirthdays } from "#src/services/selection/formatUpcomingBirthdays";

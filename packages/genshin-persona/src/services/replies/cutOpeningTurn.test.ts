@@ -1,5 +1,5 @@
 import { MIN_TURN_PAUSE_SECONDS, VOICE_SAMPLE_RATE } from "#src/services/constants";
-import { cutOpeningTurn } from "#src/services/cutOpeningTurn";
+import { cutOpeningTurn } from "#src/services/replies/cutOpeningTurn";
 import { describe, expect, test } from "vitest";
 
 const getTone = (length: number) => Float32Array.from({ length }, (_value, index) => Math.sin(index));

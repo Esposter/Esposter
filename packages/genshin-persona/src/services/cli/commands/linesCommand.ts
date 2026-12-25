@@ -1,10 +1,10 @@
 import type { SubCommandsDef } from "citty";
 
 import { GenshinVerb } from "#src/models/GenshinVerb";
-import { checkIsOwnVoiceLine } from "#src/services/checkIsOwnVoiceLine";
 import { findNamedCharacter } from "#src/services/cli/findNamedCharacter";
 import { getRosterLine } from "#src/services/cli/getRosterLine";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
+import { checkIsOwnVoiceLine } from "#src/services/replies/checkIsOwnVoiceLine";
 import { readVoiceLines } from "#src/services/spinner/readVoiceLines";
 import { defineCommand } from "citty";
 
