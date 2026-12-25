@@ -489,10 +489,16 @@
       "sha256": "a88a2445e05881ca63399cc4500beedb00d22ca4b05b0e0279445704c32b6f50"
     },
     "catalogue/catalogue": {
-      "bytes": 145781,
+      "bytes": 26216,
       "extension": ".json",
       "scope": "catalogue/catalogue",
-      "sha256": "af67f94f3d2ab53c409d0e8f70ae31144e4c4fb4c8b7a1fd464c7066ed8b337b"
+      "sha256": "85f9fe5d0859947a9f3c6288f9c0496c4db8c0f09545f5d3135f48952dcebb2d"
+    },
+    "catalogue/outlines": {
+      "bytes": 144845,
+      "extension": ".json",
+      "scope": "catalogue/outlines",
+      "sha256": "d75add55946eeb1ae060537c62db11edc7c9758309090b3aab8db1c6d1b5e43f"
     },
     "characterModels/scale": {
       "bytes": 124,
@@ -1221,10 +1227,10 @@
       "sha256": "d0d1cdbf36406372996f99b54750c0028ad25f45bf1cc45a303ea8347d8edae0"
     },
     "ground/snezhnaya": {
-      "bytes": 112,
+      "bytes": 121,
       "extension": ".json",
       "scope": "ground/snezhnaya",
-      "sha256": "d87923cba3cbeeb391b092d8ed7e826455d8a1871415267e24e8c2940d1429dd"
+      "sha256": "d9afa8ae0c4e09beb0916bc8152f0c3a09ed62d83358f449b824e0dc6f222f04"
     },
     "ground/sumeru": {
       "bytes": 99411,

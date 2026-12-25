@@ -8,34 +8,33 @@ The fleet reads every page here except this one, and an id that two pages share 
 
 ## Phases
 
-| Covers                                                                                  | Page                                 | Kind    | Phase |
-| :-------------------------------------------------------------------------------------- | :----------------------------------- | :------ | :---: |
-| the four capitals laid out as the witness draws them, and the city areas' re-extraction | [Capitals](capitals/design.md)       | Region  |   5   |
-| the character screen's Attributes tab, and the interface's character menu and its tabs  | [Character](character/design.md)     | Screen  |   2   |
-| the crafting table over its whole frame, and the interface's crafting screen            | [Crafting](crafting/design.md)       | Screen  |   2   |
-| the dialogue box's five states, scored over their backdrop                              | [Dialogue](dialogue/design.md)       | Pieces  |   2   |
-| Fontaine's region, from its base ground to its frame score                              | [Fontaine](fontaine/design.md)       | Region  |   5   |
-| the Genius Invokation duel board over its frame less the card art                       | [Gcg](gcg/design.md)                 | Screen  |   6   |
-| the adventurer handbook's experience page over what the page draws                      | [Handbook](handbook/design.md)       | Screen  |   2   |
-| Inazuma's region, from its base ground to its frame score                               | [Inazuma](inazuma/design.md)         | Region  |   5   |
-| the interaction pill and the selection's move                                           | [Interaction](interaction/design.md) | Pieces  |   2   |
-| the interface components with no parity-page screen yet                                 | [Interface](interface/design.md)     | Pieces  |   2   |
-| the bag's whole frame, and the interface's inventory screen                             | [Inventory](inventory/design.md)     | Screen  |   2   |
-| Liyue's region, from its base ground to its frame score                                 | [Liyue](liyue/design.md)             | Region  |   5   |
-| the login screen's light and shadows, and the health notice                             | [Login](login/design.md)             | Scene   |   1   |
-| the map's names over the terrain, and the Galesong Hill label                           | [Map](map/design.md)                 | Screen  |   2   |
-| Mondstadt's region, from its base ground to its frame score                             | [Mondstadt](mondstadt/design.md)     | Region  |   4   |
-| Natlan's region, from its base ground to its frame score                                | [Natlan](natlan/design.md)           | Region  |   5   |
-| Nod-Krai's region, from its base ground to its frame score                              | [Nod-Krai](nod-krai/design.md)       | Region  |   5   |
-| the quit prompt, the menu's open and close, and the reputation reward page              | [Paimon](paimon/design.md)           | Screen  |   2   |
-| the quest screen over its whole frame                                                   | [Quest](quest/design.md)             | Screen  |   2   |
-| the follow camera's defaults                                                            | [Settings](settings/design.md)       | Screen  |   2   |
-| Snezhnaya's region, from its base ground to its frame score                             | [Snezhnaya](snezhnaya/design.md)     | Region  |   5   |
-| Sumeru's region, from its base ground to its frame score                                | [Sumeru](sumeru/design.md)           | Region  |   5   |
-| every language's text map, decoded from the install                                     | [Text](text/design.md)               | Dataset |   0   |
-| the first scene: the oak, the surface and the sun                                       | [Windrise](windrise/design.md)       | Scene   |   1   |
-| the single pull and the ten results, frame by frame                                     | [Wish](wish/design.md)               | Screen  |   2   |
-| teleports, weather, thunderstorms, lightning, the ores and the scripted props           | [World](world/design.md)             | Pieces  |   3   |
+| Covers                                                                                 | Page                                 | Kind    | Phase |
+| :------------------------------------------------------------------------------------- | :----------------------------------- | :------ | :---: |
+| the character screen's Attributes tab, and the interface's character menu and its tabs | [Character](character/design.md)     | Screen  |   2   |
+| the crafting table over its whole frame, and the interface's crafting screen           | [Crafting](crafting/design.md)       | Screen  |   2   |
+| the dialogue box's five states, scored over their backdrop                             | [Dialogue](dialogue/design.md)       | Pieces  |   2   |
+| Fontaine's region, from its base ground to its frame score                             | [Fontaine](fontaine/design.md)       | Region  |   5   |
+| the Genius Invokation duel board over its frame less the card art                      | [Gcg](gcg/design.md)                 | Screen  |   6   |
+| the adventurer handbook's experience page over what the page draws                     | [Handbook](handbook/design.md)       | Screen  |   2   |
+| Inazuma's region, from its base ground to its frame score                              | [Inazuma](inazuma/design.md)         | Region  |   5   |
+| the interaction pill and the selection's move                                          | [Interaction](interaction/design.md) | Pieces  |   2   |
+| the interface components with no parity-page screen yet                                | [Interface](interface/design.md)     | Pieces  |   2   |
+| the bag's whole frame, and the interface's inventory screen                            | [Inventory](inventory/design.md)     | Screen  |   2   |
+| Liyue's region, from its base ground to its frame score                                | [Liyue](liyue/design.md)             | Region  |   5   |
+| the login screen's light and shadows, and the health notice                            | [Login](login/design.md)             | Scene   |   1   |
+| the map's names over the terrain, and the Galesong Hill label                          | [Map](map/design.md)                 | Screen  |   2   |
+| Mondstadt's region, from its base ground to its frame score                            | [Mondstadt](mondstadt/design.md)     | Region  |   4   |
+| Natlan's region, from its base ground to its frame score                               | [Natlan](natlan/design.md)           | Region  |   5   |
+| Nod-Krai's region, from its base ground to its frame score                             | [Nod-Krai](nod-krai/design.md)       | Region  |   5   |
+| the quit prompt, the menu's open and close, and the reputation reward page             | [Paimon](paimon/design.md)           | Screen  |   2   |
+| the quest screen over its whole frame                                                  | [Quest](quest/design.md)             | Screen  |   2   |
+| the follow camera's defaults                                                           | [Settings](settings/design.md)       | Screen  |   2   |
+| Snezhnaya's region, from its base ground to its frame score                            | [Snezhnaya](snezhnaya/design.md)     | Region  |   5   |
+| Sumeru's region, from its base ground to its frame score                               | [Sumeru](sumeru/design.md)           | Region  |   5   |
+| every language's text map, decoded from the install                                    | [Text](text/design.md)               | Dataset |   0   |
+| the first scene: the oak, the surface and the sun                                      | [Windrise](windrise/design.md)       | Scene   |   1   |
+| the single pull and the ten results, frame by frame                                    | [Wish](wish/design.md)               | Screen  |   2   |
+| teleports, weather, thunderstorms, lightning, the ores and the scripted props          | [World](world/design.md)             | Pieces  |   3   |
 
 ## Bars
 

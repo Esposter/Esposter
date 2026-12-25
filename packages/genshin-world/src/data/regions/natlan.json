@@ -3187,6 +3187,19 @@
     },
     {
       "areaId": "atocpan",
+      "id": "natlan-camp-enemy-83323",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-83323",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -4271.69, "z": -10573.86 }
+        }
+      ]
+    },
+    {
+      "areaId": "atocpan",
       "id": "natlan-camp-enemy-83322",
       "members": [
         {
@@ -3260,6 +3273,19 @@
           "level": 18,
           "patrol": [],
           "position": { "x": -4173.53, "z": -12084.54 }
+        }
+      ]
+    },
+    {
+      "areaId": "atocpan",
+      "id": "natlan-camp-enemy-83315",
+      "members": [
+        {
+          "enemyKindId": 21040101,
+          "id": "enemy-83315",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -4147.17, "z": -10817.44 }
         }
       ]
     },
@@ -3512,6 +3538,39 @@
     },
     {
       "areaId": "atocpan",
+      "id": "natlan-camp-enemy-83288",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-83289",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -4241.19, "z": -10557.36 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-83288",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -4235.19, "z": -10552.36 }
+        }
+      ]
+    },
+    {
+      "areaId": "atocpan",
+      "id": "natlan-camp-enemy-83287",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-83287",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -4232.69, "z": -10562.86 }
+        }
+      ]
+    },
+    {
+      "areaId": "atocpan",
       "id": "natlan-camp-enemy-83283",
       "members": [
         {
@@ -3541,6 +3600,46 @@
           "level": 18,
           "patrol": [],
           "position": { "x": -4650.41, "z": -11715.22 }
+        }
+      ]
+    },
+    {
+      "areaId": "atocpan",
+      "id": "natlan-camp-enemy-83281",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-83282",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -5125.74, "z": -11291.4 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-83281",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -5118.49, "z": -11294.9 }
+        }
+      ]
+    },
+    {
+      "areaId": "atocpan",
+      "id": "natlan-camp-enemy-83279",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-83280",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -5103.48, "z": -11289.9 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-83279",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -5099.48, "z": -11286.65 }
         }
       ]
     },
@@ -3660,6 +3759,26 @@
           "level": 18,
           "patrol": [],
           "position": { "x": -4565.87, "z": -11006.46 }
+        }
+      ]
+    },
+    {
+      "areaId": "atocpan",
+      "id": "natlan-camp-enemy-83266",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-83267",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -4287.7, "z": -10587.36 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-83266",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -4282.69, "z": -10591.36 }
         }
       ]
     },
@@ -3944,6 +4063,19 @@
           "level": 18,
           "patrol": [],
           "position": { "x": -4428.74, "z": -11100.5 }
+        }
+      ]
+    },
+    {
+      "areaId": "atocpan",
+      "id": "natlan-camp-enemy-83014",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-83014",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": -4276.49, "z": -10582.92 }
         }
       ]
     },

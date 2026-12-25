@@ -1,14 +1,6 @@
 import type { CatalogueRegion } from "#src/models/world/CatalogueRegion";
 
-import { catalogueRegionSchema } from "#src/models/world/CatalogueRegion";
-import { createUniqueArraySchema } from "@esposter/shared";
-import { z } from "zod";
-
-// Every region, area and subarea the game ships, organised as the game organises its own map
+// The catalogue as the world reads it: what people write of each region, area and subarea, with what the game draws
 export interface Catalogue {
   regions: CatalogueRegion[];
 }
-
-export const catalogueSchema = z.object({
-  regions: createUniqueArraySchema(catalogueRegionSchema, "id"),
-}) satisfies z.ZodType<Catalogue>;

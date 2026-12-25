@@ -33,8 +33,10 @@ export const GAME_DATA_INDEX_KEYS_NAME = `${GAME_DATA_PRODUCT_NAME}IndexKeys`;
 // Where a step reads what another step published is the dev environment's hosted origin.
 // It holds every object the lock names, as prod does.
 export const GAME_DATA_DEV_BASE_URL: string = HostedAssetOriginMap[CloudflareEnvironment.Development];
-// The catalogue's record, which `genshin:data authored` publishes and `fitAreaOutlines` publishes outlined.
+// The catalogue as people write it, which `genshin:data authored` publishes, and the outlines the game draws of its
+// Areas, which `fitAreaOutlines` alone publishes. A reader joins the two
 export const CATALOGUE_KEY: string = `${GameDataset.Catalogue}/catalogue`;
+export const CATALOGUE_OUTLINES_KEY: string = `${GameDataset.Catalogue}/outlines`;
 // The login's age rating, the one authored record of a dataset a fit otherwise publishes, so it is published as its key
 export const AGE_RATING_KEY = "login/ageRating";
 // The domains' challenge levels, which `genshin:data authored` publishes from their committed file for the world's gate

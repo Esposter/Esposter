@@ -2,17 +2,17 @@ import type { SimilarityTransform } from "#src/models/genshinAssets/points/Simil
 
 import { fitRegionWaypoints } from "#src/services/genshinAssets/fit/fitRegionWaypoints";
 import { readFittedRegions } from "#src/services/genshinAssets/residents/readFittedRegions";
+import { readCatalogueRegions } from "#src/services/genshinAssets/shared/readCatalogueRegions";
 import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWorldGroundHeight";
 import { readWorldRecordToRewrite } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readSceneTransportPoints } from "#src/services/genshinAssets/world/readSceneTransportPoints";
 import { LandmarkKind } from "genshin-world/definitions";
-import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock(import("node:fs/promises"));
 vi.mock(import("#src/services/genshinAssets/residents/readFittedRegions"));
+vi.mock(import("#src/services/genshinAssets/shared/readCatalogueRegions"));
 vi.mock(import("#src/services/genshinAssets/shared/readWorldGroundHeight"));
 vi.mock(import("#src/services/genshinAssets/shared/readWorldRecord"));
 vi.mock(import("#src/services/genshinAssets/shared/writeRegionData"));
@@ -27,15 +27,11 @@ describe(fitRegionWaypoints, () => {
 
   beforeEach(() => {
     vi.resetAllMocks();
-    vi.mocked(readFile).mockResolvedValue(
-      JSON.stringify({
-        regions: [
-          { areas: [], id: "liyue", name: "Liyue" },
-          { areas: [], id: "mondstadt", name: "Mondstadt" },
-          { areas: [], id: "nod-krai", name: "Nod-Krai" },
-        ],
-      }),
-    );
+    vi.mocked(readCatalogueRegions).mockResolvedValue([
+      { areas: [], id: "liyue", name: "Liyue" },
+      { areas: [], id: "mondstadt", name: "Mondstadt" },
+      { areas: [], id: "nod-krai", name: "Nod-Krai" },
+    ]);
     vi.mocked(readFittedRegions).mockResolvedValue({
       origin: [0, 0, 0],
       points: [],

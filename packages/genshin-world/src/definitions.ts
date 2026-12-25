@@ -115,7 +115,8 @@ export { WildlifeKind, WildlifeKinds } from "#src/models/wildlife/WildlifeKind";
 export { WindrisePartFamily } from "#src/models/windrise/WindrisePartFamily";
 export { windriseSurfacesSchema } from "#src/models/windrise/WindriseSurfaces";
 export { AreaTerrainType } from "#src/models/world/AreaTerrainType";
-export { catalogueSchema } from "#src/models/world/Catalogue";
+export { authoredCatalogueSchema } from "#src/models/world/AuthoredCatalogue";
+export { catalogueOutlinesSchema } from "#src/models/world/CatalogueOutlines";
 export { LandmarkKind } from "#src/models/world/LandmarkKind";
 export { regionGroundSchema } from "#src/models/world/RegionGround";
 export { residentSchema } from "#src/models/world/Resident";
@@ -153,6 +154,7 @@ export { getGroundPieceQuarter } from "#src/services/world/getGroundPieceQuarter
 export { getGroundPieceSquare } from "#src/services/world/getGroundPieceSquare";
 export { getJoinedGroundSquare } from "#src/services/world/getJoinedGroundSquare";
 export { getRegionGroundPieceKey } from "#src/services/world/getRegionGroundPieceKey";
+export { joinCatalogueOutlines } from "#src/services/world/joinCatalogueOutlines";
 export { checkIsJumpKind, REGION_LANDMARKS_SUFFIX } from "#src/services/world/JumpLandmark";
 export { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 export { toLaidGround } from "#src/services/world/toLaidGround";

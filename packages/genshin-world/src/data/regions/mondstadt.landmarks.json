@@ -391,7 +391,7 @@
       "rotation": -0.6402
     },
     {
-      "areaId": "brightcrown-mountains",
+      "areaId": "windrest-peak",
       "arrival": { "heightOffset": -4.85, "position": { "x": 1202.06, "z": -1110.78 }, "rotation": -1.5795 },
       "heightOffset": -4.85,
       "id": "mondstadt-waypoint-1922",
@@ -436,7 +436,7 @@
       "rotation": -1.8662
     },
     {
-      "areaId": "brightcrown-mountains",
+      "areaId": "windrest-peak",
       "arrival": { "heightOffset": 1.58, "position": { "x": 998.11, "z": -518.01 }, "rotation": 2.8121 },
       "heightOffset": 1.58,
       "id": "mondstadt-waypoint-2009",
@@ -445,7 +445,7 @@
       "rotation": 2.8121
     },
     {
-      "areaId": "brightcrown-mountains",
+      "areaId": "windrest-peak",
       "arrival": { "heightOffset": -1.69, "position": { "x": 1099.93, "z": -813.83 }, "rotation": -1.2339 },
       "heightOffset": -1.69,
       "id": "mondstadt-waypoint-2033",

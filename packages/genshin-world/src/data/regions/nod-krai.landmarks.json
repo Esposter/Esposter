@@ -103,7 +103,7 @@
       "rotation": 0.555
     },
     {
-      "areaId": "voidsea-outlook",
+      "areaId": "dunanna-pit",
       "arrival": { "heightOffset": -30.33, "position": { "x": 3613.63, "z": -10227.66 }, "rotation": -3.1416 },
       "heightOffset": -30.33,
       "id": "nod-krai-new-moon-statue-1752",

@@ -1,6 +1,80 @@
 {
   "enemyCamps": [
     {
+      "areaId": "dunanna-pit",
+      "id": "nod-krai-camp-enemy-100099",
+      "members": [
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-100102",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3807.01, "z": -10009.56 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-100101",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3807.64, "z": -10003.68 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-100100",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3813.64, "z": -10010.06 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-100099",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3814.52, "z": -10004.18 }
+        }
+      ]
+    },
+    {
+      "areaId": "dunanna-pit",
+      "id": "nod-krai-camp-enemy-99256",
+      "members": [
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-99258",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3939.41, "z": -9950.05 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-99257",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3940.16, "z": -9955.05 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-99256",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3942.03, "z": -9952.65 }
+        }
+      ]
+    },
+    {
+      "areaId": "dunanna-pit",
+      "id": "nod-krai-camp-enemy-99259",
+      "members": [
+        {
+          "enemyKindId": 24090101,
+          "id": "enemy-99259",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3722.87, "z": -9751.01 }
+        }
+      ]
+    },
+    {
       "areaId": "wavechaser-plain",
       "id": "nod-krai-camp-enemy-95023",
       "members": [
@@ -115,26 +189,6 @@
     },
     {
       "areaId": "wavechaser-plain",
-      "id": "nod-krai-camp-enemy-93519",
-      "members": [
-        {
-          "enemyKindId": 20010301,
-          "id": "enemy-93520",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 3990.73, "z": -11114.41 }
-        },
-        {
-          "enemyKindId": 20010301,
-          "id": "enemy-93519",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 3994.46, "z": -11112.41 }
-        }
-      ]
-    },
-    {
-      "areaId": "wavechaser-plain",
       "id": "nod-krai-camp-enemy-93499",
       "members": [
         {
@@ -176,6 +230,100 @@
           "level": 18,
           "patrol": [],
           "position": { "x": 3281.82, "z": -10721.3 }
+        }
+      ]
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "id": "nod-krai-camp-enemy-93527",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-93529",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3183.44, "z": -10952.43 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-93528",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3183.31, "z": -10954.93 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-93527",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3184.56, "z": -10956.18 }
+        }
+      ]
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "id": "nod-krai-camp-enemy-93521",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-93521",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3184.19, "z": -10953.21 }
+        }
+      ]
+    },
+    {
+      "areaId": "voidsea-outlook",
+      "id": "nod-krai-camp-enemy-93515",
+      "members": [
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-93518",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3180.69, "z": -10864.41 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-93517",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3182.19, "z": -10862.79 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-93516",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3182.32, "z": -10865.04 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-93515",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3183.66, "z": -10863.2 }
+        }
+      ]
+    },
+    {
+      "areaId": "ashveil-peak",
+      "id": "nod-krai-camp-enemy-93519",
+      "members": [
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-93520",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3990.73, "z": -11114.41 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-93519",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 3994.46, "z": -11112.41 }
         }
       ]
     },
@@ -1505,7 +1653,7 @@
       "rotation": 0.555
     },
     {
-      "areaId": "voidsea-outlook",
+      "areaId": "dunanna-pit",
       "arrival": { "heightOffset": -30.33, "position": { "x": 3613.63, "z": -10227.66 }, "rotation": -3.1416 },
       "heightOffset": -30.33,
       "id": "nod-krai-new-moon-statue-1752",

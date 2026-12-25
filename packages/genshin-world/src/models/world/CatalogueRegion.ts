@@ -1,18 +1,8 @@
+import type { AuthoredCatalogueRegion } from "#src/models/world/AuthoredCatalogueRegion";
 import type { CatalogueArea } from "#src/models/world/CatalogueArea";
+import type { Except } from "type-fest";
 
-import { catalogueAreaSchema } from "#src/models/world/CatalogueArea";
-import { createUniqueArraySchema } from "@esposter/shared";
-import { z } from "zod";
-
-// A nation or borderland as the game names it, and its areas. Its id names its data file, `<id>.json`
-export interface CatalogueRegion {
+// A region with what the game draws of its areas
+export interface CatalogueRegion extends Except<AuthoredCatalogueRegion, "areas"> {
   areas: CatalogueArea[];
-  id: string;
-  name: string;
 }
-
-export const catalogueRegionSchema = z.object({
-  areas: createUniqueArraySchema(catalogueAreaSchema, "id"),
-  id: z.string().min(1),
-  name: z.string().min(1),
-}) satisfies z.ZodType<CatalogueRegion>;

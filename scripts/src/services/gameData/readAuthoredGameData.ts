@@ -1,6 +1,6 @@
 import { AGE_RATING_KEY, CATALOGUE_KEY, DOMAIN_CHALLENGE_LEVELS_KEY } from "#src/services/gameData/constants";
 import { checkIsRegionGroundFitted } from "#src/services/genshinAssets/shared/checkIsRegionGroundFitted";
-import { CATALOGUE_PATH } from "#src/services/genshinAssets/shared/constants";
+import { readAuthoredCatalogue } from "#src/services/genshinAssets/shared/readAuthoredCatalogue";
 import { readRegionGroundFiles } from "#src/services/genshinAssets/shared/readRegionGroundFiles";
 import { WORLD_DATA_DIRECTORY } from "#src/services/shared/constants";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
@@ -9,13 +9,13 @@ import { GameDataset } from "genshin-world/definitions";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-// The world's authored data files, which people edit and no step generates but the catalogue's outlines
-// (`fitAreaOutlines`), as the records they publish under: the catalogue, the domains' challenge levels, each region's
-// Ground no fit has drawn and the Login's age rating, read as the world package commits them. A ground file whose
-// Region a fit has since drawn is Refused, as publishing it would put the plateaus back over the fitted ground
+// The world's authored data files, which people edit and no step generates, as the records they publish under: the
+// Catalogue, held to what people write of it, so no outline goes out with it, the domains' challenge levels, each
+// Region's ground no fit has drawn and the login's age rating, read as the world package commits them. A ground file
+// Whose region a fit has since drawn is refused, as publishing it would put the plateaus back over the fitted ground
 export const readAuthoredGameData = async (): Promise<Record<string, unknown>> => {
-  const [catalogueJson, domainChallengeLevelsJson, regionGroundMap, ageRatingJson] = await Promise.all([
-    readFile(CATALOGUE_PATH, "utf8"),
+  const [catalogue, domainChallengeLevelsJson, regionGroundMap, ageRatingJson] = await Promise.all([
+    readAuthoredCatalogue(),
     readFile(join(WORLD_DATA_DIRECTORY, `${DOMAIN_CHALLENGE_LEVELS_KEY}.json`), "utf8"),
     readRegionGroundFiles(),
     readFile(join(WORLD_DATA_DIRECTORY, `${AGE_RATING_KEY}.json`), "utf8"),
@@ -31,7 +31,7 @@ export const readAuthoredGameData = async (): Promise<Record<string, unknown>> =
     }),
   );
   return {
-    [CATALOGUE_KEY]: parseMachineJson(catalogueJson),
+    [CATALOGUE_KEY]: catalogue,
     [DOMAIN_CHALLENGE_LEVELS_KEY]: parseMachineJson(domainChallengeLevelsJson),
     ...Object.fromEntries(
       Object.entries(regionGroundMap).map(([region, ground]) => [`${GameDataset.Ground}/${region}`, ground]),

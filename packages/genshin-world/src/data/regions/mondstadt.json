@@ -110,6 +110,54 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95758",
+      "members": [
+        {
+          "enemyKindId": 25010201,
+          "id": "enemy-95763",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1160.17, "z": -602.58 }
+        },
+        {
+          "enemyKindId": 25010201,
+          "id": "enemy-95762",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1163.42, "z": -605.45 }
+        },
+        {
+          "enemyKindId": 25010201,
+          "id": "enemy-95761",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1160.8, "z": -608.95 }
+        },
+        {
+          "enemyKindId": 25010201,
+          "id": "enemy-95760",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1171.55, "z": -607.08 }
+        },
+        {
+          "enemyKindId": 25010201,
+          "id": "enemy-95759",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1179.93, "z": -605.33 }
+        },
+        {
+          "enemyKindId": 25010201,
+          "id": "enemy-95758",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1182.93, "z": -604.7 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-95757",
       "members": [
         {
@@ -308,6 +356,19 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-96032",
+      "members": [
+        {
+          "enemyKindId": 21040101,
+          "id": "enemy-96032",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1034.15, "z": -605.7 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-96031",
       "members": [
         {
@@ -459,6 +520,32 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-97180",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-97180",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1190.05, "z": -1253.56 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-97163",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-97163",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1181.43, "z": -1272.94 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-96007",
       "members": [
         {
@@ -605,6 +692,305 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95993",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95994",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1243.56, "z": -811.61 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95993",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1244.56, "z": -803.49 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95992",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95992",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1137.54, "z": -681.97 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95989",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95991",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1015.27, "z": -629.83 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95990",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1020.65, "z": -622.08 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95989",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1027.77, "z": -620.58 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95987",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95988",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1027.52, "z": -655.96 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95987",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1034.53, "z": -655.84 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95985",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95986",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 934.13, "z": -632.46 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95985",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 939.38, "z": -632.96 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95984",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95984",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1072.53, "z": -546.69 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95983",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95983",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1094.29, "z": -534.19 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95980",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95982",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1066.41, "z": -528.44 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95981",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1069.53, "z": -524.06 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95980",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1070.91, "z": -527.94 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95978",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95979",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1112.04, "z": -552.82 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95978",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1106.29, "z": -558.82 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95977",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95977",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1126.42, "z": -528.69 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95975",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95976",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1024.65, "z": -490.18 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95975",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1031.65, "z": -495.19 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95973",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95974",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1115.41, "z": -336.53 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95973",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1112.04, "z": -342.53 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95972",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95972",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1137.17, "z": -312.03 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95970",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95971",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1128.29, "z": -328.78 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95970",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1133.29, "z": -322.28 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95968",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95969",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1153.55, "z": -499.31 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95968",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1152.42, "z": -496.06 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95966",
+      "members": [
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95967",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1109.79, "z": -843.24 }
+        },
+        {
+          "enemyKindId": 21010101,
+          "id": "enemy-95966",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1111.16, "z": -847.75 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-95963",
       "members": [
         {
@@ -705,6 +1091,19 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-97182",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-97182",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1192.93, "z": -1251.32 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-95781",
       "members": [
         {
@@ -731,6 +1130,71 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95779",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-95779",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1242.81, "z": -802.61 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95778",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-95778",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1122.67, "z": -531.44 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95777",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-95777",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1080.41, "z": -485.93 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95776",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-95776",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1112.41, "z": -350.54 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95775",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-95775",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1111.16, "z": -851.25 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-95774",
       "members": [
         {
@@ -752,6 +1216,32 @@
           "level": 18,
           "patrol": [],
           "position": { "x": 1359.46, "z": -1267.07 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-97181",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-97181",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1190.18, "z": -1256.69 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-97164",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-97164",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1178.68, "z": -1269.32 }
         }
       ]
     },
@@ -822,6 +1312,98 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95685",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-95685",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1094.79, "z": -536.19 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95684",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-95684",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1067.16, "z": -519.69 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95681",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-95683",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1069.66, "z": -494.93 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-95682",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1073.66, "z": -496.69 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-95681",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1080.66, "z": -493.43 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95680",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-95680",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1059.4, "z": -478.68 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95679",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-95679",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1080.16, "z": -357.29 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95678",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-95678",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1078.66, "z": -309.15 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-95677",
       "members": [
         {
@@ -856,6 +1438,33 @@
           "level": 18,
           "patrol": [],
           "position": { "x": 1480.98, "z": -1198.8 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-97177",
+      "members": [
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-97179",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1127.92, "z": -1087.03 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-97178",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1127.42, "z": -1091.04 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-97177",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1127.92, "z": -1094.79 }
         }
       ]
     },
@@ -1293,6 +1902,40 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95851",
+      "members": [
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-95854",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 2223.48, "z": -755.6 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-95853",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 2225.98, "z": -748.23 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-95852",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 2228.48, "z": -760.98 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-95851",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 2237.73, "z": -763.6 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-95850",
       "members": [
         {
@@ -1650,6 +2293,26 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95810",
+      "members": [
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-95811",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1130.42, "z": -531.19 }
+        },
+        {
+          "enemyKindId": 20010301,
+          "id": "enemy-95810",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1127.92, "z": -535.94 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-95807",
       "members": [
         {
@@ -1704,6 +2367,71 @@
     },
     {
       "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-96944",
+      "members": [
+        {
+          "enemyKindId": 24010301,
+          "id": "enemy-96944",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 963.14, "z": -480.56 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-96943",
+      "members": [
+        {
+          "enemyKindId": 24010301,
+          "id": "enemy-96943",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 964.76, "z": -493.93 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-96052",
+      "members": [
+        {
+          "enemyKindId": 24010101,
+          "id": "enemy-96052",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1150.92, "z": -612.58 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95946",
+      "members": [
+        {
+          "enemyKindId": 22010101,
+          "id": "enemy-95946",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1234.94, "z": -806.11 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95945",
+      "members": [
+        {
+          "enemyKindId": 22010101,
+          "id": "enemy-95945",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1128.54, "z": -324.16 }
+        }
+      ]
+    },
+    {
+      "areaId": "windrest-peak",
       "id": "mondstadt-camp-enemy-95944",
       "members": [
         {
@@ -1716,1180 +2444,54 @@
       ]
     },
     {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-97182",
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95923",
       "members": [
         {
-          "enemyKindId": 21020101,
-          "id": "enemy-97182",
+          "enemyKindId": 21030201,
+          "id": "enemy-95923",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1192.93, "z": -1251.32 }
+          "position": { "x": 1130.42, "z": -522.19 }
         }
       ]
     },
     {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95779",
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95922",
       "members": [
         {
-          "enemyKindId": 21020101,
-          "id": "enemy-95779",
+          "enemyKindId": 21030201,
+          "id": "enemy-95922",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1242.81, "z": -802.61 }
+          "position": { "x": 1096.91, "z": -492.93 }
         }
       ]
     },
     {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95778",
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95674",
       "members": [
         {
-          "enemyKindId": 21020101,
-          "id": "enemy-95778",
+          "enemyKindId": 21020401,
+          "id": "enemy-95674",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1122.67, "z": -531.44 }
+          "position": { "x": 1021.65, "z": -651.96 }
         }
       ]
     },
     {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95777",
+      "areaId": "windrest-peak",
+      "id": "mondstadt-camp-enemy-95673",
       "members": [
         {
-          "enemyKindId": 21020101,
-          "id": "enemy-95777",
+          "enemyKindId": 21020401,
+          "id": "enemy-95673",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1080.41, "z": -485.93 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95776",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-95776",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1112.41, "z": -350.54 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95775",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-95775",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1111.16, "z": -851.25 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95773",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-95773",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 863.12, "z": -1029.78 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-1619",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-1619",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 783.19, "z": -829.49 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-1594",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-1594",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 524.54, "z": -1657.63 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-1581",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-1581",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1067.28, "z": -1543.37 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-1522",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-1522",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 527.21, "z": -1669.14 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-1005",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-1005",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 837.88, "z": -1616.63 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-950",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-950",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 792.45, "z": -1356.58 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-780",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-780",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 893.22, "z": -1371.59 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-614",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-614",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 998.39, "z": -1217.56 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-523",
-      "members": [
-        {
-          "enemyKindId": 21020101,
-          "id": "enemy-523",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 66.74, "z": -1091.04 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-97181",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-97181",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1190.18, "z": -1256.69 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-97164",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-97164",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1178.68, "z": -1269.32 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95685",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-95685",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1094.79, "z": -536.19 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95684",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-95684",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1067.16, "z": -519.69 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95681",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-95683",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1069.66, "z": -494.93 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-95682",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1073.66, "z": -496.69 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-95681",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1080.66, "z": -493.43 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95680",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-95680",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1059.4, "z": -478.68 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95679",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-95679",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1080.16, "z": -357.29 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95678",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-95678",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1078.66, "z": -309.15 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-60996",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-60996",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 753.95, "z": -837.86 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3119",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-60983",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 814.22, "z": -837.35 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3119",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 814.86, "z": -833.99 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59983",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59985",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 723.69, "z": -1413.45 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59984",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 723.2, "z": -1417.46 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59983",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 724.7, "z": -1416.7 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59957",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59958",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 752.78, "z": -1256 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59957",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 751.78, "z": -1261.74 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59944",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59944",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 560.82, "z": -1232.06 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59942",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59943",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 897.72, "z": -1353.21 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59942",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 895.72, "z": -1361.2 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59941",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59941",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 889.71, "z": -1371.2 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59930",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59931",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 785.61, "z": -1553.87 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59930",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 783.91, "z": -1552.48 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59927",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59929",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 735.45, "z": -1608.49 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59928",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 733.95, "z": -1613.24 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59927",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 735.64, "z": -1612.24 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59912",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59913",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 667.69, "z": -1520.22 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59912",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 670.43, "z": -1521.47 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59911",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59911",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 654.44, "z": -1465.73 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59910",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59910",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 658.93, "z": -1474.72 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59890",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59890",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 737.95, "z": -1672.25 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-59847",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59848",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1006.7, "z": -1205.87 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59847",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1010.7, "z": -1214.12 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3000",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-59829",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1071.31, "z": -1545.92 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3000",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1064.41, "z": -1548.11 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3134",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3138",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 759.6, "z": -778.48 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3134",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 757.85, "z": -770.48 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3130",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3130",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 746.35, "z": -778.48 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3112",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3112",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 883.88, "z": -1119.54 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3110",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3110",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 875.37, "z": -1110.54 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3107",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3107",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 574.32, "z": -1237.06 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3104",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3104",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 336.78, "z": -1227.56 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3097",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3101",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 164.25, "z": -1210.06 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3097",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 161.25, "z": -1200.56 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3092",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3092",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 857.37, "z": -1423.09 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3088",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3088",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 566.82, "z": -1471.1 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3085",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3086",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 840.37, "z": -1479.6 }
-        },
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3085",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 845.37, "z": -1487.1 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3082",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3082",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 829.87, "z": -1606.63 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3079",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3079",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 867.37, "z": -1510.61 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3067",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3067",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 613.33, "z": -1628.13 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3062",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3062",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 515.81, "z": -1650.13 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3059",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3059",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 709.85, "z": -1707.64 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3056",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3056",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 709.85, "z": -1718.64 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-3009",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-3009",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1092.91, "z": -1326.58 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-2997",
-      "members": [
-        {
-          "enemyKindId": 21010401,
-          "id": "enemy-2997",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 850.87, "z": -1371.59 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-97180",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-97180",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1190.05, "z": -1253.56 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-97163",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-97163",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1181.43, "z": -1272.94 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95993",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95994",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1243.56, "z": -811.61 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95993",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1244.56, "z": -803.49 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95992",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95992",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1137.54, "z": -681.97 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95989",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95991",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1015.27, "z": -629.83 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95990",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1020.65, "z": -622.08 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95989",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1027.77, "z": -620.58 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95987",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95988",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1027.52, "z": -655.96 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95987",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1034.53, "z": -655.84 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95985",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95986",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 934.13, "z": -632.46 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95985",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 939.38, "z": -632.96 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95984",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95984",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1072.53, "z": -546.69 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95983",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95983",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1094.29, "z": -534.19 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95980",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95982",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1066.41, "z": -528.44 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95981",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1069.53, "z": -524.06 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95980",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1070.91, "z": -527.94 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95978",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95979",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1112.04, "z": -552.82 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95978",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1106.29, "z": -558.82 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95977",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95977",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1126.42, "z": -528.69 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95975",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95976",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1024.65, "z": -490.18 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95975",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1031.65, "z": -495.19 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95973",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95974",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1115.41, "z": -336.53 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95973",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1112.04, "z": -342.53 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95972",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95972",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1137.17, "z": -312.03 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95970",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95971",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1128.29, "z": -328.78 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95970",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1133.29, "z": -322.28 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95968",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95969",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1153.55, "z": -499.31 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95968",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1152.42, "z": -496.06 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95966",
-      "members": [
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95967",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1109.79, "z": -843.24 }
-        },
-        {
-          "enemyKindId": 21010101,
-          "id": "enemy-95966",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1111.16, "z": -847.75 }
+          "position": { "x": 1105.04, "z": -537.57 }
         }
       ]
     },
@@ -3428,48 +3030,131 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-97177",
+      "id": "mondstadt-camp-enemy-95773",
       "members": [
         {
-          "enemyKindId": 20010301,
-          "id": "enemy-97179",
+          "enemyKindId": 21020101,
+          "id": "enemy-95773",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1127.92, "z": -1087.03 }
-        },
-        {
-          "enemyKindId": 20010301,
-          "id": "enemy-97178",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1127.42, "z": -1091.04 }
-        },
-        {
-          "enemyKindId": 20010301,
-          "id": "enemy-97177",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1127.92, "z": -1094.79 }
+          "position": { "x": 863.12, "z": -1029.78 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95810",
+      "id": "mondstadt-camp-enemy-1619",
       "members": [
         {
-          "enemyKindId": 20010301,
-          "id": "enemy-95811",
+          "enemyKindId": 21020101,
+          "id": "enemy-1619",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1130.42, "z": -531.19 }
-        },
+          "position": { "x": 783.19, "z": -829.49 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-1594",
+      "members": [
         {
-          "enemyKindId": 20010301,
-          "id": "enemy-95810",
+          "enemyKindId": 21020101,
+          "id": "enemy-1594",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1127.92, "z": -535.94 }
+          "position": { "x": 524.54, "z": -1657.63 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-1581",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-1581",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1067.28, "z": -1543.37 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-1522",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-1522",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 527.21, "z": -1669.14 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-1005",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-1005",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 837.88, "z": -1616.63 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-950",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-950",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 792.45, "z": -1356.58 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-780",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-780",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 893.22, "z": -1371.59 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-614",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-614",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 998.39, "z": -1217.56 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-523",
+      "members": [
+        {
+          "enemyKindId": 21020101,
+          "id": "enemy-523",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 66.74, "z": -1091.04 }
         }
       ]
     },
@@ -4796,157 +4481,580 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-96944",
+      "id": "mondstadt-camp-enemy-85697",
       "members": [
         {
-          "enemyKindId": 24010301,
-          "id": "enemy-96944",
+          "enemyKindId": 26010101,
+          "id": "enemy-85697",
           "level": 18,
           "patrol": [],
-          "position": { "x": 963.14, "z": -480.56 }
+          "position": { "x": 604.63, "z": -975.26 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-96943",
+      "id": "mondstadt-camp-enemy-85696",
       "members": [
         {
-          "enemyKindId": 24010301,
-          "id": "enemy-96943",
+          "enemyKindId": 26010101,
+          "id": "enemy-85696",
           "level": 18,
           "patrol": [],
-          "position": { "x": 964.76, "z": -493.93 }
+          "position": { "x": 674.19, "z": -841.44 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-96052",
+      "id": "mondstadt-camp-enemy-2848",
       "members": [
         {
-          "enemyKindId": 24010101,
-          "id": "enemy-96052",
+          "enemyKindId": 26010101,
+          "id": "enemy-2848",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1150.92, "z": -612.58 }
+          "position": { "x": 650.33, "z": -1647.63 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-1579",
+      "id": "mondstadt-camp-enemy-2847",
       "members": [
         {
-          "enemyKindId": 24010101,
-          "id": "enemy-1579",
+          "enemyKindId": 26010101,
+          "id": "enemy-2847",
           "level": 18,
           "patrol": [],
-          "position": { "x": 805.38, "z": -1448.1 }
+          "position": { "x": 1013.4, "z": -1321.08 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-1574",
+      "id": "mondstadt-camp-enemy-60996",
       "members": [
         {
-          "enemyKindId": 24010101,
-          "id": "enemy-1574",
+          "enemyKindId": 21010401,
+          "id": "enemy-60996",
           "level": 18,
           "patrol": [],
-          "position": { "x": 811.36, "z": -963.02 }
+          "position": { "x": 753.95, "z": -837.86 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-1547",
+      "id": "mondstadt-camp-enemy-3119",
       "members": [
         {
-          "enemyKindId": 24010101,
-          "id": "enemy-1547",
+          "enemyKindId": 21010401,
+          "id": "enemy-60983",
           "level": 18,
           "patrol": [],
-          "position": { "x": 639.37, "z": -1267.07 }
+          "position": { "x": 814.22, "z": -837.35 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3119",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 814.86, "z": -833.99 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-96032",
+      "id": "mondstadt-camp-enemy-59983",
       "members": [
         {
-          "enemyKindId": 21040101,
-          "id": "enemy-96032",
+          "enemyKindId": 21010401,
+          "id": "enemy-59985",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1034.15, "z": -605.7 }
+          "position": { "x": 723.69, "z": -1413.45 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59984",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 723.2, "z": -1417.46 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59983",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 724.7, "z": -1416.7 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95946",
+      "id": "mondstadt-camp-enemy-59957",
       "members": [
         {
-          "enemyKindId": 22010101,
-          "id": "enemy-95946",
+          "enemyKindId": 21010401,
+          "id": "enemy-59958",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1234.94, "z": -806.11 }
+          "position": { "x": 752.78, "z": -1256 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59957",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 751.78, "z": -1261.74 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95945",
+      "id": "mondstadt-camp-enemy-59944",
       "members": [
         {
-          "enemyKindId": 22010101,
-          "id": "enemy-95945",
+          "enemyKindId": 21010401,
+          "id": "enemy-59944",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1128.54, "z": -324.16 }
+          "position": { "x": 560.82, "z": -1232.06 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-10938",
+      "id": "mondstadt-camp-enemy-59942",
       "members": [
         {
-          "enemyKindId": 22010101,
-          "id": "enemy-10938",
+          "enemyKindId": 21010401,
+          "id": "enemy-59943",
           "level": 18,
           "patrol": [],
-          "position": { "x": 849.36, "z": -1573.12 }
+          "position": { "x": 897.72, "z": -1353.21 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59942",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 895.72, "z": -1361.2 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95923",
+      "id": "mondstadt-camp-enemy-59941",
       "members": [
         {
-          "enemyKindId": 21030201,
-          "id": "enemy-95923",
+          "enemyKindId": 21010401,
+          "id": "enemy-59941",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1130.42, "z": -522.19 }
+          "position": { "x": 889.71, "z": -1371.2 }
         }
       ]
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95922",
+      "id": "mondstadt-camp-enemy-59930",
       "members": [
         {
-          "enemyKindId": 21030201,
-          "id": "enemy-95922",
+          "enemyKindId": 21010401,
+          "id": "enemy-59931",
           "level": 18,
           "patrol": [],
-          "position": { "x": 1096.91, "z": -492.93 }
+          "position": { "x": 785.61, "z": -1553.87 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59930",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 783.91, "z": -1552.48 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-59927",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59929",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 735.45, "z": -1608.49 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59928",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 733.95, "z": -1613.24 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59927",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 735.64, "z": -1612.24 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-59912",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59913",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 667.69, "z": -1520.22 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59912",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 670.43, "z": -1521.47 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-59911",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59911",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 654.44, "z": -1465.73 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-59910",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59910",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 658.93, "z": -1474.72 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-59890",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59890",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 737.95, "z": -1672.25 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-59847",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59848",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1006.7, "z": -1205.87 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59847",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1010.7, "z": -1214.12 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3000",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-59829",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1071.31, "z": -1545.92 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3000",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1064.41, "z": -1548.11 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3134",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3138",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 759.6, "z": -778.48 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3134",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 757.85, "z": -770.48 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3130",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3130",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 746.35, "z": -778.48 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3112",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3112",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 883.88, "z": -1119.54 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3110",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3110",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 875.37, "z": -1110.54 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3107",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3107",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 574.32, "z": -1237.06 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3104",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3104",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 336.78, "z": -1227.56 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3097",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3101",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 164.25, "z": -1210.06 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3097",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 161.25, "z": -1200.56 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3092",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3092",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 857.37, "z": -1423.09 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3088",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3088",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 566.82, "z": -1471.1 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3085",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3086",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 840.37, "z": -1479.6 }
+        },
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3085",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 845.37, "z": -1487.1 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3082",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3082",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 829.87, "z": -1606.63 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3079",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3079",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 867.37, "z": -1510.61 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3067",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3067",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 613.33, "z": -1628.13 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3062",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3062",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 515.81, "z": -1650.13 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3059",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3059",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 709.85, "z": -1707.64 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3056",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3056",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 709.85, "z": -1718.64 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-3009",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-3009",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 1092.91, "z": -1326.58 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-2997",
+      "members": [
+        {
+          "enemyKindId": 21010401,
+          "id": "enemy-2997",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 850.87, "z": -1371.59 }
         }
       ]
     },
@@ -5219,132 +5327,6 @@
     },
     {
       "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95758",
-      "members": [
-        {
-          "enemyKindId": 25010201,
-          "id": "enemy-95763",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1160.17, "z": -602.58 }
-        },
-        {
-          "enemyKindId": 25010201,
-          "id": "enemy-95762",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1163.42, "z": -605.45 }
-        },
-        {
-          "enemyKindId": 25010201,
-          "id": "enemy-95761",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1160.8, "z": -608.95 }
-        },
-        {
-          "enemyKindId": 25010201,
-          "id": "enemy-95760",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1171.55, "z": -607.08 }
-        },
-        {
-          "enemyKindId": 25010201,
-          "id": "enemy-95759",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1179.93, "z": -605.33 }
-        },
-        {
-          "enemyKindId": 25010201,
-          "id": "enemy-95758",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1182.93, "z": -604.7 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95674",
-      "members": [
-        {
-          "enemyKindId": 21020401,
-          "id": "enemy-95674",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1021.65, "z": -651.96 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-95673",
-      "members": [
-        {
-          "enemyKindId": 21020401,
-          "id": "enemy-95673",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1105.04, "z": -537.57 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-85697",
-      "members": [
-        {
-          "enemyKindId": 26010101,
-          "id": "enemy-85697",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 604.63, "z": -975.26 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-85696",
-      "members": [
-        {
-          "enemyKindId": 26010101,
-          "id": "enemy-85696",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 674.19, "z": -841.44 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-2848",
-      "members": [
-        {
-          "enemyKindId": 26010101,
-          "id": "enemy-2848",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 650.33, "z": -1647.63 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
-      "id": "mondstadt-camp-enemy-2847",
-      "members": [
-        {
-          "enemyKindId": 26010101,
-          "id": "enemy-2847",
-          "level": 18,
-          "patrol": [],
-          "position": { "x": 1013.4, "z": -1321.08 }
-        }
-      ]
-    },
-    {
-      "areaId": "brightcrown-mountains",
       "id": "mondstadt-camp-enemy-3468",
       "members": [
         {
@@ -5380,6 +5362,58 @@
           "level": 18,
           "patrol": [],
           "position": { "x": 565.9, "z": -1629.63 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-10938",
+      "members": [
+        {
+          "enemyKindId": 22010101,
+          "id": "enemy-10938",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 849.36, "z": -1573.12 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-1579",
+      "members": [
+        {
+          "enemyKindId": 24010101,
+          "id": "enemy-1579",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 805.38, "z": -1448.1 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-1574",
+      "members": [
+        {
+          "enemyKindId": 24010101,
+          "id": "enemy-1574",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 811.36, "z": -963.02 }
+        }
+      ]
+    },
+    {
+      "areaId": "brightcrown-mountains",
+      "id": "mondstadt-camp-enemy-1547",
+      "members": [
+        {
+          "enemyKindId": 24010101,
+          "id": "enemy-1547",
+          "level": 18,
+          "patrol": [],
+          "position": { "x": 639.37, "z": -1267.07 }
         }
       ]
     },
@@ -15736,7 +15770,7 @@
       "rotation": -0.6402
     },
     {
-      "areaId": "brightcrown-mountains",
+      "areaId": "windrest-peak",
       "arrival": { "heightOffset": -4.85, "position": { "x": 1202.06, "z": -1110.78 }, "rotation": -1.5795 },
       "heightOffset": -4.85,
       "id": "mondstadt-waypoint-1922",
@@ -15781,7 +15815,7 @@
       "rotation": -1.8662
     },
     {
-      "areaId": "brightcrown-mountains",
+      "areaId": "windrest-peak",
       "arrival": { "heightOffset": 1.58, "position": { "x": 998.11, "z": -518.01 }, "rotation": 2.8121 },
       "heightOffset": 1.58,
       "id": "mondstadt-waypoint-2009",
@@ -15790,7 +15824,7 @@
       "rotation": 2.8121
     },
     {
-      "areaId": "brightcrown-mountains",
+      "areaId": "windrest-peak",
       "arrival": { "heightOffset": -1.69, "position": { "x": 1099.93, "z": -813.83 }, "rotation": -1.2339 },
       "heightOffset": -1.69,
       "id": "mondstadt-waypoint-2033",

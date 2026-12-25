@@ -42,8 +42,8 @@ export const fitWindriseScene = (only: readonly string[], options: DryRunOptions
   runFits(
     // The fit steps in the order they run, one after the other
     [
-      // Every area's outline in the catalogue is drawn round the oak's foot too, as the capitals are placed
-      ["catalogue", fitAreaOutlines],
+      // Every area's outline is drawn round the oak's foot too, as the capitals are placed
+      ["outlines", fitAreaOutlines],
       // Each open-world subarea's label, at the mean of its outline round the origin the outlines use
       ["mapLabels", fitMapLabels],
       [

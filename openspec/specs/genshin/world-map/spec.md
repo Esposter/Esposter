@@ -107,7 +107,7 @@ An area's outline SHALL be the game's own polygon where the game gives one, and 
 
 - **GIVEN** the game gives an area no polygon
 - **WHEN** the catalogue is read
-- **THEN** the area keeps the outline it was given before
+- **THEN** the area has no outline
 
 #### Scenario: City marked as a city
 

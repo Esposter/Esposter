@@ -10,11 +10,9 @@ import { InteractiveMapRegionMap } from "#src/services/genshinAssets/points/Inte
 import { placeFittedMapPoints } from "#src/services/genshinAssets/points/placeFittedMapPoints";
 import { readInteractiveMapLabels } from "#src/services/genshinAssets/points/readInteractiveMapLabels";
 import { readFittedRegions } from "#src/services/genshinAssets/residents/readFittedRegions";
-import { CATALOGUE_PATH } from "#src/services/genshinAssets/shared/constants";
+import { readCatalogueRegions } from "#src/services/genshinAssets/shared/readCatalogueRegions";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
-import { parseMachineJson } from "#src/services/shared/parseMachineJson";
-import { catalogueSchema, findAreaAt } from "genshin-world/definitions";
-import { readFile } from "node:fs/promises";
+import { findAreaAt } from "genshin-world/definitions";
 
 // Each fitted region's enemy camps, clustered from the official map's enemy marks of the families the camp map names,
 // In place of the camps an earlier run wrote. Each camp takes the catalogue area its enemies stand in, and an enemy in
@@ -27,7 +25,7 @@ export const fitRegionCamps = async ({ isDryRun }: DryRunOptions): Promise<strin
       .map(({ id, name }) => [id, FamilyLabelEnemyKindIdMap[name]]),
   );
   const placement = await placeFittedMapPoints(labelIdKindMap, "enemy");
-  const catalogue = catalogueSchema.parse(parseMachineJson(await readFile(CATALOGUE_PATH, "utf8")));
+  const catalogue = { regions: await readCatalogueRegions() };
   const areaIdAt = (x: number, z: number) => findAreaAt(catalogue, x, z)?.id;
   const { regionFiles } = await readFittedRegions();
   const reports = await Promise.all(

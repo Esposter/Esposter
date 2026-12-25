@@ -1,6 +1,6 @@
 ## Purpose
 
-Snezhnaya's built parts. Its industrial and capital building kits are parametric generators over the engine's box and lathe kits, each a hall or a factory standing on the origin, and the Kresnik's Torch is a stone plinth, shaft and brazier with a flame standing in its cup. Snezhnograd's first hall stands in its region data at a provisional place.
+Snezhnaya's built parts. Its industrial and capital building kits are parametric generators over the engine's box and lathe kits, each a hall or a factory standing on the origin, and the Kresnik's Torch is a stone plinth, shaft and brazier with a flame standing in its cup. Snezhnograd's first hall stands in its region data at the place the game's waypoints give the city.
 
 ## Requirements
 
@@ -45,9 +45,9 @@ A Kresnik's Torch SHALL NOT be shown in the world until a settlement places one.
 - **WHEN** the player explores the region
 - **THEN** no Kresnik's Torch appears
 
-### Requirement: Snezhnograd's first hall stands at a provisional place
+### Requirement: Snezhnograd's first hall stands at the city's waypoints
 
-Snezhnograd's first hall SHALL stand at its provisional place in the region's data and SHALL be drawn once the camera comes within reach of it.
+Snezhnograd's first hall SHALL stand at the median of the city's waypoints and SHALL be drawn once the camera comes within reach of it.
 
 #### Scenario: The hall is drawn as the camera approaches
 

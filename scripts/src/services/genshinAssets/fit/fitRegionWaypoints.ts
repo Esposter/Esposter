@@ -14,14 +14,13 @@ import {
   WAYPOINT_REGIONS,
 } from "#src/services/genshinAssets/shared/constants";
 import { orderLandmarks } from "#src/services/genshinAssets/shared/orderLandmarks";
+import { readCatalogueRegions } from "#src/services/genshinAssets/shared/readCatalogueRegions";
 import { readRegionData } from "#src/services/genshinAssets/shared/readRegionData";
 import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWorldGroundHeight";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readSceneTransportPoints } from "#src/services/genshinAssets/world/readSceneTransportPoints";
-import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { catalogueSchema, LandmarkKind } from "genshin-world/definitions";
-import { readFile } from "node:fs/promises";
+import { LandmarkKind } from "genshin-world/definitions";
 
 // The kinds the official map's labels pair, each with the label it is read from and the word its id carries. A Statue
 // Of the Seven's label holds the Statues of the New Moon of Nod-Krai's map area, as the map files them
@@ -46,7 +45,7 @@ export const fitRegionWaypoints = async ({ isDryRun }: DryRunOptions): Promise<s
     readWorldGroundHeight(),
     readSceneTransportPoints(),
   ]);
-  const catalogue = catalogueSchema.parse(parseMachineJson(await readFile(CATALOGUE_PATH, "utf8")));
+  const catalogueRegions = await readCatalogueRegions();
   // A region whose map fit is over its bar writes no waypoints, so the ones an earlier run wrote are replaced by none.
   // Every region of the two lists is read, not only those the fit placed, since a region it matched nothing in still
   // Holds the earlier run's waypoints
@@ -56,7 +55,7 @@ export const fitRegionWaypoints = async ({ isDryRun }: DryRunOptions): Promise<s
       const { data, file } = await readRegionData(region);
       const mapRegion = InteractiveMapRegionMap[region];
       if (!mapRegion) throw new InvalidOperationError(Operation.Read, region, "has no region on the official map");
-      const areas = catalogue.regions.find(({ id }) => id === region)?.areas;
+      const areas = catalogueRegions.find(({ id }) => id === region)?.areas;
       if (!areas) throw new InvalidOperationError(Operation.Read, CATALOGUE_PATH, `has no region ${region}`);
       const pair = (pairing: typeof NEW_MOON_STATUE_PAIRING | typeof WAYPOINT_PAIRING) =>
         toPairedLandmarks({

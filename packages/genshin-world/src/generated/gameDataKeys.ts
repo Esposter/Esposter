@@ -55,7 +55,7 @@ export const GameDataKeys = {
     Turkish: "archiveText/Turkish",
     Vietnamese: "archiveText/Vietnamese",
   },
-  catalogue: { catalogue: "catalogue/catalogue" },
+  catalogue: { catalogue: "catalogue/catalogue", outlines: "catalogue/outlines" },
   characterModels: { scale: "characterModels/scale" },
   characterPackIndex: { index: "characterPackIndex/index" },
   characterTrials: {

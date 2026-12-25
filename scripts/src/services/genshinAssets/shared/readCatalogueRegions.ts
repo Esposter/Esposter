@@ -1,8 +1,15 @@
-import { CATALOGUE_PATH } from "#src/services/genshinAssets/shared/constants";
-import { parseMachineJson } from "#src/services/shared/parseMachineJson";
-import { catalogueSchema } from "genshin-world/definitions";
-import { readFile } from "node:fs/promises";
+import type { CatalogueOutlines, CatalogueRegion } from "genshin-world";
 
-// Every region of the game's catalogue as the fit wrote it, with each area's outline
-export const readCatalogueRegions = async () =>
-  catalogueSchema.parse(parseMachineJson(await readFile(CATALOGUE_PATH, "utf8"))).regions;
+import { CATALOGUE_OUTLINES_KEY } from "#src/services/gameData/constants";
+import { readPublishedGameData } from "#src/services/gameData/readPublishedGameData";
+import { readAuthoredCatalogue } from "#src/services/genshinAssets/shared/readAuthoredCatalogue";
+import { joinCatalogueOutlines } from "genshin-world/definitions";
+
+// Every region of the catalogue people write, with each area's outline as the outline fit published it
+export const readCatalogueRegions = async (): Promise<CatalogueRegion[]> => {
+  const [authoredCatalogue, outlines] = await Promise.all([
+    readAuthoredCatalogue(),
+    readPublishedGameData<CatalogueOutlines>(CATALOGUE_OUTLINES_KEY),
+  ]);
+  return joinCatalogueOutlines(authoredCatalogue, outlines).regions;
+};

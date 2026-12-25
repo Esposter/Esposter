@@ -23,6 +23,10 @@ vi.mock(import("#src/services/gameData/readPublishedGameData"), () => ({
   },
 }));
 
+vi.mock(import("#src/services/genshinAssets/shared/readCatalogueRegions"), () => ({
+  readCatalogueRegions: () => Promise.resolve([]),
+}));
+
 const plateau = ({ x, z }: { x: number; z: number }, height: number) => ({
   falloff: 6,
   height,

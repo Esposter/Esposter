@@ -350,10 +350,8 @@ export const DECOMPILER_PINNED_TOOL: PinnedTool = {
 };
 // How many programs one run of the decompiler is handed, so their names stay well within Windows' command line
 export const DECOMPILER_BATCH_SIZE = 200;
-// The catalogue's file in the world data, the regions, areas and subareas people edit and `fitAreaOutlines` outlines
-export const CATALOGUE_FILE = "catalogue.json";
-// The catalogue read from the world data, its file joined to the directory every reader of it shares
-export const CATALOGUE_PATH: string = join(WORLD_DATA_DIRECTORY, CATALOGUE_FILE);
+// The catalogue's file in the world data, the regions, areas and subareas people edit
+export const CATALOGUE_PATH: string = join(WORLD_DATA_DIRECTORY, "catalogue.json");
 // The game's own area table in the community's dump, each area's id and the text id of its name
 export const WORLD_AREAS_TABLE_NAME = "WorldAreaConfigData";
 // The open world's areas' outlines in the community's dump, the game's own polygon for each of its areas

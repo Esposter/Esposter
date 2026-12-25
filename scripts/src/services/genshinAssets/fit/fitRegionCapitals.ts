@@ -28,13 +28,12 @@ import { GameDataset } from "genshin-world/definitions";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-// A region's first plateau, the ground's first feature, centred on the capital and raised to the height given, or left
-// At the height its file holds. Only a ground the file holds and no fit has drawn is rewritten, and any other region
-// Returns no build
+// A region's first plateau, the ground's first feature, centred on the capital and raised to the height given. Only a
+// Ground the file holds and no fit has drawn is rewritten, and any other region returns no build
 const writeCapitalGround = async (
   region: string,
   position: GroundPoint,
-  height: number | undefined,
+  height: number,
   isDryRun: boolean,
 ): Promise<GameDataBuild> => {
   const groundFile = join(region, "ground.json");
@@ -42,7 +41,7 @@ const writeCapitalGround = async (
     return { notes: [], objects: {} };
   const regionGround = parseMachineJson<RegionGround>(await readWorldRecordToRewrite(groundFile));
   const features = regionGround.features.map((feature, index) =>
-    index === 0 ? { ...feature, height: height ?? feature.height, ...position } : feature,
+    index === 0 ? { ...feature, height, ...position } : feature,
   );
   const ground = { ...regionGround, features };
   return {
@@ -55,9 +54,9 @@ const writeCapitalGround = async (
 // Windrise's statue is. Where the region's ground is its own file and no fit has drawn it, its first plateau, the
 // Capital's, is centred there and raised to the waypoints' median height over the world's base; a fitted ground already
 // Stands the capital at its height, so only the landmark is written. Every other field stays the files', the landmark's
-// Turn and the plateau's reach among them. A capital with no waypoint is an error. A capital set by hand stands at the
-// Place its entry sets, its plateau keeping the height its file holds. Both files stay written, as the sources people
-// Edit, and each ground rewritten is also its record `ground/<region>`, with the paths written as the notes
+// Turn and the plateau's reach among them. A capital with no waypoint is an error. Both files stay written, as the
+// Sources people edit, and each ground rewritten is also its record `ground/<region>`, with the paths written as the
+// Notes
 export const fitRegionCapitals = async ({ isDryRun }: DryRunOptions): Promise<GameDataBuild> => {
   const { objects } = await readGameDataLock();
   const [transportPoints, [originX, originY, originZ], [{ base }]] = await Promise.all([
@@ -69,28 +68,13 @@ export const fitRegionCapitals = async ({ isDryRun }: DryRunOptions): Promise<Ga
   const areas = readExcelTable<WorldArea>(WORLD_AREAS_TABLE_NAME);
   return mergeGameDataBuilds(
     await Promise.all(
-      Object.entries(RegionCapitalMap).map(async ([region, capital]) => {
-        const { landmarkId } = capital;
+      Object.entries(RegionCapitalMap).map(async ([region, { areaNames, landmarkId }]) => {
         const regionFile = join(GameDataset.Regions, `${region}.json`);
         const regionData = parseMachineJson<{ landmarks: { id: string; kind: string }[] }>(
           await readWorldRecordToRewrite(regionFile),
         );
         if (!regionData.landmarks.some(({ id }) => id === landmarkId))
           throw new InvalidOperationError(Operation.Read, regionFile, `has no landmark ${landmarkId}`);
-        const writeLandmark = (position: GroundPoint) => {
-          const landmarks = regionData.landmarks.map((landmark) =>
-            landmark.id === landmarkId ? { ...landmark, position } : landmark,
-          );
-          return writeRegionData(regionFile, { ...regionData, landmarks }, { isDryRun });
-        };
-        // A capital the dump holds no areas for stands at the place its entry sets, and no waypoint gives its plateau
-        // A height, so its plateau keeps the one its file holds
-        if ("position" in capital) {
-          const landmarkPath = await writeLandmark(capital.position);
-          const ground = await writeCapitalGround(region, capital.position, undefined, isDryRun);
-          return { notes: [landmarkPath, ...ground.notes], objects: ground.objects };
-        }
-        const { areaNames } = capital;
         const capitalAreaNames = new Set(areaNames);
         const areaIds = new Set(
           areas
@@ -105,7 +89,10 @@ export const fitRegionCapitals = async ({ isDryRun }: DryRunOptions): Promise<Ga
           z: roundFitted(originZ - computeUpperMedian(waypoints.map((waypoint) => waypoint.position.z))),
         };
         const height = roundFitted(computeUpperMedian(waypoints.map((waypoint) => waypoint.height)) - originY - base);
-        const landmarkPath = await writeLandmark(position);
+        const landmarks = regionData.landmarks.map((landmark) =>
+          landmark.id === landmarkId ? { ...landmark, position } : landmark,
+        );
+        const landmarkPath = await writeRegionData(regionFile, { ...regionData, landmarks }, { isDryRun });
         const ground = await writeCapitalGround(region, position, height, isDryRun);
         return { notes: [landmarkPath, ...ground.notes], objects: ground.objects };
       }),
