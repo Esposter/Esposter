@@ -917,7 +917,7 @@
             { "id": "zapolyarny-palace", "name": "Zapolyarny Palace" }
           ],
           "subregion": "",
-          "weathers": ["Clear", "Cloudy", "Snow"]
+          "weathers": ["Snow", "Clear", "Cloudy"]
         },
         {
           "id": "fellfrost-peak",
@@ -929,7 +929,7 @@
             { "id": "tidesong-cavern", "name": "Tidesong Cavern" }
           ],
           "subregion": "",
-          "weathers": ["Clear", "Cloudy", "Snow"]
+          "weathers": ["Snow", "Clear", "Cloudy"]
         },
         {
           "id": "flamefeather-valley",
@@ -940,7 +940,7 @@
             { "id": "teeming-mire", "name": "Teeming Mire" }
           ],
           "subregion": "",
-          "weathers": ["Clear", "Cloudy", "Snow"]
+          "weathers": ["Snow", "Clear", "Cloudy"]
         },
         {
           "id": "volkodlak-tundra",
@@ -952,7 +952,7 @@
             { "id": "sretomorozsk", "name": "Sretomorozsk" }
           ],
           "subregion": "",
-          "weathers": ["Clear", "Cloudy", "Snow"]
+          "weathers": ["Snow", "Clear", "Cloudy"]
         },
         {
           "id": "white-birch-snowgrave",
@@ -963,7 +963,7 @@
             { "id": "pilgrimage-to-the-sacred-gorge", "name": "Pilgrimage to the Sacred Gorge" }
           ],
           "subregion": "",
-          "weathers": ["Clear", "Cloudy", "Snow"]
+          "weathers": ["Snow", "Clear", "Cloudy"]
         }
       ],
       "id": "snezhnaya",

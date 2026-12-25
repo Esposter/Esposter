@@ -61,6 +61,7 @@ import WorldWildlife from "#src/components/World/Wildlife/Index.vue";
 import PlaceStandIns from "#src/components/World/Windrise/PlaceStandIns/Index.vue";
 import { useSceneExports } from "#src/composables/useSceneExports";
 import { useAreaWeather } from "#src/composables/world/windrise/useAreaWeather";
+import { useCameraArea } from "#src/composables/world/windrise/useCameraArea";
 import { useCharacterAvatar } from "#src/composables/world/windrise/useCharacterAvatar";
 import { useFloatingOrigin } from "#src/composables/world/windrise/useFloatingOrigin";
 import { usePostChain } from "#src/composables/world/windrise/usePostChain";
@@ -82,10 +83,6 @@ import { findQuestTargetPosition } from "#src/services/quest/findQuestTargetPosi
 import { LEAF_SHADER, SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
 import {
-  CLOUD_COVERAGE,
-  FOG_DENSITY,
-  FOG_HEIGHT_FALLOFF,
-  FOG_START_DISTANCE,
   GRASS_BLADE_HEIGHT,
   GRASS_BLADE_WIDTH,
   MIDDLE_GRASS_RING,
@@ -395,8 +392,6 @@ watch(laidGrounds, (grounds) => Object.assign(terrainOptions, createWindriseTerr
 // Over the same reach
 const loadedFishingProps = computed(() => Object.entries(fishingProps).filter(([region]) => regionDataMap.has(region)));
 const fogUniforms = createFogUniforms();
-fogUniforms.heightFalloff.value = FOG_HEIGHT_FALLOFF;
-fogUniforms.startDistance.value = FOG_START_DISTANCE;
 const postUniforms = createPostUniforms();
 // The sight's mask: the drops, the residents and the enemies, drawn in the colours the sight lights them, which the
 // Post chain reads where its reach is. Its spread and strength are read off the screen's sight each frame, and none is
@@ -422,13 +417,15 @@ waterUniforms.shallowColor.value.set(WATER_SHALLOW_COLOR);
 waterUniforms.underwaterFogColor.value.set(UNDERWATER_FOG_COLOR);
 waterUniforms.underwaterFogDensity.value = UNDERWATER_FOG_DENSITY;
 const skyUniforms = createSkyUniforms();
-const gameClock = useWindriseSky({
+const cameraArea = useCameraArea(origin, catalogue);
+const { cloudCoverage, fogDensity, gameClock } = useWindriseSky({
   checkIsHeld: () => Boolean(isHeld) || heldMinutes !== undefined || (witness?.isClockHeld.value ?? false),
   enemyMap,
   fogUniforms,
   getCharacterBody: () => characterBody,
   getCharacterLocomotion: () => characterLocomotion,
   getHeldMinutes: () => heldMinutes,
+  getRegionId: () => cameraArea.regionId.value,
   hemisphere,
   lightUniforms,
   postUniforms,
@@ -466,7 +463,7 @@ const groundCapture = createGroundCapture(GRASS_CAPTURE_SIZE, GRASS_CAPTURE_RESO
 own(groundCapture.renderTarget);
 own(groundCapture.material);
 // The weather of the area the camera stands in, which Windrise's is clear in, as its reference screenshots are
-const { areaChillLevel, areaWeather } = useAreaWeather(origin, catalogue, () => isStormRestored);
+const { areaChillLevel, areaWeather } = useAreaWeather(cameraArea, () => isStormRestored);
 useSheerColdGauge({
   catalogue,
   getAntiColdRatio,
@@ -576,8 +573,8 @@ defineExpose({
     <!-- Alone, the witness's exports are drawn with no haze and no clouds, so a pose is matched on their edges
       alone -->
     <WorldWeather
-      :base-cloud-coverage="witness?.isAlone.value ? 0 : CLOUD_COVERAGE"
-      :base-fog-density="witness?.isAlone.value ? 0 : FOG_DENSITY"
+      :base-cloud-coverage="witness?.isAlone.value ? 0 : cloudCoverage"
+      :base-fog-density="witness?.isAlone.value ? 0 : fogDensity"
       :chill-level="areaChillLevel"
       :fog-uniforms
       :get-ground-height

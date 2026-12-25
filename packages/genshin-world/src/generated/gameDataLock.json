@@ -492,7 +492,7 @@
       "bytes": 26216,
       "extension": ".json",
       "scope": "catalogue/catalogue",
-      "sha256": "85f9fe5d0859947a9f3c6288f9c0496c4db8c0f09545f5d3135f48952dcebb2d"
+      "sha256": "ef8a70f259d8d5ddcf38e83be5dde6ca508e1f450661ed0153928911704fbab1"
     },
     "catalogue/outlines": {
       "bytes": 144845,
@@ -2443,6 +2443,12 @@
       "extension": ".json",
       "scope": "regions/nod-krai/rocks",
       "sha256": "abec626b0b39761a2cf75ba2e236e2cbdd1179d9726d8cd552ce87a8ca5de6d1"
+    },
+    "regions/snezhnaya/ground-paint": {
+      "bytes": 286917,
+      "extension": ".json",
+      "scope": "regions/snezhnaya/ground-paint",
+      "sha256": "fe91595e2968a98e8b8a93dcde1c44c103594931c257ee5054830383ffac513b"
     },
     "regions/snezhnaya/lofts": {
       "bytes": 8924991,

@@ -1,6 +1,4 @@
-import type { GradeOptions, GrassRing, GroundPoint, RampOptions, SkyKeyframe } from "genshin-engine";
-
-import { Color } from "three";
+import type { GradeOptions, GrassRing, GroundPoint, RampOptions } from "genshin-engine";
 
 export const WINDRISE_SEED = 0;
 // The folder Windrise's exports are extracted into, which the world reads them from under a host that serves them
@@ -34,10 +32,6 @@ export const TREE_STUMP_PREFAB_NAME_PART = "TreeStump";
 export const PLANT_DRAW_DISTANCE = 120;
 // The ramp every material shades through: a narrow step, a little past the grazing angle
 export const WINDRISE_RAMP_OPTIONS: RampOptions = { resolution: 64, shade: 0, softness: 0.08, terminator: 0.52 };
-// A haze thickest on the valley floor and gone a few hundred metres up, starting past the knoll so the oak stays clear
-export const FOG_DENSITY = 0.0024;
-export const FOG_HEIGHT_FALLOFF = 0.02;
-export const FOG_START_DISTANCE = 60;
 // How far from the eye the sun's last cascade reaches: past the valley's rim, so the hills shadow what they face
 export const SHADOW_MAX_FAR = 320;
 // Windrise's afternoon grade: a touch of contrast and colour, cool shade and warm light, as the game's meadows read
@@ -52,8 +46,6 @@ export const WINDRISE_GRADE_OPTIONS: GradeOptions = {
 export const WINDRISE_START_MINUTES = 900;
 // How far the sun's path leans south of overhead, in radians: its noon stands about sixty-four degrees high
 export const SUN_TILT = 0.45;
-// A fair-weather sky of scattered cumulus
-export const CLOUD_COVERAGE = 0.42;
 // Windrise's grass: knee-high blades in a dense ring under the eye, and taller, sparser blades out to where the
 // Ground's own green carries the field
 export const GRASS_BLADE_HEIGHT = 0.5;
@@ -85,124 +77,3 @@ export const FLOWER_MAX_SIZE = 0.2;
 export const FLOWER_COLORS: readonly number[] = [0xf4f1e6, 0xf2d64b, 0xb8a6e8];
 // How far either side of a point its slope is read across, in metres
 export const SLOPE_REACH = 0.5;
-// Windrise's day: a deep blue night lit by the moon, an apricot dawn, a high clear afternoon, a gold and violet dusk.
-// The light is near nothing at six and eighteen, where the moon hands the sky to the sun and back
-export const WINDRISE_SKY_KEYFRAMES: readonly SkyKeyframe[] = [
-  {
-    cloudLitColor: new Color(0x3c5288),
-    cloudShadeColor: new Color(0x1d2a4c),
-    hemisphereGroundColor: new Color(0x1a2a2a),
-    hemisphereIntensity: 0.7,
-    hemisphereSkyColor: new Color(0x2c4478),
-    horizonColor: new Color(0x1f3868),
-    lightColor: new Color(0x8fa8ff),
-    lightIntensity: 0.45,
-    minutes: 0,
-    starIntensity: 1,
-    zenithColor: new Color(0x0b1a3a),
-  },
-  {
-    cloudLitColor: new Color(0x6a6a98),
-    cloudShadeColor: new Color(0x2e3460),
-    hemisphereGroundColor: new Color(0x22302a),
-    hemisphereIntensity: 0.65,
-    hemisphereSkyColor: new Color(0x384e82),
-    horizonColor: new Color(0x5a5a8a),
-    lightColor: new Color(0x8fa8ff),
-    lightIntensity: 0.3,
-    minutes: 300,
-    starIntensity: 0.6,
-    zenithColor: new Color(0x1d2d5e),
-  },
-  {
-    cloudLitColor: new Color(0xffc8a8),
-    cloudShadeColor: new Color(0x8a7aa0),
-    hemisphereGroundColor: new Color(0x4a5a3a),
-    hemisphereIntensity: 0.8,
-    hemisphereSkyColor: new Color(0x7a8cbc),
-    horizonColor: new Color(0xf2a98a),
-    lightColor: new Color(0xffb080),
-    lightIntensity: 0.05,
-    minutes: 360,
-    starIntensity: 0.1,
-    zenithColor: new Color(0x4a6aa8),
-  },
-  {
-    cloudLitColor: new Color(0xffe4cc),
-    cloudShadeColor: new Color(0xa898b8),
-    hemisphereGroundColor: new Color(0x6a7a44),
-    hemisphereIntensity: 1,
-    hemisphereSkyColor: new Color(0x9ab8e0),
-    horizonColor: new Color(0xffcfa0),
-    lightColor: new Color(0xffc890),
-    lightIntensity: 1.4,
-    minutes: 420,
-    starIntensity: 0,
-    zenithColor: new Color(0x6a9ed8),
-  },
-  {
-    cloudLitColor: new Color(0xffffff),
-    cloudShadeColor: new Color(0xb8c8e2),
-    hemisphereGroundColor: new Color(0x5d7f3a),
-    hemisphereIntensity: 1.3,
-    hemisphereSkyColor: new Color(0x8ec8ff),
-    horizonColor: new Color(0xcfe8ff),
-    lightColor: new Color(0xfff6e8),
-    lightIntensity: 2.8,
-    minutes: 720,
-    starIntensity: 0,
-    zenithColor: new Color(0x3f8fe6),
-  },
-  {
-    cloudLitColor: new Color(0xffffff),
-    cloudShadeColor: new Color(0xbccae2),
-    hemisphereGroundColor: new Color(0x5d7f3a),
-    hemisphereIntensity: 1.3,
-    hemisphereSkyColor: new Color(0x8ec8ff),
-    horizonColor: new Color(0xcfe8ff),
-    lightColor: new Color(0xfff4e0),
-    lightIntensity: 2.6,
-    minutes: 900,
-    starIntensity: 0,
-    zenithColor: new Color(0x4c98ec),
-  },
-  {
-    cloudLitColor: new Color(0xffd0a8),
-    cloudShadeColor: new Color(0x8a78a8),
-    hemisphereGroundColor: new Color(0x5a6038),
-    hemisphereIntensity: 1.05,
-    hemisphereSkyColor: new Color(0x9a94c8),
-    horizonColor: new Color(0xffba78),
-    lightColor: new Color(0xffae66),
-    lightIntensity: 1.5,
-    minutes: 1020,
-    starIntensity: 0,
-    zenithColor: new Color(0x5a78c0),
-  },
-  {
-    cloudLitColor: new Color(0xe89aa8),
-    cloudShadeColor: new Color(0x5a4a88),
-    hemisphereGroundColor: new Color(0x3a4032),
-    hemisphereIntensity: 0.8,
-    hemisphereSkyColor: new Color(0x6a64a8),
-    horizonColor: new Color(0xd98aa0),
-    lightColor: new Color(0xff8a70),
-    lightIntensity: 0.05,
-    minutes: 1080,
-    starIntensity: 0.2,
-    zenithColor: new Color(0x3a3c86),
-  },
-  {
-    cloudLitColor: new Color(0x4a5890),
-    cloudShadeColor: new Color(0x222c52),
-    hemisphereGroundColor: new Color(0x1e2c2c),
-    hemisphereIntensity: 0.7,
-    hemisphereSkyColor: new Color(0x34467a),
-    horizonColor: new Color(0x3a3f78),
-    lightColor: new Color(0x8fa8ff),
-    lightIntensity: 0.35,
-    minutes: 1140,
-    starIntensity: 0.8,
-    zenithColor: new Color(0x16224c),
-  },
-];

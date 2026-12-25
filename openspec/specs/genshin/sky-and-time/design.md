@@ -13,7 +13,10 @@ flowchart TD
   D --> L{Sun above the horizon?}
   L -->|yes| SL[Light from the sun]
   L -->|no| ML[Light from the moon]
-  S --> W[Written into what the sky lights]
+  S --> X{Crossing into another region?}
+  X -->|yes| B[Blended in from the sky left behind]
+  X -->|no| W[Written into what the sky lights]
+  B --> W
   SL --> W
   ML --> W
   W --> LU[Light, which the cascades follow]
@@ -28,7 +31,9 @@ flowchart TD
 - **The game's clock.** One in-game minute passes per real second, so a day lasts twenty-four minutes: dawn at six, noon at twelve, dusk at eighteen and midnight at twenty-four (`advanceGameClock`). A region starts at the hour its reference screenshots were taken, so Windrise loads at three in the afternoon. The clock carries its own rate, which the timescale command sets to zero to hold an hour still against a screenshot, or raises to fast-forward the day. A reference of the game's holds the world screen's clock at its own minute (`heldMinutes`), and a witness view holds it while a tool draws one frame. Otherwise the clock runs from the moment the screen mounts, so a frame read at ready is the sky at whatever minute the load took, and a slower machine's load reads a later one. The browser test that reads the frame holds the clock at `WINDRISE_START_MINUTES` (`packages/genshin-world/src/services/windrise/constants.ts`), the hour a load starts at (`Index.browser.test.ts`, the World screen's).
 - **The sun and the moon.** The sun rises due east at six, stands highest at noon on a path tilted toward the south by the region's tilt, and sets due west at eighteen (`computeSunDirection`). The moon stands opposite it. The world is lit by whichever of the two is above the horizon, and a region's keyframes bring the light near zero at six and eighteen, where one hands over to the other, so the swap never shows.
 - **Keyframes, blended.** A region's day is a handful of `SkyKeyframe`s in order of their minute: the zenith and horizon colours, the light's colour and strength, the hemisphere's sky and ground colours and strength, the clouds' lit and shade colours, and how bright the stars are. `sampleSkyState` blends linearly between the two either side of the clock's minute, wrapping through midnight, into one `SkyState` that is reused every frame. The colours away from the sun and the two halos are a whole `SkyState`'s alone, as a scene solved for one hour sets them, so a keyframe cannot carry one that nothing would blend.
+- **Each region has its own sky.** A region's sky is its keyframes and its settings: how much cloud there is and how solid it is, the haze's density, base height, falloff and start, how much of the grade it takes, and how high the horizon's colour reaches (`RegionSky`, `RegionIdSkyMap`). A region with none of its own draws Windrise's. The region is that of the last area the camera stood in (`useCameraArea`), so the stretch between two outlines keeps the sky it had. Crossing into another region blends the sky, the haze and the clouds in over `WEATHER_TRANSITION_SECONDS`, eased in and out, from wherever they stood; the first region's is set at once (`useSky`).
 - **The sky drives the world's light.** `applySkyState` writes the state into everything it lights: the light's direction, colour and strength, which the cascades follow on their own; the hemisphere, whose colours are the shade; the materials' light direction, light colour and rim colour; the fog's colour, which is the horizon's; the god rays' colour; and the sky's own uniforms. Every write is to an existing value, each measured colour inverted straight into its uniform, so an hour passing rebuilds and allocates nothing.
+- **What no light falls on follows the light too.** An outline is an ink and a rim a glow of the horizon's colour, so neither dims with the sun on its own, and at night both would stand out against what they edge. `applyFallingLight` scales the two by the light on open ground, the hemisphere's and the sun's or moon's together, which is about one at noon, so a day's outlines are unchanged. Only the open world calls it: the login's scene is solved with its own.
 - **The god rays' map follows the light in steps**, in a scene that draws them. Their one shadow map is redrawn once the light has turned by the angle `SUN_REDRAW_COSINE` sets, rather than every frame.
 
 ### The painted sky
@@ -57,7 +62,12 @@ The sky is the scene's background node (`createSkyNode`), drawn behind everythin
 | `packages/genshin-engine/src/atmosphere/applySkyState.ts`       | The sky state written into the light, the hemisphere and every uniform    |
 | `packages/genshin-engine/src/nodes/createSkyNode.ts`            | The painted sky: gradient, sun, moon, stars and stepped clouds            |
 | `packages/genshin-world/src/composables/useSky.ts`              | The sky as the background, and the clock run every frame unless held      |
-| `packages/genshin-world/src/services/windrise/constants.ts`     | Windrise's day as keyframes, its start hour, tilt and clouds              |
+| `packages/genshin-engine/src/atmosphere/blendSkyState.ts`       | One sky part way to another, for keyframes and for regions                |
+| `packages/genshin-engine/src/atmosphere/applyFallingLight.ts`   | The outlines and the rim dimmed with the light on open ground             |
+| `packages/genshin-world/src/services/world/RegionIdSkyMap.ts`   | Each region's own sky, Windrise's for a region not listed                 |
+| `packages/genshin-world/src/services/windrise/windriseSky.ts`   | Windrise's day as keyframes, its clouds and its haze                      |
+| `packages/genshin-world/src/services/snezhnaya/snezhnayaSky.ts` | Snezhnaya's: its night measured, its other hours provisional              |
+| `packages/genshin-world/src/services/windrise/constants.ts`     | The start hour and the sun's tilt                                         |
 
 ## Notes
 

@@ -5,6 +5,7 @@ import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePla
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
+import type { RegionGroundPaint } from "#src/models/world/RegionGroundPaint";
 import type { Vector3 } from "three";
 import type { Ref } from "vue";
 
@@ -21,6 +22,7 @@ import { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
 import { parseGroundPieceKey } from "#src/services/world/parseGroundPieceKey";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
+import { readRegionGroundPaint } from "#src/services/world/readRegionGroundPaint";
 import { selectGroundKeysInReach } from "#src/services/world/selectGroundKeysInReach";
 import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { toLaidGround } from "#src/services/world/toLaidGround";
@@ -50,6 +52,19 @@ export const useRegionData = (
   // Each ground laid over Windrise's, by its lock key, with the domain its key names, set once as it arrives and kept
   // After
   const regionGroundMap = shallowReactive(new Map<string, LaidGround>());
+  // Each region's ground paint, read once for all of its ground's pieces, and again where the read failed
+  const regionGroundPaintMap = new Map<string, Promise<RegionGroundPaint | undefined>>();
+  const readGroundPaint = (regionId: string): Promise<RegionGroundPaint | undefined> => {
+    const groundPaint = regionGroundPaintMap.get(regionId) ?? readRegionGroundPaint(gameDataBaseUrl, regionId);
+    regionGroundPaintMap.set(regionId, groundPaint);
+    return getResultAsync(() => groundPaint).match(
+      (paint) => paint,
+      (error) => {
+        regionGroundPaintMap.delete(regionId);
+        throw error;
+      },
+    );
+  };
   // Each region's chest record by its id, set once as the region comes within reach and kept after, as its ground is
   const regionChestMap = shallowReactive(new Map<string, ChestPlace[]>());
   // Each region's puzzle places by its id, set and kept as its chests are
@@ -143,7 +158,13 @@ export const useRegionData = (
       requestLoad(
         pendingGroundKeys,
         key,
-        async () => toLaidGround(key, await readGameData(gameDataBaseUrl, key, regionGroundSchema), catalogue.regions),
+        async () => {
+          const [ground, paint] = await Promise.all([
+            readGameData(gameDataBaseUrl, key, regionGroundSchema),
+            readGroundPaint(parseGroundPieceKey(key).region),
+          ]);
+          return { ...toLaidGround(key, ground, catalogue.regions), paint };
+        },
         (laidGround) => {
           regionGroundMap.set(key, laidGround);
         },

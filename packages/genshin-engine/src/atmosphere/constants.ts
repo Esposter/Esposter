@@ -44,9 +44,9 @@ export const PRECIPITATION_SETTINGS_MAP: Readonly<Record<PrecipitationKind, Prec
   [PrecipitationKind.Sand]: { fallSpeed: 1.5, length: 2.5, opacity: 0.3, sway: 0.2, width: 0.05, windDrift: 1 },
   [PrecipitationKind.Snow]: { fallSpeed: 1.6, length: 0.12, opacity: 0.9, sway: 0.8, width: 0.12, windDrift: 0.3 },
 };
-// The snow's sky, fog and snowfall, which the snowstorm starts at until a recording of a snowstorm is fitted
+// The snow's sky, fog and snowfall. It falls under the region's own clouds, as Everfrozen Earth's reference shows it
 const SNOW_WEATHER_SETTINGS: WeatherSettings = {
-  cloudCoverage: 0.8,
+  cloudCoverage: 0,
   fogDensity: 0.001,
   precipitation: { density: 0.5, kind: PrecipitationKind.Snow },
   wetness: 0,
@@ -75,9 +75,9 @@ export const WEATHER_SETTINGS_MAP: Readonly<Record<WeatherKind, WeatherSettings>
     wetness: 0,
   },
   [WeatherKind.Snow]: SNOW_WEATHER_SETTINGS,
-  // Provisional: the snowstorm's sky and snow are unmeasured, so it starts at the snow's settings. No area lists it
-  // Yet, so nothing draws these until a recording of a snowstorm is fitted
-  [WeatherKind.Snowstorm]: { ...SNOW_WEATHER_SETTINGS },
+  // Provisional: the snowstorm's sky and snow are unmeasured, so it starts at the snow's settings under a closed sky.
+  // No area lists it yet, so nothing draws these until a recording of a snowstorm is fitted
+  [WeatherKind.Snowstorm]: { ...SNOW_WEATHER_SETTINGS, cloudCoverage: 0.8 },
   [WeatherKind.Thunderstorm]: {
     cloudCoverage: 1,
     fogDensity: 0.002,

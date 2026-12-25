@@ -9,14 +9,9 @@ import type { TerrainWorkerMessage } from "#src/models/world/TerrainWorkerMessag
 import { TerrainWorkerMessageKind } from "#src/models/world/TerrainWorkerMessageKind";
 import { computeWindrisePlants } from "#src/services/windrise/computeWindrisePlants";
 import { WINDRISE_SEED } from "#src/services/windrise/constants";
-import { createWindriseGroundPaint } from "#src/services/windrise/createWindriseGroundPaint";
+import { createWorldGroundPaint } from "#src/services/world/createWorldGroundPaint";
 import { createWorldHeight } from "#src/services/world/createWorldHeight";
-import {
-  computeTerrainTile,
-  createGroundLayerWeights,
-  createGroundPaintColor,
-  getTerrainTileLevel,
-} from "genshin-engine/terrainWorker";
+import { computeTerrainTile, getTerrainTileLevel } from "genshin-engine/terrainWorker";
 
 // What the tiles are computed with, built from the ground the world's first message to the worker loads.
 // It also takes the regions' grounds laid over it so far, and is built again as each region's ground arrives
@@ -32,14 +27,18 @@ const createContext = ({
   surfaces,
   waterLevel,
 }: TerrainWorkerGround): TerrainWorkerContext => {
-  const groundPaint = createWindriseGroundPaint(groundLayers, surfaces);
+  const { color, layers } = surfaces.Ground;
+  // A region's pieces share the one paint, which the message they arrive in keeps one copy of
+  const regionPaints = new Set(laidGrounds.flatMap(({ paint }) => paint ?? []));
+  const { getWeights, writeColor } = createWorldGroundPaint(
+    { colors: layers, field: groundLayers },
+    [...regionPaints],
+    color,
+    WINDRISE_SEED + 1,
+  );
   return {
-    plantsGround: {
-      getHeight: createWorldHeight(baseGrounds, laidGrounds),
-      getWeights: createGroundLayerWeights(groundPaint),
-      waterLevel,
-    },
-    writeColor: createGroundPaintColor(groundPaint, WINDRISE_SEED + 1),
+    plantsGround: { getHeight: createWorldHeight(baseGrounds, laidGrounds), getWeights, waterLevel },
+    writeColor,
   };
 };
 // Builds a tile's heights and its plants over the ground

@@ -51,6 +51,7 @@ export const createSkyNode = (
     cloudCoverage,
     cloudDrift,
     cloudLitColor,
+    cloudOpacity,
     cloudShadeColor,
     lightColor,
     moonDirection,
@@ -106,6 +107,6 @@ export const createSkyNode = (
       const layer = createCloudLayerNode(cloudLayer, uniforms, direction);
       return sky.mul(float(1).sub(layer.a)).add(layer.rgb);
     }
-    return mix(sky, cloudColor, cloudDensity);
+    return mix(sky, cloudColor, cloudDensity.mul(cloudOpacity));
   })();
 };

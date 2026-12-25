@@ -116,15 +116,21 @@ Each ground's layer field SHALL be fitted from its terrain tiles' cells as a gri
 - **WHEN** the field is fitted
 - **THEN** the node takes the shares of its nearest reached node
 
-### Requirement: A region without exported base maps waits for its layer colours
+### Requirement: A region's ground wears its own paint where its tiles lie
 
-A region whose base maps are not exported SHALL keep its layer colours unpainted until they are exported.
+A region with a fitted paint SHALL be painted by it where its terrain tiles lie, and all other ground SHALL be painted by Windrise's paint.
 
-#### Scenario: Region without base maps has no layer colours yet
+#### Scenario: A region's paint covers its own tiles
 
-- **GIVEN** a region's base maps are not exported
-- **WHEN** its layers are fitted
-- **THEN** its layer colours are left unpainted until its base maps are exported
+- **GIVEN** a region with a paint of its own
+- **WHEN** a place inside its tiles is painted
+- **THEN** the place takes the region's layers and colours
+
+#### Scenario: Ground outside every painted region is Windrise's
+
+- **GIVEN** a place no region's paint covers
+- **WHEN** the place is painted
+- **THEN** it takes Windrise's layers and colours
 
 ## Open
 

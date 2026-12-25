@@ -13,8 +13,8 @@ import { GroundLayer } from "genshin-engine";
 // Each terrain tile of a part of the open world, by its column, name and row, with the ground layer every one of its
 // Cells is painted in, the cells a side, row by row along the game's z with its x within a row, as its heights run. A
 // Cell's layer is its splat layer's kind's, but for the stone the game paints its roads in, which is the path: its
-// Cells run as thin lines along the roads its base maps show. A kind no tile was read holding is an error rather than a
-// Guess
+// Cells run as thin lines along the roads its base maps show. A painted kind no tile was read holding is an error
+// Rather than a guess
 export const readGroundLayerCells = async (component: DerivedAssetComponent): Promise<GroundLayerCellTile[]> => {
   const tiles = await readTerrainSplats(component);
   const diffusePathIdNameMap = await readAssetNames(
@@ -27,11 +27,14 @@ export const readGroundLayerCells = async (component: DerivedAssetComponent): Pr
     return TerrainSplatKindGroundLayerMap[kind];
   };
   return tiles.map(({ column, name, row, splat }) => {
-    const layers = splat.layers.map((layer) => toGroundLayer(layer, name));
+    // A tile may list a slot none of its cells is painted in, which names no kind
+    const paintedLayers = new Set(splat.cells);
+    const layers = splat.layers.map((layer, index) =>
+      paintedLayers.has(index) ? toGroundLayer(layer, name) : undefined,
+    );
     const cells = Array.from(splat.cells, (cell) => {
       const layer = layers[cell];
-      if (layer === undefined)
-        throw new InvalidOperationError(Operation.Read, name, `paints a cell in no layer ${cell}`);
+      if (!layer) throw new InvalidOperationError(Operation.Read, name, `paints a cell in no layer ${cell}`);
       return layer;
     });
     return { cells, column, name, resolution: splat.resolution, row };

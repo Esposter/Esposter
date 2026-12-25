@@ -1,64 +1,112 @@
-import type { GameClock, SkyKeyframe, SkyTargets, WindUniforms } from "genshin-engine";
+import type { RegionSkySettings } from "#src/models/world/RegionSkySettings";
+import type { GameClock, SkyTargets, WindUniforms } from "genshin-engine";
 import type { Scene } from "three";
 
 import { CLOUD_DRIFT_PER_WIND } from "#src/services/constants";
+import { blendRegionSkySettings } from "#src/services/world/blendRegionSkySettings";
+import { getRegionSky } from "#src/services/world/getRegionSky";
 import {
   advanceGameClock,
+  applyFallingLight,
   applySkyState,
+  blendSkyState,
   createSkyGradientTexture,
   createSkyNode,
   createSkyState,
   DEFAULT_SKY_GRADIENT,
+  DEFAULT_SKY_SHAPE,
   GAME_MINUTES_PER_SECOND,
   sampleSkyState,
+  WEATHER_TRANSITION_SECONDS,
 } from "genshin-engine";
-import { onUnmounted } from "vue";
+import { MathUtils } from "three";
+import { onUnmounted, shallowRef, watch } from "vue";
 import { useSceneFrame } from "vue-threejs-headless";
 
 interface SkyOptions {
   // Whether the clock stands still this frame, as a tool holding the witness's clock asks, so one view draws one frame
   checkIsHeld?: () => boolean;
+  // The region whose sky is drawn, empty until it is known
+  getRegionId: () => string;
   // The scene the sky is the background of
   scene: Scene;
-  skyKeyframes: readonly SkyKeyframe[];
   skyTargets: SkyTargets;
   startMinutes: number;
   tilt: number;
   windUniforms: WindUniforms;
 }
-// The sky as the scene's background, and the game's clock running under it: every frame the day moves on by the
-// Frame's time, the keyframes are sampled at the new minute, and the result is written into everything the sky
-// Lights, and the clouds drift with the wind. The clock is handed back for the clock control to
-// Set
+// The region's sky as the scene's background, and the game's clock running under it: every frame the day moves on by
+// The frame's time, the region's keyframes are sampled at the new minute, and the result is written into everything the
+// Sky lights, and the clouds drift with the wind. Crossing into another region blends its sky and its haze in over the
+// Time a weather takes to change, from wherever they stood, and the first region's is set at once. The clock is handed
+// Back for the clock control to set, with the region's clouds and haze, which its weather is raised over
 export const useSky = ({
   checkIsHeld,
+  getRegionId,
   scene,
-  skyKeyframes,
   skyTargets,
   startMinutes,
   tilt,
   windUniforms,
-}: SkyOptions): GameClock => {
+}: SkyOptions) => {
   const gameClock: GameClock = { minutes: startMinutes, minutesPerSecond: GAME_MINUTES_PER_SECOND };
-  const skyState = createSkyState();
-  const { cloudDrift } = skyTargets.skyUniforms;
-  const writeSky = () => {
-    sampleSkyState(skyKeyframes, gameClock.minutes, tilt, skyState);
+  const { fogUniforms, postUniforms, skyUniforms } = skyTargets;
+  const cloudDrift = skyUniforms.cloudDrift.value;
+  let regionSky = getRegionSky(getRegionId());
+  const settings: RegionSkySettings = { ...regionSky.settings };
+  const shape = { ...DEFAULT_SKY_SHAPE };
+  const skyState = { ...createSkyState(), shape };
+  const fromSettings: RegionSkySettings = { ...settings };
+  const fromSkyState = createSkyState();
+  const cloudCoverage = shallowRef(settings.cloudCoverage);
+  const fogDensity = shallowRef(settings.fogDensity);
+  let transitionSeconds = WEATHER_TRANSITION_SECONDS;
+  const writeSettings = (amount: number) => {
+    blendRegionSkySettings(fromSettings, regionSky.settings, amount, settings);
+    cloudCoverage.value = settings.cloudCoverage;
+    fogDensity.value = settings.fogDensity;
+    fogUniforms.baseHeight.value = settings.fogBaseHeight;
+    fogUniforms.heightFalloff.value = settings.fogHeightFalloff;
+    fogUniforms.startDistance.value = settings.fogStartDistance;
+    postUniforms.gradeIntensity.value = settings.gradeStrength;
+    shape.horizonBand = settings.horizonBand;
+    skyUniforms.cloudOpacity.value = settings.cloudOpacity;
+  };
+  const writeSky = (delta: number) => {
+    sampleSkyState(regionSky.keyframes, gameClock.minutes, tilt, skyState);
+    if (transitionSeconds < WEATHER_TRANSITION_SECONDS) {
+      transitionSeconds = Math.min(transitionSeconds + delta, WEATHER_TRANSITION_SECONDS);
+      const amount = MathUtils.smoothstep(transitionSeconds, 0, WEATHER_TRANSITION_SECONDS);
+      blendSkyState(fromSkyState, skyState, amount, skyState);
+      writeSettings(amount);
+    }
     applySkyState(skyState, skyTargets);
+    applyFallingLight(skyState, skyTargets);
   };
   // A region's sky has no gradient of its own, so it falls from its horizon's colour to its zenith's in a smoothstep
   const gradient = createSkyGradientTexture(DEFAULT_SKY_GRADIENT);
-  scene.backgroundNode = createSkyNode(skyTargets.skyUniforms, gradient);
-  writeSky();
+  scene.backgroundNode = createSkyNode(skyUniforms, gradient);
+  writeSettings(1);
+  writeSky(0);
+  watch(getRegionId, (regionId, previousRegionId) => {
+    const newRegionSky = getRegionSky(regionId);
+    if (newRegionSky === regionSky) return;
+    regionSky = newRegionSky;
+    if (previousRegionId) {
+      Object.assign(fromSettings, settings);
+      blendSkyState(skyState, skyState, 1, fromSkyState);
+      transitionSeconds = 0;
+    } else writeSettings(1);
+  });
   // Registers the clock's frame, which steps the day on by each frame's time
   useSceneFrame(({ delta: frameDelta }) => {
     const delta = checkIsHeld?.() ? 0 : frameDelta;
     advanceGameClock(gameClock, delta);
-    cloudDrift.value.addScaledVector(
+    cloudDrift.addScaledVector(
       windUniforms.direction.value,
       windUniforms.strength.value * CLOUD_DRIFT_PER_WIND * delta,
     );
-    writeSky();
+    writeSky(frameDelta);
   });
 
   onUnmounted(() => {
@@ -66,5 +114,5 @@ export const useSky = ({
     gradient.dispose();
   });
 
-  return gameClock;
+  return { cloudCoverage, fogDensity, gameClock };
 };

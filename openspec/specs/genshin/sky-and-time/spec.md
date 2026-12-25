@@ -74,6 +74,26 @@ The day's colours SHALL blend smoothly between a region's keyframes and SHALL wr
 - **WHEN** the sky is next shown
 - **THEN** the sky jumps to that hour without a sweep
 
+### Requirement: Each region shows its own sky
+
+Each region with a sky of its own SHALL show it, and crossing into another region SHALL blend its sky, haze and clouds in rather than cut to them.
+
+#### Scenario: Crossing into another region blends its haze in
+
+- **GIVEN** the player stands in one region
+- **WHEN** the player crosses into a region with another haze
+- **THEN** the haze passes from the first region's to the second's over the time a weather takes to change
+
+### Requirement: Outlines and rims dim with the light
+
+The outlines and the rims of the open world SHALL dim with the light that falls on open ground, and SHALL be drawn at their full colour at noon.
+
+#### Scenario: An outline fades into a dark night
+
+- **GIVEN** a region whose night lets little light fall
+- **WHEN** an object is shown at midnight
+- **THEN** its outline is dimmed as the ground beside it is
+
 ### Requirement: The sky shows a gradient, sun, moon, stars and stepped clouds
 
 The sky SHALL show a gradient, a sun and a moon, stars and stepped clouds in the region's colours, and the clouds SHALL have hard edges and stepped shading.

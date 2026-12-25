@@ -10,6 +10,7 @@ export const createSkyUniforms = (): SkyUniforms => ({
   cloudFrontBackBlend: uniform(1),
   cloudLitBackColor: uniform(new Color()),
   cloudLitColor: uniform(new Color()),
+  cloudOpacity: uniform(1),
   cloudShadeBackColor: uniform(new Color()),
   cloudShadeColor: uniform(new Color()),
   cloudSunBrighten: uniform(0),

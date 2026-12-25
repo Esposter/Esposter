@@ -11,10 +11,13 @@ flowchart TD
   REC --> LOFTS["Snezhnograd, the villages, the viaducts and the cliffs as lofts"]
   REC --> PLANTS["The reeds, grasses and vines"]
   REACH -->|"yes"| WATERS["Its own sea and ponds, each at its level"]
+  REACH -->|"yes"| PAINT["Its ground's own paint, nearly all snow"]
+  IN{"Camera in one of its areas?"} -->|"yes"| SKY["Its own sky, haze and snow weather blended in"]
 ```
 
 - **Kresnik's Torch is two geometries for two materials.** The stone is a faceted lathe stack of a stepped plinth, a tapering shaft and a cup brazier, and the flame is a lathe of its silhouette standing in the cup at the brazier's rim, raised by `TORCH_HEIGHT` (`packages/genshin-world/src/services/snezhnaya/createKresnikTorchGeometry.ts`).
 - **The city stands where the game's does.** Nine tips of Snezhnograd's skyline, from the star over the Zapolyarny Palace to a boiler works' chimney, are matched to the wiki's image of Everfrozen Earth, and one camera at the game's own field of view projects them all onto it within the pose bar (`everfrozen-earth-location` in `scripts/src/services/genshinParity/shared/ParityReferenceMap.ts`; `DerivedAssetComponent.Snezhnaya` in `scripts/src/services/genshinAssets/witness/DerivedAssetLandmarkMap.ts`).
+- **Its night is blue because its light is.** The zenith, the horizon, the clouds' colours, the haze and the light on the snow are fitted to the wiki's night image of Everfrozen Earth at its solved camera, and the light found on the snow is the night colour of the game's own environment profile for the region (`SNEZHNAYA_SKY`, `packages/genshin-world/src/services/snezhnaya/snezhnayaSky.ts`). The other hours are that profile's colours, provisional, as no published frame of the region by day is matched yet.
 - **The witness claims the ground and the lofts.** Every other mesh of the export is not drawn from it, one entry a kind: the plants, the effects, the stage planes and the occluders the game hides things by (`packages/genshin-world/src/services/snezhnaya/SnezhnayaPartFamilyMeshRegexMap.ts`; `packages/genshin-world/src/services/snezhnaya/SnezhnayaUndrawnMeshRegexMap.ts`).
 - **The flakes in the wiki's Snezhnaya frame may be falling snow.** "File:Snezhnaya.png" shows a few faint flakes; if they are the snowfall `world-snow.mkv` measures the density of, the snow is the falling snow, and if a detail of the sky, it is not.
 
@@ -23,13 +26,14 @@ flowchart TD
 | File                                                                               | Role                                                      |
 | :--------------------------------------------------------------------------------- | :-------------------------------------------------------- |
 | `packages/genshin-world/src/services/snezhnaya/createKresnikTorchGeometry.ts`      | A Kresnik's Torch as its stone and its flame              |
+| `packages/genshin-world/src/services/snezhnaya/snezhnayaSky.ts`                    | Its sky by the hour, its haze and its clouds              |
 | `packages/genshin-world/src/services/snezhnaya/SnezhnayaPartFamilyMeshRegexMap.ts` | The game's meshes the ground and the lofts stand in for   |
 | `packages/genshin-world/src/services/snezhnaya/SnezhnayaUndrawnMeshRegexMap.ts`    | The rest of the export, claimed as not drawn yet, by kind |
 
 ## Notes
 
 - **No torch landmark yet.** Its landmark, with its warm light, is specified in [the Snezhnaya proposal](../../../changes/genshin-snezhnaya/proposal.md)'s "What Changes" item "Each settlement's Kresnik's Torch shows as a warm light", and its geometry is exported but unplaced (`packages/genshin-world/src/services/snezhnaya/createKresnikTorchGeometry.ts`).
-- **The far city is drawn too warm and too dark at night.** The game's haze turns it blue, and ours does not (the same tasks' 3.4).
+- **The night's clouds are flat and stepped.** The game's stand in soft banks along the horizon, which the same tasks' 3.4 waits on.
 - **The torch's colours and light are not set.** Its stone, its flame and the nation's shade colours are not chosen, and the torch's light does not reach the scene, since a point light is not one of the lighting model's shared uniforms (no `PointLight` in `packages/genshin-engine/src` or `packages/genshin-world/src`).
 
 ## Sources

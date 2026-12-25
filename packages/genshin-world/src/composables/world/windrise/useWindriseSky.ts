@@ -1,7 +1,6 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type {
   FogUniforms,
-  GameClock,
   LightUniforms,
   Locomotion,
   PostUniforms,
@@ -13,12 +12,7 @@ import type { HemisphereLight, Object3D, Scene } from "three";
 
 import { useSky } from "#src/composables/useSky";
 import { useSunShadow } from "#src/composables/useSunShadow";
-import {
-  SUN_DISTANCE,
-  SUN_TILT,
-  WINDRISE_SKY_KEYFRAMES,
-  WINDRISE_START_MINUTES,
-} from "#src/services/windrise/constants";
+import { SUN_DISTANCE, SUN_TILT, WINDRISE_START_MINUTES } from "#src/services/windrise/constants";
 import { watch } from "vue";
 
 interface WindriseSkyOptions {
@@ -33,6 +27,8 @@ interface WindriseSkyOptions {
   getCharacterLocomotion: () => Locomotion | undefined;
   // The game's minute of the day the clock is held at, in place of its running from the region's start
   getHeldMinutes: () => number | undefined;
+  // The region the camera stands in, whose sky is drawn, empty until it is known
+  getRegionId: () => string;
   hemisphere: HemisphereLight;
   lightUniforms: LightUniforms;
   postUniforms: PostUniforms;
@@ -42,9 +38,9 @@ interface WindriseSkyOptions {
   sunLight: SunLight;
   windUniforms: WindUniforms;
 }
-// Windrise's sky and the game's clock running under it, which the sun's shadow follows: the clock starts at its held
+// The world's sky and the game's clock running under it, which the sun's shadow follows: the clock starts at its held
 // Minute or the region's start, and a minute held anew is set on it. The clock is handed back for
-// The clock control to set
+// The clock control to set, and the region's clouds and haze for its weather to raise
 export const useWindriseSky = ({
   checkIsHeld,
   enemyMap,
@@ -52,6 +48,7 @@ export const useWindriseSky = ({
   getCharacterBody,
   getCharacterLocomotion,
   getHeldMinutes,
+  getRegionId,
   hemisphere,
   lightUniforms,
   postUniforms,
@@ -59,11 +56,11 @@ export const useWindriseSky = ({
   skyUniforms,
   sunLight,
   windUniforms,
-}: WindriseSkyOptions): GameClock => {
-  const gameClock = useSky({
+}: WindriseSkyOptions) => {
+  const { cloudCoverage, fogDensity, gameClock } = useSky({
     checkIsHeld,
+    getRegionId,
     scene,
-    skyKeyframes: WINDRISE_SKY_KEYFRAMES,
     skyTargets: {
       fogUniforms,
       hemisphere,
@@ -84,5 +81,5 @@ export const useWindriseSky = ({
   watch(getHeldMinutes, (minutes) => {
     if (minutes !== undefined) gameClock.minutes = minutes;
   });
-  return gameClock;
+  return { cloudCoverage, fogDensity, gameClock };
 };

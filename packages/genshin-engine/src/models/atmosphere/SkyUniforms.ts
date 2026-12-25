@@ -14,6 +14,8 @@ export interface SkyUniforms {
   cloudFrontBackBlend: UniformNode<"float", number>;
   cloudLitBackColor: UniformNode<"color", Color>;
   cloudLitColor: UniformNode<"color", Color>;
+  // How much of the sky behind them the clouds hide, where the sky draws its own
+  cloudOpacity: UniformNode<"float", number>;
   cloudShadeBackColor: UniformNode<"color", Color>;
   cloudShadeColor: UniformNode<"color", Color>;
   cloudSunBrighten: UniformNode<"float", number>;

@@ -8,11 +8,12 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Each layer's share at every node of a grid, from points of the ground each in one layer.
 // A point counts toward its four surrounding nodes by how near it stands to each, as a bilinear read gives it back.
 // So a node holds the shares of the ground within a cell of it.
-// A node no point reaches takes the shares of its nearest reached node through the grid (a breadth-first flood).
+// Flooded, a node no point reaches takes the shares of its nearest reached node through the grid (breadth first).
+// Otherwise it holds no share of any layer, so a reader knows the field ends there.
 // Every share is kept to the decimals a fit keeps.
 export const computeGroundLayerField = (
   points: readonly { layer: string; x: number; z: number }[],
-  { cellSize, origin, size }: Except<GroundLayerField, "layers">,
+  { cellSize, isFlooded, origin, size }: { isFlooded: boolean } & Except<GroundLayerField, "layers">,
 ): GroundLayerField => {
   const [originX, originZ] = origin;
   const [sizeX, sizeZ] = size;
@@ -51,7 +52,7 @@ export const computeGroundLayerField = (
     queue.push(node);
   }
   // The queue grows as the flood reaches further, which an array iterator follows
-  for (const current of queue) {
+  for (const current of isFlooded ? queue : []) {
     const column = current % sizeX;
     const row = Math.floor(current / sizeX);
     for (const [neighbourColumn, neighbourRow] of [

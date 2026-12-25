@@ -9,7 +9,7 @@ import { WINDRISE_START_MINUTES } from "#src/services/windrise/constants";
 import { takeOne } from "@esposter/shared";
 import { createPinia } from "pinia";
 import { WebGPURenderer } from "three/webgpu";
-import { beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
+import { assert, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
 
@@ -108,6 +108,14 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
   };
   // Past what the first view's ground takes to stream in here without a region's
   const holdMs = 15_000;
+  // Everfrozen Earth's reference (ParityReferenceMap's everfrozen-earth-location): Snezhnograd from the railway far
+  // Below it, the city standing in the middle of the frame
+  const everfrozenEarthPose = {
+    fov: 45,
+    heading: -137.6,
+    pitch: 7.365,
+    position: [6662.722, 18.868, -9048.637] as [number, number, number],
+  };
   let globalOptions: { plugins: Pinia[] };
   let readiness: PromiseWithResolvers<void>;
 
@@ -337,6 +345,38 @@ describe.skipIf(!webGpuAdapter)("worldScreen", () => {
 
       expect(Number.isFinite(terrainEnd)).toBe(true);
       expect(terrainEnd).toBeGreaterThanOrEqual(readLoadStepEnd("regions", since));
+    },
+    timeoutMs,
+  );
+
+  test(
+    "night haze turns the far city blue",
+    async () => {
+      expect.hasAssertions();
+
+      const host = appendPage("100dvh");
+      await render(WorldScreen, {
+        attrs: { onReady: readiness.resolve },
+        container: host,
+        global: globalOptions,
+        props: { ...props, cameraPose: everfrozenEarthPose, heldMinutes: 0 },
+      });
+      await readiness.promise;
+      const pixels = await readPixels();
+      assert.exists(pixels);
+      const { data, height, width } = pixels;
+      // The city's walls and roofs, a small box about the frame's middle under the palace's spires
+      const sums = { blue: 0, green: 0, red: 0 };
+      for (let row = Math.round(height * 0.6); row < height * 0.68; row++)
+        for (let column = Math.round(width / 2 - height * 0.1); column < width / 2 + height * 0.1; column++) {
+          const offset = (row * width + column) * 4;
+          sums.red += takeOne(data, offset);
+          sums.green += takeOne(data, offset + 1);
+          sums.blue += takeOne(data, offset + 2);
+        }
+
+      expect(sums.blue).toBeGreaterThan(sums.green);
+      expect(sums.blue).toBeGreaterThan(sums.red * 2);
     },
     timeoutMs,
   );

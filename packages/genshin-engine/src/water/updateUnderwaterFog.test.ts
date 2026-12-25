@@ -35,7 +35,7 @@ describe(updateUnderwaterFog, () => {
     });
   });
 
-  test("keeps the water's density under it, and gives back a density written above meanwhile on surfacing", () => {
+  test("keeps the water's haze under it, and gives back the haze written above meanwhile on surfacing", () => {
     expect.hasAssertions();
 
     const waterUniforms = createWaterUniforms();
@@ -44,13 +44,26 @@ describe(updateUnderwaterFog, () => {
     const underwaterFogState = createUnderwaterFogState();
     updateUnderwaterFog(-1, waterUniforms, fogUniforms, underwaterFogState);
     fogUniforms.density.value = 0.5;
+    fogUniforms.heightFalloff.value = 0.5;
+    fogUniforms.startDistance.value = 0.5;
     updateUnderwaterFog(-1, waterUniforms, fogUniforms, underwaterFogState);
-    const underwaterDensity = fogUniforms.density.value;
+    const underwater = {
+      density: fogUniforms.density.value,
+      heightFalloff: fogUniforms.heightFalloff.value,
+      startDistance: fogUniforms.startDistance.value,
+    };
     updateUnderwaterFog(1, waterUniforms, fogUniforms, underwaterFogState);
 
-    expect({ aboveDensity: fogUniforms.density.value, underwaterDensity }).toStrictEqual({
-      aboveDensity: 0.5,
-      underwaterDensity: 1,
+    expect({
+      above: {
+        density: fogUniforms.density.value,
+        heightFalloff: fogUniforms.heightFalloff.value,
+        startDistance: fogUniforms.startDistance.value,
+      },
+      underwater,
+    }).toStrictEqual({
+      above: { density: 0.5, heightFalloff: 0.5, startDistance: 0.5 },
+      underwater: { density: 1, heightFalloff: 0, startDistance: 0 },
     });
   });
 });

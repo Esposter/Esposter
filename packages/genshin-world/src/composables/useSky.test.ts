@@ -1,0 +1,90 @@
+import type { SkyTargets } from "genshin-engine";
+import type { SceneClock } from "vue-threejs-headless";
+
+import { useSky } from "#src/composables/useSky";
+import { SNEZHNAYA_SKY } from "#src/services/snezhnaya/snezhnayaSky";
+import { WINDRISE_SKY } from "#src/services/windrise/windriseSky";
+import {
+  createFogUniforms,
+  createLightUniforms,
+  createPostUniforms,
+  createSkyUniforms,
+  createWindUniforms,
+  WEATHER_TRANSITION_SECONDS,
+} from "genshin-engine";
+import { DirectionalLight, HemisphereLight, Scene } from "three";
+import { beforeEach, describe, expect, test, vi } from "vitest";
+import { effectScope, nextTick, ref } from "vue";
+
+const { useSceneFrame } = vi.hoisted(() => ({
+  useSceneFrame: vi.fn<(callback: (clock: SceneClock) => void) => void>(),
+}));
+
+vi.mock(import("vue-threejs-headless"), async (importOriginal) => ({ ...(await importOriginal()), useSceneFrame }));
+
+// Runs every frame the sky registered, the given time after the last
+const step = (delta: number) => {
+  for (const [callback] of useSceneFrame.mock.calls) callback({ camera: undefined, delta, elapsed: 0 });
+};
+// The sky mounted in a region, its clock held so a frame moves no hour on
+const setUp = (startRegionId: string) => {
+  const regionId = ref(startRegionId);
+  const skyTargets: SkyTargets = {
+    fogUniforms: createFogUniforms(),
+    hemisphere: new HemisphereLight(),
+    light: new DirectionalLight(),
+    lightDistance: 1,
+    lightUniforms: createLightUniforms(),
+    postUniforms: createPostUniforms(),
+    skyUniforms: createSkyUniforms(),
+  };
+  const sky = effectScope().run(() =>
+    useSky({
+      checkIsHeld: () => true,
+      getRegionId: () => regionId.value,
+      scene: new Scene(),
+      skyTargets,
+      startMinutes: 0,
+      tilt: 0,
+      windUniforms: createWindUniforms(),
+    }),
+  );
+  return { regionId, sky, skyTargets };
+};
+
+describe(useSky, () => {
+  beforeEach(() => {
+    useSceneFrame.mockClear();
+  });
+
+  test("sets the first region's haze at once", async () => {
+    expect.hasAssertions();
+
+    const { regionId, sky } = setUp("");
+    regionId.value = "snezhnaya";
+    await nextTick();
+
+    expect(sky?.fogDensity.value).toBe(SNEZHNAYA_SKY.settings.fogDensity);
+  });
+
+  test("blends another region's haze in over the time a weather takes to change", async () => {
+    expect.hasAssertions();
+
+    const { regionId, skyTargets } = setUp("windrise");
+    const { baseHeight, startDistance } = skyTargets.fogUniforms;
+    regionId.value = "snezhnaya";
+    await nextTick();
+    const startDistances = [startDistance.value];
+    for (let half = 0; half < 2; half++) {
+      step(WEATHER_TRANSITION_SECONDS / 2);
+      startDistances.push(startDistance.value);
+    }
+
+    expect(startDistances).toStrictEqual([
+      WINDRISE_SKY.settings.fogStartDistance,
+      (WINDRISE_SKY.settings.fogStartDistance + SNEZHNAYA_SKY.settings.fogStartDistance) / 2,
+      SNEZHNAYA_SKY.settings.fogStartDistance,
+    ]);
+    expect(baseHeight.value).toBe(SNEZHNAYA_SKY.settings.fogBaseHeight);
+  });
+});
