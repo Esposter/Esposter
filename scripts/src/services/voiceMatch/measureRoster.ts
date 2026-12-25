@@ -7,8 +7,8 @@ import { getCharacterNamePersonaReferenceMapSource } from "#src/services/voiceMa
 import { measureCharacterReference } from "#src/services/voiceMatch/measureCharacterReference";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { CharacterNamePersonaReferenceMap } from "genshin-persona/src/generated/CharacterNamePersonaReferenceMap.ts";
+import { createClipDecoder } from "genshin-persona/src/services/clips/createClipDecoder.ts";
 import { DEFAULT_LANGUAGE } from "genshin-persona/src/services/constants.ts";
-import { createClipDecoder } from "genshin-persona/src/services/createClipDecoder.ts";
 import { createVoiceSynthesizer } from "genshin-persona/src/services/createVoiceSynthesizer.ts";
 import { readVoiceRuntime } from "genshin-persona/src/services/readVoiceRuntime.ts";
 import { readRoster } from "genshin-persona/src/services/roster/readRoster.ts";

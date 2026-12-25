@@ -2,24 +2,24 @@ import type { ClipDecoder } from "#src/models/ClipDecoder";
 import type { PcmClip } from "#src/models/PcmClip";
 
 import { VoiceLanguage } from "#src/models/VoiceLanguage";
+import { cutReferenceClip } from "#src/services/clips/cutReferenceClip";
+import { getReferencePath } from "#src/services/clips/getReferencePath";
+import { readReferenceClip } from "#src/services/clips/readReferenceClip";
+import { resampleClip } from "#src/services/clips/resampleClip";
 import { VOICE_SAMPLE_RATE } from "#src/services/constants";
 import { TEST_FILENAME } from "#src/services/constants.test";
-import { cutReferenceClip } from "#src/services/cutReferenceClip";
-import { getReferencePath } from "#src/services/getReferencePath";
-import { readReferenceClip } from "#src/services/readReferenceClip";
-import { resampleClip } from "#src/services/resampleClip";
 import { readWikiReferenceClip } from "#src/services/wiki/readWikiReferenceClip";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock(import("#src/services/cutReferenceClip"), () => ({ cutReferenceClip: vi.fn<typeof cutReferenceClip>() }));
-vi.mock(import("#src/services/getReferencePath"), () => ({ getReferencePath: vi.fn<typeof getReferencePath>() }));
+vi.mock(import("#src/services/clips/cutReferenceClip"), () => ({ cutReferenceClip: vi.fn<typeof cutReferenceClip>() }));
+vi.mock(import("#src/services/clips/getReferencePath"), () => ({ getReferencePath: vi.fn<typeof getReferencePath>() }));
 vi.mock(import("#src/services/wiki/readWikiReferenceClip"), () => ({
   readWikiReferenceClip: vi.fn<typeof readWikiReferenceClip>(),
 }));
-vi.mock(import("#src/services/resampleClip"), () => ({ resampleClip: vi.fn<typeof resampleClip>() }));
+vi.mock(import("#src/services/clips/resampleClip"), () => ({ resampleClip: vi.fn<typeof resampleClip>() }));
 
 describe(readReferenceClip, () => {
   const clip: PcmClip = { sampleRate: 1, samples: Float32Array.of(1) };

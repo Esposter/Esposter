@@ -1,6 +1,6 @@
 import { readMissingReferences } from "#src/services/voiceMatch/readMissingReferences";
+import { getCharacterReference } from "genshin-persona/src/services/clips/getCharacterReference.ts";
 import { DEFAULT_LANGUAGE } from "genshin-persona/src/services/constants.ts";
-import { getCharacterReference } from "genshin-persona/src/services/getCharacterReference.ts";
 import { readCardedRoster } from "genshin-persona/src/services/roster/readCardedRoster.ts";
 import { readRoster } from "genshin-persona/src/services/roster/readRoster.ts";
 

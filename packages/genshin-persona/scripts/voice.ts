@@ -7,6 +7,9 @@ import type { SpeechRequest } from "#src/models/SpeechRequest";
 
 import { VoiceRequestType } from "#src/models/VoiceRequestType";
 import { VoiceStatus } from "#src/models/VoiceStatus";
+import { createClipDecoder } from "#src/services/clips/createClipDecoder";
+import { getWavBytes } from "#src/services/clips/getWavBytes";
+import { readReferenceClip } from "#src/services/clips/readReferenceClip";
 import {
   MAX_VOLUME,
   MESSAGE_DISPLAY_HOOK_TIMEOUT_MS,
@@ -16,12 +19,9 @@ import {
   VOICE_STATUS_SEPARATOR,
 } from "#src/services/constants";
 import { createAudioPlayer } from "#src/services/createAudioPlayer";
-import { createClipDecoder } from "#src/services/createClipDecoder";
 import { createVoiceSynthesizer } from "#src/services/createVoiceSynthesizer";
-import { getWavBytes } from "#src/services/getWavBytes";
 import { listenVoiceSocket } from "#src/services/listenVoiceSocket";
 import { parseVoiceRequest } from "#src/services/parseVoiceRequest";
-import { readReferenceClip } from "#src/services/readReferenceClip";
 import { readVoiceDevice } from "#src/services/readVoiceDevice";
 import { readVoiceRuntime } from "#src/services/readVoiceRuntime";
 import { createReplyQueue } from "#src/services/replies/createReplyQueue";

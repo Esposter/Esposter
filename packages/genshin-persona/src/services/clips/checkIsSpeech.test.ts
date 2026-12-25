@@ -1,6 +1,6 @@
-import { checkIsSpeech } from "#src/services/checkIsSpeech";
+import { checkIsSpeech } from "#src/services/clips/checkIsSpeech";
+import { createVoiceClip } from "#src/services/clips/createVoiceClip.test";
 import { VOICE_SAMPLE_RATE } from "#src/services/constants";
-import { createVoiceClip } from "#src/services/createVoiceClip.test";
 import { describe, expect, test } from "vitest";
 
 describe(checkIsSpeech, () => {

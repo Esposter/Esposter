@@ -6,7 +6,7 @@ import type { VoiceRuntime } from "#src/models/VoiceRuntime";
 import type { VoiceSynthesizer } from "#src/models/VoiceSynthesizer";
 import type { VoiceSynthesizerOptions } from "#src/models/VoiceSynthesizerOptions";
 
-import { checkIsSpeech } from "#src/services/checkIsSpeech";
+import { checkIsSpeech } from "#src/services/clips/checkIsSpeech";
 import {
   GPU_PROVIDER_FAILURE_REGEX,
   MAX_SPEECH_TOKENS_PER_CHARACTER,

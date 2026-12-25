@@ -1,5 +1,5 @@
+import { getFrameEnergiesDb } from "#src/services/clips/getFrameEnergiesDb";
 import { HOP_SECONDS, VOICE_SAMPLE_RATE } from "#src/services/constants";
-import { getFrameEnergiesDb } from "#src/services/getFrameEnergiesDb";
 import { describe, expect, test } from "vitest";
 
 describe(getFrameEnergiesDb, () => {

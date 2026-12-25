@@ -16,7 +16,7 @@ import {
 import { getCosineSimilarity } from "#src/services/voiceMatch/getCosineSimilarity";
 import { readReferenceCandidates } from "#src/services/voiceMatch/readReferenceCandidates";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { resampleClip } from "genshin-persona/src/services/resampleClip.ts";
+import { resampleClip } from "genshin-persona/src/services/clips/resampleClip.ts";
 
 // One character's reference and its likeness. The profile is the centre of their lines' embeddings; the reference
 // Is the line nearest it among those long and clean enough to condition a clone on — the most typically them —

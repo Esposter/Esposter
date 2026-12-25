@@ -3,8 +3,8 @@ import type { ReplyPiece } from "#src/models/ReplyPiece";
 import type { SpeechRequest } from "#src/models/SpeechRequest";
 import type { VoiceLanguage } from "#src/models/VoiceLanguage";
 
+import { getCharacterReference } from "#src/services/clips/getCharacterReference";
 import { TURNLESS_PIECE } from "#src/services/constants";
-import { getCharacterReference } from "#src/services/getCharacterReference";
 import { readVolume } from "#src/services/readVolume";
 
 // What a hook sends to be spoken or warmed: the character the session speaks as, with the reference the card or

@@ -1,7 +1,7 @@
-import { checkIsAudible } from "#src/services/checkIsAudible";
+import { checkIsAudible } from "#src/services/clips/checkIsAudible";
+import { createVoiceClip } from "#src/services/clips/createVoiceClip.test";
+import { getFrameEnergiesDb } from "#src/services/clips/getFrameEnergiesDb";
 import { VOICE_SAMPLE_RATE } from "#src/services/constants";
-import { createVoiceClip } from "#src/services/createVoiceClip.test";
-import { getFrameEnergiesDb } from "#src/services/getFrameEnergiesDb";
 import { describe, expect, test } from "vitest";
 
 const getEnergiesDb = (getSample: (index: number) => number) => getFrameEnergiesDb(createVoiceClip(getSample));

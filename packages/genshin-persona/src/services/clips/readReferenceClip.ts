@@ -2,10 +2,10 @@ import type { ClipDecoder } from "#src/models/ClipDecoder";
 import type { PcmClip } from "#src/models/PcmClip";
 import type { VoiceLanguage } from "#src/models/VoiceLanguage";
 
+import { cutReferenceClip } from "#src/services/clips/cutReferenceClip";
+import { getReferencePath } from "#src/services/clips/getReferencePath";
+import { resampleClip } from "#src/services/clips/resampleClip";
 import { MAX_REFERENCE_SECONDS, VOICE_SAMPLE_RATE } from "#src/services/constants";
-import { cutReferenceClip } from "#src/services/cutReferenceClip";
-import { getReferencePath } from "#src/services/getReferencePath";
-import { resampleClip } from "#src/services/resampleClip";
 import { readLongestStoryStem } from "#src/services/wiki/readLongestStoryStem";
 import { readWikiReferenceClip } from "#src/services/wiki/readWikiReferenceClip";
 import { existsSync, readFileSync } from "node:fs";

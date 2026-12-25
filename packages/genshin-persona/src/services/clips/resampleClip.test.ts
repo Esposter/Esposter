@@ -1,4 +1,4 @@
-import { resampleClip } from "#src/services/resampleClip";
+import { resampleClip } from "#src/services/clips/resampleClip";
 import { describe, expect, test } from "vitest";
 
 describe(resampleClip, () => {

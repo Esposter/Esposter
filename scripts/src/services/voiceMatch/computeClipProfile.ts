@@ -4,7 +4,7 @@ import type { PcmClip } from "genshin-persona/src/models/PcmClip.ts";
 
 import { computeSpeechSeconds } from "#src/services/voiceMatch/computeSpeechSeconds";
 import { getSignalToNoiseDb } from "#src/services/voiceMatch/getSignalToNoiseDb";
-import { getFrameEnergiesDb } from "genshin-persona/src/services/getFrameEnergiesDb.ts";
+import { getFrameEnergiesDb } from "genshin-persona/src/services/clips/getFrameEnergiesDb.ts";
 
 // Everything one clip contributes, read once off the same frames. The clip is already at the model's sample rate;
 // The energies and the embedding are read over all of it; the embedder cuts the embedding to its opening seconds

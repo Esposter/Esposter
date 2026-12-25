@@ -8,6 +8,7 @@ import { checkHasWeights } from "#src/services/checkHasWeights";
 import { checkIsRuntimeInstalled } from "#src/services/checkIsRuntimeInstalled";
 import { getCurrentCharacter } from "#src/services/cli/getCurrentCharacter";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
+import { getCharacterReference } from "#src/services/clips/getCharacterReference";
 import { connectVoiceServer } from "#src/services/connectVoiceServer";
 import {
   MODELS_DIRECTORY,
@@ -20,7 +21,6 @@ import {
 import { createVoiceProgressPrinter } from "#src/services/createVoiceProgressPrinter";
 import { createVoiceSynthesizer } from "#src/services/createVoiceSynthesizer";
 import { deleteVoiceDevice } from "#src/services/deleteVoiceDevice";
-import { getCharacterReference } from "#src/services/getCharacterReference";
 import { getSpeechRequest } from "#src/services/getSpeechRequest";
 import { getWarmRequest } from "#src/services/getWarmRequest";
 import { installVoiceRuntime } from "#src/services/installVoiceRuntime";

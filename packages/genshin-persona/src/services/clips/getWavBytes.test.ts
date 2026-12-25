@@ -1,4 +1,4 @@
-import { getWavBytes } from "#src/services/getWavBytes";
+import { getWavBytes } from "#src/services/clips/getWavBytes";
 import { describe, expect, test } from "vitest";
 
 describe(getWavBytes, () => {
