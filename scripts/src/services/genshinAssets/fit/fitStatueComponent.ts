@@ -2,9 +2,8 @@ import type { MeshSample } from "#src/models/genshinAssets/fit/MeshSample";
 import type { Vector } from "#src/models/shared/Vector";
 import type { StatueStack } from "genshin-engine";
 
-import { computeSurfaceError } from "#src/services/genshinAssets/fit/computeSurfaceError";
 import { fitStatueStack } from "#src/services/genshinAssets/fit/fitStatueStack";
-import { sampleMeshSurface } from "#src/services/genshinAssets/fit/sampleMeshSurface";
+import { scoreStandIn } from "#src/services/genshinAssets/fit/scoreStandIn";
 import { splitBlades } from "#src/services/genshinAssets/fit/splitBlades";
 import { toStackMesh } from "#src/services/genshinAssets/fit/toStackMesh";
 import {
@@ -15,7 +14,6 @@ import {
   STATUE_SCORE_SAMPLE_COUNT,
   STATUE_SECTION_HEIGHT,
 } from "#src/services/genshinAssets/shared/constants";
-import { SHAPE_NORMAL_GATE_DEGREES } from "#src/services/genshinParity/passes/constants";
 
 const UP: Vector = [0, 1, 0];
 // One piece of a mesh as the statue kit's stacks: one upright stack, as a column, a dish or a robe stands, or the piece
@@ -51,14 +49,16 @@ export const fitStatueComponent = (
       );
   });
   const { fit, score } = [fitUpright, ...bladeFits]
-    .map((fitStacks) => {
-      const { faces, vertices } = toStackMesh(fitStacks(() => 0));
-      const { angle, distance } = computeSurfaceError(
+    .map((fitStacks) => ({
+      fit: fitStacks,
+      score: scoreStandIn(
         samples,
-        sampleMeshSurface(vertices, faces, STATUE_SCORE_SAMPLE_COUNT, random),
-      );
-      return { fit: fitStacks, score: distance / STATUE_FIT_DISTANCE_METRES + angle / SHAPE_NORMAL_GATE_DEGREES };
-    })
+        toStackMesh(fitStacks(() => 0)),
+        STATUE_SCORE_SAMPLE_COUNT,
+        random,
+        STATUE_FIT_DISTANCE_METRES,
+      ),
+    }))
     .reduce((best, candidate) => (candidate.score < best.score ? candidate : best));
   return { score, stacks: fit(readColour) };
 };
