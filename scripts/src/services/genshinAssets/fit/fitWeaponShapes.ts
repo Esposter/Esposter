@@ -5,8 +5,8 @@ import { fitWeaponMeshMap } from "#src/services/genshinAssets/fit/fitWeaponMeshM
 import { fitWeaponModels } from "#src/services/genshinAssets/fit/fitWeaponModels";
 import { runFits } from "#src/services/genshinAssets/fit/runFits";
 
-// The weapons' fit: the outlines of their icons, the pairing of each weapon row with its held mesh and each held mesh's
-// Shape, each by the record it publishes
+// The weapons' fit: the regions their icons are drawn from, the pairing of each weapon row with its held mesh and each
+// Held mesh's shape, each by the record it publishes
 export const fitWeaponShapes: DerivedAssetFit = (only, options) =>
   runFits(
     [

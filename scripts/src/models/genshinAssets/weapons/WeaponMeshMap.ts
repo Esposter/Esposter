@@ -1,7 +1,12 @@
-// Which held mesh each weapon row pairs with, by the row's id: the `_Model` mesh its texture folder names where the
-// Asset index holds one, and the ids of the rows it holds none for, recorded as having none in place of a guessed
-// Pairing
+// The held mesh a weapon draws and the folder its own textures are named by, which differ where two weapons share a
+// Mesh
+export interface WeaponMesh {
+  folder: string;
+  mesh: string;
+}
+// Each weapon row's held mesh, by the row's id, and the ids of the rows with none, recorded as having none in place of
+// A guessed pairing
 export interface WeaponMeshMap {
-  weaponIdMeshMap: Record<string, string>;
+  weaponIdMeshMap: Record<string, WeaponMesh>;
   weaponIdsWithoutMesh: number[];
 }

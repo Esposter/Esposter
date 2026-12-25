@@ -114,6 +114,7 @@ export const traceCoveredGrid = (
         Math.abs((nextX - previousX) * (previousY - y) - (previousX - x) * (nextY - previousY)) / chord > tolerance
       );
     });
-    return [simplified];
+    // A loop as thin as the tolerance simplifies to a line or to nothing, which encloses no area
+    return simplified.length < 3 ? [] : [simplified];
   });
 };

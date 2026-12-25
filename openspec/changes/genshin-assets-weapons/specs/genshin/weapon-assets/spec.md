@@ -8,7 +8,7 @@ The recreation SHALL draw each weapon's picture, model and effect from parameter
 
 - **GIVEN** a weapon's icon has been traced to its outline
 - **WHEN** the outline is published
-- **THEN** the record holds the outline's loops
+- **THEN** the record holds the outline's loops, coloured by the weapon's fitted shape
 - **AND** the record holds no pixel of the icon
 
 ### Requirement: A held weapon is drawn from its fitted shape
@@ -30,7 +30,7 @@ A character holding a weapon SHALL show it drawn from its fitted shape, at the h
 
 ### Requirement: A weapon's tile shows its own outline
 
-A weapon's tile and the weapon screen's portrait frame SHALL show the outline of the weapon's icon, in our own shape, over the rarity face.
+A weapon's tile in the bag, the bag's detail panel and Paimon's Bargains SHALL show the outline of the weapon's icon, filled with the colours of the weapon's own fitted shape, over the rarity face.
 
 #### Scenario: A tile shows its weapon's outline
 

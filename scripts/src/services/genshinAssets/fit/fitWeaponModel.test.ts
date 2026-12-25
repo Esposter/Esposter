@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 describe(fitWeaponModel, () => {
+  const FOLDER = "Equip_Sword_";
   const MESH = "Equip_Sword__Model";
   const COLOUR = 0xff0000;
   let assetDirectory: string;
@@ -29,8 +30,8 @@ describe(fitWeaponModel, () => {
 
     await sharp({ create: { background: { b: 0, g: 0, r: 255 }, channels: 3, height: 1, width: 1 } })
       .png()
-      .toFile(join(assetDirectory, AssetType.Texture2D, "Equip_Sword__Tex_Diffuse.png"));
-    const stacks = await fitWeaponModel(assetDirectory, MESH);
+      .toFile(join(assetDirectory, AssetType.Texture2D, `${FOLDER}_Tex_Diffuse.png`));
+    const stacks = await fitWeaponModel(assetDirectory, { folder: FOLDER, mesh: MESH });
 
     expect(new Set(stacks.flatMap(({ sections }) => sections.flatMap(({ colors }) => colors)))).toStrictEqual(
       new Set([COLOUR]),

@@ -222,11 +222,17 @@
       "scope": "talentMultipliers",
       "sha256": "26816f40a7e8d8f81b0a53583df821c831baf097ce6cfe449209697124b9bfed"
     },
+    "weaponShapes/icons": {
+      "bytes": 20326,
+      "extension": ".json",
+      "scope": "weaponShapes/icons",
+      "sha256": "1f77235561401dd43708e1f50d426f10374aafba44c197fd3781c2f200607d8c"
+    },
     "weaponShapes/models": {
-      "bytes": 18076,
+      "bytes": 20851,
       "extension": ".json",
       "scope": "weaponShapes/models",
-      "sha256": "a95f03a92b76b80fb10b4796278467000405aaa1c36b2944280418077d14add1"
+      "sha256": "88f4e9d92521e789b7f3ef5cf530ad95b542b1200cbd4ad8593ec07f486e0d49"
     }
   },
   "objects": {
@@ -3037,12 +3043,6 @@
       "extension": ".json",
       "scope": "weaponRoots/roots",
       "sha256": "af55f10a6948d36753c697dee6d0e26eff007916c702569d626c5dd7923e7be6"
-    },
-    "weaponShapes/icons": {
-      "bytes": 154190,
-      "extension": ".json",
-      "scope": "weaponShapes/icons",
-      "sha256": "4e77788a03cb4c5ddbf1f049c5414e7118dfb79807c64f37cf81dda8f358b181"
     },
     "wildlife/fontaine": {
       "bytes": 4721,

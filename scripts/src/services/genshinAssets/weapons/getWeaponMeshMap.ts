@@ -1,20 +1,20 @@
 import type { ExcelWeaponRow } from "#src/models/genshinAssets/stats/ExcelWeaponRow";
-import type { WeaponMeshMap } from "#src/models/genshinAssets/weapons/WeaponMeshMap";
+import type { WeaponMesh, WeaponMeshMap } from "#src/models/genshinAssets/weapons/WeaponMeshMap";
 
-const TEXTURE_FOLDER_REGEX = /AvatarEquip\/(?<folder>[^/]+)\//u;
-// Each weapon row paired with the mesh named after its texture folder, `<folder>_Model`, that the asset index holds.
-// A row whose folder names no mesh, or that names no folder, is recorded with none: a name guessed from the
-// Weapon's own name would pick the wrong blade
+import { getWeaponTextureFolder } from "#src/services/genshinAssets/weapons/getWeaponTextureFolder";
+
+// Each weapon row paired with the held mesh its texture folder's prefab draws. A row whose folder has no mesh, or that
+// Names no folder, is recorded with none: a name guessed from the weapon's own name would pick the wrong blade
 export const getWeaponMeshMap = (
   rows: readonly Pick<ExcelWeaponRow, "awakenTexture" | "id">[],
-  meshNames: ReadonlySet<string>,
+  folderMeshMap: ReadonlyMap<string, string>,
 ): WeaponMeshMap => {
-  const weaponIdMeshMap: Record<string, string> = {};
+  const weaponIdMeshMap: Record<string, WeaponMesh> = {};
   const weaponIdsWithoutMesh: number[] = [];
   for (const { awakenTexture, id } of rows) {
-    const folder = TEXTURE_FOLDER_REGEX.exec(awakenTexture)?.groups?.folder;
-    const meshName = folder ? `${folder}_Model` : "";
-    if (meshNames.has(meshName)) weaponIdMeshMap[id] = meshName;
+    const folder = getWeaponTextureFolder(awakenTexture);
+    const mesh = folderMeshMap.get(folder);
+    if (mesh) weaponIdMeshMap[id] = { folder, mesh };
     else weaponIdsWithoutMesh.push(id);
   }
   return { weaponIdMeshMap, weaponIdsWithoutMesh };

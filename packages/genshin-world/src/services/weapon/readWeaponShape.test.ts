@@ -5,8 +5,8 @@ import { describe, expect, test } from "vitest";
 describe(readWeaponShape, () => {
   // Silver Light, whose texture folder names a held mesh
   const WEAPON_ID = 11438;
-  // Silver Sword, whose folder names none
-  const UNPAIRED_WEAPON_ID = 11201;
+  // The Flagpole, whose folder and prefab name none
+  const UNPAIRED_WEAPON_ID = 13304;
 
   test("a weapon paired with a held mesh reads its fitted stacks", async () => {
     expect.hasAssertions();

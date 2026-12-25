@@ -569,7 +569,6 @@ export const GameDataKeys = {
   },
   transPoints: { scene3: "transPoints/scene3", unlock: "transPoints/unlock" },
   weaponRoots: { roots: "weaponRoots/roots" },
-  weaponShapes: { icons: "weaponShapes/icons" },
   wildlife: {
     fontaine: "wildlife/fontaine",
     inazuma: "wildlife/inazuma",
@@ -634,7 +633,7 @@ export const GameDataIndexKeys = {
   skillGlyphs: "skillGlyphs",
   talentLabels: "talentLabels",
   talentMultipliers: "talentMultipliers",
-  weaponShapes: { models: "weaponShapes/models" },
+  weaponShapes: { icons: "weaponShapes/icons", models: "weaponShapes/models" },
 } as const;
 
 export type GameDataIndexKey = ValueOfDeep<typeof GameDataIndexKeys>;

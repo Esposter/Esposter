@@ -201,7 +201,7 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
   // The icons its fit traces are exported by `weapon-icons` from the weapon table.
   // A weapon's own unawakened texture is named, since the one prop found to draw its mesh may paint it in another's
   [DerivedAssetComponent.Weapons]: {
-    namePattern: String.raw`^Equip_(Bow|Catalyst|Claymore|Pole|Sword)_\w+_01_Tex_Diffuse$`,
+    namePattern: String.raw`^Equip_(Bow|Catalyst|Claymore|Pole|Sword)_\w+(?<!_\d\d)(_01)?_Tex_Diffuse$`,
     screen: "WeaponScreen",
   },
   [DerivedAssetComponent.WindrestPeak]: DERIVED_WORLD_OPTIONS,
