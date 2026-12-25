@@ -1,11 +1,13 @@
 // oxlint-disable no-restricted-properties -- runtime: the suite sets the argv a hook reads from process.argv itself
-import type { registerQuietExit } from "#src/services/registerQuietExit";
+import type { registerQuietExit } from "#src/services/hooks/registerQuietExit";
 
-import { runHookCommand } from "#src/services/runHookCommand";
+import { runHookCommand } from "#src/services/hooks/runHookCommand";
 import { defineCommand } from "citty";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-vi.mock(import("#src/services/registerQuietExit"), () => ({ registerQuietExit: vi.fn<typeof registerQuietExit>() }));
+vi.mock(import("#src/services/hooks/registerQuietExit"), () => ({
+  registerQuietExit: vi.fn<typeof registerQuietExit>(),
+}));
 
 describe(runHookCommand, () => {
   const ORIGINAL_ARGV = process.argv;

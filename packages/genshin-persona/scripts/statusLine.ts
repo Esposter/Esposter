@@ -1,5 +1,5 @@
-import { readStdinSessionId } from "#src/services/readStdinSessionId";
-import { registerQuietExit } from "#src/services/registerQuietExit";
+import { readStdinSessionId } from "#src/services/hooks/readStdinSessionId";
+import { registerQuietExit } from "#src/services/hooks/registerQuietExit";
 import { formatNameplate } from "#src/services/session/formatNameplate";
 import { readSessionNameplate } from "#src/services/session/readSessionNameplate";
 

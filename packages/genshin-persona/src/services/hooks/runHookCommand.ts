@@ -1,6 +1,6 @@
 import type { ArgsDef, CommandDef } from "citty";
 
-import { registerQuietExit } from "#src/services/registerQuietExit";
+import { registerQuietExit } from "#src/services/hooks/registerQuietExit";
 import { runCommand, showUsage } from "citty";
 
 // A hook's command runs through `runCommand` rather than `runMain`, since `runMain` turns a throw into exit 1.

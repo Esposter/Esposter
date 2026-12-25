@@ -1,10 +1,10 @@
 import { getCard } from "#src/services/cards/getCard";
 import { readPersonaCard } from "#src/services/cards/readPersonaCard";
+import { readStdinSessionId } from "#src/services/hooks/readStdinSessionId";
+import { registerQuietExit } from "#src/services/hooks/registerQuietExit";
 import { readInterfaceLanguage } from "#src/services/language/readInterfaceLanguage";
 import { readLocalization } from "#src/services/language/readLocalization";
 import { readReplyLanguage } from "#src/services/language/readReplyLanguage";
-import { readStdinSessionId } from "#src/services/readStdinSessionId";
-import { registerQuietExit } from "#src/services/registerQuietExit";
 import { readVoiceRemark } from "#src/services/replies/readVoiceRemark";
 import { readRoster } from "#src/services/roster/readRoster";
 import { formatLoreChart } from "#src/services/selection/formatLoreChart";
