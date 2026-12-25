@@ -78,7 +78,10 @@ export const readWaterMeshes = async (component: DerivedAssetComponent): Promise
       [AssetType.GameObject, AnimeStudioExportType.Json],
     ] as const)
       exportBlockByName(block, type, names, join(directory, type), exportType);
-  const files = await readdir(join(directory, AssetType.GameObject));
+  // A block that yields none of the water's objects leaves its folder uncreated, which is a region with no water meshes
+  const gameObjectDirectory = join(directory, AssetType.GameObject);
+  if (!existsSync(gameObjectDirectory)) return [];
+  const files = await readdir(gameObjectDirectory);
   return Promise.all(
     files.flatMap((file) => {
       const name = basename(file, extname(file));
