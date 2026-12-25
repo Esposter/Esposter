@@ -1,6 +1,7 @@
 import type { WeaponIcon } from "#src/models/weapon/WeaponIcon";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { ArchiveSection } from "#src/models/archive/ArchiveSection";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { EMPTY_INVENTORY } from "#src/services/inventory/constants";
@@ -9,6 +10,7 @@ import { flushReads } from "#src/services/shared/flushReads.test";
 import { readPaimonsBargainsRotation } from "#src/services/shop/readPaimonsBargainsRotation";
 import { readWeaponIcon } from "#src/services/weapon/readWeaponIcon";
 import { toWeaponArt } from "#src/services/weapon/toWeaponArt";
+import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
@@ -74,6 +76,21 @@ describe(useWorldWeaponArtStore, () => {
     expect(worldWeaponArtStore.weaponIdArtMap).toStrictEqual(
       new Map([[weaponData.id, toWeaponArt(icon, weaponData.weaponType)]]),
     );
+  });
+
+  test("reads the art of the weapons whose Archive entries are open as the Archive opens", async () => {
+    expect.hasAssertions();
+
+    const { statTables } = await startWeaponArt();
+    const weaponId = takeOne([...statTables.weaponDataMap.keys()]);
+    const worldArchiveStore = useWorldArchiveStore();
+    // An open entry that is an artifact set's, which is no weapon, beside the weapon's
+    worldArchiveStore.archiveProgressMap = new Map([[ArchiveSection.Equipment, new Set([0, weaponId])]]);
+    const worldScreenStore = useWorldScreenStore();
+    worldScreenStore.screenKind = ScreenKind.Archive;
+    await flushReads();
+
+    expect(vi.mocked(readWeaponIcon).mock.calls.map(([, readWeaponId]) => readWeaponId)).toStrictEqual([weaponId]);
   });
 
   test("reads the art of the weapons Paimon's Bargains turns through as its screen opens", async () => {

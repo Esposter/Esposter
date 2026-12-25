@@ -1,8 +1,10 @@
 import type { ItemArtRegion } from "genshin-interface";
 
+import { ArchiveSection } from "#src/models/archive/ArchiveSection";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { readWeaponIcon } from "#src/services/weapon/readWeaponIcon";
 import { toWeaponArt } from "#src/services/weapon/toWeaponArt";
+import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
@@ -12,10 +14,12 @@ import { ItemCategory } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowReactive, watch } from "vue";
 
-// The art of the weapons the open screen lists, by the weapon's id: the bag's own and the ones Paimon's Bargains turns
-// Through. Each is read the first time a screen lists it and held after, so a tile shows its rarity's face alone until
-// Its art is read. The session starts it as it mounts and stops it as it unmounts, so a second session reads its own
+// The art of the weapons the open screen lists, by the weapon's id: the bag's own, the ones Paimon's Bargains turns
+// Through and the ones whose Archive entries are open. Each is read the first time a screen lists it and held after, so
+// A tile shows its rarity's face alone until its art is read. The session starts it as it mounts and stops it as it
+// Unmounts, so a second session reads its own
 export const useWorldWeaponArtStore = defineStore("world/weaponArt", () => {
+  const worldArchiveStore = useWorldArchiveStore();
   const worldRecordsStore = useWorldRecordsStore();
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
@@ -32,7 +36,8 @@ export const useWorldWeaponArtStore = defineStore("world/weaponArt", () => {
     else if (worldScreenStore.screenKind === ScreenKind.PaimonsBargains) {
       const { blackcliffWeaponIds = [], royalWeaponIds = [] } = worldRecordsStore.records.paimonsBargainsRotation ?? {};
       return [...blackcliffWeaponIds, ...royalWeaponIds];
-    }
+    } else if (worldScreenStore.screenKind === ScreenKind.Archive)
+      return [...(worldArchiveStore.archiveProgressMap.get(ArchiveSection.Equipment) ?? [])];
     return [];
   });
   const readWeaponArt = (weaponId: number) => {

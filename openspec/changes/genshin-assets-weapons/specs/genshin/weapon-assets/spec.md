@@ -30,7 +30,7 @@ A character holding a weapon SHALL show it drawn from its fitted shape, at the h
 
 ### Requirement: A weapon's tile shows its own outline
 
-A weapon's tile in the bag, the bag's detail panel and Paimon's Bargains SHALL show the outline of the weapon's icon, filled with the colours of the weapon's own fitted shape, over the rarity face.
+A weapon's tile in the bag, the bag's detail panel, Paimon's Bargains and the Archive SHALL show the outline of the weapon's icon, filled with the colours of the weapon's own fitted shape, over the rarity face.
 
 #### Scenario: A tile shows its weapon's outline
 
@@ -49,6 +49,13 @@ A weapon's tile in the bag, the bag's detail panel and Paimon's Bargains SHALL s
 - **GIVEN** a weapon's icon is traced from its own alpha
 - **WHEN** the outline is fitted
 - **THEN** the outline is loops inside the icon's own unit square
+
+#### Scenario: An open weapon's tile draws the weapon, and a locked one's draws none
+
+- **GIVEN** a weapon whose Archive entry is open and one whose entry is locked
+- **WHEN** the Archive's Equipment section is drawn
+- **THEN** the open weapon's tile shows its outline
+- **AND** the locked weapon's tile shows the rarity face alone
 
 ### Requirement: A dropped weapon is drawn as its own shape
 

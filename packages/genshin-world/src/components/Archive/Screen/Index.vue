@@ -3,6 +3,7 @@ import type { ArchiveEntry } from "#src/models/archive/ArchiveEntry";
 import type { ArchiveKills } from "#src/models/archive/ArchiveKills";
 import type { ArchiveProgress } from "#src/models/archive/ArchiveProgress";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
+import type { ItemArtRegion } from "genshin-interface";
 import type { GameText } from "genshin-text";
 
 import ArchiveScreenCounter from "#src/components/Archive/Screen/Counter/Index.vue";
@@ -36,6 +37,8 @@ interface Props {
   textMap: Readonly<Record<string, string>>;
   // Each weapon's data by its entry's id: its rarity in stars tints its tile and sets the stars the tile draws
   weaponDataMap: ReadonlyMap<number, WeaponData>;
+  // The art read so far of the weapons whose entries are open, by the weapon's id, each drawn on its tile
+  weaponIdArtMap: ReadonlyMap<number, readonly ItemArtRegion[]>;
 }
 
 const {
@@ -47,6 +50,7 @@ const {
   sectionEntriesMap,
   textMap,
   weaponDataMap,
+  weaponIdArtMap,
 } = defineProps<Props>();
 const emit = defineEmits<{ close: []; readBook: [entryId: number] }>();
 const selectedSection = ref<ArchiveSection>(ArchiveSection.Equipment);
@@ -79,6 +83,12 @@ const checkIsEntryReadable = (entryId: number): boolean =>
 const getEntryKills = (entry: ArchiveEntry): number | undefined =>
   selectedSection.value === ArchiveSection.LivingBeings && checkIsEntryOpened(entry.id)
     ? (killsMap.get(entry.id) ?? 0)
+    : undefined;
+// A weapon's tile draws the weapon once its entry opens, as it reads its name. No other section's entry is a weapon,
+// Though its id can be one's
+const getEntryArt = (entryId: number): readonly ItemArtRegion[] | undefined =>
+  selectedSection.value === ArchiveSection.Equipment && checkIsEntryOpened(entryId)
+    ? weaponIdArtMap.get(entryId)
     : undefined;
 // Each weapon's rarity in stars by its entry's id, derived once from the data map this screen is given
 const entryIdRarityMap = computed(
@@ -113,6 +123,7 @@ const getAdjacentSection = (step: number): ArchiveSection =>
       <ArchiveScreenTile
         v-for="entry of selectedEntries"
         :key="entry.id"
+        :art="getEntryArt(entry.id)"
         :game-text
         :is-dimmed="dimmedEntryIds.has(entry.id)"
         :is-new="newEntryIds.has(entry.id)"

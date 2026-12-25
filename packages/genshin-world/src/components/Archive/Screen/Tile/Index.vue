@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import type { ItemArtRegion } from "genshin-interface";
 import type { GameText } from "genshin-text";
 
 import { TWO_LINE_NAME_LENGTH } from "#src/services/archive/constants";
-import { GameButton, GameButtonKind, ItemRarityFaceGradientMap } from "genshin-interface";
+import { GameButton, GameButtonKind, ItemArt, ItemRarityFaceGradientMap } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 import { computed } from "vue";
 
 interface Props {
+  // The regions the entry's art is drawn from, absent for an entry with none or one not opened yet
+  art?: readonly ItemArtRegion[] | undefined;
   // The game's words in the reader's language, which the tile's "New" badge is set in
   gameText: GameText;
   // Whether the tile is drawn dimmed
@@ -35,7 +38,7 @@ const faceStyle = computed(() => ({
 
 <template>
   <!-- A four or five star weapon's tile takes its face gradient from the item tile, which owns the gradients. The
-    two and three star tiles keep the flat tints in the stylesheet -->
+    rest take theirs from the stylesheet -->
   <GameButton
     class="tile"
     :aria-pressed="isSelected"
@@ -46,6 +49,7 @@ const faceStyle = computed(() => ({
     tip=""
     @click="emit('click')"
   >
+    <ItemArt v-if="art" class="art" :regions="art" />
     <span class="name" :data-two-lines="name.length > TWO_LINE_NAME_LENGTH || undefined">
       <span class="label">{{ name }}</span>
       <span v-if="kills !== undefined" class="kills">×{{ kills }}</span>
@@ -56,13 +60,16 @@ const faceStyle = computed(() => ({
 </template>
 
 <style scoped>
+/* A one, two or three star face runs from its top left to its bottom right, each end read off the still where the
+   weapons leave the face bare */
 .tile {
   position: relative;
   display: flex;
   margin: 0;
   padding: 0;
   border: none;
-  background: #595d67;
+  border-radius: calc(var(--unit) * 5);
+  background: linear-gradient(145deg, rgb(91 94 106), rgb(132 131 137) calc(var(--unit) * 150));
   color: inherit;
   cursor: inherit;
   font: inherit;
@@ -70,11 +77,22 @@ const faceStyle = computed(() => ({
 }
 
 .tile[data-rarity="2"] {
-  background: #507a71;
+  background: linear-gradient(145deg, rgb(80 112 109), rgb(80 142 120) calc(var(--unit) * 150));
 }
 
 .tile[data-rarity="3"] {
-  background: #4f6a8f;
+  background: linear-gradient(145deg, rgb(81 95 131), rgb(75 125 159) calc(var(--unit) * 150));
+}
+
+/* The name's band curls up into the face's bottom right corner */
+.tile::after {
+  position: absolute;
+  top: calc(var(--unit) * 89);
+  right: 0;
+  width: calc(var(--unit) * 22);
+  height: calc(var(--unit) * 22);
+  background: radial-gradient(circle at top left, transparent calc(var(--unit) * 21.5), #e5e4dd calc(var(--unit) * 22));
+  content: "";
 }
 
 .tile[data-dimmed] {
@@ -91,12 +109,23 @@ const faceStyle = computed(() => ({
   outline: calc(var(--unit) * 2) solid #f4f7ff;
 }
 
+/* The art fills the square from the tile's top, and its foot runs behind the name's band */
+.art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: calc(var(--unit) * 5) calc(var(--unit) * 5) 0 0;
+}
+
 .name {
+  position: relative;
   display: flex;
   width: 100%;
   height: calc(var(--unit) * 29);
   padding: 0 calc(var(--unit) * 4);
-  border-radius: 0 0 calc(var(--unit) * 4) calc(var(--unit) * 4);
+  border-radius: 0 0 calc(var(--unit) * 5) calc(var(--unit) * 5);
   background: #e5e4dd;
   color: #2b2f3a;
   font-size: calc(var(--unit) * 17.5);
@@ -133,17 +162,16 @@ const faceStyle = computed(() => ({
 /* The stars sit centred on the band's top edge, one for each of the weapon's stars */
 .stars {
   position: absolute;
-  top: calc(var(--unit) * 96);
+  top: calc(var(--unit) * 95);
   right: 0;
   left: 0;
   display: flex;
   justify-content: center;
-  gap: calc(var(--unit));
 }
 
 .star {
-  width: calc(var(--unit) * 18);
-  height: calc(var(--unit) * 18);
+  width: calc(var(--unit) * 19.6);
+  height: calc(var(--unit) * 20.9);
   background: #fbcd3f;
   clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
 }

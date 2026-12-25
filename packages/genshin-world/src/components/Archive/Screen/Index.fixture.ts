@@ -5,6 +5,7 @@ import { ArchiveSection } from "#src/models/archive/ArchiveSection";
 import { ArchiveTextLoaderMap } from "#src/services/archive/ArchiveTextLoaderMap";
 import { readArchiveEntries } from "#src/services/archive/readArchiveEntries";
 import { readStatTables } from "#src/services/character/readStatTables";
+import { readWeaponIdArtMap } from "#src/services/weapon/readWeaponIdArtMap.fixture";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
 
 const sectionEntriesMap = await readArchiveEntries(GAME_DATA_LOCAL_BASE_URL);
@@ -29,4 +30,8 @@ export const props = {
   sectionEntriesMap,
   textMap,
   weaponDataMap,
+  weaponIdArtMap: await readWeaponIdArtMap(
+    equipmentEntryIds.filter((id) => weaponDataMap.has(id)),
+    weaponDataMap,
+  ),
 };
