@@ -1,4 +1,4 @@
-import { drawLoreChoice } from "#src/services/drawLoreChoice";
+import { drawLoreChoice } from "#src/services/selection/drawLoreChoice";
 import { describe, expect, test } from "vitest";
 
 describe(drawLoreChoice, () => {

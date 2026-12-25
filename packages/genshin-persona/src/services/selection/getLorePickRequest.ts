@@ -5,7 +5,7 @@ import type { ChoiceCriteria, ChoiceQuestion, SystemOneRequest } from "@typesafe
 
 import english from "#src/localizations/english";
 import { HABIT_SEPARATOR, LORE_PICK_INSTRUCTIONS } from "#src/services/constants";
-import { getBirthdayNote } from "#src/services/getBirthdayNote";
+import { getBirthdayNote } from "#src/services/selection/getBirthdayNote";
 import { choice } from "@typesafe-ai/sdk";
 
 // One question over the whole roster. A character is described to the tier by the habits their card was written

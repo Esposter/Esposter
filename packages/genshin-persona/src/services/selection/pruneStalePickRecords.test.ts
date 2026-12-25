@@ -2,7 +2,7 @@ import type { PickRecord } from "#src/models/PickRecord";
 
 import { PICK_RETENTION_DAYS } from "#src/services/constants";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { pruneStalePickRecords } from "#src/services/pruneStalePickRecords";
+import { pruneStalePickRecords } from "#src/services/selection/pruneStalePickRecords";
 import { describe, expect, test } from "vitest";
 
 const getIsoDate = (daysAfterEpoch: number) => TEST_EPOCH_DATE.add({ days: daysAfterEpoch }).toString();

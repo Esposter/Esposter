@@ -1,8 +1,8 @@
 import type { BirthdayCandidate } from "#src/models/BirthdayCandidate";
 import type { Character } from "#src/models/Character";
 
-import { getDaysUntil } from "#src/services/getDaysUntil";
-import { parseBirthday } from "#src/services/parseBirthday";
+import { getDaysUntil } from "#src/services/selection/getDaysUntil";
+import { parseBirthday } from "#src/services/selection/parseBirthday";
 import { hashString } from "#src/util/hashString";
 
 // Whoever's birthday is nearest to today. A tie goes to the birthday still ahead over the one just passed, and

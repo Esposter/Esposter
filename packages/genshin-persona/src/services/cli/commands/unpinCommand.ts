@@ -4,7 +4,7 @@ import { GenshinVerb } from "#src/models/GenshinVerb";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { switchSessionCharacter } from "#src/services/cli/switchSessionCharacter";
 import { deletePin } from "#src/services/deletePin";
-import { pickCurrentCharacter } from "#src/services/pickCurrentCharacter";
+import { pickCurrentCharacter } from "#src/services/selection/pickCurrentCharacter";
 import { defineCommand } from "citty";
 
 export const unpinCommand: SubCommandsDef[string] = defineCommand({

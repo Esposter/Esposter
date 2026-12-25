@@ -2,8 +2,8 @@ import type { Character } from "#src/models/Character";
 import type { ResolvedLocalization } from "#src/models/ResolvedLocalization";
 
 import { BIRTHDAY_DATE_FORMAT, UPCOMING_BIRTHDAYS_DAYS } from "#src/services/constants";
-import { getDaysUntil } from "#src/services/getDaysUntil";
-import { parseBirthday } from "#src/services/parseBirthday";
+import { getDaysUntil } from "#src/services/selection/getDaysUntil";
+import { parseBirthday } from "#src/services/selection/parseBirthday";
 
 // The other birthdays within the week ahead, nearest first, as one line of the welcome — the runners-up the
 // Birthday pick measured and dropped; "" when the week holds none. The session's own character is left out because

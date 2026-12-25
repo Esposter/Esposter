@@ -2,10 +2,10 @@ import type { Nameplate } from "#src/models/Nameplate";
 
 import { getSessionNameplate } from "#src/services/getSessionNameplate";
 import { readInterfaceLanguage } from "#src/services/readInterfaceLanguage";
-import { readPickRecords } from "#src/services/readPickRecords";
 import { readPin } from "#src/services/readPin";
 import { readGenshinDbVersion } from "#src/services/roster/readGenshinDbVersion";
 import { readRosterCache } from "#src/services/roster/readRosterCache";
+import { readPickRecords } from "#src/services/selection/readPickRecords";
 
 // The session's character off the state files and the roster cache, never the game data, which costs the better part
 // Of a second to load: the session's record, else the pin, else the birthday pick standing in while the start hook is

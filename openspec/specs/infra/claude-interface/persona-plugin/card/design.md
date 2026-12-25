@@ -53,12 +53,12 @@ The card is the per-character half of the persona and the output style is the in
 
 ## Key files
 
-| File                                                               | Role                                                                                                                                 |
-| :----------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-persona/output-styles/in-character.md`           | The standing voice rules, forced on while the plugin is enabled: spoken lines, and everything else plain                             |
-| `packages/genshin-persona/src/models/PersonaCard.ts`               | The card's shape, split by reader: habits for the model, verbs and reference for the person; no lines                                |
-| `packages/genshin-persona/src/services/getSessionStartOutput.ts`   | The two readers' subsets: the whole card and the character line as context, the nameplate, note, remarks and greeting as the welcome |
-| `packages/genshin-persona/src/services/formatUpcomingBirthdays.ts` | The other birthdays of the week ahead, nearest first, "" for a week with none                                                        |
-| `packages/genshin-persona/src/services/readVoiceRemark.ts`         | The voice line off the state files, absent until a dub is set up                                                                     |
-| `packages/genshin-persona/skills/genshin-author/SKILL.md`          | How a persona card is written                                                                                                        |
-| `packages/genshin-persona/src/personaCards/`                       | Authored persona cards, one typed module per character that has one                                                                  |
+| File                                                                         | Role                                                                                                                                 |
+| :--------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-persona/output-styles/in-character.md`                     | The standing voice rules, forced on while the plugin is enabled: spoken lines, and everything else plain                             |
+| `packages/genshin-persona/src/models/PersonaCard.ts`                         | The card's shape, split by reader: habits for the model, verbs and reference for the person; no lines                                |
+| `packages/genshin-persona/src/services/getSessionStartOutput.ts`             | The two readers' subsets: the whole card and the character line as context, the nameplate, note, remarks and greeting as the welcome |
+| `packages/genshin-persona/src/services/selection/formatUpcomingBirthdays.ts` | The other birthdays of the week ahead, nearest first, "" for a week with none                                                        |
+| `packages/genshin-persona/src/services/readVoiceRemark.ts`                   | The voice line off the state files, absent until a dub is set up                                                                     |
+| `packages/genshin-persona/skills/genshin-author/SKILL.md`                    | How a persona card is written                                                                                                        |
+| `packages/genshin-persona/src/personaCards/`                                 | Authored persona cards, one typed module per character that has one                                                                  |

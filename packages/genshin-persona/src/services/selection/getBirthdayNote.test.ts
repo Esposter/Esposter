@@ -1,7 +1,7 @@
 import english from "#src/localizations/english";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { getBirthdayNote } from "#src/services/getBirthdayNote";
 import { readLocalization } from "#src/services/readLocalization";
+import { getBirthdayNote } from "#src/services/selection/getBirthdayNote";
 import { describe, expect, test } from "vitest";
 
 describe(getBirthdayNote, () => {

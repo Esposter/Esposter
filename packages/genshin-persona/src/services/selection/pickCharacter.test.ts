@@ -1,6 +1,6 @@
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { createBirthdayCharacter } from "#src/services/createBirthdayCharacter.test";
-import { pickCharacter } from "#src/services/pickCharacter";
+import { createBirthdayCharacter } from "#src/services/selection/createBirthdayCharacter.test";
+import { pickCharacter } from "#src/services/selection/pickCharacter";
 import { describe, expect, test } from "vitest";
 
 describe(pickCharacter, () => {

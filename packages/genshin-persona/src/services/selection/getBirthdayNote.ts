@@ -2,8 +2,8 @@ import type { ResolvedLocalization } from "#src/models/ResolvedLocalization";
 
 import { GameTextKey } from "#src/generated/genshinText/models/GameTextKey";
 import { BIRTHDAY_DATE_FORMAT } from "#src/services/constants";
-import { getDaysUntil } from "#src/services/getDaysUntil";
-import { parseBirthday } from "#src/services/parseBirthday";
+import { getDaysUntil } from "#src/services/selection/getDaysUntil";
+import { parseBirthday } from "#src/services/selection/parseBirthday";
 
 // The plugin's aside, in brackets so it reads as a caption beside the character's own line: the date the person
 // May ask about, and the distance that says why this character was picked. It is the plugin speaking rather than

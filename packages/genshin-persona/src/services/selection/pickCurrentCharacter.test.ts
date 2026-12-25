@@ -1,11 +1,11 @@
-import type { pickCharacter as basePickCharacter } from "#src/services/pickCharacter";
-import type { pickCharacterByLore as basePickCharacterByLore } from "#src/services/pickCharacterByLore";
-import type { readTypeSafeKey as baseReadTypeSafeKey } from "#src/services/readTypeSafeKey";
+import type { pickCharacter as basePickCharacter } from "#src/services/selection/pickCharacter";
+import type { pickCharacterByLore as basePickCharacterByLore } from "#src/services/selection/pickCharacterByLore";
+import type { readTypeSafeKey as baseReadTypeSafeKey } from "#src/services/selection/readTypeSafeKey";
 import type { ChoiceResponse } from "@typesafe-ai/sdk";
 
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
 import { createCharacter } from "#src/services/createCharacter.test";
-import { pickCurrentCharacter } from "#src/services/pickCurrentCharacter";
+import { pickCurrentCharacter } from "#src/services/selection/pickCurrentCharacter";
 import { describe, expect, test, vi } from "vitest";
 
 const { pickCharacter, pickCharacterByLore, readTypeSafeKey } = vi.hoisted(() => ({
@@ -14,11 +14,11 @@ const { pickCharacter, pickCharacterByLore, readTypeSafeKey } = vi.hoisted(() =>
   readTypeSafeKey: vi.fn<typeof baseReadTypeSafeKey>(),
 }));
 
-vi.mock(import("#src/services/pickCharacter"), () => ({ pickCharacter }));
+vi.mock(import("#src/services/selection/pickCharacter"), () => ({ pickCharacter }));
 
-vi.mock(import("#src/services/pickCharacterByLore"), () => ({ pickCharacterByLore }));
+vi.mock(import("#src/services/selection/pickCharacterByLore"), () => ({ pickCharacterByLore }));
 
-vi.mock(import("#src/services/readTypeSafeKey"), () => ({ readTypeSafeKey }));
+vi.mock(import("#src/services/selection/readTypeSafeKey"), () => ({ readTypeSafeKey }));
 
 describe(pickCurrentCharacter, () => {
   const key = "a";

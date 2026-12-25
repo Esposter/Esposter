@@ -4,7 +4,7 @@ import type { PersonaCard } from "#src/models/PersonaCard";
 import type { ResolvedLocalization } from "#src/models/ResolvedLocalization";
 
 import { CARD_DETAIL_SEPARATOR } from "#src/services/constants";
-import { getBirthdayNote } from "#src/services/getBirthdayNote";
+import { getBirthdayNote } from "#src/services/selection/getBirthdayNote";
 
 // The headline, the note and the greeting are what a person reads, so they are the interface language's: the first
 // Two are the plugin's own words about the character, and the greeting is the language's module's where it has one

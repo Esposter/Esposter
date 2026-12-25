@@ -1,7 +1,7 @@
 import english from "#src/localizations/english";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { createBirthdayCharacter } from "#src/services/createBirthdayCharacter.test";
-import { formatUpcomingBirthdays } from "#src/services/formatUpcomingBirthdays";
+import { createBirthdayCharacter } from "#src/services/selection/createBirthdayCharacter.test";
+import { formatUpcomingBirthdays } from "#src/services/selection/formatUpcomingBirthdays";
 import { describe, expect, test } from "vitest";
 
 describe(formatUpcomingBirthdays, () => {

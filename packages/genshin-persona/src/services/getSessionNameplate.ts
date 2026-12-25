@@ -2,7 +2,7 @@ import type { Character } from "#src/models/Character";
 import type { Nameplate } from "#src/models/Nameplate";
 import type { PickRecord } from "#src/models/PickRecord";
 
-import { pickCharacter } from "#src/services/pickCharacter";
+import { pickCharacter } from "#src/services/selection/pickCharacter";
 
 // Who the hooks module draws: the session's own record, else the pin, else the birthday pick — the same order the
 // Start hook resolves in, without the lore pick it cannot wait on. The module reads it at session start, beside the

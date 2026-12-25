@@ -1,7 +1,7 @@
 import type { ChoiceResponse } from "@typesafe-ai/sdk";
 
 import { createCharacter } from "#src/services/createCharacter.test";
-import { getLoreRates } from "#src/services/getLoreRates";
+import { getLoreRates } from "#src/services/selection/getLoreRates";
 import { describe, expect, test } from "vitest";
 
 describe(getLoreRates, () => {

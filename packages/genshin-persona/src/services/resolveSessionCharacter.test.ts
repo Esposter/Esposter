@@ -1,8 +1,8 @@
 import type { PickRecord } from "#src/models/PickRecord";
-import type { pickCurrentCharacter as basePickCurrentCharacter } from "#src/services/pickCurrentCharacter";
-import type { readPickRecords as baseReadPickRecords } from "#src/services/readPickRecords";
 import type { readPin as baseReadPin } from "#src/services/readPin";
-import type { writePickRecords as baseWritePickRecords } from "#src/services/writePickRecords";
+import type { pickCurrentCharacter as basePickCurrentCharacter } from "#src/services/selection/pickCurrentCharacter";
+import type { readPickRecords as baseReadPickRecords } from "#src/services/selection/readPickRecords";
+import type { writePickRecords as baseWritePickRecords } from "#src/services/selection/writePickRecords";
 
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
 import { createCharacter } from "#src/services/createCharacter.test";
@@ -18,13 +18,13 @@ const { pickCurrentCharacter, readPickRecords, readPin, writePickRecords } = vi.
 
 // The state file stands in as an array every double reads and writes, which is what lets a second session write
 // Into it while this one waits on its pick; the pick itself is the network the wait is on
-vi.mock(import("#src/services/readPickRecords"), () => ({ readPickRecords }));
+vi.mock(import("#src/services/selection/readPickRecords"), () => ({ readPickRecords }));
 
-vi.mock(import("#src/services/writePickRecords"), () => ({ writePickRecords }));
+vi.mock(import("#src/services/selection/writePickRecords"), () => ({ writePickRecords }));
 
 vi.mock(import("#src/services/readPin"), () => ({ readPin }));
 
-vi.mock(import("#src/services/pickCurrentCharacter"), () => ({ pickCurrentCharacter }));
+vi.mock(import("#src/services/selection/pickCurrentCharacter"), () => ({ pickCurrentCharacter }));
 
 describe(resolveSessionCharacter, () => {
   const sessionId = "sessionId";

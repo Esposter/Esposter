@@ -1,7 +1,7 @@
 import type { LoreRate } from "#src/models/LoreRate";
 
 import english from "#src/localizations/english";
-import { formatLoreChart } from "#src/services/formatLoreChart";
+import { formatLoreChart } from "#src/services/selection/formatLoreChart";
 import { describe, expect, test } from "vitest";
 
 describe(formatLoreChart, () => {
