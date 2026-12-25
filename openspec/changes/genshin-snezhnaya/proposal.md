@@ -2,7 +2,7 @@
 
 ## Why
 
-Snezhnaya is the newest nation in the game, and its region is built on the terrain, water, sky and weather passes that the other nations use. Its look is what sets it apart: cold is the standing weather, warm torches light its settlements against it, and its birches and tundra grass cover the land. Its capital waits on the game's data, so the region lands in order, starting with Everfrozen Earth once Snezhnograd is found.
+Snezhnaya is the newest nation in the game, and its region is built on the terrain, water, sky and weather passes that the other nations use. Its look is what sets it apart: cold is the standing weather, warm torches light its settlements against it, and its birches and tundra grass cover the land. Its capital stands in the game's data at its own waypoints, so the region lands in order, starting with Everfrozen Earth and Snezhnograd.
 
 ## What Changes
 
@@ -12,7 +12,7 @@ Snezhnaya's region looks and reads as the cold, torch-lit nation it is, with its
 - Each settlement's Kresnik's Torch shows as a warm light, the brightest point in a pale scene.
 - Birch forests, dark conifers on the peaks and tundra grass through the snow give the region its vegetation.
 - The world map lists Snezhnaya's areas by the game's names.
-- Everfrozen Earth is built with Snezhnograd and its palace once the game's data places the capital.
+- Everfrozen Earth is built with Snezhnograd and its palace.
 
 ## Capabilities
 
@@ -20,7 +20,6 @@ Snezhnaya's region looks and reads as the cold, torch-lit nation it is, with its
 
 ## Waiting on
 
-- The `snezhnaya-capital` re-extraction finding Snezhnograd in the game's data.
 - Game data: `game-exports` and `parity-page` (per the change's needs).
 
 ## Impact

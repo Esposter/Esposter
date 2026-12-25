@@ -11,5 +11,5 @@
 
 ## 3. Snezhnograd
 
-- [ ] 3.1 Build Everfrozen Earth with Snezhnograd and the Zapolyarny Palace. Verify: a test named after the scenario 'Snezhnograd's main street is drawn in Everfrozen Earth'. Its place is known, the city's own waypoints ([region buildings](../../specs/genshin/region-buildings/design.md)). Blocked until the `snezhnaya-capital` re-extraction reads the city there.
+- [ ] 3.1 Build Everfrozen Earth with Snezhnograd and the Zapolyarny Palace. Verify: a test named after the scenario 'Snezhnograd's main street is drawn in Everfrozen Earth'. Its place is known, the city's own waypoints ([region buildings](../../specs/genshin/region-buildings/design.md)). The extraction holds the city's placements, meshes and textures. The witness beside it predates them, so `genshin:assets witness snezhnaya` is run first.
 - [ ] 3.2 Build Volkodlak Tundra and White Birch Snowgrave, then Fellfrost Peak and Flamefeather Valley, in that order. Verify: tests named after the scenarios 'Tundra grass shows through the snow in Volkodlak Tundra' and 'A birch forest stands in snow'.

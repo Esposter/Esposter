@@ -53,7 +53,7 @@ Snezhnograd's main street, the Zapolyarny Palace, The Korolevskiy Theater, Centr
 
 **Still to build, in order:**
 
-1. **Snezhnograd, its torches and its birches**, once the `snezhnaya-capital` re-extraction finds the city in the game's data.
+1. **Snezhnograd, its torches and its birches.** `genshin:assets extract snezhnaya` reads the city where its waypoints stand: its streams, the `Area_Zd_Build_*` parts they place and those parts' textures, the capital's own under `Area_Zd_Build_ZDB_*` (`{data-root}/genshin-parity/extracted/snezhnaya/`).
 
 ## Sources
 

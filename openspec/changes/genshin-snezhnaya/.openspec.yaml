@@ -4,4 +4,3 @@ x-phase: 5
 x-model: claude-haiku-5-5
 x-needs: [game-exports, parity-page]
 x-touches: ["packages/genshin-world/src/services/snezhnaya/**"]
-x-waiting: "the snezhnaya-capital re-extraction finding Snezhnograd in the game's data"
