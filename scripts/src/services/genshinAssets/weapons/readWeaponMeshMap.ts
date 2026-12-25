@@ -16,8 +16,8 @@ import { getWeaponTextureFolder } from "#src/services/genshinAssets/weapons/getW
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { parseCabMap } from "#src/services/recreation/animeStudio/parseCabMap";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
-import { existsSync, readdirSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { readdir, readFile } from "node:fs/promises";
 import { basename, extname, join } from "node:path";
 
 // Which held mesh each weapon row pairs with. A mesh named after the row's texture folder is that weapon's own. A
@@ -44,13 +44,15 @@ export const readWeaponMeshMap = async (): Promise<WeaponMeshMap> => {
         .map(({ block }) => join(layoutDirectory, basename(block, extname(block)), AssetType.GameObject)),
     ),
   ].filter((directory) => existsSync(directory));
-  const prefabFiles = new Set(
-    blockDirectories.flatMap((directory) =>
-      readdirSync(directory).filter((file) =>
-        readdirSync(join(directory, file)).some((dump) => sharingNames.has(basename(dump, extname(dump)))),
-      ),
-    ),
-  );
+  const prefabFiles = new Set<string>();
+  /* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one block's folders are listed at a
+     time, each naming up to thousands of dumps */
+  for (const directory of blockDirectories)
+    for (const file of await readdir(directory)) {
+      const dumps = await readdir(join(directory, file));
+      if (dumps.some((dump) => sharingNames.has(basename(dump, extname(dump))))) prefabFiles.add(file);
+    }
+  /* oxlint-enable sequential-loops/no-await-in-loop */
   const [sceneLayout, cabMap] = await Promise.all([
     readSceneLayout(layoutDirectory, (file) => prefabFiles.has(file)),
     readFile(CAB_MAP_PATH),
