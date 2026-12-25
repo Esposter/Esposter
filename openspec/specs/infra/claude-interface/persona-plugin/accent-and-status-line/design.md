@@ -29,7 +29,7 @@ flowchart LR
 | File                                                                 | Role                                                                                               |
 | :------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- |
 | `packages/genshin-persona/scripts/statusLine.ts`                     | The status line a person names in their settings: the session's nameplate                          |
-| `packages/genshin-persona/src/services/formatNameplate.ts`           | The nameplate: the name in the character's colour on a tonal badge that carries its own contrast   |
-| `packages/genshin-persona/src/services/getNameplateColor.ts`         | The character's own colour, else the element's — the one lookup the accent and the nameplate share |
+| `packages/genshin-persona/src/services/session/formatNameplate.ts`   | The nameplate: the name in the character's colour on a tonal badge that carries its own contrast   |
+| `packages/genshin-persona/src/services/session/getNameplateColor.ts` | The character's own colour, else the element's — the one lookup the accent and the nameplate share |
 | `packages/genshin-persona/src/services/cards/getPersonaCharacter.ts` | The character's colour, else the element's, made readable on a dark terminal                       |
-| `packages/genshin-persona/src/services/CharacterColorMap.ts`         | The one colour the official art hangs on each character, read off the card art                     |
+| `packages/genshin-persona/src/services/session/CharacterColorMap.ts` | The one colour the official art hangs on each character, read off the card art                     |

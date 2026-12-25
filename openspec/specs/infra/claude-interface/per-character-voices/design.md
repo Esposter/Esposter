@@ -71,7 +71,7 @@ The number beside each stem is a validation, not a ranking: the cosine between t
 | `packages/genshin-persona/src/services/readWikiReferenceClip.ts`             | The wiki's clip, kept by dub and stem only once it decodes          |
 | `packages/genshin-persona/src/services/cutOpeningTurn.ts`                    | A dialogue's first turn, cut at the first pause long enough         |
 | `packages/genshin-persona/src/services/readWikiStoryLines.ts`                | A character's lines off their page, a twin's off the Traveler's     |
-| `packages/genshin-persona/src/services/readSessionCharacterName.ts`          | Who the session speaks as, without picking again                    |
+| `packages/genshin-persona/src/services/session/readSessionCharacterName.ts`  | Who the session speaks as, without picking again                    |
 | `packages/genshin-persona/src/models/PersonaReference.ts`                    | The map entry's shape                                               |
 
 ## Notes

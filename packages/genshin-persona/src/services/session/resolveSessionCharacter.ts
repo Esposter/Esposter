@@ -1,11 +1,11 @@
 import type { Character } from "#src/models/Character";
 import type { SessionPick } from "#src/models/SessionPick";
 
-import { readPin } from "#src/services/readPin";
-import { recordSessionCharacter } from "#src/services/recordSessionCharacter";
 import { findCharacterByName } from "#src/services/roster/findCharacterByName";
 import { pickCurrentCharacter } from "#src/services/selection/pickCurrentCharacter";
 import { readPickRecords } from "#src/services/selection/readPickRecords";
+import { readPin } from "#src/services/session/readPin";
+import { recordSessionCharacter } from "#src/services/session/recordSessionCharacter";
 
 // The character this session already has wins outright — recorded against the session id, so a compact or a resume
 // Under the same id keeps the character the conversation started with after midnight, and a `use` or `pin` made inside

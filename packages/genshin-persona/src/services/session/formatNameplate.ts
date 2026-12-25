@@ -6,7 +6,7 @@ import {
   NAMEPLATE_SURFACE,
   NAMEPLATE_TONAL_MIX_PERCENTAGE,
 } from "#src/services/constants";
-import { getNameplateColor } from "#src/services/getNameplateColor";
+import { getNameplateColor } from "#src/services/session/getNameplateColor";
 import { getAnsiBackgroundColor } from "#src/util/getAnsiBackgroundColor";
 import { getAnsiForegroundColor } from "#src/util/getAnsiForegroundColor";
 import { getMixedHexColor } from "#src/util/getMixedHexColor";

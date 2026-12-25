@@ -1,5 +1,5 @@
-import { readPin } from "#src/services/readPin";
 import { readPickRecords } from "#src/services/selection/readPickRecords";
+import { readPin } from "#src/services/session/readPin";
 
 // Who this session is speaking as, read back from what the session start already decided rather than decided
 // Again: this runs after every reply, and a fresh pick can reach the network. A session with no record yet — one

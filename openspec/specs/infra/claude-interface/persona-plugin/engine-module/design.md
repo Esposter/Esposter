@@ -52,9 +52,9 @@ flowchart LR
 
 ## Key files
 
-| File                                                            | Role                                                                                                                               |
-| :-------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-persona/mod/register.ts`                      | The hooks module: the spinner word and hint tip, the character published for the mods, the spoken replies and one command per verb |
-| `packages/genshin-persona/types/index.d.ts`                     | The state the module publishes, and the shapes the status and spinner scripts print                                                |
-| `packages/genshin-persona/scripts/status.ts`                    | The session's character as JSON for the module, and whether it is the session's own record; never the game data                    |
-| `packages/genshin-persona/src/services/readSessionNameplate.ts` | The session's character off the state files and the roster cache, read by both the status and the status-line scripts              |
+| File                                                                    | Role                                                                                                                               |
+| :---------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-persona/mod/register.ts`                              | The hooks module: the spinner word and hint tip, the character published for the mods, the spoken replies and one command per verb |
+| `packages/genshin-persona/types/index.d.ts`                             | The state the module publishes, and the shapes the status and spinner scripts print                                                |
+| `packages/genshin-persona/scripts/status.ts`                            | The session's character as JSON for the module, and whether it is the session's own record; never the game data                    |
+| `packages/genshin-persona/src/services/session/readSessionNameplate.ts` | The session's character off the state files and the roster cache, read by both the status and the status-line scripts              |

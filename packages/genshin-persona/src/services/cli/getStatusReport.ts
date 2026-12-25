@@ -4,12 +4,12 @@ import type { StatusReport } from "#src/models/StatusReport";
 import { getLanguageDisplayName } from "#src/generated/genshinText/services/getLanguageDisplayName";
 import { checkIsMuted } from "#src/services/checkIsMuted";
 import { checkIsRuntimeInstalled } from "#src/services/checkIsRuntimeInstalled";
-import { readPin } from "#src/services/readPin";
 import { readReplyLanguage } from "#src/services/readReplyLanguage";
 import { readVoiceDevice } from "#src/services/readVoiceDevice";
 import { readVoiceLanguage } from "#src/services/readVoiceLanguage";
 import { readVolume } from "#src/services/readVolume";
-import { resolveSessionCharacter } from "#src/services/resolveSessionCharacter";
+import { readPin } from "#src/services/session/readPin";
+import { resolveSessionCharacter } from "#src/services/session/resolveSessionCharacter";
 
 // Every knob in one read, for the verbs that report rather than change: the status verb, and either language verb
 // Given no argument

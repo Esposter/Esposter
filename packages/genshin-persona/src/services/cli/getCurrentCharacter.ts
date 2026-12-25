@@ -1,9 +1,9 @@
 import type { Character } from "#src/models/Character";
 import type { GenshinContext } from "#src/models/GenshinContext";
 
-import { readPin } from "#src/services/readPin";
-import { resolveSessionCharacter } from "#src/services/resolveSessionCharacter";
 import { findCharacterByName } from "#src/services/roster/findCharacterByName";
+import { readPin } from "#src/services/session/readPin";
+import { resolveSessionCharacter } from "#src/services/session/resolveSessionCharacter";
 
 // This session's character when run inside one, else the pin, else a fresh pick: the resolution the start hook runs,
 // So `today` answers who is speaking now. Under the lore pick a fresh ask may answer differently, which is the point

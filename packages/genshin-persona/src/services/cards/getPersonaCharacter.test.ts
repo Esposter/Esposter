@@ -1,6 +1,6 @@
 import { ElementColorMap } from "#src/generated/genshinText/services/ElementColorMap";
 import { getPersonaCharacter } from "#src/services/cards/getPersonaCharacter";
-import { CharacterColorMap } from "#src/services/CharacterColorMap";
+import { CharacterColorMap } from "#src/services/session/CharacterColorMap";
 import { assert, describe, expect, test } from "vitest";
 
 describe(getPersonaCharacter, () => {

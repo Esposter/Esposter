@@ -1,18 +1,18 @@
 import { getCard } from "#src/services/cards/getCard";
 import { readPersonaCard } from "#src/services/cards/readPersonaCard";
 import { deliverWarmRequest } from "#src/services/deliverWarmRequest";
-import { getSessionStartOutput } from "#src/services/getSessionStartOutput";
 import { readInterfaceLanguage } from "#src/services/readInterfaceLanguage";
 import { readLocalization } from "#src/services/readLocalization";
 import { readReplyLanguage } from "#src/services/readReplyLanguage";
 import { readStdinSessionId } from "#src/services/readStdinSessionId";
 import { readVoiceRemark } from "#src/services/readVoiceRemark";
 import { registerQuietExit } from "#src/services/registerQuietExit";
-import { resolveSessionCharacter } from "#src/services/resolveSessionCharacter";
 import { readRoster } from "#src/services/roster/readRoster";
 import { formatLoreChart } from "#src/services/selection/formatLoreChart";
 import { formatUpcomingBirthdays } from "#src/services/selection/formatUpcomingBirthdays";
 import { getLoreRates } from "#src/services/selection/getLoreRates";
+import { getSessionStartOutput } from "#src/services/session/getSessionStartOutput";
+import { resolveSessionCharacter } from "#src/services/session/resolveSessionCharacter";
 
 // A session no character can be found for — the data unreadable, or a roster with no birthday on it — starts with
 // No card, and the output style answers plainly

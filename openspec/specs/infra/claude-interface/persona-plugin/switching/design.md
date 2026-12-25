@@ -26,6 +26,6 @@ flowchart LR
 
 ## Key files
 
-| File                                                              | Role                                                                                      |
-| :---------------------------------------------------------------- | :---------------------------------------------------------------------------------------- |
-| `packages/genshin-persona/src/services/recordSessionCharacter.ts` | The one writer of a session's record, for the start hook and for `use`, `pin` and `unpin` |
+| File                                                                      | Role                                                                                      |
+| :------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------- |
+| `packages/genshin-persona/src/services/session/recordSessionCharacter.ts` | The one writer of a session's record, for the start hook and for `use`, `pin` and `unpin` |

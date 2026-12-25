@@ -59,13 +59,13 @@ The hook reads one package and one state directory under the user's Claude home:
 
 ## Key files
 
-| File                                                                      | Role                                                                                                     |
-| :------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-persona/scripts/pick.ts`                                | The session-start entrypoint: resolve the character, print the card, never fail                          |
-| `packages/genshin-persona/src/services/getSessionNameplate.ts`            | The nameplate's resolution, never another session's record                                               |
-| `packages/genshin-persona/src/services/selection/pickCharacter.ts`        | The nearest-birthday pick and its two tie-breaks                                                         |
-| `packages/genshin-persona/src/services/resolveSessionCharacter.ts`        | The session's record, then the pin, then a fresh pick; whichever it is, the session records it           |
-| `packages/genshin-persona/src/services/selection/pickCurrentCharacter.ts` | The lore pick with a key, asked afresh each start, else the birthday pick                                |
-| `packages/genshin-persona/src/services/selection/getLorePickRequest.ts`   | The one choice over the roster and the state it is asked over                                            |
-| `packages/genshin-persona/src/services/selection/drawLoreChoice.ts`       | The draw over the tier's odds, weighted by them alone                                                    |
-| `packages/genshin-persona/src/services/selection/formatLoreChart.ts`      | The tier's answer as a bar chart: the choice first, the runners-up by probability, three aligned columns |
+| File                                                                       | Role                                                                                                     |
+| :------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-persona/scripts/pick.ts`                                 | The session-start entrypoint: resolve the character, print the card, never fail                          |
+| `packages/genshin-persona/src/services/session/getSessionNameplate.ts`     | The nameplate's resolution, never another session's record                                               |
+| `packages/genshin-persona/src/services/selection/pickCharacter.ts`         | The nearest-birthday pick and its two tie-breaks                                                         |
+| `packages/genshin-persona/src/services/session/resolveSessionCharacter.ts` | The session's record, then the pin, then a fresh pick; whichever it is, the session records it           |
+| `packages/genshin-persona/src/services/selection/pickCurrentCharacter.ts`  | The lore pick with a key, asked afresh each start, else the birthday pick                                |
+| `packages/genshin-persona/src/services/selection/getLorePickRequest.ts`    | The one choice over the roster and the state it is asked over                                            |
+| `packages/genshin-persona/src/services/selection/drawLoreChoice.ts`        | The draw over the tier's odds, weighted by them alone                                                    |
+| `packages/genshin-persona/src/services/selection/formatLoreChart.ts`       | The tier's answer as a bar chart: the choice first, the runners-up by probability, three aligned columns |

@@ -4,10 +4,10 @@ import { checkIsSilent } from "#src/services/checkIsSilent";
 import { deliverVoiceRequest } from "#src/services/deliverVoiceRequest";
 import { getSpeechRequest } from "#src/services/getSpeechRequest";
 import { parseHookInput } from "#src/services/parseHookInput";
-import { readSessionCharacterName } from "#src/services/readSessionCharacterName";
 import { readStdin } from "#src/services/readStdin";
 import { readVoiceLanguage } from "#src/services/readVoiceLanguage";
 import { registerQuietExit } from "#src/services/registerQuietExit";
+import { readSessionCharacterName } from "#src/services/session/readSessionCharacterName";
 
 // The MessageDisplay hook, run on every flushed piece of a reply and waited on by the display, so it does the least
 // A hook can: the gates, which are file reads, and the piece's markdown handed to the synthesizer. The piece goes

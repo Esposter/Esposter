@@ -5,7 +5,7 @@ import { findNamedCharacter } from "#src/services/cli/findNamedCharacter";
 import { printCard } from "#src/services/cli/printCard";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { switchSessionCharacter } from "#src/services/cli/switchSessionCharacter";
-import { writePin } from "#src/services/writePin";
+import { writePin } from "#src/services/session/writePin";
 import { defineCommand } from "citty";
 
 export const pinCommand: SubCommandsDef[string] = defineCommand({

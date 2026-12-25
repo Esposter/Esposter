@@ -1,12 +1,12 @@
 import type { PickRecord } from "#src/models/PickRecord";
-import type { readPin as baseReadPin } from "#src/services/readPin";
 import type { pickCurrentCharacter as basePickCurrentCharacter } from "#src/services/selection/pickCurrentCharacter";
 import type { readPickRecords as baseReadPickRecords } from "#src/services/selection/readPickRecords";
 import type { writePickRecords as baseWritePickRecords } from "#src/services/selection/writePickRecords";
+import type { readPin as baseReadPin } from "#src/services/session/readPin";
 
 import { createCharacter } from "#src/services/cards/createCharacter.test";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { resolveSessionCharacter } from "#src/services/resolveSessionCharacter";
+import { resolveSessionCharacter } from "#src/services/session/resolveSessionCharacter";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const { pickCurrentCharacter, readPickRecords, readPin, writePickRecords } = vi.hoisted(() => ({
@@ -22,7 +22,7 @@ vi.mock(import("#src/services/selection/readPickRecords"), () => ({ readPickReco
 
 vi.mock(import("#src/services/selection/writePickRecords"), () => ({ writePickRecords }));
 
-vi.mock(import("#src/services/readPin"), () => ({ readPin }));
+vi.mock(import("#src/services/session/readPin"), () => ({ readPin }));
 
 vi.mock(import("#src/services/selection/pickCurrentCharacter"), () => ({ pickCurrentCharacter }));
 

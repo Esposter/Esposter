@@ -1,7 +1,7 @@
 import { ElementColorMap } from "#src/generated/genshinText/services/ElementColorMap";
-import { CharacterColorMap } from "#src/services/CharacterColorMap";
 import { ANSI_RESET, NAMEPLATE_PREFIX } from "#src/services/constants";
-import { formatNameplate } from "#src/services/formatNameplate";
+import { CharacterColorMap } from "#src/services/session/CharacterColorMap";
+import { formatNameplate } from "#src/services/session/formatNameplate";
 import { getAnsiBackgroundColor } from "#src/util/getAnsiBackgroundColor";
 import { getAnsiForegroundColor } from "#src/util/getAnsiForegroundColor";
 import { assert, describe, expect, test } from "vitest";

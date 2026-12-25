@@ -3,7 +3,7 @@ import type { PickRecord } from "#src/models/PickRecord";
 
 import { createCharacter } from "#src/services/cards/createCharacter.test";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { getSessionNameplate } from "#src/services/getSessionNameplate";
+import { getSessionNameplate } from "#src/services/session/getSessionNameplate";
 import { describe, expect, test } from "vitest";
 
 describe(getSessionNameplate, () => {

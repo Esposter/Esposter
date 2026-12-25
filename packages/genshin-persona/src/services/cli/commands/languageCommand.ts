@@ -9,15 +9,15 @@ import { printCard } from "#src/services/cli/printCard";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { DEFAULT_LANGUAGE } from "#src/services/constants";
 import { readLocalization } from "#src/services/readLocalization";
-import { readPin } from "#src/services/readPin";
 import { readVoiceLanguage } from "#src/services/readVoiceLanguage";
-import { recordSessionCharacter } from "#src/services/recordSessionCharacter";
-import { resolveSessionCharacter } from "#src/services/resolveSessionCharacter";
 import { findCharacterByName } from "#src/services/roster/findCharacterByName";
 import { readRoster } from "#src/services/roster/readRoster";
+import { readPin } from "#src/services/session/readPin";
+import { recordSessionCharacter } from "#src/services/session/recordSessionCharacter";
+import { resolveSessionCharacter } from "#src/services/session/resolveSessionCharacter";
+import { writePin } from "#src/services/session/writePin";
 import { VoiceLanguageNameMap } from "#src/services/VoiceLanguageNameMap";
 import { writeInterfaceLanguage } from "#src/services/writeInterfaceLanguage";
-import { writePin } from "#src/services/writePin";
 import { defineCommand } from "citty";
 
 export const languageCommand: SubCommandsDef[string] = defineCommand({
