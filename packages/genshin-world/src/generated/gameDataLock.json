@@ -1124,12 +1124,6 @@
       "scope": "gcgText/Vietnamese",
       "sha256": "107bfb0f53d97335c4447252f9483712a0cb84610e990002bd93ded0e8d99dfa"
     },
-    "ground/fontaine": {
-      "bytes": 92159,
-      "extension": ".json",
-      "scope": "ground/fontaine",
-      "sha256": "0589e098b8b75ccd96fb17f6af9689d89a7dbab5753f3cf0cea3db2d90838a61"
-    },
     "ground/fontaine/belleau-region": {
       "bytes": 100667,
       "extension": ".json",
@@ -1146,7 +1140,7 @@
       "bytes": 157507,
       "extension": ".json",
       "scope": "ground/fontaine/court-of-fontaine-region",
-      "sha256": "7fcd59b28ba859b5b4b2ad050116019c6b6b24eba4a827e682ae05933c303dc3"
+      "sha256": "dae248ee5a3dfada77d8570e49859735c7ce95d2bf789c04f34f4c9bf7e696ee"
     },
     "ground/fontaine/erinnyes-forest": {
       "bytes": 126201,
