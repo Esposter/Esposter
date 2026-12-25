@@ -45,6 +45,7 @@ import { takeOne } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
+import * as canvasFrame from "vue-canvas-frame-headless";
 
 // The editor's keys are bound on the page's window, so a key is pressed on the element that has focus and bubbles up to
 // It
@@ -59,11 +60,6 @@ const editorRoot = (component: Pick<VueWrapper, "element">) => {
   if (!root) throw new Error("The editor draws no root");
 
   return root;
-};
-// The frame's keys stop at its document, as an iframe's do, so the one the canvas forwards is the only copy the window
-// Gets
-const stopAtFrame = (event: KeyboardEvent) => {
-  event.stopPropagation();
 };
 // The size class is read from the display composable, so a test says how small the window is before the editor mounts
 const display = vi.hoisted(() => ({ isCompact: false, isMobile: false }));
@@ -85,13 +81,32 @@ describe("pageBuilderEditor", () => {
   // The settings tabs are the inspector's, which the layout names by its region's name
   const settingsTabs = `[role="tablist"][aria-label="${PAGE_BUILDER_REGION_NAME_MAP[PAGE_BUILDER_REGION_ID_MAP.Inspector]}"] [role="tab"]`;
   const problemRows = '[role="dialog"] button';
-  // The canvas hears its keys on the document its content is drawn in, which happy-dom gives the iframe no page for, so
-  // The frame is drawn as its own slot in the app's document, where a key pressed on the canvas reaches its listener
-  const FrameStub = defineComponent(
-    (_props, { slots }) =>
-      () =>
-        h("div", slots.default?.()),
-  );
+  const mountCanvas = async () => {
+    // Happy-dom tears down an iframe before Vue can unmount its teleported children. A separate document
+    // Survives teardown but shares the parent window, so stop the original key there as an iframe would
+    const canvas = document.implementation.createHTMLDocument();
+    canvas.addEventListener("keydown", (event) => {
+      event.stopPropagation();
+    });
+    vi.spyOn(canvasFrame, "useCanvasFrame").mockReturnValue({
+      frameBody: computed(() => canvas.body),
+      frameStyle: computed(() => ({})),
+      loaded: Promise.resolve(),
+    });
+    const resourceId = v7();
+    const { setDocument } = usePageBuilderDocumentStore();
+    setDocument(resourceId, webpageKind, {
+      content: [createTestTextNode(TEST_ROOT_TEXT_ID, {}), createTestTextNode(TEST_OTHER_ID, {})],
+      root: TEST_ROOT,
+    });
+    const { setSelectedNodeId } = usePageBuilderCanvasStore();
+    setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
+    await mountSuspendedInHost(PageBuilderEditor, {
+      attachTo: document.body,
+      props: { kind: webpageKind, resourceId },
+    });
+    return { canvas: canvas.body, resourceId };
+  };
 
   beforeEach(() => {
     display.isCompact = false;
@@ -584,26 +599,10 @@ describe("pageBuilderEditor", () => {
   test("enter on a button in the canvas frame activates it rather than editing the selected text", async () => {
     expect.hasAssertions();
 
-    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
-    const { getEditingNodeId, setSelectedNodeId } = pageBuilderCanvasStore;
-    const pageBuilderDocumentStore = usePageBuilderDocumentStore();
-    const { setDocument } = pageBuilderDocumentStore;
-
-    const resourceId = v7();
-    setDocument(resourceId, webpageKind, {
-      content: [
-        { props: { content: TEST_TEXT_CONTENT, elementId: "", id: TEST_ROOT_TEXT_ID }, type: WebpageNodeType.Text },
-      ],
-      root: TEST_ROOT,
-    });
-    setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspendedInHost(PageBuilderEditor, {
-      attachTo: document.body,
-      global: { stubs: { PageBuilderCanvasFrame: FrameStub } },
-      props: { kind: webpageKind, resourceId },
-    });
-    const button = document.createElement("button");
-    component.get('[aria-label="Canvas of the page"]').element.append(button);
+    const { canvas, resourceId } = await mountCanvas();
+    const { getEditingNodeId } = usePageBuilderCanvasStore();
+    const button = canvas.ownerDocument.createElement("button");
+    canvas.append(button);
 
     await pressKey({ key: "Enter" }, button);
 
@@ -644,36 +643,40 @@ describe("pageBuilderEditor", () => {
     component.unmount();
   });
 
+  test("arrow down in the canvas selects the next block", async () => {
+    expect.hasAssertions();
+
+    const { canvas, resourceId } = await mountCanvas();
+    const { getSelectedNodeId } = usePageBuilderCanvasStore();
+
+    await pressKey({ key: "ArrowDown" }, canvas);
+
+    expect(getSelectedNodeId(resourceId)).toBe(TEST_OTHER_ID);
+  });
+
+  test("alt arrow down in the canvas moves the selected block and keeps it selected", async () => {
+    expect.hasAssertions();
+
+    const { canvas, resourceId } = await mountCanvas();
+    const { getSelectedNodeId } = usePageBuilderCanvasStore();
+    const { getDocument } = usePageBuilderDocumentStore();
+
+    await pressKey({ altKey: true, key: "ArrowDown" }, canvas);
+
+    expect(getDocument(resourceId)?.content.map(({ props }) => props.id)).toStrictEqual([
+      TEST_OTHER_ID,
+      TEST_ROOT_TEXT_ID,
+    ]);
+    expect(getSelectedNodeId(resourceId)).toBe(TEST_ROOT_TEXT_ID);
+  });
+
   test("a keydown forwarded from the canvas deletes the selected node", async () => {
     expect.hasAssertions();
 
-    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
-    const { setSelectedNodeId } = pageBuilderCanvasStore;
-    const pageBuilderDocumentStore = usePageBuilderDocumentStore();
-    const { getDocument, setDocument } = pageBuilderDocumentStore;
+    const { canvas, resourceId } = await mountCanvas();
+    const { getDocument } = usePageBuilderDocumentStore();
 
-    const resourceId = v7();
-    setDocument(resourceId, webpageKind, {
-      content: [
-        { props: { content: TEST_TEXT_CONTENT, elementId: "", id: TEST_ROOT_TEXT_ID }, type: WebpageNodeType.Text },
-        { props: { content: TEST_TEXT_CONTENT, elementId: "", id: TEST_OTHER_ID }, type: WebpageNodeType.Text },
-      ],
-      root: TEST_ROOT,
-    });
-    setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspendedInHost(PageBuilderEditor, {
-      attachTo: document.body,
-      global: { stubs: { PageBuilderCanvasFrame: FrameStub } },
-      props: { kind: webpageKind, resourceId },
-    });
-
-    // A key in an iframe never reaches the window that holds it, so the window hears only the copy the canvas forwards
-    document.addEventListener("keydown", stopAtFrame);
-    onTestFinished(() => {
-      document.removeEventListener("keydown", stopAtFrame);
-    });
-
-    await pressKey({ key: "Delete" }, component.get('[aria-label="Canvas of the page"]').element);
+    await pressKey({ key: "Delete" }, canvas);
 
     expect(getDocument(resourceId)?.content.map(({ props }) => props.id)).toStrictEqual([TEST_OTHER_ID]);
   });
@@ -681,26 +684,10 @@ describe("pageBuilderEditor", () => {
   test("a keydown forwarded from the canvas starts a text edit on enter", async () => {
     expect.hasAssertions();
 
-    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
-    const { getEditingNodeId, setSelectedNodeId } = pageBuilderCanvasStore;
-    const pageBuilderDocumentStore = usePageBuilderDocumentStore();
-    const { setDocument } = pageBuilderDocumentStore;
+    const { canvas, resourceId } = await mountCanvas();
+    const { getEditingNodeId } = usePageBuilderCanvasStore();
 
-    const resourceId = v7();
-    setDocument(resourceId, webpageKind, {
-      content: [
-        { props: { content: TEST_TEXT_CONTENT, elementId: "", id: TEST_ROOT_TEXT_ID }, type: WebpageNodeType.Text },
-      ],
-      root: TEST_ROOT,
-    });
-    setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    const component = await mountSuspendedInHost(PageBuilderEditor, {
-      attachTo: document.body,
-      global: { stubs: { PageBuilderCanvasFrame: FrameStub } },
-      props: { kind: webpageKind, resourceId },
-    });
-
-    await pressKey({ key: "Enter" }, component.get('[aria-label="Canvas of the page"]').element);
+    await pressKey({ key: "Enter" }, canvas);
 
     expect(getEditingNodeId(resourceId)).toBe(TEST_ROOT_TEXT_ID);
   });

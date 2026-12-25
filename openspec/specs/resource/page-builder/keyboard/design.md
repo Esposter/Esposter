@@ -33,13 +33,14 @@ The page builder's keys. Each key the editor and the canvas take is a registered
 ## Not built
 
 - The canvas is a sandboxed frame, so its keys never reach the window where the commands bind. The frame keeps one listener for its arrows and Escape and hands every other key to the editor by dispatching it again on the window. That hand-off is the one step outside the commands mechanism.
-- The two frame scenarios, "Arrow down in the frame selects the next node" and "Alt with an arrow in the frame is handed to the editor", have no unit test, because the test environment cannot tear down a loaded frame document cleanly. They wait for a package browser suite.
+- The editor tests give the canvas a separate document through `useCanvasFrame`. It survives iframe removal in happy-dom. Its keydown listener stops the original event at the document boundary so only the editor can forward it. Arrow down changes the selection. Alt with Arrow down moves the block and keeps it selected.
 
 ## Key files
 
 | File                                                                    | Role                                                                                             |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | `apps/web/app/composables/pageBuilder/usePageBuilderKeyCommands.ts`     | the editor's commands, the Enter that starts a text edit, and the frame's hand-off to the window |
+| `apps/web/app/components/PageBuilder/Editor.test.ts`                    | frame navigation, modified arrows, Delete and Enter                                              |
 | `apps/web/app/components/PageBuilder/Canvas/Index.vue`                  | the frame's arrows and Escape, the canvas's listed commands and the hand-off of every other key  |
 | `apps/web/app/components/PageBuilder/Editor.vue`                        | the shell's Enter and the keys the composables register                                          |
 | `apps/web/app/composables/pageBuilder/usePageBuilderEditor.ts`          | the delete confirmation's state, which the editor's keys wait on                                 |
