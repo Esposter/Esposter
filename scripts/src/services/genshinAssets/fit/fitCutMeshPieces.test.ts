@@ -126,20 +126,4 @@ describe(fitCutMeshPieces, () => {
 
     expect(Math.max(...widths) - Math.min(...widths)).toBeCloseTo(CELL_METRES);
   });
-
-  test("a piece of no area draws nothing", () => {
-    expect.hasAssertions();
-
-    const stacks = fitCutMeshPieces(
-      [
-        [1, 0, 0],
-        [2, 0, 0],
-        [3, 0, 0],
-      ],
-      [[0, 1, 2]],
-      readFaceColour,
-    );
-
-    expect(stacks).toStrictEqual([]);
-  });
 });

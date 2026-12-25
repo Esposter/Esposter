@@ -12,7 +12,7 @@ const toMiddle = (first: Readonly<Vector>, second: Readonly<Vector>): Vector => 
 ];
 // The axes a mesh's surface spreads along, from the greatest spread to the least, exact rather than read off points
 // Drawn from it, so a symmetrical mesh's axes are its own: a face spreads as the middles of its three edges do, each
-// Weighing a third of its area. A mesh of no area spreads along none
+// Weighing a third of its area
 export const computeMeshAxes = (vertices: readonly Vector[], faces: readonly Vector[]): Vector3[] => {
   const points: Vector[] = [];
   const weights: number[] = [];
@@ -22,5 +22,5 @@ export const computeMeshAxes = (vertices: readonly Vector[], faces: readonly Vec
     points.push(toMiddle(first, second), toMiddle(second, third), toMiddle(third, first));
     weights.push(weight, weight, weight);
   }
-  return weights.some((weight) => weight > 0) ? computePrincipalAxes(points, weights).axes : [];
+  return computePrincipalAxes(points, weights).axes;
 };
