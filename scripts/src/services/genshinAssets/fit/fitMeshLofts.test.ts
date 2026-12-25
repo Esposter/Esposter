@@ -7,26 +7,22 @@ import { takeOne } from "@esposter/shared";
 import { BoxGeometry, ExtrudeGeometry, PlaneGeometry, Shape } from "three";
 import { describe, expect, test } from "vitest";
 
-describe(fitMeshLofts, () => {
-  const readWhite = (): Vector => [1, 1, 1];
-  // A geometry's corners and triangles, its index followed where it has one
-  const toMesh = (geometry: BoxGeometry | ExtrudeGeometry | PlaneGeometry): { faces: Vector[]; vertices: Vector[] } => {
-    const { array } = geometry.toNonIndexed().getAttribute("position");
-    const vertices = Array.from({ length: array.length / 3 }, (_vertex, index): Vector => [
-      takeOne(array, index * 3),
-      takeOne(array, index * 3 + 1),
-      takeOne(array, index * 3 + 2),
-    ]);
-    return {
-      faces: Array.from({ length: vertices.length / 3 }, (_face, face): Vector => [
-        face * 3,
-        face * 3 + 1,
-        face * 3 + 2,
-      ]),
-      vertices,
-    };
+const readWhite = (): Vector => [1, 1, 1];
+// A geometry's corners and triangles, its index followed where it has one
+const toMesh = (geometry: BoxGeometry | ExtrudeGeometry | PlaneGeometry): { faces: Vector[]; vertices: Vector[] } => {
+  const { array } = geometry.toNonIndexed().getAttribute("position");
+  const vertices = Array.from({ length: array.length / 3 }, (_vertex, index): Vector => [
+    takeOne(array, index * 3),
+    takeOne(array, index * 3 + 1),
+    takeOne(array, index * 3 + 2),
+  ]);
+  return {
+    faces: Array.from({ length: vertices.length / 3 }, (_face, face): Vector => [face * 3, face * 3 + 1, face * 3 + 2]),
+    vertices,
   };
+};
 
+describe(fitMeshLofts, () => {
   test("reads a box as one loft of two rings, drawn whole in its colour", () => {
     expect.hasAssertions();
 

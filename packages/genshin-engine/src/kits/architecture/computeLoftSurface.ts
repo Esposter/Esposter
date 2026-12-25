@@ -31,35 +31,36 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
   const rotation = new Quaternion();
   let vertex = 0;
   let triangle = 0;
+  // Writes one corner of a loft, in the colour and the rotation the loft being written set
+  const writeCorner = ({ outline, rings }: Loft, ring: number, side: number): void => {
+    const [height, minX, minZ, maxX, maxZ] = takeOne(rings, ring);
+    const [x, z] = takeOne(outline, side % outline.length);
+    corner
+      .set(minX + (maxX - minX) * x, height, minZ + (maxZ - minZ) * z)
+      .applyQuaternion(rotation)
+      .toArray(positions, vertex * 3);
+    color.toArray(colors, vertex * 3);
+    vertex++;
+  };
   for (const [index, loft] of lofts.entries()) {
     const { outline, rings } = loft;
     const cornerCount = outline.length;
     const sideCount = getLoftFaceCount(loft) - 2;
     color.set(loft.color);
     rotation.fromArray(loft.rotation).normalize();
-    const writeCorner = (ring: number, side: number): void => {
-      const [height, minX, minZ, maxX, maxZ] = takeOne(rings, ring);
-      const [x, z] = takeOne(outline, side % cornerCount);
-      corner
-        .set(minX + (maxX - minX) * x, height, minZ + (maxZ - minZ) * z)
-        .applyQuaternion(rotation)
-        .toArray(positions, vertex * 3);
-      color.toArray(colors, vertex * 3);
-      vertex++;
-    };
     for (const face of takeOne(loftFaces, index)) {
       const start = vertex;
       if (face < sideCount) {
         const ring = Math.floor(face / cornerCount);
         const side = face % cornerCount;
-        writeCorner(ring, side);
-        writeCorner(ring, side + 1);
-        writeCorner(ring + 1, side + 1);
-        writeCorner(ring + 1, side);
+        writeCorner(loft, ring, side);
+        writeCorner(loft, ring, side + 1);
+        writeCorner(loft, ring + 1, side + 1);
+        writeCorner(loft, ring + 1, side);
       } else {
         const isHead = face > sideCount;
         for (let side = 0; side < cornerCount; side++)
-          writeCorner(isHead ? rings.length - 1 : 0, isHead ? side : cornerCount - 1 - side);
+          writeCorner(loft, isHead ? rings.length - 1 : 0, isHead ? side : cornerCount - 1 - side);
       }
       // A face's normal is its corners' area vector (Newell's), which holds for a side whose ring has closed to a point
       normal.set(0, 0, 0);

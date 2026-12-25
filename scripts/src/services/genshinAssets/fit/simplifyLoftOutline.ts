@@ -9,7 +9,7 @@ const MIN_CORNERS = 4;
 // No more than `LOFT_MAX_CORNERS` and every corner left is worth its share of the outline's rectangle. A triangle and
 // A rectangle keep theirs
 export const simplifyLoftOutline = (outline: readonly OutlinePoint[], rectangleArea: number): OutlinePoint[] => {
-  const corners = [...outline];
+  let corners = [...outline];
   while (corners.length > MIN_CORNERS) {
     let leastArea = Infinity;
     let leastIndex = 0;
@@ -22,7 +22,7 @@ export const simplifyLoftOutline = (outline: readonly OutlinePoint[], rectangleA
       leastIndex = index;
     }
     if (corners.length <= LOFT_MAX_CORNERS && leastArea > rectangleArea * LOFT_CORNER_AREA_SHARE) break;
-    corners.splice(leastIndex, 1);
+    corners = corners.toSpliced(leastIndex, 1);
   }
   return corners;
 };

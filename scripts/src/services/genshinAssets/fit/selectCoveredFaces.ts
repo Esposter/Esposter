@@ -52,7 +52,7 @@ export const selectCoveredFaces = (
     sum.covered += (area * coveredCount) / COVER_WEIGHTS.length;
     faceAreas.set(face, sum);
   }
-  return Array.from(faceAreas).flatMap(([face, { area, covered }]) =>
+  return [...faceAreas].flatMap(([face, { area, covered }]) =>
     area > 0 && covered >= area * LOFT_FACE_COVER_SHARE ? [face] : [],
   );
 };

@@ -48,6 +48,8 @@ const ownWaters = computed(() =>
 const ownWaterBoxes = computed(() => ownWaters.value.map((waters) => computeWaterBox(waters)));
 const ownWaterGeometries = computed(() => ownWaters.value.map((waters) => createWaterSurfacesGeometry(waters)));
 useDrawnGeometries(ownWaterGeometries);
+// The one uniform every water and wet thing reads the level by, written here alone
+const { level } = waterUniforms;
 const underwaterFogState = createUnderwaterFogState();
 const eye = new Vector3();
 const eyePoint = new Vector2();
@@ -58,7 +60,7 @@ useSceneFrame(({ camera }) => {
   eyePoint.set(eye.x, eye.z);
   sea.position.set(Math.round(eye.x), seaLevel, Math.round(eye.z));
   sea.visible = !ownWaterBoxes.value.some((box) => box.containsPoint(eyePoint));
-  waterUniforms.level.value = getWaterLevel(eye.x, eye.z);
+  level.value = getWaterLevel(eye.x, eye.z);
   updateUnderwaterFog(eye.y, waterUniforms, fogUniforms, underwaterFogState);
 });
 </script>

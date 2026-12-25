@@ -13,7 +13,7 @@ const toVectors = (values: ArrayLike<number>): Vector[] =>
     takeOne(values, index * 3 + 2),
   ]);
 // Lofts' surface as the kit draws it, with the face of its loft each triangle belongs to
-export const toLoftMesh = (lofts: readonly Except<Loft, "color">[]): SurfaceMesh & { faceIndices: Uint32Array } => {
+export const toLoftMesh = (lofts: readonly Except<Loft, "color">[]): { faceIndices: Uint32Array } & SurfaceMesh => {
   const { faceIndices, indices, positions } = computeLoftSurface(lofts.map((loft) => ({ ...loft, color: 0 })));
   return { faceIndices, faces: toVectors(indices), vertices: toVectors(positions) };
 };

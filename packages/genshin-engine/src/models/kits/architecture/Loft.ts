@@ -1,6 +1,3 @@
-// A ring of a loft: its height along the loft's axis, then the rectangle its outline is stretched over, across that
-// Axis
-export type LoftRing = [height: number, minX: number, minZ: number, maxX: number, maxZ: number];
 // A shape lofted along its own axis: one convex outline in the unit square, stretched at each ring over that ring's
 // Rectangle, so a box, a prism, a column, a gable and a spire are each one outline and a few rings. The outline runs
 // Counterclockwise seen from the axis's head. Its faces are numbered round the outline a band at a time from the foot,
@@ -14,3 +11,6 @@ export interface Loft {
   rings: LoftRing[];
   rotation: [x: number, y: number, z: number, w: number];
 }
+// A ring of a loft: its height along the loft's axis, then the rectangle its outline is stretched over, across that
+// Axis
+export type LoftRing = [height: number, minX: number, minZ: number, maxX: number, maxZ: number];

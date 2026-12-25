@@ -64,7 +64,6 @@ export const VUE_OPTIONS: VueOptions = {
         "packages/genshin-world/src/components/World/Landmark/Rock/Index.vue",
         "packages/genshin-world/src/components/World/Session/Canvas/Loop/Index.vue",
         "packages/genshin-world/src/components/World/StandIns/Index.vue",
-        "packages/genshin-world/src/components/World/Water/Index.vue",
         "packages/vue-phaserjs/src/components/Arc.vue",
         "packages/vue-phaserjs/src/components/Circle.vue",
         "packages/vue-phaserjs/src/components/Ellipse.vue",

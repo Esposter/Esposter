@@ -23,7 +23,7 @@ export const fitLoftPiece = (mesh: SurfaceMesh, tolerance: number): FittedLoft |
   const random = createSeededRandom(LOFT_SEED);
   const getDistance = createSurfaceDistance(mesh);
   const samples = sampleMeshSurface(mesh.vertices, mesh.faces, LOFT_SAMPLE_COUNT, random);
-  let best: (FittedLoft & { cost: number }) | undefined;
+  let best: ({ cost: number } & FittedLoft) | undefined;
   for (const basis of getLoftBases(mesh)) {
     const loft = fitLoft(mesh, basis, tolerance);
     if (!loft) continue;

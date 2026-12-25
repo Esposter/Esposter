@@ -4,6 +4,14 @@ import { computeLoftSurface } from "#src/kits/architecture/computeLoftSurface";
 import { Vector3 } from "three";
 import { describe, expect, test } from "vitest";
 
+// The faces' normals, one a face, each to whole numbers with no negative zero
+const getFaceNormals = (loft: Loft): number[][] => {
+  const { normals } = computeLoftSurface([loft]);
+  return Array.from({ length: normals.length / 12 }, (_face, face) =>
+    Array.from(normals.slice(face * 12, face * 12 + 3), (value) => Math.round(value) || 0),
+  );
+};
+
 describe(computeLoftSurface, () => {
   const box: Loft = {
     color: 0xffffff,
@@ -18,13 +26,6 @@ describe(computeLoftSurface, () => {
       [2, -1, -1, 1, 1],
     ],
     rotation: [0, 0, 0, 1],
-  };
-  // The faces' normals, one a face, each to whole numbers with no negative zero
-  const getFaceNormals = (loft: Loft): number[][] => {
-    const { normals } = computeLoftSurface([loft]);
-    return Array.from({ length: normals.length / 12 }, (_face, face) =>
-      Array.from(normals.slice(face * 12, face * 12 + 3), (value) => Math.round(value) || 0),
-    );
   };
 
   test("faces every side and cap of a box outward", () => {

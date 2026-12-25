@@ -14,6 +14,9 @@ const createRoot = (): Group => {
   return root;
 };
 
+// A bar a metre square and ten long, reaching along its own x from the origin
+const createBarGeometry = (): BoxGeometry => new BoxGeometry(10, 1, 1).translate(5, 0, 0);
+
 describe(createLandmarkCollider, () => {
   const RADIUS = 0.5;
   const capsule = new Capsule(new Vector3(8.75, 0, 0), new Vector3(8.75, 0.5, 0), RADIUS);
@@ -50,9 +53,6 @@ describe(createLandmarkCollider, () => {
 
     expect(travelled).toBe(8.25);
   });
-
-  // A bar a metre square and ten long, reaching along its own x from the origin
-  const createBarGeometry = (): BoxGeometry => new BoxGeometry(10, 1, 1).translate(5, 0, 0);
 
   test("pushes a capsule out of a placed copy where its place turns it", () => {
     expect.hasAssertions();
