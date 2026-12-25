@@ -18,8 +18,8 @@ const MESH_SUFFIX_REGEX = /_Model$/u;
 const DIFFUSE_SUFFIXES: readonly string[] = ["_01_Tex_Diffuse.png", "_Tex_Diffuse.png"];
 // One held mesh as the statue kit's stacks in the mesh's own frame, the frame its prefab hangs it in at rest, painted
 // By the weapon's own unawakened texture. The texture is found by the weapon's name and not by a material: a prop can
-// Draw the mesh in another weapon's colours, and every material a weapon draws its own mesh with, its effects' ones
-// Included, reads this one texture untinted
+// Draw the mesh in another weapon's colours, and the materials a weapon draws its own mesh with read this one texture
+// Untinted, its effects' ones too save for a couple of weapons' glow cards
 export const fitWeaponModel = async (assetDirectory: string, mesh: string): Promise<StatueStack[]> => {
   const folder = mesh.replace(MESH_SUFFIX_REGEX, "");
   const diffusePath = DIFFUSE_SUFFIXES.map((suffix) =>

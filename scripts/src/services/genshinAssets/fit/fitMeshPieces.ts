@@ -42,12 +42,14 @@ export const fitMeshPieces = (
     const pointSamples = sampleMeshSurface(vertices, pieceFaces, sampleCount, random);
     const points = pointSamples.map(({ point }) => point);
     const colours = pointSamples.map(({ face, weights }) => readFaceColour(pieceFaceIndices[face] ?? 0, weights));
-    const samples = sampleMeshSurface(vertices, pieceFaces, options.scoreSampleCount, random);
+    // A piece read by few points is scored on no more
+    const scoreSampleCount = Math.min(options.scoreSampleCount, sampleCount);
+    const samples = sampleMeshSurface(vertices, pieceFaces, scoreSampleCount, random);
     return fitStatueComponent(
       points,
       samples,
       random,
       createNearestColourReader(points, colours, STATUE_COLOUR_NEAREST_COUNT, options.sectionHeight),
-      options,
+      { ...options, scoreSampleCount },
     );
   });

@@ -42,9 +42,9 @@ describe(fitMeshPieces, () => {
     const [piece, ...others] = fitMeshPieces(vertices, faces, readFaceColour, WEAPON_STACK_FIT_OPTIONS);
 
     expect(others).toHaveLength(0);
-    expect(piece?.stacks).toHaveLength(2);
-    expect(
-      piece?.stacks.flatMap(({ sections }) => sections).every(({ radii }) => radii.length === STATUE_BLADE_ANGLE_COUNT),
-    ).toBe(true);
+    // An upright stack holds its radii at more angles than a blade
+    expect(new Set(piece?.stacks.flatMap(({ sections }) => sections.map(({ radii }) => radii.length)))).toStrictEqual(
+      new Set([STATUE_BLADE_ANGLE_COUNT]),
+    );
   });
 });

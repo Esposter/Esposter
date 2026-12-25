@@ -634,6 +634,7 @@ export const GameDataIndexKeys = {
   skillGlyphs: "skillGlyphs",
   talentLabels: "talentLabels",
   talentMultipliers: "talentMultipliers",
+  weaponShapes: { models: "weaponShapes/models" },
 } as const;
 
 export type GameDataIndexKey = ValueOfDeep<typeof GameDataIndexKeys>;

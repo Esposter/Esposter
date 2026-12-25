@@ -221,6 +221,12 @@
       "extension": ".json",
       "scope": "talentMultipliers",
       "sha256": "26816f40a7e8d8f81b0a53583df821c831baf097ce6cfe449209697124b9bfed"
+    },
+    "weaponShapes/models": {
+      "bytes": 18076,
+      "extension": ".json",
+      "scope": "weaponShapes/models",
+      "sha256": "728cd08591a1c8689dfecf674091cf3dc9bfc5c50a8e8c50cd9a6f90d9eafc75"
     }
   },
   "objects": {
