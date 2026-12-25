@@ -25,14 +25,9 @@ export const traceContourRuns = (mesh: EdgedMesh, heights: readonly number[]): C
   for (const [index, height] of heights.entries()) {
     const contours = keepOuterContours(cutMesh(mesh, height));
     const findPart = joinFacesBetween(mesh, belowHeight, height);
-    const parts = contours.map(({ faces: [face = 0] }) => findPart(face));
-    const belowParts = below.map(
-      ({
-        contour: {
-          faces: [face = 0],
-        },
-      }) => findPart(face),
-    );
+    const partOf = ({ faces: [face = 0] }: MeshContour): number => findPart(face);
+    const parts = contours.map((contour) => partOf(contour));
+    const belowParts = below.map(({ contour }) => partOf(contour));
     const previous = below;
     below = contours.map((contour, contourIndex) => {
       const part = parts[contourIndex];
