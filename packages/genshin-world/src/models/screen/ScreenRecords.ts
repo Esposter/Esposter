@@ -11,6 +11,7 @@ import type { HomeBlueprint } from "#src/models/home/HomeBlueprint";
 import type { PaimonsBargainsRotation } from "#src/models/shop/PaimonsBargainsRotation";
 import type { ShopGood } from "#src/models/shop/ShopGood";
 import type { CharacterTrialTables } from "#src/models/trial/CharacterTrialTables";
+import type { RarityRequiredExpsMap } from "#src/models/weapon/RarityRequiredExpsMap";
 import type { WishScheduleEvent } from "#src/models/wish/WishScheduleEvent";
 
 // The records a screen open over the world reads, each read the first time its screen opens and held after, so the
@@ -47,6 +48,8 @@ export interface ScreenRecords {
   // The game's talent upgrades by proud skill group, the level and phase and Mora and items each combat talent's next
   // Level takes, which the character screen levels its talents up by
   talentUpgradeMap: TalentUpgradeMap;
+  // The EXP each rarity's weapons need to rise past each level, which a weapon's page levels it by
+  weaponLevelRequiredExps: RarityRequiredExpsMap;
   // The wish schedule's event banners, each offered by the wish screen only inside its window
   wishSchedule: WishScheduleEvent[];
 }

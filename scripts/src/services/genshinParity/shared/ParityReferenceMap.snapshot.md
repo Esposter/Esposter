@@ -52,7 +52,7 @@ committed.
 | `interaction-prompts-jueyun-chili`     | `InteractionPromptList`     |                                                                           4.63% | 0.954 |  1.79% | 0.2034 |
 | `interaction-prompts-pickup`           | `InteractionPromptList`     |                                                                           5.07% | 0.937 |  2.64% | 0.2181 |
 | `inventory-food`                       | `InventoryScreen`           |                                                                           3.00% | 0.994 |  1.96% | 0.1851 |
-| `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.54% | 0.807 |  2.27% | 0.2448 |
+| `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.38% | 0.857 |  2.07% | 0.2404 |
 | `liyue-harbor-location`                | `WorldScreen`               |                                                                          19.84% | 0.391 | 17.24% | 0.6757 |
 | `loading-startup`                      | `LoadingStartup`            |                                                                           0.07% | 0.765 |  0.04% | 0.0027 |
 | `login-dawn-title`                     | `LoginScreen`               |                                                                          10.83% | 0.460 |  7.81% | 0.4328 |
@@ -86,7 +86,7 @@ committed.
 | `mondstadt-city-location`              | `WorldScreen`               |                                                                          22.94% | 0.314 | 20.86% | 0.6845 |
 | `nasha-town-location`                  | `WorldScreen`               |                                                                          32.68% | 0.291 | 27.56% | 0.7918 |
 | `paimon-menu`                          | `MenuPaimon`                |                                                                           3.73% | 0.930 |  1.92% | 0.2058 |
-| `paimons-bargains-screen`              | `PaimonsBargainsScreen`     |                                                                           6.12% | 0.633 |  3.57% | 0.2770 |
+| `paimons-bargains-screen`              | `PaimonsBargainsScreen`     |                                                                           5.96% | 0.736 |  3.25% | 0.2718 |
 | `party-screen`                         | `PartyScreen`               |                                                                           4.26% | 0.366 |  2.51% | 0.1582 |
 | `people-of-the-springs-location`       | `WorldScreen`               |                                                                          22.29% | 0.222 | 17.64% | 0.7110 |
 | `props-fixture`                        | `PropsFixture`              |                                                                           0.00% | 1.000 |  0.00% | 0.0000 |

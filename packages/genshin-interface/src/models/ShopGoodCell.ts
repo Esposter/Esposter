@@ -1,6 +1,10 @@
+import type { ItemArtRegion } from "#src/models/ItemArtRegion";
+
 // One good a shop sells, as the Shop screen lists it: the game's id for it and its name in the reader's language.
 // Its limit and refresh lines are the game's words for it, where the good has a limit and a refresh.
 export interface ShopGoodCell {
+  // The regions the good's art is drawn from, where it has any
+  art?: readonly ItemArtRegion[] | undefined;
   // Each cost the good is bought with: how many of it, and the name of its currency or item.
   // The item's icon is labelled with that name.
   costs: { count: number; name: string }[];

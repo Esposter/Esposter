@@ -4,6 +4,7 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import { SESSION_TEST_TIMEOUT_MS } from "#src/components/World/Session/constants.test";
 import { createSessionDriver } from "#src/components/World/Session/createSessionDriver.fixture";
 import { Currency } from "#src/models/inventory/Currency";
+import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
 import { QuestId } from "#src/models/quest/QuestId";
 import { genshinSaveSchema } from "#src/models/save/GenshinSave";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
@@ -11,7 +12,15 @@ import { RegionId } from "#src/models/shared/RegionId";
 import { SCRIPTED_FRAME_MS } from "#src/services/dev/constants";
 import { createDevRegistry } from "#src/services/dev/createDevRegistry";
 import { stepFramesUntil } from "#src/services/dev/stepFramesUntil";
-import { EMPTY_CURRENCIES, EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
+import {
+  EMPTY_CURRENCIES,
+  EMPTY_INVENTORY,
+  EMPTY_WALLET,
+  WEAPON_START_ASCENSION,
+  WEAPON_START_EXPERIENCE,
+  WEAPON_START_LEVEL,
+  WEAPON_START_REFINEMENT,
+} from "#src/services/inventory/constants";
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
 import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { RegionIdStatueLandmarkIdMap } from "#src/services/statue/RegionIdStatueLandmarkIdMap";
@@ -58,6 +67,26 @@ const checkIsFadeHeld = (): boolean => document.querySelector(".teleport-fade")?
 describe.skipIf(!webGpuAdapter)("worldSession", () => {
   // A wallet holding one Mora, which a save seeds for a case to read back
   const MORA_WALLET = { ...EMPTY_GENSHIN_SAVE.wallet, currencies: { ...EMPTY_CURRENCIES, [Currency.Mora]: 1 } };
+  // A save whose bag holds one Dull Blade as a player is given it
+  const WEAPON_SAVE: GenshinSave = {
+    ...EMPTY_GENSHIN_SAVE,
+    inventory: {
+      ...EMPTY_GENSHIN_SAVE.inventory,
+      items: [
+        {
+          ascension: WEAPON_START_ASCENSION,
+          experience: WEAPON_START_EXPERIENCE,
+          id: 0,
+          itemId: 11101,
+          kind: InventoryItemKind.Weapon,
+          level: WEAPON_START_LEVEL,
+          quantity: 1,
+          refinement: WEAPON_START_REFINEMENT,
+        },
+      ],
+      nextId: 1,
+    },
+  };
 
   test(
     "a save the schema refuses fails the script",
@@ -344,6 +373,43 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
 
       expect(mounted).toStrictEqual({ ok: true });
       expect(opened).toBe(true);
+      expect(saved).toStrictEqual({ ok: true });
+    },
+    SESSION_TEST_TIMEOUT_MS,
+  );
+
+  test(
+    "opens a bag weapon's page from the bag's Details, and closes it back to the bag",
+    async () => {
+      expect.hasAssertions();
+
+      const { sessionDriver } = createSession();
+      const mounted = await sessionDriver.mount(WEAPON_SAVE);
+      const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
+      const { screenKind } = storeToRefs(worldScreenStore);
+      screenKind.value = ScreenKind.Inventory;
+      const details = await stepFramesUntil(
+        sessionDriver.frame,
+        () => document.querySelector<HTMLButtonElement>("button.details") ?? undefined,
+      );
+      assert.exists(details);
+      details.click();
+      const opened = await stepFramesUntil(sessionDriver.frame, () =>
+        document.querySelector(".weapon-screen canvas") ? true : undefined,
+      );
+      const openedKind = screenKind.value;
+      worldScreenStore.closeScreen();
+      const returned = await stepFramesUntil(sessionDriver.frame, () =>
+        document.querySelector("button.details") && !document.querySelector(".weapon-screen") ? true : undefined,
+      );
+      const returnedKind = screenKind.value;
+      const saved = await sessionDriver.save();
+
+      expect(mounted).toStrictEqual({ ok: true });
+      expect(opened).toBe(true);
+      expect(openedKind).toBe(ScreenKind.Weapon);
+      expect(returned).toBe(true);
+      expect(returnedKind).toBe(ScreenKind.Inventory);
       expect(saved).toStrictEqual({ ok: true });
     },
     SESSION_TEST_TIMEOUT_MS,

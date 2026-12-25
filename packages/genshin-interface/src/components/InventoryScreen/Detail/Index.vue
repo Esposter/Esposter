@@ -3,6 +3,7 @@ import type { InventoryCell } from "#src/models/InventoryCell";
 import type { InventoryWeaponDetails } from "#src/models/InventoryWeaponDetails";
 
 import GameButton from "#src/components/GameButton/Index.vue";
+import ItemArt from "#src/components/ItemArt/Index.vue";
 import RarityStars from "#src/components/RarityStars/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
 import { ASCENSION_PHASE_COUNT, GAME_REPLY_HOVER_INK } from "#src/services/constants";
@@ -36,6 +37,7 @@ const emit = defineEmits<{ lock: [id: string] }>();
       color="var(--rarity-gold)"
       :rarity="cell.rarity"
     />
+    <ItemArt v-if="cell.art" class="detail-art" :regions="cell.art" />
     <p class="detail-caption">{{ weapon ? weapon.levelText : cell.caption }}</p>
     <template v-if="weapon">
       <p class="weapon-ascension">
@@ -113,6 +115,15 @@ const emit = defineEmits<{ lock: [id: string] }>();
   font-weight: 600;
   letter-spacing: calc(var(--unit) * 2);
   line-height: calc(var(--unit) * 60);
+}
+
+/* The entry's art at the info block's right, its square measured off the recording's Eye of Perception */
+.detail-art {
+  position: absolute;
+  top: calc(var(--unit) * 71);
+  right: calc(var(--unit) * 11);
+  width: calc(var(--unit) * 198);
+  height: calc(var(--unit) * 198);
 }
 
 /* The rarity's gold stars on the info block under the name, on the equipment tabs only */

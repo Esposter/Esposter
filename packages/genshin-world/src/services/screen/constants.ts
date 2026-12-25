@@ -21,15 +21,16 @@ const NPC_SCREEN_KINDS = [
   ScreenKind.Forge,
   ScreenKind.GcgDuel,
 ] as const;
-// The screens with no title of their own in the Paimon menu: the world, the Paimon menu, a talk, the game over and the
-// Screens an NPC or a world object opens
+// The screens with no title of their own in the Paimon menu: the world, the Paimon menu, a talk, the game over, a
+// Weapon's page, which the weapon's name titles, and the screens an NPC or a world object opens
 export const UNTITLED_SCREEN_KINDS = [
   ScreenKind.Dialogue,
   ScreenKind.GameOver,
   ScreenKind.PaimonMenu,
+  ScreenKind.Weapon,
   ScreenKind.World,
   ...NPC_SCREEN_KINDS,
 ] as const;
-// What closes any screen to the world, beside its own shortcut: Escape and a pad's Start, which open the Paimon menu
-// From the world, and a pad's cancel
+// What closes any screen to the one under it, beside its own shortcut: Escape and a pad's Start, which open the Paimon
+// Menu from the world, and a pad's cancel
 export const CLOSING_INPUT_ACTIONS: readonly InputAction[] = [InputAction.Cancel, InputAction.OpenPaimonMenu];

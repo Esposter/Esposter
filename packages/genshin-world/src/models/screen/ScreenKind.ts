@@ -36,6 +36,7 @@ export const ScreenKind = {
   Shop: "Shop",
   SpiralAbyss: "SpiralAbyss",
   Time: "Time",
+  Weapon: "Weapon",
   Wish: "Wish",
   World: "World",
   Worship: "Worship",

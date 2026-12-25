@@ -41,6 +41,7 @@ import WorldSessionSpiralAbyss from "#src/components/World/Session/SpiralAbyss/I
 import WorldSessionStatue from "#src/components/World/Session/Statue/Index.vue";
 import WorldSessionTime from "#src/components/World/Session/Time/Index.vue";
 import WorldSessionTip from "#src/components/World/Session/Tip/Index.vue";
+import WorldSessionWeapon from "#src/components/World/Session/Weapon/Index.vue";
 import WorldSessionWish from "#src/components/World/Session/Wish/Index.vue";
 import { useWorldDoings } from "#src/composables/useWorldDoings";
 import { useWorldExploration } from "#src/composables/useWorldExploration";
@@ -109,6 +110,7 @@ import { useWorldProfileStore } from "#src/store/progression/profile";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
 import { useWorldTipsStore } from "#src/store/progression/tips";
+import { useWorldBagStore } from "#src/store/session/bag";
 import { useWorldCameraStore } from "#src/store/session/camera";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
@@ -119,6 +121,7 @@ import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldSettingsStore } from "#src/store/session/settings";
 import { useWorldShortcutWheelStore } from "#src/store/session/shortcutWheel";
 import { useWorldTablesStore } from "#src/store/session/tables";
+import { useWorldWeaponArtStore } from "#src/store/session/weaponArt";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
@@ -662,6 +665,17 @@ const worldShopStore = useWorldShopStore();
 const { start: startShop, stop: stopShop } = worldShopStore;
 startShop(savedState.shopPurchases);
 onUnmounted(stopShop);
+// The weapon whose page is open over the bag, and the art of the weapons the bag and Paimon's Bargains list
+const worldBagStore = useWorldBagStore();
+const { openEntryId } = storeToRefs(worldBagStore);
+const { openWeapon, start: startBag, stop: stopBag } = worldBagStore;
+startBag();
+onUnmounted(stopBag);
+const worldWeaponArtStore = useWorldWeaponArtStore();
+const { weaponIdArtMap } = storeToRefs(worldWeaponArtStore);
+const { start: startWeaponArt, stop: stopWeaponArt } = worldWeaponArtStore;
+startWeaponArt();
+onUnmounted(stopWeaponArt);
 // The Spiral Abyss starts over the progress the save holds, and stops as the session unmounts
 startSpiralAbyss(savedState.spiralAbyssProgressMap);
 onUnmounted(stopSpiralAbyss);
@@ -1100,7 +1114,7 @@ useWorldSaveSync({
           :gadget-rows
           :home-progress
           :initial-category="ItemCategory.Weapon"
-          initial-selected-id=""
+          :initial-selected-id="openEntryId"
           :initial-sort="InventorySort.Level"
           :instruction-recipe-map
           :inventory
@@ -1109,8 +1123,10 @@ useWorldSaveSync({
           :names="nameText"
           :wallet
           :weapon-details="bagWeaponDetails"
+          :weapon-id-art-map
           @close="closeScreen()"
           @destroy="(destruction) => applyDestruction(destruction)"
+          @details="(entryId) => openWeapon(entryId)"
           @update:inventory="(nextInventory) => setInventory(nextInventory)"
           @use="(entryId, count) => useBagEntry(entryId, count)"
         />
@@ -1174,6 +1190,7 @@ useWorldSaveSync({
     <WorldSessionCooking />
     <WorldSessionCrafting :get-character-name />
     <WorldSessionForge />
+    <WorldSessionWeapon />
     <div class="teleport-fade" :class="{ faded: jumpPose }" @transitionend="placeTeleport()" />
   </div>
 </template>

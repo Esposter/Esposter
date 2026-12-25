@@ -10,7 +10,7 @@ import { readItemCategoryRoomMap } from "#src/services/inventory/readItemCategor
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { toHomeProgress } from "#src/services/save/toHomeProgress";
-import { InvalidOperationError, Operation } from "@esposter/shared";
+import { readWeaponIdArtMap } from "#src/services/weapon/readWeaponIdArtMap.fixture";
 import { InventorySort, ItemCategory } from "genshin-interface";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 
@@ -23,7 +23,7 @@ const WEAPON_COUNT = 1347;
 const WEAPON_LEVEL = 20;
 const WEAPON_RARITY = 4;
 const EYE_OF_PERCEPTION_INDEX = 12;
-const EYE_OF_PERCEPTION_NAME = "Eye of Perception";
+export const EYE_OF_PERCEPTION_ID = 14409;
 const SHOWN_WEAPONS: { level: number; rarity: number }[] = [
   ...Array.from({ length: 11 }, () => ({ level: 20, rarity: 5 })),
   { level: 1, rarity: 5 },
@@ -31,31 +31,63 @@ const SHOWN_WEAPONS: { level: number; rarity: number }[] = [
   { level: 50, rarity: 4 },
   ...Array.from({ length: 5 }, () => ({ level: 40, rarity: 4 })),
 ];
+// The weapon on each tile the still shows, by its place in the tab, matched to the game's icons. The recording's webcam
+// Covers the places left out
+const PLACE_WEAPON_ID_MAP = new Map([
+  [3, 15502],
+  [4, 14501],
+  [5, 13505],
+  [6, 13505],
+  [10, 11502],
+  [11, 12501],
+  [13, 11405],
+  [14, 11401],
+  [15, 15403],
+  [16, 15401],
+  [17, 15401],
+  [18, 11403],
+  [19, 15410],
+  [20, 15405],
+  [21, 15402],
+  [22, 14410],
+  [23, EYE_OF_PERCEPTION_ID],
+  [24, 14408],
+  [25, 14403],
+  [26, 14402],
+  [27, 14401],
+  [28, 13407],
+  [29, 13401],
+  [30, 12405],
+  [31, 12403],
+  [32, 12403],
+  [33, 12402],
+  [34, 12401],
+  [EYE_OF_PERCEPTION_INDEX, EYE_OF_PERCEPTION_ID],
+]);
 const { weaponDataMap, weaponGrowCurveMap } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
-// The Eye of Perception's game row, found by the name the names record gives it, so its panel is read from the data
-const eyeOfPerception = [...weaponDataMap.values()].find(
-  ({ nameTextId }) => englishNameText[nameTextId] === EYE_OF_PERCEPTION_NAME,
-);
-if (!eyeOfPerception)
-  throw new InvalidOperationError(Operation.Read, EYE_OF_PERCEPTION_NAME, "missing from the weapon tables");
-// Its ascension and refinement, which the panel's level tag and rank read beside its shown level of fifty
-const EYE_OF_PERCEPTION_STATE = { ascension: 2, experience: 0, refinement: 5 };
+// The Eye of Perception's refinement, which the panel's rank reads, and a new weapon's for every other, whose panel the
+// Still does not show
+const EYE_OF_PERCEPTION_REFINEMENT = 5;
 const weapons: InventoryItem[] = Array.from({ length: WEAPON_COUNT }, (_value, index) => {
   const shown = SHOWN_WEAPONS.at(index);
-  const isEyeOfPerception = index === EYE_OF_PERCEPTION_INDEX;
+  const weaponData = weaponDataMap.get(PLACE_WEAPON_ID_MAP.get(index) ?? 0);
+  const level = shown?.level ?? WEAPON_LEVEL;
   return {
+    // The first phase whose cap holds the level
+    ascension: Math.max(0, weaponData?.ascensionPhases.findIndex(({ maxLevel }) => maxLevel >= level) ?? 0),
     definition: {
       category: ItemCategory.Weapon,
-      id: isEyeOfPerception ? eyeOfPerception.id : index,
-      name: isEyeOfPerception ? EYE_OF_PERCEPTION_NAME : `Weapon ${index + 1}`,
+      id: weaponData?.id ?? index,
+      name: englishNameText[weaponData?.nameTextId ?? ""] || `Weapon ${index + 1}`,
       rank: index,
       rarity: shown?.rarity ?? WEAPON_RARITY,
       stackLimit: 1,
     },
+    experience: 0,
     id: index,
-    level: shown?.level ?? WEAPON_LEVEL,
+    level,
     quantity: 1,
-    ...(isEyeOfPerception ? EYE_OF_PERCEPTION_STATE : {}),
+    refinement: index === EYE_OF_PERCEPTION_INDEX ? EYE_OF_PERCEPTION_REFINEMENT : 1,
   };
 });
 
@@ -81,6 +113,7 @@ export const props = {
   materialDataMap: await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL),
   names: englishNameText,
   wallet: EMPTY_WALLET,
+  weaponIdArtMap: await readWeaponIdArtMap([...PLACE_WEAPON_ID_MAP.values()], weaponDataMap),
   // The weapons whose game data the bag reads, the Eye of Perception's panel among them, drawn from the game's own
   // Tables and names rather than typed out
   weaponDetails: getBagWeaponDetails(weapons, weaponDataMap, weaponGrowCurveMap, ENGLISH_GAME_TEXT, englishNameText),

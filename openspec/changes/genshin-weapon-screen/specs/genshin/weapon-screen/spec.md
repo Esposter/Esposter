@@ -10,6 +10,22 @@ The weapon screen SHALL open on a weapon the player holds and show its name, rar
 - **WHEN** the player opens the weapon screen on that weapon
 - **THEN** the screen shows its name, its rarity, its level, its EXP towards the next level, its phase and its refinement rank
 
+### Requirement: The Bag Opens A Weapon's Page
+
+The bag's Details SHALL open the weapon screen on the weapon its panel shows, and closing the screen SHALL return to the bag on that weapon.
+
+#### Scenario: a weapon's Details opens its page
+
+- **GIVEN** a player with the bag open on a weapon
+- **WHEN** the player presses Details
+- **THEN** the weapon screen opens on that weapon
+
+#### Scenario: a weapon's page opens over the bag with its shape and closes back to it
+
+- **GIVEN** a player on a weapon's page opened from the bag
+- **WHEN** the player closes the page
+- **THEN** the bag is open on the same weapon
+
 ### Requirement: Enhance Spends Ores And Fodder
 
 Enhance SHALL level the weapon with the enhancement ores and fodder weapons the player picks, spending the Mora their EXP costs, as the weapon enhancement's levelling rules do.

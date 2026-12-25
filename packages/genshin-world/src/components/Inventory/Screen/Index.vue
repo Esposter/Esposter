@@ -15,7 +15,7 @@ import type { InventoryUseContext } from "#src/models/inventory/InventoryUseCont
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
-import type { InventoryCell, InventoryWeaponDetails } from "genshin-interface";
+import type { InventoryCell, InventoryWeaponDetails, ItemArtRegion } from "genshin-interface";
 import type { GameText } from "genshin-text";
 
 import { useInventoryDestroy } from "#src/composables/useInventoryDestroy";
@@ -72,6 +72,8 @@ interface Props {
   // The weapons' details by the entry's id, for the entries whose weapon the bag can already read, the detail panel's
   // Stats
   weaponDetails?: Record<string, InventoryWeaponDetails> | undefined;
+  // The art read so far of each weapon the bag holds, by the weapon's id, each drawn on its tiles
+  weaponIdArtMap: ReadonlyMap<number, readonly ItemArtRegion[]>;
 }
 
 const {
@@ -94,10 +96,12 @@ const {
   materialDataMap,
   names,
   wallet,
+  weaponIdArtMap,
 } = defineProps<Props>();
 const emit = defineEmits<{
   close: [];
   destroy: [destruction: InventoryDestruction];
+  details: [entryId: string];
   "update:inventory": [inventory: Inventory];
   use: [entryId: number, count: number];
 }>();
@@ -164,6 +168,7 @@ const displayCells = computed((): InventoryCell[] => {
           : `+${level}`;
     return {
       amountMaximum: checkIsInventoryItemAmountable(item, itemIdDishUseMap) ? quantity : undefined,
+      art: weaponIdArtMap.get(item.definition.id),
       caption,
       id: String(id),
       isDestroyable: checkIsInventoryItemDestroyable(item),
@@ -280,6 +285,7 @@ const currencies = computed(() =>
       @close="emit('close')"
       @confirm-destroy="confirmDestroy()"
       @destroy="isConfirming = true"
+      @details="(id) => emit('details', id)"
       @lock="(id) => toggleLock(id)"
       @quick:select="(rarity) => quickSelect(rarity)"
       @quick-use="(id) => quickUse(id)"

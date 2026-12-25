@@ -11,7 +11,7 @@ import type { PaimonsBargainsGood, PaimonsBargainsRotation } from "#src/models/s
 import type { ShopGood } from "#src/models/shop/ShopGood";
 import type { ShopPurchase } from "#src/models/shop/ShopPurchase";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
-import type { CurrencyCount, ShopGoodCell, ShopTabCell } from "genshin-interface";
+import type { CurrencyCount, ItemArtRegion, ShopGoodCell, ShopTabCell } from "genshin-interface";
 import type { GameText } from "genshin-text";
 
 import { useShopGoodCells } from "#src/composables/useShopGoodCells";
@@ -68,6 +68,8 @@ interface Props {
   rotation: PaimonsBargainsRotation;
   // The game's weapon table by weapon id, which each weapon on offer is named and defined from
   weaponDataMap: ReadonlyMap<number, WeaponData>;
+  // The art read so far of the weapons on offer, by the weapon's id, each drawn on its card
+  weaponIdArtMap: ReadonlyMap<number, readonly ItemArtRegion[]>;
 }
 
 const characters = defineModel<Character[]>("characters", { required: true });
@@ -87,6 +89,7 @@ const {
   now,
   rotation,
   weaponDataMap,
+  weaponIdArtMap,
 } = defineProps<Props>();
 const emit = defineEmits<{ close: [] }>();
 const { count, goodId, resetShopPick } = useShopPick();
@@ -166,6 +169,7 @@ const goodCells = computed(() => {
   return shopGoodCells.value.map((cell): ShopGoodCell => {
     const offer = goodsIdOfferMap.get(cell.id);
     if (offer?.kind === ShopOfferKind.Fate) return { ...cell, tone: "gold" };
+    if (offer?.kind === ShopOfferKind.Weapon) return { ...cell, art: weaponIdArtMap.get(offer.good.itemId) };
     if (
       offer?.kind === ShopOfferKind.Character &&
       !checkIsPaimonsBargainsCharacterBuyable(characters.value.find(({ id }) => id === offer.good.itemId))

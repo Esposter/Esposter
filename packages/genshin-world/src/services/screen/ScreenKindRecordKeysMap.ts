@@ -17,5 +17,6 @@ export const ScreenKindRecordKeysMap: Partial<Record<ScreenKind, readonly Screen
   [ScreenKind.PaimonsBargains]: [ScreenRecordKey.ShopIdShopGoodMap, ScreenRecordKey.PaimonsBargainsRotation],
   [ScreenKind.Processing]: [ScreenRecordKey.ProcessingRecipes],
   [ScreenKind.Shop]: [ScreenRecordKey.ShopIdShopGoodMap],
+  [ScreenKind.Weapon]: [ScreenRecordKey.WeaponLevelRequiredExps],
   [ScreenKind.Wish]: [ScreenRecordKey.WishSchedule, ScreenRecordKey.CharacterTrials],
 };

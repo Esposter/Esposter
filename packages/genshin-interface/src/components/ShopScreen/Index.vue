@@ -4,6 +4,7 @@ import type { ShopGoodCell } from "#src/models/ShopGoodCell";
 import type { ShopTabCell } from "#src/models/ShopTabCell";
 
 import GameButton from "#src/components/GameButton/Index.vue";
+import ItemArt from "#src/components/ItemArt/Index.vue";
 import ScreenTitle from "#src/components/ScreenTitle/Index.vue";
 import ShopScreenCloseButton from "#src/components/ShopScreen/CloseButton/Index.vue";
 import ShopScreenDetail from "#src/components/ShopScreen/Detail/Index.vue";
@@ -84,6 +85,7 @@ const { pickedCount, pickedGood } = useShopGoodPick({
           tip=""
           @click="goodId = good.id"
         >
+          <ItemArt v-if="good.art" class="good-art" :regions="good.art" />
           <span class="good-name">{{ good.name }}</span>
           <span v-if="good.soldOutLabel" class="good-limit good-sold-out">{{ good.soldOutLabel }}</span>
           <span v-else-if="good.limitLabel" class="good-limit">{{ good.limitLabel }}</span>
@@ -209,6 +211,16 @@ const { pickedCount, pickedGood } = useShopGoodPick({
 
 .good[aria-pressed="true"] {
   outline: calc(var(--unit) * 2) solid v-bind(GAME_WHITE);
+}
+
+/* The good's art above its name, its square a share of the card each screen sizes, measured off the Blackcliff Agate's
+   card in the Paimon's Bargains reference */
+.good-art {
+  position: absolute;
+  top: -2.1%;
+  left: 15.8%;
+  width: 69.3%;
+  aspect-ratio: 1;
 }
 
 .good-name {

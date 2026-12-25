@@ -15,6 +15,7 @@ import { readHomeBlueprints } from "#src/services/home/readHomeBlueprints";
 import { readPaimonsBargainsRotation } from "#src/services/shop/readPaimonsBargainsRotation";
 import { readShopGoodMap } from "#src/services/shop/readShopGoodMap";
 import { readCharacterTrials } from "#src/services/trial/readCharacterTrials";
+import { readWeaponLevelRequiredExps } from "#src/services/weapon/readWeaponLevelRequiredExps";
 import { readWishSchedule } from "#src/services/wish/readWishSchedule";
 
 // Each record's reader, by its key, which reads it from the game data's base
@@ -35,5 +36,6 @@ export const ScreenRecordLoaderMap: {
   [ScreenRecordKey.ProcessingRecipes]: readProcessingRecipes,
   [ScreenRecordKey.ShopIdShopGoodMap]: readShopGoodMap,
   [ScreenRecordKey.TalentUpgradeMap]: readTalentUpgradeMap,
+  [ScreenRecordKey.WeaponLevelRequiredExps]: readWeaponLevelRequiredExps,
   [ScreenRecordKey.WishSchedule]: readWishSchedule,
 };

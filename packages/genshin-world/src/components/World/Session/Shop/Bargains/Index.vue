@@ -6,6 +6,7 @@ import { useWorldShopStore } from "#src/store/economy/shop";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldTablesStore } from "#src/store/session/tables";
+import { useWorldWeaponArtStore } from "#src/store/session/weaponArt";
 import { storeToRefs } from "pinia";
 
 // Paimon's Bargains, the one shop the menu opens. Its purchases are the shop's, its characters the party's, and the
@@ -18,6 +19,8 @@ const worldPartyStore = useWorldPartyStore();
 const { characters } = storeToRefs(worldPartyStore);
 const worldTablesStore = useWorldTablesStore();
 const { statTables } = storeToRefs(worldTablesStore);
+const worldWeaponArtStore = useWorldWeaponArtStore();
+const { weaponIdArtMap } = storeToRefs(worldWeaponArtStore);
 const {
   closeScreen,
   gameText,
@@ -52,6 +55,7 @@ const {
     :rotation="records.paimonsBargainsRotation"
     :wallet
     :weapon-data-map="statTables.weaponDataMap"
+    :weapon-id-art-map
     @close="closeScreen()"
     @update:inventory="(nextInventory) => setInventory(nextInventory)"
     @update:wallet="(nextWallet) => setWallet(nextWallet)"

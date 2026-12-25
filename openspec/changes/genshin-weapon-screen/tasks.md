@@ -2,6 +2,7 @@
 
 - [x] 1.1 Open the weapon screen on a weapon the player holds, showing its name, rarity, level, EXP towards the next level, phase and refinement rank. Verify: a test named after the scenario 'the weapon screen opens on a held weapon', seen failing first.
 - [x] 1.2 Name the three actions in the game's own words for the reader's game language. Verify: a test named after the scenario 'the action labels read in the reader's game language', seen failing first.
+- [x] 1.3 Open the screen from the bag. The bag's Details opens it on the weapon its panel shows, with the weapon's fitted shape hung behind it, and closing it returns to the bag. Verify: tests named after the scenarios 'a weapon's Details opens its page' and 'a weapon's page opens over the bag with its shape and closes back to it', seen failing first.
 
 ## 2. Actions
 

@@ -6,6 +6,7 @@ The [weapon enhancement](../../specs/genshin/weapon-enhancement/design.md) page 
 
 - **The screen asks the service that owns the rule.** Enhance, Ascend and Refine each call `enhanceWeapon`, `ascendWeapon` or `refineWeapon` and apply the weapon the service returns. A refusal is the service's answer, so the screen holds no second copy of a gate, and a refused action leaves the weapon and the bag as they were.
 - **The open weapon is its bag entry.** The screen opens on a bag entry by its id and reads the weapon from it, and each accepted action writes the weapon's new state back into that entry alone.
+- **The bag's Details opens it, and closing it returns to the bag.** The screen is a kind of its own whose parent is the bag (`packages/genshin-world/src/services/screen/ScreenKindParentMap.ts`), so its close button and Escape go back to the bag on the same weapon. The weapon's shape is read as the page opens, and the page is drawn once it has been read (`packages/genshin-world/src/store/session/bag.ts`).
 - **The bag gives what the actions spend.** The ores and the refinement material are picked from the bag's stacks and taken out through `takeInventoryItems`, which refuses a stack that holds too few. Fodder weapons and copies are bag entries, each picked by its entry id and taken out through `takeInventoryEntry`.
 - **Ascend is offered at the cap.** The screen offers Ascend only while the weapon is at its phase's level cap. The Adventure Rank gate stays with `ascendWeapon`, so the screen and the rule cannot disagree about it.
 - **Refine is not offered where it cannot apply.** One- and two-star weapons and a weapon at rank five show no Refine; the service keeps the same limits as its own refusal.
@@ -34,7 +35,7 @@ flowchart TD
 
 ## Scope
 
-**Today:** the three services are built and tested, and the bag's weapon entries hold each weapon's level, EXP, ascension and refinement. The screen calls the services on a bag weapon by its entry.
+**Today:** the three services are built and tested, and the bag's weapon entries hold each weapon's level, EXP, ascension and refinement. The screen calls the services on a bag weapon by its entry, and the bag's Details opens it.
 
 **Out of scope:** a wielded weapon, which sits on a character outside the bag. Its Enhance, Ascend and Refine wait on the Weapons tab of the [character screen](../genshin-character-screen/design.md).
 
@@ -52,19 +53,21 @@ packages/genshin-interface/src/components/WeaponMenu/Index.vue
 
 ## Key files
 
-| File                                                                  | Role                                                                |
-| :-------------------------------------------------------------------- | :------------------------------------------------------------------ |
-| `packages/genshin-world/src/models/weapon/Weapon.ts`                  | The weapon the screen shows and the state its three actions change  |
-| `packages/genshin-world/src/services/weapon/enhanceWeapon.ts`         | The levelling the screen's Enhance calls                            |
-| `packages/genshin-world/src/services/weapon/ascendWeapon.ts`          | The ascension the screen's Ascend calls, and its phase gate         |
-| `packages/genshin-world/src/services/weapon/refineWeapon.ts`          | The refinement the screen's Refine calls                            |
-| `packages/genshin-world/src/services/weapon/getWeaponActions.ts`      | Which of Ascend and Refine the screen offers for a weapon           |
-| `packages/genshin-world/src/services/inventory/takeInventoryItems.ts` | The ores and the material the actions spend, taken out of stacks    |
-| `packages/genshin-world/src/services/inventory/takeInventoryEntry.ts` | The fodder weapon or copy picked, taken out of the bag by its entry |
-| `packages/genshin-world/src/components/Weapon/Screen/Cells/Index.vue` | The Enhance strip's row of seven cells, scrolled past the seventh   |
-| `packages/genshin-world/src/services/weapon/getBagWeapon.ts`          | The weapon a bag entry holds, read with its state                   |
-| `packages/genshin-world/src/services/weapon/setBagWeapon.ts`          | The weapon's new state written into its own bag entry               |
-| `packages/genshin-text/src/models/GameTextKey.ts`                     | Gains the three action labels                                       |
+| File                                                                   | Role                                                                |
+| :--------------------------------------------------------------------- | :------------------------------------------------------------------ |
+| `packages/genshin-world/src/models/weapon/Weapon.ts`                   | The weapon the screen shows and the state its three actions change  |
+| `packages/genshin-world/src/services/weapon/enhanceWeapon.ts`          | The levelling the screen's Enhance calls                            |
+| `packages/genshin-world/src/services/weapon/ascendWeapon.ts`           | The ascension the screen's Ascend calls, and its phase gate         |
+| `packages/genshin-world/src/services/weapon/refineWeapon.ts`           | The refinement the screen's Refine calls                            |
+| `packages/genshin-world/src/services/weapon/getWeaponActions.ts`       | Which of Ascend and Refine the screen offers for a weapon           |
+| `packages/genshin-world/src/services/inventory/takeInventoryItems.ts`  | The ores and the material the actions spend, taken out of stacks    |
+| `packages/genshin-world/src/services/inventory/takeInventoryEntry.ts`  | The fodder weapon or copy picked, taken out of the bag by its entry |
+| `packages/genshin-world/src/components/Weapon/Screen/Cells/Index.vue`  | The Enhance strip's row of seven cells, scrolled past the seventh   |
+| `packages/genshin-world/src/services/weapon/getBagWeapon.ts`           | The weapon a bag entry holds, read with its state                   |
+| `packages/genshin-world/src/services/weapon/setBagWeapon.ts`           | The weapon's new state written into its own bag entry               |
+| `packages/genshin-text/src/models/GameTextKey.ts`                      | Gains the three action labels                                       |
+| `packages/genshin-world/src/store/session/bag.ts`                      | The bag weapon whose page is open, and its shape                    |
+| `packages/genshin-world/src/components/World/Session/Weapon/Index.vue` | The page over the world, handed the session's bag and wallet        |
 
 ## Reference
 

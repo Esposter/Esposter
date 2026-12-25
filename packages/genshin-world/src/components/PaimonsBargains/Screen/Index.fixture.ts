@@ -8,6 +8,7 @@ import { PAIMON_BARGAINS_SHOP_ID } from "#src/services/shop/constants";
 import { getPaimonsBargainsGoods } from "#src/services/shop/getPaimonsBargainsGoods";
 import { readPaimonsBargainsRotation } from "#src/services/shop/readPaimonsBargainsRotation";
 import { readShopGoodMap } from "#src/services/shop/readShopGoodMap";
+import { readWeaponIdArtMap } from "#src/services/weapon/readWeaponIdArtMap.fixture";
 import { CONSTELLATION_COUNT } from "#src/services/wish/constants";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { takeOne } from "@esposter/shared";
@@ -17,7 +18,8 @@ const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 const shopGoodMap = await readShopGoodMap(GAME_DATA_LOCAL_BASE_URL);
 const materialDataMap = await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL);
 const rotation = await readPaimonsBargainsRotation(GAME_DATA_LOCAL_BASE_URL);
-const now = Temporal.Instant.from("2026-10-30T12:00:00Z");
+// A month of the Blackcliff set, the one the reference shows
+const now = Temporal.Instant.from("2026-11-30T12:00:00Z");
 // The frame's third card is sold out, so the pair's first character is held at its sixth constellation
 const maxedCharacter = {
   ...createCharacter(
@@ -45,4 +47,8 @@ export const props = {
   rotation,
   wallet: EMPTY_WALLET,
   weaponDataMap: statTables.weaponDataMap,
+  weaponIdArtMap: await readWeaponIdArtMap(
+    getPaimonsBargainsGoods(rotation, now).weaponGoods.map(({ itemId }) => itemId),
+    statTables.weaponDataMap,
+  ),
 };

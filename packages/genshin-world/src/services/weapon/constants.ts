@@ -31,3 +31,5 @@ export const WEAPON_MODEL_CAMERA_DISTANCE = 4;
 export const WEAPON_MODEL_CAMERA_FOV = 25;
 // The frames a weapon's canvas draws before it is still: the first compiles its material's pipeline
 export const WEAPON_MODEL_READY_FRAME_COUNT = 10;
+// The face of a bag's tile that a weapon's icon is drawn on, square above its caption, in the game's 1080-high units
+export const WEAPON_TILE_UNITS = 124;

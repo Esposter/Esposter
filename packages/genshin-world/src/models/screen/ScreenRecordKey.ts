@@ -14,6 +14,7 @@ export const ScreenRecordKey = {
   ProcessingRecipes: "processingRecipes",
   ShopIdShopGoodMap: "shopIdShopGoodMap",
   TalentUpgradeMap: "talentUpgradeMap",
+  WeaponLevelRequiredExps: "weaponLevelRequiredExps",
   WishSchedule: "wishSchedule",
 } as const;
 export type ScreenRecordKey = (typeof ScreenRecordKey)[keyof typeof ScreenRecordKey];

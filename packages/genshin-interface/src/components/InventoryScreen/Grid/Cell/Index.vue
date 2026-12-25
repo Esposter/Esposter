@@ -2,6 +2,7 @@
 import type { InventoryCell } from "#src/models/InventoryCell";
 
 import GameButton from "#src/components/GameButton/Index.vue";
+import ItemArt from "#src/components/ItemArt/Index.vue";
 import RarityStars from "#src/components/RarityStars/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
 
@@ -29,6 +30,7 @@ const emit = defineEmits<{ choose: [id: string]; select: [id: string] }>();
     tip=""
     @click="isDestroying && cell.isDestroyable ? emit('choose', cell.id) : emit('select', cell.id)"
   >
+    <ItemArt v-if="cell.art" class="art" :regions="cell.art" />
     <RarityStars class="stars" aria-hidden="true" color="var(--rarity-gold)" :rarity="cell.rarity" />
     <span class="caption">{{ cell.caption }}</span>
   </GameButton>
@@ -52,6 +54,16 @@ const emit = defineEmits<{ choose: [id: string]; select: [id: string] }>();
     rgb(155 123 170) calc(var(--unit) * 112)
   );
   font: inherit;
+}
+
+/* The art fills the square above the caption's band, and what of it runs past the square is cut there */
+.art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: calc(var(--unit) * 8) calc(var(--unit) * 8) 0 0;
 }
 
 /* The stars of the entry's rarity, gold, on the art's lower edge above the caption's band */
@@ -83,6 +95,7 @@ const emit = defineEmits<{ choose: [id: string]; select: [id: string] }>();
 }
 
 .caption {
+  position: relative;
   width: 100%;
   height: calc(var(--unit) * 28);
   border-radius: 0 0 calc(var(--unit) * 8) calc(var(--unit) * 8);

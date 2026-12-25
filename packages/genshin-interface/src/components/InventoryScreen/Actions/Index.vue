@@ -12,6 +12,8 @@ interface Props {
   detailsLabel: string;
   // Whether the bag is in its destroy mode, where a tick chooses an entry for a destroy rather than showing it
   isDestroying: boolean;
+  // Whether the entry the detail panel shows has a page of its own, which the Details pill opens
+  isDetailed: boolean;
   // Whether the open tab offers the sort, as the weapons' and artifacts' do
   isSortable: boolean;
   // The entry the detail panel shows, whose Use pill shows on a usable one
@@ -21,7 +23,7 @@ interface Props {
 }
 
 defineProps<Props>();
-const emit = defineEmits<{ use: [id: string, amount: number] }>();
+const emit = defineEmits<{ details: [id: string]; use: [id: string, amount: number] }>();
 // The amount the Use eats, one until the player picks one. The Index keys this component by the entry it shows, so each
 // Entry starts at one, and a Use sets it back to one, since the stack it came from may now hold less than was picked
 const amount = ref(1);
@@ -46,7 +48,15 @@ const amount = ref(1);
   >
     {{ useLabel }}
   </button>
-  <span v-if="isSortable && !isDestroying" class="details">{{ detailsLabel }}</span>
+  <button
+    v-if="isDetailed && selectedCell && !isDestroying"
+    class="details cream-pill-lit"
+    type="button"
+    @click="emit('details', selectedCell.id)"
+  >
+    {{ detailsLabel }}
+  </button>
+  <span v-else-if="isSortable && !isDestroying" class="details">{{ detailsLabel }}</span>
 </template>
 
 <style scoped>
@@ -91,7 +101,7 @@ const amount = ref(1);
   transform: translateY(-50%);
 }
 
-.use:enabled:is(:active, [data-pressed], [data-interaction-state="Pressed"] *) {
+:is(.use, .details):enabled:is(:active, [data-pressed], [data-interaction-state="Pressed"] *) {
   background-image: linear-gradient(v-bind(GAME_ROW_PRESS), v-bind(GAME_ROW_PRESS));
 }
 
