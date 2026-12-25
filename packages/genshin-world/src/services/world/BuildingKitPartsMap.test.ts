@@ -13,6 +13,7 @@ describe("buildingKitPartsMap", () => {
     [BuildingKit.Mondstadt]: { stone: 4, timber: 5 },
     [BuildingKit.Natlan]: { building: 6 },
     [BuildingKit.NodKrai]: { iron: 7 },
+    [BuildingKit.Snezhnaya]: { brick: 9 },
     [BuildingKit.Sumeru]: { terrace: 8 },
   };
 

@@ -11,7 +11,6 @@ import { createLiyueBuildingGeometries } from "#src/services/liyue/createLiyueBu
 import { MONDSTADT_PLASTER_COLOR, MONDSTADT_ROOF_COLOR } from "#src/services/mondstadt/constants";
 import { createMondstadtBuildingGeometries } from "#src/services/mondstadt/createMondstadtBuildingGeometries";
 import { createDieselpunkGeometry } from "#src/services/nod-krai/createDieselpunkGeometry";
-import { SNEZHNAYA_HALL_COLOR } from "#src/services/snezhnaya/constants";
 import { createHallGeometry } from "#src/services/snezhnaya/createHallGeometry";
 import { createRainforestCityGeometry } from "#src/services/sumeru/createRainforestCityGeometry";
 import { createBuildingGeometry } from "genshin-engine";
@@ -71,7 +70,9 @@ export const BuildingKitPartsMap: {
   [BuildingKit.NodKrai]: (options, regionPalettes) => [
     { color: regionPalettes[BuildingKit.NodKrai].iron, geometry: createDieselpunkGeometry(options) },
   ],
-  [BuildingKit.Snezhnaya]: (options) => [{ color: SNEZHNAYA_HALL_COLOR, geometry: createHallGeometry(options) }],
+  [BuildingKit.Snezhnaya]: (options, regionPalettes) => [
+    { color: regionPalettes[BuildingKit.Snezhnaya].brick, geometry: createHallGeometry(options) },
+  ],
   [BuildingKit.Sumeru]: (options, regionPalettes) => [
     { color: regionPalettes[BuildingKit.Sumeru].terrace, geometry: createRainforestCityGeometry(options) },
   ],

@@ -7,14 +7,14 @@ import { LIYUE_LACQUER_COLOR, LIYUE_ROOF_COLOR, LIYUE_STONE_COLOR } from "#src/s
 import { MONDSTADT_STONE_COLOR, MONDSTADT_TIMBER_COLOR } from "#src/services/mondstadt/constants";
 import { NATLAN_BUILDING_COLOR } from "#src/services/natlan/constants";
 import { NOD_KRAI_IRON_COLOR } from "#src/services/nod-krai/constants";
+import { SNEZHNAYA_BRICK_COLOR } from "#src/services/snezhnaya/constants";
 import { SUMERU_TERRACE_COLOR } from "#src/services/sumeru/constants";
 import { createPaletteReader } from "#src/services/world/createPaletteReader";
 
 // The reader of each kit's palette: its record, given as the bare palette the kit is coloured with.
 // It is keyed by its kit at the caller.
 // A field the palette leaves out reads as the kit's own constant.
-// A publish does that when it samples none of the kit's textures, so the kit keeps that colour.
-// Snezhnaya's kit has no record, so it has no reader
+// A publish does that when it samples none of the kit's textures, so the kit keeps that colour
 export const BuildingKitPaletteReaderMap: {
   [K in keyof RegionPaletteMap]: (gameDataBaseUrl: string) => Promise<RegionPaletteMap[K]>;
 } = {
@@ -38,5 +38,6 @@ export const BuildingKitPaletteReaderMap: {
   }),
   [BuildingKit.Natlan]: createPaletteReader("regions/natlan/palette", { building: NATLAN_BUILDING_COLOR }),
   [BuildingKit.NodKrai]: createPaletteReader("regions/nod-krai/palette", { iron: NOD_KRAI_IRON_COLOR }),
+  [BuildingKit.Snezhnaya]: createPaletteReader("regions/snezhnaya/palette", { brick: SNEZHNAYA_BRICK_COLOR }),
   [BuildingKit.Sumeru]: createPaletteReader("regions/sumeru/palette", { terrace: SUMERU_TERRACE_COLOR }),
 };

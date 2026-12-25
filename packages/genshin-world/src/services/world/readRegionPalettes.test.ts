@@ -1,7 +1,6 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { readMirroredGameDataObject } from "#scripts/gameData/mirror/readMirroredGameDataObject";
 import mondstadtRegionJson from "#src/data/regions/mondstadt.json";
-import snezhnayaRegionJson from "#src/data/regions/snezhnaya.json";
 import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { BuildingKit } from "#src/models/world/BuildingKit";
 import { regionDataSchema } from "#src/models/world/RegionData";
@@ -33,14 +32,6 @@ describe(readRegionPalettes, () => {
     await expect(readRegionPalettes(GAME_DATA_LOCAL_BASE_URL, landmarks)).resolves.toStrictEqual({
       [BuildingKit.Mondstadt]: { stone: parseHexColour(palette.stone.hex), timber: parseHexColour(palette.timber.hex) },
     });
-  });
-
-  test("reads Snezhnaya's palette as none, since its kit has no record", async () => {
-    expect.hasAssertions();
-
-    const { landmarks } = regionDataSchema.parse(snezhnayaRegionJson);
-
-    await expect(readRegionPalettes(GAME_DATA_LOCAL_BASE_URL, landmarks)).resolves.toStrictEqual({});
   });
 
   // Reads are memoized by URL, so this test names a base that no other test reads

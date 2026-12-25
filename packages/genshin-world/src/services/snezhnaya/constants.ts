@@ -1,8 +1,7 @@
 import { ChillLevel } from "#src/models/snezhnaya/ChillLevel";
 
-// Provisional: the capital's halls in sRGB, the pale stone of Snezhnograd's palaces, until it is sampled from the
-// Game's own building textures
-export const SNEZHNAYA_HALL_COLOR = 0xd5dbe2;
+// Provisional: the capital's brick walls in sRGB, the colour a palette keeps where it leaves it out
+export const SNEZHNAYA_BRICK_COLOR = 0x7f5c54;
 // Provisional: each area's chill level until a source places the zones. An area not listed takes Cold, the regular snow
 export const SNEZHNAYA_CHILL_LEVEL_MAP: Readonly<Record<string, ChillLevel>> = {
   "everfrozen-earth": ChillLevel.Cold,

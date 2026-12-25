@@ -2444,6 +2444,12 @@
       "scope": "regions/nod-krai/rocks",
       "sha256": "abec626b0b39761a2cf75ba2e236e2cbdd1179d9726d8cd552ce87a8ca5de6d1"
     },
+    "regions/snezhnaya/palette": {
+      "bytes": 195,
+      "extension": ".json",
+      "scope": "regions/snezhnaya/palette",
+      "sha256": "180b3fb56cc6e5af2a9f63d4c519e2bbe93efa5f05376eb802dfddd6ee95b20b"
+    },
     "regions/snezhnaya/plants": {
       "bytes": 13,
       "extension": ".json",
