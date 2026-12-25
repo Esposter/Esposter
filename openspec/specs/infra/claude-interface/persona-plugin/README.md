@@ -2,6 +2,8 @@
 
 The personality half of the [Claude interface](../README.md): a new game patch costs one dependency bump this repository already automates, and nothing hand-written.
 
+The plugin groups services and their tests by feature under [src/services](../../../../../packages/genshin-persona/src/services). The shared constants and JSON parser stay at the root with their tests.
+
 ## Feature pages
 
 | Page                                                       | What it covers                                                                                              |
