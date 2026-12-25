@@ -54,7 +54,7 @@
       "matchPackageNames": ["vite"]
     },
     {
-      "description": "The Vue entries and the compiler and shared overrides sit exactly one release candidate behind the newest: that candidate changed the Vapor `createIf` signature, which vize 0.921.0 now emits, and carries a slot-props regression that is fixed upstream but unreleased. The one before it passes the genshin-world browser suites. The Vue passes stay off until a candidate carries the fix, and the pins go with the marker above `vue` in `pnpm-workspace.yaml`.",
+      "description": "The Vue entries and the compiler and shared overrides sit behind the newest candidate: from 3.6.0-rc.21 a Vapor app takes its root props as plain values copied once, while the test-utils preview of vuejs/test-utils pull request 3065 still hands them over as a function, so every Vapor root a suite mounts gets no props. The candidate before it carries a slot-props regression. The bot opens nothing here; the hold goes with the @TODO beside `vue` in `pnpm-workspace.yaml`: https://github.com/vuejs/test-utils/pull/3065",
       "enabled": false,
       "matchPackageNames": [
         "vue",
