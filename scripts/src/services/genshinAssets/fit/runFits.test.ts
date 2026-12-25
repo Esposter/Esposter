@@ -7,12 +7,16 @@ import { describe, expect, test } from "vitest";
 describe(runFits, () => {
   const fits: [name: string, fit: () => Promise<GameDataBuild>][] = [
     ["clouds", () => Promise.resolve({ notes: ["clouds"], objects: { "login/clouds": 0 } })],
-    ["sky", () => Promise.resolve({ notes: ["sky"], objects: { "login/sky": 1 } })],
+    [
+      "sky",
+      () => Promise.resolve({ indexes: { "login/skies": { night: 2 } }, notes: ["sky"], objects: { "login/sky": 1 } }),
+    ],
   ];
 
-  test("merges every fit's notes and records", async () => {
+  test("merges every fit's notes, records and indexes", async () => {
     expect.hasAssertions();
     await expect(runFits(fits, [], { isDryRun: false })).resolves.toStrictEqual({
+      indexes: { "login/skies": { night: 2 } },
       notes: ["clouds", "sky"],
       objects: { "login/clouds": 0, "login/sky": 1 },
       retired: [],
@@ -23,6 +27,7 @@ describe(runFits, () => {
   test("returns only the records of the fits named", async () => {
     expect.hasAssertions();
     await expect(runFits(fits, ["sky"], { isDryRun: false })).resolves.toStrictEqual({
+      indexes: { "login/skies": { night: 2 } },
       notes: ["sky"],
       objects: { "login/sky": 1 },
       retired: [],
@@ -42,7 +47,12 @@ describe(runFits, () => {
         ["ground"],
         { isDryRun: false },
       ),
-    ).resolves.toStrictEqual({ notes: ["a", "b"], objects: { "ground/a": 0, "ground/b": 1 }, retired: [] });
+    ).resolves.toStrictEqual({
+      indexes: {},
+      notes: ["a", "b"],
+      objects: { "ground/a": 0, "ground/b": 1 },
+      retired: [],
+    });
   });
 
   // A fit's compute holds the thread, so a record another fit fetched meanwhile would outwait its timeout. The fits run
@@ -82,11 +92,13 @@ describe(runFits, () => {
     const withOptIn = [...fits, optIn];
 
     await expect(runFits(withOptIn, [], { isDryRun: false })).resolves.toStrictEqual({
+      indexes: { "login/skies": { night: 2 } },
       notes: ["clouds", "sky"],
       objects: { "login/clouds": 0, "login/sky": 1 },
       retired: [],
     });
     await expect(runFits(withOptIn, ["pictures"], { isDryRun: false })).resolves.toStrictEqual({
+      indexes: {},
       notes: ["pictures"],
       objects: { "character/pictures": 2 },
       retired: [],
