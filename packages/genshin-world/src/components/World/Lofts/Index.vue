@@ -7,8 +7,9 @@ import type { BatchedMesh, DataTexture } from "three";
 
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
+import { watchImmediate } from "@vueuse/core";
 import { createPlacedMesh, createToonMaterial } from "genshin-engine";
-import { computed, onUnmounted, watch } from "vue";
+import { onUnmounted, shallowRef } from "vue";
 import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
@@ -29,7 +30,7 @@ interface RegionLofts {
   regionId: string;
 }
 
-const { landmarkCollider, lightUniforms, rampTexture, regionDataMap, sceneExportMap } = defineProps<Props>();
+const { landmarkCollider, lightUniforms, rampTexture, regionDataMap } = defineProps<Props>();
 const { own } = useSceneOwned();
 // Each part is drawn in the colours its lofts carry. The game outlines its characters and not its buildings, and a city
 // Seen from afar would be all outline
@@ -51,10 +52,6 @@ const getRegionLofts = (regionId: string, record: LoftsRecord): RegionLofts => {
   }
   return regionLofts;
 };
-const regionLoftsList = computed(() =>
-  Array.from(regionDataMap).flatMap(([regionId, { lofts }]) => (lofts ? [getRegionLofts(regionId, lofts)] : [])),
-);
-
 // The collider follows the regions in reach, and a region gone out of it frees what its lofts hold on the GPU
 const syncRegionLofts = (drawnRegionLofts: readonly RegionLofts[]) => {
   landmarkCollider.syncPlacedGeometries(drawnRegionLofts.flatMap(({ placedLofts }) => placedLofts));
@@ -64,8 +61,15 @@ const syncRegionLofts = (drawnRegionLofts: readonly RegionLofts[]) => {
       recordRegionLoftsMap.delete(record);
     }
 };
-
-watch(regionLoftsList, syncRegionLofts, { immediate: true });
+// The lofts are built in the watch, never in a computed, which only derives which regions in reach hold lofts
+const regionLoftsList = shallowRef<RegionLofts[]>([]);
+watchImmediate(
+  () => [...regionDataMap].flatMap(([regionId, { lofts }]) => (lofts ? [{ lofts, regionId }] : [])),
+  (loftsEntries) => {
+    regionLoftsList.value = loftsEntries.map(({ lofts, regionId }) => getRegionLofts(regionId, lofts));
+    syncRegionLofts(regionLoftsList.value);
+  },
+);
 onUnmounted(() => {
   syncRegionLofts([]);
 });
