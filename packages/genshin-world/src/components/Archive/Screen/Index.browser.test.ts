@@ -5,6 +5,16 @@ import { takeOne } from "@esposter/shared";
 import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 
+// Whether the screen, opened on its first entry, hangs that entry's weapon once it is ready
+const checkIsWeaponHung = async (openEntryIds: readonly number[]) => {
+  const { promise, resolve } = Promise.withResolvers<void>();
+  const { container } = await render(ArchiveScreen, {
+    props: { ...props, onReady: resolve, progressMap: new Map([[ArchiveSection.Equipment, new Set(openEntryIds)]]) },
+  });
+  await promise;
+  return Boolean(container.querySelector(".picked-weapon canvas"));
+};
+
 describe("archiveScreen", () => {
   const [openEntry, lockedEntry] = props.sectionEntriesMap[ArchiveSection.Equipment];
 
@@ -26,5 +36,15 @@ describe("archiveScreen", () => {
       props.weaponIdArtMap.get(openEntry.id)?.map(({ path }) => path),
     );
     expect(takeOne([...tiles], 1).querySelector(".art")).toBeNull();
+  });
+
+  test("the picked weapon hangs at the right once its entry is open, and a locked one hangs nothing", async () => {
+    expect.hasAssertions();
+
+    assert.exists(openEntry);
+
+    // The first entry is the one picked as the screen opens
+    await expect(checkIsWeaponHung([openEntry.id])).resolves.toBe(true);
+    await expect(checkIsWeaponHung([])).resolves.toBe(false);
   });
 });

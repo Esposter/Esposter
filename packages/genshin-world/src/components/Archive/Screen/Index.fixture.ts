@@ -20,9 +20,12 @@ const progressMap: ArchiveProgress = new Map([[ArchiveSection.Equipment, new Set
 const DIMMED_ENTRY_INDEXES = new Set([13, 17]);
 const dimmedEntryIds = new Set(equipmentEntryIds.filter((_value, index) => DIMMED_ENTRY_INDEXES.has(index)));
 const newEntryIds = new Set(equipmentEntryIds.filter((_value, index) => index > 0 && !DIMMED_ENTRY_INDEXES.has(index)));
+// The screen is ready once the picked weapon has drawn
+export const readyEvent = "ready";
 
 export const props = {
   dimmedEntryIds,
+  gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
   gameText: ENGLISH_GAME_TEXT,
   killsMap: new Map<number, number>(),
   newEntryIds,

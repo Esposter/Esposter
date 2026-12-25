@@ -3,31 +3,47 @@ import type { WeaponShape } from "#src/models/weapon/WeaponShape";
 
 import WeaponModelPiece from "#src/components/Weapon/Model/Index.vue";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
-import { WEAPON_MODEL_CAMERA_DISTANCE, WEAPON_MODEL_CAMERA_FOV } from "#src/services/weapon/constants";
-import { ref } from "vue";
+import {
+  WEAPON_MODEL_CAMERA_DISTANCE,
+  WEAPON_MODEL_CAMERA_FOV,
+  WEAPON_MODEL_VIEW_HEIGHT,
+} from "#src/services/weapon/constants";
+import { computed, ref } from "vue";
 import {
   SceneAmbientLight,
   SceneCanvas,
   SceneDirectionalLight,
+  SceneGroup,
   ScenePerspectiveCamera,
   SceneRenderMode,
 } from "vue-threejs-headless";
 
 interface Props {
+  // The share of the frame's height the weapon's longest side spans
+  lengthShare: number;
+  // How far under the frame's middle the floor the weapon is mirrored in lies, a share of its height. Without it the
+  // Weapon hangs over nothing
+  mirrorDropShare?: number;
   weaponShape: WeaponShape;
 }
 
-defineProps<Props>();
+const { mirrorDropShare } = defineProps<Props>();
 const emit = defineEmits<{ ready: [] }>();
 // The weapon hangs still, so its canvas stops drawing once it holds it
 const isDrawn = ref(false);
 const cameraLookAt: [number, number, number] = [0, 0, 0];
 const cameraPosition: [number, number, number] = [0, 0, WEAPON_MODEL_CAMERA_DISTANCE];
 const lightPosition: [number, number, number] = [-2, 4, 5];
+const mirrorPosition = computed((): [number, number, number] => [
+  0,
+  -2 * WEAPON_MODEL_VIEW_HEIGHT * (mirrorDropShare ?? 0),
+  0,
+]);
 </script>
 
 <template>
-  <!-- The weapon the game hangs behind its weapon screen, tip down and leaning left, over whatever stands behind -->
+  <!-- The weapon the game hangs behind its screens, tip down and leaning left, over whatever stands behind and in the
+    box its screen gives it, with its mirror image under it where that screen has a floor -->
   <div class="weapon-scene">
     <SceneCanvas
       :clear-alpha="0"
@@ -37,7 +53,11 @@ const lightPosition: [number, number, number] = [-2, 4, 5];
       <ScenePerspectiveCamera :fov="WEAPON_MODEL_CAMERA_FOV" :look-at="cameraLookAt" :position="cameraPosition" />
       <SceneAmbientLight :intensity="1" />
       <SceneDirectionalLight :intensity="1.7" :position="lightPosition" />
+      <SceneGroup v-if="mirrorDropShare" :position="mirrorPosition" :scale="[1, -1, 1]">
+        <WeaponModelPiece :length-share :weapon-shape />
+      </SceneGroup>
       <WeaponModelPiece
+        :length-share
         :weapon-shape
         @drawn="() => {
           isDrawn = true;
@@ -49,15 +69,8 @@ const lightPosition: [number, number, number] = [-2, 4, 5];
 </template>
 
 <style scoped>
-/* The still's own 864 pixel high frame, twice as wide as the weapon's middle stands from its left side, so the weapon is
-   drawn at the canvas's middle */
 .weapon-scene {
-  --reference-pixel: calc(var(--unit) * 1.25);
   position: absolute;
-  top: 0;
-  left: 0;
-  width: calc(var(--reference-pixel) * 1240);
-  height: calc(var(--reference-pixel) * 864);
   pointer-events: none;
 }
 

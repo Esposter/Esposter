@@ -9,11 +9,13 @@ import { Box3, MathUtils } from "three";
 import { SceneGroup, SceneMesh, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
+  // The share of the frame's height the weapon's longest side spans
+  lengthShare: number;
   // The weapon's fitted shape, read once: another weapon mounts another model
   weaponShape: WeaponShape;
 }
 
-const { weaponShape } = defineProps<Props>();
+const { lengthShare, weaponShape } = defineProps<Props>();
 const emit = defineEmits<{ drawn: [] }>();
 const { own } = useSceneOwned();
 const material = own(
@@ -32,7 +34,7 @@ for (const geometry of geometries) {
   geometry.computeBoundingBox();
   if (geometry.boundingBox) box.union(geometry.boundingBox);
 }
-const { offset, position, scale } = computeWeaponModelPose(box);
+const { offset, position, scale } = computeWeaponModelPose(box, lengthShare);
 // The mesh lies along its own z, its tip on the negative side and its flat facing y. It is turned upright with the tip
 // Down, then swung in the plane of the screen
 const rotation: [number, number, number] = [-Math.PI / 2, MathUtils.degToRad(WEAPON_MODEL_TILT_DEGREES), 0];

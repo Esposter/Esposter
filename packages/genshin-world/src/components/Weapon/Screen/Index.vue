@@ -23,6 +23,7 @@ import { useWeaponTabs } from "#src/composables/useWeaponTabs";
 import { Currency } from "#src/models/inventory/Currency";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
+import { WEAPON_MODEL_LENGTH_SHARE } from "#src/services/weapon/constants";
 import { getBagWeapon } from "#src/services/weapon/getBagWeapon";
 import { getRarityRequiredExps } from "#src/services/weapon/getRarityRequiredExps";
 import { getWeaponData } from "#src/services/weapon/getWeaponData";
@@ -171,7 +172,14 @@ onMounted(() => {
     ascension materials or the refinement slots), the Required line's Mora and the tab's action beneath. The
     weapon's rarity and refinement rank are read aloud beside the picture -->
   <GameScreen class="weapon-screen" role="dialog" aria-modal="true" :aria-label="name">
-    <WeaponScene v-if="weaponShape" :key="weapon.id" :weapon-shape @ready="emit('ready')" />
+    <WeaponScene
+      v-if="weaponShape"
+      :key="weapon.id"
+      class="hung-weapon"
+      :length-share="WEAPON_MODEL_LENGTH_SHARE"
+      :weapon-shape
+      @ready="emit('ready')"
+    />
     <!-- The weapon's kind in the reader's language, the word its header puts before the slash -->
     <WeaponMenu
       v-model:tab="openTab"
@@ -249,5 +257,15 @@ onMounted(() => {
 /* The still is 1920 by 864, so its frame spans 2400 units at the height's unit, the width the unit fits in a window */
 .weapon-screen {
   --game-design-width: 2400;
+}
+
+/* The still's own 864 pixel high frame, twice as wide as the weapon's middle stands from its left side, so the weapon is
+   drawn at the canvas's middle */
+.hung-weapon {
+  --reference-pixel: calc(var(--unit) * 1.25);
+  top: 0;
+  left: 0;
+  width: calc(var(--reference-pixel) * 1240);
+  height: calc(var(--reference-pixel) * 864);
 }
 </style>

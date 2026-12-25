@@ -12,7 +12,7 @@ describe(computeWeaponModelPose, () => {
     expect.hasAssertions();
 
     const box = new Box3(new Vector3(-0.1, 0, -1), new Vector3(0.1, 0, 1));
-    const { offset, position, scale } = computeWeaponModelPose(box);
+    const { offset, position, scale } = computeWeaponModelPose(box, WEAPON_MODEL_LENGTH_SHARE);
     const camera = new PerspectiveCamera(WEAPON_MODEL_CAMERA_FOV, 1);
     camera.position.z = WEAPON_MODEL_CAMERA_DISTANCE;
     camera.updateMatrixWorld();

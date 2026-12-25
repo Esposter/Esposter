@@ -12,6 +12,7 @@ import ArchiveScreenDetail from "#src/components/Archive/Screen/Detail/Index.vue
 import ArchiveScreenFilter from "#src/components/Archive/Screen/Filter/Index.vue";
 import ArchiveScreenStep from "#src/components/Archive/Screen/Step/Index.vue";
 import ArchiveScreenTile from "#src/components/Archive/Screen/Tile/Index.vue";
+import ArchiveScreenWeapon from "#src/components/Archive/Screen/Weapon/Index.vue";
 import ScreenHeader from "#src/components/Menu/ScreenHeader/Index.vue";
 import { useListScreenTabStep } from "#src/composables/useListScreenTabStep";
 import { ArchiveSection } from "#src/models/archive/ArchiveSection";
@@ -19,11 +20,13 @@ import { ArchiveSectionGameTextKeyMap } from "#src/services/archive/ArchiveSecti
 import { ArchiveSectionOrder } from "#src/services/archive/ArchiveSectionOrder";
 import { CloseButtonMark, GameScreen } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
-import { computed, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 
 interface Props {
   // The entries drawn dimmed, by their id
   dimmedEntryIds?: ReadonlySet<number> | undefined;
+  // Where the host serves the game's published data, which the picked weapon's shape is read from
+  gameDataBaseUrl: string;
   gameText: GameText;
   // The defeats of each Living Being the Archive counts, by its entry's id
   killsMap: ArchiveKills;
@@ -52,7 +55,7 @@ const {
   weaponDataMap,
   weaponIdArtMap,
 } = defineProps<Props>();
-const emit = defineEmits<{ close: []; readBook: [entryId: number] }>();
+const emit = defineEmits<{ close: []; readBook: [entryId: number]; ready: [] }>();
 const selectedSection = ref<ArchiveSection>(ArchiveSection.Equipment);
 // The Equipment section is its weapons, so its title names the weapons it holds, as the game's breadcrumb does
 const sectionTitle = computed(() =>
@@ -90,6 +93,17 @@ const getEntryArt = (entryId: number): readonly ItemArtRegion[] | undefined =>
   selectedSection.value === ArchiveSection.Equipment && checkIsEntryOpened(entryId)
     ? weaponIdArtMap.get(entryId)
     : undefined;
+// The picked entry's weapon, hung at the right once its entry opens. The Equipment section holds artifact sets too,
+// Which no weapon's data names
+const pickedWeaponId = computed(() => {
+  const entry = selectedEntry.value;
+  return entry &&
+    selectedSection.value === ArchiveSection.Equipment &&
+    checkIsEntryOpened(entry.id) &&
+    weaponDataMap.has(entry.id)
+    ? entry.id
+    : undefined;
+});
 // Each weapon's rarity in stars by its entry's id, derived once from the data map this screen is given
 const entryIdRarityMap = computed(
   () => new Map(Array.from(weaponDataMap, ([id, { rarity }]): [number, number] => [id, rarity])),
@@ -107,16 +121,27 @@ const getSteppedSectionIndex = useListScreenTabStep(
 const stepDirections = [-1, 1];
 const getAdjacentSection = (step: number): ArchiveSection =>
   ArchiveSectionOrder[getSteppedSectionIndex(step)] ?? selectedSection.value;
+// A screen with no weapon to hang is ready as it stands
+onMounted(() => {
+  if (!pickedWeaponId.value) emit("ready");
+});
 </script>
 
 <template>
   <!-- The game's Archive as its Equipment section's weapons draw it: the section's title across the head with the
     close mark, the count of open entries, its entries in a grid five across, each tile tinted by its rarity with
-    its stars and name on a band, the "New" badges, the grid's scrollbar, the picked entry's name and lore down the
-    right and the filter bar under the grid. The arrows at the screen's edges step between the sections, as Q and E
-    do -->
+    its stars and name on a band, the "New" badges, the grid's scrollbar, the picked weapon hung at the right, its
+    name and lore under it and the filter bar under the grid. The arrows at the screen's edges step between the
+    sections, as Q and E do -->
   <GameScreen class="archive-screen">
     <ArchiveScreenDecoration />
+    <ArchiveScreenWeapon
+      v-if="pickedWeaponId"
+      :key="pickedWeaponId"
+      :game-data-base-url
+      :weapon-id="pickedWeaponId"
+      @ready="emit('ready')"
+    />
     <ScreenHeader :game-text :mark="CloseButtonMark.Back" :title="sectionTitle" @close="emit('close')" />
     <ArchiveScreenCounter :game-text :progress-map />
     <div class="entry-grid">

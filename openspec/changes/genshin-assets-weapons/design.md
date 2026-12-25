@@ -99,7 +99,7 @@ flowchart LR
 
 **Attack clip (G9).** **No command yet:** one sword attack clip played through the clip retarget. The retarget is the roadmap item the change waits on.
 
-**Draw.** The weapon screen is handed the picked weapon's model, read by `readWeaponShape`, and `Weapon/Scene` hangs it behind the menu on a transparent canvas that stops drawing once it holds the weapon. Its length, lean and place are matched to the still of Silver Light (`packages/genshin-world/src/services/weapon/constants.ts`) and are provisional for a kind no still shows. A tassel lies straight past the pommel, as its mesh has it, where the game lets it dangle. **No command yet** for the held weapon, which attaches to the bone the pose hook names.
+**Draw.** The weapon screen is handed the picked weapon's model, read by `readWeaponShape`, and `Weapon/Scene` hangs it behind the menu on a transparent canvas that stops drawing once it holds the weapon. The Archive hangs its picked weapon by the same scene, smaller and over a floor that mirrors it. Its length, lean and place are matched to the still of Silver Light (`packages/genshin-world/src/services/weapon/constants.ts`) and are provisional for a kind no still shows. A tassel lies straight past the pommel, as its mesh has it, where the game lets it dangle. **No command yet** for the held weapon, which attaches to the bone the pose hook names.
 
 **Check.** `pnpm -C scripts genshin:parity compare inventory-weapons` and `pnpm -C scripts genshin:parity compare weapon-screen` score the tiles and the portrait, each followed by `approve`. The held claymore gets a reference row of its own, from one frame of the Beidou ore capture, and is compared the same way.
 

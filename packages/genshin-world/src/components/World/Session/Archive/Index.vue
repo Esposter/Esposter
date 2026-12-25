@@ -14,7 +14,7 @@ const { readBook } = worldArchiveStore;
 const worldScreenStore = useWorldScreenStore();
 const { closeScreen } = worldScreenStore;
 const worldTablesStore = useWorldTablesStore();
-const { gameText, statTables } = storeToRefs(worldTablesStore);
+const { gameDataBaseUrl, gameText, statTables } = storeToRefs(worldTablesStore);
 const worldWeaponArtStore = useWorldWeaponArtStore();
 const { weaponIdArtMap } = storeToRefs(worldWeaponArtStore);
 </script>
@@ -30,6 +30,7 @@ const { weaponIdArtMap } = storeToRefs(worldWeaponArtStore);
     />
     <ArchiveScreen
       v-else
+      :game-data-base-url
       :game-text
       :kills-map="archiveKillsMap"
       :progress-map="archiveProgressMap"

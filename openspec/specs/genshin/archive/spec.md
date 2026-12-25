@@ -69,6 +69,13 @@ An Archive entry SHALL show a question mark until the player first meets its thi
 - **THEN** its name is shown on its tile
 - **AND** when it is the picked entry, its name is shown down the right with its description beneath, if it has one
 
+#### Scenario: The picked weapon hangs at the right once its entry is open
+
+- **GIVEN** the Equipment section is shown
+- **WHEN** the player picks a weapon whose entry is open
+- **THEN** the weapon hangs large at the right over its mirror image
+- **AND** a weapon whose entry is locked hangs nothing there
+
 ### Requirement: A collected volume goes into the Archive rather than the bag
 
 A volume's material picked up SHALL open the volume's Books entry instead of entering the bag, and the volume's text SHALL be readable in the reader in the player's game language.

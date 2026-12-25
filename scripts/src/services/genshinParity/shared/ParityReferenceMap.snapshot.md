@@ -8,7 +8,7 @@ committed.
 | Reference                              | Screen                      |                                                                 Mean difference | Shape |   Tone |   FLIP |
 | :------------------------------------- | :-------------------------- | ------------------------------------------------------------------------------: | ----: | -----: | -----: |
 | `achievement-screen`                   | `AchievementScreen`         |                                                                           3.56% | 0.919 |  1.29% | 0.1612 |
-| `archive-screen`                       | `ArchiveScreen`             |                                                                           8.92% | 0.929 |  1.51% | 0.3131 |
+| `archive-screen`                       | `ArchiveScreen`             |                                                                           8.72% | 0.962 |  1.22% | 0.3069 |
 | `character-artifacts`                  | `CharacterScreen`           |                                                                           2.86% | 0.924 |  0.89% | 0.1220 |
 | `character-artifacts-tabs`             | `CharacterScreen`           |                                                                           0.88% | 0.976 |  0.32% | 0.0474 |
 | `character-attributes`                 | `CharacterScreen`           |                                                                           1.57% | 0.979 |  0.55% | 0.0670 |
