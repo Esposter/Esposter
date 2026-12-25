@@ -60,15 +60,12 @@ const onZoomPointerUp = () => {
 </template>
 
 <style scoped>
-/* The slider stands on the sea at the map's left edge, which the English map draws at this near-black, read off the
-   frame beside the track */
 .zoom {
   position: absolute;
   top: calc(var(--unit) * 400);
   left: 0;
   width: calc(var(--unit) * 56);
   height: calc(var(--unit) * 270);
-  background: #121721;
   touch-action: none;
 }
 
@@ -87,7 +84,7 @@ const onZoomPointerUp = () => {
 }
 
 /* The thumb is the cream diamond the stops were, with a dark four-pointed star, and stands where the zoom shows: at the
-   reference's 1512 metres that is the middle of the track, so no stop is drawn there */
+   reference's zoom that is the middle of the track, so no stop is drawn there */
 .zoom-thumb {
   fill: #ede4e0;
 }

@@ -6,31 +6,43 @@ import type { MapSubareaLabel } from "#src/models/map/MapSubareaLabel";
 import type { ResinParam } from "#src/models/originalResin/ResinParam";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
+import type { GroundPoint } from "genshin-engine";
 import type { GameText } from "genshin-text";
 
 import MapDrawing from "#src/components/Map/Drawing/Index.vue";
 import MapJumpList from "#src/components/Map/JumpList/Index.vue";
+import MapOverlayChoices from "#src/components/Map/Overlay/Choices/Index.vue";
 import MapOverlayClose from "#src/components/Map/Overlay/Close/Index.vue";
 import MapOverlayDomainsOnly from "#src/components/Map/Overlay/DomainsOnly/Index.vue";
 import MapOverlayLabels from "#src/components/Map/Overlay/Labels/Index.vue";
+import MapOverlayRegions from "#src/components/Map/Overlay/Regions/Index.vue";
 import MapOverlayRegionTag from "#src/components/Map/Overlay/RegionTag/Index.vue";
 import MapOverlayResin from "#src/components/Map/Overlay/Resin/Index.vue";
 import MapOverlayTeleport from "#src/components/Map/Overlay/Teleport/Index.vue";
 import MapOverlayZoom from "#src/components/Map/Overlay/Zoom/Index.vue";
 import MapPointer from "#src/components/Map/Pointer/Index.vue";
 import { useMapPan } from "#src/composables/useMapPan";
+import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeExplorationProgress } from "#src/services/exploration/computeExplorationProgress";
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
 import { computeAreaLabels } from "#src/services/map/computeAreaLabels";
-import { computeMapFrameTransform } from "#src/services/map/computeMapFrameTransform";
-import { MAP_GROUND, MAP_OVERLAY_MARK_SHARE, MAP_SUBAREA_LABEL_OFFSETS } from "#src/services/map/constants";
+import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";
+import { computeHeldPlace } from "#src/services/map/computeHeldPlace";
+import {
+  MAP_GROUND,
+  MAP_HELD_ARROW_INSET_SHARE,
+  MAP_OVERLAY_MARK_SHARE,
+  MAP_SUBAREA_LABEL_OFFSETS,
+} from "#src/services/map/constants";
 import { findAreaAt } from "#src/services/map/findAreaAt";
 import { findAreaNameAt } from "#src/services/map/findAreaNameAt";
+import { findOverlappingLandmarks } from "#src/services/map/findOverlappingLandmarks";
 import { projectMapPoint } from "#src/services/map/projectMapPoint";
+import { useElementSize } from "@vueuse/core";
 import { GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
-import { computed, shallowRef, useTemplateRef } from "vue";
+import { computed, ref, shallowRef, useTemplateRef } from "vue";
 
 interface Props {
   camera: MapCamera;
@@ -39,7 +51,10 @@ interface Props {
   // The areas whose exploration the map counts, each area's progress shown on its name once the area is filled in
   explorationAreas: ExplorationArea[];
   gameText: GameText;
-  landmarks: PlaceLandmark[];
+  // The landmarks the player has unlocked, which light their areas and are jumped to
+  landmarks: JumpLandmark[];
+  // The locked landmarks the map marks, each of which names itself and is not jumped to
+  lockedLandmarks: JumpLandmark[];
   // The game's names by text id in the reader's language, which the subarea labels are named from
   nameText: Readonly<Record<string, string>>;
   // The world's clock as the map shows it, which the Original Resin the top bar counts is read at
@@ -48,6 +63,8 @@ interface Props {
   recordedDoingIds: ReadonlySet<string>;
   // The Original Resin constants of the game, which the cap, the regeneration and the refills are read by
   resinParam: ResinParam;
+  // Where the map opens, for a view that is not on the player, as the reference's is
+  startCentre?: GroundPoint | undefined;
   // Each subarea's label as the open world publishes it, named by its text id.
   // It is drawn while the view is no further out than MAP_REFERENCE_ZOOM_METRES
   subareaLabels: MapSubareaLabel[];
@@ -56,28 +73,70 @@ interface Props {
 }
 // The drawn metres across the map's width, which the wheel and the slider change from the page's zoom
 const metres = defineModel<number>("metres", { required: true });
-const { camera, catalogue, explorationAreas, gameText, landmarks, nameText, recordedDoingIds, subareaLabels } =
-  defineProps<Props>();
+const {
+  camera,
+  catalogue,
+  explorationAreas,
+  gameText,
+  landmarks,
+  lockedLandmarks,
+  nameText,
+  recordedDoingIds,
+  startCentre,
+  subareaLabels,
+} = defineProps<Props>();
 const emit = defineEmits<{ close: []; jump: [pose: WorldJumpPose]; "update:wallet": [wallet: Wallet] }>();
-// The landmark chosen on the map or in the list, whose teleport panel names its area and jumps there on its Teleport
-// Button alone, so a stray click on the map never teleports
-const chosenLandmark = shallowRef<PlaceLandmark>();
-const chooseLandmark = (landmark: PlaceLandmark) => {
-  chosenLandmark.value = landmark;
-};
 const map = useTemplateRef("map");
-const { onMapClickCapture, onMapPointerDown, onMapPointerMove, onMapPointerUp, onMapWheel, pan } = useMapPan(
+// The catalogue point the view is centred on: the player's own until the map is dragged or moved to a region
+const centre = shallowRef<GroundPoint>(startCentre ?? { x: camera.x, z: camera.z });
+const { onMapClickCapture, onMapPointerDown, onMapPointerMove, onMapPointerUp, onMapWheel } = useMapPan(
   map,
   metres,
+  centre,
 );
-// The catalogue point the view is centred on, the player's own point until the map is dragged off it
-const centre = computed(() => ({ x: camera.x + pan.value.x, z: camera.z + pan.value.z }));
-const frameTransform = computed(() => computeMapFrameTransform(centre.value));
-const playerPlace = computed(() => projectMapPoint(camera, centre.value));
 const markRadius = computed(() => metres.value * MAP_OVERLAY_MARK_SHARE);
+// Read from every unlocked landmark, so hiding a mark never darkens the land it lit
+const litAreaIds = computed(() => computeFilledAreaIds(landmarks));
+const isDomainsOnly = ref(false);
+const checkIsShown = ({ kind }: JumpLandmark): boolean => !isDomainsOnly.value || kind === LandmarkKind.DomainEntrance;
+const shownLandmarks = computed(() => landmarks.filter((landmark) => checkIsShown(landmark)));
+const shownLockedLandmarks = computed(() => lockedLandmarks.filter((landmark) => checkIsShown(landmark)));
+// What the side panel holds: the landmarks chosen on the map or in the list, or the regions the map can be moved to.
+// One landmark alone is named with its Teleport button, and several under one press are each offered first. Nothing
+// Chosen jumps by itself, so a stray press on the map never teleports
+const chosenLandmarks = shallowRef<JumpLandmark[]>([]);
+const isRegionsOpen = ref(false);
+const chooseLandmarks = (nextLandmarks: JumpLandmark[]) => {
+  isRegionsOpen.value = false;
+  chosenLandmarks.value = nextLandmarks;
+};
+const openRegions = () => {
+  chosenLandmarks.value = [];
+  isRegionsOpen.value = true;
+};
+const closeRegions = () => {
+  isRegionsOpen.value = false;
+};
+const showPlace = ({ x, z }: GroundPoint) => {
+  centre.value = { x, z };
+  closeRegions();
+};
+const chosenLandmark = computed(() => (chosenLandmarks.value.length === 1 ? chosenLandmarks.value[0] : undefined));
+// The player's place in the view, and where the view's edge holds their arrow once they are out of it. The view is
+// Drawn over the screen's larger side
+const playerPlace = computed(() => projectMapPoint(camera, centre.value));
+const { height, width } = useElementSize(map);
+const heldPlace = computed(() => {
+  const largerSide = Math.max(width.value, height.value);
+  if (!largerSide) return undefined;
+  const inset = MAP_HELD_ARROW_INSET_SHARE;
+  return computeHeldPlace(playerPlace.value, {
+    x: metres.value * (width.value / largerSide / 2 - inset),
+    y: metres.value * (height.value / largerSide / 2 - inset),
+  });
+});
 // Each counted area's progress line as the unlocked landmarks and the recorded doings leave it, in the game's words and
-// Their colours, keyed by
-// Its catalogue area: a fully explored area's percentage turns gold
+// Their colours, keyed by its catalogue area: a fully explored area's percentage turns gold
 const progressSegmentsMap = computed(
   () =>
     new Map(
@@ -127,10 +186,10 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
 </script>
 
 <template>
-  <!-- The map on M, full screen as the game shows it: the one drawing of the catalogue placed on the player, north
-    Up, each area's name and the player's pointer, the close button and the zoom slider. The jump list is kept for
-    the Keyboard and a screen reader, since the game shows no list, and each filled area's progress is listed for a
-    screen Reader beside the hidden drawing. A landmark chosen on the map or in the list jumps there -->
+  <!-- The map on M, full screen as the game shows it: the one drawing of the catalogue, north up, each lit area's name,
+    the player's arrow, the close button, the zoom slider, the domains switch and the place the player stands in, which
+    opens the regions to move the map to. The jump list is kept for the keyboard and a screen reader, since the game
+    shows no list, and each filled area's progress is listed for a screen reader beside the hidden drawing -->
   <GameScreen class="map-overlay" role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.Map]">
     <svg
       ref="map"
@@ -147,13 +206,26 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
     >
       <MapDrawing
         :catalogue
-        :landmarks
+        :centre
+        :landmarks="shownLandmarks"
+        :lit-area-ids
+        :locked-landmarks="shownLockedLandmarks"
         :mark-radius
-        :transform="frameTransform"
-        @select="(landmark) => chooseLandmark(landmark)"
+        @select="(landmark) =>
+          chooseLandmarks(findOverlappingLandmarks(landmark, [...shownLandmarks, ...shownLockedLandmarks], markRadius))"
+      >
+        <template #names>
+          <MapOverlayLabels :area-labels :metres :subarea-names />
+        </template>
+      </MapDrawing>
+      <MapPointer
+        :held-place
+        :size="markRadius"
+        :x="playerPlace.x"
+        :y="playerPlace.y"
+        :yaw="camera.yaw"
+        @select="showPlace(camera)"
       />
-      <MapOverlayLabels :area-labels :metres :subarea-names />
-      <MapPointer :size="markRadius" :x="playerPlace.x" :y="playerPlace.y" :yaw="camera.yaw" />
     </svg>
     <MapOverlayZoom v-model:metres="metres" :game-text />
     <ul class="progress-list">
@@ -161,8 +233,12 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
         {{ name }} <span v-for="({ text }, index) of progressSegments" :key="index">{{ text }}</span>
       </li>
     </ul>
-    <MapJumpList class="jumps" :catalogue :game-text :landmarks @jump="(landmark) => chooseLandmark(landmark)" />
-    <MapOverlayRegionTag v-if="regionTag" :name="regionTag.name" :progress-segments="regionTag.progressSegments" />
+    <MapJumpList class="jumps" :catalogue :game-text :landmarks @jump="(landmark) => chooseLandmarks([landmark])" />
+    <MapOverlayRegionTag
+      :name="regionTag?.name || gameText[GameTextKey.Map]"
+      :progress-segments="regionTag?.progressSegments ?? []"
+      @open="openRegions()"
+    />
     <MapOverlayResin
       :game-text
       :now
@@ -170,25 +246,44 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
       :wallet
       @update:wallet="(nextWallet) => emit('update:wallet', nextWallet)"
     />
-    <MapOverlayDomainsOnly :game-text />
-    <MapOverlayTeleport v-model:landmark="chosenLandmark" :catalogue :game-text @jump="(pose) => emit('jump', pose)" />
+    <MapOverlayDomainsOnly v-model="isDomainsOnly" :game-text />
     <MapOverlayClose :game-text @close="emit('close')" />
+    <MapOverlayRegions
+      v-if="isRegionsOpen"
+      :catalogue
+      :game-text
+      @choose="(regionCentre) => showPlace(regionCentre)"
+      @close="closeRegions()"
+    />
+    <MapOverlayTeleport
+      v-else-if="chosenLandmark"
+      :catalogue
+      :game-text
+      :is-locked="lockedLandmarks.includes(chosenLandmark)"
+      :landmark="chosenLandmark"
+      @close="chooseLandmarks([])"
+      @jump="(pose) => emit('jump', pose)"
+    />
+    <MapOverlayChoices
+      v-else-if="chosenLandmarks.length > 1"
+      :catalogue
+      :game-text
+      :landmarks="chosenLandmarks"
+      @choose="(landmark) => chooseLandmarks([landmark])"
+      @close="chooseLandmarks([])"
+    />
   </GameScreen>
 </template>
 
 <style scoped>
-/* Provisional: the colours and the zoom slider's place measured off the English PC client's map over Jueyun Karst at
-   1080 high; the map's terrain is the game's painted art, which is not drawn here */
+/* Provisional: the night past the land, read off the English PC client's map over Jueyun Karst at 1080 high */
 .map-overlay {
   background: v-bind(MAP_GROUND);
 }
 
-/* Provisional: the player's pointer sits 45 units right of and 50 units under the screen's centre in the reference, so
-   the drawing is centred on that place, the screen's own centre offset to it */
 .map {
   position: absolute;
-  top: calc(var(--unit) * 50);
-  left: calc(var(--unit) * 45);
+  inset: 0;
   width: 100%;
   height: 100%;
   touch-action: none;

@@ -1,4 +1,4 @@
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 
 import { checkIsWeeklyBossEntryOpen } from "#src/services/bosses/checkIsWeeklyBossEntryOpen";
 import { checkIsWeeklyBossEntrance } from "#src/services/map/checkIsWeeklyBossEntrance";
@@ -7,10 +7,10 @@ import { checkIsWeeklyBossEntrance } from "#src/services/map/checkIsWeeklyBossEn
 // Domain entrance is one of them once unlocked, as a statue or a waypoint is. A weekly boss's Trounce Domain entrance
 // Is unlocked by its introducing quests instead, so it needs no resonance, and stays locked until they are done
 export const computeUnlockedJumpLandmarks = (
-  jumpLandmarks: readonly PlaceLandmark[],
+  jumpLandmarks: readonly JumpLandmark[],
   unlockedLandmarkIds: ReadonlySet<string>,
   completedMainQuestIds: ReadonlySet<string>,
-): PlaceLandmark[] =>
+): JumpLandmark[] =>
   jumpLandmarks.filter((landmark) =>
     checkIsWeeklyBossEntrance(landmark)
       ? checkIsWeeklyBossEntryOpen(landmark.entryId, completedMainQuestIds)

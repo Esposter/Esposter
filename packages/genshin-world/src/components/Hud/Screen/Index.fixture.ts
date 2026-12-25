@@ -50,7 +50,7 @@ const characterIdSkillGlyphsMap = new Map(
 export const isBackdrop = true;
 export const props = {
   // The reference's arrow points down, the character facing the camera, which looks north
-  camera: { facing: Math.PI, x: 0, yaw: 0, z: 0 },
+  camera: { facing: Math.PI / 2, x: 0, yaw: -Math.PI / 2, z: 0 },
   catalogue: await readCatalogue(GAME_DATA_LOCAL_BASE_URL),
   characterDataMap,
   characterIdSkillGlyphsMap,
@@ -61,6 +61,7 @@ export const props = {
   isQuickSwapOpen: false,
   isTouch: true,
   landmarks: [],
+  lockedLandmarks: [],
   maxStamina: STAMINA_MAX,
   // Venti's figures as the frame shows them: his skill off cooldown, and his burst, which costs 60 Energy, filled to
   // 0.236 of its disc's height (21 of its 89 pixels)

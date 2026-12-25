@@ -12,7 +12,7 @@ import type { Quest } from "#src/models/quest/Quest";
 import type { QuestMark } from "#src/models/quest/QuestMark";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 import type { Input } from "genshin-engine";
 import type { GameText } from "genshin-text";
 import type { VNode } from "vue";
@@ -58,7 +58,9 @@ interface Props {
   // Whether the main pointer is a finger, which has no keys or mouse to move, look and act with, so the touch controls
   // And the touch layout's action buttons are drawn
   isTouch: boolean;
-  landmarks: PlaceLandmark[];
+  landmarks: JumpLandmark[];
+  // The locked landmarks the minimap marks
+  lockedLandmarks: JumpLandmark[];
   // The party's stamina pool, which the meter's arc holds whole
   maxStamina: number;
   // The field member's HP, level and cooldowns, hidden until the character on the field is known
@@ -128,6 +130,7 @@ const emit = defineEmits<{
             :game-text
             :interface-rects
             :landmarks
+            :locked-landmarks
             :near-oculus-places
             :parent="miniMapRect"
             @open="emit('openMap')"

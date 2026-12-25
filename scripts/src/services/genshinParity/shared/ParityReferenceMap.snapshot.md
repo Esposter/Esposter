@@ -44,10 +44,10 @@ committed.
 | `health-notice`                        | `SplashHealthNotice`        |                                                                           6.17% | 0.964 |  1.51% | 0.1780 |
 | `health-notice-japanese`               | `SplashHealthNotice`        |                                                                           8.38% | 0.873 |  1.54% | 0.2395 |
 | `health-notice-mainland`               | `SplashHealthNotice`        |                                                                           4.71% | 0.960 |  1.19% | 0.1419 |
-| `hud-paimon-button`                    | `HudScreen`                 |                                                                           1.63% | 0.914 |  2.23% | 0.0940 |
+| `hud-paimon-button`                    | `HudScreen`                 |                                                                           1.63% | 0.917 |  3.67% | 0.0940 |
 | `hud-stamina-climb`                    | `HudScreen`                 |                                                                           0.62% | 0.787 |  0.75% | 0.0629 |
-| `hud-world-keys`                       | `HudScreen`                 |                                                                           2.07% | 0.983 |  1.52% | 0.1296 |
-| `hud-world-pickup`                     | `HudScreen`                 |                                                                           2.69% | 0.864 |  1.34% | 0.1277 |
+| `hud-world-keys`                       | `HudScreen`                 |                                                                           2.05% | 0.983 |  1.52% | 0.1299 |
+| `hud-world-pickup`                     | `HudScreen`                 |                                                                           3.08% | 0.866 |  1.75% | 0.1345 |
 | `inazuma-city-location`                | `WorldScreen`               |                                                                          19.46% | 0.400 | 15.99% | 0.6467 |
 | `interaction-prompts-jueyun-chili`     | `InteractionPromptList`     |                                                                           4.63% | 0.954 |  1.79% | 0.2034 |
 | `interaction-prompts-pickup`           | `InteractionPromptList`     |                                                                           5.07% | 0.937 |  2.64% | 0.2181 |
@@ -71,8 +71,8 @@ committed.
 | `login-night-title`                    | `LoginScreen`               |                                                                           8.33% | 0.386 |  6.31% | 0.3620 |
 | `login-screen-dusk`                    | `LoginScreen`               |                                                                          18.23% | 0.378 | 13.36% | 0.6294 |
 | `mail-screen`                          | `MailScreen`                |                                                                           4.96% | 0.659 |  3.12% | 0.2035 |
-| `map-overlay-galesong`                 | `MapOverlay`                |                                                                           6.27% | 0.751 | 21.99% | 0.4876 |
-| `map-overlay-jueyun`                   | `MapOverlay`                |                                                                          13.94% | 0.396 | 30.71% | 0.6342 |
+| `map-overlay-galesong`                 | `MapOverlay`                |                                                                           5.69% | 0.751 | 25.53% | 0.4888 |
+| `map-overlay-jueyun`                   | `MapOverlay`                |                                                                          15.10% | 0.496 | 21.16% | 0.6549 |
 | `menu-exit-hover`                      | `MenuExit`                  |                                                                           1.69% | 0.999 |  1.32% | 0.1237 |
 | `menu-exit-pressed`                    | `MenuExit`                  |                                                                           1.59% | 0.996 |  1.29% | 0.1233 |
 | `menu-paimon-disabled`                 | `MenuPaimon`                |                                      pending: no screenshot of this variant yet |       |        |        |

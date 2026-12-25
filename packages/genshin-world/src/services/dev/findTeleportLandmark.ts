@@ -1,5 +1,5 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 
 import { createAreaNameMap } from "#src/services/dev/createAreaNameMap";
 
@@ -8,8 +8,8 @@ import { createAreaNameMap } from "#src/services/dev/createAreaNameMap";
 export const findTeleportLandmark = (
   place: string,
   catalogue: Catalogue,
-  landmarks: readonly PlaceLandmark[],
-): PlaceLandmark | undefined => {
+  landmarks: readonly JumpLandmark[],
+): JumpLandmark | undefined => {
   const lowerCasePlace = place.toLowerCase();
   const reachableLandmarks = landmarks.filter(({ arrival }) => arrival !== undefined);
   const areaNames = createAreaNameMap(catalogue);

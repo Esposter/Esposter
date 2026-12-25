@@ -1125,7 +1125,6 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
   // Not where the map writes it
   "map-overlay-galesong": {
     props: {
-      camera: { x: -451.1, yaw: 0, z: 634.67 },
       explorationAreas: [
         { areaId: "galesong-hill", doings: [{ id: "galesong-hill", kind: "Waypoint", weight: 99 }], total: 100 },
       ],
@@ -1139,9 +1138,11 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
           rotation: -1.5708,
         },
       ],
-      // The still shows none of the neighbouring subarea names, which the map draws only at 1512 metres and closer.
-      // Its view is therefore further out, and the one label alone does not fix the zoom, so 3024 metres is provisional
+      // The still shows none of the neighbouring subarea names, which the map draws only at the reference's zoom and
+      // Closer. Its view is therefore further out, and the one label alone does not fix the zoom, so 3024 metres is
+      // Provisional
       metres: 3024,
+      startCentre: { x: -372.35, z: 563.8 },
     },
     region: { height: 84, width: 296, x: 596, y: 336 },
     screen: "MapOverlay",
@@ -1153,9 +1154,9 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
     source: "yt-kgW2IgWKukg-exploration-steps.mp4 at 4.6s",
   },
   // The English PC client's map on M over Jueyun Karst, the wiki's full-screen 1080p screenshot. Scored over its
-  // Interface layer alone, the terrain the game paints masked out: the pointer, the close button and the zoom slider
-  // Whole, and the area names over their glyphs' silhouettes, since a name's box holds the terrain between its strokes;
-  // The region tag, the top bar and the domains toggle wait on their text ids and are left out
+  // Interface layer alone, the terrain the game paints masked out: the statue's mark, the close button and the zoom
+  // Slider Whole, and the area names over their glyphs' silhouettes, since a name's box holds the terrain between its
+  // Strokes; the region tag, the top bar and the domains toggle wait on their text ids and are left out
   "map-overlay-jueyun": {
     mask: [
       { height: 70, width: 70, x: 970, y: 555 },

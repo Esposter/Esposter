@@ -9,15 +9,17 @@ interface Props {
 }
 
 defineProps<Props>();
+const emit = defineEmits<{ open: [] }>();
 </script>
 
 <template>
-  <p class="region-tag">
+  <!-- The place the player stands in, which opens the regions the map can be moved to -->
+  <button class="region-tag" type="button" @click="emit('open')">
     <span class="region-name">{{ name }}</span>
     <span v-if="progressSegments.length > 0" class="region-progress">
       <span v-for="({ color, text }, index) of progressSegments" :key="index" :style="{ color }">{{ text }}</span>
     </span>
-  </p>
+  </button>
 </template>
 
 <style scoped>
@@ -27,8 +29,11 @@ defineProps<Props>();
   position: absolute;
   right: calc(var(--unit) * 134);
   bottom: calc(var(--unit) * 51);
-  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   color: #ece5d7;
+  font-family: inherit;
   text-align: end;
 }
 

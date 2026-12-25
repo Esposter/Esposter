@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 import type { GameText } from "genshin-text";
 
-import MapJumpListItem from "#src/components/Map/JumpList/Item/Index.vue";
+import MapRow from "#src/components/Map/Row/Index.vue";
+import { computeJumpLandmarkTextKey } from "#src/services/map/computeJumpLandmarkTextKey";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 import { computed } from "vue";
@@ -12,11 +13,11 @@ interface Props {
   // The regions and their areas, which group the jumps and name each one
   catalogue: Catalogue;
   gameText: GameText;
-  landmarks: PlaceLandmark[];
+  landmarks: JumpLandmark[];
 }
 
 const { catalogue, landmarks } = defineProps<Props>();
-const emit = defineEmits<{ jump: [landmark: PlaceLandmark] }>();
+const emit = defineEmits<{ jump: [landmark: JumpLandmark] }>();
 // Every region with somewhere to jump to, in the catalogue's order, each landmark named by its area
 const regionJumps = computed(() =>
   catalogue.regions
@@ -37,13 +38,12 @@ const regionJumps = computed(() =>
   <nav class="jump-list" :aria-label="gameText[GameTextKey.Teleport]">
     <section v-for="{ id, jumps, name } of regionJumps" :key="id">
       <h2 class="region">{{ name }}</h2>
-      <MapJumpListItem
+      <MapRow
         v-for="{ areaName, landmark } of jumps"
         :key="landmark.id"
-        :area-name
-        :game-text
-        :landmark
-        @jump="emit('jump', landmark)"
+        :detail="gameText[computeJumpLandmarkTextKey(landmark)]"
+        :name="areaName"
+        @select="emit('jump', landmark)"
       />
     </section>
   </nav>

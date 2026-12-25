@@ -1,7 +1,7 @@
 import type { DevCommand } from "#src/models/dev/DevCommand";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 
 import { findTeleportLandmark } from "#src/services/dev/findTeleportLandmark";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
@@ -17,7 +17,7 @@ export const createTeleportCommand = ({
   jumpTo,
 }: {
   catalogue: Catalogue;
-  getLandmarks: () => readonly PlaceLandmark[];
+  getLandmarks: () => readonly JumpLandmark[];
   jumpTo: (pose: WorldJumpPose) => void;
 }): DevCommand<typeof teleportArgs> => ({
   args: teleportArgs,

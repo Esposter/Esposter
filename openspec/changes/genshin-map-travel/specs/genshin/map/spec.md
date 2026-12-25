@@ -92,3 +92,26 @@ A pin a player places on the map SHALL be kept until the player removes it.
 - **GIVEN** a pin placed on the map
 - **WHEN** the world is opened again
 - **THEN** the pin stands where it was placed
+
+## MODIFIED Requirements
+
+### Requirement: Map drawing placed on the player
+
+The map SHALL draw every area's outline and the landmarks north up, centred on the player when it opens, with the player's arrow at the player's place and each lit area's name at the middle of its outline.
+
+#### Scenario: Map shows the player's place
+
+- **WHEN** the map is open
+- **THEN** the drawing is placed north up with the player's arrow on the player
+
+#### Scenario: Blank area
+
+- **WHEN** an area has no unlocked landmark standing in it
+- **THEN** the area is dark on the map and has no name
+
+#### Scenario: A player out of view is pointed to from the edge
+
+- **GIVEN** a map dragged away from the player
+- **WHEN** the player's place leaves the view
+- **THEN** their arrow is held at the view's edge, pointing to them
+- **AND** pressing it brings the view back

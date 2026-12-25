@@ -1,6 +1,6 @@
 import type { Interactable } from "#src/models/interaction/Interactable";
 import type { WorldInteractablesOptions } from "#src/models/interaction/WorldInteractablesOptions";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 
 import { useInteraction } from "#src/composables/useInteraction";
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
@@ -116,7 +116,7 @@ export const useWorldInteractables = ({
     if (homeRealmVisit.value) return computeHomeRealmInteractables(worldTablesStore.gameText);
     // A locked landmark is resonated with on the key, named by the game's text for its kind
     const toLandmarkInteractable = (
-      { id, position: { x, z } }: Pick<PlaceLandmark, "id" | "position">,
+      { id, position: { x, z } }: Pick<JumpLandmark, "id" | "position">,
       textKey: GameTextKey,
     ): Interactable => ({
       id,

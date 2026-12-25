@@ -687,7 +687,7 @@ const { placedDoings, recordedDoingIds } = useWorldDoings();
 // The landmarks the world holds and the ones the player has unlocked, with the first unlock of each paid and the pose a
 // Jump lands at, and Mondstadt's Reputation with the rewards the exploration and the finished requests pay into it
 const worldMapStore = useWorldMapStore();
-const { jumpPose, mapZoom, subareaLabels, unlockedLandmarks } = storeToRefs(worldMapStore);
+const { jumpPose, mapZoom, shownLockedLandmarks, subareaLabels, unlockedLandmarks } = storeToRefs(worldMapStore);
 const { jumpTo, start: startMap, stop: stopMap } = worldMapStore;
 startMap(regionDataBaseUrl, savedState.unlockedLandmarkIds, characterBody);
 onUnmounted(stopMap);
@@ -995,6 +995,7 @@ useWorldSaveSync({
       :is-quick-swap-open
       :is-touch
       :landmarks="unlockedLandmarks"
+      :locked-landmarks="shownLockedLandmarks"
       :max-stamina="staminaMaximum"
       :member="hudMember"
       :name-text-map="nameText"
@@ -1062,6 +1063,7 @@ useWorldSaveSync({
           :exploration-areas
           :game-text
           :landmarks="unlockedLandmarks"
+          :locked-landmarks="shownLockedLandmarks"
           :name-text
           :recorded-doing-ids
           :now="worldNow"

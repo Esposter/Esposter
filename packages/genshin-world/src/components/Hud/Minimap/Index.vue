@@ -3,20 +3,21 @@ import type { HudInterfaceRects } from "#src/models/hud/HudInterfaceRects";
 import type { MapCamera } from "#src/models/map/MapCamera";
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 import type { CanvasRect } from "genshin-interface";
 import type { GameText } from "genshin-text";
 
 import MapDrawing from "#src/components/Map/Drawing/Index.vue";
 import { HudInterfaceRectName } from "#src/models/hud/HudInterfaceRectName";
+import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";
+import { computeMapTurn } from "#src/services/map/computeMapTurn";
 import { MAP_MARK_SHARE, MINIMAP_RADIUS } from "#src/services/map/constants";
 import { OCULUS_MARK_RADIUS_SHARE } from "#src/services/statue/constants";
 import { playOculusSound } from "#src/services/statue/playOculusSound";
 import { GameRect } from "genshin-interface";
 import { GAME_CREAM, INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
-import { MathUtils } from "three";
-import { watch } from "vue";
+import { computed, watch } from "vue";
 
 interface Props {
   camera: MapCamera;
@@ -25,15 +26,18 @@ interface Props {
   gameText: GameText;
   // The HUD's fitted rects, the minimap's back and its marks among them
   interfaceRects: HudInterfaceRects;
-  landmarks: PlaceLandmark[];
+  // The landmarks the player has unlocked, and the locked ones the map marks
+  landmarks: JumpLandmark[];
+  lockedLandmarks: JumpLandmark[];
   // The Oculi near the player that are not yet found, each marked on the minimap with a sound as it comes near
   nearOculusPlaces: OculusPlace[];
   // The resolved rect of `GrpMiniMap`, which the tree hangs the back and the marks under
   parent: CanvasRect;
 }
 
-const { nearOculusPlaces } = defineProps<Props>();
+const { landmarks, nearOculusPlaces } = defineProps<Props>();
 const emit = defineEmits<{ open: [] }>();
+const litAreaIds = computed(() => computeFilledAreaIds(landmarks));
 // The chime sounds as an Oculus comes into range, not on every frame it stays in range
 let nearOculusIds = new Set<string>();
 watch(
@@ -55,8 +59,14 @@ watch(
         :viewBox="`${-MINIMAP_RADIUS} ${-MINIMAP_RADIUS} ${MINIMAP_RADIUS * 2} ${MINIMAP_RADIUS * 2}`"
         aria-hidden="true"
       >
-        <g :transform="`translate(${-camera.x} ${-camera.z})`">
-          <MapDrawing :catalogue :landmarks :mark-radius="MINIMAP_RADIUS * 2 * MAP_MARK_SHARE" transform="" />
+        <MapDrawing
+          :catalogue
+          :centre="camera"
+          :landmarks
+          :lit-area-ids
+          :locked-landmarks
+          :mark-radius="MINIMAP_RADIUS * 2 * MAP_MARK_SHARE"
+        >
           <circle
             v-for="{ id, position } in nearOculusPlaces"
             :key="id"
@@ -65,13 +75,12 @@ watch(
             :cy="position.z"
             :r="MINIMAP_RADIUS * OCULUS_MARK_RADIUS_SHARE"
           />
-        </g>
+        </MapDrawing>
       </svg>
     </button>
   </GameRect>
   <!-- The marks over it in `GrpMap`'s rect, as the tree places them: the N at the top of the rim, which never turns,
-       the view's fan turned the way the camera looks, and the character's arrow at the centre turned the way it faces,
-       each turned the other way about the vertical than three turns it, since the map looks down on the ground -->
+       the view's fan turned the way the camera looks, and the character's arrow at the centre turned the way it faces -->
   <GameRect #default="{ rect: marksRect }" :parent :rect="interfaceRects[HudInterfaceRectName.MapMarks]">
     <GameRect #default="{ rect: southRect }" :parent="marksRect" :rect="interfaceRects[HudInterfaceRectName.SouthMark]">
       <GameRect :parent="southRect" :rect="interfaceRects[HudInterfaceRectName.SouthImage]">
@@ -83,7 +92,7 @@ watch(
       </GameRect>
     </GameRect>
     <GameRect :parent="marksRect" :rect="interfaceRects[HudInterfaceRectName.SightFanMark]">
-      <div class="fan" :style="{ rotate: `${-MathUtils.radToDeg(camera.yaw)}deg` }" />
+      <div class="fan" :style="{ rotate: `${computeMapTurn(camera.yaw)}deg` }" />
     </GameRect>
     <GameRect :parent="marksRect" :rect="interfaceRects[HudInterfaceRectName.LocalAvatarMark]">
       <!-- Provisional: the arrow's notched head, written from its measures at 1080 high, where its image's 50 by 52
@@ -92,7 +101,7 @@ watch(
         class="arrow"
         viewBox="-18 -18.72 36 37.44"
         aria-hidden="true"
-        :style="{ rotate: `${-MathUtils.radToDeg(camera.facing)}deg` }"
+        :style="{ rotate: `${computeMapTurn(camera.facing)}deg` }"
       >
         <path d="M0 -11L11 11L0 8L-11 11Z" />
       </svg>

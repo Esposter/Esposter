@@ -54,7 +54,7 @@
       "matchPackageNames": ["vite"]
     },
     {
-      "description": "The Vue entries and the compiler and shared overrides sit behind the newest candidate: from 3.6.0-rc.21 a Vapor app takes its root props as plain values copied once, while the test-utils preview of vuejs/test-utils pull request 3065 still hands them over as a function, so every Vapor root a suite mounts gets no props. The candidate before it carries a slot-props regression. The bot opens nothing here; the hold goes with the @TODO beside `vue` in `pnpm-workspace.yaml`: https://github.com/vuejs/test-utils/pull/3065",
+      "description": "The Vue entries and the compiler and shared overrides sit behind the newest candidate: from 3.6.0-rc.21 a Vapor app takes its root props as plain values copied once, while the test-utils preview of vuejs/test-utils pull request 3065 still hands them over as a function, so every Vapor root a suite mounts gets no props. The candidate before it carries a slot-props regression. The bot opens nothing here; the hold goes with the marker beside `vue` in `pnpm-workspace.yaml`: https://github.com/vuejs/test-utils/pull/3065",
       "enabled": false,
       "matchPackageNames": [
         "vue",

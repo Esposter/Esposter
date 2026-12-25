@@ -1,0 +1,195 @@
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
+
+import { props } from "#src/components/Map/Overlay/Index.fixture";
+import MapOverlay from "#src/components/Map/Overlay/Index.vue";
+import { RegionId } from "#src/models/shared/RegionId";
+import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { computeRegionCentre } from "#src/services/map/computeRegionCentre";
+import { computeShownLockedLandmarks } from "#src/services/map/computeShownLockedLandmarks";
+import { checkIsStatueKind } from "#src/services/statue/checkIsStatueKind";
+import { takeOne } from "@esposter/shared";
+import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
+import { assert, describe, expect, test } from "vitest";
+import { render } from "vitest-browser-vue";
+import { nextTick } from "vue";
+
+const getElements = (selector: string): SVGGraphicsElement[] => [
+  ...document.querySelectorAll<SVGGraphicsElement>(selector),
+];
+// Presses a mark or a button as a pointer does, and waits for what it opens
+const press = async (element: Element | null | undefined) => {
+  assert.exists(element);
+  element.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  await nextTick();
+};
+// The view's size is read once the browser has laid it out, which it says on a frame of its own
+const waitForFrame = (): Promise<void> =>
+  new Promise((resolve) => {
+    window.requestAnimationFrame(() => {
+      resolve();
+    });
+  });
+const getPanelText = () => document.querySelector(".panel")?.textContent;
+
+// The map centred on one landmark, which is then in view
+const renderAt = (landmark: JumpLandmark, landmarks: JumpLandmark[], lockedLandmarks: JumpLandmark[] = []) =>
+  render(MapOverlay, { props: { ...props, landmarks, lockedLandmarks, startCentre: landmark.position } });
+
+describe("mapOverlay", () => {
+  const waypoint = takeOne(
+    props.landmarks.filter(({ kind }) => kind === LandmarkKind.TeleportWaypoint),
+    0,
+  );
+  const domain = takeOne(
+    props.landmarks.filter(({ kind }) => kind === LandmarkKind.DomainEntrance),
+    0,
+  );
+
+  test("a mark stands upright on the turned map", async () => {
+    expect.hasAssertions();
+
+    await renderAt(waypoint, [waypoint]);
+    const matrix = takeOne(getElements(".mark"), 0).getScreenCTM();
+    assert.exists(matrix);
+
+    // A mark's own down is the screen's down, and its right the screen's right
+    expect([Math.sign(matrix.a), Math.sign(matrix.d)]).toStrictEqual([1, 1]);
+    expect(matrix.b).toBeCloseTo(0);
+    expect(matrix.c).toBeCloseTo(0);
+  });
+
+  test("the map reaches every edge of the screen", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props });
+    const screen = document.querySelector(".map-overlay")?.getBoundingClientRect();
+
+    expect(document.querySelector(".map")?.getBoundingClientRect()).toStrictEqual(screen);
+  });
+
+  test("a new player's map shows where the statues stand", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, {
+      props: { ...props, landmarks: [], lockedLandmarks: computeShownLockedLandmarks([], props.landmarks) },
+    });
+    const drawnAreas = props.catalogue.regions
+      .flatMap(({ areas }) => areas)
+      .filter(({ outline }) => outline.length > 0);
+    const statues = props.landmarks.filter(({ kind }) => checkIsStatueKind(kind));
+
+    expect(getElements(".area")).toHaveLength(drawnAreas.length);
+    expect(getElements(".area-lit")).toHaveLength(0);
+    expect(getElements(".mark").map((mark) => mark.getAttribute("href")?.endsWith("-locked"))).toStrictEqual(
+      statues.map(() => true),
+    );
+  });
+
+  test("new player opens the map", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props: { ...props, landmarks: [], lockedLandmarks: [waypoint] } });
+
+    expect(getElements(".area-lit")).toHaveLength(0);
+    expect(document.querySelectorAll(".jumps button")).toHaveLength(0);
+  });
+
+  test("blank area", async () => {
+    expect.hasAssertions();
+
+    await renderAt(waypoint, [waypoint]);
+
+    // The one area an unlocked landmark stands in is lit and named, and no other
+    expect(getElements(".area-lit")).toHaveLength(1);
+    expect(getElements(".area-name")).toHaveLength(1);
+  });
+
+  test("map shows the player's place", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props: { ...props, startCentre: undefined } });
+
+    expect(document.querySelector(".pointer")?.getAttribute("transform")).toMatch(/^translate\(0 0\)/u);
+  });
+
+  test("a locked waypoint names itself and offers no Teleport", async () => {
+    expect.hasAssertions();
+
+    await renderAt(waypoint, [], [waypoint]);
+    await press(document.querySelector(".mark"));
+
+    expect(getPanelText()).toContain(ENGLISH_GAME_TEXT[GameTextKey.TeleportWaypoint]);
+    expect(document.querySelector(".teleport")).toBeNull();
+  });
+
+  test("an unlocked waypoint offers its Teleport", async () => {
+    expect.hasAssertions();
+
+    await renderAt(waypoint, [waypoint]);
+    await press(document.querySelector(".mark"));
+
+    expect(document.querySelector(".teleport")).not.toBeNull();
+  });
+
+  test("domains only hides the other marks", async () => {
+    expect.hasAssertions();
+
+    const distantWaypoint = takeOne(
+      props.landmarks.filter(({ areaId, kind }) => kind === LandmarkKind.TeleportWaypoint && areaId !== domain.areaId),
+      0,
+    );
+    await renderAt(domain, [domain, distantWaypoint]);
+    await press(document.querySelector(".domains-only"));
+
+    expect(getElements(".mark").map((mark) => mark.getAttribute("href")?.endsWith(domain.kind))).toStrictEqual([true]);
+    // The land a hidden mark lit stays lit
+    expect(getElements(".area-lit")).toHaveLength(2);
+  });
+
+  test("choosing a region moves the map to it", async () => {
+    expect.hasAssertions();
+
+    const region = props.catalogue.regions.find(({ id }) => id === RegionId.Mondstadt);
+    assert.exists(region);
+    const centre = computeRegionCentre(region);
+    assert.exists(centre);
+    await render(MapOverlay, { props });
+    await press(document.querySelector(".region-tag"));
+    await press(
+      [...document.querySelectorAll(".panel .body > *")].find((row) => row.textContent.trim() === region.name),
+    );
+
+    expect(document.querySelector(".map > g")?.getAttribute("transform")).toBe(
+      `matrix(0 -1 1 0 ${-centre.z} ${centre.x})`,
+    );
+    expect(document.querySelector(".panel")).toBeNull();
+  });
+
+  test("landmarks that stand together are each offered", async () => {
+    expect.hasAssertions();
+
+    const neighbour: JumpLandmark = { ...domain, position: waypoint.position };
+    await renderAt(waypoint, [neighbour, waypoint]);
+    await press(document.querySelector(".mark"));
+
+    expect(document.querySelectorAll(".panel .body > *")).toHaveLength(2);
+    expect(getPanelText()).toContain(ENGLISH_GAME_TEXT[GameTextKey.TeleportWaypoint]);
+    expect(getPanelText()).toContain(
+      ENGLISH_GAME_TEXT[domain.kind === LandmarkKind.DomainEntrance ? domain.titleTextKey : GameTextKey.Map],
+    );
+  });
+
+  test("a player out of view is pointed to from the edge", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props });
+    await waitForFrame();
+    await waitForFrame();
+    const heldArrows = getElements(".held").length;
+    await press(document.querySelector(".held"));
+
+    expect(heldArrows).toBe(1);
+    expect(getElements(".held")).toHaveLength(0);
+    expect(getElements(".pointer")).toHaveLength(1);
+  });
+});

@@ -6,12 +6,19 @@ import { GameTextKey } from "genshin-text";
 interface Props {
   gameText: GameText;
 }
-
+// Whether the map shows its domains alone
+const isDomainsOnly = defineModel<boolean>({ required: true });
 defineProps<Props>();
 </script>
 
 <template>
-  <p class="domains-only">
+  <button
+    class="domains-only"
+    type="button"
+    role="switch"
+    :aria-checked="isDomainsOnly"
+    @click="isDomainsOnly = !isDomainsOnly"
+  >
     <span class="switch" aria-hidden="true">
       <span class="knob">
         <svg viewBox="-1 -1 2 2">
@@ -20,21 +27,24 @@ defineProps<Props>();
       </span>
     </span>
     <span>{{ gameText[GameTextKey.DomainsOnly] }}</span>
-  </p>
+  </button>
 </template>
 
 <style scoped>
 /* Provisional: the domains switch at the bottom left, measured off `map-overlay-jueyun` at 1080 high: a pill 90 units
-   across and 46 high, 28 units in from the left and 1008 down, its words 134 units from the left. It is drawn off; the
-   filter it names is not built yet */
+   across and 46 high, 28 units in from the left and 1008 down, its words 134 units from the left. The reference shows it
+   off; on, its knob stands at the other end with no cross */
 .domains-only {
   position: absolute;
   top: calc(var(--unit) * 1008);
   left: calc(var(--unit) * 28);
   display: flex;
-  margin: 0;
+  padding: 0;
+  border: 0;
   align-items: center;
+  background: none;
   color: #f0ead8;
+  font-family: inherit;
   font-size: calc(var(--unit) * 28);
 }
 
@@ -67,5 +77,13 @@ defineProps<Props>();
   fill: none;
   stroke: #c9b98a;
   stroke-width: 0.3;
+}
+
+[aria-checked="true"] .knob {
+  left: calc(var(--unit) * 48);
+}
+
+[aria-checked="true"] .knob svg {
+  visibility: hidden;
 }
 </style>

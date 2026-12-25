@@ -9,7 +9,7 @@ import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { ScreenKind } from "#src/models/screen/ScreenKind";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 import type { GameClock, WeatherKind } from "genshin-engine";
 import type { Object3D } from "three";
 
@@ -23,7 +23,7 @@ export interface WorldDevHandleOptions {
   getGameClock: () => GameClock | undefined;
   getInventory: () => Inventory;
   getKills: () => ArchiveKills;
-  getLandmarks: () => readonly PlaceLandmark[];
+  getLandmarks: () => readonly JumpLandmark[];
   getQuestProgressMap: () => ReadonlyMap<string, QuestProgress>;
   getQuests: () => readonly Quest[];
   getScreenKind: () => ScreenKind;

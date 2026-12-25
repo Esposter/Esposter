@@ -87,7 +87,7 @@ The install's asset index names each kind, and a name's type says what it is. Th
 | Achievement marks                                   | `packages/genshin-world/src/services/achievement/AchievementMarkPathMap.ts`, drawn by `packages/genshin-world/src/components/Achievement/Screen/Index.vue`  | the laurel, category badge, medal, stamp ring, frame corners and tab, drawn even-odd          |
 | Mail marks                                          | `packages/genshin-world/src/services/mail/MailMarkPathMap.ts`, drawn by `packages/genshin-world/src/components/Mail/Screen/Index.vue`                       | traced marks for the header, the list, the foot, the claim arrows and the delete mark         |
 | Expedition pin and book                             | `packages/genshin-interface/src/components/ExpeditionScreen/Index.vue`                                                                                      | plain CSS shapes                                                                              |
-| Map landmark pins                                   | `packages/genshin-world/src/services/map/MapPinPathMap.ts`, drawn by `packages/genshin-world/src/components/Map/Drawing/Mark/Index.vue`                     | a traced pin for a waypoint and for a statue; a landmark class with no pin keeps its circle   |
+| Map landmark marks                                  | `packages/genshin-world/src/services/map/JumpLandmarkKindMarkLayersMap.ts`, defined by `packages/genshin-world/src/components/Map/Drawing/Defs/Index.vue`   | a mark written from the reference for each kind a jump lands at, unlocked and locked          |
 
 ## Key files
 
@@ -116,7 +116,7 @@ The install's asset index names each kind, and a name's type says what it is. Th
 | `packages/genshin-world/src/services/character/AttributeStarPathMap.ts`        | the attribute star                                                                    |
 | `packages/genshin-world/src/services/achievement/AchievementMarkPathMap.ts`    | the achievement marks                                                                 |
 | `packages/genshin-world/src/services/mail/MailMarkPathMap.ts`                  | the mail marks                                                                        |
-| `packages/genshin-world/src/services/map/MapPinPathMap.ts`                     | the landmark pins                                                                     |
+| `packages/genshin-world/src/services/map/JumpLandmarkKindMarkLayersMap.ts`     | the landmark marks                                                                    |
 | `packages/genshin-world/src/components/Map/Drawing/Mark/Index.vue`             | draws a landmark's pin, or its circle where its class has none                        |
 | `packages/genshin-world/src/services/hud/constants.ts`                         | the Paimon emblem's colour layers                                                     |
 | `packages/genshin-world/src/services/loading/ElementMarkPathMap.ts`            | the element marks                                                                     |

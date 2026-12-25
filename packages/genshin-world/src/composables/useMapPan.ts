@@ -1,16 +1,19 @@
+import type { GroundPoint } from "genshin-engine";
 import type { Ref } from "vue";
 
 import { computeWheelZoomMetres } from "#src/services/map/computeWheelZoomMetres";
 import { MAP_DRAG_THRESHOLD_PIXELS } from "#src/services/map/constants";
 import { unprojectMapPoint } from "#src/services/map/unprojectMapPoint";
-import { ref } from "vue";
 
-// The map's pan and its wheel zoom: a press that travels past the drag threshold pans the view by the drag, and the
+// The map's pan and its wheel zoom: a press that travels past the drag threshold moves the view's centre, and the
 // Pointer is captured only then, since a captured press's click lands on the map rather than on the landmark it was
 // Made on
-export const useMapPan = (map: Readonly<Ref<null | SVGSVGElement>>, metres: Ref<number>) => {
-  // The offset the map is dragged to from the player, in catalogue metres
-  const pan = ref({ x: 0, z: 0 });
+export const useMapPan = (
+  map: Readonly<Ref<null | SVGSVGElement>>,
+  metres: Ref<number>,
+  // The catalogue point the view is centred on, which a drag moves
+  centre: Ref<GroundPoint>,
+) => {
   // A press's start and last place, and whether it has travelled far enough to pan. These are not drawn, so they are
   // Plain variables rather than state
   let pressStart = { x: 0, y: 0 };
@@ -35,13 +38,12 @@ export const useMapPan = (map: Readonly<Ref<null | SVGSVGElement>>, metres: Ref<
     const { height, width } = map.value.getBoundingClientRect();
     // The map is drawn over the screen's larger side, so a pixel is that many metres of the drawn width
     const metresPerPixel = metres.value / Math.max(width, height);
-    // The view moves opposite to the pointer on the screen, so the drag's place is read back into the catalogue from
-    // The centre
-    const drag = unprojectMapPoint(
+    // The view moves opposite to the pointer on the screen, so the place the drag leaves at the view's middle is read
+    // Back into the catalogue
+    centre.value = unprojectMapPoint(
       { x: -(event.clientX - pointer.x) * metresPerPixel, y: -(event.clientY - pointer.y) * metresPerPixel },
-      { x: 0, z: 0 },
+      centre.value,
     );
-    pan.value = { x: pan.value.x + drag.x, z: pan.value.z + drag.z };
     pointer = { x: event.clientX, y: event.clientY };
   };
   const onMapPointerUp = () => {
@@ -56,5 +58,5 @@ export const useMapPan = (map: Readonly<Ref<null | SVGSVGElement>>, metres: Ref<
   const onMapWheel = (event: WheelEvent) => {
     metres.value = computeWheelZoomMetres(metres.value, event.deltaY);
   };
-  return { onMapClickCapture, onMapPointerDown, onMapPointerMove, onMapPointerUp, onMapWheel, pan };
+  return { onMapClickCapture, onMapPointerDown, onMapPointerMove, onMapPointerUp, onMapWheel };
 };

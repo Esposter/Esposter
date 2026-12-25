@@ -1,80 +1,55 @@
 <script setup lang="ts">
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 
-import { LandmarkKind } from "#src/models/world/LandmarkKind";
-import { MAP_MARK_RADIUS_PIXELS, MAP_PIN_CENTRE } from "#src/services/map/constants";
-import { MapPinPathMap } from "#src/services/map/MapPinPathMap";
-import { GAME_CREAM, INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
-import { computed } from "vue";
+import { MAP_MARK_RADIUS_PIXELS } from "#src/services/map/constants";
+import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 
 interface Props {
+  // The drawing's own id, which names the mark of each kind it defines
+  drawingId: string;
+  // Whether the player has yet to unlock the landmark, whose mark is then drawn in greys
+  isLocked: boolean;
   // The landmark the mark stands on, drawn at its place in the catalogue's metres
-  landmark: PlaceLandmark;
+  landmark: JumpLandmark;
   // How far the mark reaches from its point, in metres, so a mark is drawn one size at any view's scale
   markRadius: number;
 }
 
-const { landmark } = defineProps<Props>();
+defineProps<Props>();
 const emit = defineEmits<{ select: [] }>();
-// A class with a traced pin is drawn as that pin, its box's centre on the landmark's place and its pixels at the mark's
-// Scale
-const pinPath = computed(() => MapPinPathMap[landmark.kind]);
 </script>
 
 <template>
-  <path
-    v-if="pinPath"
-    class="mark mark-pin"
-    :class="{ 'mark-statue': landmark.kind === LandmarkKind.StatueOfTheSeven }"
-    fill-rule="evenodd"
-    :d="pinPath"
-    :transform="
-      `translate(${landmark.position.x} ${landmark.position.z}) scale(${markRadius / MAP_MARK_RADIUS_PIXELS}) translate(${-MAP_PIN_CENTRE.x} ${-MAP_PIN_CENTRE.y})`
-    "
-    @click="emit('select')"
-  />
-  <circle
-    v-else
+  <!-- The drawing is turned a quarter turn into the view's frame (`computeMapFrameTransform`), so a mark is turned back
+    to stand upright at its place -->
+  <use
     class="mark"
-    :cx="landmark.position.x"
-    :cy="landmark.position.z"
-    :r="markRadius"
+    :href="`#${drawingId}-${landmark.kind}${isLocked ? '-locked' : ''}`"
+    :transform="
+      `translate(${landmark.position.x} ${landmark.position.z}) rotate(90) scale(${markRadius / MAP_MARK_RADIUS_PIXELS})`
+    "
     @click="emit('select')"
   />
 </template>
 
 <style scoped>
-/* Hovered, the fill lightens toward white, and pressed it turns cream as a Disc's press does: the map hover clip in the
-   roadmap's References sought list has yet to show a mark lit. A mark is a drawing in the map's own SVG, so it takes no
-   keyboard focus; the map's jump list is its keyboard route */
+/* Hovered, a mark brightens, and pressed it dims: the map hover clip in the roadmap's References sought list has yet to
+   show a mark lit. A mark is a drawing in the map's own SVG, so it takes no keyboard focus; the map's jump list is its
+   keyboard route */
 .mark {
-  fill: rgb(96 178 196);
-  stroke: #fff;
-  stroke-width: 2;
   cursor: inherit;
-  transition: fill v-bind(INTERACTION_REST_DURATION);
-  vector-effect: non-scaling-stroke;
-}
-
-/* A traced waypoint is white, as the reference draws it, and a statue is the dark slate its reference draws round its
-   orb */
-.mark-pin {
-  fill: #fff;
-}
-
-.mark-statue {
-  fill: rgb(60 64 74);
+  transition: opacity v-bind(INTERACTION_REST_DURATION);
 }
 
 @media (hover: hover) {
   .mark:hover {
-    fill: color-mix(in srgb, rgb(96 178 196) 60%, #fff);
+    opacity: 0.85;
     transition-duration: v-bind(INTERACTION_HOVER_DURATION);
   }
 }
 
 .mark:is(:active, [data-pressed], [data-interaction-state="Pressed"] *) {
-  fill: v-bind(GAME_CREAM);
+  opacity: 0.7;
   transition-duration: 0s;
 }
 </style>

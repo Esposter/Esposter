@@ -1,15 +1,12 @@
 import type { MapAreaLabel } from "#src/models/map/MapAreaLabel";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 
 import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";
 
 // Each filled area's name at the middle of its outline, or of its unlocked landmarks where its outline is not drawn
 // Yet, and no name for an area with neither, since the map has nowhere to put it. A blank area carries no name
-export const computeAreaLabels = (
-  catalogue: Catalogue,
-  unlockedLandmarks: readonly PlaceLandmark[],
-): MapAreaLabel[] => {
+export const computeAreaLabels = (catalogue: Catalogue, unlockedLandmarks: readonly JumpLandmark[]): MapAreaLabel[] => {
   const filledAreaIds = computeFilledAreaIds(unlockedLandmarks);
   return catalogue.regions.flatMap(({ areas }) =>
     areas.flatMap(({ id, name, outline }) => {

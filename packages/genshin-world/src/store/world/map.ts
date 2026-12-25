@@ -3,7 +3,7 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { TransPointReward } from "#src/models/transPoint/TransPointReward";
 import type { TransPointUnlock } from "#src/models/transPoint/TransPointUnlock";
 import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 import type { GroundPoint } from "genshin-engine";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
@@ -12,6 +12,7 @@ import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { checkIsWeeklyBossEntrance } from "#src/services/map/checkIsWeeklyBossEntrance";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
+import { computeShownLockedLandmarks } from "#src/services/map/computeShownLockedLandmarks";
 import { computeUnlockedJumpLandmarks } from "#src/services/map/computeUnlockedJumpLandmarks";
 import { MAP_REFERENCE_ZOOM_METRES } from "#src/services/map/constants";
 import { findNearestTeleportWaypoint } from "#src/services/map/findNearestTeleportWaypoint";
@@ -46,7 +47,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
   // List is complete once every region has settled, read or failed, so isJumpLandmarksLoaded is the point a landmark
   // Can be counted in full. A domain entrance is a jump landmark like a statue or a waypoint, listed once the player
   // Has unlocked it. The map, the minimap, the jump list and a revive offer only the unlocked ones
-  const jumpLandmarks = shallowRef<PlaceLandmark[]>([]);
+  const jumpLandmarks = shallowRef<JumpLandmark[]>([]);
   const unsettledRegionCount = shallowRef<number>();
   const isJumpLandmarksLoaded = computed(() => unsettledRegionCount.value === 0);
   // The subarea labels the open world publishes, each named by its text id in the world's names
@@ -91,7 +92,11 @@ export const useWorldMapStore = defineStore("world/map", () => {
       return pointId === undefined || !hiddenTransPointIds.value.has(pointId);
     }),
   );
-  // A jump's pose while the screen is faded for it: set, the screen fades to black, and once that fade ends the
+  // The locked landmarks the open map and the minimap mark
+  const shownLockedLandmarks = computed(() =>
+    computeShownLockedLandmarks(unlockedLandmarks.value, lockedJumpLandmarks.value),
+  );
+  // A jump's pose while the screen is faded for it: set, the screen fades out, and once that fade ends the
   // Character is placed and the pose let go, so the screen fades back in
   const jumpPose = shallowRef<WorldJumpPose>();
   const start = (
@@ -209,6 +214,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
     jumpTo,
     lockedJumpLandmarks,
     mapZoom,
+    shownLockedLandmarks,
     start,
     stop,
     subareaLabels,

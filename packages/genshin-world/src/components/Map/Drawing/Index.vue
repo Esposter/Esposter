@@ -1,57 +1,93 @@
 <script setup lang="ts">
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { PlaceLandmark } from "#src/services/world/PlaceLandmark";
+import type { JumpLandmark } from "#src/services/world/JumpLandmark";
+import type { GroundPoint } from "genshin-engine";
 
+import MapDrawingDefs from "#src/components/Map/Drawing/Defs/Index.vue";
 import MapDrawingMark from "#src/components/Map/Drawing/Mark/Index.vue";
-import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";
-import { computed } from "vue";
+import { computeMapFrameTransform } from "#src/services/map/computeMapFrameTransform";
+import { computed, useId } from "vue";
 
 interface Props {
-  // The regions and their areas, whose drawn outlines the map fills in
+  // The regions and their areas, whose outlines the map draws
   catalogue: Catalogue;
-  // The landmarks the player has unlocked, which mark the map and fill in their areas
-  landmarks: PlaceLandmark[];
+  // The catalogue point the view is centred on
+  centre: GroundPoint;
+  // The unlocked landmarks the map marks
+  landmarks: JumpLandmark[];
+  // The areas the player's unlocked landmarks light (`computeFilledAreaIds`), whether or not each is marked
+  litAreaIds: ReadonlySet<string>;
+  // The locked landmarks the map marks (`computeShownLockedLandmarks`), under the unlocked ones
+  lockedLandmarks: JumpLandmark[];
   // How far a landmark's mark reaches from its point, in metres, so a mark is drawn one size at any view's scale
   markRadius: number;
-  // The SVG transform that turns the catalogue's points into the view's frame, which the overlay gives: `""` for the
-  // Minimap, whose own group only translates the drawing
-  transform: string;
 }
 
-const { catalogue, landmarks } = defineProps<Props>();
-const emit = defineEmits<{ select: [landmark: PlaceLandmark] }>();
-// Only a filled area's outline is drawn: the rest of the map is blank until a statue of it is resonated with
-const areaOutlines = computed(() => {
-  const filledAreaIds = computeFilledAreaIds(landmarks);
-  return catalogue.regions.flatMap(({ areas }) =>
+defineSlots<{ default?: () => unknown; names?: () => unknown }>();
+const { catalogue, centre } = defineProps<Props>();
+const emit = defineEmits<{ select: [landmark: JumpLandmark] }>();
+const drawingId = useId();
+const frameTransform = computed(() => computeMapFrameTransform(centre));
+const areaOutlines = computed(() =>
+  catalogue.regions.flatMap(({ areas }) =>
     areas
-      .filter(({ id, outline }) => outline.length > 0 && filledAreaIds.has(id))
+      .filter(({ outline }) => outline.length > 0)
       .map(({ id, outline }) => ({ id, points: outline.map(({ x, z }) => `${x},${z}`).join(" ") })),
-  );
-});
+  ),
+);
 </script>
 
 <template>
-  <!-- The map's one drawing, which the overlay and the minimap each view: the catalogue's drawn outlines and the
-    landmarks a jump lands at, in the catalogue's metres, turned into the view's frame by the transform it is given -->
-  <g :transform>
-    <polygon v-for="{ id, points } of areaOutlines" :key="id" class="area" :points />
+  <!-- The map's one drawing, which the overlay and the minimap each view: the catalogue's areas, dark until one of
+    their landmarks is unlocked, and the landmarks over them, in the catalogue's metres turned into the view's frame.
+    The names slot is drawn between the two in the view's own metres, as the game sets its marks over its names, and the
+    default slot over the landmarks in the catalogue's -->
+  <MapDrawingDefs :drawing-id />
+  <g :transform="frameTransform">
+    <polygon
+      v-for="{ id, points } of areaOutlines"
+      :key="id"
+      class="area"
+      :class="{ 'area-lit': litAreaIds.has(id) }"
+      :points
+    />
+  </g>
+  <slot name="names" />
+  <g :transform="frameTransform">
     <MapDrawingMark
-      v-for="landmark of landmarks"
+      v-for="landmark of lockedLandmarks"
       :key="landmark.id"
+      :drawing-id
+      is-locked
       :landmark
       :mark-radius
       @select="emit('select', landmark)"
     />
+    <MapDrawingMark
+      v-for="landmark of landmarks"
+      :key="landmark.id"
+      :drawing-id
+      :is-locked="false"
+      :landmark
+      :mark-radius
+      @select="emit('select', landmark)"
+    />
+    <slot />
   </g>
 </template>
 
 <style scoped>
-/* Provisional: the map's colours, measured off the game's map with the HUD's reference */
+/* Provisional: an area not yet lit, the land the reference shows past its lit edge, under the cyan line it draws there */
 .area {
-  fill: rgb(214 201 168 / 0.85);
-  stroke: rgb(120 104 74);
-  stroke-width: 2;
+  fill: #22333c;
+  stroke: rgb(68 155 167 / 0.45);
+  stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
+}
+
+/* Provisional: a lit area's flat colour, measured off the game's map with the HUD's reference */
+.area-lit {
+  fill: rgb(214 201 168);
+  stroke: rgb(120 104 74);
 }
 </style>
