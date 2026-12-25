@@ -24,25 +24,20 @@ const emit = defineEmits<{ select: [] }>();
   <!-- The player on the map: an arrow turned the way the view faces. Out of the view, it is held at the edge on a dark
     disc, turned toward them, and pressing it brings the view back to them -->
   <g
-    v-if="heldPlace"
-    class="held"
-    :transform="`translate(${heldPlace.x} ${heldPlace.y}) scale(${size / MAP_MARK_RADIUS_PIXELS})`"
-    @click="emit('select')"
+    :class="heldPlace ? 'held' : 'pointer'"
+    :transform="heldPlace
+      ? `translate(${heldPlace.x} ${heldPlace.y}) scale(${size / MAP_MARK_RADIUS_PIXELS})`
+      : `translate(${x} ${y}) rotate(${computeMapTurn(yaw)}) scale(${size / MAP_MARK_RADIUS_PIXELS})`"
+    @click="heldPlace && emit('select')"
   >
-    <circle class="disc" r="35" />
-    <circle class="ring" r="30.5" />
-    <g :transform="`rotate(${heldPlace.turn})`">
+    <template v-if="heldPlace">
+      <circle class="disc" r="35" />
+      <circle class="ring" r="30.5" />
+    </template>
+    <g :transform="heldPlace ? `rotate(${heldPlace.turn})` : undefined">
       <path class="arrow" d="M0 -18L17.2 13.6L7.2 11.5L4 18H-4L-7.2 11.5L-17.2 13.6Z" />
       <path class="facet" d="M0 -6L7 8L0 5L-7 8Z" />
     </g>
-  </g>
-  <g
-    v-else
-    class="pointer"
-    :transform="`translate(${x} ${y}) rotate(${computeMapTurn(yaw)}) scale(${size / MAP_MARK_RADIUS_PIXELS})`"
-  >
-    <path class="arrow" d="M0 -18L17.2 13.6L7.2 11.5L4 18H-4L-7.2 11.5L-17.2 13.6Z" />
-    <path class="facet" d="M0 -6L7 8L0 5L-7 8Z" />
   </g>
 </template>
 
