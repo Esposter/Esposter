@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { WeaponModel } from "#src/models/weapon/WeaponModel";
+import type { WeaponShape } from "#src/models/weapon/WeaponShape";
 
 import WeaponModelPiece from "#src/components/Weapon/Model/Index.vue";
 import { createSceneRenderer } from "#src/services/scene/createSceneRenderer";
@@ -14,7 +14,7 @@ import {
 } from "vue-threejs-headless";
 
 interface Props {
-  weaponModel: WeaponModel;
+  weaponShape: WeaponShape;
 }
 
 defineProps<Props>();
@@ -38,7 +38,7 @@ const lightPosition: [number, number, number] = [-2, 4, 5];
       <SceneAmbientLight :intensity="1" />
       <SceneDirectionalLight :intensity="1.7" :position="lightPosition" />
       <WeaponModelPiece
-        :weapon-model
+        :weapon-shape
         @drawn="() => {
           isDrawn = true;
           emit('ready');

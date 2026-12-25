@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { WeaponModel } from "#src/models/weapon/WeaponModel";
+import type { WeaponShape } from "#src/models/weapon/WeaponShape";
 
 import { computeWeaponModelPose } from "#src/services/weapon/computeWeaponModelPose";
 import { WEAPON_MODEL_READY_FRAME_COUNT, WEAPON_MODEL_TILT_DEGREES } from "#src/services/weapon/constants";
@@ -10,10 +10,10 @@ import { SceneGroup, SceneMesh, useSceneFrame, useSceneOwned } from "vue-threejs
 
 interface Props {
   // The weapon's fitted shape, read once: another weapon mounts another model
-  weaponModel: WeaponModel;
+  weaponShape: WeaponShape;
 }
 
-const { weaponModel } = defineProps<Props>();
+const { weaponShape } = defineProps<Props>();
 const emit = defineEmits<{ drawn: [] }>();
 const { own } = useSceneOwned();
 const material = own(
@@ -25,7 +25,7 @@ const material = own(
 );
 // The model is one part, so its stacks merge into one geometry
 const geometries = Object.values(
-  createStatueGeometries(weaponModel.stacks.map((stack) => ({ ...stack, part: "weapon" }))),
+  createStatueGeometries(weaponShape.stacks.map((stack) => ({ ...stack, part: "weapon" }))),
 ).map((geometry) => own(geometry));
 const box = new Box3();
 for (const geometry of geometries) {

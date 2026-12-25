@@ -1,8 +1,8 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { readWeaponModel } from "#src/services/weapon/readWeaponModel";
+import { readWeaponShape } from "#src/services/weapon/readWeaponShape";
 import { describe, expect, test } from "vitest";
 
-describe(readWeaponModel, () => {
+describe(readWeaponShape, () => {
   // Silver Light, whose texture folder names a held mesh
   const WEAPON_ID = 11438;
   // Silver Sword, whose folder names none
@@ -11,14 +11,14 @@ describe(readWeaponModel, () => {
   test("a weapon paired with a held mesh reads its fitted stacks", async () => {
     expect.hasAssertions();
 
-    const weaponModel = await readWeaponModel(GAME_DATA_LOCAL_BASE_URL, WEAPON_ID);
+    const weaponShape = await readWeaponShape(GAME_DATA_LOCAL_BASE_URL, WEAPON_ID);
 
-    expect(weaponModel?.stacks.length).toBeGreaterThan(0);
+    expect(weaponShape?.stacks.length).toBeGreaterThan(0);
   });
 
   test("a weapon paired with none reads no model", async () => {
     expect.hasAssertions();
 
-    await expect(readWeaponModel(GAME_DATA_LOCAL_BASE_URL, UNPAIRED_WEAPON_ID)).resolves.toBeUndefined();
+    await expect(readWeaponShape(GAME_DATA_LOCAL_BASE_URL, UNPAIRED_WEAPON_ID)).resolves.toBeUndefined();
   });
 });

@@ -6,7 +6,7 @@ import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { RarityRequiredExpsMap } from "#src/models/weapon/RarityRequiredExpsMap";
 import type { WeaponData } from "#src/models/weapon/WeaponData";
-import type { WeaponModel } from "#src/models/weapon/WeaponModel";
+import type { WeaponShape } from "#src/models/weapon/WeaponShape";
 import type { GameText } from "genshin-text";
 
 import WeaponScene from "#src/components/Weapon/Scene/Index.vue";
@@ -52,7 +52,7 @@ interface Props {
   // The growth curves a weapon's base ATK and secondary attribute are read along, by each curve's name
   weaponGrowCurveMap: ReadonlyMap<string, readonly number[]>;
   // The open weapon's fitted shape, hung behind the menu, or none for a weapon the game's files pair with no mesh
-  weaponModel?: undefined | WeaponModel;
+  weaponShape?: undefined | WeaponShape;
 }
 
 const inventory = defineModel<Inventory>("inventory", { required: true });
@@ -69,7 +69,7 @@ const {
   rarityRequiredExpsMap,
   weaponDataMap,
   weaponGrowCurveMap,
-  weaponModel,
+  weaponShape,
 } = defineProps<Props>();
 const emit = defineEmits<{ close: []; ready: [] }>();
 // The weapon the screen opens on, read from its bag entry, where its state is kept
@@ -161,7 +161,7 @@ const { act, isActionDisabled, pendingMora } = useWeaponActions({
 });
 // A screen with no weapon to draw is ready as it stands
 onMounted(() => {
-  if (!weaponModel) emit("ready");
+  if (!weaponShape) emit("ready");
 });
 </script>
 
@@ -171,7 +171,7 @@ onMounted(() => {
     ascension materials or the refinement slots), the Required line's Mora and the tab's action beneath. The
     weapon's rarity and refinement rank are read aloud beside the picture -->
   <GameScreen class="weapon-screen" role="dialog" aria-modal="true" :aria-label="name">
-    <WeaponScene v-if="weaponModel" :key="weapon.id" :weapon-model @ready="emit('ready')" />
+    <WeaponScene v-if="weaponShape" :key="weapon.id" :weapon-shape @ready="emit('ready')" />
     <!-- The weapon's kind in the reader's language, the word its header puts before the slash -->
     <WeaponMenu
       v-model:tab="openTab"

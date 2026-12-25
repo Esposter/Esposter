@@ -11,7 +11,7 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { toWeaponDefinition } from "#src/services/inventory/toWeaponDefinition";
 import { readWeaponLevelRequiredExps } from "#src/services/weapon/readWeaponLevelRequiredExps";
-import { readWeaponModel } from "#src/services/weapon/readWeaponModel";
+import { readWeaponShape } from "#src/services/weapon/readWeaponShape";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { WeaponMenuTab } from "genshin-interface";
@@ -97,7 +97,7 @@ export const props = {
   wallet: { ...EMPTY_WALLET, [Currency.Mora]: 317_846 },
   weaponDataMap,
   weaponGrowCurveMap: statTables.weaponGrowCurveMap,
-  weaponModel: await readWeaponModel(GAME_DATA_LOCAL_BASE_URL, WEAPON_ID),
+  weaponShape: await readWeaponShape(GAME_DATA_LOCAL_BASE_URL, WEAPON_ID),
 };
 // The screen is shot once its weapon is drawn, whose first mount compiles the scene's WebGPU pipelines
 export const readyEvent = "ready";
@@ -149,5 +149,5 @@ export const variants = {
   // Pick
   refine: { inventory: atCapBag, tab: WeaponMenuTab.Refine },
   // The two-star weapon, which no Refine tab is offered for
-  twoStar: { inventory: createBag({ ...openWeapon, id: TWO_STAR_WEAPON_ID }), weaponModel: undefined },
+  twoStar: { inventory: createBag({ ...openWeapon, id: TWO_STAR_WEAPON_ID }), weaponShape: undefined },
 };
