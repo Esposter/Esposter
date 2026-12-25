@@ -1,5 +1,5 @@
 import type { AssetRoot } from "#src/models/genshinAssets/shared/AssetRoot";
-import type { SceneObject } from "#src/models/genshinAssets/shared/SceneObject";
+import type { NamedObject } from "#src/models/genshinAssets/world/NamedObject";
 
 import { ROOT_PARENT_ID } from "#src/services/genshinAssets/shared/constants";
 import { basename } from "node:path";
@@ -10,7 +10,7 @@ import { basename } from "node:path";
 export const resolvePrefabRoot = (
   name: string,
   candidateBlocks: readonly string[],
-  objects: readonly SceneObject[],
+  objects: readonly NamedObject[],
 ): AssetRoot | undefined => {
   const named = candidateBlocks.flatMap((block) =>
     objects

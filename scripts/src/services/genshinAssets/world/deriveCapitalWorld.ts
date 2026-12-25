@@ -8,7 +8,6 @@ import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedA
 import { readGroundPieceAreas } from "#src/services/genshinAssets/fit/readGroundPieceAreas";
 import { GENSHIN_ANIMESTUDIO_OPTIONS, TERRAIN_TILE_SIZE } from "#src/services/genshinAssets/shared/constants";
 import { DerivedAssetComponentMap } from "#src/services/genshinAssets/shared/DerivedAssetComponentMap";
-import { readSceneLayout } from "#src/services/genshinAssets/shared/readSceneLayout";
 import { checkIsArchitectureName } from "#src/services/genshinAssets/world/checkIsArchitectureName";
 import {
   ARCHITECTURE_VIEW_METRES,
@@ -31,6 +30,7 @@ import { readCityAreas } from "#src/services/genshinAssets/world/readCityAreas";
 import { readDerivedPathNames } from "#src/services/genshinAssets/world/readDerivedPathNames";
 import { readDerivedWorldPlace } from "#src/services/genshinAssets/world/readDerivedWorldPlace";
 import { readLodPathHashes } from "#src/services/genshinAssets/world/readLodPathHashes";
+import { readNamedObjects } from "#src/services/genshinAssets/world/readNamedObjects";
 import { readPrefabBlocks } from "#src/services/genshinAssets/world/readPrefabBlocks";
 import { readStreamPlacements } from "#src/services/genshinAssets/world/readStreamPlacements";
 import { readSubareaArea } from "#src/services/genshinAssets/world/readSubareaArea";
@@ -149,7 +149,7 @@ export const deriveCapitalWorld = async (
     `${dumpedBlocks.length} blocks dumped for the prefabs' game objects, ${dumpedBlocks.filter((block) => !meshBlocks.has(block)).length} of them for a building's prefab file alone`,
   );
   await dumpLayouts(dumpedBlocks);
-  const { objects } = await readSceneLayout(directory.layout);
+  const namedObjectsMap = await readNamedObjects(directory.layout, indexedNames);
   const prefabIdRootMap = new Map<number, AssetRoot>();
   const unrootedNames = new Set<string>();
   for (const [prefabId, name] of prefabNames) {
@@ -157,8 +157,9 @@ export const deriveCapitalWorld = async (
     // For a building, it is the blocks holding its prefab file.
     // Then it is looked for in every dumped block.
     // The index may name a prefab's mesh in a block its game object does not stand in.
-    const indexedRoot = resolvePrefabRoot(name, nameBlocksMap.get(name) ?? [], objects);
-    const root = indexedRoot ?? resolvePrefabRoot(name, dumpedBlocks, objects);
+    const namedObjects = namedObjectsMap.get(name) ?? [];
+    const indexedRoot = resolvePrefabRoot(name, nameBlocksMap.get(name) ?? [], namedObjects);
+    const root = indexedRoot ?? resolvePrefabRoot(name, dumpedBlocks, namedObjects);
     if (root) prefabIdRootMap.set(prefabId, root);
     else unrootedNames.add(name);
   }
