@@ -113,6 +113,44 @@ A moving screen SHALL be held still for the visual suite through its fixture's s
 - **WHEN** the visual suite renders it
 - **THEN** the scene is drawn in the fixture's still state
 
+### Requirement: An approved image carries no platform segment
+
+Each screen and each of its variants SHALL have one approved image beside its component, named by the screen and the variant alone, whichever machine approves it.
+
+#### Scenario: Image name on a Windows machine
+
+- **GIVEN** a screen approved on a Windows machine
+- **WHEN** its image is named
+- **THEN** the file is `Index.png`, not `Index.win32.png`
+
+#### Scenario: Image name on a macOS machine
+
+- **GIVEN** a screen approved on a macOS machine
+- **WHEN** its image is named
+- **THEN** the file is `Index.png`, not `Index.darwin.png`
+
+#### Scenario: Two approved images for one screen
+
+- **GIVEN** a screen with more than one approved image
+- **WHEN** the visual suite resolves its image
+- **THEN** the run fails and names the screen
+
+### Requirement: A subscreen's image is written whatever its own compare scores
+
+A subscreen's approved image SHALL be written beside its component whatever its own compare scores, and the score's status against the bar SHALL be printed with it, so the score is a report and not a gate.
+
+#### Scenario: Compare clears the bar
+
+- **GIVEN** a subscreen whose compare clears the bar
+- **WHEN** approval runs
+- **THEN** its image is written beside its component under its own name, and its status against the bar is printed as within it
+
+#### Scenario: Compare does not clear the bar
+
+- **GIVEN** a subscreen whose compare does not clear the bar
+- **WHEN** approval runs
+- **THEN** its image is written beside its component under its own name, and its status against the bar is printed as over it
+
 ## Open
 
 - [ ] **The opening's run fails when a screen is skipped** — no source yet: the browser test expects each screen in turn (the "plays the splashes, the login's title, flight and door, the startup marks, then finishes" test in `packages/genshin-world/src/components/Game/Opening/Index.browser.test.ts`, its splash loop), but no run that skips a screen is cited; `pnpm test:visual src/components/Game/Opening/Index.browser.test.ts` in `packages/genshin-world`, with one splash dropped from that loop, must fail.
