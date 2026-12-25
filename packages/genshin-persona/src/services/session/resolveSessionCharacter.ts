@@ -2,6 +2,7 @@ import type { Character } from "#src/models/Character";
 import type { SessionPick } from "#src/models/SessionPick";
 
 import { findCharacterByName } from "#src/services/roster/findCharacterByName";
+import { findSessionPickRecord } from "#src/services/selection/findSessionPickRecord";
 import { pickCurrentCharacter } from "#src/services/selection/pickCurrentCharacter";
 import { readPickRecords } from "#src/services/selection/readPickRecords";
 import { readPin } from "#src/services/session/readPin";
@@ -16,7 +17,7 @@ export const resolveSessionCharacter = async (
   sessionId: string,
   today: Temporal.PlainDate,
 ): Promise<SessionPick | undefined> => {
-  const sessionRecord = sessionId ? readPickRecords().find((record) => record.sessionId === sessionId) : undefined;
+  const sessionRecord = sessionId ? findSessionPickRecord(readPickRecords(), sessionId) : undefined;
   const knownCharacter = findCharacterByName(roster, sessionRecord?.name ?? "");
   if (knownCharacter) return { character: knownCharacter, loreFailure: "" };
 

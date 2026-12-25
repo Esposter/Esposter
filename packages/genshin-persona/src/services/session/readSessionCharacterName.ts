@@ -1,3 +1,4 @@
+import { findSessionPickRecord } from "#src/services/selection/findSessionPickRecord";
 import { readPickRecords } from "#src/services/selection/readPickRecords";
 import { readPin } from "#src/services/session/readPin";
 
@@ -6,6 +7,6 @@ import { readPin } from "#src/services/session/readPin";
 // Started before the plugin, or whose start hook failed — has the pin's name, else none, and the configured voice
 // Reads for it
 export const readSessionCharacterName = (sessionId: string): string => {
-  const sessionRecord = readPickRecords().find((record) => record.sessionId === sessionId);
+  const sessionRecord = findSessionPickRecord(readPickRecords(), sessionId);
   return sessionRecord?.name ?? readPin()?.name ?? "";
 };

@@ -3,6 +3,7 @@ import type { Nameplate } from "#src/models/Nameplate";
 import { readInterfaceLanguage } from "#src/services/language/readInterfaceLanguage";
 import { readGenshinDbVersion } from "#src/services/roster/readGenshinDbVersion";
 import { readRosterCache } from "#src/services/roster/readRosterCache";
+import { findSessionPickRecord } from "#src/services/selection/findSessionPickRecord";
 import { readPickRecords } from "#src/services/selection/readPickRecords";
 import { getSessionNameplate } from "#src/services/session/getSessionNameplate";
 import { readPin } from "#src/services/session/readPin";
@@ -19,6 +20,6 @@ export const readSessionNameplate = (sessionId: string): { isRecorded: boolean; 
   const nameplate = getSessionNameplate(pickRecords, readPin(), roster, sessionId, today);
   if (!nameplate) return undefined;
 
-  const isRecorded = pickRecords.some((record) => record.sessionId === sessionId);
+  const isRecorded = findSessionPickRecord(pickRecords, sessionId) !== undefined;
   return { isRecorded, nameplate };
 };

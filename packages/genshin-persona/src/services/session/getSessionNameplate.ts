@@ -2,6 +2,7 @@ import type { Character } from "#src/models/Character";
 import type { Nameplate } from "#src/models/Nameplate";
 import type { PickRecord } from "#src/models/PickRecord";
 
+import { findSessionPickRecord } from "#src/services/selection/findSessionPickRecord";
 import { pickCharacter } from "#src/services/selection/pickCharacter";
 
 // Who the hooks module draws: the session's own record, else the pin, else the birthday pick — the same order the
@@ -15,5 +16,4 @@ export const getSessionNameplate = (
   roster: Character[],
   sessionId: string,
   today: Temporal.PlainDate,
-): Nameplate | undefined =>
-  pickRecords.find((record) => record.sessionId === sessionId) ?? pin ?? pickCharacter(roster, today);
+): Nameplate | undefined => findSessionPickRecord(pickRecords, sessionId) ?? pin ?? pickCharacter(roster, today);
