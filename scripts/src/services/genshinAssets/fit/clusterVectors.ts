@@ -1,24 +1,29 @@
 import type { Vector } from "#src/models/shared/Vector";
 
-import { computeSquaredDistance } from "#src/services/genshinAssets/fit/computeSquaredDistance";
-
 // Lloyd's iterations past which the clusters are taken as they stand, far more than a few thousand vectors ever need
 const MAX_ITERATIONS = 100;
 // Vectors grouped into as many clusters as there are means by k-means, each vector in the cluster whose mean it lies
 // Nearest, the means moved to their clusters' centres and iterated until no vector changes cluster. Returns each
-// Vector's cluster
+// Vector's cluster. The coordinates stand flat, three numbers a vector, since every vector is measured to every centre
+// At each iteration
 export const clusterVectors = (vectors: readonly Vector[], means: readonly Vector[]): Int32Array => {
-  const centres = [...means];
+  const coordinates = Float64Array.from(vectors.flat());
+  const centres = Float64Array.from(means.flat());
   const clusters = new Int32Array(vectors.length).fill(-1);
   for (let iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
     let isChanged = false;
-    for (const [index, vector] of vectors.entries()) {
-      // Each centre's distance is taken once, and the nearest so far is kept by its distance rather than measured again
+    for (let index = 0; index < clusters.length; index++) {
+      const x = coordinates[index * 3] ?? 0;
+      const y = coordinates[index * 3 + 1] ?? 0;
+      const z = coordinates[index * 3 + 2] ?? 0;
+      // The first centre takes the nearest whatever its distance, since no distance compares below a NaN one
       let nearest = 0;
       let nearestSquaredDistance = Infinity;
-      for (let cluster = 0; cluster < centres.length; cluster++) {
-        const squaredDistance = computeSquaredDistance(vector, centres[cluster] ?? vector);
-        // The first centre takes the nearest whatever its distance, since no distance compares below a NaN one
+      for (let cluster = 0; cluster < means.length; cluster++) {
+        const squaredDistance =
+          (x - (centres[cluster * 3] ?? 0)) ** 2 +
+          (y - (centres[cluster * 3 + 1] ?? 0)) ** 2 +
+          (z - (centres[cluster * 3 + 2] ?? 0)) ** 2;
         if (cluster === 0 || squaredDistance < nearestSquaredDistance) {
           nearest = cluster;
           nearestSquaredDistance = squaredDistance;
@@ -29,17 +34,18 @@ export const clusterVectors = (vectors: readonly Vector[], means: readonly Vecto
       isChanged = true;
     }
     if (!isChanged) break;
-    const sums = Array.from({ length: centres.length }, (): [number, number, number, number] => [0, 0, 0, 0]);
-    for (const [index, [x, y, z]] of vectors.entries()) {
-      const sum = sums[clusters[index] ?? 0];
-      if (!sum) continue;
-      sum[0] += x;
-      sum[1] += y;
-      sum[2] += z;
-      sum[3]++;
+    // Each cluster's three sums and its count
+    const sums = new Float64Array(means.length * 4);
+    for (const [index, cluster] of clusters.entries()) {
+      for (let axis = 0; axis < 3; axis++)
+        sums[cluster * 4 + axis] = (sums[cluster * 4 + axis] ?? 0) + (coordinates[index * 3 + axis] ?? 0);
+      sums[cluster * 4 + 3] = (sums[cluster * 4 + 3] ?? 0) + 1;
     }
-    for (const [cluster, [x, y, z, total]] of sums.entries())
-      if (total > 0) centres[cluster] = [x / total, y / total, z / total];
+    for (let cluster = 0; cluster < means.length; cluster++) {
+      const total = sums[cluster * 4 + 3] ?? 0;
+      if (total > 0)
+        for (let axis = 0; axis < 3; axis++) centres[cluster * 3 + axis] = (sums[cluster * 4 + axis] ?? 0) / total;
+    }
   }
   return clusters;
 };

@@ -1,7 +1,7 @@
 import type { Vector } from "#src/models/shared/Vector";
 
 import { fitMeshPieces } from "#src/services/genshinAssets/fit/fitMeshPieces";
-import { STATUE_BLADE_ANGLE_COUNT } from "#src/services/genshinAssets/shared/constants";
+import { STATUE_BLADE_ANGLE_COUNT, STATUE_STACK_FIT_OPTIONS } from "#src/services/genshinAssets/shared/constants";
 import { describe, expect, test } from "vitest";
 
 // A box of the given size about the origin: its eight corners and twelve triangles
@@ -39,7 +39,7 @@ describe(fitMeshPieces, () => {
     expect.hasAssertions();
 
     const { faces, vertices } = toBox(0.04, 1, 0.004);
-    const [piece, ...others] = fitMeshPieces(vertices, faces, readFaceColour);
+    const [piece, ...others] = fitMeshPieces(vertices, faces, readFaceColour, STATUE_STACK_FIT_OPTIONS);
 
     expect(others).toHaveLength(0);
     expect(piece?.stacks).toHaveLength(4);

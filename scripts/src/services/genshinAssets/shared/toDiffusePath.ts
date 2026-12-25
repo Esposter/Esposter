@@ -12,6 +12,6 @@ export const toDiffusePath = (
   pathIdNameMap: ReadonlyMap<string, string>,
 ): string | undefined => {
   const textureName = pathIdNameMap.get(material?.textures[MAIN_TEXTURE_SLOT]?.pathId ?? "");
-  const path = textureName === undefined ? undefined : join(textureDirectory, `${textureName}.png`);
+  const path = textureName && join(textureDirectory, `${textureName}.png`);
   return path && existsSync(path) ? path : undefined;
 };

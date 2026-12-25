@@ -15,6 +15,7 @@ import {
 } from "#src/services/genshinAssets/shared/constants";
 import { DerivedAssetComponentMap } from "#src/services/genshinAssets/shared/DerivedAssetComponentMap";
 import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
+import { getClosureRoots } from "#src/services/genshinAssets/shared/getClosureRoots";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readAssetBlocks } from "#src/services/genshinAssets/shared/readAssetBlocks";
 import { readComponentRoots } from "#src/services/genshinAssets/shared/readComponentRoots";
@@ -29,7 +30,6 @@ import { ASSET_PATH_INDEX_SOURCE, WORLD_JSON_NAME } from "#src/services/genshinA
 import { deriveCapitalWorld } from "#src/services/genshinAssets/world/deriveCapitalWorld";
 import { exportWorld } from "#src/services/genshinAssets/world/exportWorld";
 import { extractWorld } from "#src/services/genshinAssets/world/extractWorld";
-import { getWorldRoots } from "#src/services/genshinAssets/world/getWorldRoots";
 import { writeProvenance } from "#src/services/provenance/writeProvenance";
 import { parseCabMap } from "#src/services/recreation/animeStudio/parseCabMap";
 import { runAnimeStudio } from "#src/services/recreation/animeStudio/runAnimeStudio";
@@ -53,7 +53,6 @@ import { join } from "node:path";
 export const extractComponent = async (component: DerivedAssetComponent): Promise<string> => {
   const options = DerivedAssetComponentMap[component];
   const componentRoots = await readComponentRoots(component);
-  const { spawns = [] } = options;
   // A landmark's mesh is exported by its name too, so `pose` finds it where no pointer reaches it
   const landmarkMeshes = getLandmarkMeshes(component);
   const landmarkPattern = landmarkMeshes.length > 0 ? `^(${landmarkMeshes.join("|")})$` : "";
@@ -82,11 +81,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
           stagedDirectory.layout,
         );
       };
-      await dumpLayouts(
-        [...componentRoots, ...spawns.map(({ prefab }) => prefab), ...getWorldRoots(options.world)].map(
-          ({ block }) => block,
-        ),
-      );
+      await dumpLayouts(getClosureRoots(component, componentRoots, options.world).map(({ block }) => block));
       // A capital's or a sub-area's open world is derived before the closure.
       // The prefabs it places are roots the closure starts from.
       const derived = options.isCapitalWorld
@@ -94,7 +89,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
         : undefined;
       if (derived) await writeFile(join(stagedDirectory.world, WORLD_JSON_NAME), JSON.stringify(derived.world));
       const world = derived?.world ?? options.world;
-      const roots = [...componentRoots, ...spawns.map(({ prefab }) => prefab), ...getWorldRoots(world)];
+      const roots = getClosureRoots(component, componentRoots, world);
       const rootFiles = await readRootFiles(stagedDirectory.layout, roots);
       const { gameObjectDrawingMap, objects } = await readSceneLayout(stagedDirectory.layout, (file) =>
         rootFiles.has(file),

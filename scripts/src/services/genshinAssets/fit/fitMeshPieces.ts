@@ -1,3 +1,4 @@
+import type { StackFitOptions } from "#src/models/genshinAssets/fit/StackFitOptions";
 import type { Vector } from "#src/models/shared/Vector";
 import type { StatueStack } from "genshin-engine";
 
@@ -5,12 +6,7 @@ import { createNearestColourReader } from "#src/services/genshinAssets/fit/creat
 import { fitStatueComponent } from "#src/services/genshinAssets/fit/fitStatueComponent";
 import { sampleMeshSurface } from "#src/services/genshinAssets/fit/sampleMeshSurface";
 import { splitMeshComponents } from "#src/services/genshinAssets/fit/splitMeshComponents";
-import {
-  STATUE_COLOUR_NEAREST_COUNT,
-  STATUE_FIT_SAMPLE_COUNT,
-  STATUE_FIT_SEED,
-  STATUE_SCORE_SAMPLE_COUNT,
-} from "#src/services/genshinAssets/shared/constants";
+import { STATUE_COLOUR_NEAREST_COUNT, STATUE_FIT_SEED } from "#src/services/genshinAssets/shared/constants";
 import { createSeededRandom } from "genshin-engine";
 
 // A mesh as the statue kit's stacks, a piece at a time: the pieces its triangles join into (`splitMeshComponents`),
@@ -22,18 +18,20 @@ export const fitMeshPieces = (
   vertices: readonly Vector[],
   faces: readonly Vector[],
   readFaceColour: (face: number, weights: Readonly<Vector>) => Vector,
+  options: StackFitOptions,
 ): { score: number; stacks: StatueStack[] }[] =>
   splitMeshComponents(vertices, faces).map((pieceFaceIndices) => {
     const pieceFaces = pieceFaceIndices.map((face): Vector => faces[face] ?? [0, 0, 0]);
     const random = createSeededRandom(STATUE_FIT_SEED);
-    const pointSamples = sampleMeshSurface(vertices, pieceFaces, STATUE_FIT_SAMPLE_COUNT, random);
+    const pointSamples = sampleMeshSurface(vertices, pieceFaces, options.sampleCount, random);
     const points = pointSamples.map(({ point }) => point);
     const colours = pointSamples.map(({ face, weights }) => readFaceColour(pieceFaceIndices[face] ?? 0, weights));
-    const samples = sampleMeshSurface(vertices, pieceFaces, STATUE_SCORE_SAMPLE_COUNT, random);
+    const samples = sampleMeshSurface(vertices, pieceFaces, options.scoreSampleCount, random);
     return fitStatueComponent(
       points,
       samples,
       random,
       createNearestColourReader(points, colours, STATUE_COLOUR_NEAREST_COUNT),
+      options,
     );
   });

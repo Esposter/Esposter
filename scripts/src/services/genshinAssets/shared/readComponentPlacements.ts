@@ -18,13 +18,14 @@ import { readWorldPlacements } from "#src/services/genshinAssets/world/readWorld
 // Try another arrangement. Copied, every spawn's copies are laid out too, as the scene draws them while they scroll;
 // Otherwise each prefab stands once, as its own data is fitted. A part of the open world's prefabs stand wherever the
 // World sets them down, and are its roots beside the ones its map names. A root no placement reaches, a prefab a script
-// Spawns at run time, is dropped rather than drawn at the origin
+// Spawns at run time, is dropped rather than drawn at the origin. Other roots may stand in any of the dumps' files, so
+// Only they read them all
 export const readComponentPlacements = async (
   component: DerivedAssetComponent,
   { isCopied = false, roots }: { isCopied?: boolean; roots?: readonly string[] | undefined } = {},
 ): Promise<AssetPlacement[]> => {
   const [{ gameObjectDrawingMap, objects }, worldPlacements, world] = await Promise.all([
-    readComponentLayout(component),
+    readComponentLayout(component, { isRootsOnly: !roots }),
     readWorldPlacements(component),
     readWorldOptions(component),
   ]);

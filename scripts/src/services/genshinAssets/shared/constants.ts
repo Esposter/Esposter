@@ -1,3 +1,4 @@
+import type { StackFitOptions } from "#src/models/genshinAssets/fit/StackFitOptions";
 import type { SampledInstrument } from "#src/models/genshinAssets/shared/SampledInstrument";
 import type { SoundStart } from "#src/models/genshinAssets/sound/SoundStart";
 import type { ProvenanceTool } from "#src/models/provenance/ProvenanceTool";
@@ -384,18 +385,19 @@ export const TOWER_MESH_REGEX: RegExp = /^(?<part>LoginScene_Build\d+_\d+)_Lod(?
 // The Statue of The Seven is fitted piece by piece, each piece of its meshes as the statue kit's stacks, their sections
 // Five centimetres apart: one upright, its radii at 32 angles, or split into as many blades as `STATUE_BLADE_COUNTS`
 // Holds, each along its own length, its radii at 12 angles, a blade of fewer than `STATUE_BLADE_MIN_SAMPLES` of the
-// Piece's samples left out. A piece is read as `STATUE_FIT_SAMPLE_COUNT` points spread over its surface by area, and
-// Each candidate is scored on `STATUE_SCORE_SAMPLE_COUNT` of each surface, its distance over the three centimetres a
-// Pixel of the Windrise reference spans at the statue. Its numbers are kept to the millimetre, since a leaf's blade is
+// Piece's samples left out. Each candidate's distance is scored over the three centimetres a pixel of the Windrise
+// Reference spans at the statue. Its numbers are kept to the millimetre, since a leaf's blade is
 // Under a centimetre thick
 export const STATUE_ANGLE_COUNT = 32;
-export const STATUE_SECTION_HEIGHT = 0.05;
 export const STATUE_BLADE_ANGLE_COUNT = 12;
 export const STATUE_BLADE_COUNTS: readonly number[] = [1, 2, 4, 6, 10];
 export const STATUE_BLADE_MIN_SAMPLES = 20;
-export const STATUE_FIT_SAMPLE_COUNT = 20_000;
-export const STATUE_SCORE_SAMPLE_COUNT = 2000;
-export const STATUE_FIT_DISTANCE_METRES = 0.03;
+export const STATUE_STACK_FIT_OPTIONS: StackFitOptions = {
+  distance: 0.03,
+  sampleCount: 20_000,
+  scoreSampleCount: 2000,
+  sectionHeight: 0.05,
+};
 export const STATUE_DECIMALS = 3;
 // A statue's colour at each of its stacks' vertices is the mean of the colours its piece's export textures paint at the
 // Six of the piece's fitted points nearest it, its export material's tint included
