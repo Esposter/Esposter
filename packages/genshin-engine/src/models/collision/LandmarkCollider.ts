@@ -1,4 +1,5 @@
 import type { CapsulePush } from "#src/models/collision/CapsulePush";
+import type { PlacedGeometry } from "#src/models/collision/PlacedGeometry";
 import type { Object3D, Vector3 } from "three";
 import type { Capsule } from "three/examples/jsm/math/Capsule.js";
 
@@ -12,4 +13,8 @@ export interface LandmarkCollider {
   pushCapsule: (capsule: Capsule) => CapsulePush | undefined;
   // A hierarchy for each of the root's children not yet held, and none for those no longer its children
   syncLandmarks: (root: Object3D) => void;
+  // The copies of the geometries given, in the landmarks' frame, in place of those given before. A geometry's
+  // Hierarchy is built once, when a query first reaches a copy of it, so a city's thousands of copies cost nothing to
+  // Place
+  syncPlacedGeometries: (placedGeometries: readonly PlacedGeometry[]) => void;
 }

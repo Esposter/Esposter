@@ -1,5 +1,5 @@
 import { createLandmarkCollider } from "#src/collision/createLandmarkCollider";
-import { BoxGeometry, Group, Mesh, Vector3 } from "three";
+import { BoxGeometry, Group, Matrix4, Mesh, Vector3 } from "three";
 import { Capsule } from "three/examples/jsm/math/Capsule.js";
 import { describe, expect, test } from "vitest";
 
@@ -49,5 +49,58 @@ describe(createLandmarkCollider, () => {
     const travelled = landmarkCollider.castSphere(new Vector3(0, 0, 0), new Vector3(1, 0, 0), 20, RADIUS);
 
     expect(travelled).toBe(8.25);
+  });
+
+  // A bar a metre square and ten long, reaching along its own x from the origin
+  const createBarGeometry = (): BoxGeometry => new BoxGeometry(10, 1, 1).translate(5, 0, 0);
+
+  test("pushes a capsule out of a placed copy where its place turns it", () => {
+    expect.hasAssertions();
+
+    // Turned a quarter about the upright, the bar reaches along z from x = 9.5, and nothing of it lies along x
+    const matrix = new Matrix4().makeRotationY(-Math.PI / 2).setPosition(9.5, 0, 0);
+    const landmarkCollider = createLandmarkCollider();
+    landmarkCollider.syncPlacedGeometries([{ geometry: createBarGeometry(), matrices: [matrix] }]);
+    const besideBar = new Capsule(new Vector3(8.75, 0, 5), new Vector3(8.75, 0.25, 5), RADIUS);
+    const capsulePush = landmarkCollider.pushCapsule(besideBar);
+
+    expect(capsulePush?.depth).toBeCloseTo(0.25, 6);
+    expect(capsulePush?.normal.x).toBeCloseTo(-1, 6);
+    expect(
+      landmarkCollider.pushCapsule(new Capsule(new Vector3(15, 0, 0), new Vector3(15, 0.25, 0), RADIUS)),
+    ).toBeUndefined();
+  });
+
+  test("pushes a capsule out of a mirrored copy, not through it", () => {
+    expect.hasAssertions();
+
+    // Mirrored across x, the bar reaches from the origin to x = -10
+    const landmarkCollider = createLandmarkCollider();
+    landmarkCollider.syncPlacedGeometries([
+      { geometry: createBarGeometry(), matrices: [new Matrix4().makeScale(-1, 1, 1)] },
+    ]);
+    const capsulePush = landmarkCollider.pushCapsule(
+      new Capsule(new Vector3(-5, 0, 0.75), new Vector3(-5, 0.25, 0.75), RADIUS),
+    );
+
+    expect(capsulePush?.depth).toBeCloseTo(0.25, 6);
+    expect(capsulePush?.normal.z).toBeCloseTo(1, 6);
+  });
+
+  test("casts a sphere onto the copies last placed and none placed before", () => {
+    expect.hasAssertions();
+
+    const landmarkCollider = createLandmarkCollider();
+    const geometry = createBarGeometry();
+    const castDown = (): number =>
+      landmarkCollider.castSphere(new Vector3(5, 20, 0), new Vector3(0, -1, 0), 40, RADIUS);
+    landmarkCollider.syncPlacedGeometries([{ geometry, matrices: [new Matrix4().makeTranslation(0, 10, 0)] }]);
+    const highTravelled = castDown();
+    landmarkCollider.syncPlacedGeometries([{ geometry, matrices: [new Matrix4()] }]);
+    const lowTravelled = castDown();
+    landmarkCollider.syncPlacedGeometries([]);
+
+    expect(lowTravelled - highTravelled).toBeCloseTo(10, 0);
+    expect(castDown()).toBe(40);
   });
 });

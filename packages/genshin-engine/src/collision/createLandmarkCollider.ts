@@ -1,18 +1,28 @@
 import type { CapsulePush } from "#src/models/collision/CapsulePush";
 import type { LandmarkCollider } from "#src/models/collision/LandmarkCollider";
+import type { PlacedGeometry } from "#src/models/collision/PlacedGeometry";
 import type { Object3D } from "three";
-import type { ExtendedTriangle } from "three-mesh-bvh";
 
 import { SPHERE_CAST_STRIDE_SHARE } from "#src/collision/constants";
-import { Box3, BufferAttribute, BufferGeometry, Matrix4, Mesh, Sphere, Vector3 } from "three";
+import { Box3, BufferAttribute, BufferGeometry, Matrix4, Mesh, Sphere, Triangle, Vector3 } from "three";
 import { MeshBVH } from "three-mesh-bvh";
 import { Capsule } from "three/examples/jsm/math/Capsule.js";
 import { Octree } from "three/examples/jsm/math/Octree.js";
 
-// A landmark's hierarchy over its triangles, and the bounds of them all, which a query tests before walking it
+// A landmark's or a placed copy's hierarchy over its triangles, and the bounds of them all in the root's frame, which a
+// Query tests before walking it. A copy's hierarchy is its geometry's, in the geometry's own frame, with the copy's
+// Placement between the two
 interface LandmarkVolume {
   bounds: Box3;
-  bvh: MeshBVH;
+  getBvh: () => MeshBVH;
+  placement?: Placement;
+}
+
+interface Placement {
+  // Whether the copy is turned inside out, so its triangles are read the other way round to face as they are drawn
+  isMirrored: boolean;
+  matrix: Matrix4;
+  toGeometry: Matrix4;
 }
 // A landmark's triangles merged into one geometry in the root's frame, each mesh's positions transformed once and its
 // Index offset past the vertices of the meshes before it, or nothing where it has no mesh yet
@@ -61,6 +71,14 @@ const buildLandmarkGeometry = (landmark: Object3D, rootInverse: Matrix4): Buffer
 // Nodes it reaches, testing each triangle there as three's octree tests one
 export const createLandmarkCollider = (): LandmarkCollider => {
   const landmarkVolumeMap = new Map<Object3D, LandmarkVolume>();
+  let placedVolumes: LandmarkVolume[] = [];
+  // Every volume a query may reach, the landmarks' and the copies' in one list, which each query walks whole
+  let volumes: LandmarkVolume[] = [];
+  const syncVolumes = (): void => {
+    volumes = [...landmarkVolumeMap.values(), ...placedVolumes];
+  };
+  // Each placed geometry's hierarchy, kept while the geometry is, whichever copies of it stand
+  const geometryBvhMap = new WeakMap<BufferGeometry, MeshBVH>();
   const rootInverse = new Matrix4();
   // Three's octree, never built, held for its tests of one triangle against a capsule and against a sphere
   const triangleTests = new Octree();
@@ -75,12 +93,30 @@ export const createLandmarkCollider = (): LandmarkCollider => {
   const sweepEnd = new Vector3();
   const capsulePush: CapsulePush = { depth: 0, normal: new Vector3() };
   let isTouching = false;
+  // The copy being walked, the query's bounds in its geometry's frame, and the triangle under test in the root's
+  let placement: Placement | undefined;
+  const queryBox = new Box3();
+  const capsuleBox = new Box3();
+  const updateCapsuleBox = (): void => {
+    const { end, radius, start } = pushedCapsule;
+    capsuleBox.makeEmpty().expandByPoint(start).expandByPoint(end).expandByScalar(radius);
+  };
+  const placedTriangle = new Triangle();
+  const toRootTriangle = (triangle: Triangle): Triangle => {
+    if (!placement) return triangle;
+    const { isMirrored, matrix } = placement;
+    placedTriangle.a.copy(triangle.a).applyMatrix4(matrix);
+    placedTriangle.b.copy(isMirrored ? triangle.c : triangle.b).applyMatrix4(matrix);
+    placedTriangle.c.copy(isMirrored ? triangle.b : triangle.c).applyMatrix4(matrix);
+    return placedTriangle;
+  };
   // Each triangle the capsule overlaps pushes it out before the next is tested, among those the capsule reached as the
   // Walk began
   const pushCallbacks = {
-    intersectsBounds: (box: Box3): boolean => reachingCapsule.intersectsBox(box),
-    intersectsTriangle: (triangle: ExtendedTriangle): boolean => {
-      const intersection = triangleTests.triangleCapsuleIntersect(pushedCapsule, triangle);
+    intersectsBounds: (box: Box3): boolean =>
+      placement ? queryBox.intersectsBox(box) : reachingCapsule.intersectsBox(box),
+    intersectsTriangle: (triangle: Triangle): boolean => {
+      const intersection = triangleTests.triangleCapsuleIntersect(pushedCapsule, toRootTriangle(triangle));
       if (!intersection) return false;
       pushedCapsule.translate(intersection.normal.multiplyScalar(intersection.depth));
       isTouching = true;
@@ -89,13 +125,17 @@ export const createLandmarkCollider = (): LandmarkCollider => {
   };
   // Stops at the first triangle the sphere touches
   const sphereCallbacks = {
-    intersectsBounds: (box: Box3): boolean => sphere.intersectsBox(box),
-    intersectsTriangle: (triangle: ExtendedTriangle): boolean =>
-      triangleTests.triangleSphereIntersect(sphere, triangle) !== false,
+    intersectsBounds: (box: Box3): boolean => (placement ? queryBox.intersectsBox(box) : sphere.intersectsBox(box)),
+    intersectsTriangle: (triangle: Triangle): boolean =>
+      triangleTests.triangleSphereIntersect(sphere, toRootTriangle(triangle)) !== false,
   };
   const checkIsSphereTouching = (): boolean => {
-    for (const { bounds, bvh } of sweptVolumes)
-      if (sphere.intersectsBox(bounds) && bvh.shapecast(sphereCallbacks)) return true;
+    for (const volume of sweptVolumes) {
+      if (!sphere.intersectsBox(volume.bounds)) continue;
+      placement = volume.placement;
+      if (placement) sphere.getBoundingBox(queryBox).applyMatrix4(placement.toGeometry);
+      if (volume.getBvh().shapecast(sphereCallbacks)) return true;
+    }
     return false;
   };
   return {
@@ -108,8 +148,7 @@ export const createLandmarkCollider = (): LandmarkCollider => {
       sweepEnd.copy(origin).addScaledVector(direction, distance);
       sweepBox.makeEmpty().expandByPoint(origin).expandByPoint(sweepEnd).expandByScalar(radius);
       sweptVolumes.length = 0;
-      for (const volume of landmarkVolumeMap.values())
-        if (volume.bounds.intersectsBox(sweepBox)) sweptVolumes.push(volume);
+      for (const volume of volumes) if (volume.bounds.intersectsBox(sweepBox)) sweptVolumes.push(volume);
       for (let strideIndex = 0; strideIndex <= strideCount; strideIndex++) {
         const travelled = Math.min(strideIndex * stride, distance);
         sphere.center.copy(origin).addScaledVector(direction, travelled);
@@ -120,10 +159,16 @@ export const createLandmarkCollider = (): LandmarkCollider => {
     pushCapsule: (capsule) => {
       pushedCapsule.copy(capsule);
       isTouching = false;
-      for (const { bounds, bvh } of landmarkVolumeMap.values()) {
-        if (!pushedCapsule.intersectsBox(bounds)) continue;
+      updateCapsuleBox();
+      for (const volume of volumes) {
+        // The box is the cheaper test by far, and it clears all but a few of a city's thousands of copies
+        if (!capsuleBox.intersectsBox(volume.bounds) || !pushedCapsule.intersectsBox(volume.bounds)) continue;
         reachingCapsule.copy(pushedCapsule);
-        bvh.shapecast(pushCallbacks);
+        placement = volume.placement;
+        if (placement) queryBox.copy(capsuleBox).applyMatrix4(placement.toGeometry);
+        volume.getBvh().shapecast(pushCallbacks);
+        // A volume that pushed the capsule leaves it where the next one is tested from
+        updateCapsuleBox();
       }
       if (!isTouching) return undefined;
       pushedCapsule.getCenter(capsulePush.normal).sub(capsule.getCenter(center));
@@ -140,8 +185,31 @@ export const createLandmarkCollider = (): LandmarkCollider => {
         const geometry = buildLandmarkGeometry(landmark, rootInverse);
         if (!geometry) continue;
         const bvh = new MeshBVH(geometry);
-        landmarkVolumeMap.set(landmark, { bounds: bvh.getBoundingBox(new Box3()), bvh });
+        landmarkVolumeMap.set(landmark, { bounds: bvh.getBoundingBox(new Box3()), getBvh: () => bvh });
       }
+      syncVolumes();
+    },
+    syncPlacedGeometries: (placedGeometries: readonly PlacedGeometry[]) => {
+      placedVolumes = placedGeometries.flatMap(({ geometry, matrices }) => {
+        if (!geometry.boundingBox) geometry.computeBoundingBox();
+        const { boundingBox } = geometry;
+        if (!boundingBox || boundingBox.isEmpty()) return [];
+        // The geometry is drawn too, so its index is left in the order it is drawn in
+        const getBvh = (): MeshBVH => {
+          let bvh = geometryBvhMap.get(geometry);
+          if (!bvh) {
+            bvh = new MeshBVH(geometry, { indirect: true });
+            geometryBvhMap.set(geometry, bvh);
+          }
+          return bvh;
+        };
+        return matrices.map((matrix): LandmarkVolume => ({
+          bounds: boundingBox.clone().applyMatrix4(matrix),
+          getBvh,
+          placement: { isMirrored: matrix.determinant() < 0, matrix, toGeometry: matrix.clone().invert() },
+        }));
+      });
+      syncVolumes();
     },
   };
 };

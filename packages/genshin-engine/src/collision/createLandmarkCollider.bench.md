@@ -9,36 +9,50 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: a1f81f3c53
-- Node: v26.11.1
+- Commit: d4f90e3ebf
+- Node: v26.15.1
 - OS: win32 10.0.19045 (x64)
 - CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
 - RAM: 31.9 GiB
 
 ## createLandmarkCollider > 4000 triangles, built
 
-| task      | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| --------- | ------- | --------- | ------- | -------- | ------- |
-| one mesh  | 1.00×   | 1.4232    | ±14.13% | 2.1290   | 10      |
-| 100 parts | 0.96×   | 1.4826    | ±15.17% | 1.9939   | 10      |
+| task      | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| --------- | ------- | --------- | ------ | -------- | ------- |
+| 100 parts | 1.00×   | 0.9415    | ±6.84% | 1.1059   | 10      |
+| one mesh  | 0.81×   | 1.1600    | ±3.85% | 1.3008   | 10      |
 
 ## createLandmarkCollider > 80000 triangles, built
 
 | task      | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | --------- | ------- | --------- | ------ | -------- | ------- |
-| 100 parts | 1.00×   | 26.4298   | ±4.41% | 29.7572  | 10      |
-| one mesh  | 0.97×   | 27.1712   | ±4.31% | 29.6701  | 10      |
+| one mesh  | 1.00×   | 22.8461   | ±4.20% | 24.9833  | 10      |
+| 100 parts | 0.98×   | 23.3099   | ±5.67% | 27.5655  | 10      |
 
 ## createLandmarkCollider > 4000 triangles, queried
 
 | task           | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | -------------- | ------- | --------- | ------- | -------- | ------- |
-| push a capsule | 1.00×   | 0.1380    | ±13.23% | 0.1809   | 10      |
-| cast a sphere  | 0.77×   | 0.1797    | ±9.05%  | 0.2177   | 10      |
+| push a capsule | 1.00×   | 0.0957    | ±12.62% | 0.1196   | 10      |
+| cast a sphere  | 0.76×   | 0.1260    | ±15.99% | 0.1804   | 10      |
 
 ## createLandmarkCollider > 80000 triangles, queried
 
+| task           | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| -------------- | ------- | --------- | ------ | -------- | ------- |
+| cast a sphere  | 1.00×   | 0.0813    | ±7.29% | 0.0996   | 10      |
+| push a capsule | 0.85×   | 0.0957    | ±8.27% | 0.1175   | 10      |
+
+## createLandmarkCollider > 1000 copies, queried
+
 | task           | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | -------------- | ------- | --------- | ------- | -------- | ------- |
-| push a capsule | 1.00×   | 0.0943    | ±17.40% | 0.1272   | 10      |
-| cast a sphere  | 0.88×   | 0.1073    | ±23.08% | 0.1598   | 10      |
+| push a capsule | 1.00×   | 0.1145    | ±15.81% | 0.1502   | 10      |
+| cast a sphere  | 0.98×   | 0.1173    | ±8.99%  | 0.1504   | 10      |
+
+## createLandmarkCollider > 10000 copies, queried
+
+| task           | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
+| -------------- | ------- | --------- | ------- | -------- | ------- |
+| push a capsule | 1.00×   | 0.2660    | ±7.56%  | 0.3275   | 10      |
+| cast a sphere  | 0.74×   | 0.3595    | ±68.15% | 1.2347   | 10      |
