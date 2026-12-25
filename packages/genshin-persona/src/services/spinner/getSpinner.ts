@@ -3,7 +3,7 @@ import type { VoiceLine } from "#src/models/VoiceLine";
 import type { PersonaSpinner } from "#types";
 
 import { MAX_SPINNER_TIP_COUNT } from "#src/services/constants";
-import { cutSpinnerTip } from "#src/services/cutSpinnerTip";
+import { cutSpinnerTip } from "#src/services/spinner/cutSpinnerTip";
 
 // The verbs are the interface language's base content with the character's behind it. The tips are every line of
 // The character's under the name that language spells them by, each cut to the sentences that fit — and for a

@@ -1,5 +1,5 @@
 import { MAX_SPINNER_TIP_LENGTH } from "#src/services/constants";
-import { cutSpinnerTip } from "#src/services/cutSpinnerTip";
+import { cutSpinnerTip } from "#src/services/spinner/cutSpinnerTip";
 import { describe, expect, test } from "vitest";
 
 describe(cutSpinnerTip, () => {

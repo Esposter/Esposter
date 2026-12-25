@@ -5,7 +5,7 @@ import { checkIsOwnVoiceLine } from "#src/services/checkIsOwnVoiceLine";
 import { findNamedCharacter } from "#src/services/cli/findNamedCharacter";
 import { getRosterLine } from "#src/services/cli/getRosterLine";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
-import { readVoiceLines } from "#src/services/readVoiceLines";
+import { readVoiceLines } from "#src/services/spinner/readVoiceLines";
 import { defineCommand } from "citty";
 
 export const linesCommand: SubCommandsDef[string] = defineCommand({

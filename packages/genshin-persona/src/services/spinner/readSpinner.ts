@@ -3,9 +3,9 @@ import type { PersonaCard } from "#src/models/PersonaCard";
 import type { PersonaSpinner } from "#types";
 
 import english from "#src/localizations/english";
-import { getSpinner } from "#src/services/getSpinner";
 import { readLocalization } from "#src/services/language/readLocalization";
-import { readVoiceLines } from "#src/services/readVoiceLines";
+import { getSpinner } from "#src/services/spinner/getSpinner";
+import { readVoiceLines } from "#src/services/spinner/readVoiceLines";
 
 // The spinner for one character: the language's base content, that character's gerunds and every line of theirs —
 // The game data, else the wiki, so never on a path the person waits behind.

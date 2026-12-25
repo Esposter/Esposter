@@ -1,9 +1,9 @@
 import { readPersonaCard } from "#src/services/cards/readPersonaCard";
 import { readInterfaceLanguage } from "#src/services/language/readInterfaceLanguage";
-import { readSpinner } from "#src/services/readSpinner";
 import { findCharacterByName } from "#src/services/roster/findCharacterByName";
 import { readRoster } from "#src/services/roster/readRoster";
 import { runHookCommand } from "#src/services/runHookCommand";
+import { readSpinner } from "#src/services/spinner/readSpinner";
 import { defineCommand } from "citty";
 
 // The session's spinner for the hooks module, as JSON: its verbs and the character's lines under their name. Run off

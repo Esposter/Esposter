@@ -1,7 +1,7 @@
 import type { VoiceLine } from "#src/models/VoiceLine";
 
 import { MAX_SPINNER_TIP_COUNT, MAX_SPINNER_TIP_LENGTH } from "#src/services/constants";
-import { getSpinner } from "#src/services/getSpinner";
+import { getSpinner } from "#src/services/spinner/getSpinner";
 import { describe, expect, test } from "vitest";
 
 describe(getSpinner, () => {

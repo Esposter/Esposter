@@ -1,9 +1,9 @@
 import type { PersonaCard } from "#src/models/PersonaCard";
-import type { readVoiceLines as baseReadVoiceLines } from "#src/services/readVoiceLines";
+import type { readVoiceLines as baseReadVoiceLines } from "#src/services/spinner/readVoiceLines";
 
 import japanese from "#src/localizations/japanese";
 import { DEFAULT_LANGUAGE } from "#src/services/constants";
-import { readSpinner } from "#src/services/readSpinner";
+import { readSpinner } from "#src/services/spinner/readSpinner";
 import { describe, expect, test, vi } from "vitest";
 
 // No character here has lines, since the gerunds are what these suites read
@@ -11,7 +11,7 @@ const { readVoiceLines } = vi.hoisted(() => ({
   readVoiceLines: vi.fn<typeof baseReadVoiceLines>(() => Promise.resolve([])),
 }));
 
-vi.mock(import("#src/services/readVoiceLines"), () => ({ readVoiceLines }));
+vi.mock(import("#src/services/spinner/readVoiceLines"), () => ({ readVoiceLines }));
 
 describe(readSpinner, () => {
   const character = { description: "description", displayName: "displayName", name: "Hu Tao" };
