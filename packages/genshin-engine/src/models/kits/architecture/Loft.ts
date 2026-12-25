@@ -3,13 +3,16 @@
 // Counterclockwise seen from the axis's head. Its faces are numbered round the outline a band at a time from the foot,
 // Then its foot's cap and its head's. All of them are drawn unless `faces` names the ones that are, as an open wall
 // Draws one face of its box. A loft of one ring is a sheet, its two caps its two sides. The rotation turns the loft's
-// Axis from upright, and its lengths are in metres in the frame it is turned into
+// Axis from upright, and its lengths are in metres in the frame it is turned into. Its faces that look up are drawn in
+// `upColor` where it holds one, as snow lies on a ledge, and a window or a lamp gives off its `glow`, in linear light
 export interface Loft {
   color: number;
   faces?: number[] | undefined;
+  glow?: [red: number, green: number, blue: number] | undefined;
   outline: [x: number, z: number][];
   rings: LoftRing[];
   rotation: [x: number, y: number, z: number, w: number];
+  upColor?: number | undefined;
 }
 // A ring of a loft: its height along the loft's axis, then the rectangle its outline is stretched over, across that
 // Axis

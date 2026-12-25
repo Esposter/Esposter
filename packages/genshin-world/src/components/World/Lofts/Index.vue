@@ -2,13 +2,21 @@
 import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { LoftsRecord } from "#src/models/world/LoftsRecord";
-import type { LandmarkCollider, LightUniforms, PlacedGeometry } from "genshin-engine";
+import type { Lamp, LandmarkCollider, LightUniforms, PlacedGeometry } from "genshin-engine";
 import type { BatchedMesh, DataTexture } from "three";
 
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
+import { toLamps } from "#src/services/world/toLamps";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { watchImmediate } from "@vueuse/core";
-import { createPlacedMesh, createToonMaterial } from "genshin-engine";
+import {
+  computeLampGrid,
+  createLampGridTexture,
+  createLampLightNode,
+  createLampLightUniforms,
+  createPlacedMesh,
+  createToonMaterial,
+} from "genshin-engine";
 import { onUnmounted, shallowRef } from "vue";
 import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
@@ -25,7 +33,8 @@ interface Props {
 }
 
 interface RegionLofts {
-  mesh: BatchedMesh;
+  lamps: Lamp[];
+  meshes: BatchedMesh[];
   placedLofts: PlacedGeometry[];
   regionId: string;
 }
@@ -34,7 +43,17 @@ const { landmarkCollider, lightUniforms, rampTexture, regionDataMap } = definePr
 const { own } = useSceneOwned();
 // Each part is drawn in the colours its lofts carry. The game outlines its characters and not its buildings, and a city
 // Seen from afar would be all outline
-const loftMaterial = own(createToonMaterial({ isOutlined: false, isVertexColors: true, lightUniforms, rampTexture }));
+const lampLightUniforms = createLampLightUniforms();
+const loftOptions = {
+  isOutlined: false,
+  isVertexColors: true,
+  lampLightNode: createLampLightNode(lampLightUniforms),
+  lightUniforms,
+  rampTexture,
+};
+const loftMaterial = own(createToonMaterial(loftOptions));
+// The windows and the lamps, which give off light of their own at night
+const glowingLoftMaterial = own(createToonMaterial({ ...loftOptions, isGlowing: true }));
 // Each region's lofts, kept by its record while it is in reach, so a region already in reach is not built again as
 // Another arrives. A build is timed as the load step `lofts`
 const recordRegionLoftsMap = new Map<LoftsRecord, RegionLofts>();
@@ -42,22 +61,31 @@ const getRegionLofts = (regionId: string, record: LoftsRecord): RegionLofts => {
   let regionLofts = recordRegionLoftsMap.get(record);
   if (!regionLofts) {
     const start = performance.now();
-    const placedLofts = toPlacedLofts(record);
+    const { glowingLofts, placedLofts } = toPlacedLofts(record);
     const mesh = createPlacedMesh(placedLofts, loftMaterial);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    regionLofts = { mesh, placedLofts, regionId };
+    const meshes = glowingLofts.length > 0 ? [mesh, createPlacedMesh(glowingLofts, glowingLoftMaterial)] : [mesh];
+    regionLofts = { lamps: toLamps(glowingLofts), meshes, placedLofts: [...placedLofts, ...glowingLofts], regionId };
     recordRegionLoftsMap.set(record, regionLofts);
     performance.measure(`${LOAD_STEP_MEASURE_PREFIX}lofts`, { start });
   }
   return regionLofts;
+};
+// The light the regions' lamps throw on the city round them, held anew only as a region comes in reach or leaves it
+const syncLampLight = (lamps: readonly Lamp[]) => {
+  const lampGrid = computeLampGrid(lamps);
+  lampLightUniforms.light.value.dispose();
+  lampLightUniforms.light.value = createLampGridTexture(lampGrid);
+  lampLightUniforms.origin.value.fromArray(lampGrid.origin);
+  lampLightUniforms.size.value.fromArray(lampGrid.size);
 };
 // The collider follows the regions in reach, and a region gone out of it frees what its lofts hold on the GPU
 const syncRegionLofts = (drawnRegionLofts: readonly RegionLofts[]) => {
   landmarkCollider.syncPlacedGeometries(drawnRegionLofts.flatMap(({ placedLofts }) => placedLofts));
   for (const [record, regionLofts] of recordRegionLoftsMap)
     if (!drawnRegionLofts.includes(regionLofts)) {
-      regionLofts.mesh.dispose();
+      for (const mesh of regionLofts.meshes) mesh.dispose();
       recordRegionLoftsMap.delete(record);
     }
 };
@@ -68,18 +96,17 @@ watchImmediate(
   (loftsEntries) => {
     regionLoftsList.value = loftsEntries.map(({ lofts, regionId }) => getRegionLofts(regionId, lofts));
     syncRegionLofts(regionLoftsList.value);
+    syncLampLight(regionLoftsList.value.flatMap(({ lamps }) => lamps));
   },
 );
 onUnmounted(() => {
   syncRegionLofts([]);
+  lampLightUniforms.light.value.dispose();
 });
 </script>
 
 <template>
-  <SceneObject
-    v-for="{ mesh, regionId } of regionLoftsList"
-    :key="regionId"
-    :is-visible="!sceneExportMap.has(regionId)"
-    :object="mesh"
-  />
+  <template v-for="{ meshes, regionId } of regionLoftsList" :key="regionId">
+    <SceneObject v-for="mesh of meshes" :key="mesh.uuid" :is-visible="!sceneExportMap.has(regionId)" :object="mesh" />
+  </template>
 </template>

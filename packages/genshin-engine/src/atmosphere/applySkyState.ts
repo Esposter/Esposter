@@ -35,6 +35,8 @@ export const applySkyState = (
   hemisphere.color.copy(skyState.hemisphereSkyColor);
   hemisphere.groundColor.copy(skyState.hemisphereGroundColor);
   hemisphere.intensity = skyState.hemisphereIntensity;
+  // The lamps are lit as the stars show
+  lightUniforms.lampStrength.value = skyState.starIntensity;
   lightUniforms.lightColor.value.copy(lightColor);
   lightUniforms.sunDirection.value.copy(lightDirection);
   lightUniforms.rimColor.value.copy(horizonColor);

@@ -51,3 +51,25 @@ A region's parts SHALL be drawn and collided with while the region is in reach, 
 - **WHEN** it goes out of reach
 - **THEN** its parts are gone from the scene
 - **AND** nothing of them stops the body or the camera
+
+### Requirement: A part wears the game's own surface
+
+A part SHALL be drawn in the colours the game's material paints it, with the snow the game lays over it on the faces that look up.
+
+#### Scenario: A layered material shows its own surface under its snow
+
+- **GIVEN** a wall whose material lays snow over its own texture
+- **WHEN** its colour is read where no snow is painted
+- **THEN** it is the wall's own colour
+- **AND** a face painted for snow is the snow's
+
+### Requirement: Windows and lamps are lit at night
+
+A part's windows and lamps SHALL give off light at night and none by day, and SHALL light the parts that stand round them, in their own colour and less the farther off.
+
+#### Scenario: A lamp is brightest where it stands and dark at its reach
+
+- **GIVEN** one lamp
+- **WHEN** its light on what stands round it is read
+- **THEN** it is brightest at the lamp and falls with the distance
+- **AND** there is none at the end of its reach

@@ -1,0 +1,135 @@
+import type { MaterialTextures } from "#src/models/genshinAssets/fit/MaterialTextures";
+import type { SurfacePaint } from "#src/models/genshinAssets/fit/SurfacePaint";
+import type { SurfacePoint } from "#src/models/genshinAssets/fit/SurfacePoint";
+import type { Texture } from "#src/models/genshinAssets/fit/Texture";
+import type { Vector } from "#src/models/shared/Vector";
+import type { SceneMaterial } from "genshin-engine";
+
+import { BuildingShaderProperty } from "#src/models/genshinAssets/fit/BuildingShaderProperty";
+import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
+import { createDiffuseTint } from "#src/services/genshinAssets/palette/createDiffuseTint";
+import { MAIN_COLOUR_PROPERTY, MAIN_TEXTURE_SLOT } from "#src/services/genshinAssets/shared/constants";
+import { BYTE } from "#src/services/shared/constants";
+import { mapVector } from "#src/services/shared/mapVector";
+import { toLinear } from "#src/services/shared/toLinear";
+import { takeOne } from "@esposter/shared";
+import { MathUtils } from "three";
+
+// The blend read off the vertices' colour, whose channel holds the share of the material's own surface left showing
+const VERTEX_BLEND = 2;
+// The game's height blend turns a half-painted vertex wholly to snow, so a vertex's cover counts this many times over.
+// Provisional: the blend's own curve is its shader's, which is not read
+const VERTEX_COVER_GAIN = 2;
+// The share of a room's light its window shows. Provisional: set so the Central Station's windows read as bright as the
+// Reference's at night
+const ROOM_LIGHT_SHARE = 0.4;
+// Midnight on the ramp a room is tinted by through the day, the hour its windows are read at
+const MIDNIGHT_UV: readonly [number, number] = [0, 0.5];
+const WHITE: Vector = [1, 1, 1];
+const NONE: Vector = [0, 0, 0];
+const multiply = (first: Readonly<Vector>, second: Readonly<Vector>): Vector =>
+  mapVector((channel) => takeOne(first, channel) * takeOne(second, channel));
+const sample = (texture: Texture, uv: readonly [number, number]): { colour: Vector; coverage: number } => {
+  const { colour, coverage } = sampleSurfaceTexture(texture, uv);
+  return { colour: mapVector((channel) => toLinear(takeOne(colour, channel) / BYTE)), coverage };
+};
+// Where a point of a sheet's falls on it, and the quadrant it falls in, named as its tint is, by its column and its row
+// From the top
+const toSheet = (uv: readonly [number, number]): { quadrant: string; sheetUv: readonly [number, number] } => {
+  const [column, row] = [uv[0] > 0 ? 1 : 0, uv[1] > 0 ? 0 : 1];
+  const [u, v] = [uv[0] - Math.floor(uv[0]), uv[1] - Math.floor(uv[1])];
+  return { quadrant: `${column}${row}`, sheetUv: [(column + u) / 2, (1 - row + v) / 2] };
+};
+// The names of the textures a part's material paints its surface with, by their exported files. A material with no
+// Texture of its own, such as a window's, whose one texture is the dirt on it, is drawn in its main colour alone
+export const getMaterialTextureNames = ({
+  textures,
+}: SceneMaterial): Record<keyof MaterialTextures, string | undefined> => {
+  const layered = textures[BuildingShaderProperty.LayeredDiffuseTexture]?.name;
+  const diffuse = textures[BuildingShaderProperty.DiffuseTexture]?.name;
+  return {
+    base: [layered, diffuse, textures[MAIN_TEXTURE_SLOT]?.name].find(Boolean),
+    cover: layered && diffuse,
+    glowMask: layered
+      ? textures[BuildingShaderProperty.LayeredDetailMask]?.name
+      : textures[BuildingShaderProperty.DetailMask]?.name,
+    roomTint: textures[BuildingShaderProperty.RoomTintTexture]?.name,
+  };
+};
+// What a part's material draws at a point of its surface. Its own texture is drawn under the tint its shader reads,
+// Which is the building shader's own (`createDiffuseTint`) or, for any other, the material's main colour. A layered
+// Material's texture is a sheet of four, the point's in the quadrant its coordinates' signs name, right of the sheet
+// Where the first is positive and the upper half where the second is, tiled within it and under that quadrant's own
+// Tint. The layer over it, Snezhnaya's snow, covers the share its vertices are painted for or, where it is laid by
+// Projection, faces that look up past its offset. A lamp or a window glows where its mask's alpha says, none through
+// The snow over it
+export const createMaterialPaintReader = (
+  material: SceneMaterial,
+  { base, cover, glowMask, roomTint }: MaterialTextures,
+): ((point: SurfacePoint) => SurfacePaint) => {
+  const { colors, floats, keywords, textures } = material;
+  const [red = 1, green = 1, blue = 1] = colors[MAIN_COLOUR_PROPERTY] ?? [];
+  const getDiffuseTint = createDiffuseTint(material);
+  const isLayered = Boolean(textures[BuildingShaderProperty.LayeredDiffuseTexture]);
+  const isSheet = isLayered && keywords.includes("ENABLE_UVXYPATTERN_ON");
+  const isDiffuse = Boolean(textures[BuildingShaderProperty.DiffuseTexture]);
+  const isVertexBlend = floats[BuildingShaderProperty.BlendSource] === VERTEX_BLEND;
+  const blendChannel = floats[BuildingShaderProperty.BlendChannel] ?? 0;
+  const isLaidByProjection = keywords.includes("ENABLE_GRASS_COVER_MASK_ON");
+  const coverOffset = floats[BuildingShaderProperty.CoverOffset] ?? 0;
+  const coverSoftness = Math.max(floats[BuildingShaderProperty.CoverSoftness] ?? 0, Number.EPSILON);
+  // A lit window shows its room through its glass, in the room's midnight tint and under its own light, and any other
+  // Lamp gives off its emission
+  const isRoom = keywords.includes("ENABLE_INTERIORLIGHT_ON");
+  const isGlowing = isRoom || keywords.includes("ENABLE_SCENE_EMISSION");
+  const roomLight =
+    (floats[BuildingShaderProperty.RoomIntensity] ?? 0) *
+    (floats[BuildingShaderProperty.RoomRange] ?? 0) ** 2 *
+    ROOM_LIGHT_SHARE;
+  const roomTintColour = roomTint ? sample(roomTint, MIDNIGHT_UV).colour : NONE;
+  const roomColour = mapVector(
+    (channel) =>
+      (takeOne(roomTintColour, channel) + (colors[BuildingShaderProperty.RoomColor]?.[channel] ?? 0) * roomLight) *
+      (floats[BuildingShaderProperty.RoomBrightness] ?? 1),
+  );
+  const emissionStrength = floats[BuildingShaderProperty.EmissionStrength] ?? 1;
+  const glow = isRoom
+    ? multiply(roomColour, [red, green, blue])
+    : mapVector((channel) => (colors[BuildingShaderProperty.EmissionColor]?.[channel] ?? 0) * emissionStrength);
+  const getSheetTint = (quadrant: string, coverage: number): Vector => {
+    const [tintRed, tintGreen, tintBlue, tintAlpha] = colors[
+      `${BuildingShaderProperty.LayeredTintPrefix}${quadrant}`
+    ] ?? [1, 1, 1, 1];
+    const isMasked = colors[BuildingShaderProperty.LayeredTintMasks]?.[Number.parseInt(quadrant, 2)] === 1;
+    const share = isMasked ? tintAlpha * coverage : 1;
+    return [1 + share * (tintRed - 1), 1 + share * (tintGreen - 1), 1 + share * (tintBlue - 1)];
+  };
+  const getCoverShare = ({ up, vertexColour }: SurfacePoint): number => {
+    const painted = isVertexBlend ? (1 - (vertexColour[blendChannel] ?? 1)) * VERTEX_COVER_GAIN : 0;
+    const laid = isLaidByProjection ? (up + coverOffset) / coverSoftness : 0;
+    return MathUtils.clamp(Math.max(painted, laid), 0, 1);
+  };
+  return (point) => {
+    const { quadrant, sheetUv } = isSheet ? toSheet(point.uv) : { quadrant: "", sheetUv: point.uv };
+    let colour: Vector = [red, green, blue];
+    if (base) {
+      const baseSample = sample(base, sheetUv);
+      let tint: Vector = colour;
+      if (isSheet) tint = getSheetTint(quadrant, baseSample.coverage);
+      else if (isLayered) tint = WHITE;
+      else if (isDiffuse) tint = getDiffuseTint(baseSample.coverage);
+      colour = multiply(baseSample.colour, tint);
+    }
+    const coverShare = cover ? getCoverShare(point) : 0;
+    if (cover && coverShare > 0) {
+      const coverSample = sample(cover, point.uv);
+      const coverColour = multiply(coverSample.colour, getDiffuseTint(coverSample.coverage));
+      colour = mapVector((channel) =>
+        MathUtils.lerp(takeOne(colour, channel), takeOne(coverColour, channel), coverShare),
+      );
+    }
+    if (!isGlowing) return { colour, glow: NONE };
+    const maskShare = glowMask ? sampleSurfaceTexture(glowMask, sheetUv).coverage : 1;
+    return { colour, glow: mapVector((channel) => takeOne(glow, channel) * maskShare * (1 - coverShare)) };
+  };
+};

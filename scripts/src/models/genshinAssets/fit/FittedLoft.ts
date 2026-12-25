@@ -5,6 +5,6 @@ import type { Except } from "type-fest";
 // Share of their points past the piece's tolerance
 export interface FittedLoft {
   distance: number;
-  loft: Except<Loft, "color">;
+  loft: Except<Loft, "color" | "glow" | "upColor">;
   missShare: number;
 }

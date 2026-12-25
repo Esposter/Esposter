@@ -1,0 +1,118 @@
+import type { SurfacePoint } from "#src/models/genshinAssets/fit/SurfacePoint";
+import type { Texture } from "#src/models/genshinAssets/fit/Texture";
+import type { SceneMaterial } from "genshin-engine";
+
+import { createMaterialPaintReader } from "#src/services/genshinAssets/fit/createMaterialPaintReader";
+import { describe, expect, test } from "vitest";
+
+const createTexture = (width: number, height: number, texels: number[]): Texture => ({
+  data: Buffer.from(texels),
+  info: { channels: texels.length / width / height, height, width },
+});
+const createMaterial = (material: object): SceneMaterial => ({
+  colors: {},
+  floats: {},
+  keywords: [],
+  name: "a",
+  textures: {},
+  ...material,
+});
+
+describe(createMaterialPaintReader, () => {
+  const slot = { name: "a", offset: [0, 0], scale: [1, 1] } as const;
+  const white = createTexture(1, 1, [255, 255, 255]);
+  const point: SurfacePoint = { up: 0, uv: [0, 0], vertexColour: [1, 1, 1, 1] };
+  const colors = { _Color: [0, 1, 0, 1], _DiffuseColor: [1, 0, 0, 1] };
+
+  test("draws a building shader's texture under its diffuse tint and not its main colour", () => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(createMaterial({ colors, textures: { _DiffuseTex: slot } }), {
+      base: white,
+    });
+
+    expect(read(point).colour).toStrictEqual([1, 0, 0]);
+  });
+
+  test("draws any other shader's texture, and a material with none, in its main colour", () => {
+    expect.hasAssertions();
+
+    const material = createMaterial({ colors, textures: { _MainTex: slot } });
+
+    expect(createMaterialPaintReader(material, { base: white })(point).colour).toStrictEqual([0, 1, 0]);
+    expect(createMaterialPaintReader(createMaterial({ colors }), {})(point).colour).toStrictEqual([0, 1, 0]);
+  });
+
+  // A sheet of four texels, its rows from the top: red and green over blue and white
+  test.each([
+    { colour: [1, 0, 0], uv: [-3.5, 2.5] },
+    { colour: [0, 0.5, 0], uv: [0.5, 2.5] },
+    { colour: [0, 0, 1], uv: [-3.5, -0.5] },
+    { colour: [1, 1, 1], uv: [0.5, -0.5] },
+  ] as const)("reads a sheet's quadrant by the signs of $uv, tiled within it under its own tint", ({ colour, uv }) => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(
+      createMaterial({
+        colors: { _SbpDiffuseColor10: [1, 0.5, 1, 1] },
+        keywords: ["ENABLE_UVXYPATTERN_ON"],
+        textures: { _SbpDiffuseTex: slot },
+      }),
+      { base: createTexture(2, 2, [255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255]) },
+    );
+
+    expect(read({ ...point, uv }).colour).toStrictEqual(colour);
+  });
+
+  test("snow lies on Snezhnograd's roofs", () => {
+    expect.hasAssertions();
+
+    const black = createTexture(1, 1, [0, 0, 0]);
+    const textures = { _DiffuseTex: slot, _SbpDiffuseTex: slot };
+    const readPainted = createMaterialPaintReader(
+      createMaterial({ floats: { _BlendValueFrom: 2, _VertexBlendColorSwitch: 3 }, textures }),
+      { base: black, cover: white },
+    );
+    const readLaid = createMaterialPaintReader(
+      createMaterial({
+        floats: { _BlendValueFrom: 1, _CoverProjOffset: -0.5, _CoverSoft: 0.5 },
+        keywords: ["ENABLE_GRASS_COVER_MASK_ON"],
+        textures,
+      }),
+      { base: black, cover: white },
+    );
+
+    // Painted by the vertices' alpha, which holds the share of the wall left showing
+    expect(readPainted(point).colour).toStrictEqual([0, 0, 0]);
+    expect(readPainted({ ...point, vertexColour: [1, 1, 1, 0.5] }).colour).toStrictEqual([1, 1, 1]);
+    // Laid on what looks up
+    expect(readLaid(point).colour).toStrictEqual([0, 0, 0]);
+    expect(readLaid({ ...point, up: 1 }).colour).toStrictEqual([1, 1, 1]);
+  });
+
+  test("gives off its emission, or its room's midnight tint and light, where its mask says", () => {
+    expect.hasAssertions();
+
+    const glowMask = createTexture(2, 1, [0, 0, 0, 255, 0, 0, 0, 0]);
+    const readLamp = createMaterialPaintReader(
+      createMaterial({
+        colors: { _EmissionColor: [1, 0.5, 0, 1] },
+        floats: { _EmissionStrength: 2 },
+        keywords: ["ENABLE_SCENE_EMISSION"],
+      }),
+      { glowMask },
+    );
+    const readWindow = createMaterialPaintReader(
+      createMaterial({
+        colors: { _Color: [1, 1, 0.5, 1], _InteriorLightColor0: [0, 0.5, 1, 1] },
+        floats: { _InteriorColorMultiplier: 2, _InteriorLightIntensity0: 20, _InteriorLightRange0: 0.5 },
+        keywords: ["ENABLE_INTERIORLIGHT_ON"],
+      }),
+      { glowMask, roomTint: createTexture(2, 1, [255, 0, 0, 0, 0, 0]) },
+    );
+
+    expect(readLamp(point).glow).toStrictEqual([2, 1, 0]);
+    expect(readLamp({ ...point, uv: [0.5, 0] }).glow).toStrictEqual([0, 0, 0]);
+    expect(readWindow(point).glow).toStrictEqual([2, 2, 2]);
+  });
+});

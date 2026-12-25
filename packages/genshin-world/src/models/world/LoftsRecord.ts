@@ -14,9 +14,11 @@ const loftRingSchema = z.tuple([
 const loftSchema = z.object({
   color: z.int().nonnegative(),
   faces: z.array(z.int().nonnegative()).optional(),
+  glow: transformTupleShape.position.optional(),
   outline: z.array(z.tuple([z.number(), z.number()])).min(3),
   rings: z.array(loftRingSchema).min(1),
   rotation: transformTupleShape.rotation,
+  upColor: z.int().nonnegative().optional(),
 }) satisfies z.ZodType<Loft>;
 // A region's lofts record as the publish writes it: each part as the lofts it is drawn from, keyed by the
 // Name of the game's mesh it stands for, and every place that part stands, in the world's own coordinates

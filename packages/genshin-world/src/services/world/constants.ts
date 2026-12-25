@@ -21,3 +21,6 @@ export const GROUND_BLEND_WIDTH = 6;
 // The quarter indices a joined group names on its level
 export const GROUND_KEY_SEPARATOR = "/";
 export const GROUND_GROUP_SEPARATOR = "-";
+// The share of a lamp's light that what stands round it takes. Provisional: set so Snezhnograd's walls stand as warm in
+// Its lamps as the reference's
+export const LAMP_LIGHT_SHARE = 0.2;

@@ -9,12 +9,16 @@ export interface ToonMaterialOptions {
   detail?: SurfaceDetail;
   // The matrix each vertex is placed by, for a mesh drawn once for all its instances from a storage buffer
   instanceMatrix?: Node<"mat4">;
+  // Whether each vertex gives off light of its own (`GLOW_ATTRIBUTE`), as a window does, while the lamps are lit
+  isGlowing?: boolean;
   // The colour and detail each mesh carries (`setObjectSurface`) in place of `color` and `detail`, so every part that
   // Differs only in its surface shares the one material
   isObjectSurface?: boolean;
   // False for ground, which the game draws no outline around
   isOutlined?: boolean;
   isVertexColors?: boolean;
+  // The lamps' light round what the material draws, which lights its colour while the lamps are lit
+  lampLightNode?: Node<"vec3">;
   lightUniforms: LightUniforms;
   rampTexture: DataTexture;
 }

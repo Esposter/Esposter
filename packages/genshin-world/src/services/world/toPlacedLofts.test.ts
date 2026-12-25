@@ -3,7 +3,7 @@ import type { LoftsRecord } from "#src/models/world/LoftsRecord";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { takeOne } from "@esposter/shared";
 import { Vector3 } from "three";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 describe(toPlacedLofts, () => {
   const MESH = "a";
@@ -31,7 +31,7 @@ describe(toPlacedLofts, () => {
   test("stands every place of a part on the one geometry, and draws no part that stands nowhere", () => {
     expect.hasAssertions();
 
-    const placedLofts = toPlacedLofts({
+    const { placedLofts } = toPlacedLofts({
       lofts: { ...lofts, b: takeOne(Object.values(lofts)) },
       placements: [placement, { ...placement, position: [20, 0, 0] }],
     });
@@ -43,6 +43,21 @@ describe(toPlacedLofts, () => {
       [12, 0, 0],
       [22, 0, 0],
     ]);
+  });
+
+  test("draws a part's windows apart from the rest of it, at the same places", () => {
+    expect.hasAssertions();
+
+    const [loft] = takeOne(Object.values(lofts));
+    assert.exists(loft);
+    const { glowingLofts, placedLofts } = toPlacedLofts({
+      lofts: { [MESH]: [loft, { ...loft, glow: [1, 1, 1] }] },
+      placements: [placement],
+    });
+
+    expect(placedLofts.map(({ geometry }) => geometry.hasAttribute("glow"))).toStrictEqual([false]);
+    expect(glowingLofts.map(({ geometry }) => geometry.hasAttribute("glow"))).toStrictEqual([true]);
+    expect(takeOne(glowingLofts).matrices).toStrictEqual(takeOne(placedLofts).matrices);
   });
 
   test("refuses a place whose part the record does not hold", () => {

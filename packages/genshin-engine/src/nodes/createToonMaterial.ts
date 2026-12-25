@@ -4,13 +4,22 @@ import type { ColorRepresentation } from "three";
 import type { Node } from "three/webgpu";
 
 import { ToonNodeMaterial } from "#src/models/nodes/ToonNodeMaterial";
+import { GLOW_ATTRIBUTE } from "#src/nodes/constants";
 import { createMaterialDetail } from "#src/nodes/createMaterialDetail";
 import { createObjectSurfaceNode } from "#src/nodes/createObjectSurfaceNode";
 import { createRimNode } from "#src/nodes/createRimNode";
 import { createWetDarkeningNode } from "#src/nodes/createWetDarkeningNode";
 import { createWetSheenNode } from "#src/nodes/createWetSheenNode";
 import { Color } from "three";
-import { normalGeometry, positionGeometry, transformNormal, transformNormalToView, uniform, vec4 } from "three/tsl";
+import {
+  attribute,
+  normalGeometry,
+  positionGeometry,
+  transformNormal,
+  transformNormalToView,
+  uniform,
+  vec4,
+} from "three/tsl";
 
 // The colour as a uniform of the material's own, not `materialColor`, which reads the colour of whichever material
 // Is drawn. A witness target drawn with its own material read white where the stone's colour stands, so no family's
@@ -31,9 +40,11 @@ export const createToonMaterial = ({
   color,
   detail,
   instanceMatrix,
+  isGlowing = false,
   isObjectSurface = false,
   isOutlined = true,
   isVertexColors = false,
+  lampLightNode,
   lightUniforms,
   rampTexture,
 }: ToonMaterialOptions): ToonNodeMaterial => {
@@ -44,7 +55,18 @@ export const createToonMaterial = ({
   );
   const surfaceNode = isObjectSurface ? createObjectSurfaceNode() : createMaterialSurfaceNode(color, detail);
   toonMaterial.colorNode = surfaceNode.mul(createWetDarkeningNode(lightUniforms));
-  toonMaterial.emissiveNode = createRimNode(lightUniforms).add(createWetSheenNode(lightUniforms));
+  // The rim and the wet sheen, and what the lamps add while they are lit: the light a part gives off, and theirs on its
+  // Own colour
+  let emissiveNode: Node<"vec3"> = createRimNode(lightUniforms).add(createWetSheenNode(lightUniforms));
+  if (isGlowing)
+    emissiveNode = emissiveNode.add(attribute<"vec3">(GLOW_ATTRIBUTE, "vec3").mul(lightUniforms.lampStrength));
+  if (lampLightNode) {
+    const partLightNode = lampLightNode.mul(surfaceNode.rgb).mul(lightUniforms.lampStrength);
+    emissiveNode = emissiveNode.add(
+      isVertexColors ? partLightNode.mul(attribute<"vec3">("color", "vec3")) : partLightNode,
+    );
+  }
+  toonMaterial.emissiveNode = emissiveNode;
   if (instanceMatrix) {
     // The geometry's own place and normal, carried by each instance's matrix, its normal turned by the same matrix
     toonMaterial.instanceMatrix = instanceMatrix;

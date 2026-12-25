@@ -47,3 +47,5 @@ export const OBJECT_FADE_KEY = "fade";
 // Which keeps two thirds of the width's share
 export const LEAF_SHAPE_WIDTH = 0.8;
 export const LEAF_SHAPE_KEPT_SHARE: number = (LEAF_SHAPE_WIDTH * 2) / 3;
+// The attribute a vertex's own light is held in, for a material whose parts glow
+export const GLOW_ATTRIBUTE = "glow";

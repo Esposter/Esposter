@@ -76,4 +76,20 @@ describe(computeLoftSurface, () => {
       [1, 0, 0],
     ]);
   });
+
+  test("draws the faces that look up in the loft's own colour for them, and gives off its glow from every face", () => {
+    expect.hasAssertions();
+
+    // The box's first side, its foot and its head
+    const { colors, glows } = computeLoftSurface([
+      { ...box, color: 0, faces: [0, 4, 5], glow: [1, 2, 3], upColor: 0xffffff },
+    ]);
+
+    expect([0, 4, 8].map((vertex) => colors[vertex * 3])).toStrictEqual([0, 0, 1]);
+    expect([0, 4, 8].map((vertex) => [...(glows?.slice(vertex * 3, vertex * 3 + 3) ?? [])])).toStrictEqual([
+      [1, 2, 3],
+      [1, 2, 3],
+      [1, 2, 3],
+    ]);
+  });
 });

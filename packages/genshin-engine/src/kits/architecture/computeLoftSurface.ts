@@ -1,6 +1,7 @@
 import type { Loft } from "#src/models/kits/architecture/Loft";
 import type { LoftSurface } from "#src/models/kits/architecture/LoftSurface";
 
+import { LOFT_UP_NORMAL } from "#src/kits/architecture/constants";
 import { getLoftFaceCount } from "#src/kits/architecture/getLoftFaceCount";
 import { takeOne } from "#src/services/shared/takeOne";
 import { Color, Quaternion, Vector3 } from "three";
@@ -21,6 +22,7 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
     return faces;
   });
   const colors = new Float32Array(vertexCount * 3);
+  const glows = lofts.some(({ glow }) => glow) ? new Float32Array(vertexCount * 3) : undefined;
   const faceIndices = new Uint32Array(triangleCount);
   const indices = new Uint32Array(triangleCount * 3);
   const normals = new Float32Array(vertexCount * 3);
@@ -31,7 +33,7 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
   const rotation = new Quaternion();
   let vertex = 0;
   let triangle = 0;
-  // Writes one corner of a loft, in the colour and the rotation the loft being written set
+  // Writes one corner of a loft, turned by the rotation the loft being written set
   const writeCorner = ({ outline, rings }: Loft, ring: number, side: number): void => {
     const [height, minX, minZ, maxX, maxZ] = takeOne(rings, ring);
     const [x, z] = takeOne(outline, side % outline.length);
@@ -39,14 +41,12 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
       .set(minX + (maxX - minX) * x, height, minZ + (maxZ - minZ) * z)
       .applyQuaternion(rotation)
       .toArray(positions, vertex * 3);
-    color.toArray(colors, vertex * 3);
     vertex++;
   };
   for (const [index, loft] of lofts.entries()) {
-    const { outline, rings } = loft;
+    const { glow, outline, rings } = loft;
     const cornerCount = outline.length;
     const sideCount = getLoftFaceCount(loft) - 2;
-    color.set(loft.color);
     rotation.fromArray(loft.rotation).normalize();
     for (const face of takeOne(loftFaces, index)) {
       const start = vertex;
@@ -79,7 +79,12 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
         normal.z += (fromX - toX) * (fromY + toY);
       }
       normal.normalize();
-      for (let offset = 0; offset < count; offset++) normal.toArray(normals, (start + offset) * 3);
+      color.set(normal.y > LOFT_UP_NORMAL ? (loft.upColor ?? loft.color) : loft.color);
+      for (let offset = 0; offset < count; offset++) {
+        normal.toArray(normals, (start + offset) * 3);
+        color.toArray(colors, (start + offset) * 3);
+        if (glow) glows?.set(glow, (start + offset) * 3);
+      }
       for (let offset = 1; offset + 1 < count; offset++) {
         indices[triangle * 3] = start;
         indices[triangle * 3 + 1] = start + offset;
@@ -89,5 +94,5 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
       }
     }
   }
-  return { colors, faceIndices, indices, normals, positions };
+  return { colors, faceIndices, ...(glows && { glows }), indices, normals, positions };
 };
