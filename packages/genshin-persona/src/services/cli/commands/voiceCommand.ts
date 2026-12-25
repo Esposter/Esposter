@@ -6,7 +6,6 @@ import { VoiceStatus } from "#src/models/VoiceStatus";
 import { readPersonaCard } from "#src/services/cards/readPersonaCard";
 import { checkHasWeights } from "#src/services/checkHasWeights";
 import { checkIsRuntimeInstalled } from "#src/services/checkIsRuntimeInstalled";
-import { checkIsVoiceLanguage } from "#src/services/checkIsVoiceLanguage";
 import { getCurrentCharacter } from "#src/services/cli/getCurrentCharacter";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { connectVoiceServer } from "#src/services/connectVoiceServer";
@@ -25,12 +24,13 @@ import { getCharacterReference } from "#src/services/getCharacterReference";
 import { getSpeechRequest } from "#src/services/getSpeechRequest";
 import { getWarmRequest } from "#src/services/getWarmRequest";
 import { installVoiceRuntime } from "#src/services/installVoiceRuntime";
+import { checkIsVoiceLanguage } from "#src/services/language/checkIsVoiceLanguage";
+import { readVoiceLanguage } from "#src/services/language/readVoiceLanguage";
+import { VoiceLanguageNameMap } from "#src/services/language/VoiceLanguageNameMap";
+import { writeVoiceLanguage } from "#src/services/language/writeVoiceLanguage";
 import { readVoiceDevice } from "#src/services/readVoiceDevice";
-import { readVoiceLanguage } from "#src/services/readVoiceLanguage";
 import { readVoiceRuntime } from "#src/services/readVoiceRuntime";
 import { sendVoiceRequest } from "#src/services/sendVoiceRequest";
-import { VoiceLanguageNameMap } from "#src/services/VoiceLanguageNameMap";
-import { writeVoiceLanguage } from "#src/services/writeVoiceLanguage";
 import { defineCommand } from "citty";
 
 export const voiceCommand: SubCommandsDef[string] = defineCommand({

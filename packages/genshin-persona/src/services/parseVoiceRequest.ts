@@ -1,8 +1,8 @@
 import type { VoiceRequest } from "#src/models/VoiceRequest";
 
 import { VoiceRequestType } from "#src/models/VoiceRequestType";
-import { checkIsVoiceLanguage } from "#src/services/checkIsVoiceLanguage";
 import { checkIsVolume } from "#src/services/checkIsVolume";
+import { checkIsVoiceLanguage } from "#src/services/language/checkIsVoiceLanguage";
 import { parseJsonObject } from "#src/services/parseJsonObject";
 
 // One line off the socket as a request, or nothing for a line that is not one: the socket is a local path anything

@@ -72,9 +72,9 @@ A change of interface language rewrites the session's record, the pin and the sp
 
 ## Key files
 
-| File                                                        | Role                                                                                                                       |
-| :---------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-persona/src/localizations/`               | One authored module per language: its base Teyvat verbs, each character's gerunds, and every line the verbs print          |
-| `packages/genshin-persona/src/models/Localization.ts`       | What a language's module holds, and what is absent from it because the data package answers it                             |
-| `packages/genshin-persona/src/services/readLocalization.ts` | The language's own words over English's, merged per string so a half-translated language shows each in the language it has |
-| `packages/genshin-persona/src/generated/genshinText/`       | The copy of `genshin-text`'s modules and game text the plugin runs, written by `genshin:text write`                        |
+| File                                                                 | Role                                                                                                                       |
+| :------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-persona/src/localizations/`                        | One authored module per language: its base Teyvat verbs, each character's gerunds, and every line the verbs print          |
+| `packages/genshin-persona/src/models/Localization.ts`                | What a language's module holds, and what is absent from it because the data package answers it                             |
+| `packages/genshin-persona/src/services/language/readLocalization.ts` | The language's own words over English's, merged per string so a half-translated language shows each in the language it has |
+| `packages/genshin-persona/src/generated/genshinText/`                | The copy of `genshin-text`'s modules and game text the plugin runs, written by `genshin:text write`                        |

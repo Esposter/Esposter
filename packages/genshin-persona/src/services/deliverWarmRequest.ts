@@ -3,7 +3,7 @@ import type { PersonaCard } from "#src/models/PersonaCard";
 import { checkIsSilent } from "#src/services/checkIsSilent";
 import { deliverVoiceRequest } from "#src/services/deliverVoiceRequest";
 import { getWarmRequest } from "#src/services/getWarmRequest";
-import { readVoiceLanguage } from "#src/services/readVoiceLanguage";
+import { readVoiceLanguage } from "#src/services/language/readVoiceLanguage";
 
 // The warm request goes out only once a voice is set up and something would be heard from it, since otherwise
 // There is nothing to wake: a session that will never be spoken to pays a gigabyte and a half of weights and the

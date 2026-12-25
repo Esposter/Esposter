@@ -2,7 +2,7 @@ import type { Card } from "#src/models/Card";
 import type { PersonaCard } from "#src/models/PersonaCard";
 
 import { CONTEXT_HEADLINE_PREFIX, DEFAULT_LANGUAGE, NAMEPLATE_PREFIX } from "#src/services/constants";
-import { getReplyLanguageInstruction } from "#src/services/getReplyLanguageInstruction";
+import { getReplyLanguageInstruction } from "#src/services/language/getReplyLanguageInstruction";
 import { parseJsonObject } from "#src/services/parseJsonObject";
 import { getSessionStartOutput } from "#src/services/session/getSessionStartOutput";
 import { describe, expect, test } from "vitest";

@@ -3,9 +3,9 @@ import { readPersonaCard } from "#src/services/cards/readPersonaCard";
 import { checkIsSilent } from "#src/services/checkIsSilent";
 import { deliverVoiceRequest } from "#src/services/deliverVoiceRequest";
 import { getSpeechRequest } from "#src/services/getSpeechRequest";
+import { readVoiceLanguage } from "#src/services/language/readVoiceLanguage";
 import { parseHookInput } from "#src/services/parseHookInput";
 import { readStdin } from "#src/services/readStdin";
-import { readVoiceLanguage } from "#src/services/readVoiceLanguage";
 import { registerQuietExit } from "#src/services/registerQuietExit";
 import { readSessionCharacterName } from "#src/services/session/readSessionCharacterName";
 

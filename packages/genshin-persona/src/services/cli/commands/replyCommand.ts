@@ -6,8 +6,8 @@ import { GenshinVerb } from "#src/models/GenshinVerb";
 import { getStatusReport } from "#src/services/cli/getStatusReport";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { DEFAULT_LANGUAGE } from "#src/services/constants";
-import { readVoiceLanguage } from "#src/services/readVoiceLanguage";
-import { writeReplyLanguage } from "#src/services/writeReplyLanguage";
+import { readVoiceLanguage } from "#src/services/language/readVoiceLanguage";
+import { writeReplyLanguage } from "#src/services/language/writeReplyLanguage";
 import { defineCommand } from "citty";
 
 export const replyCommand: SubCommandsDef[string] = defineCommand({

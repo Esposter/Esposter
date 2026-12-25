@@ -1,7 +1,7 @@
 import english from "#src/localizations/english";
 import japanese from "#src/localizations/japanese";
 import { DEFAULT_LANGUAGE } from "#src/services/constants";
-import { readLocalization } from "#src/services/readLocalization";
+import { readLocalization } from "#src/services/language/readLocalization";
 import { describe, expect, test } from "vitest";
 
 describe(readLocalization, () => {

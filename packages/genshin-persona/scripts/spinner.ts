@@ -1,5 +1,5 @@
 import { readPersonaCard } from "#src/services/cards/readPersonaCard";
-import { readInterfaceLanguage } from "#src/services/readInterfaceLanguage";
+import { readInterfaceLanguage } from "#src/services/language/readInterfaceLanguage";
 import { readSpinner } from "#src/services/readSpinner";
 import { findCharacterByName } from "#src/services/roster/findCharacterByName";
 import { readRoster } from "#src/services/roster/readRoster";

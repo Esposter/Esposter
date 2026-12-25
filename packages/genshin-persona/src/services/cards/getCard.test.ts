@@ -4,7 +4,7 @@ import english from "#src/localizations/english";
 import { createCharacter } from "#src/services/cards/createCharacter.test";
 import { getCard } from "#src/services/cards/getCard";
 import { TEST_EPOCH_DATE } from "#src/services/constants.test";
-import { readLocalization } from "#src/services/readLocalization";
+import { readLocalization } from "#src/services/language/readLocalization";
 import { describe, expect, test } from "vitest";
 
 describe(getCard, () => {

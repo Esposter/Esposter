@@ -4,7 +4,7 @@ import type { PersonaSpinner } from "#types";
 
 import english from "#src/localizations/english";
 import { getSpinner } from "#src/services/getSpinner";
-import { readLocalization } from "#src/services/readLocalization";
+import { readLocalization } from "#src/services/language/readLocalization";
 import { readVoiceLines } from "#src/services/readVoiceLines";
 
 // The spinner for one character: the language's base content, that character's gerunds and every line of theirs —

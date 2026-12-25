@@ -4,7 +4,7 @@ import { GenshinVerb } from "#src/models/GenshinVerb";
 import { printQueue } from "#src/services/cli/printQueue";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { DEFAULT_LANGUAGE } from "#src/services/constants";
-import { readLocalization } from "#src/services/readLocalization";
+import { readLocalization } from "#src/services/language/readLocalization";
 import { defineCommand } from "citty";
 
 export const untranslatedCommand: SubCommandsDef[string] = defineCommand({

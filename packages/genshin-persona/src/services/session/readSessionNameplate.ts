@@ -1,6 +1,6 @@
 import type { Nameplate } from "#src/models/Nameplate";
 
-import { readInterfaceLanguage } from "#src/services/readInterfaceLanguage";
+import { readInterfaceLanguage } from "#src/services/language/readInterfaceLanguage";
 import { readGenshinDbVersion } from "#src/services/roster/readGenshinDbVersion";
 import { readRosterCache } from "#src/services/roster/readRosterCache";
 import { readPickRecords } from "#src/services/selection/readPickRecords";

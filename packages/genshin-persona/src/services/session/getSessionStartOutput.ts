@@ -3,7 +3,7 @@ import type { SessionStartOutput } from "#src/models/SessionStartOutput";
 
 import { formatCard } from "#src/services/cards/formatCard";
 import { DEFAULT_LANGUAGE, NAMEPLATE_PREFIX } from "#src/services/constants";
-import { getReplyLanguageInstruction } from "#src/services/getReplyLanguageInstruction";
+import { getReplyLanguageInstruction } from "#src/services/language/getReplyLanguageInstruction";
 
 // The whole card is context for the model; the person sees the nameplate, the note, the plugin's remarks and the
 // Greeting in their own language when the card has one, so the welcome is in voice and costs no tokens twice. The

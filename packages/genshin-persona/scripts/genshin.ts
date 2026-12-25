@@ -1,7 +1,7 @@
 import { GenshinVerbs } from "#src/models/GenshinVerb";
 import { genshinCommand } from "#src/services/cli/commands/genshinCommand";
-import { readInterfaceLanguage } from "#src/services/readInterfaceLanguage";
-import { readLocalization } from "#src/services/readLocalization";
+import { readInterfaceLanguage } from "#src/services/language/readInterfaceLanguage";
+import { readLocalization } from "#src/services/language/readLocalization";
 import { runMain } from "citty";
 
 // Every line the plugin prints is in the interface language, so a verb it does not know, or none, or a request for
