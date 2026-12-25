@@ -1,7 +1,11 @@
 import type { MotionTolerance } from "#src/models/genshinAssets/motion/MotionTolerance";
 import type { Vector } from "#src/models/shared/Vector";
 
+import { Vector3 } from "three";
+
 export const ORIGIN: Vector = [0, 0, 0];
+// The direction a held weapon's icon is posed toward the viewer along, the z of the picture the icon is cut from
+export const TOWARD_VIEWER = new Vector3(0, 0, 1);
 // A whole turn in radians, the angle the radial sectors of a statue kit and a weapon's cut divide
 export const FULL_TURN = Math.PI * 2;
 // How far a fitted motion loop may stray from the decoded frames: half a degree of a bone's rotation, a millimetre of

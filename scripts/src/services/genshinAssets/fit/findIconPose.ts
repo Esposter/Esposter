@@ -2,13 +2,13 @@ import type { IconGrid } from "#src/models/genshinAssets/fit/IconGrid";
 import type { MeshPose } from "#src/models/genshinAssets/fit/MeshPose";
 import type { PaintedMesh } from "#src/models/genshinAssets/fit/PaintedMesh";
 
+import { TOWARD_VIEWER } from "#src/services/genshinAssets/fit/constants";
 import { findBestShift } from "#src/services/genshinAssets/fit/findBestShift";
 import { projectMesh } from "#src/services/genshinAssets/fit/projectMesh";
 import { scoreIconPose } from "#src/services/genshinAssets/fit/scoreIconPose";
 import { WEAPON_ICON_CANDIDATE_COUNT, WEAPON_ICON_REFINE_ROUNDS } from "#src/services/genshinAssets/weapons/constants";
 import { Quaternion, Vector3 } from "three";
 
-const TOWARD_VIEWER = new Vector3(0, 0, 1);
 // What each round of the refining shrinks its steps by
 const STEP_SHRINK = 0.65;
 // The most steps one way a round takes along one part of the pose

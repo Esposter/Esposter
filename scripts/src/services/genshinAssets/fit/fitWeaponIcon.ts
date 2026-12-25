@@ -2,7 +2,7 @@ import type { StatueStack } from "genshin-engine";
 import type { WeaponIcon } from "genshin-world";
 
 import { colourIconCells } from "#src/services/genshinAssets/fit/colourIconCells";
-import { FULL_TURN } from "#src/services/genshinAssets/fit/constants";
+import { FULL_TURN, TOWARD_VIEWER } from "#src/services/genshinAssets/fit/constants";
 import { findIconPose } from "#src/services/genshinAssets/fit/findIconPose";
 import { readIconGrid } from "#src/services/genshinAssets/fit/readIconGrid";
 import { spreadViews } from "#src/services/genshinAssets/fit/spreadViews";
@@ -22,7 +22,6 @@ import {
 } from "#src/services/genshinAssets/weapons/constants";
 import { Euler, Quaternion, Vector3 } from "three";
 
-const TOWARD_VIEWER = new Vector3(0, 0, 1);
 const UPRIGHT = new Quaternion().setFromEuler(new Euler(-Math.PI / 2, 0, 0));
 const turnAbout = (axis: Vector3, angle: number): Quaternion => new Quaternion().setFromAxisAngle(axis, angle);
 // The stands a held weapon's icon is searched from. The mesh lies along its own z with its flat facing y, so it is
