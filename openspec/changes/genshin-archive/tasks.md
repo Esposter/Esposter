@@ -18,3 +18,7 @@
 ## 5. Artifact sets
 
 - [x] 5.1 Call `openArchiveArtifactSets` from the Archive's composable with the artifacts the bag holds, once the first artifact drop reaches the bag. Verify: tests named after the scenarios 'Holding every piece opens the set', 'A set without an entry opens nothing' and 'An opened set stays open', seen failing first.
+
+## 6. Weapon mirror floor
+
+- [ ] 6.1 Decide where the mirrored weapon's floor puts its image, then make `packages/genshin-world/src/components/Weapon/Scene/Index.vue` draw it there. The inner counter-translation sits inside the outer group's y-flip, so it is mirrored too: the reflection lands at 2·floorHeight − y, one full floor drop below the approved f − y for any nonzero `mirrorDropShare` (a weapon point at y = 0 lands at −1.0 instead of −0.5 at a share of 0.25). Commit 71904322b2 claims "pixel for pixel the approved image", which only holds for f − y, the state before it. Either drop the inner group to return to f − y, or keep 2·floorHeight − y and re-approve the image. Verify: the weapon screen at a non-zero `mirrorDropShare` drawn against the approved image, seen before and after, with the chosen image recorded here.
