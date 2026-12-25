@@ -3,22 +3,23 @@ import type { RegionSky } from "#src/models/world/RegionSky";
 import { Color } from "three";
 
 // Snezhnaya's sky. The night is fitted to Everfrozen Earth's reference (ParityReferenceMap's everfrozen-earth-location)
-// At its solved camera: its zenith, horizon and clouds, and how high the horizon reaches, to the open sky, its light to
-// The snow, whose colour is the night light of the region's environment profile, and its haze to the far city.
-// Provisional: the other hours' colours are that profile's at its key hours (ESP_Zd70_General, block
-// 00/10418262.blk), each field's role told by how it moves over the day, and the strengths are Windrise's at the same
-// Hours
+// At its solved camera: its zenith, horizon and clouds, and how high the horizon reaches, to the open sky, and its light
+// To the snow, whose colour is the night light of the region's environment profile. Its haze is solved from how much of
+// Each surface seen in both images it hides, by the surface's distance and height, never from the frame's mean colours,
+// Which the city's lit windows and snowy roofs brighten. Provisional: the other hours' colours are that profile's at its
+// Key hours (ESP_Zd70_General, block 00/10418262.blk), each field's role told by how it moves over the day, and the
+// Strengths are Windrise's at the same hours
 export const SNEZHNAYA_SKY: RegionSky = {
   keyframes: [
     {
       cloudLitColor: new Color(0x77b2da),
       cloudShadeColor: new Color(0x5b98c6),
       hemisphereGroundColor: new Color(0x003c82),
-      hemisphereIntensity: 3,
+      hemisphereIntensity: 3.4,
       hemisphereSkyColor: new Color(0x0052ae),
       horizonColor: new Color(0x39abd3),
       lightColor: new Color(0xa5e0ff),
-      lightIntensity: 0.12,
+      lightIntensity: 0.04,
       minutes: 0,
       starIntensity: 1,
       zenithColor: new Color(0x184b9b),
@@ -27,11 +28,11 @@ export const SNEZHNAYA_SKY: RegionSky = {
       cloudLitColor: new Color(0x77b2da),
       cloudShadeColor: new Color(0x5b98c6),
       hemisphereGroundColor: new Color(0x003c82),
-      hemisphereIntensity: 3,
+      hemisphereIntensity: 3.4,
       hemisphereSkyColor: new Color(0x0052ae),
       horizonColor: new Color(0x39abd3),
       lightColor: new Color(0xa5e0ff),
-      lightIntensity: 0.12,
+      lightIntensity: 0.04,
       minutes: 300,
       starIntensity: 0.6,
       zenithColor: new Color(0x184b9b),
@@ -131,11 +132,11 @@ export const SNEZHNAYA_SKY: RegionSky = {
       cloudLitColor: new Color(0x77b2da),
       cloudShadeColor: new Color(0x5b98c6),
       hemisphereGroundColor: new Color(0x003c82),
-      hemisphereIntensity: 3,
+      hemisphereIntensity: 3.4,
       hemisphereSkyColor: new Color(0x0052ae),
       horizonColor: new Color(0x39abd3),
       lightColor: new Color(0xa5e0ff),
-      lightIntensity: 0.12,
+      lightIntensity: 0.04,
       minutes: 1150,
       starIntensity: 0.9,
       zenithColor: new Color(0x184b9b),
@@ -145,9 +146,9 @@ export const SNEZHNAYA_SKY: RegionSky = {
     cloudCoverage: 0.32,
     cloudOpacity: 0.5,
     fogBaseHeight: 0,
-    fogDensity: 0.002,
-    fogHeightFalloff: 0.006,
-    fogStartDistance: 600,
+    fogDensity: 0.0015,
+    fogHeightFalloff: 0.015,
+    fogStartDistance: 400,
     // The colours above are the game's as it shows them, and its own grade changes none
     gradeStrength: 0,
     horizonBand: 0.25,
