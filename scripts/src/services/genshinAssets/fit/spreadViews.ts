@@ -1,3 +1,4 @@
+import { TOWARD_VIEWER } from "#src/services/genshinAssets/fit/constants";
 import { Quaternion, Vector3 } from "three";
 
 // The golden angle, whose turns never line up
@@ -8,5 +9,5 @@ export const spreadViews = (count: number): Quaternion[] =>
     const z = 1 - (2 * index + 1) / count;
     const radius = Math.sqrt(1 - z * z);
     const side = new Vector3(radius * Math.cos(index * GOLDEN_ANGLE), radius * Math.sin(index * GOLDEN_ANGLE), z);
-    return new Quaternion().setFromUnitVectors(side, new Vector3(0, 0, 1));
+    return new Quaternion().setFromUnitVectors(side, TOWARD_VIEWER);
   });
