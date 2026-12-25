@@ -29,6 +29,12 @@ The compile-side defects found on the way, each reduced and reported to Vize:
 | #11457 | the Vite plugin ignored `template.compilerOptions.isCustomElement`              | closed as configuration: `customElements`                               |
 | #11484 | `customElements` cannot exclude a tag                                           | closed as not planned: the list above names every tag                   |
 
+## Development server
+
+Nuxt enables its islands transform in development even when the app has no server-only pages or components. The transform assigns to `vite:vue`'s `api.options`, which Vize exposes through a getter. That assignment stops the server before it can serve a page. The app disables component islands in `$development` only. Production keeps Nuxt's automatic detection.
+
+When upgrading either compiler or introducing a server island, remove the override and start the dev server with Vize enabled. Keep the override removed once bundling succeeds and a page mounts.
+
 ## What the Nuxt module costs
 
 The module is measured against the same tree without it, on an eight-core Windows desktop with 32 GB of memory, on clean production builds of each. On the release the module first left the app, a build took about three times as long. On the current release three builds with the module took between about a minute and a minute and a quarter, and two without it took about a minute, so it costs a few seconds to about a sixth of the build, and the spread between runs is several seconds. The client and server passes each take between a twentieth and a quarter longer, and the Nitro pass is within a second. The client bundle's size is the same to within a fraction of a percent, and every component compiles with none failing.
@@ -69,6 +75,7 @@ The module compiles every component without `typescript` in `apps/web`, and the 
 
 | File                                                               | Role                                                                        |
 | :----------------------------------------------------------------- | :-------------------------------------------------------------------------- |
+| `apps/web/nuxt.config.ts`                                          | development-only islands setting                                            |
 | `apps/web/configuration/modules.ts`                                | the Nuxt module list, where `@vizejs/nuxt` registers                        |
 | `apps/web/configuration/typescript.ts`                             | the `.vue` content mapper the app's typecheck uses, which needs no module   |
 | `apps/web/app/components/Visual/Gem/Index.client.vue`              | the component whose inline template holds the `new` form `/about` exercises |

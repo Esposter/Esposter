@@ -26,6 +26,8 @@ import { vite, viteHooks } from "#configuration/vite";
 import { vue } from "#configuration/vue";
 
 export default defineNuxtConfig({
+  // Nuxt activates islands in dev even without a server component. Its transform writes to Vize's read-only options.
+  $development: { experimental: { componentIslands: false } },
   aiReady,
   app,
   build,
