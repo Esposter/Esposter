@@ -1,6 +1,6 @@
 import { VOICE_MODEL_ID } from "#src/services/constants";
 import { TEST_FILENAME } from "#src/services/constants.test";
-import { deleteSupersededModels } from "#src/services/deleteSupersededModels";
+import { deleteSupersededModels } from "#src/services/runtime/deleteSupersededModels";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

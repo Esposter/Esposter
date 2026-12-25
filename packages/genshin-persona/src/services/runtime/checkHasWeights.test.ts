@@ -1,5 +1,5 @@
-import { checkHasWeights } from "#src/services/checkHasWeights";
 import { VOICE_MODEL_DTYPE, VOICE_MODEL_ID } from "#src/services/constants";
+import { checkHasWeights } from "#src/services/runtime/checkHasWeights";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

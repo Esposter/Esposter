@@ -2,12 +2,12 @@ import type { GenshinContext } from "#src/models/GenshinContext";
 import type { StatusReport } from "#src/models/StatusReport";
 
 import { getLanguageDisplayName } from "#src/generated/genshinText/services/getLanguageDisplayName";
-import { checkIsRuntimeInstalled } from "#src/services/checkIsRuntimeInstalled";
 import { readReplyLanguage } from "#src/services/language/readReplyLanguage";
 import { readVoiceLanguage } from "#src/services/language/readVoiceLanguage";
 import { checkIsMuted } from "#src/services/playback/checkIsMuted";
 import { readVolume } from "#src/services/playback/readVolume";
-import { readVoiceDevice } from "#src/services/readVoiceDevice";
+import { checkIsRuntimeInstalled } from "#src/services/runtime/checkIsRuntimeInstalled";
+import { readVoiceDevice } from "#src/services/runtime/readVoiceDevice";
 import { readPin } from "#src/services/session/readPin";
 import { resolveSessionCharacter } from "#src/services/session/resolveSessionCharacter";
 

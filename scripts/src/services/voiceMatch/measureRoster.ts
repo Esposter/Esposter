@@ -9,9 +9,9 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 import { CharacterNamePersonaReferenceMap } from "genshin-persona/src/generated/CharacterNamePersonaReferenceMap.ts";
 import { createClipDecoder } from "genshin-persona/src/services/clips/createClipDecoder.ts";
 import { DEFAULT_LANGUAGE } from "genshin-persona/src/services/constants.ts";
-import { createVoiceSynthesizer } from "genshin-persona/src/services/createVoiceSynthesizer.ts";
-import { readVoiceRuntime } from "genshin-persona/src/services/readVoiceRuntime.ts";
 import { readRoster } from "genshin-persona/src/services/roster/readRoster.ts";
+import { createVoiceSynthesizer } from "genshin-persona/src/services/runtime/createVoiceSynthesizer.ts";
+import { readVoiceRuntime } from "genshin-persona/src/services/runtime/readVoiceRuntime.ts";
 import { writeFileSync } from "node:fs";
 
 // The reference selection: for every roster character — or the ones named — in one dub, the story line that best

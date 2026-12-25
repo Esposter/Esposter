@@ -18,15 +18,15 @@ import {
   VOICE_IDLE_TIMEOUT_MS,
   VOICE_STATUS_SEPARATOR,
 } from "#src/services/constants";
-import { createVoiceSynthesizer } from "#src/services/createVoiceSynthesizer";
 import { listenVoiceSocket } from "#src/services/listenVoiceSocket";
 import { parseVoiceRequest } from "#src/services/parseVoiceRequest";
 import { createAudioPlayer } from "#src/services/playback/createAudioPlayer";
-import { readVoiceDevice } from "#src/services/readVoiceDevice";
-import { readVoiceRuntime } from "#src/services/readVoiceRuntime";
 import { createReplyQueue } from "#src/services/replies/createReplyQueue";
 import { createSpokenLineReader } from "#src/services/replies/createSpokenLineReader";
-import { writeVoiceDevice } from "#src/services/writeVoiceDevice";
+import { createVoiceSynthesizer } from "#src/services/runtime/createVoiceSynthesizer";
+import { readVoiceDevice } from "#src/services/runtime/readVoiceDevice";
+import { readVoiceRuntime } from "#src/services/runtime/readVoiceRuntime";
+import { writeVoiceDevice } from "#src/services/runtime/writeVoiceDevice";
 import { writeVoiceLog } from "#src/services/writeVoiceLog";
 import { createServer } from "node:net";
 

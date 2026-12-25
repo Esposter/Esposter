@@ -1,4 +1,4 @@
-import { getVoiceDeviceLadder } from "#src/services/getVoiceDeviceLadder";
+import { getVoiceDeviceLadder } from "#src/services/runtime/getVoiceDeviceLadder";
 import { describe, expect, test } from "vitest";
 
 describe(getVoiceDeviceLadder, () => {

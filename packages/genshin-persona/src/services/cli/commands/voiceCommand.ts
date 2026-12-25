@@ -4,8 +4,6 @@ import { GenshinVerb } from "#src/models/GenshinVerb";
 import { VoiceRequestType } from "#src/models/VoiceRequestType";
 import { VoiceStatus } from "#src/models/VoiceStatus";
 import { readPersonaCard } from "#src/services/cards/readPersonaCard";
-import { checkHasWeights } from "#src/services/checkHasWeights";
-import { checkIsRuntimeInstalled } from "#src/services/checkIsRuntimeInstalled";
 import { getCurrentCharacter } from "#src/services/cli/getCurrentCharacter";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { getCharacterReference } from "#src/services/clips/getCharacterReference";
@@ -18,18 +16,20 @@ import {
   VOICE_PROOF_TEXT,
   VOICE_STATUS_SEPARATOR,
 } from "#src/services/constants";
-import { createVoiceProgressPrinter } from "#src/services/createVoiceProgressPrinter";
-import { createVoiceSynthesizer } from "#src/services/createVoiceSynthesizer";
-import { deleteVoiceDevice } from "#src/services/deleteVoiceDevice";
 import { getSpeechRequest } from "#src/services/getSpeechRequest";
 import { getWarmRequest } from "#src/services/getWarmRequest";
-import { installVoiceRuntime } from "#src/services/installVoiceRuntime";
 import { checkIsVoiceLanguage } from "#src/services/language/checkIsVoiceLanguage";
 import { readVoiceLanguage } from "#src/services/language/readVoiceLanguage";
 import { VoiceLanguageNameMap } from "#src/services/language/VoiceLanguageNameMap";
 import { writeVoiceLanguage } from "#src/services/language/writeVoiceLanguage";
-import { readVoiceDevice } from "#src/services/readVoiceDevice";
-import { readVoiceRuntime } from "#src/services/readVoiceRuntime";
+import { checkHasWeights } from "#src/services/runtime/checkHasWeights";
+import { checkIsRuntimeInstalled } from "#src/services/runtime/checkIsRuntimeInstalled";
+import { createVoiceProgressPrinter } from "#src/services/runtime/createVoiceProgressPrinter";
+import { createVoiceSynthesizer } from "#src/services/runtime/createVoiceSynthesizer";
+import { deleteVoiceDevice } from "#src/services/runtime/deleteVoiceDevice";
+import { installVoiceRuntime } from "#src/services/runtime/installVoiceRuntime";
+import { readVoiceDevice } from "#src/services/runtime/readVoiceDevice";
+import { readVoiceRuntime } from "#src/services/runtime/readVoiceRuntime";
 import { sendVoiceRequest } from "#src/services/sendVoiceRequest";
 import { defineCommand } from "citty";
 

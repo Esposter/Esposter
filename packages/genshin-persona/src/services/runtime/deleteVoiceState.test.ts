@@ -1,6 +1,6 @@
 import { connectVoiceServer } from "#src/services/connectVoiceServer";
 import { VOICE_LOG_PATH } from "#src/services/constants";
-import { deleteVoiceState } from "#src/services/deleteVoiceState";
+import { deleteVoiceState } from "#src/services/runtime/deleteVoiceState";
 import { rmSync } from "node:fs";
 import { describe, expect, test, vi } from "vitest";
 

@@ -16,8 +16,8 @@ import {
   VOICE_MODEL_ID,
   VOICE_SAMPLE_RATE,
 } from "#src/services/constants";
-import { deleteSupersededModels } from "#src/services/deleteSupersededModels";
-import { getVoiceDeviceLadder } from "#src/services/getVoiceDeviceLadder";
+import { deleteSupersededModels } from "#src/services/runtime/deleteSupersededModels";
+import { getVoiceDeviceLadder } from "#src/services/runtime/getVoiceDeviceLadder";
 
 // The engine on the first rung of the device ladder that loads, from the rung named; a synthesis that is not speech,
 // Or one the GPU provider fails, reloads one rung down and runs again, since a provider can load a graph and still run

@@ -12,12 +12,12 @@ import {
   VOICE_SAMPLE_RATE,
   VOICE_VOCODER_GPU_DEVICE,
 } from "#src/services/constants";
-import { createVoiceSynthesizer } from "#src/services/createVoiceSynthesizer";
-import { getVoiceDeviceLadder } from "#src/services/getVoiceDeviceLadder";
+import { createVoiceSynthesizer } from "#src/services/runtime/createVoiceSynthesizer";
+import { getVoiceDeviceLadder } from "#src/services/runtime/getVoiceDeviceLadder";
 import { describe, expect, test, vi } from "vitest";
 
 // The fallbacks walk a ladder of several rungs, so the host's own platform, which may have the CPU alone, is not read
-vi.mock(import("#src/services/getVoiceDeviceLadder"), async (importOriginal) => {
+vi.mock(import("#src/services/runtime/getVoiceDeviceLadder"), async (importOriginal) => {
   const { getVoiceDeviceLadder: getOriginalVoiceDeviceLadder } = await importOriginal();
   return { getVoiceDeviceLadder: () => getOriginalVoiceDeviceLadder("linux") };
 });
