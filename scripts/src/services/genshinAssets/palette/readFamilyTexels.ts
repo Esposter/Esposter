@@ -1,3 +1,4 @@
+import type { FamilyTexture } from "#src/models/genshinAssets/palette/FamilyTexture";
 import type { Vector } from "#src/models/shared/Vector";
 
 import { BYTE } from "#src/services/shared/constants";
@@ -8,11 +9,12 @@ import sharp from "sharp";
 const PALETTE_SAMPLE_SIZE = 64;
 // The linear colour of every texel of a set of diffuse textures, pooled, so a family's colour counts each texture's
 // Texels alike whatever its size. A texel its alpha covers at zero is skipped, so a cut-out's transparent texels never
-// Colour the family, and a texture with fewer than three channels paints its texels grey, from its first channel
-export const readFamilyTexels = async (texturePaths: readonly string[]): Promise<Vector[]> => {
+// Colour the family, and a texture with fewer than three channels paints its texels grey, from its first channel. Each
+// Texel is read under its material's tint, the colour the game draws it in
+export const readFamilyTexels = async (textures: readonly FamilyTexture[]): Promise<Vector[]> => {
   const texelsPerTexture = await Promise.all(
-    texturePaths.map(async (texturePath) => {
-      const { data, info } = await sharp(texturePath)
+    textures.map(async ({ getTint, path }) => {
+      const { data, info } = await sharp(path)
         .resize(PALETTE_SAMPLE_SIZE, PALETTE_SAMPLE_SIZE, { fit: "fill" })
         .raw()
         .toBuffer({ resolveWithObject: true });
@@ -21,10 +23,12 @@ export const readFamilyTexels = async (texturePaths: readonly string[]): Promise
       const texels: Vector[] = [];
       for (let texel = 0; texel < info.width * info.height; texel++) {
         const offset = texel * info.channels;
-        if (hasAlpha && (data[offset + info.channels - 1] ?? 0) === 0) continue;
+        const alpha = hasAlpha ? (data[offset + info.channels - 1] ?? 0) / BYTE : 1;
+        if (alpha === 0) continue;
         const colourAt = (channel: number) =>
           toLinear((data[offset + Math.min(channel, colourChannels - 1)] ?? 0) / BYTE);
-        texels.push([colourAt(0), colourAt(1), colourAt(2)]);
+        const [red, green, blue] = getTint?.(alpha) ?? [1, 1, 1];
+        texels.push([colourAt(0) * red, colourAt(1) * green, colourAt(2) * blue]);
       }
       return texels;
     }),
