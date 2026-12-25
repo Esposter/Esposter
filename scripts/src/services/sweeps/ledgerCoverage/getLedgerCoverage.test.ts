@@ -179,6 +179,7 @@ describe(getLedgerCoverage, () => {
 
     const rest = "`c` — the rest";
     const named = "`c` — `x`, `f.ts`";
+
     expect(
       getLedgerCoverage(ledger, [rest, named], [getSample(earlier, 0)], {
         readChangedPaths: () => getChangedPathSet(paths),

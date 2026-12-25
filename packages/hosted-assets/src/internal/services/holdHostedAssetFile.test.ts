@@ -19,6 +19,7 @@ describe(holdHostedAssetFile, () => {
     const { signal } = new AbortController();
     const failure = new Error("offline");
     vi.spyOn(cache, "match").mockRejectedValueOnce(failure);
+
     await expect(holdHostedAssetFile(cache, TEST_MODEL_URL, noop, signal)).rejects.toBe(failure);
     expect(getEventListeners(signal, "abort")).toHaveLength(0);
 
@@ -27,6 +28,7 @@ describe(holdHostedAssetFile, () => {
       holdHostedAssetFile(cache, TEST_MODEL_URL, noop, signal),
       holdHostedAssetFile(cache, TEST_MODEL_URL, noop, signal),
     ]);
+
     expect(getEventListeners(signal, "abort")).toHaveLength(0);
   });
 

@@ -14,7 +14,7 @@ export const checkIsUnitPathHeld = (
   if (!unit.includes(UNIT_CELL_SEPARATOR) || unit.split(UNIT_CELL_SEPARATOR)[1]?.trim() !== UNIT_CELL_REST) return true;
 
   const prefix = `${path}/`;
-  const named = units.flatMap(getUnitPaths).filter((other) => other.startsWith(prefix));
+  const named = units.flatMap((other) => getUnitPaths(other)).filter((other) => other.startsWith(prefix));
   const parents = getChangedPathSet(named);
   for (const held of heldPaths)
     if (held.startsWith(prefix) && !parents.has(held) && !named.some((other) => held.startsWith(`${other}/`)))

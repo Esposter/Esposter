@@ -44,9 +44,9 @@ describe(preloadHostedAssets, () => {
     const error = await preloadHostedAssets(modelSet, noop, onHeld).match(noop, (failure) => failure);
 
     expect(error).toBeUndefined();
-    expect(keys).toHaveBeenCalledOnce();
+    expect(keys).toHaveBeenCalledTimes(1);
     await expect(cache.match(TEST_TERMS_URL)).resolves.toBeUndefined();
-    expect(onHeld).toHaveBeenCalledOnce();
+    expect(onHeld).toHaveBeenCalledTimes(1);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -66,6 +66,7 @@ describe(preloadHostedAssets, () => {
     await cache.put(TEST_TERMS_URL, new Response(termsText));
     const run = preloadHostedAssets(modelSet, noop, onHeld, controller.signal);
     const error = await run.match(noop, (failure) => failure);
+
     expect(error).toBeDefined();
 
     expect(onHeld).not.toHaveBeenCalled();
