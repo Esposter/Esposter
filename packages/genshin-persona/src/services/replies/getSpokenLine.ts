@@ -1,4 +1,4 @@
-import { checkIsReadable } from "#src/services/checkIsReadable";
+import { checkIsReadable } from "#src/services/replies/checkIsReadable";
 import { collapseWhitespace } from "#src/services/replies/collapseWhitespace";
 import { getLineContent } from "#src/services/replies/getLineContent";
 
