@@ -49,6 +49,11 @@
       ]
     },
     {
+      "description": "The patch after the pinned one takes the Rolldown minor whose glob plugin reads an `import.meta.glob` written through a package.json `imports` alias that adds the file's extension as an empty pattern, which fails the app's build at each of its workers. No option of either turns that off. The hold goes with the marker above `vite` in `pnpm-workspace.yaml`.",
+      "enabled": false,
+      "matchPackageNames": ["vite"]
+    },
+    {
       "description": "The Vue entries and the compiler and shared overrides sit exactly one release candidate behind the newest: that candidate changed the Vapor `createIf` signature, which vize 0.921.0 now emits, and carries a slot-props regression that is fixed upstream but unreleased. The one before it passes the genshin-world browser suites. The Vue passes stay off until a candidate carries the fix, and the pins go with the marker above `vue` in `pnpm-workspace.yaml`.",
       "enabled": false,
       "matchPackageNames": [

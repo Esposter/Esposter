@@ -184,7 +184,10 @@ catalog:
   unicode-emoji-json: ^0.9.0
   unocss: ^66.15.0
   uuid: ^14.0.3
-  vite: ^8.4.6
+  # The next patch's bundler resolves a glob whose `imports` alias adds the file's extension
+  # (`#src/workers/shared/timer.worker`) to an empty pattern, which fails the app's build
+  # @TODO: no upstream issue — rolldown/rolldown: drop this pin and its renovate.json hold once a vite release resolves that glob
+  vite: 8.4.5
   vite-plus: ^1.12.0
   vitest: ^5.1.2
   vitest-browser-vue: ^3.1.0
