@@ -1,4 +1,3 @@
-import type { StackFitOptions } from "#src/models/genshinAssets/fit/StackFitOptions";
 import type { SampledInstrument } from "#src/models/genshinAssets/shared/SampledInstrument";
 import type { SoundStart } from "#src/models/genshinAssets/sound/SoundStart";
 import type { ProvenanceTool } from "#src/models/provenance/ProvenanceTool";
@@ -383,44 +382,38 @@ export const TOWER_RADIUS_TOLERANCE = 0.03;
 // A tower's mesh at one level of detail, the tower being its name without the level
 export const TOWER_MESH_REGEX: RegExp = /^(?<part>LoginScene_Build\d+_\d+)_Lod(?<level>\d)$/u;
 // The Statue of The Seven is fitted piece by piece, each piece of its meshes as the statue kit's stacks, their sections
-// Five centimetres apart: one upright, its radii at 32 angles, or split into one of its options' counts of blades, each
-// Along its own length, its radii at 12 angles, a blade of fewer than `STATUE_BLADE_MIN_SAMPLES` of the piece's samples
-// Left out. Each candidate's distance is scored over the three centimetres a pixel of the Windrise reference spans at
-// The statue. Its numbers are kept to the millimetre, since a leaf's blade is under a centimetre thick
+// Five centimetres apart: one upright, its radii at 32 angles, or split into as many blades as `STATUE_BLADE_COUNTS`
+// Holds, each along its own length, its radii at 12 angles, a blade of fewer than `STATUE_BLADE_MIN_SAMPLES` of the
+// Piece's samples left out. A piece is read as `STATUE_FIT_SAMPLE_COUNT` points spread over its surface by area, and
+// Each candidate is scored on `STATUE_SCORE_SAMPLE_COUNT` of each surface, its distance over the three centimetres a
+// Pixel of the Windrise reference spans at the statue. Its numbers are kept to the millimetre, since a leaf's blade is
+// Under a centimetre thick
 export const STATUE_ANGLE_COUNT = 32;
+export const STATUE_SECTION_HEIGHT = 0.05;
 export const STATUE_BLADE_ANGLE_COUNT = 12;
+export const STATUE_BLADE_COUNTS: readonly number[] = [1, 2, 4, 6, 10];
 export const STATUE_BLADE_MIN_SAMPLES = 20;
-// The fewest points a stack fit reads any piece by, enough for the most blades it is split into
-export const STACK_FIT_MIN_SAMPLE_COUNT = 500;
-export const STATUE_STACK_FIT_OPTIONS: StackFitOptions = {
-  bladeCounts: [1, 2, 4, 6, 10],
-  distance: 0.03,
-  sampleCount: 20_000,
-  sampleDensity: Infinity,
-  scoreSampleCount: 2000,
-  scoreTolerance: 0,
-  sectionHeight: 0.05,
-};
+export const STATUE_FIT_SAMPLE_COUNT = 20_000;
+export const STATUE_SCORE_SAMPLE_COUNT = 2000;
+export const STATUE_FIT_DISTANCE_METRES = 0.03;
 export const STATUE_DECIMALS = 3;
-// A held weapon is fitted by the statue's kit, finer: a section each centimetre, where a finer one comes no nearer than
-// The noise of the samples it is read by, those samples close enough that a section's edge, its farthest point, is
-// Seldom missed, and each candidate's distance scored over three millimetres. It may split into more blades than a
-// Statue's piece, since a bow's limbs or a catalyst's leaves are often one piece with the rest, and it takes the fewest
-// That come within a tenth of the nearest: most swords score the same whole as split, and a split shows its seams
-export const WEAPON_STACK_FIT_OPTIONS: StackFitOptions = {
-  bladeCounts: [1, 2, 4, 6, 10, 16, 24, 40],
-  distance: 0.003,
-  sampleCount: 40_000,
-  sampleDensity: 320_000,
-  scoreSampleCount: 4000,
-  scoreTolerance: 0.1,
-  sectionHeight: 0.01,
-};
 // A statue's colour at each of its stacks' vertices is the mean of the colours its piece's export textures paint at the
 // Six of the piece's fitted points nearest it, its export material's tint included
 export const STATUE_COLOUR_NEAREST_COUNT = 6;
 // Every piece of the statue samples and splits from this seed, so the same export always fits the same way
 export const STATUE_FIT_SEED = 12345;
+// A held weapon is the statue's kit too, finer and read off its mesh cut level (`fitMeshCuts`): a cut each five
+// Millimetres, where a guard's scrollwork still reads, or closer on a piece too small to be cut four times so, each
+// Ring's radii at 12 angles and none under a tenth of a millimetre, which gives an open sheet a front and a back. Its
+// Numbers are kept to that tenth, since a blade is a few millimetres thick. Each piece's axis is chosen on 1,000 points
+// Of each surface, a distance of three millimetres weighing as much as the normals' gate
+export const WEAPON_SECTION_HEIGHT = 0.005;
+export const WEAPON_MIN_SECTION_COUNT = 4;
+export const WEAPON_ANGLE_COUNT = 12;
+export const WEAPON_MIN_RADIUS = 0.0001;
+export const WEAPON_DECIMALS = 4;
+export const WEAPON_SCORE_SAMPLE_COUNT = 1000;
+export const WEAPON_FIT_DISTANCE_METRES = 0.003;
 export const STATUE_MESH_REGEX: RegExp = /^Stages_MdGoddess/u;
 export const STATUE_FIGURE_MESH_REGEX: RegExp = /^Stages_MdGoddess_Lite/u;
 // The great oak as its export's Lod1 meshes: its canopy's clusters grouped from the leaf's card centres by a seeded

@@ -144,11 +144,11 @@ The weapon fits SHALL take each held weapon's mesh, its row and its standby clip
 - **WHEN** the row-to-mesh map is written
 - **THEN** the row is recorded with no mesh
 
-#### Scenario: A thin blade is fitted as blades, not one stack
+#### Scenario: A blade is one stack along its length
 
-- **GIVEN** a held weapon's mesh is a thin blade
+- **GIVEN** a held weapon's mesh is a blade with no gap across it
 - **WHEN** its shape is fitted
-- **THEN** it is fitted as blades, not as one stack
+- **THEN** it is fitted as one stack along its length
 
 #### Scenario: A guard's wings stand apart from its middle
 

@@ -11,7 +11,7 @@ import { readTexture } from "#src/services/genshinAssets/fit/readTexture";
 import { roundStack } from "#src/services/genshinAssets/fit/roundStack";
 import { readMaterialTint } from "#src/services/genshinAssets/fit/tintMaterialTexture";
 import { toMatrix } from "#src/services/genshinAssets/fit/toMatrix";
-import { STATUE_MESH_REGEX, STATUE_STACK_FIT_OPTIONS } from "#src/services/genshinAssets/shared/constants";
+import { STATUE_DECIMALS, STATUE_MESH_REGEX } from "#src/services/genshinAssets/shared/constants";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { nameMeshPlacements } from "#src/services/genshinAssets/shared/nameMeshPlacements";
 import { readAssetNames } from "#src/services/genshinAssets/shared/readAssetNames";
@@ -81,10 +81,9 @@ export const fitRegionStatue = async (component: DerivedAssetComponent): Promise
       vertices,
       faces,
       createFaceColourReader({ faceUvs, uvs }, texture, [tintRed, tintGreen, tintBlue]),
-      STATUE_STACK_FIT_OPTIONS,
     );
     for (const { stacks } of pieces)
-      for (const stack of stacks) parts.push({ part: placement.mesh, ...roundStack(stack) });
+      for (const stack of stacks) parts.push({ part: placement.mesh, ...roundStack(stack, STATUE_DECIMALS) });
     const meanScore = pieces.length > 0 ? pieces.reduce((sum, { score }) => sum + score, 0) / pieces.length : 0;
     reports.push(
       `${placement.mesh}: ${pieces.length} pieces as ${pieces.reduce((sum, { stacks }) => sum + stacks.length, 0)} stacks, mean score ${meanScore.toFixed(2)}`,

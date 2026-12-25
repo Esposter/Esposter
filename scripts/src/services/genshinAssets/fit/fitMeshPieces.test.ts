@@ -1,11 +1,7 @@
 import type { Vector } from "#src/models/shared/Vector";
 
 import { fitMeshPieces } from "#src/services/genshinAssets/fit/fitMeshPieces";
-import {
-  STATUE_BLADE_ANGLE_COUNT,
-  STATUE_STACK_FIT_OPTIONS,
-  WEAPON_STACK_FIT_OPTIONS,
-} from "#src/services/genshinAssets/shared/constants";
+import { STATUE_BLADE_ANGLE_COUNT } from "#src/services/genshinAssets/shared/constants";
 import { describe, expect, test } from "vitest";
 
 // A box of the given size about the origin: its eight corners and twelve triangles
@@ -43,16 +39,16 @@ describe(fitMeshPieces, () => {
     expect.hasAssertions();
 
     const { faces, vertices } = toBox(0.04, 1, 0.004);
-    const [piece, ...others] = fitMeshPieces(vertices, faces, readFaceColour, WEAPON_STACK_FIT_OPTIONS);
+    const [piece, ...others] = fitMeshPieces(vertices, faces, readFaceColour);
 
     expect(others).toHaveLength(0);
-    // Every section of a blade holds the blade's angle count
-    expect(new Set(piece?.stacks.flatMap(({ sections }) => sections.map(({ radii }) => radii.length)))).toStrictEqual(
-      new Set([STATUE_BLADE_ANGLE_COUNT]),
-    );
+    expect(piece?.stacks).toHaveLength(4);
+    expect(
+      piece?.stacks.flatMap(({ sections }) => sections).every(({ radii }) => radii.length === STATUE_BLADE_ANGLE_COUNT),
+    ).toBe(true);
   });
 
-  test("a piece of no area is fitted on the statue's options, not thrown on", () => {
+  test("a piece of no area is fitted, not thrown on", () => {
     expect.hasAssertions();
 
     // A box, and a degenerate triangle on three collinear corners that shares no corner with it
@@ -62,12 +58,7 @@ describe(fitMeshPieces, () => {
       [2, 0, 0],
       [3, 0, 0],
     ];
-    const pieces = fitMeshPieces(
-      [...vertices, ...degenerate],
-      [...faces, [8, 9, 10]],
-      readFaceColour,
-      STATUE_STACK_FIT_OPTIONS,
-    );
+    const pieces = fitMeshPieces([...vertices, ...degenerate], [...faces, [8, 9, 10]], readFaceColour);
 
     expect(pieces).toHaveLength(2);
     expect(pieces.every(({ score }) => Number.isFinite(score))).toBe(true);

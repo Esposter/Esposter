@@ -3,10 +3,10 @@ import type { StatueStack } from "genshin-engine";
 
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { createFaceColourReader } from "#src/services/genshinAssets/fit/createFaceColourReader";
-import { fitMeshPieces } from "#src/services/genshinAssets/fit/fitMeshPieces";
+import { fitCutMeshPieces } from "#src/services/genshinAssets/fit/fitCutMeshPieces";
 import { readTexture } from "#src/services/genshinAssets/fit/readTexture";
 import { roundStack } from "#src/services/genshinAssets/fit/roundStack";
-import { WEAPON_STACK_FIT_OPTIONS } from "#src/services/genshinAssets/shared/constants";
+import { WEAPON_DECIMALS } from "#src/services/genshinAssets/shared/constants";
 import { readObjMesh } from "#src/services/genshinAssets/shared/readObjMesh";
 import { toRightHanded } from "#src/services/genshinAssets/shared/toRightHanded";
 import { InvalidOperationError, Operation } from "@esposter/shared";
@@ -31,10 +31,9 @@ export const fitWeaponModel = async (assetDirectory: string, mesh: string): Prom
     readObjMesh(join(assetDirectory, AssetType.Mesh, `${mesh}.obj`)),
     readTexture(diffusePath),
   ]);
-  return fitMeshPieces(
+  return fitCutMeshPieces(
     vertices.map((vertex): Vector => toRightHanded(vertex)),
     faces,
     createFaceColourReader({ faceUvs, uvs }, texture, [1, 1, 1]),
-    WEAPON_STACK_FIT_OPTIONS,
-  ).flatMap(({ stacks }) => stacks.map((stack) => roundStack(stack)));
+  ).map((stack) => roundStack(stack, WEAPON_DECIMALS));
 };

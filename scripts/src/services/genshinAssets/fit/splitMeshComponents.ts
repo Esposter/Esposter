@@ -1,5 +1,6 @@
 import type { Vector } from "#src/models/shared/Vector";
 
+import { createDisjointSet } from "#src/services/genshinAssets/fit/createDisjointSet";
 import { joinMeshVertices } from "#src/services/genshinAssets/fit/joinMeshVertices";
 
 // A mesh's triangles grouped into the pieces they join into, two triangles one piece where they share a corner, its
@@ -7,22 +8,10 @@ import { joinMeshVertices } from "#src/services/genshinAssets/fit/joinMeshVertic
 // Order their first triangle comes
 export const splitMeshComponents = (vertices: readonly Vector[], faces: readonly Vector[]): number[][] => {
   const joined = joinMeshVertices(vertices);
-  const parents = Int32Array.from(vertices, (_vertex, vertex) => vertex);
-  const findRoot = (vertex: number): number => {
-    let root = vertex;
-    while ((parents[root] ?? root) !== root) root = parents[root] ?? root;
-    let current = vertex;
-    while (current !== root) {
-      const parent = parents[current] ?? root;
-      parents[current] = root;
-      current = parent;
-    }
-    return root;
-  };
+  const { findRoot, join } = createDisjointSet(vertices.length);
   for (const [first, second, third] of faces) {
-    const root = findRoot(joined[first] ?? first);
-    parents[findRoot(joined[second] ?? second)] = root;
-    parents[findRoot(joined[third] ?? third)] = root;
+    join(joined[first] ?? first, joined[second] ?? second);
+    join(joined[first] ?? first, joined[third] ?? third);
   }
   const rootFacesMap = new Map<number, number[]>();
   for (const [index, face] of faces.entries()) {
