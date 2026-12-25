@@ -10,7 +10,8 @@ interface Props {
 }
 
 const { engine } = defineProps<Props>();
-const { tilemap } = storeToRefs(useWorldSceneStore());
+const worldSceneStore = useWorldSceneStore();
+const { tilemap } = storeToRefs(worldSceneStore);
 const { gate, plate } = HOME_PRESSURE_GATE;
 const isClosed = ref(engine.checkIsGateClosed(gate));
 const color = computed(() => (isClosed.value ? 0xf3b54d : 0x58e4be));

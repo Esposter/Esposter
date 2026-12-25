@@ -30,7 +30,7 @@ const createTilemap = (layers: { isDrawn: boolean; name: string; tile: boolean |
 describe(createWorldGridEngine, () => {
   const POSITION = { x: 0, y: 0 };
 
-  test("John's patrol crosses an open plate that unlocks the Home passage", () => {
+  test("the patrol John walks crosses an open plate that unlocks the Home passage", () => {
     expect.hasAssertions();
 
     const { gate, plate } = HOME_PRESSURE_GATE;
@@ -60,7 +60,7 @@ describe(createWorldGridEngine, () => {
 
     const arrival = engine.addCharacter({ id: NpcId.John, startPosition: plate });
 
-    expect(arrival.isOk()).toBe(true);
+    expect(arrival).toStrictEqual(ok());
     expect(engine.checkIsBlocked(gate)).toBe(false);
   });
 
