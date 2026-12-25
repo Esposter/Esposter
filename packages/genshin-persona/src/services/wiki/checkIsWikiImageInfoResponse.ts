@@ -2,8 +2,8 @@ import type { WikiImageInfoResponse } from "#src/models/WikiImageInfoResponse";
 
 import { checkIsObject } from "#src/services/wiki/checkIsObject";
 import { checkIsOptional } from "#src/services/wiki/checkIsOptional";
+import { checkIsString } from "#src/services/wiki/checkIsString";
 
-const checkIsString = (value: unknown): boolean => typeof value === "string";
 // A title the wiki answered under, and the title it was asked as, each present or absent and a string
 const checkIsNormalization = (value: unknown): boolean =>
   checkIsObject(value) && checkIsOptional(value.from, checkIsString) && checkIsOptional(value.to, checkIsString);
