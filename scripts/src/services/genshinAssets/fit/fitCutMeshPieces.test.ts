@@ -4,8 +4,8 @@ import { fitCutMeshPieces } from "#src/services/genshinAssets/fit/fitCutMeshPiec
 import { toStackMesh } from "#src/services/genshinAssets/fit/toStackMesh";
 import { describe, expect, test } from "vitest";
 
-// The surface of a flat shape drawn in cells of the given side, each a character of its rows, the first row the
-// Highest: a wall wherever a filled cell meets an empty one, and a front and a back
+// The surface of a flat shape in cells of the given side, each a character of its rows, the first row the highest.
+// A wall stands wherever a filled cell meets an empty one, and a front and a back
 const toCellMesh = (rows: readonly string[], cellMetres: number): { faces: Vector[]; vertices: Vector[] } => {
   const faces: Vector[] = [];
   const vertices: Vector[] = [];
