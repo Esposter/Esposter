@@ -4,17 +4,17 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4903380 | 4788.5 |
-| genshin-world              | **/*.d.ts                     | 2930660 | 2862.0 |
+| genshin-world              | **/*.js                       | 4903678 | 4788.7 |
+| genshin-world              | **/*.d.ts                     | 2930518 | 2861.8 |
 | @esposter/db               | **/*.js                       |  898367 |  877.3 |
 | genshin-interface          | **/*.d.ts                     |  714632 |  697.9 |
 | genshin-interface          | **/*.js                       |  699641 |  683.2 |
 | genshin-text               | **/*.js                       |  644591 |  629.5 |
 | genshin-engine             | **/*.js                       |  376171 |  367.4 |
 | genshin-world              | style.css                     |  322608 |  315.0 |
-| genshin-world              | index.d.ts                    |  303637 |  296.5 |
+| genshin-world              | index.d.ts                    |  303545 |  296.4 |
 | @esposter/db-schema        | **/*.js                       |  251938 |  246.0 |
-| genshin-world              | index.js                      |  250236 |  244.4 |
+| genshin-world              | index.js                      |  250144 |  244.3 |
 | vue-phaserjs               | **/*.d.ts                     |  222884 |  217.7 |
 | genshin-interface          | style.css                     |  200641 |  195.9 |
 | vue-threejs-headless       | **/*.d.ts                     |  139005 |  135.7 |
@@ -189,4 +189,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 184 files, 15175462 bytes, 14819.8 KiB, 14.47 MiB
+**Total:** 184 files, 15175434 bytes, 14819.8 KiB, 14.47 MiB
