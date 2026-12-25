@@ -494,8 +494,8 @@ catalogs:
       specifier: ^6.58.0
       version: 6.58.0
     link-preview-js:
-      specifier: ^6.0.1
-      version: 6.0.1
+      specifier: ^6.0.2
+      version: 6.0.2
     linkifyjs:
       specifier: ^4.4.0
       version: 4.4.0
@@ -1312,7 +1312,7 @@ importers:
         version: 1.0.0-rc.6(@cloudflare/workers-types@5.20261223.1)(@opentelemetry/api@1.9.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       link-preview-js:
         specifier: 'catalog:'
-        version: 6.0.1
+        version: 6.0.2
       linkifyjs:
         specifier: 'catalog:'
         version: 4.4.0
@@ -8174,6 +8174,10 @@ packages:
     resolution: {integrity: sha512-0KI/607xoxSToH7GjN1FfSbLoU0+btTicjsQSWQlh/hZykN8KpmMf7uYwPW3R+akZ6R/w18ZlXSHBYXiYUPO3g==}
     engines: {node: '>= 0.10'}
 
+  ipaddr.js@2.5.0:
+    resolution: {integrity: sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w==}
+    engines: {node: '>= 10'}
+
   ipx@4.1.0:
     resolution: {integrity: sha512-3Uk9EaCxvuo0orcwrQVbRO2TwM8oNbpP6hDBtBKwdCWK4SV8Z2sLD+2/iK2DKrNGYuOMyhJNQOORojb5rkkaGg==}
     engines: {node: ^20.16.0 || >=22.3.0}
@@ -8495,8 +8499,8 @@ packages:
   lines-and-columns@1.2.4:
     resolution: {integrity: sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==}
 
-  link-preview-js@6.0.1:
-    resolution: {integrity: sha512-9NChKRQz2spKgtKlkYkW1VsGzp66EPetAmCebE7uRlTOQagbus69gzwNSK21FOYFOt25cpjVGgpNSnL5xpdwTQ==}
+  link-preview-js@6.0.2:
+    resolution: {integrity: sha512-4dtHIutbWzDPswH4EkXwVBoZaLe/crTSaexYiHYBXYI5MKIN0OjYBDiZtB5swjVSLSPOoQsfisidgn2sF/8vbw==}
     engines: {node: '>=22'}
 
   linkifyjs@4.4.0:
@@ -17471,6 +17475,8 @@ snapshots:
 
   ipaddr.js@1.9.1: {}
 
+  ipaddr.js@2.5.0: {}
+
   ipx@4.1.0(@types/node@26.6.12)(unstorage@1.17.6):
     dependencies:
       sharp: 0.35.6(@types/node@26.6.12)
@@ -17731,9 +17737,10 @@ snapshots:
 
   lines-and-columns@1.2.4: {}
 
-  link-preview-js@6.0.1:
+  link-preview-js@6.0.2:
     dependencies:
       cheerio: 1.0.0-rc.11
+      ipaddr.js: 2.5.0
       undici: 8.14.1
 
   linkifyjs@4.4.0: {}

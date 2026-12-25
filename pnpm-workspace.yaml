@@ -140,7 +140,7 @@ catalog:
   jscpd: ^5.4.4
   jsonc-parser: ^3.3.1
   knip: ^6.58.0
-  link-preview-js: ^6.0.1
+  link-preview-js: ^6.0.2
   linkifyjs: ^4.4.0
   lowlight: ^3.3.0
   marked: ^18.4.4
