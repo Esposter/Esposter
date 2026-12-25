@@ -13,6 +13,7 @@ describe(computeQuestClueTrailEnds, () => {
     residents: [],
     rivers: [],
     waterfalls: [],
+    waters: [],
   };
   const regionDataMap = new Map([[regionData.id, regionData]]);
 

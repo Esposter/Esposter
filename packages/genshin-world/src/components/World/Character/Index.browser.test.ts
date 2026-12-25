@@ -73,7 +73,7 @@ const createCharacterScene = (
     landmarkCollider: createLandmarkCollider(),
     locomotion: BodyTypeLocomotionMap[BodyType.MediumFemale],
     origin: new Vector3(),
-    waterLevel: -100,
+    getWaterLevel: () => -100,
   });
 
 // The poses a default-priority frame callback reads, one set beside the character before it and one after it

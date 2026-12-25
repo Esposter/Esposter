@@ -72,7 +72,10 @@ export const createScriptedMinute = ({
       return [id, createEnemy(enemyTables, [], { ...ENEMY_CAMP_MEMBER, id, level: 90, position }, "")];
     }),
   );
-  const ground = createGroundQuery(() => 0, -1);
+  const ground = createGroundQuery(
+    () => 0,
+    () => -1,
+  );
   const characterController = createCharacterController({
     ground,
     landmarkCollider: createLandmarkCollider(),

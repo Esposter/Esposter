@@ -66,6 +66,8 @@ interface Props {
   body: Object3D;
   // The world's ground at a point in its own coordinates, which the body stands and walks on
   getGroundHeight: (x: number, z: number) => number;
+  // The water's level at a point, below which the body swims
+  getWaterLevel: (x: number, z: number) => number;
   // The bends the character leaves as it walks through the grass, which it writes each step the body moves
   grassTrail: GrassTrail;
   // The frame's input, which the world screen reads once a frame before the body moves
@@ -88,13 +90,12 @@ interface Props {
   locomotion: Locomotion;
   // The world coordinate the scene's origin stands on, which the floating origin moves
   origin: Vector3;
-  // The water's level, below which the body swims
-  waterLevel: number;
 }
 
 const {
   body,
   getGroundHeight,
+  getWaterLevel,
   grassTrail,
   inputState,
   isHeld,
@@ -104,7 +105,6 @@ const {
   landmarkCollider,
   locomotion,
   origin,
-  waterLevel,
 } = defineProps<Props>();
 // The party went down through a drown, which the world screen answers with the respawn
 const emit = defineEmits<{
@@ -119,7 +119,7 @@ const { party } = kitContext;
 const { camera, renderer } = useSceneContext();
 // The body moves in the world's own coordinates, read straight off the terrain's height function, so the floating
 // Origin moves only what is drawn
-const ground = createGroundQuery(getGroundHeight, waterLevel);
+const ground = createGroundQuery(getGroundHeight, getWaterLevel);
 // Whether the character on the field has Anemo's resonance, which Impetuous Winds is, read as it is asked
 const checkIsImpetuousWinds = (): boolean =>
   kitContext.characterIdCombatantMap.get(getActiveCharacterId(party))?.elementalResonances.includes(Element.Anemo) ??

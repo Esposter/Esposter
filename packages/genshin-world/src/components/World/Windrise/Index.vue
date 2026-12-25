@@ -189,6 +189,8 @@ interface Props {
   getMaxHealth: () => number | undefined;
   // Where the locomotion phase of the character on the field is read, which the Sheer Cold gauge reads its swimming off
   getPhase: () => LocomotionPhase | undefined;
+  // The water's level at a point in the world's own coordinates
+  getWaterLevel: (x: number, z: number) => number;
   // The world's clock, which each defeat and each camp's load is read against
   getWorldNow: () => Temporal.Instant;
   // The bends the character leaves as it walks through the grass, which the grass parts round
@@ -584,7 +586,16 @@ defineExpose({
       :weather="areaWeather"
       :wind-uniforms
     />
-    <WorldWater :fog-uniforms :light-uniforms :origin :sky-uniforms :water-uniforms />
+    <WorldWater
+      :fog-uniforms
+      :get-water-level
+      :light-uniforms
+      :origin
+      :region-data-map
+      :sea-level="water.level"
+      :sky-uniforms
+      :water-uniforms
+    />
     <WorldWaterfalls :region-data-map :scene-export-map :water-uniforms />
     <WorldRivers :light-uniforms :region-data-map :scene-export-map :sky-uniforms :water-uniforms />
     <WorldLandmarks

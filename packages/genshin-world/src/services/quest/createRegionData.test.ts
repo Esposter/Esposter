@@ -12,6 +12,7 @@ export const createRegionData = (overrides: Partial<RegionData> = {}): RegionDat
   residents: [],
   rivers: [],
   waterfalls: [],
+  waters: [],
   ...overrides,
 });
 

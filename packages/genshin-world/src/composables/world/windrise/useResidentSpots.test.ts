@@ -33,6 +33,7 @@ const createRegionData = (resident: Resident): RegionData => ({
   residents: [resident],
   rivers: [],
   waterfalls: [],
+  waters: [],
 });
 
 describe(useResidentSpots, () => {

@@ -81,7 +81,10 @@ const createStrikeContext = (combatants: Combatant[], kitEffectState?: KitEffect
 const createControls = (stamina = createStamina(STAMINA_MAX)): ActiveKitControls => ({
   aimYaw: 0,
   characterController: createCharacterController({
-    ground: createGroundQuery(() => 0, -1),
+    ground: createGroundQuery(
+      () => 0,
+      () => -1,
+    ),
     landmarkCollider: createLandmarkCollider(),
     position: new Vector3(),
     stamina,

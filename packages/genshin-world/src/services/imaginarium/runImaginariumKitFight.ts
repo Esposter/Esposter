@@ -65,7 +65,10 @@ export const runImaginariumKitFight = (
     partyMember.healthShare = 1;
   }
   const controller = createCharacterController({
-    ground: createGroundQuery(() => 0, -1),
+    ground: createGroundQuery(
+      () => 0,
+      () => -1,
+    ),
     landmarkCollider: createLandmarkCollider(),
     position: new Vector3(),
     stamina: createStamina(STAMINA_MAX),

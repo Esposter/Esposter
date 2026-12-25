@@ -19,7 +19,11 @@ describe(useWorldGroundStore, () => {
     const isInHomeRealm = shallowRef(false);
     const regionGrounds = shallowRef<LaidGround[]>([]);
     const worldGroundStore = useWorldGroundStore();
-    worldGroundStore.start({ getIsInHomeRealm: () => isInHomeRealm.value, getLaidGrounds: () => regionGrounds.value });
+    worldGroundStore.start({
+      getIsInHomeRealm: () => isInHomeRealm.value,
+      getLaidGrounds: () => regionGrounds.value,
+      getRegionWaters: () => [],
+    });
     return { isInHomeRealm, regionGrounds, worldGroundStore };
   };
 

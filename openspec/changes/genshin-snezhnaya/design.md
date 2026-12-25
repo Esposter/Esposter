@@ -53,7 +53,7 @@ Snezhnograd's main street, the Zapolyarny Palace, The Korolevskiy Theater, Centr
 
 **Still to build, in order:**
 
-1. **Everfrozen Earth's water, its night haze and the city's snow,** then its torches and its birches. The city itself stands ([region lofts](../../specs/genshin/region-lofts/design.md)).
+1. **Everfrozen Earth's night haze and the city's snow,** then its torches and its birches. The city itself stands ([region lofts](../../specs/genshin/region-lofts/design.md)).
 
 ## Sources
 

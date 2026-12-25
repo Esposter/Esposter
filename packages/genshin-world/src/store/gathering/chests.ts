@@ -43,7 +43,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   const worldPickupsStore = useWorldPickupsStore();
   const { placeWorldDrops } = worldPickupsStore;
   const worldGroundStore = useWorldGroundStore();
-  const { getGroundHeight } = worldGroundStore;
+  const { getGroundHeight, getWaterLevel } = worldGroundStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
@@ -96,7 +96,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
       worldSessionStore.wallet,
       random,
       Currency.AnemoSigil,
-      checkIsDropFallingAway(getGroundHeight(x, z), worldTablesStore.windriseData.water.level),
+      checkIsDropFallingAway(getGroundHeight(x, z), getWaterLevel(x, z)),
       {
         artifactMainAffixPools: worldTablesStore.artifactMainAffixPools,
         artifactRarityDataMap: worldTablesStore.artifactRarityDataMap,

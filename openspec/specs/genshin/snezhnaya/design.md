@@ -10,6 +10,7 @@ flowchart TD
   REACH -->|"no"| WAIT["Not fetched or drawn"]
   REC --> LOFTS["Snezhnograd, the villages, the viaducts and the cliffs as lofts"]
   REC --> PLANTS["The reeds, grasses and vines"]
+  REACH -->|"yes"| WATERS["Its own sea and ponds, each at its level"]
 ```
 
 - **Kresnik's Torch is two geometries for two materials.** The stone is a faceted lathe stack of a stepped plinth, a tapering shaft and a cup brazier, and the flame is a lathe of its silhouette standing in the cup at the brazier's rim, raised by `TORCH_HEIGHT` (`packages/genshin-world/src/services/snezhnaya/createKresnikTorchGeometry.ts`).
@@ -28,7 +29,6 @@ flowchart TD
 ## Notes
 
 - **No torch landmark yet.** Its landmark, with its warm light, is specified in [the Snezhnaya proposal](../../../changes/genshin-snezhnaya/proposal.md)'s "What Changes" item "Each settlement's Kresnik's Torch shows as a warm light", and its geometry is exported but unplaced (`packages/genshin-world/src/services/snezhnaya/createKresnikTorchGeometry.ts`).
-- **The sea floods the low ground.** The world's one sea lies over ground the game keeps dry, the valley under Snezhnograd first. The change's task 3.3 ([the Snezhnaya tasks](../../../changes/genshin-snezhnaya/tasks.md)) takes the game's own water in its place.
 - **The far city is drawn too warm and too dark at night.** The game's haze turns it blue, and ours does not (the same tasks' 3.4).
 - **The torch's colours and light are not set.** Its stone, its flame and the nation's shade colours are not chosen, and the torch's light does not reach the scene, since a point light is not one of the lighting model's shared uniforms (no `PointLight` in `packages/genshin-engine/src` or `packages/genshin-world/src`).
 

@@ -50,6 +50,7 @@ describe("windriseScene", () => {
         getGroundHeight: () => 0,
         getMaxHealth: () => undefined,
         getPhase: () => undefined,
+        getWaterLevel: () => 0,
         getWorldNow: () => getServerNow(0),
         grassTrail: createGrassTrail(),
         interactables: [],

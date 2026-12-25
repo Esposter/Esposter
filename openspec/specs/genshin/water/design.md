@@ -6,7 +6,10 @@ The game draws its water clear and bright. The floor shows through the shallows,
 
 ```mermaid
 flowchart TD
-  S[Surface: one square at the region's level, under the camera] --> D[Depth behind it, from the scene's depth along the view]
+  IN{Over a region with waters of its own?} -->|no| S[Surface: one square at the sea's level, under the camera]
+  IN -->|yes| OWN[Surfaces: each water filled at its own level]
+  OWN --> D
+  S --> D[Depth behind it, from the scene's depth along the view]
   D --> C[Shallow colour to deep colour]
   D --> FL{Shallow?}
   FL -->|yes| FLOOR[Floor shows through, bent by the ripples]
@@ -24,7 +27,8 @@ flowchart TD
   E -->|surfacing| A[The fog above given back]
 ```
 
-- **One surface for every sea and lake.** A single square at the region's water level is kept under the camera (`packages/genshin-world/src/components/World/Water/Index.vue`), so every place the ground dips beneath the level shows water through it and the ground hides it everywhere else. It is one draw for all of a region's still water.
+- **One surface for every sea and lake.** A single square at the sea's level is kept under the camera (`packages/genshin-world/src/components/World/Water/Index.vue`), so every place the ground dips beneath the level shows water through it and the ground hides it everywhere else. It is one draw for all of a region's still water.
+- **A region can hold its own waters.** Snezhnaya's valleys lie far under the sea and are dry, so its region data holds its `waters`: each still water's level and shore, fitted from the game's own water meshes (`fitRegionWaters`). They are filled in one draw in the sea's place while the camera is over the box they span (`createWaterSurfacesGeometry`), and the level a body swims at, a chest's drops fall away at and the fog turns at is read at a point (`createWaterLevelQuery`), far under any ground where there is no water.
 - **Colour by depth.** The surface reads the scene's depth behind it, and the distance between the surface and the floor along the view grades its colour from the shallow tint to the deep one by the region's deep depth (`createWaterMaterial`, `packages/genshin-engine/src/nodes/createWaterMaterial.ts`).
 - **The floor through the shallows.** The scene behind the surface is read and shown through the shallows, tinted by the shallow colour and bent by the ripples. Where the bend would pull in something standing in front of the water, the unbent floor is read instead (`packages/genshin-engine/src/nodes/createWaterMaterial.ts`).
 - **Foam where water meets anything.** Where the depth behind the surface is under the foam depth, at every shore, rock and pillar, animated noise is cut into foam lines, so no foam mesh is authored (`packages/genshin-engine/src/nodes/createWaterMaterial.ts`).
@@ -35,18 +39,25 @@ flowchart TD
 
 ## What it costs to run
 
-- **One draw**, a two-triangle square, whose shader samples the scene's depth twice and its colour once (`packages/genshin-engine/src/nodes/createWaterMaterial.ts`).
+- **One draw**, a two-triangle square or a region's own waters, whose shader samples the scene's depth twice and its colour once (`packages/genshin-engine/src/nodes/createWaterMaterial.ts`).
 - **The caustics are arithmetic in the ground's shader**, only where there is water, and nothing where there is none (`packages/genshin-engine/src/nodes/createCausticsNode.ts`).
 - **Every frame writes a position and, under water, a colour**, with nothing allocated (`packages/genshin-world/src/components/World/Water/Index.vue`).
+
+## Decisions
+
+- **Each water's own shore over a mask on the one square.** Cutting dry land out of the single square was rejected, since a region's ponds each lie at a level of their own, which one flat square cannot show.
+- **Only a water that lies on the ground is kept.** A basin inside a building or a ledge of a fall stands over open ground, and a body walking under it would swim up into the air, so the fit leaves out a water its shore's ground is far from (`selectGroundedWaters`).
 
 ## Key files
 
 | File                                                          | Role                                                                   |
 | :------------------------------------------------------------ | :--------------------------------------------------------------------- |
 | `packages/genshin-engine/src/nodes/createWaterMaterial.ts`    | The surface: depth colour, floor, foam, ripples, glints and reflection |
+| `packages/genshin-engine/src/water/createWaterLevelQuery.ts`  | The water's level at a point, a region's own waters' or the sea's      |
 | `packages/genshin-engine/src/nodes/createCausticsNode.ts`     | The shimmer on the ground under the water                              |
 | `packages/genshin-engine/src/water/updateUnderwaterFog.ts`    | The fog turned to the water's under the surface, and given back above  |
 | `packages/genshin-world/src/components/World/Water/Index.vue` | The surface kept under the camera, and the fog swapped each frame      |
+| `scripts/src/services/genshinAssets/fit/fitRegionWaters.ts`   | A region's own waters, from the game's water meshes                    |
 | `packages/genshin-world/src/services/windrise/constants.ts`   | Windrise's water: its colours, depths and underwater fog               |
 | `packages/genshin-world/src/models/windrise/WindriseWater.ts` | Windrise's water level, fitted from the game's own                     |
 

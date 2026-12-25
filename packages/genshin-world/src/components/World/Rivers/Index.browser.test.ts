@@ -26,6 +26,7 @@ describe("worldRiversScene", () => {
         ],
       ],
       waterfalls: [],
+      waters: [],
     };
     const { scene, screen } = await mountScene(
       h(RiverScene, {

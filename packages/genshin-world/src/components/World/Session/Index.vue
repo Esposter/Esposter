@@ -483,11 +483,12 @@ const origin = new Vector3();
 const { homePotPoint, homeRealmVisit, placeUsedGadget, teleport } = useWorldHomeRealm({ characterBody });
 // The world's one ground, which everything in the world stands on
 const worldGroundStore = useWorldGroundStore();
-const { getGroundHeight, start: startGround, stop: stopGround } = worldGroundStore;
+const { getGroundHeight, getWaterLevel, start: startGround, stop: stopGround } = worldGroundStore;
 const { groundHeight: getCurrentGroundHeight } = storeToRefs(worldGroundStore);
 startGround({
   getIsInHomeRealm: () => homeRealmVisit.value !== undefined,
   getLaidGrounds: () => [...(windrise.value?.regionGroundMap.values() ?? [])],
+  getRegionWaters: () => Array.from(windrise.value?.regionDataMap.values() ?? [], ({ waters }) => waters),
 });
 onUnmounted(stopGround);
 // What the character's body and the camera collide with, given the landmarks as they arrive
@@ -895,6 +896,7 @@ useWorldSaveSync({
       :get-anti-cold-ratio
       :get-current-ground-height
       :get-ground-height
+      :get-water-level
       :get-max-health
       :get-phase
       :get-world-now

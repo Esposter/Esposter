@@ -67,6 +67,7 @@ interface Props
   getGroundHeight: CharacterProps["getGroundHeight"];
   getMaxHealth: WindriseProps["getMaxHealth"];
   getPhase: WindriseProps["getPhase"];
+  getWaterLevel: CharacterProps["getWaterLevel"];
   getWorldNow: WindriseProps["getWorldNow"];
   grassTrail: CharacterProps["grassTrail"];
   homeRealmVisit?: HomeRealmVisit | undefined;
@@ -158,6 +159,7 @@ const cameraRotation = computed(() => cameraPose && computeCameraRotation(camera
         :ref="sceneRefs.character"
         :body="characterBody"
         :get-ground-height
+        :get-water-level
         :grass-trail
         :input-state
         :is-held="screenKind !== ScreenKind.World"
@@ -167,7 +169,6 @@ const cameraRotation = computed(() => cameraPose && computeCameraRotation(camera
         :landmark-collider
         :locomotion
         :origin
-        :water-level="windriseData.water.level"
         @clear-kit-effects="emit('clearKitEffects')"
         @drown="emit('drown')"
         @strike-ore="(body, hit) => emit('strikeOre', body, hit)"
@@ -204,6 +205,7 @@ const cameraRotation = computed(() => cameraPose && computeCameraRotation(camera
       :grass-trail
       :game-data-base-url
       :get-ground-height
+      :get-water-level
       :get-world-now
       :held-minutes
       :is-held="isScreenHeld"

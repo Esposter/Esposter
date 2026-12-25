@@ -13,6 +13,7 @@ import { createSoundEffectEntry } from "#src/services/genshinAssets/fit/createSo
 import { fitLoginScene } from "#src/services/genshinAssets/fit/fitLoginScene";
 import { fitProps } from "#src/services/genshinAssets/fit/fitProps";
 import { fitRegionStatue } from "#src/services/genshinAssets/fit/fitRegionStatue";
+import { fitRegionWaters } from "#src/services/genshinAssets/fit/fitRegionWaters";
 import { fitRiverCourses } from "#src/services/genshinAssets/fit/fitRiverCourses";
 import { fitWaterfallSheets } from "#src/services/genshinAssets/fit/fitWaterfallSheets";
 import { fitWeaponShapes } from "#src/services/genshinAssets/fit/fitWeaponShapes";
@@ -75,6 +76,7 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
     lofts: createRegionLoftsFit(DerivedAssetComponent.Snezhnaya),
     plants: createRegionPlantsFit(DerivedAssetComponent.Snezhnaya),
     statue: () => fitRegionStatue(DerivedAssetComponent.Snezhnaya),
+    waters: (fitOptions) => fitRegionWaters(DerivedAssetComponent.Snezhnaya, fitOptions),
   }),
   [DerivedAssetComponent.Sumeru]: createRegionFit(DerivedAssetComponent.Sumeru, {
     ...createRegionPlantsRocksFits(DerivedAssetComponent.Sumeru),

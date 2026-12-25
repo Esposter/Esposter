@@ -32,6 +32,7 @@ describe("worldLandmarksScene", () => {
     residents: [],
     rivers: [],
     waterfalls: [],
+    waters: [],
   };
   const statue = { parts: [] };
   const treeGeometryCache = {
@@ -146,6 +147,7 @@ describe("worldLandmarksScene", () => {
       residents: [],
       rivers: [],
       waterfalls: [],
+      waters: [],
     };
     // The ground under the arrival arrives after the pillar mounts, while the ground under the entrance never changes
     const getGroundHeight = shallowRef<(x: number, z: number) => number>(() => 0);

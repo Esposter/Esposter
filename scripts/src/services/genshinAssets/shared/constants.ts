@@ -588,3 +588,15 @@ export const HUMANOID_BONE_NAMES: readonly string[] = [
   "RightEye",
   "Jaw",
 ];
+// A water mesh's triangle is still water while it rises less than this over its run, its outline is thinned to the
+// Corners it bends at by more than this many metres, and a surface of fewer square metres is left out
+export const WATER_MAX_SLOPE = 0.05;
+export const WATER_OUTLINE_TOLERANCE = 0.5;
+export const WATER_MIN_AREA = 4;
+export const WATER_OUTLINE_DECIMALS = 1;
+// How far, in metres, a water may lie over or under the ground at its shore and still be one that lies on it
+export const WATER_MAX_GROUND_DISTANCE = 12;
+// The cell the game cuts its water into, in metres across and up: half a tile's side, and as many layers of this height
+// As the world has. A cell's water is placed from the cell's centre
+export const WATER_CELL_SIZE: number = TERRAIN_TILE_SIZE / 2;
+export const WATER_CELL_HEIGHT = 400;

@@ -13,6 +13,7 @@ export const createLoadedRegion = (id: string): LoadedRegion => ({
   residents: [],
   rivers: [],
   waterfalls: [],
+  waters: [],
 });
 
 describe.todo("createLoadedRegion");
