@@ -8,7 +8,7 @@ describe(createGroundQuery, () => {
     expect.hasAssertions();
 
     const getHeight = vi.fn<(x: number, z: number) => number>(() => 2);
-    const { getHeight: readHeight } = createGroundQuery(getHeight, WATER_LEVEL);
+    const { getHeight: readHeight } = createGroundQuery(getHeight, () => WATER_LEVEL);
 
     expect(readHeight(0, 0)).toBe(2);
     expect(getHeight).toHaveBeenCalledTimes(1);
@@ -17,7 +17,10 @@ describe(createGroundQuery, () => {
   test("reads a flat ground straight up, at its height", () => {
     expect.hasAssertions();
 
-    const { getGround } = createGroundQuery(() => 2, WATER_LEVEL);
+    const { getGround } = createGroundQuery(
+      () => 2,
+      () => WATER_LEVEL,
+    );
     const { height, normal } = getGround(0, 0);
 
     expect(height).toBe(2);
@@ -29,17 +32,14 @@ describe(createGroundQuery, () => {
   test("tilts the normal against a slope's rise", () => {
     expect.hasAssertions();
 
-    const { getGround } = createGroundQuery((x) => x, WATER_LEVEL);
+    const { getGround } = createGroundQuery(
+      (x) => x,
+      () => WATER_LEVEL,
+    );
     const { normal } = getGround(0, 0);
 
     expect(normal.x).toBeCloseTo(-1 / Math.SQRT2, 9);
     expect(normal.y).toBeCloseTo(1 / Math.SQRT2, 9);
     expect(normal.z).toBeCloseTo(0, 9);
-  });
-
-  test("reports the water's surface it was given", () => {
-    expect.hasAssertions();
-
-    expect(createGroundQuery(() => 0, WATER_LEVEL).getWaterLevel()).toBe(WATER_LEVEL);
   });
 });

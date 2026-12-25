@@ -71,7 +71,7 @@ export const createFollowCamera = ({
     for (let travelled = FOLLOW_CAMERA_ARM_STEP; travelled <= reach; travelled += FOLLOW_CAMERA_ARM_STEP) {
       const x = pivot.x + armDirection.x * travelled;
       const z = pivot.z + armDirection.z * travelled;
-      const floorHeight = Math.max(ground.getHeight(x, z), ground.getWaterLevel());
+      const floorHeight = Math.max(ground.getHeight(x, z), ground.getWaterLevel(x, z));
       if (pivot.y + armDirection.y * travelled < floorHeight + FOLLOW_CAMERA_CLEARANCE)
         return travelled - FOLLOW_CAMERA_ARM_STEP;
     }

@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "filepath": "src/water/createWaterSurfacesGeometry.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 0.18964000000000283,
+              "name": "squares",
+              "p99": 0.28057200000000226,
+              "rme": 14.696142166505268,
+              "sampleCount": 10
+            },
+            {
+              "mean": 0.5463900000000053,
+              "name": "ponds",
+              "p99": 0.9132370000000117,
+              "rme": 20.52252107582439,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "createWaterSurfacesGeometry > 100 surfaces"
+        },
+        {
+          "benchmarks": [
+            {
+              "mean": 1.0670300000000055,
+              "name": "squares",
+              "p99": 1.4581309999999763,
+              "rme": 14.23505054543289,
+              "sampleCount": 10
+            },
+            {
+              "mean": 3.7061800000000007,
+              "name": "ponds",
+              "p99": 4.898555000000004,
+              "rme": 12.892304830277999,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "createWaterSurfacesGeometry > 1000 surfaces"
+        }
+      ]
+    }
+  ]
+}

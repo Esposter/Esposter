@@ -40,7 +40,10 @@ describe(createFollowCamera, () => {
   const lookYawAt = (horizontalSensitivity: number): number => {
     const followCamera = createFollowCamera({
       camera: new PerspectiveCamera(),
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, horizontalSensitivity },
     });
@@ -54,7 +57,10 @@ describe(createFollowCamera, () => {
     const camera = new PerspectiveCamera();
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: FOLLOW_CAMERA_DEFAULT_SETTINGS,
     });
@@ -70,7 +76,10 @@ describe(createFollowCamera, () => {
     const camera = new PerspectiveCamera();
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery((_x, z) => (isCliffStanding && z > CLIFF_Z ? PIVOT_HEIGHT * 2 : 0), WATER_LEVEL),
+      ground: createGroundQuery(
+        (_x, z) => (isCliffStanding && z > CLIFF_Z ? PIVOT_HEIGHT * 2 : 0),
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: FOLLOW_CAMERA_DEFAULT_SETTINGS,
     });
@@ -97,7 +106,10 @@ describe(createFollowCamera, () => {
     const camera = new PerspectiveCamera();
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, defaultDistance: DEFAULT_DISTANCE },
     });
@@ -115,7 +127,10 @@ describe(createFollowCamera, () => {
     const pivot = new Vector3(0, 0.5, 0);
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: FOLLOW_CAMERA_DEFAULT_SETTINGS,
     });
@@ -135,7 +150,10 @@ describe(createFollowCamera, () => {
     camera.quaternion.setFromEuler(new Euler(Math.PI / 2, 0, 0, "YXZ"));
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: FOLLOW_CAMERA_DEFAULT_SETTINGS,
     });
@@ -151,7 +169,10 @@ describe(createFollowCamera, () => {
     camera.quaternion.setFromEuler(new Euler(Math.PI / 2, 0, 0, "YXZ"));
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: FOLLOW_CAMERA_DEFAULT_SETTINGS,
     });
@@ -168,7 +189,10 @@ describe(createFollowCamera, () => {
     const camera = new PerspectiveCamera();
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, defaultDistance: DEFAULT_DISTANCE },
     });
@@ -186,7 +210,10 @@ describe(createFollowCamera, () => {
     const pivot = new Vector3(0, PIVOT_HEIGHT, 0);
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: FOLLOW_CAMERA_DEFAULT_SETTINGS,
     });
@@ -213,7 +240,10 @@ describe(createFollowCamera, () => {
     const pivot = new Vector3(0, PIVOT_HEIGHT, 0);
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, defaultDistance: DEFAULT_DISTANCE },
     });
@@ -232,7 +262,10 @@ describe(createFollowCamera, () => {
     const camera = new PerspectiveCamera();
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery((_x, z) => z * SLOPE_RISE_PER_METRE, WATER_LEVEL),
+      ground: createGroundQuery(
+        (_x, z) => z * SLOPE_RISE_PER_METRE,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, slopePitch: true },
     });
@@ -249,7 +282,10 @@ describe(createFollowCamera, () => {
     const camera = new PerspectiveCamera();
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery((_x, z) => z * SLOPE_RISE_PER_METRE, WATER_LEVEL),
+      ground: createGroundQuery(
+        (_x, z) => z * SLOPE_RISE_PER_METRE,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, slopePitch: false },
     });
@@ -265,7 +301,10 @@ describe(createFollowCamera, () => {
     const camera = new PerspectiveCamera();
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, slopePitch: true },
     });
@@ -282,7 +321,10 @@ describe(createFollowCamera, () => {
     const camera = new PerspectiveCamera();
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery((_x, z) => z * SLOPE_RISE_PER_METRE, WATER_LEVEL),
+      ground: createGroundQuery(
+        (_x, z) => z * SLOPE_RISE_PER_METRE,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, slopePitch: true },
     });
@@ -301,7 +343,10 @@ describe(createFollowCamera, () => {
     const camera = new PerspectiveCamera();
     const followCamera = createFollowCamera({
       camera,
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, slopePitch: true },
     });

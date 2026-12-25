@@ -5,7 +5,10 @@ import { Vector3 } from "three";
 
 // The ground's height and normal at a point, from the same height function the terrain is built from, and the water's
 // Surface. The sample is one object reused by every query, so a frame reads the ground allocating nothing
-export const createGroundQuery = (getHeight: (x: number, z: number) => number, waterLevel: number): GroundQuery => {
+export const createGroundQuery = (
+  getHeight: (x: number, z: number) => number,
+  getWaterLevel: (x: number, z: number) => number,
+): GroundQuery => {
   const normal = new Vector3();
   const sample = { height: 0, normal };
   const halfSpan = GROUND_NORMAL_SPAN / 2;
@@ -18,6 +21,6 @@ export const createGroundQuery = (getHeight: (x: number, z: number) => number, w
       return sample;
     },
     getHeight,
-    getWaterLevel: () => waterLevel,
+    getWaterLevel,
   };
 };

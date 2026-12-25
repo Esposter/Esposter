@@ -46,7 +46,10 @@ describe(createCharacterController, () => {
     expect.hasAssertions();
 
     let height = 0;
-    const ground = createGroundQuery(() => height, DRY_LEVEL);
+    const ground = createGroundQuery(
+      () => height,
+      () => DRY_LEVEL,
+    );
     const sample = vi.spyOn(ground, "getGround");
     const controller = createCharacterController({
       ground,
@@ -67,7 +70,10 @@ describe(createCharacterController, () => {
 
     const rise = LOCOMOTION.stepHeight / 2;
     const characterController = createCharacterController({
-      ground: createGroundQuery((x) => (-x * rise) / LOCOMOTION.runSpeed, DRY_LEVEL),
+      ground: createGroundQuery(
+        (x) => (-x * rise) / LOCOMOTION.runSpeed,
+        () => DRY_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       position: new Vector3(),
       staminaMaximum: STAMINA_MAX,
@@ -84,7 +90,10 @@ describe(createCharacterController, () => {
     expect.hasAssertions();
 
     const characterController = createCharacterController({
-      ground: createGroundQuery(() => 0, DRY_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => DRY_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       position: new Vector3(),
       staminaMaximum: STAMINA_MAX,
@@ -104,7 +113,10 @@ describe(createCharacterController, () => {
     expect.hasAssertions();
 
     const characterController = createCharacterController({
-      ground: createGroundQuery(() => 0, DRY_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => DRY_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       position: new Vector3(0, 100, 0),
       staminaMaximum: STAMINA_MAX,
@@ -125,7 +137,10 @@ describe(createCharacterController, () => {
 
     const WATER_LEVEL = 5;
     const characterController = createCharacterController({
-      ground: createGroundQuery(() => 0, WATER_LEVEL),
+      ground: createGroundQuery(
+        () => 0,
+        () => WATER_LEVEL,
+      ),
       landmarkCollider: createLandmarkCollider(),
       position: new Vector3(),
       staminaMaximum: STAMINA_MAX,
@@ -140,7 +155,10 @@ describe(createCharacterController, () => {
     expect.hasAssertions();
 
     const characterController = createCharacterController({
-      ground: createGroundQuery((x) => (x > 50 ? -5 : 0), 0),
+      ground: createGroundQuery(
+        (x) => (x > 50 ? -5 : 0),
+        () => 0,
+      ),
       landmarkCollider: createLandmarkCollider(),
       position: new Vector3(),
       staminaMaximum: STAMINA_MAX,

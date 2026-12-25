@@ -99,7 +99,7 @@ export const createCharacterController = (options: CharacterControllerOptions): 
     const heightAboveGround = position.y - groundHeight;
     const isOnSteepGround = normal.y < Math.cos(locomotion.maxWalkableSlope);
     const isOnGround = heightAboveGround <= GROUND_CONTACT_DISTANCE;
-    const waterLevel = ground.getWaterLevel();
+    const waterLevel = ground.getWaterLevel(position.x, position.z);
     contact.isRising = velocity.y > 0;
     contact.isGrounded = isOnLandmarkFloor || (isOnGround && !isOnSteepGround);
     contact.isHighAboveGround = heightAboveGround >= locomotion.glideMinHeight;
@@ -192,7 +192,7 @@ export const createCharacterController = (options: CharacterControllerOptions): 
     } else if (CLIMB_LOCOMOTION_STATES.includes(phase.state)) {
       if (!isOnLandmarkWall) position.y = groundHeight;
     } else if (WATER_LOCOMOTION_STATES.includes(phase.state))
-      position.y = Math.max(groundHeight, ground.getWaterLevel() - locomotion.swimDepth);
+      position.y = Math.max(groundHeight, ground.getWaterLevel(position.x, position.z) - locomotion.swimDepth);
     else if (position.y < groundHeight) {
       position.y = groundHeight;
       velocity.y = Math.max(0, velocity.y);

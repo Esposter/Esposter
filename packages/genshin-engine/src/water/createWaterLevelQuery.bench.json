@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "filepath": "src/water/createWaterLevelQuery.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 0.0004099999999965576,
+              "name": "in the sea",
+              "p99": 0.0008730000000005589,
+              "rme": 34.358197846767794,
+              "sampleCount": 10
+            },
+            {
+              "mean": 0.0037399999999991,
+              "name": "on dry land",
+              "p99": 0.009666000000013355,
+              "rme": 55.20955151331785,
+              "sampleCount": 10
+            },
+            {
+              "mean": 0.01474999999999511,
+              "name": "in a pond",
+              "p99": 0.048764999999979755,
+              "rme": 64.86165733579662,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "createWaterLevelQuery > 100 surfaces"
+        },
+        {
+          "benchmarks": [
+            {
+              "mean": 0.00045000000000641196,
+              "name": "in the sea",
+              "p99": 0.0010729999999813345,
+              "rme": 45.11884866944849,
+              "sampleCount": 10
+            },
+            {
+              "mean": 0.024540000000001783,
+              "name": "on dry land",
+              "p99": 0.034622999999999425,
+              "rme": 14.6045749377236,
+              "sampleCount": 10
+            },
+            {
+              "mean": 0.04578000000000202,
+              "name": "in a pond",
+              "p99": 0.1259970000000027,
+              "rme": 50.81923775639227,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "createWaterLevelQuery > 1000 surfaces"
+        }
+      ]
+    }
+  ]
+}
