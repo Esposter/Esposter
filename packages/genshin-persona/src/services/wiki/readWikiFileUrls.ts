@@ -1,6 +1,6 @@
-import { checkIsWikiImageInfoResponse } from "#src/services/checkIsWikiImageInfoResponse";
 import { WIKI_API_MAX_BYTES, WIKI_IMAGE_INFO_URL } from "#src/services/constants";
-import { readWikiJson } from "#src/services/readWikiJson";
+import { checkIsWikiImageInfoResponse } from "#src/services/wiki/checkIsWikiImageInfoResponse";
+import { readWikiJson } from "#src/services/wiki/readWikiJson";
 
 // Where the wiki serves each file from, by the title asked for; a title it does not hold — a line renamed or
 // Removed since the reference selection ran — has no entry, and is reported rather than guessed around. The API

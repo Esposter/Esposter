@@ -1,6 +1,6 @@
 import { WIKI_FILE_CONCURRENCY } from "#src/services/shared/constants";
 import { forEachConcurrently } from "#src/services/shared/forEachConcurrently";
-import { readWikiFile } from "genshin-persona/src/services/readWikiFile.ts";
+import { readWikiFile } from "genshin-persona/src/services/wiki/readWikiFile.ts";
 import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 

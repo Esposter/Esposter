@@ -5,9 +5,9 @@ import type { VoiceLanguage } from "#src/models/VoiceLanguage";
 import { MAX_REFERENCE_SECONDS, VOICE_SAMPLE_RATE } from "#src/services/constants";
 import { cutReferenceClip } from "#src/services/cutReferenceClip";
 import { getReferencePath } from "#src/services/getReferencePath";
-import { readLongestStoryStem } from "#src/services/readLongestStoryStem";
-import { readWikiReferenceClip } from "#src/services/readWikiReferenceClip";
 import { resampleClip } from "#src/services/resampleClip";
+import { readLongestStoryStem } from "#src/services/wiki/readLongestStoryStem";
+import { readWikiReferenceClip } from "#src/services/wiki/readWikiReferenceClip";
 import { existsSync, readFileSync } from "node:fs";
 
 // One character's reference in one dub, fetched from the wiki the first time it is needed and cached in the state

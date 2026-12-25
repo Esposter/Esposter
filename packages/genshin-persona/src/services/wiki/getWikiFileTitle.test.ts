@@ -1,5 +1,5 @@
 import { VoiceLanguage } from "#src/models/VoiceLanguage";
-import { getWikiFileTitle } from "#src/services/getWikiFileTitle";
+import { getWikiFileTitle } from "#src/services/wiki/getWikiFileTitle";
 import { describe, expect, test } from "vitest";
 
 describe(getWikiFileTitle, () => {

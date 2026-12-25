@@ -7,8 +7,8 @@ import { TEST_FILENAME } from "#src/services/constants.test";
 import { cutReferenceClip } from "#src/services/cutReferenceClip";
 import { getReferencePath } from "#src/services/getReferencePath";
 import { readReferenceClip } from "#src/services/readReferenceClip";
-import { readWikiReferenceClip } from "#src/services/readWikiReferenceClip";
 import { resampleClip } from "#src/services/resampleClip";
+import { readWikiReferenceClip } from "#src/services/wiki/readWikiReferenceClip";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -16,7 +16,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/cutReferenceClip"), () => ({ cutReferenceClip: vi.fn<typeof cutReferenceClip>() }));
 vi.mock(import("#src/services/getReferencePath"), () => ({ getReferencePath: vi.fn<typeof getReferencePath>() }));
-vi.mock(import("#src/services/readWikiReferenceClip"), () => ({
+vi.mock(import("#src/services/wiki/readWikiReferenceClip"), () => ({
   readWikiReferenceClip: vi.fn<typeof readWikiReferenceClip>(),
 }));
 vi.mock(import("#src/services/resampleClip"), () => ({ resampleClip: vi.fn<typeof resampleClip>() }));

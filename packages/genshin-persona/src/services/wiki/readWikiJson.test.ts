@@ -1,5 +1,5 @@
 import { WIKI_ORIGIN } from "#src/services/constants";
-import { readWikiJson } from "#src/services/readWikiJson";
+import { readWikiJson } from "#src/services/wiki/readWikiJson";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(readWikiJson, () => {

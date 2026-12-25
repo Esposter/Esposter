@@ -3,8 +3,8 @@ import { REFERENCE_SCRATCH_DIRECTORY } from "#src/services/genshinParity/shared/
 import { getReferencePlateFilePath } from "#src/services/genshinParity/shared/getReferencePlateFilePath";
 import { getScratchPlatePath } from "#src/services/genshinParity/shared/getScratchPlatePath";
 import { getScratchReferencePath } from "#src/services/genshinParity/shared/getScratchReferencePath";
-import { readWikiFile } from "genshin-persona/src/services/readWikiFile.ts";
-import { readWikiFileUrls } from "genshin-persona/src/services/readWikiFileUrls.ts";
+import { readWikiFile } from "genshin-persona/src/services/wiki/readWikiFile.ts";
+import { readWikiFileUrls } from "genshin-persona/src/services/wiki/readWikiFileUrls.ts";
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";

@@ -1,5 +1,5 @@
 import { TravelerGender } from "#src/generated/genshinText/models/TravelerGender";
-import { parseWikiTravelerLines } from "#src/services/parseWikiTravelerLines";
+import { parseWikiTravelerLines } from "#src/services/wiki/parseWikiTravelerLines";
 import { describe, expect, test } from "vitest";
 
 describe(parseWikiTravelerLines, () => {

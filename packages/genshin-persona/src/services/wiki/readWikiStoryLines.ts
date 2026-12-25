@@ -1,9 +1,9 @@
 import type { WikiStoryLine } from "#src/models/WikiStoryLine";
 
 import { CharacterNameTravelerTwinMap } from "#src/services/cards/CharacterNameTravelerTwinMap";
-import { parseWikiStoryLines } from "#src/services/parseWikiStoryLines";
-import { parseWikiTravelerLines } from "#src/services/parseWikiTravelerLines";
-import { readWikiPageText } from "#src/services/readWikiPageText";
+import { parseWikiStoryLines } from "#src/services/wiki/parseWikiStoryLines";
+import { parseWikiTravelerLines } from "#src/services/wiki/parseWikiTravelerLines";
+import { readWikiPageText } from "#src/services/wiki/readWikiPageText";
 
 const VOICE_OVERS_SUBPAGE = "/Voice-Overs";
 // The page the twins share, under the name the wiki gives the pair

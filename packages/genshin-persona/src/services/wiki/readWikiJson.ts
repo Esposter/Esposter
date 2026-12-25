@@ -1,5 +1,5 @@
 import { WIKI_FETCH_TIMEOUT_MS, WIKI_USER_AGENT } from "#src/services/constants";
-import { readBoundedBody } from "#src/services/readBoundedBody";
+import { readBoundedBody } from "#src/services/wiki/readBoundedBody";
 
 // Every read the plugin makes of the wiki's API goes through here: the user agent the wiki asks a client to name itself
 // By, and the timeout that keeps a host which takes the connection and never finishes from holding the hook a reply

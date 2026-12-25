@@ -1,9 +1,9 @@
 import type { WikiStoryLine } from "#src/models/WikiStoryLine";
 
-import { getWikiFileStem } from "#src/services/getWikiFileStem";
-import { parseWikiTemplateLines } from "#src/services/parseWikiTemplateLines";
 import { getPlainLineText } from "#src/services/replies/getPlainLineText";
-import { sliceWikiTemplate } from "#src/services/sliceWikiTemplate";
+import { getWikiFileStem } from "#src/services/wiki/getWikiFileStem";
+import { parseWikiTemplateLines } from "#src/services/wiki/parseWikiTemplateLines";
+import { sliceWikiTemplate } from "#src/services/wiki/sliceWikiTemplate";
 
 // The story template holds the lines a reply is spoken in the register of; the combat template after it is left
 // Out, and a page without one lists no lines

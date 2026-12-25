@@ -1,5 +1,5 @@
 import { WIKI_FETCH_TIMEOUT_MS, WIKI_FILE_MAX_BYTES, WIKI_FILE_REQUEST_HEADERS } from "#src/services/constants";
-import { readBoundedBody } from "#src/services/readBoundedBody";
+import { readBoundedBody } from "#src/services/wiki/readBoundedBody";
 import { request } from "node:https";
 
 // One file off the wiki's file host, whole, or nothing for a response that is not it — a status other than OK, a

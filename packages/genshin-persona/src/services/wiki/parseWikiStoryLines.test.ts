@@ -1,4 +1,4 @@
-import { parseWikiStoryLines } from "#src/services/parseWikiStoryLines";
+import { parseWikiStoryLines } from "#src/services/wiki/parseWikiStoryLines";
 import { describe, expect, test } from "vitest";
 
 describe(parseWikiStoryLines, () => {

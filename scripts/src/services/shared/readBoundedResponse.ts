@@ -1,5 +1,5 @@
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { readBoundedBody } from "genshin-persona/src/services/readBoundedBody.ts";
+import { readBoundedBody } from "genshin-persona/src/services/wiki/readBoundedBody.ts";
 
 // A checked response's body, read through the one bounded reader: a body past `maxBytes` throws as a refusal does, so a
 // Caller never holds an answer it did not bound. `name` is the request the body answers, which the refusal names. The

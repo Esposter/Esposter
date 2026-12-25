@@ -11,11 +11,11 @@ import { MIN_CLIP_SECONDS, MODEL_SAMPLE_RATE } from "#src/services/voiceMatch/co
 import { chunk } from "@esposter/shared";
 import { MAX_REFERENCE_SECONDS, VOICE_SAMPLE_RATE } from "genshin-persona/src/services/constants.ts";
 import { cutReferenceClip } from "genshin-persona/src/services/cutReferenceClip.ts";
-import { getWikiFileTitle } from "genshin-persona/src/services/getWikiFileTitle.ts";
-import { readWikiFile } from "genshin-persona/src/services/readWikiFile.ts";
-import { readWikiFileUrls } from "genshin-persona/src/services/readWikiFileUrls.ts";
-import { readWikiStoryLines } from "genshin-persona/src/services/readWikiStoryLines.ts";
 import { resampleClip } from "genshin-persona/src/services/resampleClip.ts";
+import { getWikiFileTitle } from "genshin-persona/src/services/wiki/getWikiFileTitle.ts";
+import { readWikiFile } from "genshin-persona/src/services/wiki/readWikiFile.ts";
+import { readWikiFileUrls } from "genshin-persona/src/services/wiki/readWikiFileUrls.ts";
+import { readWikiStoryLines } from "genshin-persona/src/services/wiki/readWikiStoryLines.ts";
 
 // Every story line of one character in one dub, fetched from the wiki — the same files the plugin fetches a
 // Reference from — decoded, cut to the character's own voice as the plugin cuts it, measured and dropped. A line

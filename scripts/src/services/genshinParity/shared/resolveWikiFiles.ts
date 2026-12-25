@@ -3,7 +3,7 @@ import { getPath } from "#src/services/genshinParity/shared/getPath";
 import { writeWikiFiles } from "#src/services/genshinParity/shared/writeWikiFiles";
 import { MAX_WIKI_TITLES_PER_QUERY } from "#src/services/shared/constants";
 import { chunk } from "@esposter/shared";
-import { readWikiFileUrls } from "genshin-persona/src/services/readWikiFileUrls.ts";
+import { readWikiFileUrls } from "genshin-persona/src/services/wiki/readWikiFileUrls.ts";
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 

@@ -9,7 +9,7 @@ import { readTimeZone } from "#src/services/genshinAssets/wish/readTimeZone";
 import { readValue } from "#src/services/genshinAssets/wish/readValue";
 import { WishEventKindFeaturedParametersMap } from "#src/services/genshinAssets/wish/WishEventKindFeaturedParametersMap";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { sliceWikiTemplate } from "genshin-persona/src/services/sliceWikiTemplate.ts";
+import { sliceWikiTemplate } from "genshin-persona/src/services/wiki/sliceWikiTemplate.ts";
 
 const TEMPLATE_START = "{{Wish\n";
 const POOL_TEMPLATE_START = "{{Wish Pool\n";

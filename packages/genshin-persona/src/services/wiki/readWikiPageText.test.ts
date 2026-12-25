@@ -1,4 +1,4 @@
-import { readWikiPageText } from "#src/services/readWikiPageText";
+import { readWikiPageText } from "#src/services/wiki/readWikiPageText";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 describe(readWikiPageText, () => {
