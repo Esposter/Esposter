@@ -14,14 +14,13 @@ import { fitTerrainPlateaus } from "#src/services/genshinAssets/fit/fitTerrainPl
 import { fitTerrainResidual } from "#src/services/genshinAssets/fit/fitTerrainResidual";
 import { fitTerrainResidualFade } from "#src/services/genshinAssets/fit/fitTerrainResidualFade";
 import { fitTerrainRidges } from "#src/services/genshinAssets/fit/fitTerrainRidges";
-import { getTerrainResidualShare } from "#src/services/genshinAssets/fit/getTerrainResidualShare";
 import { mapTerrainResidualGrid } from "#src/services/genshinAssets/fit/mapTerrainResidualGrid";
 import { readGroundFootprints } from "#src/services/genshinAssets/fit/readGroundFootprints";
 import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 import { selectBarSamples } from "#src/services/genshinAssets/fit/selectBarSamples";
 import { smoothTerrainGrid } from "#src/services/genshinAssets/fit/smoothTerrainGrid";
 import { toGroundPieceSamples } from "#src/services/genshinAssets/fit/toGroundPieceSamples";
-import { FITTED_DECIMALS, GROUND_GATE_SAMPLES } from "#src/services/genshinAssets/shared/constants";
+import { GROUND_GATE_SAMPLES } from "#src/services/genshinAssets/shared/constants";
 import { computeExtentGap } from "#src/services/genshinAssets/world/computeExtentGap";
 import { toCapitalWorldPlace } from "#src/services/genshinAssets/world/toCapitalWorldPlace";
 import { toPointExtent } from "#src/services/genshinAssets/world/toPointExtent";
@@ -133,31 +132,15 @@ export const fitGroundPiece = async (piece: GroundPiece, source: GroundSource): 
     clearings: footprints.map(({ radius, x, z }) => ({ falloff: GROUND_FADE_CELL_SIZE, radius, x, z })),
   };
   const getFadeWeight = (x: number, z: number): number => sampleTerrainResidualFade(fade, x, z);
-  const fittedResidual = { ...fitTerrainResidual(remainder, getFadeWeight), fade };
-  const getFeaturedHeight = createTerrainShapeHeight({ ...hills, features });
-  const unfadedMisses = computeMisses(naturalGrid, getFeaturedHeight);
-  const barMisses = selectBarSamples(unfadedMisses);
-  // The residual is drawn no stronger than the gate leaves room for over the ground it is drawn on, its amplitude
-  // Rounded down so the centimetre kept never carries the ground past the gate
-  const getFittedHeight = createTerrainShapeHeight({ ...hills, features, residual: fittedResidual });
-  const fittedHeights = mapTerrainResidualGrid(naturalGrid, (x, z, height) =>
-    Number.isFinite(height) ? getFittedHeight(x, z) - getFeaturedHeight(x, z) : Number.NaN,
-  );
-  const residualShare = getTerrainResidualShare([...barMisses], [...selectBarSamples(fittedHeights)], gate);
-  const residual =
-    residualShare < 1
-      ? {
-          ...fittedResidual,
-          amplitude:
-            Math.floor(fittedResidual.amplitude * residualShare * 10 ** FITTED_DECIMALS) / 10 ** FITTED_DECIMALS,
-        }
-      : fittedResidual;
+  const residual = { ...fitTerrainResidual(remainder, getFadeWeight), fade };
   const getGroundHeight = createTerrainShapeHeight({ ...hills, features, residual });
+  const getFeaturedHeight = createTerrainShapeHeight({ ...hills, features });
   const groundMisses = computeMisses(naturalGrid, getGroundHeight);
   // The composed ground against the tiles inside the cities, their tiers and walls among them
   const cityMisses = mapTerrainResidualGrid(tileGrid, (x, z, height) =>
     getCityDistance(x, z) === 0 ? getGroundHeight(x, z) - height : Number.NaN,
   ).values.filter((sample) => Number.isFinite(sample));
+  const unfadedMisses = computeMisses(naturalGrid, getFeaturedHeight);
   const drawnResidual = mapTerrainResidualGrid(heightGrid, (x, z, height) =>
     Number.isFinite(height) ? getGroundHeight(x, z) - getFeaturedHeight(x, z) : Number.NaN,
   );
@@ -166,7 +149,7 @@ export const fitGroundPiece = async (piece: GroundPiece, source: GroundSource): 
   const fadeWeights = mapTerrainResidualGrid(heightGrid, (x, z, height) =>
     Number.isFinite(height) ? getFadeWeight(x, z) : Number.NaN,
   );
-  const bar = roundFitted(computeRootMeanSquare(barMisses));
+  const bar = roundFitted(computeRootMeanSquare(selectBarSamples(unfadedMisses)));
   const isHeld = bar <= gate;
   const getBandsReport = (
     grid: TerrainResidualGrid,
@@ -196,7 +179,7 @@ export const fitGroundPiece = async (piece: GroundPiece, source: GroundSource): 
         `${key}: a gate of ${gate} metres, the RMS of its own detail finer than ${GROUND_STEP} metres over ${detailSamples.length} samples`,
         `${key}: the bar, its hills and features ${bar} metres over its own ground against the gate's ${gate}, ${isHeld ? "held" : "missed, refused"}`,
         `${key}: ${hills.hills.length} hills, ${getBandsReport(computeMisses(naturalGrid, getHillsHeight), computeRootMeanSquare, " metres")} from its centre`,
-        `${key}: ${plateaus.features.length} plateaus, ${cliffs.features.length} cliffs and ${ridges.length} ridges, a residual of ${residual.amplitude} metres at a ${residual.scale} metre scale${residualShare < 1 ? `, held down from ${fittedResidual.amplitude} to the room its gate leaves` : ""}`,
+        `${key}: ${plateaus.features.length} plateaus, ${cliffs.features.length} cliffs and ${ridges.length} ridges, a residual of ${residual.amplitude} metres at a ${residual.scale} metre scale`,
         `${key}: the residual's fade over ${fade.weights.length} cells of ${GROUND_FADE_CELL_SIZE} metres, ${getShareReport((weight) => weight === 0)} at none, ${getShareReport((weight) => weight > 0 && weight < 1)} between and ${getShareReport((weight) => weight === 1)} at one, its mean weight ${getBandsReport(fadeWeights, computeMean, "")}`,
         `${key}: composed ${getBandsReport(groundMisses, computeRootMeanSquare, " metres")}, ${roundFitted(computeRootMeanSquare(groundMisses.values))} over its samples and ${roundFitted(computeRootMeanSquare(unfadedMisses.values))} without its residual`,
         `${key}: places cleared of the residual, ${footprints

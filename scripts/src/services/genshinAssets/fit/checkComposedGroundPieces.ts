@@ -1,10 +1,10 @@
+import type { ComposedRegion } from "#src/models/genshinAssets/fit/ComposedRegion";
 import type { GroundPieceFit } from "#src/models/genshinAssets/fit/GroundPieceFit";
 import type { RegionGround } from "genshin-world";
 
+import { createComposedGroundHeight } from "#src/services/genshinAssets/fit/createComposedGroundHeight";
 import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 import { computeRootMeanSquare } from "#src/services/recreation/statistics/computeRootMeanSquare";
-import { toLaidGround } from "genshin-world/definitions";
-import { createWorldHeight } from "genshin-world/worldHeight";
 
 export interface ComposedGroundPieceCheck {
   bar: number;
@@ -18,14 +18,11 @@ export interface ComposedGroundPieceCheck {
 // It holds when at or under the gate its own fit gave it.
 export const checkComposedGroundPieces = (
   base: [RegionGround, ...RegionGround[]],
-  region: { areas: { id: string; outline: { x: number; z: number }[] }[]; id: string },
-  held: GroundPieceFit[],
+  region: ComposedRegion,
+  held: readonly GroundPieceFit[],
 ): ComposedGroundPieceCheck[] => {
   const measured = held.flatMap((fit) => (fit.measure ? [{ fit, measure: fit.measure }] : []));
-  const getHeight = createWorldHeight(
-    base,
-    measured.map(({ fit, measure }) => toLaidGround(fit.key, measure.ground, [region])),
-  );
+  const getHeight = createComposedGroundHeight(base, region, held);
   return measured.map(({ fit, measure }) => {
     const bar = roundFitted(computeRootMeanSquare(measure.samples.map(({ height, x, z }) => getHeight(x, z) - height)));
     return { bar, fit, gate: measure.gate, isHeld: bar <= measure.gate };
