@@ -1,8 +1,8 @@
 import { MODULE_EXTENSION, PERSONA_CARDS_DIRECTORY } from "#src/services/constants";
 import { getPersonaCardName } from "#src/services/getPersonaCardName";
 import { getSpokenLine } from "#src/services/getSpokenLine";
-import { readGenshinDb } from "#src/services/readGenshinDb";
 import { readPersonaCard } from "#src/services/readPersonaCard";
+import { readGenshinDb } from "#src/services/roster/readGenshinDb";
 import { readdirSync } from "node:fs";
 import { extname } from "node:path";
 import { describe, expect, test } from "vitest";

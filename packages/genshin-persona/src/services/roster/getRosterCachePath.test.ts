@@ -1,5 +1,5 @@
 import { ROSTER_CACHE_PREFIX, STATE_DIRECTORY } from "#src/services/constants";
-import { getRosterCachePath } from "#src/services/getRosterCachePath";
+import { getRosterCachePath } from "#src/services/roster/getRosterCachePath";
 import { basename } from "node:path";
 import { describe, expect, test } from "vitest";
 

@@ -1,7 +1,7 @@
 import type { Character } from "#src/models/Character";
 
 import { ROSTER_CACHE_EXTENSION, ROSTER_CACHE_PREFIX, STATE_DIRECTORY } from "#src/services/constants";
-import { getRosterCachePath } from "#src/services/getRosterCachePath";
+import { getRosterCachePath } from "#src/services/roster/getRosterCachePath";
 import { writeStateFile } from "#src/services/writeStateFile";
 import { readdirSync, rmSync } from "node:fs";
 import { basename, join } from "node:path";

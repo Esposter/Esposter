@@ -3,9 +3,9 @@ import type { Localization } from "#src/models/Localization";
 import { GameLanguages } from "#src/generated/genshinText/models/GameLanguage";
 import english from "#src/localizations/english";
 import { DEFAULT_LANGUAGE, LOCALIZATIONS_DIRECTORY } from "#src/services/constants";
-import { readGenshinDb } from "#src/services/readGenshinDb";
 import { readPersonaCard } from "#src/services/readPersonaCard";
 import { readPersonaModule } from "#src/services/readPersonaModule";
+import { readGenshinDb } from "#src/services/roster/readGenshinDb";
 import { describe, expect, test } from "vitest";
 
 // A module is data rather than behaviour, so what is checked is the ways its data can be wrong without anything

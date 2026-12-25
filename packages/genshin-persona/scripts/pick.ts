@@ -8,11 +8,11 @@ import { readInterfaceLanguage } from "#src/services/readInterfaceLanguage";
 import { readLocalization } from "#src/services/readLocalization";
 import { readPersonaCard } from "#src/services/readPersonaCard";
 import { readReplyLanguage } from "#src/services/readReplyLanguage";
-import { readRoster } from "#src/services/readRoster";
 import { readStdinSessionId } from "#src/services/readStdinSessionId";
 import { readVoiceRemark } from "#src/services/readVoiceRemark";
 import { registerQuietExit } from "#src/services/registerQuietExit";
 import { resolveSessionCharacter } from "#src/services/resolveSessionCharacter";
+import { readRoster } from "#src/services/roster/readRoster";
 
 // A session no character can be found for — the data unreadable, or a roster with no birthday on it — starts with
 // No card, and the output style answers plainly

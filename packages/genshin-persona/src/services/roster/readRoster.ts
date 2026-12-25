@@ -2,10 +2,10 @@ import type { Character } from "#src/models/Character";
 
 import { getCanonicalLanguage } from "#src/generated/genshinText/services/getCanonicalLanguage";
 import { DEFAULT_LANGUAGE } from "#src/services/constants";
-import { readGenshinDb } from "#src/services/readGenshinDb";
-import { readGenshinDbVersion } from "#src/services/readGenshinDbVersion";
-import { readRosterCache } from "#src/services/readRosterCache";
-import { writeRosterCache } from "#src/services/writeRosterCache";
+import { readGenshinDb } from "#src/services/roster/readGenshinDb";
+import { readGenshinDbVersion } from "#src/services/roster/readGenshinDbVersion";
+import { readRosterCache } from "#src/services/roster/readRosterCache";
+import { writeRosterCache } from "#src/services/roster/writeRosterCache";
 
 // The roster is read once per installed version and interface language and kept beside the plugin's other state,
 // Since loading the game-data package is the cost `readGenshinDb` names. Both are in the cache's name, so a

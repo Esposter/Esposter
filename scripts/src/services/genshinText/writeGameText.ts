@@ -21,7 +21,7 @@ import { readVoiceLineFetters } from "#src/services/genshinText/readVoiceLineFet
 import { writeGeneratedFile } from "#src/services/genshinText/writeGeneratedFile";
 import { toJson } from "#src/services/shared/toJson";
 import { InvalidOperationError, Operation } from "@esposter/shared";
-import { readGenshinDb } from "genshin-persona/src/services/readGenshinDb.ts";
+import { readGenshinDb } from "genshin-persona/src/services/roster/readGenshinDb.ts";
 import { GameLanguage, GameLanguages, GameTextKeys } from "genshin-text";
 import { mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";

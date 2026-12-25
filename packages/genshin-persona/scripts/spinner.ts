@@ -1,8 +1,8 @@
-import { findCharacterByName } from "#src/services/findCharacterByName";
 import { readInterfaceLanguage } from "#src/services/readInterfaceLanguage";
 import { readPersonaCard } from "#src/services/readPersonaCard";
-import { readRoster } from "#src/services/readRoster";
 import { readSpinner } from "#src/services/readSpinner";
+import { findCharacterByName } from "#src/services/roster/findCharacterByName";
+import { readRoster } from "#src/services/roster/readRoster";
 import { runHookCommand } from "#src/services/runHookCommand";
 import { defineCommand } from "citty";
 

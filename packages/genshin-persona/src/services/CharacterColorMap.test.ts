@@ -1,5 +1,5 @@
 import { CharacterColorMap } from "#src/services/CharacterColorMap";
-import { readGenshinDb } from "#src/services/readGenshinDb";
+import { readGenshinDb } from "#src/services/roster/readGenshinDb";
 import { describe, expect, test } from "vitest";
 
 // The map is data, so what is checked is the two ways a row can be wrong without anything failing at runtime: a

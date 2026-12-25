@@ -3,7 +3,7 @@ import type { GenshinContext } from "#src/models/GenshinContext";
 import { SESSION_ID_ENVIRONMENT_VARIABLE } from "#src/services/constants";
 import { readInterfaceLanguage } from "#src/services/readInterfaceLanguage";
 import { readLocalization } from "#src/services/readLocalization";
-import { readRoster } from "#src/services/readRoster";
+import { readRoster } from "#src/services/roster/readRoster";
 
 export const readGenshinContext = async (): Promise<GenshinContext> => {
   const language = readInterfaceLanguage();

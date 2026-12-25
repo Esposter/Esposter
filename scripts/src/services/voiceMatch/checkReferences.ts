@@ -1,8 +1,8 @@
 import { readMissingReferences } from "#src/services/voiceMatch/readMissingReferences";
 import { DEFAULT_LANGUAGE } from "genshin-persona/src/services/constants.ts";
 import { getCharacterReference } from "genshin-persona/src/services/getCharacterReference.ts";
-import { readCardedRoster } from "genshin-persona/src/services/readCardedRoster.ts";
-import { readRoster } from "genshin-persona/src/services/readRoster.ts";
+import { readCardedRoster } from "genshin-persona/src/services/roster/readCardedRoster.ts";
+import { readRoster } from "genshin-persona/src/services/roster/readRoster.ts";
 
 // `--check` measures nothing: it asks the wiki whether the line each character is read from — the card's, else
 // The map's — is still a file in every dub, since a stem measured in one dub serves the others by the template's

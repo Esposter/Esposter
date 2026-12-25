@@ -29,6 +29,6 @@ A character with no card is fully usable — the data alone is a persona — whi
 
 ## Key files
 
-| File                                                  | Role                                                                                                                   |
-| :---------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-persona/src/services/readRoster.ts` | The identity records and the localized ones, matched on the package's id and cached under the version and the language |
+| File                                                         | Role                                                                                                                   |
+| :----------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| `packages/genshin-persona/src/services/roster/readRoster.ts` | The identity records and the localized ones, matched on the package's id and cached under the version and the language |

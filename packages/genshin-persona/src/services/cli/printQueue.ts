@@ -2,7 +2,7 @@ import type { CardedCharacter } from "#src/models/CardedCharacter";
 import type { GenshinContext } from "#src/models/GenshinContext";
 
 import { getRosterLine } from "#src/services/cli/getRosterLine";
-import { readCardedRoster } from "#src/services/readCardedRoster";
+import { readCardedRoster } from "#src/services/roster/readCardedRoster";
 
 // An authoring queue prints the characters that meet it newest first, so a patch's arrivals are at the top
 export const printQueue = async (

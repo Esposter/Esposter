@@ -1,5 +1,5 @@
 import { createCharacter } from "#src/services/createCharacter.test";
-import { findCharacterByName } from "#src/services/findCharacterByName";
+import { findCharacterByName } from "#src/services/roster/findCharacterByName";
 import { describe, expect, test } from "vitest";
 
 describe(findCharacterByName, () => {

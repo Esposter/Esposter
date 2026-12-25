@@ -1,4 +1,4 @@
-import type { readGenshinDb } from "genshin-persona/src/services/readGenshinDb.ts";
+import type { readGenshinDb } from "genshin-persona/src/services/roster/readGenshinDb.ts";
 
 import { GENSHIN_TEXT_GENERATED_DIRECTORY } from "#src/services/genshinText/constants";
 import { readManualTextMap } from "#src/services/genshinText/readManualTextMap";
@@ -16,7 +16,7 @@ vi.mock(import("#src/services/genshinText/readManualTextMap"));
 vi.mock(import("#src/services/genshinText/readSdkText"));
 vi.mock(import("#src/services/genshinText/readTextMap"));
 vi.mock(import("#src/services/genshinText/readVoiceLineFetters"));
-vi.mock(import("genshin-persona/src/services/readGenshinDb.ts"), () => ({
+vi.mock(import("genshin-persona/src/services/roster/readGenshinDb.ts"), () => ({
   readGenshinDb: (() => ({ characters: () => [], voiceovers: () => undefined })) as unknown as typeof readGenshinDb,
 }));
 vi.mock(import("node:fs"), async (importOriginal) => ({

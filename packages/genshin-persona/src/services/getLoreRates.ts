@@ -3,7 +3,7 @@ import type { LoreRate } from "#src/models/LoreRate";
 import type { ChoiceResponse } from "@typesafe-ai/sdk";
 
 import { LORE_CHART_ROWS } from "#src/services/constants";
-import { findCharacterByName } from "#src/services/findCharacterByName";
+import { findCharacterByName } from "#src/services/roster/findCharacterByName";
 
 // The rows the welcome's chart shows: the tier's choice first, then the runners-up by probability, at most the chart's
 // Rows

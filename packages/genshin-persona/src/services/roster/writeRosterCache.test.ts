@@ -1,6 +1,6 @@
 import { STATE_DIRECTORY } from "#src/services/constants";
-import { getRosterCachePath } from "#src/services/getRosterCachePath";
-import { writeRosterCache } from "#src/services/writeRosterCache";
+import { getRosterCachePath } from "#src/services/roster/getRosterCachePath";
+import { writeRosterCache } from "#src/services/roster/writeRosterCache";
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";

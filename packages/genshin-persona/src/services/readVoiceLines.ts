@@ -7,7 +7,7 @@ import { getCanonicalLanguage } from "#src/generated/genshinText/services/getCan
 import { CharacterNameTravelerTwinMap } from "#src/services/CharacterNameTravelerTwinMap";
 import { DEFAULT_LANGUAGE } from "#src/services/constants";
 import { getPlainLineText } from "#src/services/getPlainLineText";
-import { readGenshinDb } from "#src/services/readGenshinDb";
+import { readGenshinDb } from "#src/services/roster/readGenshinDb";
 
 // Every line the character speaks in the interface language, as a person reads it; `checkIsOwnVoiceLine` is the
 // Authoring command's cut. The lines are the game data's, or — for a character the data package carries no lines

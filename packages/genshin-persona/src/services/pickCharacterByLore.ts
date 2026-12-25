@@ -3,12 +3,12 @@ import type { LorePick } from "#src/models/LorePick";
 
 import { LORE_PICK_TIMEOUT_MS } from "#src/services/constants";
 import { drawLoreChoice } from "#src/services/drawLoreChoice";
-import { findCharacterByName } from "#src/services/findCharacterByName";
 import { getLorePickRequest } from "#src/services/getLorePickRequest";
 import { getMoment } from "#src/services/getMoment";
 import { pruneStalePickRecords } from "#src/services/pruneStalePickRecords";
-import { readCardedRoster } from "#src/services/readCardedRoster";
 import { readPickRecords } from "#src/services/readPickRecords";
+import { findCharacterByName } from "#src/services/roster/findCharacterByName";
+import { readCardedRoster } from "#src/services/roster/readCardedRoster";
 import { TypeSafeClient } from "@typesafe-ai/sdk";
 
 // The one place the plugin waits on a network, one attempt with a short ceiling: a start that cannot reach the
