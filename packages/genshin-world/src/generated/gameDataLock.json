@@ -2385,10 +2385,10 @@
       "sha256": "750103fc7eac45e2c190992e5afad1772f251d6fc25b1681c9f41e12afb13de3"
     },
     "regions/liyue/palette": {
-      "bytes": 731,
+      "bytes": 769,
       "extension": ".json",
       "scope": "regions/liyue/palette",
-      "sha256": "29af7d7b8709764cf6c8be8dc6f78575d55af86b2a508085abbbfebfa7bc65cf"
+      "sha256": "d50a258777fd304d25f3d8943d7791685253e0e081cb49d5ffe420a7b9b3a0ea"
     },
     "regions/liyue/plants": {
       "bytes": 722348,
