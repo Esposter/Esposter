@@ -11,6 +11,7 @@ import {
   WEAPON_DECIMALS,
   WEAPON_MIN_RADIUS,
   WEAPON_MIN_SECTION_COUNT,
+  WEAPON_MIN_SECTION_HEIGHT,
   WEAPON_SECTION_HEIGHT,
 } from "#src/services/genshinAssets/shared/constants";
 import { Color, Matrix4, Quaternion, Triangle, Vector3 } from "three";
@@ -50,7 +51,7 @@ export const fitMeshCuts = (
   // The sections overrun or fall short of both ends alike rather than being squeezed to fit
   const height =
     roundFitted(Math.min(WEAPON_SECTION_HEIGHT, (head - foot) / WEAPON_MIN_SECTION_COUNT), WEAPON_DECIMALS) ||
-    WEAPON_MIN_RADIUS;
+    WEAPON_MIN_SECTION_HEIGHT;
   const sectionCount = Math.max(1, Math.round((head - foot) / height));
   const start = (foot + head - sectionCount * height) / 2;
   const heights = Array.from({ length: sectionCount }, (_height, index) => start + (index + 0.5) * height);

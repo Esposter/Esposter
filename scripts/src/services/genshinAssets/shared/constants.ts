@@ -411,6 +411,8 @@ export const WEAPON_SECTION_HEIGHT = 0.005;
 export const WEAPON_MIN_SECTION_COUNT = 4;
 export const WEAPON_ANGLE_COUNT = 12;
 export const WEAPON_MIN_RADIUS = 0.0001;
+// A section too thin to round to `WEAPON_DECIMALS` still stands this tall, the least a record keeps
+export const WEAPON_MIN_SECTION_HEIGHT = 0.0001;
 export const WEAPON_DECIMALS = 4;
 export const WEAPON_SCORE_SAMPLE_COUNT = 1000;
 export const WEAPON_FIT_DISTANCE_METRES = 0.003;
