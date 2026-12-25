@@ -28,6 +28,32 @@ const createLoop = (registry: SceneRegistry, options: { onReady?: () => void } =
   );
 
 describe(createSceneLoop, () => {
+  test("after-draw readers wait through skipped and failed draws until a frame succeeds", () => {
+    expect.hasAssertions();
+
+    const registry = createRegistry(new PerspectiveCamera());
+    const reader = vi.fn<() => void>();
+    registry.framesDrawn.add({ callback: reader });
+    const draw = vi
+      .fn<() => boolean>()
+      .mockReturnValueOnce(false)
+      .mockImplementationOnce(() => {
+        throw new Error("draw failed");
+      })
+      .mockReturnValue(true);
+    registry.draws.push({ draw });
+    const loop = createLoop(registry);
+    loop.resize({ height: 1, width: 1 });
+    loop.advance();
+    loop.advance();
+
+    expect(reader).not.toHaveBeenCalled();
+
+    loop.advance();
+
+    expect(reader).toHaveBeenCalledTimes(1);
+  });
+
   // Upstream: tres #607. A callback that unmounts a later piece must not leave that piece's callback to run this frame
   test("a frame callback an earlier callback removed this frame does not run", () => {
     expect.hasAssertions();

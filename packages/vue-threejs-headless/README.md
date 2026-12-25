@@ -25,7 +25,7 @@ Design notes live in [the specs](https://github.com/Esposter/Esposter/tree/main/
 - `SceneGroup`, `SceneObject`, `SceneMesh`, `ScenePerspectiveCamera`, `SceneAmbientLight` and `SceneDirectionalLight` are the scene pieces that attach an object to the one above them. `SceneGroup`, `SceneObject`, `SceneMesh`, `ScenePerspectiveCamera` and `SceneDirectionalLight` take the transform props `position`, `rotation`, `scale`, `isVisible` and `renderOrder`, and `SceneAmbientLight` takes only `intensity`. `SceneBoxGeometry` and `SceneStandardMaterial` attach nothing: each gives the `SceneMesh` above it its geometry or its material. `SceneMesh` also takes the `geometry` and `material` it draws, which it never disposes, its shadow flags `isCastingShadow` and `isReceivingShadow`, and the `userData` record it is given.
 - `useSceneCanvas(canvas, options)` is the composable under `SceneCanvas`, for a host written in script. It returns the context its pieces read.
 - `useSceneContext()`, `useSceneObject`, `useSceneGroup` and `useSceneCamera` are the composables the pieces call, and `useSceneOwned` returns the `own` function that disposes what a piece created.
-- `useSceneFrame(callback, priority?)` runs a callback before each draw, lowest priority first, `useSceneFrameDrawn` runs one after the draw, and `useSceneDraw` replaces the draw.
+- `useSceneFrame(callback, priority?)` runs a callback before each draw, lowest priority first, `useSceneFrameDrawn` runs one after a successful frame draw, and `useSceneDraw` replaces the draw.
 - `SceneRoot` makes an object other than the canvas's scene the parent its pieces attach to, and attaches nothing itself.
 
 ## <a name="getting-started">🚀 Getting Started</a>

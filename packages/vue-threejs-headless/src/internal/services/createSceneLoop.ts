@@ -120,6 +120,7 @@ export const createSceneLoop = (
         return false;
       },
     );
+    if (!isDrawn) return;
     for (const { callback } of registry.framesDrawn)
       runIsolated(() => {
         callback(clock);
