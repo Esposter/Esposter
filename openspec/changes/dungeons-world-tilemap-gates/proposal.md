@@ -2,7 +2,7 @@
 
 ## Intent
 
-The tilemap's pressure gates are declared once per tilemap, beside its other per-map facts, so no caller tests for the Home map.
+The tilemap's pressure gates are declared once per tilemap, beside its other per-map facts, so the gate wiring no longer tests for the Home map. The Home-only bounds rule in the map component is a camera rule and stays, with its reason written beside it (design decision 3).
 
 ## Why
 
@@ -12,7 +12,7 @@ The Home pressure gate is wired by a Home-only ternary inside `createWorldGridEn
 
 - The gates of each tilemap are declared with its per-map facts, not tested by key in the engine factory.
 - The map component mounts the gate markers from that declaration, not from a Home comparison.
-- The bounds rule in the map component is decided in the same place, or stays a Home rule with its reason written beside it.
+- The bounds rule in the map component stays a Home rule, and its reason is written beside it.
 
 ## Capabilities
 
@@ -22,5 +22,6 @@ None. The behaviour a player sees does not change; this is a refactor of where t
 
 - `apps/web/app/services/dungeons/gridEngine/createWorldGridEngine.ts`
 - `apps/web/app/services/dungeons/tilemap/TilemapMetadataMap.ts`
+- `apps/web/app/services/dungeons/tilemap/createTilemapAssets.ts`
 - `apps/web/app/components/Dungeons/World/Map/Index.vue`
 - `apps/web/app/services/dungeons/gridEngine/constants.ts`
