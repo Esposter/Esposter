@@ -18,7 +18,7 @@ The page builder's keys. Each key the editor and the canvas take is a registered
 
 **Enter and the canvas's arrows are listed, never bound.** A focused button or link takes Enter as its own activation, and a bound hotkey always prevents its default and cannot skip a control, so the shell takes Enter itself and passes over a control target. The arrows also walk the layers tree and the palette in the same window, so only the frame takes them.
 
-**The frame is a document of its own.** The canvas is a sandboxed iframe, and a key pressed in it never reaches the window that `useCommands` binds on. So the frame takes its three keys itself and hands every other key to the editor, which presses it again on the window where the commands are bound. A key the frame hands on that a command takes prevents its default in the frame too, and a key no command takes keeps it. This hand-off is the one place the keys leave the library's mechanism, and it is kept to the single forward.
+**The frame is a document of its own.** The canvas is a sandboxed iframe, and a key pressed in it never reaches the window that `useCommands` binds on. So the frame takes its three keys itself and hands every other key to the editor, which presses it again on the window where the commands are bound. A key the frame hands on that a command takes prevents its default in the frame too, and a key no command takes keeps it. This hand-off is the one place the keys leave the library's mechanism, and it is kept to the single forward. The editor tests give the canvas a separate document through `useCanvasFrame`, which survives iframe removal in happy-dom; its keydown listener stops the original event at the document boundary so only the editor forwards it. Arrow down there selects the next block, and alt with arrow down moves the block and keeps it selected.
 
 **A pending delete holds the editor's keys.** The node toolbar's Delete asks before it deletes, and while it asks the editor's commands are unbound, so a Delete pressed on its dialog cannot remove the node behind it. Undo and redo are not held: the history composable binds them for the editor's whole life.
 
@@ -29,11 +29,6 @@ The page builder's keys. Each key the editor and the canvas take is a registered
 - **A keydown listener on the editor's shell for each key.** The shortcuts dialog cannot list a key that only a listener takes, and the palette cannot offer it. The shortcut is a command, so the listener is only kept for the one key that cannot be bound.
 - **The arrows and Escape bound on the window while the frame has focus.** The window's arrows would be taken from the layers tree and the palette too, and a bound arrow prevents its default everywhere, so the frame keeps its own.
 - **Enter bound as a command.** A bound hotkey skips nothing and prevents Enter's default, which takes a focused button's activation away. Skipping a control has no place in the hotkey mechanism, so the shell keeps Enter.
-
-## Not built
-
-- The canvas is a sandboxed frame, so its keys never reach the window where the commands bind. The frame keeps one listener for its arrows and Escape and hands every other key to the editor by dispatching it again on the window. That hand-off is the one step outside the commands mechanism.
-- The editor tests give the canvas a separate document through `useCanvasFrame`. It survives iframe removal in happy-dom. Its keydown listener stops the original event at the document boundary so only the editor can forward it. Arrow down changes the selection. Alt with Arrow down moves the block and keeps it selected.
 
 ## Key files
 
