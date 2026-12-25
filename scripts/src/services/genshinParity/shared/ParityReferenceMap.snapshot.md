@@ -8,7 +8,7 @@ committed.
 | Reference                              | Screen                      |                                                                 Mean difference | Shape |   Tone |   FLIP |
 | :------------------------------------- | :-------------------------- | ------------------------------------------------------------------------------: | ----: | -----: | -----: |
 | `achievement-screen`                   | `AchievementScreen`         |                                                                           3.56% | 0.919 |  1.29% | 0.1612 |
-| `archive-screen`                       | `ArchiveScreen`             |                                                                           8.92% | 0.927 |  1.50% | 0.3130 |
+| `archive-screen`                       | `ArchiveScreen`             |                                                                           8.92% | 0.929 |  1.51% | 0.3131 |
 | `character-artifacts`                  | `CharacterScreen`           |                                                                           2.86% | 0.924 |  0.89% | 0.1220 |
 | `character-artifacts-tabs`             | `CharacterScreen`           |                                                                           0.88% | 0.976 |  0.32% | 0.0474 |
 | `character-attributes`                 | `CharacterScreen`           |                                                                           1.57% | 0.979 |  0.55% | 0.0670 |
@@ -52,7 +52,7 @@ committed.
 | `interaction-prompts-jueyun-chili`     | `InteractionPromptList`     |                                                                           4.63% | 0.954 |  1.79% | 0.2034 |
 | `interaction-prompts-pickup`           | `InteractionPromptList`     |                                                                           5.07% | 0.937 |  2.64% | 0.2181 |
 | `inventory-food`                       | `InventoryScreen`           |                                                                           3.00% | 0.994 |  1.96% | 0.1851 |
-| `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.38% | 0.857 |  2.07% | 0.2404 |
+| `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.38% | 0.855 |  2.06% | 0.2405 |
 | `liyue-harbor-location`                | `WorldScreen`               |                                                                          19.84% | 0.391 | 17.24% | 0.6757 |
 | `loading-startup`                      | `LoadingStartup`            |                                                                           0.07% | 0.765 |  0.04% | 0.0027 |
 | `login-dawn-title`                     | `LoginScreen`               |                                                                          10.83% | 0.460 |  7.81% | 0.4328 |
@@ -86,7 +86,7 @@ committed.
 | `mondstadt-city-location`              | `WorldScreen`               |                                                                          22.94% | 0.314 | 20.86% | 0.6845 |
 | `nasha-town-location`                  | `WorldScreen`               |                                                                          32.68% | 0.291 | 27.56% | 0.7918 |
 | `paimon-menu`                          | `MenuPaimon`                |                                                                           3.73% | 0.930 |  1.92% | 0.2058 |
-| `paimons-bargains-screen`              | `PaimonsBargainsScreen`     |                                                                           5.96% | 0.736 |  3.25% | 0.2718 |
+| `paimons-bargains-screen`              | `PaimonsBargainsScreen`     |                                                                           5.96% | 0.735 |  3.25% | 0.2717 |
 | `party-screen`                         | `PartyScreen`               |                                                                           4.26% | 0.366 |  2.51% | 0.1582 |
 | `people-of-the-springs-location`       | `WorldScreen`               |                                                                          22.29% | 0.222 | 17.64% | 0.7110 |
 | `props-fixture`                        | `PropsFixture`              |                                                                           0.00% | 1.000 |  0.00% | 0.0000 |
