@@ -108,13 +108,19 @@ Flowers SHALL grow only where the weights are nearly all grass. Grass blades fol
 
 ### Requirement: A ground's field is fitted from its tiles' cells
 
-Each ground's layer field SHALL be fitted from its terrain tiles' cells as a grid of each layer's shares, and a place no cell reaches SHALL take its nearest reached node's shares.
+Each ground's layer field SHALL be fitted from its terrain tiles' cells as a grid of each layer's shares. Windrise's field SHALL flood, so a place no cell reaches takes its nearest reached node's shares; a region's field SHALL NOT flood, so a place no cell reaches holds no layer, and the region's paint ends where its tiles do.
 
-#### Scenario: Place no cell reaches takes the nearest node's shares
+#### Scenario: Windrise's place no cell reaches takes the nearest node's shares
 
-- **GIVEN** a grid node is not reached by any cell
+- **GIVEN** a grid node of Windrise's field is not reached by any cell
 - **WHEN** the field is fitted
 - **THEN** the node takes the shares of its nearest reached node
+
+#### Scenario: A region's place no cell reaches holds no layer
+
+- **GIVEN** a grid node of a region's field is not reached by any cell
+- **WHEN** the field is fitted
+- **THEN** the node holds no share of any layer
 
 ### Requirement: A region's ground wears its own paint where its tiles lie
 
