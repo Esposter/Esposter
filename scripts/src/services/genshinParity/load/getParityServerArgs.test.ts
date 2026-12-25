@@ -16,6 +16,7 @@ describe(getParityServerArgs, () => {
       "--port",
       "1",
       "--strictPort",
+      "--bypass-lock",
     ]);
   });
 
@@ -28,6 +29,7 @@ describe(getParityServerArgs, () => {
       "--port",
       "1",
       "--strictPort",
+      "--bypass-lock",
       "--force",
     ]);
   });
