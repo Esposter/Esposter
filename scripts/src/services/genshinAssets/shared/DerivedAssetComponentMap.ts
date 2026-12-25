@@ -199,7 +199,11 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
   // `weapon-roots` derives them from the layouts of the blocks the asset index puts those meshes in and publishes.
   // So `readComponentRoots` reads them rather than this map.
   // The icons its fit traces are exported by `weapon-icons` from the weapon table.
-  [DerivedAssetComponent.Weapons]: { screen: "WeaponScreen" },
+  // A weapon's own unawakened texture is named, since the one prop found to draw its mesh may paint it in another's
+  [DerivedAssetComponent.Weapons]: {
+    namePattern: String.raw`^Equip_(Bow|Catalyst|Claymore|Pole|Sword)_\w+_01_Tex_Diffuse$`,
+    screen: "WeaponScreen",
+  },
   [DerivedAssetComponent.WindrestPeak]: DERIVED_WORLD_OPTIONS,
   // Windrise is the open world's (World/Screen/Index.reference.ts).
   // It takes in the statue's gadget prefab at its scene point.

@@ -392,13 +392,25 @@ export const STATUE_ANGLE_COUNT = 32;
 export const STATUE_BLADE_ANGLE_COUNT = 12;
 export const STATUE_BLADE_COUNTS: readonly number[] = [1, 2, 4, 6, 10];
 export const STATUE_BLADE_MIN_SAMPLES = 20;
+// The fewest points a stack fit reads any piece by, enough for the most blades it is split into
+export const STACK_FIT_MIN_SAMPLE_COUNT = 500;
 export const STATUE_STACK_FIT_OPTIONS: StackFitOptions = {
   distance: 0.03,
   sampleCount: 20_000,
+  sampleDensity: Infinity,
   scoreSampleCount: 2000,
   sectionHeight: 0.05,
 };
 export const STATUE_DECIMALS = 3;
+// A held weapon is fitted by the statue's kit, finer: a section each centimetre, about where a finer one comes no nearer
+// Than the noise of the samples it is read by, and each candidate's distance scored over three millimetres
+export const WEAPON_STACK_FIT_OPTIONS: StackFitOptions = {
+  distance: 0.003,
+  sampleCount: 10_000,
+  sampleDensity: 80_000,
+  scoreSampleCount: 1000,
+  sectionHeight: 0.01,
+};
 // A statue's colour at each of its stacks' vertices is the mean of the colours its piece's export textures paint at the
 // Six of the piece's fitted points nearest it, its export material's tint included
 export const STATUE_COLOUR_NEAREST_COUNT = 6;

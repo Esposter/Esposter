@@ -1,8 +1,5 @@
-import type { HostedAssetPublication } from "#src/models/hostedAssets/HostedAssetPublication";
 import type { DryRunOptions } from "#src/models/shared/DryRunOptions";
 import type { GameDataBuild } from "#src/models/shared/GameDataBuild";
+import type { Except } from "type-fest";
 
-export interface PublishObjectsStepOptions extends DryRunOptions {
-  objects: HostedAssetPublication["objects"];
-  retired?: GameDataBuild["retired"];
-}
+export interface PublishObjectsStepOptions extends DryRunOptions, Except<GameDataBuild, "notes"> {}
