@@ -2,6 +2,18 @@ import type { RegionSky } from "#src/models/world/RegionSky";
 
 import { Color } from "three";
 
+// The colours the whole night holds, from the last of the dusk to the first of the dawn
+const night = {
+  cloudLitColor: new Color(0x77b2da),
+  cloudShadeColor: new Color(0x5b98c6),
+  hemisphereGroundColor: new Color(0x003c82),
+  hemisphereIntensity: 3.4,
+  hemisphereSkyColor: new Color(0x0052ae),
+  horizonColor: new Color(0x39abd3),
+  lightColor: new Color(0xa5e0ff),
+  lightIntensity: 0.04,
+  zenithColor: new Color(0x184b9b),
+} as const satisfies Partial<RegionSky["keyframes"][number]>;
 // Snezhnaya's sky. The night is fitted to Everfrozen Earth's reference (ParityReferenceMap's everfrozen-earth-location)
 // At its solved camera: its zenith, horizon and clouds, and how high the horizon reaches, to the open sky, and its
 // Light to the snow, whose colour is the night light of the region's environment profile. Its haze is solved from how
@@ -11,32 +23,8 @@ import { Color } from "three";
 // Over the day, and the strengths are Windrise's at the same hours
 export const SNEZHNAYA_SKY: RegionSky = {
   keyframes: [
-    {
-      cloudLitColor: new Color(0x77b2da),
-      cloudShadeColor: new Color(0x5b98c6),
-      hemisphereGroundColor: new Color(0x003c82),
-      hemisphereIntensity: 3.4,
-      hemisphereSkyColor: new Color(0x0052ae),
-      horizonColor: new Color(0x39abd3),
-      lightColor: new Color(0xa5e0ff),
-      lightIntensity: 0.04,
-      minutes: 0,
-      starIntensity: 1,
-      zenithColor: new Color(0x184b9b),
-    },
-    {
-      cloudLitColor: new Color(0x77b2da),
-      cloudShadeColor: new Color(0x5b98c6),
-      hemisphereGroundColor: new Color(0x003c82),
-      hemisphereIntensity: 3.4,
-      hemisphereSkyColor: new Color(0x0052ae),
-      horizonColor: new Color(0x39abd3),
-      lightColor: new Color(0xa5e0ff),
-      lightIntensity: 0.04,
-      minutes: 300,
-      starIntensity: 0.6,
-      zenithColor: new Color(0x184b9b),
-    },
+    { ...night, minutes: 0, starIntensity: 1 },
+    { ...night, minutes: 300, starIntensity: 0.6 },
     {
       cloudLitColor: new Color(0xe1d6bb),
       cloudShadeColor: new Color(0x3688d5),
@@ -128,19 +116,7 @@ export const SNEZHNAYA_SKY: RegionSky = {
       starIntensity: 0.2,
       zenithColor: new Color(0x4076bf),
     },
-    {
-      cloudLitColor: new Color(0x77b2da),
-      cloudShadeColor: new Color(0x5b98c6),
-      hemisphereGroundColor: new Color(0x003c82),
-      hemisphereIntensity: 3.4,
-      hemisphereSkyColor: new Color(0x0052ae),
-      horizonColor: new Color(0x39abd3),
-      lightColor: new Color(0xa5e0ff),
-      lightIntensity: 0.04,
-      minutes: 1150,
-      starIntensity: 0.9,
-      zenithColor: new Color(0x184b9b),
-    },
+    { ...night, minutes: 1150, starIntensity: 0.9 },
   ],
   settings: {
     cloudBankCover: 1,
