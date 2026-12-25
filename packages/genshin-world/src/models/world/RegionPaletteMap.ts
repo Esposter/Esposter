@@ -9,6 +9,5 @@ export interface RegionPaletteMap {
   [BuildingKit.Mondstadt]: { stone: number; timber: number };
   [BuildingKit.Natlan]: { building: number };
   [BuildingKit.NodKrai]: { iron: number };
-  [BuildingKit.Snezhnaya]: { brick: number };
   [BuildingKit.Sumeru]: { terrace: number };
 }

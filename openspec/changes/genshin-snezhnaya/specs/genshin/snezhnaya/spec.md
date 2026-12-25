@@ -78,3 +78,33 @@ Everfrozen Earth SHALL show Snezhnograd and the Zapolyarny Palace once the game'
 - **GIVEN** the game's data places Snezhnograd in Everfrozen Earth
 - **WHEN** the player walks Snezhnograd's main street
 - **THEN** the street and the Zapolyarny Palace are drawn
+
+### Requirement: Snezhnaya's low ground is dry where the game places no water
+
+Snezhnaya SHALL show water only where the game places it, so ground below the sea's level stands dry elsewhere.
+
+#### Scenario: The valley under Snezhnograd is dry
+
+- **GIVEN** the valley under Snezhnograd, whose floor lies below the sea's level
+- **WHEN** the player looks down into it
+- **THEN** the valley's snow is shown and no water stands over it
+
+### Requirement: Everfrozen Earth's night is hazed blue
+
+Everfrozen Earth SHALL be hazed blue at night, more so the farther a thing stands.
+
+#### Scenario: Night haze turns the far city blue
+
+- **GIVEN** Snezhnograd seen from the railway far below it at night
+- **WHEN** the frame is shown
+- **THEN** the city's red brick reads blue through the haze
+
+### Requirement: Snow lies on Snezhnograd
+
+Snezhnograd's roofs and ledges SHALL carry snow where the game lays it.
+
+#### Scenario: Snow lies on Snezhnograd's roofs
+
+- **GIVEN** Snezhnograd's roofs in view
+- **WHEN** the player looks at them
+- **THEN** snow lies on the roofs and the walls under them are bare

@@ -466,9 +466,8 @@ export const GameDataKeys = {
       rocks: "regions/nod-krai/rocks",
     },
     snezhnaya: {
-      palette: "regions/snezhnaya/palette",
+      lofts: "regions/snezhnaya/lofts",
       plants: "regions/snezhnaya/plants",
-      rocks: "regions/snezhnaya/rocks",
     },
     sumeru: {
       palette: "regions/sumeru/palette",

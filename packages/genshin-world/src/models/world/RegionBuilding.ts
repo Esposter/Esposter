@@ -5,7 +5,6 @@ import { inazumaBuildingOptionsSchema } from "#src/models/inazuma/InazumaBuildin
 import { liyueBuildingOptionsSchema } from "#src/models/liyue/LiyueBuildingOptions";
 import { mondstadtBuildingOptionsSchema } from "#src/models/mondstadt/MondstadtBuildingOptions";
 import { dieselpunkOptionsSchema } from "#src/models/nod-krai/DieselpunkOptions";
-import { hallOptionsSchema } from "#src/models/snezhnaya/HallOptions";
 import { rainforestCityOptionsSchema } from "#src/models/sumeru/RainforestCityOptions";
 import { BuildingKit } from "#src/models/world/BuildingKit";
 import { buildingOptionsSchema } from "#src/models/world/buildingOptionsSchema";
@@ -23,6 +22,5 @@ export const regionBuildingSchema = z.discriminatedUnion("kit", [
   z.object({ kit: z.literal(BuildingKit.Mondstadt), options: mondstadtBuildingOptionsSchema }),
   z.object({ kit: z.literal(BuildingKit.Natlan), options: buildingOptionsSchema }),
   z.object({ kit: z.literal(BuildingKit.NodKrai), options: dieselpunkOptionsSchema }),
-  z.object({ kit: z.literal(BuildingKit.Snezhnaya), options: hallOptionsSchema }),
   z.object({ kit: z.literal(BuildingKit.Sumeru), options: rainforestCityOptionsSchema }),
 ]) satisfies z.ZodType<RegionBuilding>;

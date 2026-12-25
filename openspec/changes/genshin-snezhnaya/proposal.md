@@ -12,7 +12,7 @@ Snezhnaya's region looks and reads as the cold, torch-lit nation it is, with its
 - Each settlement's Kresnik's Torch shows as a warm light, the brightest point in a pale scene.
 - Birch forests, dark conifers on the peaks and tundra grass through the snow give the region its vegetation.
 - The world map lists Snezhnaya's areas by the game's names.
-- Everfrozen Earth is built with Snezhnograd and its palace.
+- Everfrozen Earth's low ground stands dry where the game places no water, its night is hazed blue, and snow lies on Snezhnograd's roofs.
 
 ## Capabilities
 

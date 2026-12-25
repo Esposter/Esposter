@@ -1,29 +1,18 @@
 ## Purpose
 
-Snezhnaya's built parts. Its industrial and capital building kits are parametric generators over the engine's box and lathe kits, each a hall or a factory standing on the origin, and the Kresnik's Torch is a stone plinth, shaft and brazier with a flame standing in its cup. Snezhnograd's first hall stands in its region data at the place the game's waypoints give the city.
+Snezhnaya's built parts. Everfrozen Earth stands as the game places it, Snezhnograd and the Zapolyarny Palace in it, and the Kresnik's Torch is a stone plinth, shaft and brazier with a flame standing in its cup.
 
 ## Requirements
 
-### Requirement: A factory stands on the origin as a hall with a chimney
+### Requirement: Snezhnograd stands as the game places it
 
-Each factory SHALL stand on the origin as one hall with one chimney set at a fixed share of the hall's width.
+Snezhnograd SHALL stand in Everfrozen Earth with its streets and the Zapolyarny Palace, each at the place the game gives it.
 
-#### Scenario: A generated factory has its hall and chimney
+#### Scenario: Snezhnograd's skyline stands where the game's does
 
-- **GIVEN** a factory is generated with its options
-- **WHEN** it is shown
-- **THEN** one hall stands on the origin
-- **AND** one chimney stands on the hall at its fixed share of the hall's width
-
-### Requirement: A capital hall rises in storeys set back from the one below
-
-A capital hall SHALL rise as storeys, each set back from the storey below it.
-
-#### Scenario: Each storey is set back from the one below
-
-- **GIVEN** a capital hall is generated with several storeys
-- **WHEN** it is shown
-- **THEN** each storey is inset from the storey beneath it
+- **GIVEN** the city seen from where the wiki's image of Everfrozen Earth is taken
+- **WHEN** the region has loaded
+- **THEN** the palace, the station, the theatre and the walls stand where the image shows them
 
 ### Requirement: Kresnik's Torch is a stone plinth, shaft and brazier with a flame in its cup
 
@@ -44,22 +33,6 @@ A Kresnik's Torch SHALL NOT be shown in the world until a settlement places one.
 - **GIVEN** the world is set in Snezhnaya
 - **WHEN** the player explores the region
 - **THEN** no Kresnik's Torch appears
-
-### Requirement: Snezhnograd's first hall stands at the city's waypoints
-
-Snezhnograd's first hall SHALL stand at the median of the city's waypoints and SHALL be drawn once the camera comes within reach of it.
-
-#### Scenario: The hall is drawn as the camera approaches
-
-- **GIVEN** the camera is outside the hall's reach
-- **WHEN** the camera comes within reach
-- **THEN** the hall is drawn
-
-#### Scenario: The hall is not drawn from far away
-
-- **GIVEN** the camera is outside the hall's reach
-- **WHEN** the frame is shown
-- **THEN** the hall is not drawn
 
 ### Requirement: The torch's light does not reach the scene yet
 

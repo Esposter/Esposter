@@ -65,7 +65,7 @@ A region no fit has drawn SHALL stand on its plateaus over the world's base, and
 
 ### Requirement: Each region's capital stands at its city's waypoint place
 
-Each region's capital, and Natlan's first tribe, SHALL stand as one building at the place its city's waypoints give in the game's data, until the fit writes that place exactly.
+The capital of each region built from a kit, and Natlan's first tribe, SHALL stand as one building at the place its city's waypoints give in the game's data, until the fit writes that place exactly.
 
 #### Scenario: Capital placed from its waypoints
 

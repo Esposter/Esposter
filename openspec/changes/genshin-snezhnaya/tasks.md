@@ -11,5 +11,8 @@
 
 ## 3. Snezhnograd
 
-- [ ] 3.1 Build Everfrozen Earth with Snezhnograd and the Zapolyarny Palace. Verify: a test named after the scenario 'Snezhnograd's main street is drawn in Everfrozen Earth'. Its place is known, the city's own waypoints ([region buildings](../../specs/genshin/region-buildings/design.md)). The extraction holds the city's placements, meshes and textures, the witness is laid out from them, and the hall is drawn in the city's own brick. What is left is the city's buildings: the kit's hall matched to one of them, then the main street and the palace.
+- [x] 3.1 Build Everfrozen Earth with Snezhnograd and the Zapolyarny Palace. Verify: a test named after the scenario 'Snezhnograd's main street is drawn in Everfrozen Earth'. Drawn as [region lofts](../../specs/genshin/region-lofts/design.md) at the game's own placements, its skyline matched to the wiki's image.
 - [ ] 3.2 Build Volkodlak Tundra and White Birch Snowgrave, then Fellfrost Peak and Flamefeather Valley, in that order. Verify: tests named after the scenarios 'Tundra grass shows through the snow in Volkodlak Tundra' and 'A birch forest stands in snow'.
+- [ ] 3.3 Draw the game's own water in Snezhnaya in place of the world's one sea. The game holds each tile's water as a mesh named for it (`Stages_BigWorld_<column>_<row>_Combine_*_WaterPlane_*_Vo`), at its own level, and places none in most of the region. Verify: a test named after the scenario 'The valley under Snezhnograd is dry'.
+- [ ] 3.4 Give Everfrozen Earth's night the game's sky and haze, read off `everfrozen-earth-location` at its solved camera. Verify: a test named after the scenario 'Night haze turns the far city blue', and the region's Atmosphere pass.
+- [ ] 3.5 Lay snow on Snezhnograd's roofs and ledges, by the vertex colours the game blends its snow by, which the mesh exports do not carry. Verify: a test named after the scenario 'Snow lies on Snezhnograd's roofs'.

@@ -53,7 +53,7 @@ Snezhnograd's main street, the Zapolyarny Palace, The Korolevskiy Theater, Centr
 
 **Still to build, in order:**
 
-1. **Snezhnograd, its torches and its birches.** `genshin:assets extract snezhnaya` reads the city where its waypoints stand: its streams, the `Area_Zd_Build_*` parts they place and those parts' textures, the capital's own under `Area_Zd_Build_ZDB_*` (`{data-root}/genshin-parity/extracted/snezhnaya/`).
+1. **Everfrozen Earth's water, its night haze and the city's snow,** then its torches and its birches. The city itself stands ([region lofts](../../specs/genshin/region-lofts/design.md)).
 
 ## Sources
 

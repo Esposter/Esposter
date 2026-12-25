@@ -48,6 +48,7 @@ import WorldFrostbearingTree from "#src/components/World/FrostbearingTree/Index.
 import WorldGrass from "#src/components/World/Grass/Index.vue";
 import WorldInteractables from "#src/components/World/Interactables/Index.vue";
 import WorldLandmarks from "#src/components/World/Landmarks/Index.vue";
+import WorldLofts from "#src/components/World/Lofts/Index.vue";
 import WorldOriginGroup from "#src/components/World/OriginGroup/Index.vue";
 import WorldPlants from "#src/components/World/Plants/Index.vue";
 import WorldRivers from "#src/components/World/Rivers/Index.vue";
@@ -69,6 +70,7 @@ import { useSceneReady } from "#src/composables/world/windrise/useSceneReady";
 import { useSheerColdGauge } from "#src/composables/world/windrise/useSheerColdGauge";
 import { useSightTrailEnds } from "#src/composables/world/windrise/useSightTrailEnds";
 import { useWindriseSky } from "#src/composables/world/windrise/useWindriseSky";
+import { SnezhnayaPartFamily } from "#src/models/snezhnaya/SnezhnayaPartFamily";
 import { WindrisePartFamily } from "#src/models/windrise/WindrisePartFamily";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { updateAvatarFaces } from "#src/services/character/avatar/updateAvatarFaces";
@@ -292,7 +294,8 @@ const emit = defineEmits<{
 // Ours rather than in the floating origin's group, since the page's tools find the camera among their siblings and stay
 // Within reach of the origin
 const witness = inject(SceneWitnessKey, null);
-const checkIsWitnessed = (family: WindrisePartFamily): boolean => witness?.families.value.includes(family) ?? false;
+const checkIsWitnessed = (family: SnezhnayaPartFamily | WindrisePartFamily): boolean =>
+  witness?.families.value.includes(family) ?? false;
 const hiddenLandmarkKinds = computed(() => [
   ...(checkIsWitnessed(WindrisePartFamily.Oak) ? [LandmarkKind.Tree] : []),
   ...(checkIsWitnessed(WindrisePartFamily.Statue) ? [LandmarkKind.StatueOfTheSeven] : []),
@@ -341,6 +344,7 @@ pavingMesh.receiveShadow = true;
 // Object
 const groundUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Ground };
 const pavingUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Paving };
+const loftsUserData = { [SCENE_FAMILY_KEY]: SnezhnayaPartFamily.Lofts };
 const grassUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Grass };
 // The two rings the grass is drawn in, held once so the grass is handed the same array each render
 const grassRings = [NEAR_GRASS_RING, MIDDLE_GRASS_RING];
@@ -597,6 +601,9 @@ defineExpose({
       :tree-geometry-cache
       :wind-uniforms
     />
+    <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Lofts)" :user-data="loftsUserData">
+      <WorldLofts :landmark-collider :light-uniforms :ramp-texture :region-data-map :scene-export-map />
+    </SceneGroup>
     <!-- The plants the game places round the oak, instanced once per prefab, drawn as the grass family alone where
       the witness does not -->
     <SceneGroup :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Grass)" :user-data="grassUserData">

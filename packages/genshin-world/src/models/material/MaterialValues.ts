@@ -16,7 +16,7 @@ export interface MaterialValues {
 export const materialValuesSchema = z.object({
   colors: createRecordSchema(
     z.string().min(1),
-    z.tuple([z.number(), z.number(), z.number(), z.number()]),
+    z.tuple([materialFloatSchema, materialFloatSchema, materialFloatSchema, materialFloatSchema]),
     MAX_MATERIAL_PROPERTY_COUNT,
   ),
   floats: createRecordSchema(z.string().min(1), materialFloatSchema, MAX_MATERIAL_PROPERTY_COUNT),

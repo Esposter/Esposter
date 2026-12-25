@@ -2444,23 +2444,17 @@
       "scope": "regions/nod-krai/rocks",
       "sha256": "abec626b0b39761a2cf75ba2e236e2cbdd1179d9726d8cd552ce87a8ca5de6d1"
     },
-    "regions/snezhnaya/palette": {
-      "bytes": 195,
+    "regions/snezhnaya/lofts": {
+      "bytes": 8924991,
       "extension": ".json",
-      "scope": "regions/snezhnaya/palette",
-      "sha256": "180b3fb56cc6e5af2a9f63d4c519e2bbe93efa5f05376eb802dfddd6ee95b20b"
+      "scope": "regions/snezhnaya/lofts",
+      "sha256": "037cab987c7648e61f75ef00bcd48c25ad5b4b3766365bac2bd9d76a36323257"
     },
     "regions/snezhnaya/plants": {
-      "bytes": 13,
+      "bytes": 55679,
       "extension": ".json",
       "scope": "regions/snezhnaya/plants",
-      "sha256": "97d3c27893afe7ecadecf9239a212955346ef40bf6517beea1a714bee32f8514"
-    },
-    "regions/snezhnaya/rocks": {
-      "bytes": 65586,
-      "extension": ".json",
-      "scope": "regions/snezhnaya/rocks",
-      "sha256": "5fea2c0d793bd35c2c0bb60f3ae65a493a865f2ac46c03fc95407012f5f45207"
+      "sha256": "57c857007e1f673710928613b958d01ec9bf94dd95a022d8b1e30c5b98afee73"
     },
     "regions/sumeru/palette": {
       "bytes": 307,
