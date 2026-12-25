@@ -20,10 +20,10 @@ export const limitGroundResiduals = (
   region: ComposedRegion,
   held: readonly GroundPieceFit[],
 ): GroundPieceFit[] => {
-  const missed = checkComposedGroundPieces(base, region, held).filter(({ isHeld }) => !isHeld);
+  const getComposedHeight = createComposedGroundHeight(base, region, held);
+  const missed = checkComposedGroundPieces(base, region, held, getComposedHeight).filter(({ isHeld }) => !isHeld);
   if (missed.length === 0) return [];
 
-  const getComposedHeight = createComposedGroundHeight(base, region, held);
   return missed.flatMap(({ fit }) => {
     const { key, measure } = fit;
     const residual = measure?.ground.residual;

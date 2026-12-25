@@ -20,9 +20,9 @@ export const checkComposedGroundPieces = (
   base: [RegionGround, ...RegionGround[]],
   region: ComposedRegion,
   held: readonly GroundPieceFit[],
+  getHeight: (x: number, z: number) => number = createComposedGroundHeight(base, region, held),
 ): ComposedGroundPieceCheck[] => {
   const measured = held.flatMap((fit) => (fit.measure ? [{ fit, measure: fit.measure }] : []));
-  const getHeight = createComposedGroundHeight(base, region, held);
   return measured.map(({ fit, measure }) => {
     const bar = roundFitted(computeRootMeanSquare(measure.samples.map(({ height, x, z }) => getHeight(x, z) - height)));
     return { bar, fit, gate: measure.gate, isHeld: bar <= measure.gate };
