@@ -1,26 +1,14 @@
 import type { RegionGround } from "#src/models/world/RegionGround";
 
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { regionGroundSchema } from "#src/models/world/RegionGround";
-import { gameDataLockKeys } from "#src/services/data/gameDataLockKeys";
-import { readGameData } from "#src/services/data/readGameData";
 import { createWindriseTerrainOptions } from "#src/services/windrise/createWindriseTerrainOptions";
 import { readWindriseData } from "#src/services/windrise/readWindriseData";
 import { createOutline } from "#src/services/world/createOutline.test";
 import { createWorldHeight } from "#src/services/world/createWorldHeight";
-import { readCatalogue } from "#src/services/world/readCatalogue";
-import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
-import { toLaidGround } from "#src/services/world/toLaidGround";
 import { createTerrainShapeHeight, TerrainFeatureKind } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 const { baseGrounds } = await readWindriseData(GAME_DATA_LOCAL_BASE_URL);
-const { regions } = await readCatalogue(GAME_DATA_LOCAL_BASE_URL);
-const laidGrounds = await Promise.all(
-  selectLaidGroundKeys(gameDataLockKeys).map(async (key) =>
-    toLaidGround(key, await readGameData(GAME_DATA_LOCAL_BASE_URL, key, regionGroundSchema), regions),
-  ),
-);
 
 describe(createWorldHeight, () => {
   // Four made-up quarters of a disc split at the origin, each with its own base, a hill or two and a feature, one cliff
@@ -52,25 +40,19 @@ describe(createWorldHeight, () => {
     { base: 14, features: [], hills: [{ height: 10, width: 70, x: 420, z: -300 }] },
   ];
 
-  test("raises every region no fit has drawn at its plateaus, over the base, within the heights every tile is bounded by", () => {
+  test("raises a region no fit has drawn at its plateau, over the base, within the heights every tile is bounded by", () => {
     expect.hasAssertions();
 
-    const getGroundHeight = createWorldHeight(baseGrounds, laidGrounds);
-    const getWindriseHeight = createWorldHeight(baseGrounds, []);
-    const { maxHeight, minHeight } = createWindriseTerrainOptions(baseGrounds, laidGrounds);
-    const plateaus = laidGrounds
-      .filter(({ domain, ground }) => domain === undefined && ground.hills.length === 0)
-      .flatMap(({ ground }) => ground.features.filter((feature) => feature.kind === TerrainFeatureKind.Plateau));
+    const height = 150;
+    const plateau = { falloff: 300, height, kind: TerrainFeatureKind.Plateau, radius: 300, x: 5000, z: 5000 } as const;
+    const plateauGrounds = [{ ground: { base: 0, features: [plateau], hills: [] } }];
+    const { x, z } = plateau;
+    const groundHeight = createWorldHeight(baseGrounds, plateauGrounds)(x, z);
+    const { maxHeight, minHeight } = createWindriseTerrainOptions(baseGrounds, plateauGrounds);
 
-    expect(plateaus).not.toHaveLength(0);
-
-    for (const { height, x, z } of plateaus) {
-      const groundHeight = getGroundHeight(x, z);
-
-      expect(groundHeight - getWindriseHeight(x, z)).toBeCloseTo(height);
-      expect(groundHeight).toBeGreaterThanOrEqual(minHeight);
-      expect(groundHeight).toBeLessThanOrEqual(maxHeight);
-    }
+    expect(groundHeight - createWorldHeight(baseGrounds, [])(x, z)).toBeCloseTo(height);
+    expect(groundHeight).toBeGreaterThanOrEqual(minHeight);
+    expect(groundHeight).toBeLessThanOrEqual(maxHeight);
   });
 
   test("a point inside one piece's outline reads that piece's surface alone, not the sum of the pieces laid over each other", () => {

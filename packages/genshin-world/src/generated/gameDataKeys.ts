@@ -199,7 +199,39 @@ export const GameDataKeys = {
     mondstadt: "ground/mondstadt",
     natlan: "ground/natlan",
     "nod-krai": "ground/nod-krai",
-    snezhnaya: "ground/snezhnaya",
+    snezhnaya: {
+      "everfrozen-earth": {
+        "0": "ground/snezhnaya/everfrozen-earth/0",
+        "1": "ground/snezhnaya/everfrozen-earth/1",
+        "2": "ground/snezhnaya/everfrozen-earth/2",
+        "3": "ground/snezhnaya/everfrozen-earth/3",
+      },
+      "fellfrost-peak": {
+        "0": "ground/snezhnaya/fellfrost-peak/0",
+        "1": "ground/snezhnaya/fellfrost-peak/1",
+        "2": "ground/snezhnaya/fellfrost-peak/2",
+        "3": "ground/snezhnaya/fellfrost-peak/3",
+      },
+      "flamefeather-valley": "ground/snezhnaya/flamefeather-valley",
+      "volkodlak-tundra": {
+        "0": "ground/snezhnaya/volkodlak-tundra/0",
+        "1": "ground/snezhnaya/volkodlak-tundra/1",
+        "2": "ground/snezhnaya/volkodlak-tundra/2",
+        "3": "ground/snezhnaya/volkodlak-tundra/3",
+      },
+      "white-birch-snowgrave": {
+        "0": "ground/snezhnaya/white-birch-snowgrave/0",
+        "1": {
+          "0-1-3": "ground/snezhnaya/white-birch-snowgrave/1/0-1-3",
+          "2": {
+            "0-2": "ground/snezhnaya/white-birch-snowgrave/1/2/0-2",
+            "1-3": "ground/snezhnaya/white-birch-snowgrave/1/2/1-3",
+          },
+        },
+        "2": "ground/snezhnaya/white-birch-snowgrave/2",
+        "3": "ground/snezhnaya/white-birch-snowgrave/3",
+      },
+    },
     sumeru: "ground/sumeru",
     windrise: "ground/windrise",
   },

@@ -1226,11 +1226,119 @@
       "scope": "ground/nod-krai",
       "sha256": "d0d1cdbf36406372996f99b54750c0028ad25f45bf1cc45a303ea8347d8edae0"
     },
-    "ground/snezhnaya": {
-      "bytes": 121,
+    "ground/snezhnaya/everfrozen-earth/0": {
+      "bytes": 118955,
       "extension": ".json",
-      "scope": "ground/snezhnaya",
-      "sha256": "d9afa8ae0c4e09beb0916bc8152f0c3a09ed62d83358f449b824e0dc6f222f04"
+      "scope": "ground/snezhnaya/everfrozen-earth/0",
+      "sha256": "5c9984392b5c5db3275c653de8ff09d33791b7324341dc24eb3690641a310cc6"
+    },
+    "ground/snezhnaya/everfrozen-earth/1": {
+      "bytes": 61719,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/everfrozen-earth/1",
+      "sha256": "d9348a572253b2642de7a97c7f1a7a669f2f8b28add6a9e1be3ab25136b07265"
+    },
+    "ground/snezhnaya/everfrozen-earth/2": {
+      "bytes": 121270,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/everfrozen-earth/2",
+      "sha256": "00ddd63827d72ceb3452afe9608d5aa3a73e10998fd8cc5059d6fc8b6f27cded"
+    },
+    "ground/snezhnaya/everfrozen-earth/3": {
+      "bytes": 120091,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/everfrozen-earth/3",
+      "sha256": "44ee27f8a50e43583903787324e9416b62e49b1fce4ebc6c2853d6bea2a484b7"
+    },
+    "ground/snezhnaya/fellfrost-peak/0": {
+      "bytes": 96084,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/fellfrost-peak/0",
+      "sha256": "a353967aac4170f86386ea6f4ecb04a8922d16425b87ee11e8127fe3b87474ed"
+    },
+    "ground/snezhnaya/fellfrost-peak/1": {
+      "bytes": 68666,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/fellfrost-peak/1",
+      "sha256": "dff514c0ac2ee05863e5ee56a874a6af22e8defaa5a3560b23a3a36cdbe8f8ed"
+    },
+    "ground/snezhnaya/fellfrost-peak/2": {
+      "bytes": 99448,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/fellfrost-peak/2",
+      "sha256": "2cf994ecd1ba3d8adb49444f16b489190d5b1e16abb71d4a967b8adf9283dc88"
+    },
+    "ground/snezhnaya/fellfrost-peak/3": {
+      "bytes": 87817,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/fellfrost-peak/3",
+      "sha256": "5133a33a9b19fa81ec055f105889b4cdd4cbc22e74a73cd660594ec5346c19a0"
+    },
+    "ground/snezhnaya/flamefeather-valley": {
+      "bytes": 103698,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/flamefeather-valley",
+      "sha256": "1b79ce448e2f5567e66a5a3e8a1bd7b0be9087f79e3384777af228f4e54a3c6a"
+    },
+    "ground/snezhnaya/volkodlak-tundra/0": {
+      "bytes": 61910,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/volkodlak-tundra/0",
+      "sha256": "1ed2bb33053c68032812a88e96c70734722129bc82ca0b84b451176a76fb4144"
+    },
+    "ground/snezhnaya/volkodlak-tundra/1": {
+      "bytes": 68865,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/volkodlak-tundra/1",
+      "sha256": "64ca4dfd8af2cc089bdf36d494fdbe3bf0c43f5ef7e3cc6e98eba457a5906c79"
+    },
+    "ground/snezhnaya/volkodlak-tundra/2": {
+      "bytes": 41367,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/volkodlak-tundra/2",
+      "sha256": "95fbd14675e1e4bd6224b1bcec26b18f4e4a8b9788231eb75e96accb55149ab7"
+    },
+    "ground/snezhnaya/volkodlak-tundra/3": {
+      "bytes": 142642,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/volkodlak-tundra/3",
+      "sha256": "9d96ee6f220a4e560ec75919a07726752b543885555c9ee3d21523179183786e"
+    },
+    "ground/snezhnaya/white-birch-snowgrave/0": {
+      "bytes": 90984,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/white-birch-snowgrave/0",
+      "sha256": "5581f7f26c7eb98a9bc25284a9d06fc616e0be7ff65607b46cdfa7f0668fe3c4"
+    },
+    "ground/snezhnaya/white-birch-snowgrave/1/0-1-3": {
+      "bytes": 44828,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/white-birch-snowgrave/1/0-1-3",
+      "sha256": "515c73b97b46287a99e2febefdf237f8371b9b70ad0adc3f542514ab1e66a432"
+    },
+    "ground/snezhnaya/white-birch-snowgrave/1/2/0-2": {
+      "bytes": 25359,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/white-birch-snowgrave/1/2/0-2",
+      "sha256": "55aa58b8d144dba731a8c21a1aceeabbfd010f033e99faff1da6f3e05eac8ca3"
+    },
+    "ground/snezhnaya/white-birch-snowgrave/1/2/1-3": {
+      "bytes": 39335,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/white-birch-snowgrave/1/2/1-3",
+      "sha256": "eba77496402a00663a63aa02c6cbc3a90f272eb206838cfdc748aff83d3704c1"
+    },
+    "ground/snezhnaya/white-birch-snowgrave/2": {
+      "bytes": 73844,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/white-birch-snowgrave/2",
+      "sha256": "34082ad5b0c5e2f014236ec22a9bf00c6468333c254f037d7b2d2f6591634bf1"
+    },
+    "ground/snezhnaya/white-birch-snowgrave/3": {
+      "bytes": 83591,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/white-birch-snowgrave/3",
+      "sha256": "b1dae8faca24d221e1dc462250a6c13d43fd215c01e0fe7903261153852e69e7"
     },
     "ground/sumeru": {
       "bytes": 99411,

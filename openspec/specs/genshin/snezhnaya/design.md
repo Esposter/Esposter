@@ -1,6 +1,6 @@
 # Snezhnaya
 
-Snezhnaya's region is specified in [its proposal](../../../changes/genshin-snezhnaya/design.md), and the parts below are the built ones. The capital kit stands as Snezhnograd's first hall (`packages/genshin-world/src/data/regions/snezhnaya.json`), a [building landmark](../region-buildings/design.md) on a plateau at its waypoints' height; the industrial kit and the torch are generators nothing places yet.
+Snezhnaya's region is specified in [its proposal](../../../changes/genshin-snezhnaya/design.md), and the parts below are the built ones. The capital kit stands as Snezhnograd's first hall (`packages/genshin-world/src/data/regions/snezhnaya.json`), a [building landmark](../region-buildings/design.md) on the region's fitted ground; the industrial kit and the torch are generators nothing places yet.
 
 ## How it works
 
