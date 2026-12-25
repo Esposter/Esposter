@@ -1,5 +1,5 @@
-import { checkIsVolume } from "#src/services/checkIsVolume";
 import { MAX_VOLUME, VOLUME_PATH } from "#src/services/constants";
+import { checkIsVolume } from "#src/services/playback/checkIsVolume";
 import { readStateFile } from "#src/services/readStateFile";
 
 // The top of the scale when no volume was set, or when the file holds anything but a whole number of the scale —

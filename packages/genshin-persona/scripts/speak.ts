@@ -1,10 +1,10 @@
 import { VoiceRequestType } from "#src/models/VoiceRequestType";
 import { readPersonaCard } from "#src/services/cards/readPersonaCard";
-import { checkIsSilent } from "#src/services/checkIsSilent";
 import { deliverVoiceRequest } from "#src/services/deliverVoiceRequest";
 import { getSpeechRequest } from "#src/services/getSpeechRequest";
 import { readVoiceLanguage } from "#src/services/language/readVoiceLanguage";
 import { parseHookInput } from "#src/services/parseHookInput";
+import { checkIsSilent } from "#src/services/playback/checkIsSilent";
 import { readStdin } from "#src/services/readStdin";
 import { registerQuietExit } from "#src/services/registerQuietExit";
 import { readSessionCharacterName } from "#src/services/session/readSessionCharacterName";

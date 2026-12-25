@@ -186,9 +186,9 @@ A reply that cannot be spoken is not spoken, and nothing waits on it without a b
 | `packages/genshin-persona/src/services/replies/getLineContent.ts`         | A reply line past its indentation and blockquote markers, the one prefix the spoken line and the fence are both read past                  |
 | `packages/genshin-persona/src/services/replies/getSpokenLine.ts`          | One line of a reply as it is read: the blockquote's prefix and the markup stripped, nothing for a line not read                            |
 | `packages/genshin-persona/src/services/checkIsReadable.ts`                | What the engine can read: a Latin letter in it, and no letter of another script                                                            |
-| `packages/genshin-persona/src/services/checkIsSilent.ts`                  | Muted, or a volume of zero — no reply sent and no engine woken                                                                             |
+| `packages/genshin-persona/src/services/playback/checkIsSilent.ts`         | Muted, or a volume of zero — no reply sent and no engine woken                                                                             |
 | `packages/genshin-persona/output-styles/in-character.md`                  | The spoken channel's one rule, and how much of a reply the ask makes it: a blockquote line is a spoken line, and nothing else              |
-| `packages/genshin-persona/src/services/createAudioPlayer.ts`              | The desktop's stock player, one process per reading, fed a temp WAV path per clip and answering each                                       |
+| `packages/genshin-persona/src/services/playback/createAudioPlayer.ts`     | The desktop's stock player, one process per reading, fed a temp WAV path per clip and answering each                                       |
 | `packages/genshin-persona/src/services/constants.ts`                      | The state directory's voice half, the engine's variants, the device ladder, the budgets and timeouts                                       |
 | `scripts/src/voiceMatch/synthesizer.bench.ts`                             | The synthesizer timed per sentence shape on this host, through the runner's runtime; off once committed                                    |
 

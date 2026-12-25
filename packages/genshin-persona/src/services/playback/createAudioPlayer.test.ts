@@ -1,7 +1,7 @@
 import type { spawn as baseSpawn } from "node:child_process";
 
 import { PLAYER_FILE_PREFIX } from "#src/services/constants";
-import { createAudioPlayer } from "#src/services/createAudioPlayer";
+import { createAudioPlayer } from "#src/services/playback/createAudioPlayer";
 import { EventEmitter } from "node:events";
 import { existsSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";

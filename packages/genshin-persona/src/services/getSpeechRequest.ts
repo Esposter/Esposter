@@ -5,7 +5,7 @@ import type { VoiceLanguage } from "#src/models/VoiceLanguage";
 
 import { getCharacterReference } from "#src/services/clips/getCharacterReference";
 import { TURNLESS_PIECE } from "#src/services/constants";
-import { readVolume } from "#src/services/readVolume";
+import { readVolume } from "#src/services/playback/readVolume";
 
 // What a hook sends to be spoken or warmed: the character the session speaks as, with the reference the card or
 // The generated map names for them, the dub the `voice` verb chose, the piece's markdown, where in the reply it sits

@@ -1,10 +1,10 @@
 import type { SubCommandsDef } from "citty";
 
 import { GenshinVerb } from "#src/models/GenshinVerb";
-import { checkIsVolume } from "#src/services/checkIsVolume";
 import { readGenshinContext } from "#src/services/cli/readGenshinContext";
 import { MAX_VOLUME } from "#src/services/constants";
-import { writeVolume } from "#src/services/writeVolume";
+import { checkIsVolume } from "#src/services/playback/checkIsVolume";
+import { writeVolume } from "#src/services/playback/writeVolume";
 import { defineCommand } from "citty";
 
 export const volumeCommand: SubCommandsDef[string] = defineCommand({

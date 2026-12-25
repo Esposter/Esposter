@@ -1,4 +1,4 @@
-import { checkIsVolume } from "#src/services/checkIsVolume";
+import { checkIsVolume } from "#src/services/playback/checkIsVolume";
 import { describe, expect, test } from "vitest";
 
 describe(checkIsVolume, () => {

@@ -18,10 +18,10 @@ import {
   VOICE_IDLE_TIMEOUT_MS,
   VOICE_STATUS_SEPARATOR,
 } from "#src/services/constants";
-import { createAudioPlayer } from "#src/services/createAudioPlayer";
 import { createVoiceSynthesizer } from "#src/services/createVoiceSynthesizer";
 import { listenVoiceSocket } from "#src/services/listenVoiceSocket";
 import { parseVoiceRequest } from "#src/services/parseVoiceRequest";
+import { createAudioPlayer } from "#src/services/playback/createAudioPlayer";
 import { readVoiceDevice } from "#src/services/readVoiceDevice";
 import { readVoiceRuntime } from "#src/services/readVoiceRuntime";
 import { createReplyQueue } from "#src/services/replies/createReplyQueue";
