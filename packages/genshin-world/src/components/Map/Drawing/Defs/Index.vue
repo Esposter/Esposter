@@ -18,12 +18,14 @@ const kindMarkLayers = Object.entries(JumpLandmarkKindMarkLayersMap) as [
 <template>
   <!-- Each kind's mark, drawn once unlocked and once locked, so every landmark on the map is one element naming its own -->
   <defs>
-    <g v-for="[kind, layers] of kindMarkLayers" :id="`${drawingId}-${kind}`" :key="kind">
-      <path v-for="{ d, fill } of layers" :key="d" class="layer" :d :style="{ '--fill': fill }" />
-    </g>
-    <g v-for="[kind, layers] of kindMarkLayers" :id="`${drawingId}-${kind}-locked`" :key="`${kind}-locked`">
-      <path v-for="{ d, fill } of layers" :key="d" class="layer layer-locked" :d :style="{ '--fill': fill }" />
-    </g>
+    <template v-for="[kind, layers] of kindMarkLayers" :key="kind">
+      <g :id="`${drawingId}-${kind}`">
+        <path v-for="{ d, fill } of layers" :key="d" class="layer" :d :style="{ '--fill': fill }" />
+      </g>
+      <g :id="`${drawingId}-${kind}-locked`">
+        <path v-for="{ d, fill } of layers" :key="d" class="layer layer-locked" :d :style="{ '--fill': fill }" />
+      </g>
+    </template>
   </defs>
 </template>
 
