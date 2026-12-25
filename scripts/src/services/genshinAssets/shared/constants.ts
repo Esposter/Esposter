@@ -402,12 +402,13 @@ export const STATUE_STACK_FIT_OPTIONS: StackFitOptions = {
   sectionHeight: 0.05,
 };
 export const STATUE_DECIMALS = 3;
-// A held weapon is fitted by the statue's kit, finer: a section each centimetre, about where a finer one comes no nearer
-// Than the noise of the samples it is read by, and each candidate's distance scored over three millimetres
+// A held weapon is fitted by the statue's kit, finer: a section each centimetre, where a finer one comes no nearer than
+// The noise of the samples it is read by, those samples close enough that a section's edge, its farthest point, is
+// Seldom missed, and each candidate's distance scored over three millimetres
 export const WEAPON_STACK_FIT_OPTIONS: StackFitOptions = {
   distance: 0.003,
-  sampleCount: 10_000,
-  sampleDensity: 80_000,
+  sampleCount: 40_000,
+  sampleDensity: 320_000,
   scoreSampleCount: 1000,
   sectionHeight: 0.01,
 };
