@@ -10,8 +10,9 @@ import { readFittedRegions } from "#src/services/genshinAssets/residents/readFit
 import { OPEN_WORLD_SCENE_ID } from "#src/services/genshinAssets/shared/constants";
 import { orderLandmarks } from "#src/services/genshinAssets/shared/orderLandmarks";
 import { readCatalogueAreaPlaceMap } from "#src/services/genshinAssets/shared/readCatalogueAreaPlaceMap";
+import { readFloorOffset } from "#src/services/genshinAssets/shared/readFloorOffset";
 import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWorldGroundHeight";
-import { toHeightOffset } from "#src/services/genshinAssets/shared/toHeightOffset";
+import { toLandmarkPlace } from "#src/services/genshinAssets/shared/toLandmarkPlace";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { getOrCreate } from "@esposter/shared";
@@ -30,6 +31,7 @@ export const writeDomainEntrances = async ({ isDryRun }: DryRunOptions): Promise
     readCatalogueAreaPlaceMap(),
   ]);
   const [, originY] = origin;
+  const getFloorOffset = await readFloorOffset(getWorldHeight, originY);
   const entries = readExcelTable<ExcelDungeonEntryRow>(DUNGEON_ENTRY_TABLE_NAME).filter(
     (entry) => entry.sceneId === OPEN_WORLD_SCENE_ID && getDomainEntryKind(entry) !== undefined,
   );
@@ -43,24 +45,22 @@ export const writeDomainEntrances = async ({ isDryRun }: DryRunOptions): Promise
   let noPointCount = 0;
   let noRegionCount = 0;
   for (const entry of entries) {
-    const place = toDomainEntrance(entry, scenePoints[String(entry.dungeonEntryId)], origin);
+    const place = toDomainEntrance(entry, scenePoints[String(entry.dungeonEntryId)]);
     if (!place) {
       noPointCount++;
       continue;
     }
-    const { gameAreaId, height, ...landmark } = place;
+    const { arrival, gameAreaId, stand, ...landmark } = place;
     const area = catalogueAreaPlaceMap.get(gameAreaId);
     if (area === undefined || !otherLandmarksMap.has(area.region)) {
       noRegionCount++;
       continue;
     }
-    const heightOffset = toHeightOffset(height, originY, place.position, getWorldHeight);
-    // The arrival is provisionally the entrance's own place, until the domain's scene export gives its transfer point
     getOrCreate(placedMap, area.region, () => []).push({
       ...landmark,
+      ...toLandmarkPlace(stand, origin, getFloorOffset),
       areaId: area.areaId,
-      arrival: { heightOffset, position: landmark.position, rotation: landmark.rotation },
-      heightOffset,
+      arrival: toLandmarkPlace(arrival, origin, getFloorOffset),
     });
   }
   const reports = await Promise.all(

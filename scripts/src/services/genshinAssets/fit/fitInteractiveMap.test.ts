@@ -1,6 +1,7 @@
 import type { InteractiveMapPoint } from "#src/models/genshinAssets/points/InteractiveMapPoint";
 import type { SceneTransportPoint } from "#src/models/genshinAssets/world/SceneTransportPoint";
 import type { writeJsonFile } from "#src/services/shared/writeJsonFile";
+import type { GroundPoint } from "genshin-engine";
 
 import { fitInteractiveMap } from "#src/services/genshinAssets/fit/fitInteractiveMap";
 import { OculusKindLabelIdMap } from "#src/services/genshinAssets/oculi/OculusKindLabelIdMap";
@@ -26,6 +27,11 @@ vi.mock(import("node:fs/promises"), async (importOriginal) => ({
   mkdir: vi.fn<() => Promise<undefined>>(),
 }));
 
+const createTransportPoint = (id: string, position: GroundPoint): SceneTransportPoint => {
+  const place = { height: 0, position, turnDegrees: 0 };
+  return { ...place, id, stand: place };
+};
+
 describe(fitInteractiveMap, () => {
   const anemoculusLabelId = OculusKindLabelIdMap[OculusKind.Anemoculus];
   // Four of Mondstadt's statues and waypoints, with transport points on the same ground, so the fit is the identity
@@ -37,10 +43,10 @@ describe(fitInteractiveMap, () => {
     { area_id: 1, id: 4, label_id: INTERACTIVE_MAP_WAYPOINT_LABEL_ID, x_pos: 30, y_pos: 70, z_level: 0 },
   ];
   const transportPoints: SceneTransportPoint[] = [
-    { height: 0, id: "a", position: { x: 0, z: 0 }, turnDegrees: 0 },
-    { height: 0, id: "b", position: { x: 100, z: 0 }, turnDegrees: 0 },
-    { height: 0, id: "c", position: { x: 0, z: 100 }, turnDegrees: 0 },
-    { height: 0, id: "d", position: { x: 30, z: 70 }, turnDegrees: 0 },
+    createTransportPoint("a", { x: 0, z: 0 }),
+    createTransportPoint("b", { x: 100, z: 0 }),
+    createTransportPoint("c", { x: 0, z: 100 }),
+    createTransportPoint("d", { x: 30, z: 70 }),
   ];
   const mondstadtOculiCount = InteractiveMapRegionMap.mondstadt?.oculus.count;
   // Every region but Mondstadt holds no matched point, and no Oculus of its kind is on the map in them

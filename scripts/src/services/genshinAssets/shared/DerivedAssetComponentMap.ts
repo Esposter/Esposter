@@ -6,6 +6,7 @@ import {
   LOGIN_DOOR_MESH,
   SCENE_POINT_CATEGORY,
   SCENE_POINT_FILE,
+  SCENE_POINT_STAND_FIELDS,
 } from "#src/services/genshinAssets/shared/constants";
 
 // The one definition every capital and sub-area of the open world shares.
@@ -223,9 +224,8 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
           category: SCENE_POINT_CATEGORY,
           file: SCENE_POINT_FILE,
           id: "4",
-          position: "tranPos",
           prefab: { block: "00/04803507.blk", name: "SceneObj_NPC_Goddess", pathId: "1660930449232041872" },
-          rotation: "tranRot",
+          ...SCENE_POINT_STAND_FIELDS,
         },
       ],
       regionLandmarks: [

@@ -22,10 +22,10 @@ defineProps<Props>();
 
 <template>
   <WorldLandmarkPillarScene
-    :arrival="landmark.arrival"
     :color="DOMAIN_ENTRANCE_STAND_IN_COLOR"
     :get-ground-height
     :height="DOMAIN_ENTRANCE_STAND_IN_HEIGHT"
+    :landmark
     :part-material
     :width="DOMAIN_ENTRANCE_STAND_IN_WIDTH"
   />

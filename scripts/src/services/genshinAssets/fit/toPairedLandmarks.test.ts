@@ -30,11 +30,17 @@ describe(toPairedLandmarks, () => {
     { x: 200, z: 100 },
     { x: -100, z: 100 },
   ];
-  const TRANSPORT_POINT: SceneTransportPoint = { height: 30, id: "7", position: { x: 150, z: 300 }, turnDegrees: 90 };
+  const TRANSPORT_POINT: SceneTransportPoint = {
+    height: 30,
+    id: "7",
+    position: { x: 150, z: 300 },
+    stand: { height: 32, position: { x: 145, z: 300 }, turnDegrees: 0 },
+    turnDegrees: 90,
+  };
   const landmarksAt = (mapPoints: InteractiveMapPoint[]) =>
     toPairedLandmarks({
       areas: [],
-      getWorldHeight: () => 5,
+      getFloorOffset: (height) => height - 25,
       kind: LandmarkKind.TeleportWaypoint,
       mapPoints,
       origin: ORIGIN,
@@ -43,13 +49,13 @@ describe(toPairedLandmarks, () => {
       transportPoints: [TRANSPORT_POINT],
     });
 
-  test("a waypoint's map point is paired with its transport point, in the area it stands in", () => {
+  test("a waypoint's map point is paired with its transport point, standing at its place and landed at beside it", () => {
     expect.hasAssertions();
 
     expect(
       toPairedLandmarks({
         areas: [{ id: "a", outline: AREA_OUTLINE }],
-        getWorldHeight: () => 5,
+        getFloorOffset: (height) => height - 25,
         kind: LandmarkKind.TeleportWaypoint,
         mapPoints: [createMapPoint({})],
         origin: ORIGIN,
@@ -61,11 +67,11 @@ describe(toPairedLandmarks, () => {
       {
         areaId: "a",
         arrival: { heightOffset: 5, position: { x: 50, z: -100 }, rotation: -1.5708 },
-        heightOffset: 5,
+        heightOffset: 7,
         id: "nod-krai-waypoint-7",
         kind: LandmarkKind.TeleportWaypoint,
-        position: { x: 50, z: -100 },
-        rotation: -1.5708,
+        position: { x: 45, z: -100 },
+        rotation: 0,
       },
     ]);
   });
@@ -76,7 +82,7 @@ describe(toPairedLandmarks, () => {
     expect(
       toPairedLandmarks({
         areas: [{ id: "a", outline: AREA_OUTLINE }],
-        getWorldHeight: () => 5,
+        getFloorOffset: (height) => height - 25,
         kind: LandmarkKind.StatueOfTheNewMoon,
         mapPoints: [createMapPoint({ label_id: INTERACTIVE_MAP_STATUE_LABEL_ID })],
         origin: ORIGIN,
@@ -88,11 +94,11 @@ describe(toPairedLandmarks, () => {
       {
         areaId: "a",
         arrival: { heightOffset: 5, position: { x: 50, z: -100 }, rotation: -1.5708 },
-        heightOffset: 5,
+        heightOffset: 7,
         id: "nod-krai-new-moon-statue-7",
         kind: LandmarkKind.StatueOfTheNewMoon,
-        position: { x: 50, z: -100 },
-        rotation: -1.5708,
+        position: { x: 45, z: -100 },
+        rotation: 0,
       },
     ]);
   });

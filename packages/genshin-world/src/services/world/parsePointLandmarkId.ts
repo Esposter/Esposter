@@ -1,8 +1,8 @@
 import type { PointLandmarkKind } from "#src/models/world/PointLandmarkKind";
 import type { PointLandmarkName } from "#src/models/world/PointLandmarkName";
 
-import { PointLandmarkKindIdWordMap } from "#src/models/world/PointLandmarkKind";
 import { checkIsRegionId } from "#src/services/shared/checkIsRegionId";
+import { PointLandmarkKindIdWordMap } from "#src/services/world/PointLandmarkKindIdWordMap";
 
 const wordKindMap: ReadonlyMap<string, PointLandmarkKind> = new Map(
   Object.entries(PointLandmarkKindIdWordMap).map(([kind, word]) => [word, kind]),

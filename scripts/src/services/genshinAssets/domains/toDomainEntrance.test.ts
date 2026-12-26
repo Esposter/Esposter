@@ -17,28 +17,27 @@ const createEntry = (overrides: Partial<ExcelDungeonEntryRow>): ExcelDungeonEntr
 });
 
 describe(toDomainEntrance, () => {
-  const ORIGIN = [100, 20, 200] as const;
-
-  test("a domain entrance takes its kind from its entry type, its place from its transport point carried round the origin, and its game area from its point", () => {
+  test("a domain entrance takes its kind from its entry type, stands at its point's own place, is landed at by its transport place, and takes its game area from its point", () => {
     expect.hasAssertions();
 
     const point: DumpedScenePoint = {
       $type: "Point",
       areaId: 5,
+      pos: { x: 140, y: 31, z: 290 },
+      rot: { y: 45 },
       titleTextID: GameTextKey.DomainEntrance24,
       tranPos: { x: 150, y: 30, z: 300 },
       tranRot: { y: 90 },
     };
 
-    expect(toDomainEntrance(createEntry({}), point, ORIGIN)).toStrictEqual({
+    expect(toDomainEntrance(createEntry({}), point)).toStrictEqual({
+      arrival: { height: 30, position: { x: 150, z: 300 }, turnDegrees: 90 },
       domainKind: DomainKind.Blessing,
       entryId: 1,
       gameAreaId: 5,
-      height: 30,
       id: "domain-entrance-1",
       kind: LandmarkKind.DomainEntrance,
-      position: { x: 50, z: -100 },
-      rotation: -1.5708,
+      stand: { height: 31, position: { x: 140, z: 290 }, turnDegrees: 45 },
       titleTextKey: GameTextKey.DomainEntrance24,
     });
   });
@@ -48,57 +47,43 @@ describe(toDomainEntrance, () => {
 
     const point: DumpedScenePoint = {
       $type: "Point",
+      pos: { x: 150, y: 30, z: 300 },
       titleTextID: GameTextKey.DomainEntrance24,
       tranPos: { x: 150, y: 30, z: 300 },
-      tranRot: { y: 90 },
     };
 
-    expect(toDomainEntrance(createEntry({ id: 1006, type: "DUNGEON_ENTRY_TYPE_TRIAL" }), point, ORIGIN)).toStrictEqual({
+    expect(toDomainEntrance(createEntry({ id: 1006, type: "DUNGEON_ENTRY_TYPE_TRIAL" }), point)).toStrictEqual({
+      arrival: { height: 30, position: { x: 150, z: 300 }, turnDegrees: 0 },
       domainKind: DomainKind.Trounce,
       entryId: 1006,
       gameAreaId: 0,
-      height: 30,
       id: "domain-entrance-1006",
       kind: LandmarkKind.DomainEntrance,
-      position: { x: 50, z: -100 },
-      rotation: -1.5708,
+      stand: { height: 30, position: { x: 150, z: 300 }, turnDegrees: 0 },
       titleTextKey: GameTextKey.DomainEntrance24,
     });
   });
 
-  test("a zero component left out of the transport position reads as zero, and a point with no area names none", () => {
+  test("a zero component left out of a position reads as zero, and a point with no area names none", () => {
     expect.hasAssertions();
 
     const point: DumpedScenePoint = {
       $type: "Point",
+      pos: { y: 30, z: 300 },
       titleTextID: GameTextKey.DomainEntrance24,
       tranPos: { y: 30, z: 300 },
-      tranRot: { y: 60 },
     };
 
-    expect(toDomainEntrance(createEntry({ type: "DUNGEN_ENTRY_TYPE_WEAPON_PROMOTE" }), point, ORIGIN)).toStrictEqual({
+    expect(toDomainEntrance(createEntry({ type: "DUNGEN_ENTRY_TYPE_WEAPON_PROMOTE" }), point)).toStrictEqual({
+      arrival: { height: 30, position: { x: 0, z: 300 }, turnDegrees: 0 },
       domainKind: DomainKind.Forgery,
       entryId: 1,
       gameAreaId: 0,
-      height: 30,
       id: "domain-entrance-1",
       kind: LandmarkKind.DomainEntrance,
-      position: { x: -100, z: -100 },
-      rotation: -1.0472,
+      stand: { height: 30, position: { x: 0, z: 300 }, turnDegrees: 0 },
       titleTextKey: GameTextKey.DomainEntrance24,
     });
-  });
-
-  test("a point with no turn faces zero, not negative zero", () => {
-    expect.hasAssertions();
-
-    const point: DumpedScenePoint = {
-      $type: "Point",
-      titleTextID: GameTextKey.DomainEntrance24,
-      tranPos: { x: 150, y: 30, z: 300 },
-    };
-
-    expect(toDomainEntrance(createEntry({}), point, ORIGIN)?.rotation).toBe(0);
   });
 
   test("a normal entry gives no domain entrance", () => {
@@ -110,18 +95,18 @@ describe(toDomainEntrance, () => {
       tranPos: { x: 150, y: 30, z: 300 },
     };
 
-    expect(toDomainEntrance(createEntry({ type: "DUNGEON_ENTRY_TYPE_NORMAL" }), point, ORIGIN)).toBeUndefined();
+    expect(toDomainEntrance(createEntry({ type: "DUNGEON_ENTRY_TYPE_NORMAL" }), point)).toBeUndefined();
   });
 
   test("an entry whose point is missing gives no domain entrance", () => {
     expect.hasAssertions();
 
-    expect(toDomainEntrance(createEntry({}), undefined, ORIGIN)).toBeUndefined();
+    expect(toDomainEntrance(createEntry({}), undefined)).toBeUndefined();
   });
 
   test("an entry whose point holds no transport position gives no domain entrance", () => {
     expect.hasAssertions();
 
-    expect(toDomainEntrance(createEntry({}), { $type: "Point" }, ORIGIN)).toBeUndefined();
+    expect(toDomainEntrance(createEntry({}), { $type: "Point" })).toBeUndefined();
   });
 });

@@ -85,15 +85,10 @@ const {
 const regionLandmarks = computed(() => [...regionDataMap.values()].flatMap(({ landmarks }) => landmarks));
 // A landmark is stood on the ground as it mounts, so the ground's height under it is part of its key: one whose ground
 // Has moved since, as a region's laid ground arrives after its landmarks, is mounted again. A rock stands where its
-// Record sets it, whatever the ground. A teleport waypoint and a domain entrance stand on the ground under their
-// Arrival, which is where their pillar is placed
+// Record sets it, whatever the ground
 const getLandmarkKey = (landmark: Landmark): string => {
   if (landmark.kind === LandmarkKind.Rock) return landmark.id;
-  const { x, z } =
-    landmark.kind === LandmarkKind.TeleportWaypoint || landmark.kind === LandmarkKind.DomainEntrance
-      ? landmark.arrival.position
-      : landmark.position;
-  return `${landmark.id}:${getGroundHeight(x, z)}`;
+  return `${landmark.id}:${getGroundHeight(landmark.position.x, landmark.position.z)}`;
 };
 // Each landmark with the user data its group is given, made once per landmark rather than on every render of the list
 const regionLandmarkEntries = computed(() =>
@@ -225,10 +220,10 @@ onUnmounted(() => {
     />
     <WorldLandmarkPillarScene
       v-else-if="landmark.kind === LandmarkKind.TeleportWaypoint"
-      :arrival="landmark.arrival"
       :color="WAYPOINT_STAND_IN_COLOR"
       :get-ground-height
       :height="WAYPOINT_STAND_IN_HEIGHT"
+      :landmark
       :part-material
       :width="WAYPOINT_STAND_IN_WIDTH"
     />

@@ -1,4 +1,5 @@
 import type { SimilarityTransform } from "#src/models/genshinAssets/points/SimilarityTransform";
+import type { ScenePlace } from "#src/models/genshinAssets/world/ScenePlace";
 import type { CatalogueArea } from "genshin-world";
 
 import { fitRegionWaypoints } from "#src/services/genshinAssets/fit/fitRegionWaypoints";
@@ -11,6 +12,7 @@ import {
 import { InteractiveMapRegionMap } from "#src/services/genshinAssets/points/InteractiveMapRegionMap";
 import { readFittedRegions } from "#src/services/genshinAssets/residents/readFittedRegions";
 import { readCatalogueRegions } from "#src/services/genshinAssets/shared/readCatalogueRegions";
+import { readFloorOffset } from "#src/services/genshinAssets/shared/readFloorOffset";
 import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWorldGroundHeight";
 import { readWorldRecordToRewrite } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
@@ -21,6 +23,7 @@ import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/genshinAssets/residents/readFittedRegions"));
 vi.mock(import("#src/services/genshinAssets/shared/readCatalogueRegions"));
+vi.mock(import("#src/services/genshinAssets/shared/readFloorOffset"));
 vi.mock(import("#src/services/genshinAssets/shared/readWorldGroundHeight"));
 vi.mock(import("#src/services/genshinAssets/shared/readWorldRecord"));
 vi.mock(import("#src/services/genshinAssets/shared/writeRegionData"));
@@ -37,6 +40,7 @@ const readWrittenIds = (region: RegionId): string[] => {
 
 describe(fitRegionWaypoints, () => {
   const IDENTITY_TRANSFORM: SimilarityTransform = { mirrored: false, offset: { x: 0, z: 0 }, scale: 1, turn: 0 };
+  const PLACE: ScenePlace = { height: 0, position: { x: 0, z: 0 }, turnDegrees: 0 };
   const POINT_ID = "1";
   const AREA: CatalogueArea = {
     id: "a",
@@ -79,10 +83,9 @@ describe(fitRegionWaypoints, () => {
   beforeEach(() => {
     vi.resetAllMocks();
     vi.mocked(readCatalogueRegions).mockResolvedValue(Array.from(RegionIds, (id) => ({ areas: [AREA], id, name: "" })));
+    vi.mocked(readFloorOffset).mockResolvedValue(() => 0);
     vi.mocked(readWorldGroundHeight).mockResolvedValue(() => 0);
-    vi.mocked(readSceneTransportPoints).mockResolvedValue([
-      { height: 0, id: POINT_ID, position: { x: 0, z: 0 }, turnDegrees: 0 },
-    ]);
+    vi.mocked(readSceneTransportPoints).mockResolvedValue([{ ...PLACE, id: POINT_ID, stand: PLACE }]);
   });
 
   test("every region is given its waypoints and its own kind of statue", async () => {

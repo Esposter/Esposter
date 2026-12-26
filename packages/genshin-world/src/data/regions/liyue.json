@@ -19824,84 +19824,84 @@
       "entryId": 3,
       "id": "domain-entrance-3",
       "kind": "DomainEntrance",
-      "position": { "x": -1160.3, "z": -851.02 },
-      "rotation": -1.8186,
       "titleTextKey": "UI_DUNGEON_ENTRY_52",
+      "heightOffset": 0,
+      "position": { "x": -1153.84, "z": -849.7 },
+      "rotation": 1.3011,
       "areaId": "qiongji-estuary",
-      "arrival": { "heightOffset": 13.31, "position": { "x": -1160.3, "z": -851.02 }, "rotation": -1.8186 },
-      "heightOffset": 13.31
+      "arrival": { "heightOffset": 0, "position": { "x": -1160.3, "z": -851.02 }, "rotation": -1.8186 }
     },
     {
       "domainKind": "Blessing",
       "entryId": 7,
       "id": "domain-entrance-7",
       "kind": "DomainEntrance",
-      "position": { "x": -2178.28, "z": -303.74 },
-      "rotation": 2.0455,
       "titleTextKey": "UI_DUNGEON_ENTRY_48",
+      "heightOffset": 0,
+      "position": { "x": -2184.27, "z": -300.97 },
+      "rotation": -1.2058,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": -16.57, "position": { "x": -2178.28, "z": -303.74 }, "rotation": 2.0455 },
-      "heightOffset": -16.57
+      "arrival": { "heightOffset": 0, "position": { "x": -2178.28, "z": -303.74 }, "rotation": 2.0455 }
     },
     {
       "domainKind": "Blessing",
       "entryId": 8,
       "id": "domain-entrance-8",
       "kind": "DomainEntrance",
-      "position": { "x": -200.74, "z": -1652.99 },
-      "rotation": -1.6108,
       "titleTextKey": "UI_DUNGEON_ENTRY_54",
+      "heightOffset": 0,
+      "position": { "x": -197.2, "z": -1661 },
+      "rotation": 2.8822,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": 57.05, "position": { "x": -200.74, "z": -1652.99 }, "rotation": -1.6108 },
-      "heightOffset": 57.05
+      "arrival": { "heightOffset": 0, "position": { "x": -200.74, "z": -1652.99 }, "rotation": -1.6108 }
     },
     {
       "domainKind": "Blessing",
       "entryId": 9,
       "id": "domain-entrance-9",
       "kind": "DomainEntrance",
-      "position": { "x": -599.46, "z": -2703.47 },
-      "rotation": -2.9426,
       "titleTextKey": "UI_DUNGEON_ENTRY_50",
+      "heightOffset": 0,
+      "position": { "x": -598.83, "z": -2696.9 },
+      "rotation": 0.0283,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 55.31, "position": { "x": -599.46, "z": -2703.47 }, "rotation": -2.9426 },
-      "heightOffset": 55.31
+      "arrival": { "heightOffset": 0, "position": { "x": -599.46, "z": -2703.47 }, "rotation": -2.9426 }
     },
     {
       "domainKind": "Mastery",
       "entryId": 11,
       "id": "domain-entrance-11",
       "kind": "DomainEntrance",
-      "position": { "x": -1226.95, "z": -2434.83 },
-      "rotation": -0.7411,
       "titleTextKey": "UI_DUNGEON_ENTRY_46",
+      "heightOffset": 0,
+      "position": { "x": -1230.92, "z": -2435.31 },
+      "rotation": -1.6921,
       "areaId": "minlin",
-      "arrival": { "heightOffset": -74.1, "position": { "x": -1226.95, "z": -2434.83 }, "rotation": -0.7411 },
-      "heightOffset": -74.1
+      "arrival": { "heightOffset": 0, "position": { "x": -1226.95, "z": -2434.83 }, "rotation": -0.7411 }
     },
     {
       "domainKind": "Blessing",
       "entryId": 13,
       "id": "domain-entrance-13",
       "kind": "DomainEntrance",
-      "position": { "x": -416.07, "z": -945.62 },
-      "rotation": 1.5708,
       "titleTextKey": "UI_DUNGEON_ENTRY_282",
+      "heightOffset": 0,
+      "position": { "x": -422.05, "z": -945.45 },
+      "rotation": -1.5274,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": 5.03, "position": { "x": -416.07, "z": -945.62 }, "rotation": 1.5708 },
-      "heightOffset": 5.03
+      "arrival": { "heightOffset": 0, "position": { "x": -416.07, "z": -945.62 }, "rotation": 1.5708 }
     },
     {
       "domainKind": "Blessing",
       "entryId": 18,
       "id": "domain-entrance-18",
       "kind": "DomainEntrance",
-      "position": { "x": -2368.27, "z": -3169.39 },
-      "rotation": -2.68,
       "titleTextKey": "UI_DUNGEON_ENTRY_516",
+      "heightOffset": 0,
+      "position": { "x": -2365.02, "z": -3163.18 },
+      "rotation": 0.4225,
       "areaId": "the-chasm",
-      "arrival": { "heightOffset": -33.99, "position": { "x": -2368.27, "z": -3169.39 }, "rotation": -2.68 },
-      "heightOffset": -33.99
+      "arrival": { "heightOffset": 0, "position": { "x": -2368.27, "z": -3169.39 }, "rotation": -2.68 }
     },
     {
       "areaId": "sea-of-clouds",
@@ -19913,751 +19913,751 @@
       "rotation": 0
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -608.07, "z": -1518.44 },
+      "rotation": -1.3003,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": -23.35, "position": { "x": -604.22, "z": -1520.24 }, "rotation": 1.6693 },
-      "heightOffset": -23.35,
+      "arrival": { "heightOffset": 0, "position": { "x": -604.22, "z": -1520.24 }, "rotation": 1.6693 },
       "id": "liyue-seven-statue-72",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": -604.22, "z": -1520.24 },
-      "rotation": 1.6693
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1900.8, "z": -1519.63 },
+      "rotation": -0.0596,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": -13.73, "position": { "x": -1903.37, "z": -1526.6 }, "rotation": -1.2032 },
-      "heightOffset": -13.73,
+      "arrival": { "heightOffset": 0, "position": { "x": -1903.37, "z": -1526.6 }, "rotation": -1.2032 },
       "id": "liyue-seven-statue-73",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": -1903.37, "z": -1526.6 },
-      "rotation": -1.2032
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1127.94, "z": -2738.3 },
+      "rotation": -0.6215,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 181.62, "position": { "x": -1125.72, "z": -2741.72 }, "rotation": -0.5549 },
-      "heightOffset": 181.62,
+      "arrival": { "heightOffset": 0, "position": { "x": -1125.72, "z": -2741.72 }, "rotation": -0.5549 },
       "id": "liyue-seven-statue-74",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": -1125.72, "z": -2741.72 },
-      "rotation": -0.5549
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2236.05, "z": -2253.66 },
+      "rotation": -0.3816,
       "areaId": "lisha",
-      "arrival": { "heightOffset": 48.86, "position": { "x": -2242.94, "z": -2245.85 }, "rotation": 2.6184 },
-      "heightOffset": 48.86,
+      "arrival": { "heightOffset": 0, "position": { "x": -2242.94, "z": -2245.85 }, "rotation": 2.6184 },
       "id": "liyue-seven-statue-75",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": -2242.94, "z": -2245.85 },
-      "rotation": 2.6184
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1262.95, "z": -1008.97 },
+      "rotation": -0.8309,
       "areaId": "qiongji-estuary",
-      "arrival": { "heightOffset": 103.37, "position": { "x": -1259.26, "z": -1012.08 }, "rotation": 2.2486 },
-      "heightOffset": 103.37,
+      "arrival": { "heightOffset": 0, "position": { "x": -1259.26, "z": -1012.08 }, "rotation": 2.2486 },
       "id": "liyue-seven-statue-182",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": -1259.26, "z": -1012.08 },
-      "rotation": 2.2486
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2571.95, "z": -3266.22 },
+      "rotation": 2.7995,
       "areaId": "the-chasm",
-      "arrival": { "heightOffset": 26.17, "position": { "x": -2567.95, "z": -3265.26 }, "rotation": 2.9478 },
-      "heightOffset": 26.17,
+      "arrival": { "heightOffset": 0, "position": { "x": -2567.95, "z": -3265.26 }, "rotation": 2.9478 },
       "id": "liyue-seven-statue-442",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": -2567.95, "z": -3265.26 },
-      "rotation": 2.9478
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 111.31, "z": -2731.06 },
+      "rotation": 2.6237,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 55.18, "position": { "x": 108.68, "z": -2735.25 }, "rotation": 0.2249 },
-      "heightOffset": 55.18,
+      "arrival": { "heightOffset": 0, "position": { "x": 108.68, "z": -2735.25 }, "rotation": 0.2249 },
       "id": "liyue-seven-statue-947",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": 108.68, "z": -2735.25 },
-      "rotation": 0.2249
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -289.41, "z": -3591 },
+      "rotation": 0.3856,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 180.39, "position": { "x": -284.38, "z": -3591.03 }, "rotation": 0.1467 },
-      "heightOffset": 180.39,
+      "arrival": { "heightOffset": 0, "position": { "x": -284.38, "z": -3591.03 }, "rotation": 0.1467 },
       "id": "liyue-seven-statue-948",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": -284.38, "z": -3591.03 },
-      "rotation": 0.1467
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -320.26, "z": -1470.03 },
+      "rotation": 2.0258,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": 0.75, "position": { "x": -316.35, "z": -1474.55 }, "rotation": 0.8585 },
-      "heightOffset": 0.75,
+      "arrival": { "heightOffset": 0, "position": { "x": -316.35, "z": -1474.55 }, "rotation": 0.8585 },
       "id": "liyue-waypoint-76",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -316.35, "z": -1474.55 },
-      "rotation": 0.8585
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -701.1, "z": -2380.85 },
+      "rotation": -0.2657,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 34.57, "position": { "x": -699, "z": -2388.35 }, "rotation": -0.1586 },
-      "heightOffset": 34.57,
+      "arrival": { "heightOffset": 0, "position": { "x": -699, "z": -2388.35 }, "rotation": -0.1586 },
       "id": "liyue-waypoint-77",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -699, "z": -2388.35 },
-      "rotation": -0.1586
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1305.07, "z": -2161.64 },
+      "rotation": 1.1553,
       "areaId": "minlin",
-      "arrival": { "heightOffset": -12.81, "position": { "x": -1305.87, "z": -2164.96 }, "rotation": 0.4266 },
-      "heightOffset": -12.81,
+      "arrival": { "heightOffset": 0, "position": { "x": -1305.87, "z": -2164.96 }, "rotation": 0.4266 },
       "id": "liyue-waypoint-78",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1305.87, "z": -2164.96 },
-      "rotation": 0.4266
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1011.66, "z": -1596.58 },
+      "rotation": 2.2062,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": 38.05, "position": { "x": -1016.24, "z": -1595.81 }, "rotation": 1.9757 },
-      "heightOffset": 38.05,
+      "arrival": { "heightOffset": 0, "position": { "x": -1016.24, "z": -1595.81 }, "rotation": 1.9757 },
       "id": "liyue-waypoint-79",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1016.24, "z": -1595.81 },
-      "rotation": 1.9757
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1347.39, "z": -1605.96 },
+      "rotation": 0.5695,
       "areaId": "qiongji-estuary",
-      "arrival": { "heightOffset": -20.72, "position": { "x": -1341.19, "z": -1608.4 }, "rotation": 0.3283 },
-      "heightOffset": -20.72,
+      "arrival": { "heightOffset": 0, "position": { "x": -1341.19, "z": -1608.4 }, "rotation": 0.3283 },
       "id": "liyue-waypoint-81",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1341.19, "z": -1608.4 },
-      "rotation": 0.3283
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1664, "z": -1753.78 },
+      "rotation": -1.7085,
       "areaId": "qiongji-estuary",
-      "arrival": { "heightOffset": -21.03, "position": { "x": -1667.13, "z": -1756.49 }, "rotation": 0.9459 },
-      "heightOffset": -21.03,
+      "arrival": { "heightOffset": 0, "position": { "x": -1667.13, "z": -1756.49 }, "rotation": 0.9459 },
       "id": "liyue-waypoint-82",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1667.13, "z": -1756.49 },
-      "rotation": 0.9459
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1954.7, "z": -2532.33 },
+      "rotation": 2.3114,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 7.95, "position": { "x": -1953.52, "z": -2535.48 }, "rotation": 1.5704 },
-      "heightOffset": 7.95,
+      "arrival": { "heightOffset": 0, "position": { "x": -1953.52, "z": -2535.48 }, "rotation": 1.5704 },
       "id": "liyue-waypoint-84",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1953.52, "z": -2535.48 },
-      "rotation": 1.5704
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1267.67, "z": -2451.21 },
+      "rotation": 0.5609,
       "areaId": "minlin",
-      "arrival": { "heightOffset": -37.58, "position": { "x": -1263.28, "z": -2449.82 }, "rotation": -0.5249 },
-      "heightOffset": -37.58,
+      "arrival": { "heightOffset": 0, "position": { "x": -1263.28, "z": -2449.82 }, "rotation": -0.5249 },
       "id": "liyue-waypoint-85",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1263.28, "z": -2449.82 },
-      "rotation": -0.5249
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1175.17, "z": -3064.73 },
+      "rotation": -2.1235,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 200.38, "position": { "x": -1171.92, "z": -3061.35 }, "rotation": -2.8617 },
-      "heightOffset": 200.38,
+      "arrival": { "heightOffset": 0, "position": { "x": -1171.92, "z": -3061.35 }, "rotation": -2.8617 },
       "id": "liyue-waypoint-86",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1171.92, "z": -3061.35 },
-      "rotation": -2.8617
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -845.19, "z": -2870.79 },
+      "rotation": 1.365,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 164.67, "position": { "x": -849.68, "z": -2871.55 }, "rotation": 1.4099 },
-      "heightOffset": 164.67,
+      "arrival": { "heightOffset": 0, "position": { "x": -849.68, "z": -2871.55 }, "rotation": 1.4099 },
       "id": "liyue-waypoint-87",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -849.68, "z": -2871.55 },
-      "rotation": 1.4099
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1979.76, "z": -601.52 },
+      "rotation": 2.3114,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": -24.72, "position": { "x": -1979.89, "z": -610.1 }, "rotation": 2.8242 },
-      "heightOffset": -24.72,
+      "arrival": { "heightOffset": 0, "position": { "x": -1979.89, "z": -610.1 }, "rotation": 2.8242 },
       "id": "liyue-waypoint-91",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1979.89, "z": -610.1 },
-      "rotation": 2.8242
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -922.55, "z": -1079.9 },
+      "rotation": -1.0104,
       "areaId": "qiongji-estuary",
-      "arrival": { "heightOffset": 31.02, "position": { "x": -916.93, "z": -1078.57 }, "rotation": -0.0299 },
-      "heightOffset": 31.02,
+      "arrival": { "heightOffset": 0, "position": { "x": -916.93, "z": -1078.57 }, "rotation": -0.0299 },
       "id": "liyue-waypoint-92",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -916.93, "z": -1078.57 },
-      "rotation": -0.0299
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2005.26, "z": -1293.2 },
+      "rotation": 2.5604,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": 9.35, "position": { "x": -2001.64, "z": -1293.13 }, "rotation": -1.6413 },
-      "heightOffset": 9.35,
+      "arrival": { "heightOffset": 0, "position": { "x": -2001.64, "z": -1293.13 }, "rotation": -1.6413 },
       "id": "liyue-waypoint-93",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2001.64, "z": -1293.13 },
-      "rotation": -1.6413
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1500.36, "z": -2931.75 },
+      "rotation": -0.6058,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 7.55, "position": { "x": -1502.82, "z": -2932.98 }, "rotation": 1.0557 },
-      "heightOffset": 7.55,
+      "arrival": { "heightOffset": 0, "position": { "x": -1502.82, "z": -2932.98 }, "rotation": 1.0557 },
       "id": "liyue-waypoint-95",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1502.82, "z": -2932.98 },
-      "rotation": 1.0557
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -861.75, "z": -2713.73 },
+      "rotation": 0.6118,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 41.24, "position": { "x": -860.81, "z": -2718.6 }, "rotation": -0.156 },
-      "heightOffset": 41.24,
+      "arrival": { "heightOffset": 0, "position": { "x": -860.81, "z": -2718.6 }, "rotation": -0.156 },
       "id": "liyue-waypoint-96",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -860.81, "z": -2718.6 },
-      "rotation": -0.156
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1374.25, "z": -2658.85 },
+      "rotation": -0.0082,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 133.95, "position": { "x": -1372.89, "z": -2656.17 }, "rotation": -2.8027 },
-      "heightOffset": 133.95,
+      "arrival": { "heightOffset": 0, "position": { "x": -1372.89, "z": -2656.17 }, "rotation": -2.8027 },
       "id": "liyue-waypoint-97",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1372.89, "z": -2656.17 },
-      "rotation": -2.8027
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -360.4, "z": -2108.77 },
+      "rotation": 0.1906,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": -17.64, "position": { "x": -356.89, "z": -2107.19 }, "rotation": -1.3671 },
-      "heightOffset": -17.64,
+      "arrival": { "heightOffset": 0, "position": { "x": -356.89, "z": -2107.19 }, "rotation": -1.3671 },
       "id": "liyue-waypoint-99",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -356.89, "z": -2107.19 },
-      "rotation": -1.3671
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -99.51, "z": -2065.95 },
+      "rotation": 2.3114,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": 4.4, "position": { "x": -93.22, "z": -2068.73 }, "rotation": -2.7837 },
-      "heightOffset": 4.4,
+      "arrival": { "heightOffset": 0, "position": { "x": -93.22, "z": -2068.73 }, "rotation": -2.7837 },
       "id": "liyue-waypoint-100",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -93.22, "z": -2068.73 },
-      "rotation": -2.7837
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2659.27, "z": -1980.5 },
+      "rotation": -2.7129,
       "areaId": "lisha",
-      "arrival": { "heightOffset": -27.43, "position": { "x": -2661.82, "z": -1977.82 }, "rotation": -0.0324 },
-      "heightOffset": -27.43,
+      "arrival": { "heightOffset": 0, "position": { "x": -2661.82, "z": -1977.82 }, "rotation": -0.0324 },
       "id": "liyue-waypoint-103",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2661.82, "z": -1977.82 },
-      "rotation": -0.0324
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2878.91, "z": -2389.95 },
+      "rotation": 2.3114,
       "areaId": "lisha",
-      "arrival": { "heightOffset": 29.49, "position": { "x": -2873.73, "z": -2395.62 }, "rotation": -1.4465 },
-      "heightOffset": 29.49,
+      "arrival": { "heightOffset": 0, "position": { "x": -2873.73, "z": -2395.62 }, "rotation": -1.4465 },
       "id": "liyue-waypoint-104",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2873.73, "z": -2395.62 },
-      "rotation": -1.4465
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2449.99, "z": -2302.99 },
+      "rotation": 2.3114,
       "areaId": "lisha",
-      "arrival": { "heightOffset": -7.33, "position": { "x": -2447.38, "z": -2310.33 }, "rotation": -0.555 },
-      "heightOffset": -7.33,
+      "arrival": { "heightOffset": 0, "position": { "x": -2447.38, "z": -2310.33 }, "rotation": -0.555 },
       "id": "liyue-waypoint-105",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2447.38, "z": -2310.33 },
-      "rotation": -0.555
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1231.34, "z": -1211.17 },
+      "rotation": 0.5416,
       "areaId": "qiongji-estuary",
-      "arrival": { "heightOffset": -22.46, "position": { "x": -1232.42, "z": -1209.71 }, "rotation": 0.9289 },
-      "heightOffset": -22.46,
+      "arrival": { "heightOffset": 0, "position": { "x": -1232.42, "z": -1209.71 }, "rotation": 0.9289 },
       "id": "liyue-waypoint-114",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1232.42, "z": -1209.71 },
-      "rotation": 0.9289
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -707.06, "z": -1106.8 },
+      "rotation": 0.9649,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": -13.29, "position": { "x": -706.87, "z": -1102.58 }, "rotation": 1.6243 },
-      "heightOffset": -13.29,
+      "arrival": { "heightOffset": 0, "position": { "x": -706.87, "z": -1102.58 }, "rotation": 1.6243 },
       "id": "liyue-waypoint-116",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -706.87, "z": -1102.58 },
-      "rotation": 1.6243
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -826.99, "z": -1993.06 },
+      "rotation": 0,
       "areaId": "minlin",
-      "arrival": { "heightOffset": -20.34, "position": { "x": -827.22, "z": -1997.32 }, "rotation": -0.1286 },
-      "heightOffset": -20.34,
+      "arrival": { "heightOffset": 0, "position": { "x": -827.22, "z": -1997.32 }, "rotation": -0.1286 },
       "id": "liyue-waypoint-121",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -827.22, "z": -1997.32 },
-      "rotation": -0.1286
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2396.95, "z": -1639.65 },
+      "rotation": 1.8202,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": 29.98, "position": { "x": -2392.4, "z": -1633.56 }, "rotation": -2.9632 },
-      "heightOffset": 29.98,
+      "arrival": { "heightOffset": 0, "position": { "x": -2392.4, "z": -1633.56 }, "rotation": -2.9632 },
       "id": "liyue-waypoint-127",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2392.4, "z": -1633.56 },
-      "rotation": -2.9632
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2555.73, "z": -1536.98 },
+      "rotation": -1.0765,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": 9.51, "position": { "x": -2555, "z": -1534.79 }, "rotation": 3.0395 },
-      "heightOffset": 9.51,
+      "arrival": { "heightOffset": 0, "position": { "x": -2555, "z": -1534.79 }, "rotation": 3.0395 },
       "id": "liyue-waypoint-128",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2555, "z": -1534.79 },
-      "rotation": 3.0395
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1058.1, "z": -2702.07 },
+      "rotation": 2.8252,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 247.53, "position": { "x": -1052.26, "z": -2700.55 }, "rotation": -0.3177 },
-      "heightOffset": 247.53,
+      "arrival": { "heightOffset": 0, "position": { "x": -1052.26, "z": -2700.55 }, "rotation": -0.3177 },
       "id": "liyue-waypoint-152",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1052.26, "z": -2700.55 },
-      "rotation": -0.3177
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -327.7, "z": -2540.96 },
+      "rotation": 0,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": 0.39, "position": { "x": -325.4, "z": -2538.28 }, "rotation": -2.4075 },
-      "heightOffset": 0.39,
+      "arrival": { "heightOffset": 0, "position": { "x": -325.4, "z": -2538.28 }, "rotation": -2.4075 },
       "id": "liyue-waypoint-153",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -325.4, "z": -2538.28 },
-      "rotation": -2.4075
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -121.98, "z": -1811.48 },
+      "rotation": 2.3114,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": 28.85, "position": { "x": -122.56, "z": -1814.86 }, "rotation": -0.4462 },
-      "heightOffset": 28.85,
+      "arrival": { "heightOffset": 0, "position": { "x": -122.56, "z": -1814.86 }, "rotation": -0.4462 },
       "id": "liyue-waypoint-154",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -122.56, "z": -1814.86 },
-      "rotation": -0.4462
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2133.87, "z": -1560.29 },
+      "rotation": 1.6661,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": 16.79, "position": { "x": -2137.15, "z": -1562.44 }, "rotation": 1.1244 },
-      "heightOffset": 16.79,
+      "arrival": { "heightOffset": 0, "position": { "x": -2137.15, "z": -1562.44 }, "rotation": 1.1244 },
       "id": "liyue-waypoint-155",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2137.15, "z": -1562.44 },
-      "rotation": 1.1244
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2512.47, "z": -1792.78 },
+      "rotation": 1.6661,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": 25.64, "position": { "x": -2519.81, "z": -1775.16 }, "rotation": 2.8889 },
-      "heightOffset": 25.64,
+      "arrival": { "heightOffset": 0, "position": { "x": -2519.81, "z": -1775.16 }, "rotation": 2.8889 },
       "id": "liyue-waypoint-156",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2519.81, "z": -1775.16 },
-      "rotation": 2.8889
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -443.14, "z": -1748.63 },
+      "rotation": 2.3114,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": 23.56, "position": { "x": -454.25, "z": -1756.93 }, "rotation": 1.0166 },
-      "heightOffset": 23.56,
+      "arrival": { "heightOffset": 0, "position": { "x": -454.25, "z": -1756.93 }, "rotation": 1.0166 },
       "id": "liyue-waypoint-162",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -454.25, "z": -1756.93 },
-      "rotation": 1.0166
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1448.85, "z": -789.87 },
+      "rotation": 2.3114,
       "areaId": "qiongji-estuary",
-      "arrival": { "heightOffset": -29.08, "position": { "x": -1447.48, "z": -793.1 }, "rotation": -1.4222 },
-      "heightOffset": -29.08,
+      "arrival": { "heightOffset": 0, "position": { "x": -1447.48, "z": -793.1 }, "rotation": -1.4222 },
       "id": "liyue-waypoint-165",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1447.48, "z": -793.1 },
-      "rotation": -1.4222
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2474.7, "z": -2095.68 },
+      "rotation": 2.3114,
       "areaId": "lisha",
-      "arrival": { "heightOffset": 53.38, "position": { "x": -2472.8, "z": -2095.36 }, "rotation": -0.4178 },
-      "heightOffset": 53.38,
+      "arrival": { "heightOffset": 0, "position": { "x": -2472.8, "z": -2095.36 }, "rotation": -0.4178 },
       "id": "liyue-waypoint-166",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2472.8, "z": -2095.36 },
-      "rotation": -0.4178
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2170.24, "z": -1876.18 },
+      "rotation": 2.3114,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": 67.62, "position": { "x": -2174.05, "z": -1878.81 }, "rotation": -0.099 },
-      "heightOffset": 67.62,
+      "arrival": { "heightOffset": 0, "position": { "x": -2174.05, "z": -1878.81 }, "rotation": -0.099 },
       "id": "liyue-waypoint-167",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2174.05, "z": -1878.81 },
-      "rotation": -0.099
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1752.78, "z": -1321.54 },
+      "rotation": 2.3114,
       "areaId": "sea-of-clouds",
-      "arrival": { "heightOffset": 33.31, "position": { "x": -1750.07, "z": -1321.42 }, "rotation": -2.2404 },
-      "heightOffset": 33.31,
+      "arrival": { "heightOffset": 0, "position": { "x": -1750.07, "z": -1321.42 }, "rotation": -2.2404 },
       "id": "liyue-waypoint-168",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1750.07, "z": -1321.42 },
-      "rotation": -2.2404
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -220.91, "z": -1559.39 },
+      "rotation": 3.0975,
       "areaId": "bishui-plain",
-      "arrival": { "heightOffset": -26.81, "position": { "x": -220.77, "z": -1550.97 }, "rotation": -0.8461 },
-      "heightOffset": -26.81,
+      "arrival": { "heightOffset": 0, "position": { "x": -220.77, "z": -1550.97 }, "rotation": -0.8461 },
       "id": "liyue-waypoint-180",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -220.77, "z": -1550.97 },
-      "rotation": -0.8461
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1646.43, "z": -2103.11 },
+      "rotation": 2.3114,
       "areaId": "qiongji-estuary",
-      "arrival": { "heightOffset": -4.1, "position": { "x": -1654.22, "z": -2104.64 }, "rotation": 2.0767 },
-      "heightOffset": -4.1,
+      "arrival": { "heightOffset": 0, "position": { "x": -1654.22, "z": -2104.64 }, "rotation": 2.0767 },
       "id": "liyue-waypoint-181",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1654.22, "z": -2104.64 },
-      "rotation": 2.0767
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -943.7, "z": -2311.16 },
+      "rotation": 3.0407,
       "areaId": "minlin",
-      "arrival": { "heightOffset": 53.48, "position": { "x": -938.75, "z": -2312.73 }, "rotation": -2.4265 },
-      "heightOffset": 53.48,
+      "arrival": { "heightOffset": 0, "position": { "x": -938.75, "z": -2312.73 }, "rotation": -2.4265 },
       "id": "liyue-waypoint-197",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -938.75, "z": -2312.73 },
-      "rotation": -2.4265
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -1748.95, "z": -2417.85 },
+      "rotation": 0,
       "areaId": "minlin",
-      "arrival": { "heightOffset": -15.93, "position": { "x": -1746.5, "z": -2420.17 }, "rotation": 0 },
-      "heightOffset": -15.93,
+      "arrival": { "heightOffset": 0, "position": { "x": -1746.5, "z": -2420.17 }, "rotation": 0 },
       "id": "liyue-waypoint-200",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -1746.5, "z": -2420.17 },
-      "rotation": 0
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2616.16, "z": -2733.71 },
+      "rotation": 0.0825,
       "areaId": "the-chasm",
-      "arrival": { "heightOffset": -18.06, "position": { "x": -2618.23, "z": -2737.3 }, "rotation": 1.1981 },
-      "heightOffset": -18.06,
+      "arrival": { "heightOffset": 0, "position": { "x": -2618.23, "z": -2737.3 }, "rotation": 1.1981 },
       "id": "liyue-waypoint-438",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2618.23, "z": -2737.3 },
-      "rotation": 1.1981
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2472.02, "z": -2972.96 },
+      "rotation": -0.4463,
       "areaId": "the-chasm",
-      "arrival": { "heightOffset": -85.16, "position": { "x": -2471.74, "z": -2968.62 }, "rotation": -0.6782 },
-      "heightOffset": -85.16,
+      "arrival": { "heightOffset": 0, "position": { "x": -2471.74, "z": -2968.62 }, "rotation": -0.6782 },
       "id": "liyue-waypoint-443",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2471.74, "z": -2968.62 },
-      "rotation": -0.6782
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2652.69, "z": -3181.5 },
+      "rotation": 0,
       "areaId": "the-chasm",
-      "arrival": { "heightOffset": -79.1, "position": { "x": -2650.23, "z": -3185.01 }, "rotation": -2.4299 },
-      "heightOffset": -79.1,
+      "arrival": { "heightOffset": 0, "position": { "x": -2650.23, "z": -3185.01 }, "rotation": -2.4299 },
       "id": "liyue-waypoint-444",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2650.23, "z": -3185.01 },
-      "rotation": -2.4299
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2757.41, "z": -3026.55 },
+      "rotation": 0,
       "areaId": "the-chasm",
-      "arrival": { "heightOffset": -99.51, "position": { "x": -2763.53, "z": -3026.68 }, "rotation": -2.5313 },
-      "heightOffset": -99.51,
+      "arrival": { "heightOffset": 0, "position": { "x": -2763.53, "z": -3026.68 }, "rotation": -2.5313 },
       "id": "liyue-waypoint-445",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2763.53, "z": -3026.68 },
-      "rotation": -2.5313
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2175.83, "z": -2926.49 },
+      "rotation": 0,
       "areaId": "the-chasm",
-      "arrival": { "heightOffset": 66.91, "position": { "x": -2173.59, "z": -2923.92 }, "rotation": 3.0719 },
-      "heightOffset": 66.91,
+      "arrival": { "heightOffset": 0, "position": { "x": -2173.59, "z": -2923.92 }, "rotation": 3.0719 },
       "id": "liyue-waypoint-446",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2173.59, "z": -2923.92 },
-      "rotation": 3.0719
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -2672.37, "z": -3286.35 },
+      "rotation": 0.3363,
       "areaId": "the-chasm",
-      "arrival": { "heightOffset": -53.27, "position": { "x": -2677.66, "z": -3286.55 }, "rotation": 0.6454 },
-      "heightOffset": -53.27,
+      "arrival": { "heightOffset": 0, "position": { "x": -2677.66, "z": -3286.55 }, "rotation": 0.6454 },
       "id": "liyue-waypoint-676",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -2677.66, "z": -3286.55 },
-      "rotation": 0.6454
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 438.31, "z": -3016.26 },
+      "rotation": 3.0263,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 159.16, "position": { "x": 435.77, "z": -3013.79 }, "rotation": 2.6542 },
-      "heightOffset": 159.16,
+      "arrival": { "heightOffset": 0, "position": { "x": 435.77, "z": -3013.79 }, "rotation": 2.6542 },
       "id": "liyue-waypoint-949",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 435.77, "z": -3013.79 },
-      "rotation": 2.6542
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 356.02, "z": -2815.76 },
+      "rotation": 3.0263,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 59.37, "position": { "x": 356.7, "z": -2812.26 }, "rotation": -2.0157 },
-      "heightOffset": 59.37,
+      "arrival": { "heightOffset": 0, "position": { "x": 356.7, "z": -2812.26 }, "rotation": -2.0157 },
       "id": "liyue-waypoint-950",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 356.7, "z": -2812.26 },
-      "rotation": -2.0157
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 526.28, "z": -3413.29 },
+      "rotation": 3.0263,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 195.51, "position": { "x": 523.55, "z": -3412.83 }, "rotation": 0.2966 },
-      "heightOffset": 195.51,
+      "arrival": { "heightOffset": 0, "position": { "x": 523.55, "z": -3412.83 }, "rotation": 0.2966 },
       "id": "liyue-waypoint-951",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 523.55, "z": -3412.83 },
-      "rotation": 0.2966
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 527.46, "z": -3626.09 },
+      "rotation": -2.7406,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 114.24, "position": { "x": 524.74, "z": -3625.34 }, "rotation": 0.2406 },
-      "heightOffset": 114.24,
+      "arrival": { "heightOffset": 0, "position": { "x": 524.74, "z": -3625.34 }, "rotation": 0.2406 },
       "id": "liyue-waypoint-952",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 524.74, "z": -3625.34 },
-      "rotation": 0.2406
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 189.61, "z": -3267.91 },
+      "rotation": 3.0263,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 184.56, "position": { "x": 191.61, "z": -3269.56 }, "rotation": -0.248 },
-      "heightOffset": 184.56,
+      "arrival": { "heightOffset": 0, "position": { "x": 191.61, "z": -3269.56 }, "rotation": -0.248 },
       "id": "liyue-waypoint-953",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 191.61, "z": -3269.56 },
-      "rotation": -0.248
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -57.94, "z": -2955.8 },
+      "rotation": -0.0161,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 110.5, "position": { "x": -60.07, "z": -2958.46 }, "rotation": -0.084 },
-      "heightOffset": 110.5,
+      "arrival": { "heightOffset": 0, "position": { "x": -60.07, "z": -2958.46 }, "rotation": -0.084 },
       "id": "liyue-waypoint-954",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -60.07, "z": -2958.46 },
-      "rotation": -0.084
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -239.46, "z": -2957.27 },
+      "rotation": 3.0263,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 23.62, "position": { "x": -236.68, "z": -2956.52 }, "rotation": 2.7754 },
-      "heightOffset": 23.62,
+      "arrival": { "heightOffset": 0, "position": { "x": -236.68, "z": -2956.52 }, "rotation": 2.7754 },
       "id": "liyue-waypoint-955",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -236.68, "z": -2956.52 },
-      "rotation": 2.7754
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -691.65, "z": -3173.77 },
+      "rotation": -0.5781,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 108.66, "position": { "x": -692.42, "z": -3171.67 }, "rotation": 1.179 },
-      "heightOffset": 108.66,
+      "arrival": { "heightOffset": 0, "position": { "x": -692.42, "z": -3171.67 }, "rotation": 1.179 },
       "id": "liyue-waypoint-956",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -692.42, "z": -3171.67 },
-      "rotation": 1.179
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -641.12, "z": -3478.67 },
+      "rotation": 3.0261,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 70.8, "position": { "x": -636.2, "z": -3474.2 }, "rotation": -1.462 },
-      "heightOffset": 70.8,
+      "arrival": { "heightOffset": 0, "position": { "x": -636.2, "z": -3474.2 }, "rotation": -1.462 },
       "id": "liyue-waypoint-957",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -636.2, "z": -3474.2 },
-      "rotation": -1.462
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -408.05, "z": -3333.08 },
+      "rotation": 1.281,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 198.5, "position": { "x": -404.89, "z": -3333.3 }, "rotation": -0.6593 },
-      "heightOffset": 198.5,
+      "arrival": { "heightOffset": 0, "position": { "x": -404.89, "z": -3333.3 }, "rotation": -0.6593 },
       "id": "liyue-waypoint-958",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -404.89, "z": -3333.3 },
-      "rotation": -0.6593
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -359.52, "z": -3899.71 },
+      "rotation": 3.0263,
       "areaId": "mt-laixin",
-      "arrival": { "heightOffset": 81.42, "position": { "x": -360.8, "z": -3895.26 }, "rotation": 1.7761 },
-      "heightOffset": 81.42,
+      "arrival": { "heightOffset": 0, "position": { "x": -360.8, "z": -3895.26 }, "rotation": 1.7761 },
       "id": "liyue-waypoint-959",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -360.8, "z": -3895.26 },
-      "rotation": 1.7761
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -392.27, "z": -4143.72 },
+      "rotation": 2.5986,
       "areaId": "mt-laixin",
-      "arrival": { "heightOffset": 209.05, "position": { "x": -385.99, "z": -4137.17 }, "rotation": 2.7453 },
-      "heightOffset": 209.05,
+      "arrival": { "heightOffset": 0, "position": { "x": -385.99, "z": -4137.17 }, "rotation": 2.7453 },
       "id": "liyue-waypoint-960",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -385.99, "z": -4137.17 },
-      "rotation": 2.7453
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 160.47, "z": -3886.99 },
+      "rotation": 3.0263,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 192.57, "position": { "x": 161.46, "z": -3882.07 }, "rotation": -2.6374 },
-      "heightOffset": 192.57,
+      "arrival": { "heightOffset": 0, "position": { "x": 161.46, "z": -3882.07 }, "rotation": -2.6374 },
       "id": "liyue-waypoint-961",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 161.46, "z": -3882.07 },
-      "rotation": -2.6374
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 293.22, "z": -3290.58 },
+      "rotation": -0.2242,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 122.64, "position": { "x": 295.52, "z": -3295.37 }, "rotation": -1.1002 },
-      "heightOffset": 122.64,
+      "arrival": { "heightOffset": 0, "position": { "x": 295.52, "z": -3295.37 }, "rotation": -1.1002 },
       "id": "liyue-waypoint-962",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 295.52, "z": -3295.37 },
-      "rotation": -1.1002
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 215.05, "z": -3460.33 },
+      "rotation": -0.4022,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 229.4, "position": { "x": 221.5, "z": -3458.67 }, "rotation": -0.4248 },
-      "heightOffset": 229.4,
+      "arrival": { "heightOffset": 0, "position": { "x": 221.5, "z": -3458.67 }, "rotation": -0.4248 },
       "id": "liyue-waypoint-963",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 221.5, "z": -3458.67 },
-      "rotation": -0.4248
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -88.53, "z": -3731.94 },
+      "rotation": 3.0263,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 181.42, "position": { "x": -87.74, "z": -3729.83 }, "rotation": -2.5775 },
-      "heightOffset": 181.42,
+      "arrival": { "heightOffset": 0, "position": { "x": -87.74, "z": -3729.83 }, "rotation": -2.5775 },
       "id": "liyue-waypoint-964",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -87.74, "z": -3729.83 },
-      "rotation": -2.5775
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 36.1, "z": -3564.16 },
+      "rotation": 2.5356,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": -3.74, "position": { "x": 31.41, "z": -3563.89 }, "rotation": 2.7415 },
-      "heightOffset": -3.74,
+      "arrival": { "heightOffset": 0, "position": { "x": 31.41, "z": -3563.89 }, "rotation": 2.7415 },
       "id": "liyue-waypoint-965",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 31.41, "z": -3563.89 },
-      "rotation": 2.7415
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -366.06, "z": -4050.83 },
+      "rotation": 0.119,
       "areaId": "mt-laixin",
-      "arrival": { "heightOffset": -254.23, "position": { "x": -364.51, "z": -4044.29 }, "rotation": 2.3877 },
-      "heightOffset": -254.23,
+      "arrival": { "heightOffset": 0, "position": { "x": -364.51, "z": -4044.29 }, "rotation": 2.3877 },
       "id": "liyue-waypoint-966",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -364.51, "z": -4044.29 },
-      "rotation": 2.3877
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -298.1, "z": -3133.97 },
+      "rotation": -2.7829,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 113.77, "position": { "x": -298.42, "z": -3130.73 }, "rotation": -1.9243 },
-      "heightOffset": 113.77,
+      "arrival": { "heightOffset": 0, "position": { "x": -298.42, "z": -3130.73 }, "rotation": -1.9243 },
       "id": "liyue-waypoint-1002",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -298.42, "z": -3130.73 },
-      "rotation": -1.9243
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 57.28, "z": -2375.72 },
+      "rotation": 3.0263,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": -26.54, "position": { "x": 58.65, "z": -2381.92 }, "rotation": 0.3274 },
-      "heightOffset": -26.54,
+      "arrival": { "heightOffset": 0, "position": { "x": 58.65, "z": -2381.92 }, "rotation": 0.3274 },
       "id": "liyue-waypoint-1008",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 58.65, "z": -2381.92 },
-      "rotation": 0.3274
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -294.94, "z": -3770.48 },
+      "rotation": 1.7219,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 53.27, "position": { "x": -297.1, "z": -3760.28 }, "rotation": 1.0231 },
-      "heightOffset": 53.27,
+      "arrival": { "heightOffset": 0, "position": { "x": -297.1, "z": -3760.28 }, "rotation": 1.0231 },
       "id": "liyue-waypoint-1011",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -297.1, "z": -3760.28 },
-      "rotation": 1.0231
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -88.07, "z": -3327.65 },
+      "rotation": 0,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 131.91, "position": { "x": -89.81, "z": -3320.9 }, "rotation": -2.8923 },
-      "heightOffset": 131.91,
+      "arrival": { "heightOffset": 0, "position": { "x": -89.81, "z": -3320.9 }, "rotation": -2.8923 },
       "id": "liyue-waypoint-1136",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -89.81, "z": -3320.9 },
-      "rotation": -2.8923
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 454.09, "z": -3241.78 },
+      "rotation": 1.9934,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 147.25, "position": { "x": 451.68, "z": -3244.48 }, "rotation": 0.3125 },
-      "heightOffset": 147.25,
+      "arrival": { "heightOffset": 0, "position": { "x": 451.68, "z": -3244.48 }, "rotation": 0.3125 },
       "id": "liyue-waypoint-1144",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 451.68, "z": -3244.48 },
-      "rotation": 0.3125
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 490.76, "z": -3883.82 },
+      "rotation": 2.5065,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 360.92, "position": { "x": 486.29, "z": -3882.12 }, "rotation": 1.8624 },
-      "heightOffset": 360.92,
+      "arrival": { "heightOffset": 0, "position": { "x": 486.29, "z": -3882.12 }, "rotation": 1.8624 },
       "id": "liyue-waypoint-1148",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 486.29, "z": -3882.12 },
-      "rotation": 1.8624
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 114.2, "z": -3690.22 },
+      "rotation": -2.4631,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 53.43, "position": { "x": 116.31, "z": -3687.75 }, "rotation": 2.7556 },
-      "heightOffset": 53.43,
+      "arrival": { "heightOffset": 0, "position": { "x": 116.31, "z": -3687.75 }, "rotation": 2.7556 },
       "id": "liyue-waypoint-1155",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 116.31, "z": -3687.75 },
-      "rotation": 2.7556
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 659.15, "z": -3728.98 },
+      "rotation": 1.7995,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 170.58, "position": { "x": 656.92, "z": -3733.64 }, "rotation": 1.9521 },
-      "heightOffset": 170.58,
+      "arrival": { "heightOffset": 0, "position": { "x": 656.92, "z": -3733.64 }, "rotation": 1.9521 },
       "id": "liyue-waypoint-1158",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 656.92, "z": -3733.64 },
-      "rotation": 1.9521
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -497.38, "z": -2949.82 },
+      "rotation": 0,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": -3.65, "position": { "x": -498.11, "z": -2959.91 }, "rotation": 1.0756 },
-      "heightOffset": -3.65,
+      "arrival": { "heightOffset": 0, "position": { "x": -498.11, "z": -2959.91 }, "rotation": 1.0756 },
       "id": "liyue-waypoint-1200",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -498.11, "z": -2959.91 },
-      "rotation": 1.0756
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -958.45, "z": -3521.17 },
+      "rotation": -2.8035,
       "areaId": "chenyu-vale-southern-mountain",
-      "arrival": { "heightOffset": 29.28, "position": { "x": -954.43, "z": -3524.2 }, "rotation": -1.7642 },
-      "heightOffset": 29.28,
+      "arrival": { "heightOffset": 0, "position": { "x": -954.43, "z": -3524.2 }, "rotation": -1.7642 },
       "id": "liyue-waypoint-1201",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -954.43, "z": -3524.2 },
-      "rotation": -1.7642
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 236.64, "z": -2986.64 },
+      "rotation": 2.2405,
       "areaId": "chenyu-vale-upper-vale",
-      "arrival": { "heightOffset": 103.17, "position": { "x": 225.63, "z": -2992.59 }, "rotation": 1.7546 },
-      "heightOffset": 103.17,
+      "arrival": { "heightOffset": 0, "position": { "x": 225.63, "z": -2992.59 }, "rotation": 1.7546 },
       "id": "liyue-waypoint-1206",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 225.63, "z": -2992.59 },
-      "rotation": 1.7546
+      "kind": "TeleportWaypoint"
     }
   ],
   "residents": [

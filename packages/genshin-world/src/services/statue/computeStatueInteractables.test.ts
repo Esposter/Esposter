@@ -13,7 +13,7 @@ describe(computeStatueInteractables, () => {
     const WORSHIP_NAME = "Worship Statue";
     const statue: StatueLandmark = {
       areaId: "areaId",
-      heightOffset: 0,
+      heightOffset: 4,
       id: "mondstadt-seven-statue-4",
       kind: LandmarkKind.StatueOfTheSeven,
       position: { x: 1, z: 2 },
@@ -25,7 +25,7 @@ describe(computeStatueInteractables, () => {
         id: "mondstadt-seven-statue-4",
         kind: InteractionKind.Activate,
         name: WORSHIP_NAME,
-        position: { x: 1, y: GROUND_HEIGHT, z: 2 },
+        position: { x: 1, y: GROUND_HEIGHT + statue.heightOffset, z: 2 },
       },
     ]);
   });

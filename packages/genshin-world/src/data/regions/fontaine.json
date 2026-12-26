@@ -6945,798 +6945,798 @@
       "entryId": 24,
       "id": "domain-entrance-24",
       "kind": "DomainEntrance",
-      "position": { "x": 1101.6, "z": -5454.77 },
-      "rotation": 1.5973,
       "titleTextKey": "UI_DUNGEON_ENTRY_865",
+      "heightOffset": 0,
+      "position": { "x": 1095.04, "z": -5454.38 },
+      "rotation": -1.5443,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": -14.3, "position": { "x": 1101.6, "z": -5454.77 }, "rotation": 1.5973 },
-      "heightOffset": -14.3
+      "arrival": { "heightOffset": 0, "position": { "x": 1101.6, "z": -5454.77 }, "rotation": 1.5973 }
     },
     {
       "domainKind": "Forgery",
       "entryId": 25,
       "id": "domain-entrance-25",
       "kind": "DomainEntrance",
-      "position": { "x": 2069.39, "z": -5968.53 },
-      "rotation": 1.2741,
       "titleTextKey": "UI_DUNGEON_ENTRY_859",
+      "heightOffset": 0,
+      "position": { "x": 2063.67, "z": -5970.32 },
+      "rotation": -1.8738,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 47.05, "position": { "x": 2069.39, "z": -5968.53 }, "rotation": 1.2741 },
-      "heightOffset": 47.05
+      "arrival": { "heightOffset": 0, "position": { "x": 2069.39, "z": -5968.53 }, "rotation": 1.2741 }
     },
     {
       "domainKind": "Blessing",
       "entryId": 26,
       "id": "domain-entrance-26",
       "kind": "DomainEntrance",
-      "position": { "x": -34.8, "z": -5989.29 },
-      "rotation": 0.6161,
       "titleTextKey": "UI_DUNGEON_ENTRY_982",
+      "heightOffset": 0,
+      "position": { "x": -38.99, "z": -5995.05 },
+      "rotation": -2.4836,
       "areaId": "belleau-region",
-      "arrival": { "heightOffset": 213.1, "position": { "x": -34.8, "z": -5989.29 }, "rotation": 0.6161 },
-      "heightOffset": 213.1
+      "arrival": { "heightOffset": 0, "position": { "x": -34.8, "z": -5989.29 }, "rotation": 0.6161 }
     },
     {
       "domainKind": "Blessing",
       "entryId": 27,
       "id": "domain-entrance-27",
       "kind": "DomainEntrance",
-      "position": { "x": 580.87, "z": -5207.56 },
-      "rotation": 0.2218,
       "titleTextKey": "UI_DUNGEON_ENTRY_1142",
+      "heightOffset": 0,
+      "position": { "x": 579.42, "z": -5213.73 },
+      "rotation": -2.901,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 273.14, "position": { "x": 580.87, "z": -5207.56 }, "rotation": 0.2218 },
-      "heightOffset": 273.14
+      "arrival": { "heightOffset": 0, "position": { "x": 580.87, "z": -5207.56 }, "rotation": 0.2218 }
     },
     {
       "domainKind": "Blessing",
       "entryId": 28,
       "id": "domain-entrance-28",
       "kind": "DomainEntrance",
-      "position": { "x": -605.67, "z": -5467.51 },
-      "rotation": -0.9095,
       "titleTextKey": "UI_DUNGEON_ENTRY_1151",
+      "heightOffset": 0,
+      "position": { "x": -600.12, "z": -5471.7 },
+      "rotation": 2.2159,
       "areaId": "nostoi-region",
-      "arrival": { "heightOffset": 59.54, "position": { "x": -605.67, "z": -5467.51 }, "rotation": -0.9095 },
-      "heightOffset": 59.54
+      "arrival": { "heightOffset": 0, "position": { "x": -605.67, "z": -5467.51 }, "rotation": -0.9095 }
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 743.01, "z": -6014.54 },
+      "rotation": -1.2672,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": 3.27, "position": { "x": 746.9, "z": -6016.57 }, "rotation": -0.9055 },
-      "heightOffset": 3.27,
+      "arrival": { "heightOffset": 0, "position": { "x": 746.9, "z": -6016.57 }, "rotation": -0.9055 },
       "id": "fontaine-seven-statue-771",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": 746.9, "z": -6016.57 },
-      "rotation": -0.9055
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2342.28, "z": -5808.64 },
+      "rotation": 0.9768,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": 34.67, "position": { "x": 2336.24, "z": -5812.66 }, "rotation": -2.1544 },
-      "heightOffset": 34.67,
+      "arrival": { "heightOffset": 0, "position": { "x": 2336.24, "z": -5812.66 }, "rotation": -2.1544 },
       "id": "fontaine-seven-statue-814",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": 2336.24, "z": -5812.66 },
-      "rotation": -2.1544
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2608.24, "z": -5136.82 },
+      "rotation": 2.2243,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 10.5, "position": { "x": 2602.94, "z": -5132.29 }, "rotation": -0.8999 },
-      "heightOffset": 10.5,
+      "arrival": { "heightOffset": 0, "position": { "x": 2602.94, "z": -5132.29 }, "rotation": -0.8999 },
       "id": "fontaine-seven-statue-815",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": 2602.94, "z": -5132.29 },
-      "rotation": -0.8999
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1917.39, "z": -4906.69 },
+      "rotation": 0.0641,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 34.19, "position": { "x": 1911.95, "z": -4902.59 }, "rotation": 2.347 },
-      "heightOffset": 34.19,
+      "arrival": { "heightOffset": 0, "position": { "x": 1911.95, "z": -4902.59 }, "rotation": 2.347 },
       "id": "fontaine-seven-statue-922",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": 1911.95, "z": -4902.59 },
-      "rotation": 2.347
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1133.55, "z": -4820.55 },
+      "rotation": 0,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 3.21, "position": { "x": 1129.04, "z": -4830.3 }, "rotation": 1.3353 },
-      "heightOffset": 3.21,
+      "arrival": { "heightOffset": 0, "position": { "x": 1129.04, "z": -4830.3 }, "rotation": 1.3353 },
       "id": "fontaine-seven-statue-923",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": 1129.04, "z": -4830.3 },
-      "rotation": 1.3353
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -631.86, "z": -5717.26 },
+      "rotation": -0.128,
       "areaId": "nostoi-region",
-      "arrival": { "heightOffset": 1.43, "position": { "x": -634.61, "z": -5721.37 }, "rotation": 2.4622 },
-      "heightOffset": 1.43,
+      "arrival": { "heightOffset": 0, "position": { "x": -634.61, "z": -5721.37 }, "rotation": 2.4622 },
       "id": "fontaine-seven-statue-1121",
-      "kind": "StatueOfTheSeven",
-      "position": { "x": -634.61, "z": -5721.37 },
-      "rotation": 2.4622
+      "kind": "StatueOfTheSeven"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2533.67, "z": -5416.72 },
+      "rotation": 2.6095,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 13.67, "position": { "x": 2534.18, "z": -5411.03 }, "rotation": 2.6808 },
-      "heightOffset": 13.67,
+      "arrival": { "heightOffset": 0, "position": { "x": 2534.18, "z": -5411.03 }, "rotation": 2.6808 },
       "id": "fontaine-waypoint-817",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2534.18, "z": -5411.03 },
-      "rotation": 2.6808
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2577.26, "z": -6253.98 },
+      "rotation": 2.0636,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": 2.98, "position": { "x": 2573.55, "z": -6251.89 }, "rotation": 2.8341 },
-      "heightOffset": 2.98,
+      "arrival": { "heightOffset": 0, "position": { "x": 2573.55, "z": -6251.89 }, "rotation": 2.8341 },
       "id": "fontaine-waypoint-818",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2573.55, "z": -6251.89 },
-      "rotation": 2.8341
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2343.15, "z": -5195.75 },
+      "rotation": 2.0996,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 2.36, "position": { "x": 2344.46, "z": -5190.24 }, "rotation": -1.4979 },
-      "heightOffset": 2.36,
+      "arrival": { "heightOffset": 0, "position": { "x": 2344.46, "z": -5190.24 }, "rotation": -1.4979 },
       "id": "fontaine-waypoint-819",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2344.46, "z": -5190.24 },
-      "rotation": -1.4979
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2552.4, "z": -4891.13 },
+      "rotation": 1.5275,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 0.28, "position": { "x": 2558.25, "z": -4895.67 }, "rotation": 0.065 },
-      "heightOffset": 0.28,
+      "arrival": { "heightOffset": 0, "position": { "x": 2558.25, "z": -4895.67 }, "rotation": 0.065 },
       "id": "fontaine-waypoint-820",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2558.25, "z": -4895.67 },
-      "rotation": 0.065
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2825.44, "z": -5234.11 },
+      "rotation": -0.7311,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 257.21, "position": { "x": 2828.95, "z": -5232.61 }, "rotation": -2.9201 },
-      "heightOffset": 257.21,
+      "arrival": { "heightOffset": 0, "position": { "x": 2828.95, "z": -5232.61 }, "rotation": -2.9201 },
       "id": "fontaine-waypoint-821",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2828.95, "z": -5232.61 },
-      "rotation": -2.9201
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2903.27, "z": -4890.82 },
+      "rotation": 2.8772,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 0.87, "position": { "x": 2906.61, "z": -4903.11 }, "rotation": -0.4707 },
-      "heightOffset": 0.87,
+      "arrival": { "heightOffset": 0, "position": { "x": 2906.61, "z": -4903.11 }, "rotation": -0.4707 },
       "id": "fontaine-waypoint-822",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2906.61, "z": -4903.11 },
-      "rotation": -0.4707
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2756.69, "z": -5114.81 },
+      "rotation": 1.6152,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 1.61, "position": { "x": 2763.41, "z": -5114.07 }, "rotation": -0.0028 },
-      "heightOffset": 1.61,
+      "arrival": { "heightOffset": 0, "position": { "x": 2763.41, "z": -5114.07 }, "rotation": -0.0028 },
       "id": "fontaine-waypoint-823",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2763.41, "z": -5114.07 },
-      "rotation": -0.0028
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 3064.2, "z": -5081.73 },
+      "rotation": 2.6095,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 1.99, "position": { "x": 3063.22, "z": -5078.78 }, "rotation": 1.134 },
-      "heightOffset": 1.99,
+      "arrival": { "heightOffset": 0, "position": { "x": 3063.22, "z": -5078.78 }, "rotation": 1.134 },
       "id": "fontaine-waypoint-824",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 3063.22, "z": -5078.78 },
-      "rotation": 1.134
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2869.09, "z": -5576.97 },
+      "rotation": 2.6095,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 1.12, "position": { "x": 2875.62, "z": -5568.48 }, "rotation": 2.6933 },
-      "heightOffset": 1.12,
+      "arrival": { "heightOffset": 0, "position": { "x": 2875.62, "z": -5568.48 }, "rotation": 2.6933 },
       "id": "fontaine-waypoint-825",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2875.62, "z": -5568.48 },
-      "rotation": 2.6933
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 3209.1, "z": -5694.45 },
+      "rotation": -0.5836,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 2.83, "position": { "x": 3202.36, "z": -5701.47 }, "rotation": 1.2509 },
-      "heightOffset": 2.83,
+      "arrival": { "heightOffset": 0, "position": { "x": 3202.36, "z": -5701.47 }, "rotation": 1.2509 },
       "id": "fontaine-waypoint-826",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 3202.36, "z": -5701.47 },
-      "rotation": 1.2509
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 3064.39, "z": -5894.97 },
+      "rotation": -1.1866,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 1.11, "position": { "x": 3062.39, "z": -5891.4 }, "rotation": 0.393 },
-      "heightOffset": 1.11,
+      "arrival": { "heightOffset": 0, "position": { "x": 3062.39, "z": -5891.4 }, "rotation": 0.393 },
       "id": "fontaine-waypoint-827",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 3062.39, "z": -5891.4 },
-      "rotation": 0.393
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2818.83, "z": -5773.74 },
+      "rotation": 0.7007,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 0.15, "position": { "x": 2821.4, "z": -5765.29 }, "rotation": 1.3987 },
-      "heightOffset": 0.15,
+      "arrival": { "heightOffset": 0, "position": { "x": 2821.4, "z": -5765.29 }, "rotation": 1.3987 },
       "id": "fontaine-waypoint-828",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2821.4, "z": -5765.29 },
-      "rotation": 1.3987
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2918.72, "z": -6111.69 },
+      "rotation": -0.9441,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": -161.02, "position": { "x": 2912.12, "z": -6118.38 }, "rotation": -2.9774 },
-      "heightOffset": -161.02,
+      "arrival": { "heightOffset": 0, "position": { "x": 2912.12, "z": -6118.38 }, "rotation": -2.9774 },
       "id": "fontaine-waypoint-829",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2912.12, "z": -6118.38 },
-      "rotation": -2.9774
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2826.14, "z": -6052.85 },
+      "rotation": -0.0994,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": 9.26, "position": { "x": 2821.32, "z": -6066.71 }, "rotation": 2.1472 },
-      "heightOffset": 9.26,
+      "arrival": { "heightOffset": 0, "position": { "x": 2821.32, "z": -6066.71 }, "rotation": 2.1472 },
       "id": "fontaine-waypoint-830",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2821.32, "z": -6066.71 },
-      "rotation": 2.1472
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2474.63, "z": -5795.01 },
+      "rotation": 0,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": -60.39, "position": { "x": 2477.15, "z": -5798.33 }, "rotation": -0.6339 },
-      "heightOffset": -60.39,
+      "arrival": { "heightOffset": 0, "position": { "x": 2477.15, "z": -5798.33 }, "rotation": -0.6339 },
       "id": "fontaine-waypoint-831",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2477.15, "z": -5798.33 },
-      "rotation": -0.6339
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2796.15, "z": -5822.23 },
+      "rotation": 0,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": -248.8, "position": { "x": 2799.95, "z": -5822.59 }, "rotation": 3.1276 },
-      "heightOffset": -248.8,
+      "arrival": { "heightOffset": 0, "position": { "x": 2799.95, "z": -5822.59 }, "rotation": 3.1276 },
       "id": "fontaine-waypoint-833",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2799.95, "z": -5822.59 },
-      "rotation": 3.1276
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1740.77, "z": -6093.44 },
+      "rotation": -1.1454,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 18.19, "position": { "x": 1739.35, "z": -6090.83 }, "rotation": 1.3551 },
-      "heightOffset": 18.19,
+      "arrival": { "heightOffset": 0, "position": { "x": 1739.35, "z": -6090.83 }, "rotation": 1.3551 },
       "id": "fontaine-waypoint-856",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1739.35, "z": -6090.83 },
-      "rotation": 1.3551
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2023.83, "z": -6126.47 },
+      "rotation": 0.1009,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 1.51, "position": { "x": 2023.62, "z": -6132.61 }, "rotation": 0.1009 },
-      "heightOffset": 1.51,
+      "arrival": { "heightOffset": 0, "position": { "x": 2023.62, "z": -6132.61 }, "rotation": 0.1009 },
       "id": "fontaine-waypoint-857",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2023.62, "z": -6132.61 },
-      "rotation": 0.1009
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 712.02, "z": -5412.86 },
+      "rotation": 0.076,
       "areaId": "belleau-region",
-      "arrival": { "heightOffset": 8.97, "position": { "x": 716.87, "z": -5413.92 }, "rotation": -1.5189 },
-      "heightOffset": 8.97,
+      "arrival": { "heightOffset": 0, "position": { "x": 716.87, "z": -5413.92 }, "rotation": -1.5189 },
       "id": "fontaine-waypoint-868",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 716.87, "z": -5413.92 },
-      "rotation": -1.5189
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1390.19, "z": -5441.17 },
+      "rotation": 0,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": -146.02, "position": { "x": 1389.01, "z": -5448.13 }, "rotation": 1.5909 },
-      "heightOffset": -146.02,
+      "arrival": { "heightOffset": 0, "position": { "x": 1389.01, "z": -5448.13 }, "rotation": 1.5909 },
       "id": "fontaine-waypoint-871",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1389.01, "z": -5448.13 },
-      "rotation": 1.5909
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2991.4, "z": -5270.64 },
+      "rotation": 0.3509,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 1.64, "position": { "x": 2989, "z": -5268.17 }, "rotation": 3.1243 },
-      "heightOffset": 1.64,
+      "arrival": { "heightOffset": 0, "position": { "x": 2989, "z": -5268.17 }, "rotation": 3.1243 },
       "id": "fontaine-waypoint-873",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2989, "z": -5268.17 },
-      "rotation": 3.1243
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1898.96, "z": -5053.58 },
+      "rotation": 0.9346,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 2.6, "position": { "x": 1894.57, "z": -5041.17 }, "rotation": 2.7662 },
-      "heightOffset": 2.6,
+      "arrival": { "heightOffset": 0, "position": { "x": 1894.57, "z": -5041.17 }, "rotation": 2.7662 },
       "id": "fontaine-waypoint-874",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1894.57, "z": -5041.17 },
-      "rotation": 2.7662
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1636.83, "z": -4863.32 },
+      "rotation": 0.8698,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 3.13, "position": { "x": 1639.57, "z": -4868.98 }, "rotation": 0.7391 },
-      "heightOffset": 3.13,
+      "arrival": { "heightOffset": 0, "position": { "x": 1639.57, "z": -4868.98 }, "rotation": 0.7391 },
       "id": "fontaine-waypoint-875",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1639.57, "z": -4868.98 },
-      "rotation": 0.7391
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 618.9, "z": -6062.39 },
+      "rotation": 2.1544,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": -216.82, "position": { "x": 630.98, "z": -6058.58 }, "rotation": -1.8088 },
-      "heightOffset": -216.82,
+      "arrival": { "heightOffset": 0, "position": { "x": 630.98, "z": -6058.58 }, "rotation": -1.8088 },
       "id": "fontaine-waypoint-876",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 630.98, "z": -6058.58 },
-      "rotation": -1.8088
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 535.71, "z": -6165.16 },
+      "rotation": 0,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": -242.75, "position": { "x": 539.1, "z": -6172.57 }, "rotation": 0.6318 },
-      "heightOffset": -242.75,
+      "arrival": { "heightOffset": 0, "position": { "x": 539.1, "z": -6172.57 }, "rotation": 0.6318 },
       "id": "fontaine-waypoint-877",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 539.1, "z": -6172.57 },
-      "rotation": 0.6318
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1066.61, "z": -5964.75 },
+      "rotation": 2.532,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": -0.77, "position": { "x": 1062.22, "z": -5972.75 }, "rotation": 0.1916 },
-      "heightOffset": -0.77,
+      "arrival": { "heightOffset": 0, "position": { "x": 1062.22, "z": -5972.75 }, "rotation": 0.1916 },
       "id": "fontaine-waypoint-878",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1062.22, "z": -5972.75 },
-      "rotation": 0.1916
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1104.96, "z": -6381.46 },
+      "rotation": 2.532,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": 11.65, "position": { "x": 1108.86, "z": -6380.74 }, "rotation": -1.8446 },
-      "heightOffset": 11.65,
+      "arrival": { "heightOffset": 0, "position": { "x": 1108.86, "z": -6380.74 }, "rotation": -1.8446 },
       "id": "fontaine-waypoint-879",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1108.86, "z": -6380.74 },
-      "rotation": -1.8446
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 657.01, "z": -6379.15 },
+      "rotation": 2.5067,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": 8.41, "position": { "x": 653.97, "z": -6384.63 }, "rotation": -1.0925 },
-      "heightOffset": 8.41,
+      "arrival": { "heightOffset": 0, "position": { "x": 653.97, "z": -6384.63 }, "rotation": -1.0925 },
       "id": "fontaine-waypoint-880",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 653.97, "z": -6384.63 },
-      "rotation": -1.0925
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 536.19, "z": -5954.49 },
+      "rotation": 2.532,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": 12.29, "position": { "x": 539.83, "z": -5956.71 }, "rotation": -1.1211 },
-      "heightOffset": 12.29,
+      "arrival": { "heightOffset": 0, "position": { "x": 539.83, "z": -5956.71 }, "rotation": -1.1211 },
       "id": "fontaine-waypoint-881",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 539.83, "z": -5956.71 },
-      "rotation": -1.1211
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 360.49, "z": -6137.65 },
+      "rotation": 3.0719,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": -1.61, "position": { "x": 365.86, "z": -6143.65 }, "rotation": -1.3746 },
-      "heightOffset": -1.61,
+      "arrival": { "heightOffset": 0, "position": { "x": 365.86, "z": -6143.65 }, "rotation": -1.3746 },
       "id": "fontaine-waypoint-882",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 365.86, "z": -6143.65 },
-      "rotation": -1.3746
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 813.46, "z": -5525.63 },
+      "rotation": -0.0998,
       "areaId": "belleau-region",
-      "arrival": { "heightOffset": -45.01, "position": { "x": 818.18, "z": -5515.08 }, "rotation": -2.3435 },
-      "heightOffset": -45.01,
+      "arrival": { "heightOffset": 0, "position": { "x": 818.18, "z": -5515.08 }, "rotation": -2.3435 },
       "id": "fontaine-waypoint-904",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 818.18, "z": -5515.08 },
-      "rotation": -2.3435
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1740.84, "z": -5781.59 },
+      "rotation": -1.2095,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 129.05, "position": { "x": 1740.71, "z": -5775.86 }, "rotation": -3.1295 },
-      "heightOffset": 129.05,
+      "arrival": { "heightOffset": 0, "position": { "x": 1740.71, "z": -5775.86 }, "rotation": -3.1295 },
       "id": "fontaine-waypoint-905",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1740.71, "z": -5775.86 },
-      "rotation": -3.1295
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1576.68, "z": -5916.8 },
+      "rotation": -0.5324,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 78.68, "position": { "x": 1577.99, "z": -5912.36 }, "rotation": -1.3391 },
-      "heightOffset": 78.68,
+      "arrival": { "heightOffset": 0, "position": { "x": 1577.99, "z": -5912.36 }, "rotation": -1.3391 },
       "id": "fontaine-waypoint-906",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1577.99, "z": -5912.36 },
-      "rotation": -1.3391
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1567.35, "z": -5782.98 },
+      "rotation": -2.3785,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 39.47, "position": { "x": 1570.31, "z": -5775.93 }, "rotation": -0.6984 },
-      "heightOffset": 39.47,
+      "arrival": { "heightOffset": 0, "position": { "x": 1570.31, "z": -5775.93 }, "rotation": -0.6984 },
       "id": "fontaine-waypoint-909",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1570.31, "z": -5775.93 },
-      "rotation": -0.6984
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1591.61, "z": -6013.37 },
+      "rotation": -1.3364,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 9.47, "position": { "x": 1592.14, "z": -6008.22 }, "rotation": 1.9121 },
-      "heightOffset": 9.47,
+      "arrival": { "heightOffset": 0, "position": { "x": 1592.14, "z": -6008.22 }, "rotation": 1.9121 },
       "id": "fontaine-waypoint-910",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1592.14, "z": -6008.22 },
-      "rotation": 1.9121
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1781.67, "z": -6303.25 },
+      "rotation": -1.165,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": -94.33, "position": { "x": 1783.16, "z": -6295.23 }, "rotation": -1.8857 },
-      "heightOffset": -94.33,
+      "arrival": { "heightOffset": 0, "position": { "x": 1783.16, "z": -6295.23 }, "rotation": -1.8857 },
       "id": "fontaine-waypoint-911",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1783.16, "z": -6295.23 },
-      "rotation": -1.8857
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 19.39,
+      "position": { "x": 1551.5, "z": -5723.69 },
+      "rotation": -1.8692,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 194.39, "position": { "x": 1554.31, "z": -5721.47 }, "rotation": -0.873 },
-      "heightOffset": 194.39,
+      "arrival": { "heightOffset": 18.91, "position": { "x": 1554.31, "z": -5721.47 }, "rotation": -0.873 },
       "id": "fontaine-waypoint-915",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1554.31, "z": -5721.47 },
-      "rotation": -0.873
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1021.51, "z": -4916.98 },
+      "rotation": 1.6055,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": -46.61, "position": { "x": 1035.94, "z": -4927.61 }, "rotation": 1.6193 },
-      "heightOffset": -46.61,
+      "arrival": { "heightOffset": 0, "position": { "x": 1035.94, "z": -4927.61 }, "rotation": 1.6193 },
       "id": "fontaine-waypoint-926",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1035.94, "z": -4927.61 },
-      "rotation": 1.6193
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 345.91, "z": -5683.52 },
+      "rotation": 0,
       "areaId": "belleau-region",
-      "arrival": { "heightOffset": -72.83, "position": { "x": 339.05, "z": -5684 }, "rotation": 1.8766 },
-      "heightOffset": -72.83,
+      "arrival": { "heightOffset": 0, "position": { "x": 339.05, "z": -5684 }, "rotation": 1.8766 },
       "id": "fontaine-waypoint-929",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 339.05, "z": -5684 },
-      "rotation": 1.8766
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2496.05, "z": -5892.27 },
+      "rotation": -0.0308,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": -172, "position": { "x": 2500.19, "z": -5885.31 }, "rotation": -1.3895 },
-      "heightOffset": -172,
+      "arrival": { "heightOffset": 0, "position": { "x": 2500.19, "z": -5885.31 }, "rotation": -1.3895 },
       "id": "fontaine-waypoint-933",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2500.19, "z": -5885.31 },
-      "rotation": -1.3895
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2630.87, "z": -5902.78 },
+      "rotation": -0.4688,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": -308.85, "position": { "x": 2618.86, "z": -5908.94 }, "rotation": 1.7657 },
-      "heightOffset": -308.85,
+      "arrival": { "heightOffset": 0, "position": { "x": 2618.86, "z": -5908.94 }, "rotation": 1.7657 },
       "id": "fontaine-waypoint-934",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2618.86, "z": -5908.94 },
-      "rotation": 1.7657
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2814.54, "z": -5970.25 },
+      "rotation": -0.4688,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": -416.88, "position": { "x": 2820.18, "z": -5966.19 }, "rotation": 2.441 },
-      "heightOffset": -416.88,
+      "arrival": { "heightOffset": 0, "position": { "x": 2820.18, "z": -5966.19 }, "rotation": 2.441 },
       "id": "fontaine-waypoint-935",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2820.18, "z": -5966.19 },
-      "rotation": 2.441
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2650.72, "z": -5397.9 },
+      "rotation": 0,
       "areaId": "fontaine-research-institute-of-kinetic-energy-engineering-region",
-      "arrival": { "heightOffset": 18.02, "position": { "x": 2657, "z": -5405.78 }, "rotation": 1.9315 },
-      "heightOffset": 18.02,
+      "arrival": { "heightOffset": 0, "position": { "x": 2657, "z": -5405.78 }, "rotation": 1.9315 },
       "id": "fontaine-waypoint-971",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2657, "z": -5405.78 },
-      "rotation": 1.9315
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 876.81, "z": -6225.38 },
+      "rotation": 1.9209,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": 134.78, "position": { "x": 870.74, "z": -6222.04 }, "rotation": 2.0966 },
-      "heightOffset": 134.78,
+      "arrival": { "heightOffset": 0, "position": { "x": 870.74, "z": -6222.04 }, "rotation": 2.0966 },
       "id": "fontaine-waypoint-990",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 870.74, "z": -6222.04 },
-      "rotation": 2.0966
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2132.14, "z": -5867.69 },
+      "rotation": 0.6985,
       "areaId": "court-of-fontaine-region",
-      "arrival": { "heightOffset": 0.77, "position": { "x": 2134.25, "z": -5866.65 }, "rotation": 2.7949 },
-      "heightOffset": 0.77,
+      "arrival": { "heightOffset": 0, "position": { "x": 2134.25, "z": -5866.65 }, "rotation": 2.7949 },
       "id": "fontaine-waypoint-999",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2134.25, "z": -5866.65 },
-      "rotation": 2.7949
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1367.09, "z": -4859.83 },
+      "rotation": 1.4663,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 12.78, "position": { "x": 1364.92, "z": -4862.76 }, "rotation": 1.4573 },
-      "heightOffset": 12.78,
+      "arrival": { "heightOffset": 0, "position": { "x": 1364.92, "z": -4862.76 }, "rotation": 1.4573 },
       "id": "fontaine-waypoint-1010",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1364.92, "z": -4862.76 },
-      "rotation": 1.4573
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1779.56, "z": -4522.82 },
+      "rotation": 2.9276,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 0.7, "position": { "x": 1783.5, "z": -4525.21 }, "rotation": -2.1113 },
-      "heightOffset": 0.7,
+      "arrival": { "heightOffset": 0, "position": { "x": 1783.5, "z": -4525.21 }, "rotation": -2.1113 },
       "id": "fontaine-waypoint-1012",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1783.5, "z": -4525.21 },
-      "rotation": -2.1113
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2009.25, "z": -4607.54 },
+      "rotation": 0.1832,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 0.4, "position": { "x": 2013.93, "z": -4611.36 }, "rotation": -1.4674 },
-      "heightOffset": 0.4,
+      "arrival": { "heightOffset": 0, "position": { "x": 2013.93, "z": -4611.36 }, "rotation": -1.4674 },
       "id": "fontaine-waypoint-1013",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2013.93, "z": -4611.36 },
-      "rotation": -1.4674
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1620.77, "z": -4137.35 },
+      "rotation": 0,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 0.72, "position": { "x": 1622.55, "z": -4140.67 }, "rotation": 0.4276 },
-      "heightOffset": 0.72,
+      "arrival": { "heightOffset": 0, "position": { "x": 1622.55, "z": -4140.67 }, "rotation": 0.4276 },
       "id": "fontaine-waypoint-1014",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1622.55, "z": -4140.67 },
-      "rotation": 0.4276
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1548.08, "z": -4464.16 },
+      "rotation": 3.0068,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 11.19, "position": { "x": 1544.44, "z": -4466.97 }, "rotation": 1.0393 },
-      "heightOffset": 11.19,
+      "arrival": { "heightOffset": 0, "position": { "x": 1544.44, "z": -4466.97 }, "rotation": 1.0393 },
       "id": "fontaine-waypoint-1015",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1544.44, "z": -4466.97 },
-      "rotation": 1.0393
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1837.98, "z": -4300.1 },
+      "rotation": -1.8755,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 9.42, "position": { "x": 1843.01, "z": -4299.84 }, "rotation": -0.4642 },
-      "heightOffset": 9.42,
+      "arrival": { "heightOffset": 0, "position": { "x": 1843.01, "z": -4299.84 }, "rotation": -0.4642 },
       "id": "fontaine-waypoint-1016",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1843.01, "z": -4299.84 },
-      "rotation": -0.4642
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1798.89, "z": -4733.89 },
+      "rotation": 1.2484,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": -114.17, "position": { "x": 1807.23, "z": -4729.17 }, "rotation": -1.9395 },
-      "heightOffset": -114.17,
+      "arrival": { "heightOffset": 0, "position": { "x": 1807.23, "z": -4729.17 }, "rotation": -1.9395 },
       "id": "fontaine-waypoint-1022",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1807.23, "z": -4729.17 },
-      "rotation": -1.9395
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 400.58, "z": -4720.14 },
+      "rotation": 0.3891,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 43.36, "position": { "x": 396.92, "z": -4730.42 }, "rotation": -0.9717 },
-      "heightOffset": 43.36,
+      "arrival": { "heightOffset": 0, "position": { "x": 396.92, "z": -4730.42 }, "rotation": -0.9717 },
       "id": "fontaine-waypoint-1028",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 396.92, "z": -4730.42 },
-      "rotation": -0.9717
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 810.52, "z": -4641.51 },
+      "rotation": 0.946,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 58.94, "position": { "x": 802.84, "z": -4650.32 }, "rotation": -0.8207 },
-      "heightOffset": 58.94,
+      "arrival": { "heightOffset": 0, "position": { "x": 802.84, "z": -4650.32 }, "rotation": -0.8207 },
       "id": "fontaine-waypoint-1029",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 802.84, "z": -4650.32 },
-      "rotation": -0.8207
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 444.21, "z": -5078.3 },
+      "rotation": 0.8123,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 26.93, "position": { "x": 447.64, "z": -5082.23 }, "rotation": 0.1312 },
-      "heightOffset": 26.93,
+      "arrival": { "heightOffset": 0, "position": { "x": 447.64, "z": -5082.23 }, "rotation": 0.1312 },
       "id": "fontaine-waypoint-1030",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 447.64, "z": -5082.23 },
-      "rotation": 0.1312
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 554.44, "z": -4915.3 },
+      "rotation": 1.7453,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 9.71, "position": { "x": 543.33, "z": -4923.19 }, "rotation": -1.6432 },
-      "heightOffset": 9.71,
+      "arrival": { "heightOffset": 0, "position": { "x": 543.33, "z": -4923.19 }, "rotation": -1.6432 },
       "id": "fontaine-waypoint-1031",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 543.33, "z": -4923.19 },
-      "rotation": -1.6432
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1308.6, "z": -4153.91 },
+      "rotation": 0.9042,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 5.79, "position": { "x": 1297.06, "z": -4156.93 }, "rotation": 0.7298 },
-      "heightOffset": 5.79,
+      "arrival": { "heightOffset": 0, "position": { "x": 1297.06, "z": -4156.93 }, "rotation": 0.7298 },
       "id": "fontaine-waypoint-1032",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1297.06, "z": -4156.93 },
-      "rotation": 0.7298
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 292.67, "z": -5897.42 },
+      "rotation": 2.532,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": 6.67, "position": { "x": 293.15, "z": -5893.04 }, "rotation": -2.6719 },
-      "heightOffset": 6.67,
+      "arrival": { "heightOffset": 0, "position": { "x": 293.15, "z": -5893.04 }, "rotation": -2.6719 },
       "id": "fontaine-waypoint-1045",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 293.15, "z": -5893.04 },
-      "rotation": -2.6719
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2166.12, "z": -4890.19 },
+      "rotation": -2.2002,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 4.59, "position": { "x": 2168.55, "z": -4885.4 }, "rotation": -2.9122 },
-      "heightOffset": 4.59,
+      "arrival": { "heightOffset": 0, "position": { "x": 2168.55, "z": -4885.4 }, "rotation": -2.9122 },
       "id": "fontaine-waypoint-1062",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2168.55, "z": -4885.4 },
-      "rotation": -2.9122
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 498.97, "z": -5984.58 },
+      "rotation": 2.6226,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": -240.28, "position": { "x": 501.48, "z": -5979.8 }, "rotation": 1.6813 },
-      "heightOffset": -240.28,
+      "arrival": { "heightOffset": 0, "position": { "x": 501.48, "z": -5979.8 }, "rotation": 1.6813 },
       "id": "fontaine-waypoint-1064",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 501.48, "z": -5979.8 },
-      "rotation": 1.6813
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 2604.75, "z": -6024.42 },
+      "rotation": 2.6425,
       "areaId": "liffey-region",
-      "arrival": { "heightOffset": 3.51, "position": { "x": 2608.85, "z": -6020.36 }, "rotation": -0.7772 },
-      "heightOffset": 3.51,
+      "arrival": { "heightOffset": 0, "position": { "x": 2608.85, "z": -6020.36 }, "rotation": -0.7772 },
       "id": "fontaine-waypoint-1065",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 2608.85, "z": -6020.36 },
-      "rotation": -0.7772
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 814.44, "z": -4815.94 },
+      "rotation": 1.4754,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 147.73, "position": { "x": 814.94, "z": -4812.99 }, "rotation": -1.2127 },
-      "heightOffset": 147.73,
+      "arrival": { "heightOffset": 0, "position": { "x": 814.94, "z": -4812.99 }, "rotation": -1.2127 },
       "id": "fontaine-waypoint-1070",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 814.94, "z": -4812.99 },
-      "rotation": -1.2127
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1068.65, "z": -4519.93 },
+      "rotation": 0.6985,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 2.71, "position": { "x": 1074.06, "z": -4519.3 }, "rotation": -1.5172 },
-      "heightOffset": 2.71,
+      "arrival": { "heightOffset": 0, "position": { "x": 1074.06, "z": -4519.3 }, "rotation": -1.5172 },
       "id": "fontaine-waypoint-1071",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1074.06, "z": -4519.3 },
-      "rotation": -1.5172
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1399.95, "z": -4642.23 },
+      "rotation": -1.201,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 2.16, "position": { "x": 1404.8, "z": -4634.33 }, "rotation": -2.9394 },
-      "heightOffset": 2.16,
+      "arrival": { "heightOffset": 0, "position": { "x": 1404.8, "z": -4634.33 }, "rotation": -2.9394 },
       "id": "fontaine-waypoint-1081",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1404.8, "z": -4634.33 },
-      "rotation": -2.9394
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 988.27, "z": -5223.16 },
+      "rotation": 1.5708,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 31.78, "position": { "x": 979.65, "z": -5222.43 }, "rotation": 2.6782 },
-      "heightOffset": 31.78,
+      "arrival": { "heightOffset": 0, "position": { "x": 979.65, "z": -5222.43 }, "rotation": 2.6782 },
       "id": "fontaine-waypoint-1084",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 979.65, "z": -5222.43 },
-      "rotation": 2.6782
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1652.93, "z": -4737.63 },
+      "rotation": 0.6985,
       "areaId": "erinnyes-forest",
-      "arrival": { "heightOffset": 0.42, "position": { "x": 1661.6, "z": -4736.71 }, "rotation": -1.2106 },
-      "heightOffset": 0.42,
+      "arrival": { "heightOffset": 0, "position": { "x": 1661.6, "z": -4736.71 }, "rotation": -1.2106 },
       "id": "fontaine-waypoint-1087",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1661.6, "z": -4736.71 },
-      "rotation": -1.2106
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 681.2, "z": -5184.82 },
+      "rotation": -0.9401,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": 5.82, "position": { "x": 687.08, "z": -5184.41 }, "rotation": -1.8509 },
-      "heightOffset": 5.82,
+      "arrival": { "heightOffset": 0, "position": { "x": 687.08, "z": -5184.41 }, "rotation": -1.8509 },
       "id": "fontaine-waypoint-1095",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 687.08, "z": -5184.41 },
-      "rotation": -1.8509
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 1477.59, "z": -6468.34 },
+      "rotation": 0.7052,
       "areaId": "beryl-region",
-      "arrival": { "heightOffset": -125.13, "position": { "x": 1485.44, "z": -6449.57 }, "rotation": -0.338 },
-      "heightOffset": -125.13,
+      "arrival": { "heightOffset": 0, "position": { "x": 1485.44, "z": -6449.57 }, "rotation": -0.338 },
       "id": "fontaine-waypoint-1104",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 1485.44, "z": -6449.57 },
-      "rotation": -0.338
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 861.76, "z": -4619.98 },
+      "rotation": 0.6669,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": -86.09, "position": { "x": 865.57, "z": -4613.67 }, "rotation": -2.0307 },
-      "heightOffset": -86.09,
+      "arrival": { "heightOffset": 0, "position": { "x": 865.57, "z": -4613.67 }, "rotation": -2.0307 },
       "id": "fontaine-waypoint-1105",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 865.57, "z": -4613.67 },
-      "rotation": -2.0307
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": 537.76, "z": -5186.14 },
+      "rotation": 0.946,
       "areaId": "morte-region",
-      "arrival": { "heightOffset": -61.75, "position": { "x": 524.01, "z": -5188.85 }, "rotation": 0.7612 },
-      "heightOffset": -61.75,
+      "arrival": { "heightOffset": 0, "position": { "x": 524.01, "z": -5188.85 }, "rotation": 0.7612 },
       "id": "fontaine-waypoint-1122",
-      "kind": "TeleportWaypoint",
-      "position": { "x": 524.01, "z": -5188.85 },
-      "rotation": 0.7612
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -595.52, "z": -5771.45 },
+      "rotation": -1.5391,
       "areaId": "nostoi-region",
-      "arrival": { "heightOffset": 0.1, "position": { "x": -606.19, "z": -5771.4 }, "rotation": 2.5888 },
-      "heightOffset": 0.1,
+      "arrival": { "heightOffset": 0, "position": { "x": -606.19, "z": -5771.4 }, "rotation": 2.5888 },
       "id": "fontaine-waypoint-1125",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -606.19, "z": -5771.4 },
-      "rotation": 2.5888
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -720.77, "z": -5591.11 },
+      "rotation": -0.9027,
       "areaId": "nostoi-region",
-      "arrival": { "heightOffset": 1.06, "position": { "x": -716.52, "z": -5589.39 }, "rotation": -0.9027 },
-      "heightOffset": 1.06,
+      "arrival": { "heightOffset": 0, "position": { "x": -716.52, "z": -5589.39 }, "rotation": -0.9027 },
       "id": "fontaine-waypoint-1126",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -716.52, "z": -5589.39 },
-      "rotation": -0.9027
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -662.87, "z": -5299.74 },
+      "rotation": 0,
       "areaId": "nostoi-region",
-      "arrival": { "heightOffset": 19.53, "position": { "x": -658.1, "z": -5302.98 }, "rotation": -2.7792 },
-      "heightOffset": 19.53,
+      "arrival": { "heightOffset": 0, "position": { "x": -658.1, "z": -5302.98 }, "rotation": -2.7792 },
       "id": "fontaine-waypoint-1127",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -658.1, "z": -5302.98 },
-      "rotation": -2.7792
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -602.02, "z": -5145.54 },
+      "rotation": 0,
       "areaId": "nostoi-region",
-      "arrival": { "heightOffset": -0.5, "position": { "x": -592.54, "z": -5142.41 }, "rotation": -2.61 },
-      "heightOffset": -0.5,
+      "arrival": { "heightOffset": 0, "position": { "x": -592.54, "z": -5142.41 }, "rotation": -2.61 },
       "id": "fontaine-waypoint-1128",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -592.54, "z": -5142.41 },
-      "rotation": -2.61
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -656.5, "z": -5104.45 },
+      "rotation": 0,
       "areaId": "nostoi-region",
-      "arrival": { "heightOffset": 20.71, "position": { "x": -658.21, "z": -5102.98 }, "rotation": -2.7554 },
-      "heightOffset": 20.71,
+      "arrival": { "heightOffset": 0, "position": { "x": -658.21, "z": -5102.98 }, "rotation": -2.7554 },
       "id": "fontaine-waypoint-1129",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -658.21, "z": -5102.98 },
-      "rotation": -2.7554
+      "kind": "TeleportWaypoint"
     },
     {
+      "heightOffset": 0,
+      "position": { "x": -757.99, "z": -5124.31 },
+      "rotation": 0,
       "areaId": "nostoi-region",
-      "arrival": { "heightOffset": 0.3, "position": { "x": -753.18, "z": -5115.26 }, "rotation": -3.1316 },
-      "heightOffset": 0.3,
+      "arrival": { "heightOffset": 0, "position": { "x": -753.18, "z": -5115.26 }, "rotation": -3.1316 },
       "id": "fontaine-waypoint-1130",
-      "kind": "TeleportWaypoint",
-      "position": { "x": -753.18, "z": -5115.26 },
-      "rotation": -3.1316
+      "kind": "TeleportWaypoint"
     }
   ],
   "residents": [

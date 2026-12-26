@@ -12,8 +12,8 @@ export const computeStatueInteractables = (
   name: string,
   getGroundHeight: (x: number, z: number) => number,
 ): Interactable[] =>
-  unlockedLandmarks.flatMap(({ id, position: { x, z } }) =>
+  unlockedLandmarks.flatMap(({ heightOffset, id, position: { x, z } }) =>
     getStatueRegionId(id) === undefined
       ? []
-      : [{ id, kind: InteractionKind.Activate, name, position: { x, y: getGroundHeight(x, z), z } }],
+      : [{ id, kind: InteractionKind.Activate, name, position: { x, y: getGroundHeight(x, z) + heightOffset, z } }],
   );

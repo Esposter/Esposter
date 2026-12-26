@@ -11,13 +11,13 @@ describe("worldLandmarkPillarScene", () => {
   test("the pillar's mesh casts and receives shadows, carries its surface, and disposes its geometry when it unmounts", async () => {
     expect.hasAssertions();
 
-    const arrival: LandmarkArrival = { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 };
+    const landmark: LandmarkArrival = { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 };
     const { scene, screen } = await mountScene(
       h(PillarScene, {
-        arrival,
         color: "#ffffff",
         getGroundHeight: () => 0,
         height: 3,
+        landmark,
         partMaterial: createToonMaterial({
           color: "#ffffff",
           lightUniforms: createLightUniforms(),
@@ -48,13 +48,13 @@ describe("worldLandmarkPillarScene", () => {
   test("the pillar's group attaches to the canvas's scene with its mesh inside, and detaches when it unmounts", async () => {
     expect.hasAssertions();
 
-    const arrival: LandmarkArrival = { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 };
+    const landmark: LandmarkArrival = { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 };
     const { scene, screen } = await mountScene(
       h(PillarScene, {
-        arrival,
         color: "#ffffff",
         getGroundHeight: () => 0,
         height: 3,
+        landmark,
         partMaterial: createToonMaterial({
           color: "#ffffff",
           lightUniforms: createLightUniforms(),

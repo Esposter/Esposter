@@ -367,6 +367,10 @@ export const MAP_LABELS_KEY: string = `${GameDataset.MapLabels}/subareas`;
 // Holds 201, which the table names Windrise. The point's `areaId` is its level-one area, so it is not this field. The
 // Dump leaves the field out of a point at its default, 0, which names no area
 export const SCENE_POINT_AREA_FIELD = "KGMHCENIDHG";
+// The two places a transport point of the scene holds, each by the fields its position and its turn are in: where the
+// Statue, the waypoint or the entrance stands, and where a jump to it lands, a few steps from there
+export const SCENE_POINT_STAND_FIELDS = { position: "pos", rotation: "rot" };
+export const SCENE_POINT_TRANSPORT_FIELDS = { position: "tranPos", rotation: "tranRot" };
 // The open world's scene, whose groups, points, NPC births and transport points the world is placed from
 export const OPEN_WORLD_SCENE_ID = 3;
 // The open world's scene point file in the community's dump, relative to its folder, and the category its points are

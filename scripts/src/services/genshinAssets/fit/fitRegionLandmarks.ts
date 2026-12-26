@@ -3,10 +3,11 @@ import type { DryRunOptions } from "#src/models/shared/DryRunOptions";
 
 import { toRegionPlace } from "#src/services/genshinAssets/fit/toRegionPlace";
 import { DerivedAssetComponentMap } from "#src/services/genshinAssets/shared/DerivedAssetComponentMap";
+import { readFloorOffset } from "#src/services/genshinAssets/shared/readFloorOffset";
 import { readRegionLandmarkSources } from "#src/services/genshinAssets/shared/readRegionLandmarkSources";
 import { readWorldRecordToRewrite } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { toHeightOffset } from "#src/services/genshinAssets/shared/toHeightOffset";
-import { toLandmarkArrival } from "#src/services/genshinAssets/shared/toLandmarkArrival";
+import { toLandmarkPlace } from "#src/services/genshinAssets/shared/toLandmarkPlace";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readSceneTransportPoints } from "#src/services/genshinAssets/world/readSceneTransportPoints";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
@@ -33,7 +34,10 @@ export const fitRegionLandmarks = async (
   const regionData = parseMachineJson<{ landmarks: { id: string; kind: string }[] }>(regionJson);
   const missing = regionLandmarks.find(({ id }) => !regionData.landmarks.some((landmark) => landmark.id === id));
   if (missing) throw new InvalidOperationError(Operation.Read, regionFile, `has no landmark ${missing.id}`);
-  const transportPoints = await readSceneTransportPoints();
+  const [transportPoints, getFloorOffset] = await Promise.all([
+    readSceneTransportPoints(),
+    readFloorOffset(getWorldHeight, originY),
+  ]);
   const landmarks = regionData.landmarks.map((landmark) => {
     const regionLandmark = regionLandmarks.find(({ id }) => id === landmark.id);
     if (!regionLandmark) return landmark;
@@ -50,7 +54,7 @@ export const fitRegionLandmarks = async (
     const transportPoint = transportPoints.find(({ id }) => id === scenePointId);
     if (!transportPoint)
       throw new InvalidOperationError(Operation.Read, component, `has no transport point for ${landmark.id}`);
-    const arrival = toLandmarkArrival(transportPoint, origin, getWorldHeight);
+    const arrival = toLandmarkPlace(transportPoint, origin, getFloorOffset);
     return { ...landmark, arrival, heightOffset, position, rotation };
   });
   return writeRegionData(regionFile, { ...regionData, landmarks }, { isDryRun });

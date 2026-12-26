@@ -8,6 +8,7 @@ import { CATALOGUE_PATH } from "#src/services/genshinAssets/shared/constants";
 import { DerivedAssetComponentMap } from "#src/services/genshinAssets/shared/DerivedAssetComponentMap";
 import { orderLandmarks } from "#src/services/genshinAssets/shared/orderLandmarks";
 import { readCatalogueRegions } from "#src/services/genshinAssets/shared/readCatalogueRegions";
+import { readFloorOffset } from "#src/services/genshinAssets/shared/readFloorOffset";
 import { readRegionData } from "#src/services/genshinAssets/shared/readRegionData";
 import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWorldGroundHeight";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
@@ -29,7 +30,10 @@ export const fitRegionWaypoints = async ({ isDryRun }: DryRunOptions): Promise<s
     readWorldGroundHeight(),
     readSceneTransportPoints(),
   ]);
-  const catalogueRegions = await readCatalogueRegions();
+  const [catalogueRegions, getFloorOffset] = await Promise.all([
+    readCatalogueRegions(),
+    readFloorOffset(getWorldHeight, origin[1]),
+  ]);
   const fittedRegions = new Set(selectFittedRegions(regionFits, [...RegionIds]));
   const reports = await Promise.all(
     Array.from(RegionIds, async (region) => {
@@ -39,7 +43,7 @@ export const fitRegionWaypoints = async ({ isDryRun }: DryRunOptions): Promise<s
       if (!areas) throw new InvalidOperationError(Operation.Read, CATALOGUE_PATH, `has no region ${region}`);
       const mapPoints = points.filter(({ area_id }) => area_id === areaId);
       const paired = (fittedRegions.has(region) ? [LandmarkKind.TeleportWaypoint, statueKind] : []).flatMap((kind) =>
-        toPairedLandmarks({ areas, getWorldHeight, kind, mapPoints, origin, region, transform, transportPoints }),
+        toPairedLandmarks({ areas, getFloorOffset, kind, mapPoints, origin, region, transform, transportPoints }),
       );
       const landmarks = orderLandmarks([
         ...data.landmarks.filter(

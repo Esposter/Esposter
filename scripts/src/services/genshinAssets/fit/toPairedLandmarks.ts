@@ -8,16 +8,17 @@ import { findAreaId } from "#src/services/genshinAssets/fit/findAreaId";
 import { GROUND_LAYER, INTERACTIVE_MAP_FIT_BAR } from "#src/services/genshinAssets/points/constants";
 import { matchPairs } from "#src/services/genshinAssets/points/matchPairs";
 import { PointLandmarkKindLabelIdMap } from "#src/services/genshinAssets/points/PointLandmarkKindLabelIdMap";
-import { toLandmarkArrival } from "#src/services/genshinAssets/shared/toLandmarkArrival";
+import { toLandmarkPlace } from "#src/services/genshinAssets/shared/toLandmarkPlace";
 import { toPointLandmarkId } from "genshin-world/definitions";
 
 // The landmarks of one kind the official map labels on the ground, each paired with a transport point of the scene
-// Within the fit's bar and placed at that point's arrival: its place and turn carried round the origin as the region's
-// Other places are, its id naming the region, the kind and the point, which the first-unlock rewards are keyed by too.
-// A map point of another label or on an underground layer, and a transport point no label pairs with, give none
+// Within the fit's bar and standing at that point's own place, a jump to it landing at the point's arrival: each place
+// And turn carried round the origin as the region's other places are, its id naming the region, the kind and the point,
+// Which the first-unlock rewards are keyed by too. A map point of another label or on an underground layer, and a
+// Transport point no label pairs with, give none
 export const toPairedLandmarks = ({
   areas,
-  getWorldHeight,
+  getFloorOffset,
   kind,
   mapPoints,
   origin,
@@ -26,7 +27,7 @@ export const toPairedLandmarks = ({
   transportPoints,
 }: {
   areas: readonly { id: string; outline: readonly GroundPoint[] }[];
-  getWorldHeight: (x: number, z: number) => number;
+  getFloorOffset: (height: number, place: GroundPoint) => number;
   kind: PointLandmarkKind;
   mapPoints: readonly InteractiveMapPoint[];
   origin: readonly [number, number, number];
@@ -47,15 +48,13 @@ export const toPairedLandmarks = ({
   return transportPoints
     .filter((_value, index) => pairedIndexes.has(index))
     .map((point) => {
-      const arrival = toLandmarkArrival(point, origin, getWorldHeight);
+      const arrival = toLandmarkPlace(point, origin, getFloorOffset);
       return {
+        ...toLandmarkPlace(point.stand, origin, getFloorOffset),
         areaId: findAreaId(areas, arrival.position),
         arrival,
-        heightOffset: arrival.heightOffset,
         id: toPointLandmarkId({ kind, pointId: Number(point.id), regionId: region }),
         kind,
-        position: arrival.position,
-        rotation: arrival.rotation,
       };
     });
 };

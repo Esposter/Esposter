@@ -122,19 +122,19 @@ describe("worldLandmarksScene", () => {
     await screen.unmount();
   });
 
-  test("a domain entrance's pillar stands on the ground under its arrival, and follows that ground when it arrives later", async () => {
+  test("a domain entrance's pillar stands on the ground at its own place, and follows that ground when it arrives later", async () => {
     expect.hasAssertions();
 
-    const arrival = { heightOffset: 0, position: { x: 10, z: 10 }, rotation: 0 };
+    const position = { x: 10, z: 10 };
     const entrance: DomainEntranceLandmark = {
       areaId: "areaId",
-      arrival,
+      arrival: { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 },
       domainKind: DomainKind.Trounce,
       entryId: 1,
       heightOffset: 0,
       id: "id",
       kind: LandmarkKind.DomainEntrance,
-      position: { x: 0, z: 0 },
+      position,
       rotation: 0,
       titleTextKey: GameTextKey.Traveler,
     };
@@ -150,7 +150,7 @@ describe("worldLandmarksScene", () => {
       waterfalls: [],
       waters: [],
     };
-    // The ground under the arrival arrives after the pillar mounts, while the ground under the entrance never changes
+    // The ground under the entrance arrives after the pillar mounts, while the ground under its arrival never changes
     const getGroundHeight = shallowRef<(x: number, z: number) => number>(() => 0);
     const landmarkCollider = createLandmarkCollider();
     const lightUniforms = createLightUniforms();
@@ -179,23 +179,23 @@ describe("worldLandmarksScene", () => {
         }),
       ),
     );
-    // How far a sphere dropped from above the arrival falls before it reaches the pillar's collider
+    // How far a sphere dropped from above the entrance falls before it reaches the pillar's collider
     const dropHeight = 20;
     const castDown = () =>
       landmarkCollider.castSphere(
-        new Vector3(arrival.position.x, dropHeight, arrival.position.z),
+        new Vector3(position.x, dropHeight, position.z),
         new Vector3(0, -1, 0),
         dropHeight,
         0.1,
       );
     const fallBefore = castDown();
-    getGroundHeight.value = (x) => (x === arrival.position.x ? 5 : 0);
+    getGroundHeight.value = (x) => (x === position.x ? 5 : 0);
     await nextTick();
 
     expect(fallBefore).toBeLessThan(dropHeight);
     expect(castDown()).toBeCloseTo(fallBefore - 5, 0);
 
-    getGroundHeight.value = (x) => (x === arrival.position.x ? -3 : 0);
+    getGroundHeight.value = (x) => (x === position.x ? -3 : 0);
     await nextTick();
 
     expect(castDown()).toBeCloseTo(fallBefore + 3, 0);

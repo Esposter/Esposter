@@ -2,46 +2,36 @@ import type { DomainEntrancePlace } from "#src/models/genshinAssets/domains/Doma
 import type { ExcelDungeonEntryRow } from "#src/models/genshinAssets/domains/ExcelDungeonEntryRow";
 import type { DumpedScenePoint } from "#src/models/genshinAssets/world/DumpedScenePoint";
 
-import {
-  DOMAIN_ENTRANCE_AREA_FIELD,
-  DOMAIN_ENTRANCE_POINT,
-  DOMAIN_ENTRANCE_TITLE_FIELD,
-} from "#src/services/genshinAssets/domains/constants";
+import { DOMAIN_ENTRANCE_AREA_FIELD, DOMAIN_ENTRANCE_TITLE_FIELD } from "#src/services/genshinAssets/domains/constants";
 import { getDomainEntryKind } from "#src/services/genshinAssets/domains/getDomainEntryKind";
-import { toRegionAxesPlace } from "#src/services/genshinAssets/shared/toRegionAxesPlace";
-import { toDumpedVector } from "#src/services/genshinAssets/world/toDumpedVector";
+import { SCENE_POINT_STAND_FIELDS, SCENE_POINT_TRANSPORT_FIELDS } from "#src/services/genshinAssets/shared/constants";
+import { toScenePlace } from "#src/services/genshinAssets/world/toScenePlace";
 import { GameTextKey } from "genshin-text";
 import { LandmarkKind } from "genshin-world/definitions";
 import { z } from "zod";
 
-// A domain entrance's place in its region's axes round the Windrise origin, as the region's landmarks are: the
-// Transport point's place and turn, carried by `toRegionAxesPlace`. Its height is the transport point's own, its game
-// Area is the level-one area the point stands in, 0 where the point holds none, and its name is the title text id the
-// Point holds, which a title naming no game text key is refused rather than guessed. An entry naming no domain, or
-// Whose point is missing or holds no transport position, gives none
+// A domain entrance as its scene point places it: the entrance at the point's own place, and a jump landing at its
+// Transport place. Its game area is the level-one area the point stands in, 0 where the point holds none, and its name
+// Is the title text id the point holds, where one naming no game text key is refused rather than guessed. An entry
+// Naming no domain, or whose point is missing or holds no place, gives none
 export const toDomainEntrance = (
   entry: ExcelDungeonEntryRow,
   point: DumpedScenePoint | undefined,
-  origin: readonly [number, number, number],
 ): DomainEntrancePlace | undefined => {
   const domainKind = getDomainEntryKind(entry);
   if (domainKind === undefined || point === undefined) return undefined;
-  const transport = point[DOMAIN_ENTRANCE_POINT.position];
-  if (typeof transport !== "object") return undefined;
-  const { x = 0, y = 0, z: transportZ = 0 } = toDumpedVector(transport);
-  const turn = point[DOMAIN_ENTRANCE_POINT.rotation];
-  const { y: turnDegrees = 0 } = toDumpedVector(turn);
-  const { position, rotation } = toRegionAxesPlace({ x, z: transportZ }, turnDegrees, origin);
+  const arrival = toScenePlace(point, SCENE_POINT_TRANSPORT_FIELDS);
+  const stand = toScenePlace(point, SCENE_POINT_STAND_FIELDS);
+  if (!arrival || !stand) return undefined;
   const area = point[DOMAIN_ENTRANCE_AREA_FIELD];
   return {
+    arrival,
     domainKind,
     entryId: entry.id,
     gameAreaId: typeof area === "number" ? area : 0,
-    height: y,
     id: `domain-entrance-${entry.id}`,
     kind: LandmarkKind.DomainEntrance,
-    position,
-    rotation,
+    stand,
     titleTextKey: z.enum(GameTextKey).parse(point[DOMAIN_ENTRANCE_TITLE_FIELD]),
   };
 };

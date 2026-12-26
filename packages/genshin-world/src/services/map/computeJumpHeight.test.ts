@@ -24,4 +24,16 @@ describe(computeJumpHeight, () => {
 
     expect(computeJumpHeight(pose, () => GROUND_HEIGHT, createLandmarkCollider(), RADIUS)).toBe(GROUND_HEIGHT);
   });
+
+  test("a jump into something built keeps the game's height", () => {
+    expect.hasAssertions();
+
+    const post = new Mesh(new BoxGeometry(RADIUS, 40, RADIUS));
+    const landmarkCollider = createLandmarkCollider();
+    landmarkCollider.syncLandmarks(new Group().add(post));
+
+    expect(computeJumpHeight(pose, () => GROUND_HEIGHT, landmarkCollider, RADIUS)).toBe(
+      GROUND_HEIGHT + pose.heightOffset,
+    );
+  });
 });

@@ -3,7 +3,11 @@ import type { TreeCountRow } from "#src/models/genshinAssets/domains/TreeCountRo
 import type { ScenePointExemplar } from "#src/models/genshinAssets/world/ScenePointExemplar";
 
 import { DungeonEntryTypeDomainKind } from "#src/models/genshinAssets/domains/DungeonEntryTypeDomainKind";
-import { SCENE_POINT_CATEGORY, SCENE_POINT_FILE } from "#src/services/genshinAssets/shared/constants";
+import {
+  SCENE_POINT_CATEGORY,
+  SCENE_POINT_FILE,
+  SCENE_POINT_TRANSPORT_FIELDS,
+} from "#src/services/genshinAssets/shared/constants";
 import { DomainKind, GameDataset, SUNDAY_DAY_OF_WEEK } from "genshin-world/definitions";
 
 // The game's dungeon entry table in the dump, read by its name
@@ -14,8 +18,7 @@ export const DOMAIN_ENTRANCE_POINT: ScenePointExemplar = {
   category: SCENE_POINT_CATEGORY,
   file: SCENE_POINT_FILE,
   id: "42",
-  position: "tranPos",
-  rotation: "tranRot",
+  ...SCENE_POINT_TRANSPORT_FIELDS,
 };
 // The field an entrance's point files the area it stands in under: the game's area table's level-one id, which names
 // The catalogue area the entrance is filed under. The dump leaves it out of a point at its default, 0, which names no

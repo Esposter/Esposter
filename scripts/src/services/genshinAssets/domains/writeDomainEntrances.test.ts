@@ -8,6 +8,7 @@ import { writeDomainEntrances } from "#src/services/genshinAssets/domains/writeD
 import { readFittedRegions } from "#src/services/genshinAssets/residents/readFittedRegions";
 import { OPEN_WORLD_SCENE_ID } from "#src/services/genshinAssets/shared/constants";
 import { readCatalogueAreaPlaceMap } from "#src/services/genshinAssets/shared/readCatalogueAreaPlaceMap";
+import { readFloorOffset } from "#src/services/genshinAssets/shared/readFloorOffset";
 import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWorldGroundHeight";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
@@ -18,6 +19,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 vi.mock(import("#src/services/genshinAssets/shared/readCatalogueAreaPlaceMap"));
 vi.mock(import("#src/services/genshinAssets/domains/readDomainEntrancePoints"));
 vi.mock(import("#src/services/genshinAssets/residents/readFittedRegions"));
+vi.mock(import("#src/services/genshinAssets/shared/readFloorOffset"));
 vi.mock(import("#src/services/genshinAssets/shared/readWorldGroundHeight"));
 vi.mock(import("#src/services/genshinAssets/shared/writeRegionData"));
 vi.mock(import("#src/services/genshinText/readExcelTable"));
@@ -35,21 +37,21 @@ describe(writeDomainEntrances, () => {
   const point: DumpedScenePoint = {
     $type: "Point",
     areaId: 5,
+    pos: { x: 1470, y: 244, z: -320 },
     titleTextID: GameTextKey.DomainTitle,
     tranPos: { x: 1473.9225, y: 243.6, z: -321.23572 },
     tranRot: { y: 270 },
   };
-  const position = { x: 1473.92, z: 321.24 };
   const entrance: DomainEntranceLandmark = {
     areaId: "bishui-plain",
-    arrival: { heightOffset: 243.6, position, rotation: 1.5708 },
+    arrival: { heightOffset: 243.6, position: { x: 1473.92, z: 321.24 }, rotation: 1.5708 },
     domainKind: DomainKind.Blessing,
     entryId: 13,
-    heightOffset: 243.6,
+    heightOffset: 244,
     id: "domain-entrance-13",
     kind: LandmarkKind.DomainEntrance,
-    position,
-    rotation: 1.5708,
+    position: { x: 1470, z: 320 },
+    rotation: 0,
     titleTextKey: GameTextKey.DomainTitle,
   };
   const mondstadt: RegionDataFile = {
@@ -70,6 +72,7 @@ describe(writeDomainEntrances, () => {
       regionMapPoints,
       transform: { mirrored: false, offset: { x: 0, z: 0 }, scale: 1, turn: 0 },
     });
+    vi.mocked(readFloorOffset).mockResolvedValue((height) => height);
     vi.mocked(readWorldGroundHeight).mockResolvedValue(() => 0);
     vi.mocked(readDomainEntrancePoints).mockResolvedValue({ "282": point });
     vi.mocked(readCatalogueAreaPlaceMap).mockResolvedValue(

@@ -26,6 +26,16 @@ A waypoint's and a statue's id SHALL name its region, its kind and its scene poi
 - **WHEN** it is read
 - **THEN** it gives Liyue, a Statue of The Seven and its scene point
 
+### Requirement: A landmark stands on what the world builds
+
+A waypoint, a statue and a domain entrance SHALL stand on the floor the world builds at or under the game's height there, and on the ground where it builds none.
+
+#### Scenario: A waypoint stands on the ground where nothing is built
+
+- **GIVEN** a waypoint the game stands on a rock the world does not build
+- **WHEN** its region's landmarks are written
+- **THEN** it stands on the ground under the game's place
+
 ### Requirement: Each region's Oculi are its own
 
 The world SHALL hold the Oculi of every region within reach, and count each for the region it stands in.

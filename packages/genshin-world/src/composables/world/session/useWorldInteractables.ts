@@ -114,15 +114,20 @@ export const useWorldInteractables = ({
   );
   const interactables = computed<Interactable[]>(() => {
     if (homeRealmVisit.value) return computeHomeRealmInteractables(worldTablesStore.gameText);
-    // A locked landmark is resonated with on the key, named by the game's text for its kind
+    // A locked landmark is resonated with on the key where it stands, named by the game's text for its kind. A thing of
+    // The world's own placing stands on the ground
     const toLandmarkInteractable = (
-      { id, position: { x, z } }: Pick<JumpLandmark, "id" | "position">,
+      {
+        heightOffset = 0,
+        id,
+        position: { x, z },
+      }: Partial<Pick<JumpLandmark, "heightOffset">> & Pick<JumpLandmark, "id" | "position">,
       textKey: GameTextKey,
     ): Interactable => ({
       id,
       kind: InteractionKind.Activate,
       name: worldTablesStore.gameText[textKey],
-      position: { x, y: getGroundHeight(x, z), z },
+      position: { x, y: getGroundHeight(x, z) + heightOffset, z },
     });
     // The Spiral Abyss's entrance is offered on the key as the Moon Spire's, standing provisionally at the centre of
     // Cape Oath
