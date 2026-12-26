@@ -50,7 +50,7 @@ An area SHALL be filled on the map and the minimap while an unlocked landmark st
 
 ### Requirement: Only unlocked places are jumps
 
-The jump list, the map's marks and a revive SHALL use only unlocked landmarks, and a fallen party SHALL be taken to the unlocked Teleport Waypoint nearest its body, a statue taking no revive.
+The jump list, the map's Teleport and a revive SHALL use only unlocked landmarks, and a fallen party SHALL be taken to the unlocked Teleport Waypoint nearest its body, a statue taking no revive.
 
 #### Scenario: Party falls with an unlocked landmark
 

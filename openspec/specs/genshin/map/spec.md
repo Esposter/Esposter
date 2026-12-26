@@ -1,6 +1,6 @@
 ## Purpose
 
-The world's map on M, and the jumps it makes. The game's open map at full screen: one drawing of the catalogue (the outlines of its filled areas and every unlocked landmark a jump lands at) placed on the player, north up, with each area's name, the player as a pointer, and the game's close button and zoom slider, which the map is dragged to pan and the wheel or the slider zooms. Choosing a landmark, on the map or in the keyboard's jump list, fades the world to the loading screen, places the character at the landmark's arrival facing its turn, and fades back in.
+The world's map on M, and the jumps it makes. The game's open map at full screen: one drawing of the catalogue (every area's outline, dark until it is lit, every unlocked landmark a jump lands at, and the locked ones it shows) placed on the player, north up, with each area's name, the player as a pointer, and the game's close button and zoom slider, which the map is dragged to pan and the wheel or the slider zooms. Choosing a landmark, on the map or in the keyboard's jump list, fades the world to the loading screen, places the character at the landmark's arrival facing its turn, and fades back in.
 
 ## Requirements
 
