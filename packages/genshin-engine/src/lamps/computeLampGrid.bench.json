@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "filepath": "src/lamps/computeLampGrid.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 3.712210000000005,
+              "name": "close together",
+              "p99": 3.816600999999984,
+              "rme": 0.8840077912381589,
+              "sampleCount": 10
+            },
+            {
+              "mean": 4.519280000000003,
+              "name": "spread wide",
+              "p99": 4.678100000000034,
+              "rme": 1.362696720033251,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "computeLampGrid > 100 lamps"
+        },
+        {
+          "benchmarks": [
+            {
+              "mean": 70.57611,
+              "name": "close together",
+              "p99": 70.71800399999998,
+              "rme": 0.07826979205372334,
+              "sampleCount": 10
+            },
+            {
+              "mean": 72.76457000000009,
+              "name": "spread wide",
+              "p99": 74.12509000000011,
+              "rme": 0.6349018901415685,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "computeLampGrid > 2000 lamps"
+        }
+      ]
+    }
+  ]
+}
