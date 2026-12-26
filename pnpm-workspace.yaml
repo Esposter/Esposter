@@ -251,7 +251,7 @@ overrides:
   "minimatch@<11.0.1": ^11.0.26
   # js-beautify, mjml-cli and some npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
-  "glob@<15": ^15.0.13
+  "glob@<15": ^15.0.15
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds older
   # copies beside the catalog's. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
   oxc-parser: "catalog:"
