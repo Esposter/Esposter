@@ -56,10 +56,10 @@ describe("uiTextField", () => {
     test("exposes its control, which a completion attaches to", () => {
       expect.hasAssertions();
 
-      const component = mountInHost(UiTextField, { props: { label, modelValue: "" } });
+      const field = shallowRef<InstanceType<typeof UiTextField>>();
+      const component = mountInHost(() => h(UiTextField, { label, modelValue: "", ref: field }));
 
-      // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed control is the subject
-      expect(component.findComponent(UiTextField).vm.element).toBe(component.get("input").element);
+      expect(field.value?.element).toBe(component.get("input").element);
     });
 
     test("takes focus as it mounts when it is asked to, unless the reader is typing elsewhere", async () => {
