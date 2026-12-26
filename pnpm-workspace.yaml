@@ -248,7 +248,7 @@ overrides:
   # Without it the lockfile resolves a minimatch through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
   # `mjml-cli` and others, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
   # below 11.0.1
-  "minimatch@<11.0.1": ^11.0.26
+  "minimatch@<11.0.1": ^11.0.27
   # js-beautify, mjml-cli and some npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
   "glob@<15": ^15.0.13
