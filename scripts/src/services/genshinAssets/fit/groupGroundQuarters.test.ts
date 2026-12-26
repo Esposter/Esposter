@@ -82,4 +82,36 @@ describe(groupGroundQuarters, () => {
       { fit: takeOne(undersizedPairFits, 3), indices: [3] },
     ]);
   });
+
+  test("joins a quarter refused beside its neighbours, and never takes the group that was refused with it", async () => {
+    expect.hasAssertions();
+
+    // Quarter 3 holds alone and was refused beside its neighbours. Its pair with 2, the fewer-sampled sibling, was too
+    const refusedFits = fits.map((fit, index) => ({
+      ...fit,
+      isHeld: true,
+      key: `a/${index}`,
+      sampleCount: 2000 + index,
+    }));
+    const groups = await groupGroundQuarters(
+      refusedFits,
+      1024,
+      (indices) => Promise.resolve({ ...createFit(4000, true), key: indices.join("-") }),
+      new Set(["1-3", "a/3"]),
+    );
+
+    expect(groups.map(({ indices }) => indices)).toStrictEqual([[0], [1], [2, 3]]);
+  });
+
+  test("never joins every quarter that has samples, which is the piece that was split", async () => {
+    expect.hasAssertions();
+
+    // Quarters 0 and 1 hold every sample. A group of both, with or without an empty one, would be the parent again
+    const emptyQuarterFits = [createFit(800, false), createFit(800, false), createFit(0, false), createFit(0, false)];
+    const groups = await groupGroundQuarters(emptyQuarterFits, 1024, (indices) =>
+      Promise.resolve(createFit(indices.filter((index) => index < 2).length * 800, true)),
+    );
+
+    expect(groups.map(({ indices }) => indices)).toStrictEqual([[0], [1], [2], [3]]);
+  });
 });

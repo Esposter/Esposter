@@ -18,8 +18,8 @@ const kindMarkLayers = Object.entries(JumpLandmarkKindMarkLayersMap) as [
 </script>
 
 <template>
-  <!-- Each kind's mark, drawn once unlocked and once locked, and each pin's icon, so everything marked on the map is one
-    element naming its own -->
+  <!-- Each kind's mark, drawn once unlocked and once locked, and each pin's icon, so everything marked on the map is
+    one element naming its own -->
   <defs>
     <template v-for="[kind, layers] of kindMarkLayers" :key="kind">
       <g :id="`${drawingId}-${kind}`">

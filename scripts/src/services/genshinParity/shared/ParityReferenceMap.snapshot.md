@@ -72,7 +72,7 @@ committed.
 | `login-screen-dusk`                    | `LoginScreen`               |                                                                          18.23% | 0.378 | 13.36% | 0.6294 |
 | `mail-screen`                          | `MailScreen`                |                                                                           4.96% | 0.659 |  3.12% | 0.2035 |
 | `map-overlay-galesong`                 | `MapOverlay`                |                                                                           5.69% | 0.751 | 25.53% | 0.4888 |
-| `map-overlay-jueyun`                   | `MapOverlay`                |                                                                          15.10% | 0.496 | 21.16% | 0.6549 |
+| `map-overlay-jueyun`                   | `MapOverlay`                |                                                                          23.72% | 0.586 | 17.17% | 0.7889 |
 | `menu-exit-hover`                      | `MenuExit`                  |                                                                           1.69% | 0.999 |  1.32% | 0.1237 |
 | `menu-exit-pressed`                    | `MenuExit`                  |                                                                           1.59% | 0.996 |  1.29% | 0.1233 |
 | `menu-paimon-disabled`                 | `MenuPaimon`                |                                      pending: no screenshot of this variant yet |       |        |        |

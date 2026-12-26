@@ -48,6 +48,8 @@ interface Props {
   frame: HudFrame;
   // The whole cooldown of the equipped gadget, none while no gadget is equipped
   gadgetCooldownSeconds?: number | undefined;
+  // The hosted game data's base, which the minimap's land is drawn from
+  gameDataBaseUrl: string;
   gameText: GameText;
   input: Input;
   // The prompts beside the character, drawn as a row each beside the centre, absent where the HUD shows no list
@@ -130,6 +132,7 @@ const emit = defineEmits<{
           <HudMinimap
             :camera
             :catalogue
+            :game-data-base-url
             :game-text
             :interface-rects
             :landmarks

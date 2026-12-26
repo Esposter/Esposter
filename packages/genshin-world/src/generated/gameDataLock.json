@@ -1125,94 +1125,412 @@
       "sha256": "107bfb0f53d97335c4447252f9483712a0cb84610e990002bd93ded0e8d99dfa"
     },
     "ground/fontaine/belleau-region": {
-      "bytes": 100667,
+      "bytes": 107156,
       "extension": ".json",
       "scope": "ground/fontaine/belleau-region",
-      "sha256": "9cf04f11b5b1438728eb2c700c69a672c2e8f4f85f553f6af8a20adbd3917423"
+      "sha256": "8e7cfea5a3d99fb1653ff4b9cd4a2e6c8d2ae6c67399596f7e4faa966d39ac45"
     },
     "ground/fontaine/beryl-region": {
-      "bytes": 116811,
+      "bytes": 115641,
       "extension": ".json",
       "scope": "ground/fontaine/beryl-region",
-      "sha256": "675a754bcd1a86e326795bc7e6e9888d228c87f644c178473b0f2388268a6ad4"
+      "sha256": "d66bbdf58c0995525be3999dcbb462068a538cdeda7643dbac44066b58f9c6f9"
     },
     "ground/fontaine/court-of-fontaine-region": {
-      "bytes": 157507,
+      "bytes": 162805,
       "extension": ".json",
       "scope": "ground/fontaine/court-of-fontaine-region",
-      "sha256": "dae248ee5a3dfada77d8570e49859735c7ce95d2bf789c04f34f4c9bf7e696ee"
+      "sha256": "7555a5c08093f5e287e29351912eedee746865e6040f078aed0d992316f31bae"
     },
     "ground/fontaine/erinnyes-forest": {
-      "bytes": 126201,
+      "bytes": 132584,
       "extension": ".json",
       "scope": "ground/fontaine/erinnyes-forest",
-      "sha256": "dbe54fc47f5fd2d6eda29478deb4b11735ed731b2e68263f1e2703ce47dff0e7"
+      "sha256": "197d2e8c5bd2f843d7e0e6bd59f8ae59df94b661b9a1802f7f7f83e1e5edd541"
     },
     "ground/fontaine/fontaine-research-institute-of-kinetic-energy-engineering-region/0": {
-      "bytes": 52482,
+      "bytes": 52669,
       "extension": ".json",
       "scope": "ground/fontaine/fontaine-research-institute-of-kinetic-energy-engineering-region/0",
-      "sha256": "243601c4ca31f85a2a3ef84de3ca53bfd51f779ab1657a32e4a4142c519f82b3"
+      "sha256": "7c1e015a1649b7f0ebb1ae1f8487c3b715aef69573b5503bcce56029617d7d9c"
     },
     "ground/fontaine/fontaine-research-institute-of-kinetic-energy-engineering-region/1": {
-      "bytes": 73864,
+      "bytes": 76242,
       "extension": ".json",
       "scope": "ground/fontaine/fontaine-research-institute-of-kinetic-energy-engineering-region/1",
-      "sha256": "ee251e9792d4e5791150bfe06fa4aa59f52b80a3cd19faeb1b280fe517e82105"
+      "sha256": "a52edec58202edd8369f2523446d60cad65aef904870d6d7ffcf97f406f62850"
     },
     "ground/fontaine/fontaine-research-institute-of-kinetic-energy-engineering-region/2": {
-      "bytes": 81835,
+      "bytes": 87921,
       "extension": ".json",
       "scope": "ground/fontaine/fontaine-research-institute-of-kinetic-energy-engineering-region/2",
-      "sha256": "ffba6ef83706c746d495b43f4bbc2a9dd60747116a90e8fa39e1dc30b8422af2"
+      "sha256": "9d8264edbd20d24d0a5e11c8a8525af68e176b5fc9996628cf9451856b0664a7"
     },
     "ground/fontaine/fontaine-research-institute-of-kinetic-energy-engineering-region/3": {
-      "bytes": 75038,
+      "bytes": 76606,
       "extension": ".json",
       "scope": "ground/fontaine/fontaine-research-institute-of-kinetic-energy-engineering-region/3",
-      "sha256": "a9125811641471edb2082f955d982565e4f1f70300ec6f23d9dec1fd01156e47"
+      "sha256": "ec9f701c21111d159a3bbde9200c1867b51aeca0ea4810413a6c15314e257fa7"
     },
     "ground/fontaine/liffey-region": {
-      "bytes": 103948,
+      "bytes": 106628,
       "extension": ".json",
       "scope": "ground/fontaine/liffey-region",
-      "sha256": "7ecbb8d9d7111a20ff5bbe444fddaeb047a1331410adf87d0136f2bc199ad047"
+      "sha256": "a269b7eb58fa2a13b937a462b90e8ed57e0dec53e4445618387a0b759b9a8f9c"
     },
     "ground/fontaine/morte-region": {
-      "bytes": 123933,
+      "bytes": 126024,
       "extension": ".json",
       "scope": "ground/fontaine/morte-region",
-      "sha256": "cb1bd6ec50c2a2e82657fb1a303c00a697fdba25c1bbfa5ef1207f7373fba49b"
+      "sha256": "1f456873d01e3de031dd5b9468c72fadcd1db24a993acaebd1e020d1c77b1ed9"
     },
     "ground/fontaine/nostoi-region": {
-      "bytes": 189061,
+      "bytes": 194180,
       "extension": ".json",
       "scope": "ground/fontaine/nostoi-region",
-      "sha256": "79cac9413ee917b2982ec03915825c04521823d69fffa0c770cd5f946c8f6c00"
+      "sha256": "9c8842c520a5211985d30dc66ecb949ed52ccd84785e9bd177665e9b5bb61737"
     },
-    "ground/inazuma": {
-      "bytes": 52518,
+    "ground/inazuma/kannazuka/0": {
+      "bytes": 73191,
       "extension": ".json",
-      "scope": "ground/inazuma",
-      "sha256": "35121ac9051de32442f58b2c62e732d45236df6cdab9961831a4db80c30fbe72"
+      "scope": "ground/inazuma/kannazuka/0",
+      "sha256": "5ceaf07e0ac76faf79b317fffe99eebbe328f70f8821d0958d737a75b84d5f99"
     },
-    "ground/liyue": {
-      "bytes": 94155,
+    "ground/inazuma/kannazuka/1": {
+      "bytes": 50568,
       "extension": ".json",
-      "scope": "ground/liyue",
-      "sha256": "93c700eaf69423a8db42eb5164e12f0138d483c20ebae98025c17ab0e201a95e"
+      "scope": "ground/inazuma/kannazuka/1",
+      "sha256": "1ddfe6d9b83a9169f6c8d4a1f9f0edf09151689739f6491b7ad45665d5e75f9e"
     },
-    "ground/mondstadt": {
-      "bytes": 77291,
+    "ground/inazuma/kannazuka/2": {
+      "bytes": 88950,
       "extension": ".json",
-      "scope": "ground/mondstadt",
-      "sha256": "d46c78463b2e6f23e1a3a9ed838470984a492cc632fb7ad600d01a188294cb1a"
+      "scope": "ground/inazuma/kannazuka/2",
+      "sha256": "f0422b561001c6fe96876b97e8f66320b8d817fac9d04a95af90a72aad1ac490"
     },
-    "ground/natlan": {
-      "bytes": 81090,
+    "ground/inazuma/kannazuka/3": {
+      "bytes": 70407,
       "extension": ".json",
-      "scope": "ground/natlan",
-      "sha256": "13774d92632d4e9bd5316d236aeb2ee060ab4425f5b7148c32240ec5f87f0d41"
+      "scope": "ground/inazuma/kannazuka/3",
+      "sha256": "1f6e771f530719489365406a816a381439964c41a2c0ecb69baa5cd70c6bed5a"
+    },
+    "ground/inazuma/narukami-island": {
+      "bytes": 192025,
+      "extension": ".json",
+      "scope": "ground/inazuma/narukami-island",
+      "sha256": "848e69dc34b36d8b4e098c162a1f6eb5037a6ba177196c6e0ff0af4b1fdce916"
+    },
+    "ground/inazuma/seirai-island": {
+      "bytes": 146750,
+      "extension": ".json",
+      "scope": "ground/inazuma/seirai-island",
+      "sha256": "54514fe6bfa404ceffab31289c2da1c8f7ca9cddb0fda13e4bac4f003d570383"
+    },
+    "ground/inazuma/tsurumi-island/0": {
+      "bytes": 97288,
+      "extension": ".json",
+      "scope": "ground/inazuma/tsurumi-island/0",
+      "sha256": "73855525df9761fb01a0c08a755d5f7cba219ade855769d7679ee2d3b281a2e3"
+    },
+    "ground/inazuma/tsurumi-island/1/0-1": {
+      "bytes": 54803,
+      "extension": ".json",
+      "scope": "ground/inazuma/tsurumi-island/1/0-1",
+      "sha256": "264599343d92868887478b3c530dd8d45da5da1880f73a24eef560d572c29db9"
+    },
+    "ground/inazuma/tsurumi-island/1/2": {
+      "bytes": 93424,
+      "extension": ".json",
+      "scope": "ground/inazuma/tsurumi-island/1/2",
+      "sha256": "646d10aab12196c586a39a98cf914ce135b690d119b34c8f1c214e9857857150"
+    },
+    "ground/inazuma/tsurumi-island/1/3": {
+      "bytes": 91589,
+      "extension": ".json",
+      "scope": "ground/inazuma/tsurumi-island/1/3",
+      "sha256": "42ea08d5776b6f241c60eca6682af32c2f4f5733a00327ebfa5c0e0448c85d0e"
+    },
+    "ground/inazuma/tsurumi-island/2": {
+      "bytes": 117122,
+      "extension": ".json",
+      "scope": "ground/inazuma/tsurumi-island/2",
+      "sha256": "c095af1794ca7315dc0e9738fd0d47a0eb36ddd8809a099bf38bc0e744d8cec8"
+    },
+    "ground/inazuma/tsurumi-island/3/0": {
+      "bytes": 87863,
+      "extension": ".json",
+      "scope": "ground/inazuma/tsurumi-island/3/0",
+      "sha256": "c54893e35a5cff57b3f6a683629d61c63d77bb70cdeb4514739a9367a50b2995"
+    },
+    "ground/inazuma/tsurumi-island/3/1": {
+      "bytes": 88600,
+      "extension": ".json",
+      "scope": "ground/inazuma/tsurumi-island/3/1",
+      "sha256": "6d247138f805c77eaef8eaa748f07a408376d528c1838686034f4f87c92ef52b"
+    },
+    "ground/inazuma/tsurumi-island/3/2-3": {
+      "bytes": 53907,
+      "extension": ".json",
+      "scope": "ground/inazuma/tsurumi-island/3/2-3",
+      "sha256": "1f6c95ec83298fba5a5665169dc26d3f28cbc0c25ffb95f981bcd1c6996137d9"
+    },
+    "ground/inazuma/watatsumi-island": {
+      "bytes": 177439,
+      "extension": ".json",
+      "scope": "ground/inazuma/watatsumi-island",
+      "sha256": "8971e0ddf80ba73abc847f27234b2ea34cd3068f3aee94dabdb100b9664e5716"
+    },
+    "ground/inazuma/yashiori-island": {
+      "bytes": 149567,
+      "extension": ".json",
+      "scope": "ground/inazuma/yashiori-island",
+      "sha256": "8443cee5e0d7168eceaa4b2020e039f103fae6a2f465ebd7b56fb7ec4c0c888f"
+    },
+    "ground/liyue/bishui-plain/0": {
+      "bytes": 54207,
+      "extension": ".json",
+      "scope": "ground/liyue/bishui-plain/0",
+      "sha256": "9e69bbc1a6f04907cb652bcdc2b892cceb46fdfe5ea631aa0bb27bab0f5b8626"
+    },
+    "ground/liyue/bishui-plain/1": {
+      "bytes": 87270,
+      "extension": ".json",
+      "scope": "ground/liyue/bishui-plain/1",
+      "sha256": "f9b08e7f5d72ffdafdb8c09fa8c99bd39dd9b7336b752b40d12ac059b092881b"
+    },
+    "ground/liyue/bishui-plain/2": {
+      "bytes": 81885,
+      "extension": ".json",
+      "scope": "ground/liyue/bishui-plain/2",
+      "sha256": "da9cb185f3e9833b30188c1637dff98da69112c92d4b80eed6fc9695b50aa35a"
+    },
+    "ground/liyue/bishui-plain/3": {
+      "bytes": 81534,
+      "extension": ".json",
+      "scope": "ground/liyue/bishui-plain/3",
+      "sha256": "850f2f87cbb42622922a30d7f1822b915384870a1ba2e3bb846791dc3df8ffe7"
+    },
+    "ground/liyue/chenyu-vale-southern-mountain": {
+      "bytes": 137394,
+      "extension": ".json",
+      "scope": "ground/liyue/chenyu-vale-southern-mountain",
+      "sha256": "c3143012956210ce14233347929148497fafe1b4c593985b1fa5f0c79b10a67e"
+    },
+    "ground/liyue/chenyu-vale-southern-mountain/0": {
+      "bytes": 69579,
+      "extension": ".json",
+      "scope": "ground/liyue/chenyu-vale-southern-mountain/0",
+      "sha256": "9a09a6a60267d880accc97983feb3350f59a91dfcb725f59276bd2329b39fa5c"
+    },
+    "ground/liyue/chenyu-vale-southern-mountain/1": {
+      "bytes": 69338,
+      "extension": ".json",
+      "scope": "ground/liyue/chenyu-vale-southern-mountain/1",
+      "sha256": "d1851257539c2854c473503095152d74c484c828ac93244db8290b7b71f062ff"
+    },
+    "ground/liyue/chenyu-vale-southern-mountain/2": {
+      "bytes": 50396,
+      "extension": ".json",
+      "scope": "ground/liyue/chenyu-vale-southern-mountain/2",
+      "sha256": "d3391e0186580bcd0387ab0453908fa58a19f011d13f310461f3fc9551d8d674"
+    },
+    "ground/liyue/chenyu-vale-southern-mountain/3": {
+      "bytes": 76816,
+      "extension": ".json",
+      "scope": "ground/liyue/chenyu-vale-southern-mountain/3",
+      "sha256": "2b09d2f451d8aee7ba4797d9a0e32f758749237f79420a9a2510c6113e810640"
+    },
+    "ground/liyue/chenyu-vale-upper-vale": {
+      "bytes": 176333,
+      "extension": ".json",
+      "scope": "ground/liyue/chenyu-vale-upper-vale",
+      "sha256": "4333d1d62b35569875d22bd3e1ea994df11318b886bbf0bbbdd10d3b679166cc"
+    },
+    "ground/liyue/lisha": {
+      "bytes": 116369,
+      "extension": ".json",
+      "scope": "ground/liyue/lisha",
+      "sha256": "e7d126c9ec197c55adb16e446276fe427221bee36d55959da046800c49a3240c"
+    },
+    "ground/liyue/minlin/0": {
+      "bytes": 100568,
+      "extension": ".json",
+      "scope": "ground/liyue/minlin/0",
+      "sha256": "7119e06f44a1a4f0b886b4ca1c8b540a7d0cf33f6a0039876e3b0f35777dfe25"
+    },
+    "ground/liyue/minlin/1": {
+      "bytes": 91754,
+      "extension": ".json",
+      "scope": "ground/liyue/minlin/1",
+      "sha256": "13deef76aa62782e19e8217c9141b43288eefd4a0e39d6ba196a0923696ba8af"
+    },
+    "ground/liyue/minlin/2": {
+      "bytes": 76301,
+      "extension": ".json",
+      "scope": "ground/liyue/minlin/2",
+      "sha256": "e4a6343fad3c45c3d4d8e5718390bbe4a17317302a9d9f7771501f5694ff3e49"
+    },
+    "ground/liyue/minlin/3": {
+      "bytes": 91910,
+      "extension": ".json",
+      "scope": "ground/liyue/minlin/3",
+      "sha256": "368164e8bd9089f129b51a5b7590c2c6240c11d168bfed012da03b54a3884040"
+    },
+    "ground/liyue/mt-laixin": {
+      "bytes": 69736,
+      "extension": ".json",
+      "scope": "ground/liyue/mt-laixin",
+      "sha256": "38cbb1329acc347c6736358408764dcceafd69952bfd6812c2cf24a78540f760"
+    },
+    "ground/liyue/qiongji-estuary": {
+      "bytes": 124576,
+      "extension": ".json",
+      "scope": "ground/liyue/qiongji-estuary",
+      "sha256": "7aee100791f1efb8d58fa2e43e1579d748bf52a0bb7ed5a61d9443a46fada16f"
+    },
+    "ground/liyue/sea-of-clouds": {
+      "bytes": 217286,
+      "extension": ".json",
+      "scope": "ground/liyue/sea-of-clouds",
+      "sha256": "dbe1644bdd7e2d3c197d9e643744cac971796234fcaa9dce56962b7602d18c5b"
+    },
+    "ground/liyue/the-chasm": {
+      "bytes": 101007,
+      "extension": ".json",
+      "scope": "ground/liyue/the-chasm",
+      "sha256": "c31d3cea5f76f18384e314b926133a48b1a196b1f4be76c8a3f8c72b353e9953"
+    },
+    "ground/mondstadt/brightcrown-mountains": {
+      "bytes": 133862,
+      "extension": ".json",
+      "scope": "ground/mondstadt/brightcrown-mountains",
+      "sha256": "900d5023df2954b5f534d6ac891a96ff13b22031a9d166e1c5cd2cbde72d63af"
+    },
+    "ground/mondstadt/dragonspine": {
+      "bytes": 135592,
+      "extension": ".json",
+      "scope": "ground/mondstadt/dragonspine",
+      "sha256": "4501358d79d9186ae4a78363dae5a8a8e8eac097a86600bf87020660587ab334"
+    },
+    "ground/mondstadt/galesong-hill": {
+      "bytes": 130336,
+      "extension": ".json",
+      "scope": "ground/mondstadt/galesong-hill",
+      "sha256": "254492d599ab6a2b1a9aea37ae08e23f0675c63b030f62a51e7791da68e1195e"
+    },
+    "ground/mondstadt/starfell-valley": {
+      "bytes": 158884,
+      "extension": ".json",
+      "scope": "ground/mondstadt/starfell-valley",
+      "sha256": "4bc1d1e1059d1e92a00f6607f6d66f508b0a4dd85bf1e64e0271cce155df4940"
+    },
+    "ground/mondstadt/windrest-peak": {
+      "bytes": 130103,
+      "extension": ".json",
+      "scope": "ground/mondstadt/windrest-peak",
+      "sha256": "c07b6d70044ae8d0e4f22c1e0c2ea6a401351de98f1c947a5f6309faeac04773"
+    },
+    "ground/mondstadt/windwail-highland": {
+      "bytes": 104278,
+      "extension": ".json",
+      "scope": "ground/mondstadt/windwail-highland",
+      "sha256": "3a6cbd8341c33549bac92209f827ea3494af0540b4ed23ec6e27527732806e43"
+    },
+    "ground/natlan/atocpan": {
+      "bytes": 227034,
+      "extension": ".json",
+      "scope": "ground/natlan/atocpan",
+      "sha256": "eff59b58c95696c4d4af8ffeeaac33ef86583a187e736f427f96c19867cafd55"
+    },
+    "ground/natlan/atocpan/0": {
+      "bytes": 100982,
+      "extension": ".json",
+      "scope": "ground/natlan/atocpan/0",
+      "sha256": "feab3e6cf1c039d423173f3648d3ab1786587cd196caee567e84fe765e24d5d4"
+    },
+    "ground/natlan/atocpan/1": {
+      "bytes": 120259,
+      "extension": ".json",
+      "scope": "ground/natlan/atocpan/1",
+      "sha256": "de7040357b5fcf3461c4081a1361f8799104a06ec4a5ad07ce2feeeeb3ec5506"
+    },
+    "ground/natlan/atocpan/2": {
+      "bytes": 100809,
+      "extension": ".json",
+      "scope": "ground/natlan/atocpan/2",
+      "sha256": "20aa6b3d6cd779954e7af8ff910afc5be22a460ae70f9be23b2563484c2f6c87"
+    },
+    "ground/natlan/atocpan/3": {
+      "bytes": 152471,
+      "extension": ".json",
+      "scope": "ground/natlan/atocpan/3",
+      "sha256": "ee0f9b2c5276ec804933b86bd0874bba095fd85e8973a71f408c47a6857446e6"
+    },
+    "ground/natlan/basin-of-unnumbered-flames": {
+      "bytes": 104333,
+      "extension": ".json",
+      "scope": "ground/natlan/basin-of-unnumbered-flames",
+      "sha256": "5f282d80cc925cd3141c5b2238976e4cde65aeee2372f91cb0be123d0b000bb4"
+    },
+    "ground/natlan/coatepec-mountain": {
+      "bytes": 123344,
+      "extension": ".json",
+      "scope": "ground/natlan/coatepec-mountain",
+      "sha256": "5c47fc055f12a0a04654bc1dc8531148a719444ac3256cceb6167daa83c9ee5d"
+    },
+    "ground/natlan/easybreeze-holiday-resort/0": {
+      "bytes": 63881,
+      "extension": ".json",
+      "scope": "ground/natlan/easybreeze-holiday-resort/0",
+      "sha256": "0a2600cc7ee3ed098aabe2e874b15fd380491d8a836f07b4a22c9307dda05c31"
+    },
+    "ground/natlan/easybreeze-holiday-resort/1": {
+      "bytes": 140959,
+      "extension": ".json",
+      "scope": "ground/natlan/easybreeze-holiday-resort/1",
+      "sha256": "ed2b929069953e60a2f602a3d822dcadf8bae747b836f1227d5073a0deab9b75"
+    },
+    "ground/natlan/easybreeze-holiday-resort/2": {
+      "bytes": 122103,
+      "extension": ".json",
+      "scope": "ground/natlan/easybreeze-holiday-resort/2",
+      "sha256": "01763bb2b5ca02fc93ca278689e7f18a6865212c8158178a6fb0d76dcfbe736b"
+    },
+    "ground/natlan/easybreeze-holiday-resort/3": {
+      "bytes": 104264,
+      "extension": ".json",
+      "scope": "ground/natlan/easybreeze-holiday-resort/3",
+      "sha256": "36203fd665a0651ce2ff9cd573560219989ae06b4cf6eedb7a09342150c6938c"
+    },
+    "ground/natlan/ochkanatlan": {
+      "bytes": 192843,
+      "extension": ".json",
+      "scope": "ground/natlan/ochkanatlan",
+      "sha256": "01e8372f04f6de6f0da71ab7fe679419c9598879b3bbb3882553af11eaf34d82"
+    },
+    "ground/natlan/quahuacan-cliff": {
+      "bytes": 100501,
+      "extension": ".json",
+      "scope": "ground/natlan/quahuacan-cliff",
+      "sha256": "34bbc888fa277a04df4c6c47ea138fb7c79b83724b3ad50d1c8b1dd4c5739adb"
+    },
+    "ground/natlan/tequemecan-valley": {
+      "bytes": 132115,
+      "extension": ".json",
+      "scope": "ground/natlan/tequemecan-valley",
+      "sha256": "f667effef5594b79a772ef89c713efb6a993abc5294da057225501a36a1a6aab"
+    },
+    "ground/natlan/tezcatepetonco-range": {
+      "bytes": 135739,
+      "extension": ".json",
+      "scope": "ground/natlan/tezcatepetonco-range",
+      "sha256": "d84b184b9b352d505e2ede6675ec3d32e4a46f07de9b3cbf98a04ca40222cf68"
+    },
+    "ground/natlan/toyac-springs": {
+      "bytes": 95464,
+      "extension": ".json",
+      "scope": "ground/natlan/toyac-springs",
+      "sha256": "8f940e6b84b11134700afe152c1c99581f640718fd77c90d260ab1f438edf435"
     },
     "ground/nod-krai": {
       "bytes": 77668,
@@ -1221,58 +1539,64 @@
       "sha256": "d0d1cdbf36406372996f99b54750c0028ad25f45bf1cc45a303ea8347d8edae0"
     },
     "ground/snezhnaya/everfrozen-earth/0": {
-      "bytes": 118955,
+      "bytes": 122660,
       "extension": ".json",
       "scope": "ground/snezhnaya/everfrozen-earth/0",
-      "sha256": "5c9984392b5c5db3275c653de8ff09d33791b7324341dc24eb3690641a310cc6"
+      "sha256": "cdf04eec48a3cd90b5de6c2a235988170695d6b24c8570c3d240d4e9fc40caa7"
     },
     "ground/snezhnaya/everfrozen-earth/1": {
-      "bytes": 61719,
+      "bytes": 64512,
       "extension": ".json",
       "scope": "ground/snezhnaya/everfrozen-earth/1",
-      "sha256": "d9348a572253b2642de7a97c7f1a7a669f2f8b28add6a9e1be3ab25136b07265"
+      "sha256": "ff6bd3b1eecfcc242f0ccfd07bb73d6ad5dbcaaa9bb45584a6de9e34f686a3c2"
     },
     "ground/snezhnaya/everfrozen-earth/2": {
-      "bytes": 121270,
+      "bytes": 127708,
       "extension": ".json",
       "scope": "ground/snezhnaya/everfrozen-earth/2",
-      "sha256": "00ddd63827d72ceb3452afe9608d5aa3a73e10998fd8cc5059d6fc8b6f27cded"
+      "sha256": "0e84d5aaad1bbbea52781bd2439139c6271d5e539d7c7593c5d0cd55d5e94045"
     },
     "ground/snezhnaya/everfrozen-earth/3": {
-      "bytes": 120091,
+      "bytes": 126133,
       "extension": ".json",
       "scope": "ground/snezhnaya/everfrozen-earth/3",
-      "sha256": "44ee27f8a50e43583903787324e9416b62e49b1fce4ebc6c2853d6bea2a484b7"
+      "sha256": "5e428ce22079b186f5c7c86e0689ea2270ff66b176111b2a0da988e6683a1f5f"
     },
     "ground/snezhnaya/fellfrost-peak/0": {
-      "bytes": 96084,
+      "bytes": 93490,
       "extension": ".json",
       "scope": "ground/snezhnaya/fellfrost-peak/0",
-      "sha256": "a353967aac4170f86386ea6f4ecb04a8922d16425b87ee11e8127fe3b87474ed"
+      "sha256": "ea7045112c04a6a6af1e880d6673e9f13c94a658e9e67595f2c908fd31ac1f73"
     },
     "ground/snezhnaya/fellfrost-peak/1": {
-      "bytes": 68666,
+      "bytes": 70993,
       "extension": ".json",
       "scope": "ground/snezhnaya/fellfrost-peak/1",
-      "sha256": "dff514c0ac2ee05863e5ee56a874a6af22e8defaa5a3560b23a3a36cdbe8f8ed"
+      "sha256": "0906a53dc96bd763cabdd86f4177b80dd7e478480cc6326b9fa52cd6ca419a4e"
     },
     "ground/snezhnaya/fellfrost-peak/2": {
-      "bytes": 99448,
+      "bytes": 104650,
       "extension": ".json",
       "scope": "ground/snezhnaya/fellfrost-peak/2",
-      "sha256": "2cf994ecd1ba3d8adb49444f16b489190d5b1e16abb71d4a967b8adf9283dc88"
+      "sha256": "c955f491922c6515aad2d633b782685bdadf68683ec00d1e45c5e9d335365fce"
     },
     "ground/snezhnaya/fellfrost-peak/3": {
-      "bytes": 87817,
+      "bytes": 86296,
       "extension": ".json",
       "scope": "ground/snezhnaya/fellfrost-peak/3",
-      "sha256": "5133a33a9b19fa81ec055f105889b4cdd4cbc22e74a73cd660594ec5346c19a0"
+      "sha256": "32fde2d0e636d191da012a36146ca2cb7e11dab023adb962b09014ff29b8f46e"
     },
     "ground/snezhnaya/flamefeather-valley": {
-      "bytes": 103698,
+      "bytes": 104696,
       "extension": ".json",
       "scope": "ground/snezhnaya/flamefeather-valley",
-      "sha256": "1b79ce448e2f5567e66a5a3e8a1bd7b0be9087f79e3384777af228f4e54a3c6a"
+      "sha256": "19bc0b58a59b298712a8543a8398fac13e5dc7ac9d9f986b7e57b0db5cc50bac"
+    },
+    "ground/snezhnaya/volkodlak-tundra": {
+      "bytes": 134228,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/volkodlak-tundra",
+      "sha256": "d8e128c98eec384fa4667ed29c8475f4493ff3642c95bbce62fbdae5677affcc"
     },
     "ground/snezhnaya/volkodlak-tundra/0": {
       "bytes": 61910,
@@ -1299,10 +1623,16 @@
       "sha256": "9d96ee6f220a4e560ec75919a07726752b543885555c9ee3d21523179183786e"
     },
     "ground/snezhnaya/white-birch-snowgrave/0": {
-      "bytes": 90984,
+      "bytes": 89767,
       "extension": ".json",
       "scope": "ground/snezhnaya/white-birch-snowgrave/0",
-      "sha256": "5581f7f26c7eb98a9bc25284a9d06fc616e0be7ff65607b46cdfa7f0668fe3c4"
+      "sha256": "f927c1e248b9c2de013f49e0356de1714bcc62577505013907db1dfe3c750ca5"
+    },
+    "ground/snezhnaya/white-birch-snowgrave/1": {
+      "bytes": 56029,
+      "extension": ".json",
+      "scope": "ground/snezhnaya/white-birch-snowgrave/1",
+      "sha256": "17cb7d28b0ef91928fa81f6bb4d47c0a6d46afdad091e409421a859175368bef"
     },
     "ground/snezhnaya/white-birch-snowgrave/1/0-1-3": {
       "bytes": 44828,
@@ -1323,22 +1653,166 @@
       "sha256": "eba77496402a00663a63aa02c6cbc3a90f272eb206838cfdc748aff83d3704c1"
     },
     "ground/snezhnaya/white-birch-snowgrave/2": {
-      "bytes": 73844,
+      "bytes": 78521,
       "extension": ".json",
       "scope": "ground/snezhnaya/white-birch-snowgrave/2",
-      "sha256": "34082ad5b0c5e2f014236ec22a9bf00c6468333c254f037d7b2d2f6591634bf1"
+      "sha256": "8ee6116ef69a09f16a11039ec041e187f3113d1bf480d8b5e28e2c8019520928"
     },
     "ground/snezhnaya/white-birch-snowgrave/3": {
-      "bytes": 83591,
+      "bytes": 94344,
       "extension": ".json",
       "scope": "ground/snezhnaya/white-birch-snowgrave/3",
-      "sha256": "b1dae8faca24d221e1dc462250a6c13d43fd215c01e0fe7903261153852e69e7"
+      "sha256": "f604eba86cf53cd7b08d099df7929a177a330101cb0209efdc4cc16ddb39d228"
     },
-    "ground/sumeru": {
-      "bytes": 99411,
+    "ground/sumeru/ardravi-valley": {
+      "bytes": 149811,
       "extension": ".json",
-      "scope": "ground/sumeru",
-      "sha256": "cea11e841e40c2bb7334790ea2675661f6e072cea1f99dd132a24ab5ed4a56c7"
+      "scope": "ground/sumeru/ardravi-valley",
+      "sha256": "77a6e55e1e5aedf2c3ea4ece1173eb2a69d803a712d93e9a6001df49c604e1c2"
+    },
+    "ground/sumeru/ashavan-realm/0": {
+      "bytes": 73880,
+      "extension": ".json",
+      "scope": "ground/sumeru/ashavan-realm/0",
+      "sha256": "fa62da05f294ce251700b1ca5c20a91730a635d9eb90b4a27cb24297011be799"
+    },
+    "ground/sumeru/ashavan-realm/1": {
+      "bytes": 85244,
+      "extension": ".json",
+      "scope": "ground/sumeru/ashavan-realm/1",
+      "sha256": "1a7d91a88a9bb5f043e87ae3204509db16ae3687872d793b68df89db0d0d0883"
+    },
+    "ground/sumeru/ashavan-realm/2": {
+      "bytes": 75293,
+      "extension": ".json",
+      "scope": "ground/sumeru/ashavan-realm/2",
+      "sha256": "0d3a653ecc3ff7227f279587f9cc0ef8e39aafa4413c89255737bf9596a04dad"
+    },
+    "ground/sumeru/ashavan-realm/3": {
+      "bytes": 88184,
+      "extension": ".json",
+      "scope": "ground/sumeru/ashavan-realm/3",
+      "sha256": "1c0e0275d03a62090cb654c48ff71d45fad81534aba433f24b08063667756f36"
+    },
+    "ground/sumeru/avidya-forest": {
+      "bytes": 114870,
+      "extension": ".json",
+      "scope": "ground/sumeru/avidya-forest",
+      "sha256": "d0f241f7f6a2419807d69d7dc61597be1115d6e16da9da277befa5d371f9d048"
+    },
+    "ground/sumeru/desert-of-hadramaveth/0": {
+      "bytes": 128385,
+      "extension": ".json",
+      "scope": "ground/sumeru/desert-of-hadramaveth/0",
+      "sha256": "5da6d7f41703f689d82430d05b6ed318203be87a7d22244d4745b2ad0e52fdc9"
+    },
+    "ground/sumeru/desert-of-hadramaveth/1": {
+      "bytes": 109090,
+      "extension": ".json",
+      "scope": "ground/sumeru/desert-of-hadramaveth/1",
+      "sha256": "434e123444cd0dea677a2997ab0b39d183af7de35cb447dd9a85773d0c9e1cbd"
+    },
+    "ground/sumeru/desert-of-hadramaveth/2": {
+      "bytes": 90560,
+      "extension": ".json",
+      "scope": "ground/sumeru/desert-of-hadramaveth/2",
+      "sha256": "c52feadb38b5770e392a18e9e0960f1b7bda4bd4a17a9dbfba6295d03800a959"
+    },
+    "ground/sumeru/desert-of-hadramaveth/3": {
+      "bytes": 132861,
+      "extension": ".json",
+      "scope": "ground/sumeru/desert-of-hadramaveth/3",
+      "sha256": "3c942d07e7d185cb50f98e09969aaaff930ef126c355d0583a4adf4a7490a8ef"
+    },
+    "ground/sumeru/gavireh-lajavard": {
+      "bytes": 124066,
+      "extension": ".json",
+      "scope": "ground/sumeru/gavireh-lajavard",
+      "sha256": "7f985b946556e85e32c0235e0d271c0ba3edea7400b3b51e7abb53cda0289131"
+    },
+    "ground/sumeru/hypostyle-desert": {
+      "bytes": 131295,
+      "extension": ".json",
+      "scope": "ground/sumeru/hypostyle-desert",
+      "sha256": "5b7daacd850c5386585ae023f03d27a53626be9a228364697644e255d7371b1d"
+    },
+    "ground/sumeru/land-of-lower-setekh": {
+      "bytes": 162418,
+      "extension": ".json",
+      "scope": "ground/sumeru/land-of-lower-setekh",
+      "sha256": "92aac6066f96cd97639a3446755470a44f42f3c4888985448dd2db9ea36654ec"
+    },
+    "ground/sumeru/land-of-upper-setekh": {
+      "bytes": 120159,
+      "extension": ".json",
+      "scope": "ground/sumeru/land-of-upper-setekh",
+      "sha256": "6ed366bd03e65f3b11abaefae06e2c3a3fada8230453acb420b977de38791ecc"
+    },
+    "ground/sumeru/lokapala-jungle/0": {
+      "bytes": 72964,
+      "extension": ".json",
+      "scope": "ground/sumeru/lokapala-jungle/0",
+      "sha256": "6bd0186e4fa367ef6c477dad90348dc97615621e652ac7aa7624a8ef736956c4"
+    },
+    "ground/sumeru/lokapala-jungle/1": {
+      "bytes": 85973,
+      "extension": ".json",
+      "scope": "ground/sumeru/lokapala-jungle/1",
+      "sha256": "e8e32a4305dc60b130bf7974b51f1b7c9c308854d152dfccfa71e28f38b87825"
+    },
+    "ground/sumeru/lokapala-jungle/2": {
+      "bytes": 101316,
+      "extension": ".json",
+      "scope": "ground/sumeru/lokapala-jungle/2",
+      "sha256": "2ad432251173d5d7d4d445b3cce84487be13a74263366d79c1ba4c0f3ff73895"
+    },
+    "ground/sumeru/lokapala-jungle/3": {
+      "bytes": 100239,
+      "extension": ".json",
+      "scope": "ground/sumeru/lokapala-jungle/3",
+      "sha256": "4d25b25a706d55e372cfcbe9fba31201df090e8efb4939400b6b84d9c3d10b99"
+    },
+    "ground/sumeru/lost-nursery": {
+      "bytes": 49585,
+      "extension": ".json",
+      "scope": "ground/sumeru/lost-nursery",
+      "sha256": "e5857ea5cba7a2992a4d3a28ed229cf9f7738635fe114aecc9ef77441c62a403"
+    },
+    "ground/sumeru/realm-of-farakhkert/0": {
+      "bytes": 84405,
+      "extension": ".json",
+      "scope": "ground/sumeru/realm-of-farakhkert/0",
+      "sha256": "57bf566257b1d4e64427b1ba097d2e703140ccbedbfba13dbc659f2068a4f19a"
+    },
+    "ground/sumeru/realm-of-farakhkert/1": {
+      "bytes": 122573,
+      "extension": ".json",
+      "scope": "ground/sumeru/realm-of-farakhkert/1",
+      "sha256": "0ed22f122400f5ca6da5977d2832baf70e5f55e82c717e274a5f5ed1bbfe0cdf"
+    },
+    "ground/sumeru/realm-of-farakhkert/2": {
+      "bytes": 127110,
+      "extension": ".json",
+      "scope": "ground/sumeru/realm-of-farakhkert/2",
+      "sha256": "30ea7971d0acedb8d1cd9572e2d707080bdf127abde3910417c8b598ebc31f6b"
+    },
+    "ground/sumeru/realm-of-farakhkert/3": {
+      "bytes": 82828,
+      "extension": ".json",
+      "scope": "ground/sumeru/realm-of-farakhkert/3",
+      "sha256": "2b02f8dc0b3833b3cb8ecbf120fb3322184a21706cb83f88c315c430eeff5223"
+    },
+    "ground/sumeru/vanarana": {
+      "bytes": 58640,
+      "extension": ".json",
+      "scope": "ground/sumeru/vanarana",
+      "sha256": "766a32b5c4e66b3d7c49eb49afdf16227096d8c8d78cc69d2352525c7b3f6b86"
+    },
+    "ground/sumeru/vissudha-field": {
+      "bytes": 105920,
+      "extension": ".json",
+      "scope": "ground/sumeru/vissudha-field",
+      "sha256": "41dc5a08c547d8538a98e2b4327c27cb0c74acfa691c956b46936446bd566524"
     },
     "ground/windrise": {
       "bytes": 272583,
@@ -2485,6 +2959,54 @@
       "extension": ".json",
       "scope": "regions/sumeru/ruins",
       "sha256": "5ff1516de9d01bf72afed5115bc137c7e45d9276b2ebf1b97324ec5e1dba4ccc"
+    },
+    "reliefs/fontaine.webp": {
+      "bytes": 38814,
+      "extension": ".webp",
+      "scope": "reliefs",
+      "sha256": "2d6225ac9bc591eb5a46a8db807b6d1c7ea0622c51d3eea5db7ff904f6797545"
+    },
+    "reliefs/inazuma.webp": {
+      "bytes": 43878,
+      "extension": ".webp",
+      "scope": "reliefs",
+      "sha256": "4077c2debb0b3b21dadebbdcc84d8de4ab70daa8432910740d4e3fb57d11e288"
+    },
+    "reliefs/liyue.webp": {
+      "bytes": 55248,
+      "extension": ".webp",
+      "scope": "reliefs",
+      "sha256": "eb017be0a2e4520181bc0ef53cb98959c37f8f4e2a5270700138c61a717900f4"
+    },
+    "reliefs/mondstadt.webp": {
+      "bytes": 33040,
+      "extension": ".webp",
+      "scope": "reliefs",
+      "sha256": "b0c836a9b58d3d976af3ce4250354045b80c2249da356f3c481850b10b489322"
+    },
+    "reliefs/natlan.webp": {
+      "bytes": 78532,
+      "extension": ".webp",
+      "scope": "reliefs",
+      "sha256": "ab838146720cfbb76ef32844bbd90dd7b779c007c7aa135c466b8bf20b39d6b6"
+    },
+    "reliefs/nod-krai.webp": {
+      "bytes": 21698,
+      "extension": ".webp",
+      "scope": "reliefs",
+      "sha256": "253ed38863dda93a5a0028efe07f009e021d619bc64f0520503ae507cba20083"
+    },
+    "reliefs/snezhnaya.webp": {
+      "bytes": 58424,
+      "extension": ".webp",
+      "scope": "reliefs",
+      "sha256": "972154bc3d3662b485fd3e5fecc8bdf76cc41e1d315d560298d74178b12e9fe5"
+    },
+    "reliefs/sumeru.webp": {
+      "bytes": 72074,
+      "extension": ".webp",
+      "scope": "reliefs",
+      "sha256": "d5992c1e4f0b2556538fe336c5b69f304dad17285e4e592718ecdbae8fdc5218"
     },
     "reputation/functions": {
       "bytes": 643,

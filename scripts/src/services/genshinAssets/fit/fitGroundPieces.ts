@@ -4,11 +4,9 @@
 import type { GroundPiece } from "#src/models/genshinAssets/fit/GroundPiece";
 import type { GroundPieceFit } from "#src/models/genshinAssets/fit/GroundPieceFit";
 import type { GroundPiecesFit } from "#src/models/genshinAssets/fit/GroundPiecesFit";
-import type { GroundSource } from "#src/models/genshinAssets/fit/GroundSource";
 import type { GameDataBuild } from "#src/models/shared/GameDataBuild";
 
 import { mergeGameDataBuilds } from "#src/services/gameData/mergeGameDataBuilds";
-import { fitGroundPiece } from "#src/services/genshinAssets/fit/fitGroundPiece";
 import { groupGroundQuarters } from "#src/services/genshinAssets/fit/groupGroundQuarters";
 import { joinGroundPieces } from "#src/services/genshinAssets/fit/joinGroundPieces";
 import { splitGroundPiece } from "#src/services/genshinAssets/fit/splitGroundPiece";
@@ -19,11 +17,10 @@ import { getGroundPieceKey } from "genshin-world/definitions";
 // Each of a split's four quarters fitted with the piece it fits, one fit at a time
 const fitQuarters = async (
   piece: GroundPiece,
-  source: GroundSource,
+  fitPiece: (piece: GroundPiece) => Promise<GroundPieceFit>,
 ): Promise<{ fit: GroundPieceFit; piece: GroundPiece }[]> => {
   const quarters: { fit: GroundPieceFit; piece: GroundPiece }[] = [];
-  for (const quarter of splitGroundPiece(piece))
-    quarters.push({ fit: await fitGroundPiece(quarter, source), piece: quarter });
+  for (const quarter of splitGroundPiece(piece)) quarters.push({ fit: await fitPiece(quarter), piece: quarter });
   return quarters;
 };
 // A piece fitted, and where its bar misses its gate, its four quarters fitted the same way, until each holds its gate
@@ -31,16 +28,22 @@ const fitQuarters = async (
 // `groupGroundQuarters`, each group fitted as one piece and kept only where it holds its gate, so a quarter no group
 // Holds is refused. A piece reading on fewer samples than the minimum is refused in place. Every quarter is fitted
 // Before the groups are chosen, since A quarter's sample count is its own fit's, so a quarter's fit is discarded for
-// The group it joins
-export const fitGroundPieces = async (piece: GroundPiece, source: GroundSource): Promise<GroundPiecesFit> => {
+// The group it joins. A piece whose key is in `splitKeys` holds alone but was refused by its region's composition, so
+// It joins a group of its siblings that holds, and where none does, or it has no siblings, it is split the same way
+export const fitGroundPieces = async (
+  piece: GroundPiece,
+  fitPiece: (piece: GroundPiece) => Promise<GroundPieceFit>,
+  splitKeys: ReadonlySet<string> = new Set(),
+): Promise<GroundPiecesFit> => {
   const builds: GameDataBuild[] = [];
   const held: GroundPieceFit[] = [];
   let isRefused = false;
   // Depth first over the split, so a refused piece's groups are pushed in reverse and the first of them is fitted next
-  const pending: { fit: GroundPieceFit; piece: GroundPiece }[] = [{ fit: await fitGroundPiece(piece, source), piece }];
+  const pending: { fit: GroundPieceFit; piece: GroundPiece }[] = [{ fit: await fitPiece(piece), piece }];
   for (let next = pending.pop(); next !== undefined; next = pending.pop()) {
-    builds.push(next.fit.build);
-    if (next.fit.isHeld) {
+    const isSplit = splitKeys.has(next.fit.key);
+    builds.push(isSplit ? { notes: next.fit.build.notes, objects: {} } : next.fit.build);
+    if (next.fit.isHeld && !isSplit) {
       held.push(next.fit);
       continue;
     }
@@ -49,7 +52,7 @@ export const fitGroundPieces = async (piece: GroundPiece, source: GroundSource):
       continue;
     }
 
-    const quarters = await fitQuarters(next.piece, source);
+    const quarters = await fitQuarters(next.piece, fitPiece);
     const toJoinedPiece = (indices: number[]): GroundPiece =>
       joinGroundPieces(
         indices.map((index) => takeOne(quarters, index).piece),
@@ -61,10 +64,11 @@ export const fitGroundPieces = async (piece: GroundPiece, source: GroundSource):
       quarters.map(({ fit }) => fit),
       GROUND_GATE_SAMPLES,
       async (indices) => {
-        const fit = await fitGroundPiece(toJoinedPiece(indices), source);
+        const fit = await fitPiece(toJoinedPiece(indices));
         attempts.push(fit);
         return fit;
       },
+      splitKeys,
     );
     const groupPieces = groups.map(({ fit, indices }) => ({
       fit,
@@ -78,7 +82,13 @@ export const fitGroundPieces = async (piece: GroundPiece, source: GroundSource):
       );
     const discarded = attempts.filter((attempt) => !groups.some(({ fit }) => fit === attempt));
     builds.push(
-      { notes: [`${next.piece.key}: refused, split into its four quarters`, ...joinNotes], objects: {} },
+      {
+        notes: [
+          `${next.piece.key}: refused${isSplit ? " beside its neighbours" : ""}, split into its four quarters`,
+          ...joinNotes,
+        ],
+        objects: {},
+      },
       ...discarded.map(({ build }) => build),
     );
     pending.push(...groupPieces.toReversed());

@@ -12,11 +12,12 @@ describe("hudMinimap", () => {
 
     // Nearer the character than the minimap's rim, and above it on the map
     const landmark = createStatue("", 50);
-    const { catalogue, gameText, interfaceRects } = hudProps;
+    const { catalogue, gameDataBaseUrl, gameText, interfaceRects } = hudProps;
     await render(HudMinimap, {
       props: {
         camera: { facing: 0, x: 0, yaw: 0, z: 0 },
         catalogue,
+        gameDataBaseUrl,
         gameText,
         interfaceRects,
         landmarks: [landmark],

@@ -988,6 +988,7 @@ useWorldSaveSync({
       :character-data-map="statTables.characterDataMap"
       :character-id-skill-glyphs-map
       :frame="hudFrame"
+      :game-data-base-url
       :game-text
       :gadget-cooldown-seconds="equippedGadget?.cooldownSeconds"
       :input
@@ -1064,6 +1065,7 @@ useWorldSaveSync({
           :camera="mapCamera"
           :catalogue
           :exploration-areas
+          :game-data-base-url
           :game-text
           :landmarks="unlockedLandmarks"
           :locked-landmarks="shownLockedLandmarks"

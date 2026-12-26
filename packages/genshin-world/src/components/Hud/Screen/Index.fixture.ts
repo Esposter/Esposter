@@ -55,6 +55,7 @@ export const props = {
   characterDataMap,
   characterIdSkillGlyphsMap,
   frame: { gadgetCooldown: 0, pivotX: 0.5, pivotY: 0.5, seconds: 0, sheerCold: 0, stamina: STAMINA_MAX },
+  gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
   gameText: ENGLISH_GAME_TEXT,
   input: createInput(createWindowInputTarget(window)),
   interfaceRects: await readHudInterfaceRects(GAME_DATA_LOCAL_BASE_URL),

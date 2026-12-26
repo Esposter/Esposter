@@ -1,5 +1,5 @@
 import { GameDataset } from "#src/models/data/GameDataset";
-import { GROUND_KEY_SEPARATOR, UNLAID_GROUND_REGIONS } from "#src/services/world/constants";
+import { GROUND_KEY_SEPARATOR, WINDRISE_GROUND_REGION } from "#src/services/world/constants";
 import { selectRegionGroundKeys } from "#src/services/world/selectRegionGroundKeys";
 
 // The lock's ground keys the world lays over Windrise's: each region's, through the selection every region's ground is
@@ -9,7 +9,7 @@ export const selectLaidGroundKeys = <K extends string>(keys: readonly K[]): K[] 
   const regions = new Set(
     keys.flatMap((key) => {
       const [dataset, region = ""] = key.split(GROUND_KEY_SEPARATOR);
-      return dataset === GameDataset.Ground && !UNLAID_GROUND_REGIONS.includes(region) ? [region] : [];
+      return dataset === GameDataset.Ground && region !== WINDRISE_GROUND_REGION ? [region] : [];
     }),
   );
   return [...regions].flatMap((region) => selectRegionGroundKeys(keys, region));

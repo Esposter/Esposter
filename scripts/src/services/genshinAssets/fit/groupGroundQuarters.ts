@@ -13,14 +13,17 @@ interface QuarterGroup {
 // The groups a split's four quarters are fitted as, from each quarter's fit and `fitGroup`, the fit of any group of
 // Them as one piece. A quarter reading under the minimum joins the quarters sharing an edge with it that no group has
 // Taken, fewest samples first and the lower index on a tie, and takes the first whose group holds its gate and reads on
-// The minimum. A group still under the minimum keeps joining the same way, and the union of all four, the parent, which
-// Has already missed, is never fitted. A quarter that holds alone stays its own group unless a group it joins holds,
-// And a quarter no group holds is left alone for its own fit to refuse. Each group comes back in the order of its
-// Lowest index
+// The minimum. A group still under the minimum keeps joining the same way. The union of every quarter with samples is
+// The parent, which has already missed, so it is never fitted and each split leaves smaller pieces. A quarter that
+// Holds alone stays its own group unless a group it joins holds, and a quarter no group holds is left alone for its own
+// Fit to refuse. A quarter or a group whose key is in `refusedKeys` held alone and missed beside its neighbours, so the
+// Quarter looks for a group as one under the minimum does, and the group is not taken again. Each group comes back in
+// The order of its lowest index
 export const groupGroundQuarters = async (
   fits: readonly GroundPieceFit[],
   minimum: number,
   fitGroup: (indices: number[]) => Promise<GroundPieceFit>,
+  refusedKeys: ReadonlySet<string> = new Set(),
 ): Promise<QuarterGroup[]> => {
   const getSampleCount = (quarter: number): number => takeOne(fits, quarter).sampleCount;
   const quarterGroupMap = new Map<number, QuarterGroup>();
@@ -56,11 +59,11 @@ export const groupGroundQuarters = async (
         const joined = [...level.indices, sibling].toSorted(
           (firstQuarter, secondQuarter) => firstQuarter - secondQuarter,
         );
-        // The union of all four is the parent, which has already missed
-        if (joined.length !== fits.length) {
+        // One that leaves no sampled quarter out is the parent again
+        if (fits.some(({ sampleCount }, index) => sampleCount > 0 && !joined.includes(index))) {
           const fit = await getGroupFit(joined);
           if (fit.sampleCount < minimum) levels.push(createSearchLevel(joined));
-          else if (fit.isHeld) return { fit, indices: joined };
+          else if (fit.isHeld && !refusedKeys.has(fit.key)) return { fit, indices: joined };
         }
       }
       level = levels.at(-1);
@@ -68,7 +71,7 @@ export const groupGroundQuarters = async (
     return undefined;
   };
   for (const [quarter, fit] of fits.entries()) {
-    if (fit.sampleCount >= minimum || quarterGroupMap.has(quarter)) continue;
+    if ((fit.sampleCount >= minimum && !refusedKeys.has(fit.key)) || quarterGroupMap.has(quarter)) continue;
     const group = await findGroup(quarter);
     if (group === undefined) continue;
     for (const member of group.indices) quarterGroupMap.set(member, group);

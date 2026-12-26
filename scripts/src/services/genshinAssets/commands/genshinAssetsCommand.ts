@@ -65,6 +65,7 @@ import { pointsFitCommand } from "#src/services/genshinAssets/commands/pointsFit
 import { profileCommand } from "#src/services/genshinAssets/commands/profileCommand";
 import { puzzlesCommand } from "#src/services/genshinAssets/commands/puzzlesCommand";
 import { rankCommand } from "#src/services/genshinAssets/commands/rankCommand";
+import { reliefsCommand } from "#src/services/genshinAssets/commands/reliefsCommand";
 import { reputationCommand } from "#src/services/genshinAssets/commands/reputationCommand";
 import { residentBodiesCommand } from "#src/services/genshinAssets/commands/residentBodiesCommand";
 import { residentsCommand } from "#src/services/genshinAssets/commands/residentsCommand";
@@ -167,6 +168,7 @@ export const genshinAssetsCommand: CommandDef = defineCommand({
     domains: domainsCommand,
     "domain-levels": domainLevelsCommand,
     waypoints: waypointsCommand,
+    reliefs: reliefsCommand,
     "outcrop-places": outcropPlacesCommand,
     "enemy-camps": enemyCampsCommand,
     "enemy-pages": enemyPagesCommand,

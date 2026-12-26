@@ -8,6 +8,7 @@ import {
   INTERACTION_REST_DURATION,
 } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
+import { onBeforeUnmount, onMounted, useTemplateRef } from "vue";
 
 interface Props {
   gameText: GameText;
@@ -18,6 +19,16 @@ interface Props {
 defineSlots<{ default: () => unknown }>();
 defineProps<Props>();
 const emit = defineEmits<{ close: [] }>();
+const closeButton = useTemplateRef("closeButton");
+// What was pressed to open the panel. Focus moves into the panel while it is open, and back once it is gone
+let opener: Element | null = null;
+onMounted(() => {
+  opener = window.document.activeElement;
+  closeButton.value?.focus();
+});
+onBeforeUnmount(() => {
+  if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+});
 </script>
 
 <template>
@@ -26,7 +37,13 @@ const emit = defineEmits<{ close: [] }>();
   <section class="panel" :aria-label="title">
     <header class="header">
       <h2 class="title">{{ title }}</h2>
-      <button class="close" type="button" :aria-label="gameText[GameTextKey.Back]" @click="emit('close')">
+      <button
+        ref="closeButton"
+        class="close"
+        type="button"
+        :aria-label="gameText[GameTextKey.Back]"
+        @click="emit('close')"
+      >
         <svg viewBox="-1 -1 2 2" aria-hidden="true">
           <path d="M -0.7 -0.7 L 0.7 0.7 M 0.7 -0.7 L -0.7 0.7" />
         </svg>

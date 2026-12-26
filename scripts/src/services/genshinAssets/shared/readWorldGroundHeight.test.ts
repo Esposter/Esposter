@@ -43,7 +43,7 @@ describe(readWorldGroundHeight, () => {
   const LIYUE_PLACE = { x: 100, z: 0 };
   const MONDSTADT_PLACE = { x: -100, z: 0 };
 
-  test("reads Windrise's base and the laid regions' grounds, leaving Mondstadt's plateau unlaid", async () => {
+  test("lays every region's ground over Windrise's base", async () => {
     expect.hasAssertions();
 
     records["ground/windrise"] = { base: WINDRISE_BASE, features: [], hills: [] };
@@ -53,8 +53,8 @@ describe(readWorldGroundHeight, () => {
 
     const getHeight = await readWorldGroundHeight();
 
-    expect(readKeys.toSorted()).toStrictEqual(["ground/liyue", "ground/windrise"]);
+    expect(readKeys.toSorted()).toStrictEqual(["ground/liyue", "ground/mondstadt", "ground/windrise"]);
     expect(getHeight(LIYUE_PLACE.x, LIYUE_PLACE.z)).toBeCloseTo(WINDRISE_BASE + LIYUE_HEIGHT);
-    expect(getHeight(MONDSTADT_PLACE.x, MONDSTADT_PLACE.z)).toBe(WINDRISE_BASE);
+    expect(getHeight(MONDSTADT_PLACE.x, MONDSTADT_PLACE.z)).toBeCloseTo(WINDRISE_BASE + MONDSTADT_HEIGHT);
   });
 });

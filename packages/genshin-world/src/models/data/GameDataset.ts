@@ -56,6 +56,7 @@ export const GameDataset = {
   Quests: "quests",
   QuestText: "questText",
   Regions: "regions",
+  Reliefs: "reliefs",
   Reputation: "reputation",
   Residents: "residents",
   SceneGroups: "sceneGroups",

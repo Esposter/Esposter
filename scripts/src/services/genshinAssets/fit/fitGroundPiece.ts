@@ -27,12 +27,14 @@ import { toPointExtent } from "#src/services/genshinAssets/world/toPointExtent";
 import { computeMean } from "#src/services/recreation/statistics/computeMean";
 import { computeRootMeanSquare } from "#src/services/recreation/statistics/computeRootMeanSquare";
 import { createGaussianHillsHeight, createTerrainShapeHeight, sampleTerrainResidualFade } from "genshin-engine";
-import { regionGroundSchema } from "genshin-world/definitions";
+import { GROUND_BLEND_WIDTH, regionGroundSchema } from "genshin-world/definitions";
 
 // The distance between a piece's samples, and the distance from its centre a sample weighs half of one at the centre,
 // In metres
 const GROUND_STEP = 6;
 const GROUND_FALLOFF = 200;
+// The places round a sample that put it in the band a piece is blended out over, when one of them is the piece's own
+const BLEND_SHIFTS = [-GROUND_BLEND_WIDTH, 0, GROUND_BLEND_WIDTH];
 // The hills' widths, widest first, down to the knolls round the oak and the statue
 const GROUND_WIDTHS = [200, 120, 70, 40, 24, 14];
 // The distance from a place a city is looked for at, in metres, and the distance from it its footprint is read within
@@ -44,9 +46,9 @@ const GROUND_ERROR_BANDS = [GROUND_BAR_RADIUS, 150, 300, 700];
 const GROUND_FADE_CELL_SIZE = 64;
 // A piece of a region's ground as our Gaussian hills over its terrain tiles' heightfields, in the world's axes round
 // The oak's foot, which every region shares: Three's, x as the game's and z its mirror, every height over the foot's.
-// Fitted over the samples of its square inside `checkIsInside`, so no piece runs
-// Into another's outline. The piece's own ground is its gate's and its bar's: the gate is the RMS of its detail finer
-// Than the fit's step over the samples the bar is read on, the roughness no hill of the fit's widths follows, and the
+// Fitted over every sample it is drawn on: those of its square inside `checkIsInside`, its own ground, and those a step
+// Past them, where the world blends it into its neighbours. The gate and the bar are read on its own ground alone: the
+// Gate is the RMS of its detail finer than the fit's step, the roughness no hill of the fit's widths follows, and the
 // Bar is the RMS of its hills and features, without the residual, over the same samples. A capital's city is no piece's
 // Own ground: inside it the fit takes the land the city stands on, its tiles smoothed at the narrowest hills' width,
 // And its buildings and plazas own the tiers and walls over it. Returns the piece's hills, the plateaus, cliffs and
@@ -66,23 +68,28 @@ export const fitGroundPiece = async (piece: GroundPiece, source: GroundSource): 
     const placeExtent = toPointExtent(place);
     return Math.min(...cityAreas.map(({ extent }) => computeExtentGap(extent, placeExtent)));
   };
-  const size = Math.floor((2 * half) / GROUND_STEP) + 1;
+  // Whether the world draws the piece at a place: on its own ground or in the band it is blended out over
+  const checkIsDrawn = (x: number, z: number): boolean =>
+    BLEND_SHIFTS.some((shiftX) => BLEND_SHIFTS.some((shiftZ) => checkIsInside(x + shiftX, z + shiftZ)));
+  const drawnHalf = half + GROUND_BLEND_WIDTH;
+  const size = Math.floor((2 * drawnHalf) / GROUND_STEP) + 1;
   const tileGrid = mapTerrainResidualGrid(
     {
-      originX: centre.x - half,
-      originZ: centre.z - half,
+      originX: centre.x - drawnHalf,
+      originZ: centre.z - drawnHalf,
       size,
       step: GROUND_STEP,
       values: new Float64Array(size * size),
     },
-    (x, z) => (checkIsInside(x, z) ? getGameHeight(originX + x, originZ - z) - originY : Number.NaN),
+    (x, z) => (checkIsDrawn(x, z) ? getGameHeight(originX + x, originZ - z) - originY : Number.NaN),
   );
   const cityDistances = mapTerrainResidualGrid(tileGrid, getCityDistance).values;
   // The piece's own ground, NaN inside a city, and the land a city stands on: its tiles smoothed at the narrowest
   // Hills' width, which holds none of its tiers and walls
+  const ownGrid = mapTerrainResidualGrid(tileGrid, (x, z, height) => (checkIsInside(x, z) ? height : Number.NaN));
   const naturalGrid = {
-    ...tileGrid,
-    values: tileGrid.values.map((height, index) => (cityDistances[index] === 0 ? Number.NaN : height)),
+    ...ownGrid,
+    values: ownGrid.values.map((height, index) => (cityDistances[index] === 0 ? Number.NaN : height)),
   };
   // A piece whose gate reads on fewer samples than the gate needs, or on none, is refused before its hills are fitted
   const sampleCount = selectBarSamples(naturalGrid).length;
@@ -115,7 +122,7 @@ export const fitGroundPiece = async (piece: GroundPiece, source: GroundSource): 
       heightGrid.values[
         Math.round((z - heightGrid.originZ) / GROUND_STEP) * size + Math.round((x - heightGrid.originX) / GROUND_STEP)
       ] ?? Number.NaN,
-    radius: half,
+    radius: drawnHalf,
     step: GROUND_STEP,
     widths: GROUND_WIDTHS,
   });
@@ -137,7 +144,7 @@ export const fitGroundPiece = async (piece: GroundPiece, source: GroundSource): 
   const getFeaturedHeight = createTerrainShapeHeight({ ...hills, features });
   const groundMisses = computeMisses(naturalGrid, getGroundHeight);
   // The composed ground against the tiles inside the cities, their tiers and walls among them
-  const cityMisses = mapTerrainResidualGrid(tileGrid, (x, z, height) =>
+  const cityMisses = mapTerrainResidualGrid(ownGrid, (x, z, height) =>
     getCityDistance(x, z) === 0 ? getGroundHeight(x, z) - height : Number.NaN,
   ).values.filter((sample) => Number.isFinite(sample));
   const unfadedMisses = computeMisses(naturalGrid, getFeaturedHeight);

@@ -24,6 +24,7 @@ import MapOverlayRegionTag from "#src/components/Map/Overlay/RegionTag/Index.vue
 import MapOverlayResin from "#src/components/Map/Overlay/Resin/Index.vue";
 import MapOverlayTeleport from "#src/components/Map/Overlay/Teleport/Index.vue";
 import MapOverlayZoom from "#src/components/Map/Overlay/Zoom/Index.vue";
+import MapPinList from "#src/components/Map/PinList/Index.vue";
 import MapPointer from "#src/components/Map/Pointer/Index.vue";
 import { useMapPan } from "#src/composables/useMapPan";
 import { mapPinSchema } from "#src/models/map/MapPin";
@@ -34,6 +35,7 @@ import { computeExplorationProgress } from "#src/services/exploration/computeExp
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
 import { checkIsSameMapPlace } from "#src/services/map/checkIsSameMapPlace";
 import { computeAreaLabels } from "#src/services/map/computeAreaLabels";
+import { computeAreasBox } from "#src/services/map/computeAreasBox";
 import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";
 import { computeHeldPlace } from "#src/services/map/computeHeldPlace";
 import {
@@ -60,6 +62,8 @@ interface Props {
   catalogue: Catalogue;
   // The areas whose exploration the map counts, each area's progress shown on its name once the area is filled in
   explorationAreas: ExplorationArea[];
+  // The hosted game data's base, which the regions' land is drawn from
+  gameDataBaseUrl: string;
   gameText: GameText;
   // The landmarks the player has unlocked, which light their areas and are jumped to
   landmarks: JumpLandmark[];
@@ -101,10 +105,18 @@ const emit = defineEmits<{ close: []; jump: [pose: WorldJumpPose]; "update:walle
 const map = useTemplateRef("map");
 // The catalogue point the view is centred on: the player's own until the map is dragged or moved to a region
 const centre = shallowRef<GroundPoint>(startCentre ?? { x: camera.x, z: camera.z });
+// The box round everything drawn, which the view stays over: a catalogue with nothing drawn has nowhere to pan to
+const panBox = computeAreasBox(catalogue.regions.flatMap(({ areas }) => areas)) ?? {
+  maxX: centre.value.x,
+  maxZ: centre.value.z,
+  minX: centre.value.x,
+  minZ: centre.value.z,
+};
 const { onMapClickCapture, onMapPointerDown, onMapPointerMove, onMapPointerUp, onMapWheel } = useMapPan(
   map,
   metres,
   centre,
+  panBox,
 );
 const markRadius = computed(() => metres.value * MAP_OVERLAY_MARK_SHARE);
 // Read from every unlocked landmark, so hiding a mark never darkens the land it lit
@@ -143,8 +155,13 @@ const shownPins = computed(() => {
   const pins = isDomainsOnly.value ? [] : mapPins.value;
   return pin && !pins.some((mapPin) => checkIsSameMapPlace(mapPin, pin)) ? [...pins, pin] : pins;
 });
-// A press on open land offers a pin there, to the metre, and offers none where the save holds no pin: the view pans
-// Past the furthest place a pin may stand, and one pin the save refuses would refuse the whole save
+// A new pin at a place, to the metre, offered in its panel before it is placed, and none where the save holds no pin,
+// Since one pin the save refuses would refuse the whole save
+const offerPin = ({ x, z }: GroundPoint) => {
+  const pin: MapPin = { kind: MapPinKind.Star, name: "", x: Math.round(x), z: Math.round(z) };
+  if (mapPinSchema.safeParse(pin).success) choosePin(pin);
+};
+// A press on open land offers a pin there
 const chooseOpenLand = (event: MouseEvent) => {
   if (!map.value) return;
   const bounds = map.value.getBoundingClientRect();
@@ -156,8 +173,7 @@ const chooseOpenLand = (event: MouseEvent) => {
     },
     centre.value,
   );
-  const pin: MapPin = { kind: MapPinKind.Star, name: "", x: Math.round(place.x), z: Math.round(place.z) };
-  if (mapPinSchema.safeParse(pin).success) choosePin(pin);
+  offerPin(place);
 };
 // The player's place in the view, and where the view's edge holds their arrow once they are out of it. The view is
 // Drawn over the screen's larger side
@@ -232,8 +248,9 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
 <template>
   <!-- The map on M, full screen as the game shows it: the one drawing of the catalogue, north up, each lit area's name,
     the player's arrow, the close button, the zoom slider, the domains switch and the place the player stands in, which
-    opens the regions to move the map to. The jump list is kept for the keyboard and a screen reader, since the game
-    shows no list, and each filled area's progress is listed for a screen reader beside the hidden drawing -->
+    opens the regions to move the map to. The jump list and the pin list are kept for the keyboard and a screen reader,
+    since the game shows neither, and each filled area's progress is listed for a screen reader beside the hidden
+    drawing -->
   <GameScreen class="map-overlay" role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.Map]">
     <svg
       ref="map"
@@ -252,11 +269,13 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
       <MapDrawing
         :catalogue
         :centre
+        :game-data-base-url
         :landmarks="shownLandmarks"
         :lit-area-ids
         :locked-landmarks="shownLockedLandmarks"
         :map-pins="shownPins"
         :mark-radius
+        :metres
         @select="(landmark) =>
           chooseLandmarks(findOverlappingLandmarks(landmark, [...shownLandmarks, ...shownLockedLandmarks], markRadius))"
         @select-pin="(mapPin) => choosePin(mapPin)"
@@ -281,6 +300,14 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
       </li>
     </ul>
     <MapJumpList class="jumps" :catalogue :game-text :landmarks @jump="(landmark) => chooseLandmarks([landmark])" />
+    <MapPinList
+      class="pins"
+      :catalogue
+      :game-text
+      :map-pins
+      @add="offerPin(centre)"
+      @select="(mapPin) => choosePin(mapPin)"
+    />
     <MapOverlayRegionTag
       :name="regionTag?.name || gameText[GameTextKey.Map]"
       :progress-segments="regionTag?.progressSegments ?? []"
@@ -354,6 +381,7 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
 }
 
 .jumps,
+.pins,
 .progress-list {
   position: absolute;
   width: 1px;

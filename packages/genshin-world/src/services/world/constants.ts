@@ -1,14 +1,5 @@
-import { RegionId } from "#src/models/shared/RegionId";
-
 // The region whose ground is the world's base, read whole and laid over by none of the others
 export const WINDRISE_GROUND_REGION = "windrise";
-// Mondstadt's plateau is not laid over Windrise's base: over the base it changes 2.2 km2 of the disc by 11 m on
-// Average, and against the game's own terrain tiles it takes the base from 3 m to 30 m RMS error. Clipped out of the
-// Disc instead, it would step 13 m on average at the disc's edge. It stays out until a measurement holds the overlap
-const MONDSTADT_GROUND_REGION = RegionId.Mondstadt;
-// The regions whose ground the world does not lay over Windrise's: Windrise's own base, read whole, and Mondstadt's
-// Plateau, measured to overlap the base
-export const UNLAID_GROUND_REGIONS: readonly string[] = [WINDRISE_GROUND_REGION, MONDSTADT_GROUND_REGION];
 // The colour a rock is drawn in: its record carries none, so a neutral stone grey stands in until a rock's colour is
 // Fitted
 export const ROCK_STAND_IN_COLOR = "#8c8a84";

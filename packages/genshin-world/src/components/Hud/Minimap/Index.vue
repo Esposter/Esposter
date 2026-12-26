@@ -24,6 +24,8 @@ interface Props {
   camera: MapCamera;
   // The regions and their areas, whose drawn outlines the minimap shows
   catalogue: Catalogue;
+  // The hosted game data's base, which the land is drawn from
+  gameDataBaseUrl: string;
   gameText: GameText;
   // The HUD's fitted rects, the minimap's back and its marks among them
   interfaceRects: HudInterfaceRects;
@@ -65,11 +67,13 @@ watch(
         <MapDrawing
           :catalogue
           :centre="camera"
+          :game-data-base-url
           :landmarks
           :lit-area-ids
           :locked-landmarks
           :map-pins
           :mark-radius="MINIMAP_RADIUS * 2 * MAP_MARK_SHARE"
+          :metres="MINIMAP_RADIUS * 2"
         >
           <circle
             v-for="{ id, position } in nearOculusPlaces"
@@ -84,7 +88,8 @@ watch(
     </button>
   </GameRect>
   <!-- The marks over it in `GrpMap`'s rect, as the tree places them: the N at the top of the rim, which never turns,
-       the view's fan turned the way the camera looks, and the character's arrow at the centre turned the way it faces -->
+       the view's fan turned the way the camera looks, and the character's arrow at the centre turned the way it
+       faces -->
   <GameRect #default="{ rect: marksRect }" :parent :rect="interfaceRects[HudInterfaceRectName.MapMarks]">
     <GameRect #default="{ rect: southRect }" :parent="marksRect" :rect="interfaceRects[HudInterfaceRectName.SouthMark]">
       <GameRect :parent="southRect" :rect="interfaceRects[HudInterfaceRectName.SouthImage]">

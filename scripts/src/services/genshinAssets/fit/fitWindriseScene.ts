@@ -5,6 +5,7 @@ import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedA
 import { fitAreaOutlines } from "#src/services/genshinAssets/fit/fitAreaOutlines";
 import { fitGroundLayerColours } from "#src/services/genshinAssets/fit/fitGroundLayerColours";
 import { fitGroundLayerField } from "#src/services/genshinAssets/fit/fitGroundLayerField";
+import { fitGroundPiece } from "#src/services/genshinAssets/fit/fitGroundPiece";
 import { fitGroundPieces } from "#src/services/genshinAssets/fit/fitGroundPieces";
 import { fitMapLabels } from "#src/services/genshinAssets/fit/fitMapLabels";
 import { fitRegionCapitals } from "#src/services/genshinAssets/fit/fitRegionCapitals";
@@ -58,7 +59,7 @@ export const fitWindriseScene = (only: readonly string[], options: DryRunOptions
                 half: GROUND_RADIUS,
                 key: `${GameDataset.Ground}/${DerivedAssetComponent.Windrise}`,
               },
-              source,
+              (piece) => fitGroundPiece(piece, source),
             )
           ).build;
         },

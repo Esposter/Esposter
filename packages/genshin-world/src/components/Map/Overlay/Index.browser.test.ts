@@ -116,6 +116,22 @@ describe("mapOverlay", () => {
     expect(getElements(".area-name")).toHaveLength(1);
   });
 
+  test("the land is drawn under a lit area", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props: { ...props, landmarks: [], startCentre: waypoint.position } });
+    const darkLandCount = getElements("image").length;
+    await renderAt(waypoint, [waypoint]);
+    const [land, ...otherLands] = getElements("image");
+    assert.exists(land);
+
+    expect(darkLandCount).toBe(0);
+    expect(otherLands).toStrictEqual([]);
+    // The picture is cut to the areas lit, so the dark land beside them stays dark
+    expect(land.closest("[clip-path]")).not.toBeNull();
+    expect(land.getAttribute("href")).toMatch(/\.webp$/u);
+  });
+
   test("map shows the player's place", async () => {
     expect.hasAssertions();
 
@@ -246,5 +262,58 @@ describe("mapOverlay", () => {
     expect(heldArrows).toBe(1);
     expect(getElements(".held")).toHaveLength(0);
     expect(getElements(".pointer")).toHaveLength(1);
+  });
+
+  test("a drag never leaves the land behind", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props });
+    const map = document.querySelector<SVGSVGElement>(".map");
+    assert.exists(map);
+    // The pointer is a made one, which the browser holds no capture for
+    vi.spyOn(map, "setPointerCapture").mockImplementation(() => {});
+    const dragBy = (clientX: number) => {
+      map.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      map.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX }));
+      map.dispatchEvent(new PointerEvent("pointerup", { bubbles: true, clientX }));
+    };
+    const zs = props.catalogue.regions.flatMap(({ areas }) =>
+      areas.flatMap(({ outline }) => outline.map(({ z }) => z)),
+    );
+    dragBy(-1_000_000);
+    await nextTick();
+
+    // The map's right is the catalogue's rising z, so a drag to the left ends at its highest
+    expect(document.querySelector(".map > g")?.getAttribute("transform")).toBe(
+      `matrix(0 -1 1 0 ${-Math.max(...zs)} ${props.startCentre.x})`,
+    );
+  });
+
+  test("a pin is offered at the view's centre and opened again from the list", async () => {
+    expect.hasAssertions();
+
+    const mapPin = { kind: MapPinKind.Star, name: " ", ...waypoint.position };
+    await render(MapOverlay, { props: { ...props, landmarks: [], mapPins: [mapPin] } });
+    const [placedRow, addRow] = document.querySelectorAll(".pins button");
+    await press(placedRow);
+    const placedName = document.querySelector<HTMLInputElement>(".panel .name")?.value;
+    await press(addRow);
+
+    expect(placedName).toBe(mapPin.name);
+    expect(getElements(".mark")).toHaveLength(2);
+  });
+
+  test("focus moves into a panel and back to what opened it", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props });
+    const regionTag = document.querySelector<HTMLElement>(".region-tag");
+    regionTag?.focus();
+    await press(regionTag);
+    const isInPanel = document.querySelector(".panel")?.contains(document.activeElement);
+    await press(document.querySelector(".panel .close"));
+
+    expect(isInPanel).toBe(true);
+    expect(document.activeElement).toBe(regionTag);
   });
 });

@@ -34,6 +34,7 @@ export const props = {
   camera: { facing: 0, x: MAP_REFERENCE_CENTRE.x - 960, yaw: 0, z: MAP_REFERENCE_CENTRE.z + 1910 },
   catalogue,
   explorationAreas: [],
+  gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
   gameText: ENGLISH_GAME_TEXT,
   landmarks,
   lockedLandmarks: [],

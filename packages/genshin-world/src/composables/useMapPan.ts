@@ -1,6 +1,8 @@
+import type { MapBox } from "#src/models/map/MapBox";
 import type { GroundPoint } from "genshin-engine";
 import type { Ref } from "vue";
 
+import { clampToBox } from "#src/services/map/clampToBox";
 import { computeWheelZoomMetres } from "#src/services/map/computeWheelZoomMetres";
 import { MAP_DRAG_THRESHOLD_PIXELS } from "#src/services/map/constants";
 import { unprojectMapPoint } from "#src/services/map/unprojectMapPoint";
@@ -13,6 +15,8 @@ export const useMapPan = (
   metres: Ref<number>,
   // The catalogue point the view is centred on, which a drag moves
   centre: Ref<GroundPoint>,
+  // The box a drag keeps the centre in, so the view never leaves the land behind
+  panBox: MapBox,
 ) => {
   // A press's start and last place, and whether it has travelled far enough to pan. These are not drawn, so they are
   // Plain variables rather than state
@@ -40,10 +44,11 @@ export const useMapPan = (
     const metresPerPixel = metres.value / Math.max(width, height);
     // The view moves opposite to the pointer on the screen, so the place the drag leaves at the view's middle is read
     // Back into the catalogue
-    centre.value = unprojectMapPoint(
+    const draggedCentre = unprojectMapPoint(
       { x: -(event.clientX - pointer.x) * metresPerPixel, y: -(event.clientY - pointer.y) * metresPerPixel },
       centre.value,
     );
+    centre.value = clampToBox(draggedCentre, panBox);
     pointer = { x: event.clientX, y: event.clientY };
   };
   const onMapPointerUp = () => {

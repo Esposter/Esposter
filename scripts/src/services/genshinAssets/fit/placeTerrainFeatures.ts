@@ -13,7 +13,8 @@ const MIN_GAIN_SHARE = 0.001;
 // It covers by least squares, takes the most squared error off is a feature at that fitted height, and its exact height
 // Is then taken from the residual before the next round. A shape whose profile is flat fits the mean of what it covers.
 // A shape is a candidate at a centre only where every sample it covers is fitted ground. A candidate's fit is kept from
-// Round to round and read again only where the last feature reached a sample it covers, which is all that can move it.
+// Round to round and read again only where it meets the box round every sample the last feature reached, past which
+// Nothing can have moved it.
 // Returns the features and the residual they leave
 export const placeTerrainFeatures = <TFeature extends TerrainFeature>(
   grid: TerrainResidualGrid,
