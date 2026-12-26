@@ -5,7 +5,6 @@ import LoadingMarks from "#src/components/Loading/Marks/Index.vue";
 import { MARKS_FADE_DURATION, MARKS_FADE_MS, WHITE_HOLD_MS } from "#src/services/loading/constants";
 import { useTimeoutFn, whenever } from "@vueuse/core";
 import { GameScreen } from "genshin-interface";
-import { GameTextKey } from "genshin-text";
 import { computed, ref } from "vue";
 
 interface Props {
@@ -33,17 +32,11 @@ whenever(
 </script>
 
 <template>
-  <GameScreen
-    class="startup-loading"
-    role="progressbar"
-    :aria-label="gameText[GameTextKey.Loading]"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    :aria-valuenow="Math.round(progress * 100)"
-  >
+  <GameScreen class="startup-loading">
     <LoadingMarks
       class="marks"
       :class="{ complete: isComplete }"
+      :game-text
       lit-color="#666"
       pale-color="#f4f4f4"
       :progress

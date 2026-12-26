@@ -6,7 +6,6 @@ import HudGlyph from "#src/components/Hud/Glyph/Index.vue";
 import LoadingMarks from "#src/components/Loading/Marks/Index.vue";
 import { TELEPORT_DAY_COLORS, TELEPORT_NIGHT_COLORS } from "#src/services/loading/constants";
 import { GameScreen } from "genshin-interface";
-import { GameTextKey } from "genshin-text";
 import { computed } from "vue";
 
 interface Props {
@@ -26,14 +25,7 @@ const colors = computed(() => (isNight ? TELEPORT_NIGHT_COLORS : TELEPORT_DAY_CO
 <template>
   <!-- The game's loading screen between two places: the emblem of the land jumped to, a tip growing upwards from the foot
     of the screen, and the seven marks lit along a line as the land loads -->
-  <GameScreen
-    class="teleport-loading"
-    role="progressbar"
-    :aria-label="gameText[GameTextKey.Loading]"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    :aria-valuenow="Math.round(progress * 100)"
-  >
+  <GameScreen class="teleport-loading">
     <template v-if="loadingScreen">
       <HudGlyph class="emblem" :glyph-layers="loadingScreen.emblemLayers" />
       <div class="tip">
@@ -41,7 +33,7 @@ const colors = computed(() => (isNight ? TELEPORT_NIGHT_COLORS : TELEPORT_DAY_CO
         <p class="description">{{ loadingScreen.description }}</p>
       </div>
     </template>
-    <LoadingMarks class="marks" :lit-color="colors.litMark" :pale-color="colors.paleMark" :progress />
+    <LoadingMarks class="marks" :game-text :lit-color="colors.litMark" :pale-color="colors.paleMark" :progress />
   </GameScreen>
 </template>
 
