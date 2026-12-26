@@ -21,7 +21,10 @@ const modelValue = defineModel<string>({ required: true });
 const { swatches = [] } = defineProps<Props>();
 const id = useId();
 // Mounted on the client only: the browser reads a colour off the document, which a server render does not have
-const isMounted = useMounted();
+const isMounted = shallowRef(false);
+onMounted(() => {
+  isMounted.value = true;
+});
 const getReference = (name: string) => `var(--${name})`;
 const checkIsSelected = (name: string) => modelValue.value === getReference(name);
 const selectedSwatch = computed(() => swatches.find(({ name }) => checkIsSelected(name)));

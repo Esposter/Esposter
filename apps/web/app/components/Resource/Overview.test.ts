@@ -3,14 +3,20 @@ import { createResourceListItem } from "#shared/services/resource/list/createRes
 import { SnapshotChannelDefinitionMap } from "#shared/services/resource/SnapshotChannelDefinitionMap";
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import ResourceOverview from "#src/components/Resource/Overview.vue";
+import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { SnapshotChannel } from "@esposter/db-schema";
+import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 describe("resourceOverview", () => {
-  // The related resources read the link index on mount, and nothing here is about them
-  const global = { stubs: { ResourceRelatedResources: true } };
+  const { trpcMsw } = setupMswTrpc();
 
   beforeEach(() => {
+    trpcMsw.resource.readResourceReferences.query(() => ({
+      consumers: [],
+      dependencies: [],
+      missingDependencyCount: 0,
+    }));
     vi.useFakeTimers({ now: 0, toFake: ["Date"] });
   });
 
@@ -24,9 +30,9 @@ describe("resourceOverview", () => {
     expect.hasAssertions();
 
     const wrapper = await mountSuspendedInHost(ResourceOverview, {
-      global,
       props: { isPending: true, resource: createResourceListItem() },
     });
+    await flushPromises();
 
     expect(wrapper.find(".skeleton").exists()).toBe(false);
   });
@@ -42,9 +48,9 @@ describe("resourceOverview", () => {
     const { maxAgeMs } = SnapshotChannelDefinitionMap[SnapshotChannel.Revisions];
     const revisionTakenAt = new Date(-maxAgeMs + direction * maxAgeMs * 0.5);
     const wrapper = await mountSuspendedInHost(ResourceOverview, {
-      global,
       props: { isPending: false, resource: createResourceListItem({ revisionTakenAt, revisionVersion: 1 }) },
     });
+    await flushPromises();
 
     expect(wrapper.text().includes("Restore point available")).toBe(isAvailable);
   });

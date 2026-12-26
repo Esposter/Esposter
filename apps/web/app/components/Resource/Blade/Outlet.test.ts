@@ -9,13 +9,13 @@ import { ResourceType } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";
 import { describe, expect, test, vi } from "vitest";
 
-// A type's own blade is a stub that draws one paragraph, so the outlet's wrapper is what is under test
+// The blade resolves after the outlet mounts, like a lazy blade on its first open
 vi.mock(import("#src/services/resource/ResourceBladeDefinitionMap"), async (importOriginal) => {
   const { ResourceBladeDefinitionMap } = await importOriginal();
   const { ResourceType: MockedResourceType } = await import("@esposter/db-schema");
   const { ResourceBladeSlug: MockedResourceBladeSlug } = await import("#src/models/resource/ResourceBladeSlug");
   const { defineComponent, h } = await import("vue");
-  const StubBlade = defineComponent(() => () => h("p", "a"));
+  const StubBlade = defineComponent(() => Promise.resolve(() => h("p", "a")));
 
   return {
     ResourceBladeDefinitionMap: {
@@ -36,7 +36,10 @@ describe("resourceBladeOutlet", () => {
     const component = mountInHost(ResourceBladeOutlet, {
       props: { activeBlade: ResourceBladeSlug.Data, isPending: false, resource },
     });
+    expect(component.get('[role="status"]').text()).toContain("Loading");
     await flushPromises();
+    expect(component.find('[role="status"]').exists()).toBe(false);
+    expect(component.get("p").text()).toBe("a");
     const body = component.get(".ui-region-body");
 
     expect(body.classes()).toContain("p-3");

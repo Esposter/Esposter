@@ -30,12 +30,10 @@ const trpcNuxtModule: [string, ModuleOptions] = [
     router: { from: "#server/trpc/routers/index", name: "trpcRouter" },
   },
 ];
-// The compiler of every component, with its dev lint off
-// @TODO: https://github.com/vuejs/test-utils/issues/3054 — `vapor` goes to true once a release of @vue/test-utils
-// Mounts a Vapor root through `mountSuspended`
+// Vize compiles the app's components as Vapor. Nuxt installs interop in vue.ts.
 const vizeNuxtModule: NonNullable<NuxtConfig["modules"]>[number] = [
   "@vizejs/nuxt",
-  { compiler: { vapor: false }, lint: false },
+  { compiler: { vapor: true }, lint: false },
 ];
 // @TODO: https://github.com/vitest-dev/vitest/issues/11842 — add unplugin-pwa-nuxt to the Vitest branch below once a
 // Virtual id starting with `/` loads under Vitest on Windows. Unit tests need only the modules whose

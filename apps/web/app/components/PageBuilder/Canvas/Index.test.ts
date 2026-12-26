@@ -14,6 +14,7 @@ import { usePageBuilderCanvasStore } from "#src/store/pageBuilder/canvas";
 import { usePageBuilderDocumentStore } from "#src/store/pageBuilder/document";
 import { noop } from "@esposter/shared";
 import { afterEach, assert, describe, expect, test, vi } from "vitest";
+import * as canvasFrame from "vue-canvas-frame-headless";
 
 // Enter begins a text edit through the key commands, which set the edit the way this helper does
 const beginTextEdit = async () => {
@@ -38,12 +39,12 @@ describe("pageBuilderCanvas", () => {
   // The canvas's frame is an iframe whose page cannot be unmounted once it is attached in happy-dom.
   // So the frame is drawn as its own slot, in the app's document.
   // The toolbars are placed from a frame element and rects given here.
-  const FrameStub = defineComponent(
-    (_props, { slots }) =>
-      () =>
-        h("div", slots.default?.()),
-  );
   const mountSelectedText = async () => {
+    vi.spyOn(canvasFrame, "useCanvasFrame").mockImplementation(({ pane }) => ({
+      frameBody: computed(() => pane.value ?? undefined),
+      frameStyle: computed(() => ({})),
+      loaded: Promise.resolve(),
+    }));
     const pageBuilderCanvasStore = usePageBuilderCanvasStore();
     const { setSelectedNodeId } = pageBuilderCanvasStore;
     const pageBuilderDocumentStore = usePageBuilderDocumentStore();
@@ -61,7 +62,6 @@ describe("pageBuilderCanvas", () => {
     });
     const component = await mountSuspendedInHost(PageBuilderCanvas, {
       attachTo: document.body,
-      global: { stubs: { PageBuilderCanvasFrame: FrameStub } },
       props: {
         announce: vi.fn<(message: string) => void>(),
         draggedNodeId: "",

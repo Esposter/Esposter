@@ -138,8 +138,8 @@ describe("dashboardVisualPreviewDatasetBindingForm", () => {
       },
       reference: { id: v7(), type: DatasetProviderType.Sheet },
     });
+    answerSheetsRead([binding.reference]);
     const wrapper = await mountSuspendedInHost(DashboardVisualPreviewDatasetBindingForm, {
-      global: { stubs: { DatasetReferencePicker: true } },
       props: { modelValue: binding },
     });
     await flushPromises();

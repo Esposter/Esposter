@@ -6,6 +6,7 @@ import ResourceActivityLog from "#src/components/Resource/ActivityLog.vue";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
 import { useActivityStore } from "#src/store/resource/activity";
 import { setRouteId } from "#src/util/router/setRouteId.test";
+import { ResourceActivityType } from "@esposter/db-schema";
 import { flushPromises } from "@vue/test-utils";
 import { v7 } from "uuid";
 import { describe, expect, test } from "vitest";
@@ -22,7 +23,23 @@ describe("resourceActivityLog", () => {
     const { promise: readGate, resolve: releaseRead } = Promise.withResolvers<void>();
     const { promise: isReadReached, resolve: onReadReached } = Promise.withResolvers<void>();
     const data: Page<ResourceActivityInResource> = {
-      items: [{ id: v7() } as ResourceActivityInResource],
+      items: [
+        {
+          apiKeyId: null,
+          apiKeyName: "",
+          createdAt: new Date(0),
+          deletedAt: null,
+          id: v7(),
+          newName: null,
+          oldName: null,
+          publishVersion: null,
+          resourceActivityType: ResourceActivityType.ContentSaved,
+          resourceId,
+          updatedAt: new Date(0),
+          userId: v7(),
+          version: 0,
+        },
+      ],
       nextCursor: "",
     };
     trpcMsw.resource.readActivities.query(async () => {
@@ -30,11 +47,7 @@ describe("resourceActivityLog", () => {
       await readGate;
       return data;
     });
-    // The row's component is stubbed: the read's fake activity carries no type for it to draw
-    const wrapper = await mountSuspendedInHost(ResourceActivityLog, {
-      global: { stubs: { ResourceActivityLogListItem: true } },
-      props: { resourceId },
-    });
+    const wrapper = await mountSuspendedInHost(ResourceActivityLog, { props: { resourceId } });
     // Set on the route after the mount, which lands on its own route
     setRouteId(resourceId);
     const activityStore = useActivityStore();
@@ -44,10 +57,10 @@ describe("resourceActivityLog", () => {
     await isReadReached;
     await nextTick();
 
-    expect({
-      rows: wrapper.findAll("resource-activity-log-list-item-stub").length,
-      skeletons: wrapper.findAll(".skeleton").length,
-    }).toStrictEqual({ rows: 1, skeletons: 0 });
+    expect({ rows: wrapper.findAll("ul > li").length, skeletons: wrapper.findAll(".skeleton").length }).toStrictEqual({
+      rows: 1,
+      skeletons: 0,
+    });
 
     releaseRead();
     await flushPromises();
