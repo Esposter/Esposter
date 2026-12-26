@@ -4,16 +4,16 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 4998387 | 4881.2 |
-| genshin-world              | **/*.d.ts                     | 2984995 | 2915.0 |
+| genshin-world              | **/*.js                       | 4995940 | 4878.8 |
+| genshin-world              | **/*.d.ts                     | 2982696 | 2912.8 |
 | @esposter/db               | **/*.js                       |  898375 |  877.3 |
 | genshin-interface          | **/*.d.ts                     |  715436 |  698.7 |
 | genshin-interface          | **/*.js                       |  699641 |  683.2 |
 | genshin-text               | **/*.js                       |  646541 |  631.4 |
 | genshin-engine             | **/*.js                       |  391929 |  382.7 |
 | genshin-world              | style.css                     |  324425 |  316.8 |
-| genshin-world              | index.d.ts                    |  307950 |  300.7 |
-| genshin-world              | index.js                      |  253829 |  247.9 |
+| genshin-world              | index.d.ts                    |  307664 |  300.5 |
+| genshin-world              | index.js                      |  253458 |  247.5 |
 | @esposter/db-schema        | **/*.js                       |  251938 |  246.0 |
 | vue-phaserjs               | **/*.d.ts                     |  223004 |  217.8 |
 | genshin-interface          | style.css                     |  200641 |  195.9 |
@@ -189,4 +189,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 184 files, 15365054 bytes, 15004.9 KiB, 14.65 MiB
+**Total:** 184 files, 15359651 bytes, 14999.7 KiB, 14.65 MiB
