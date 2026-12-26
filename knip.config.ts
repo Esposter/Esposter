@@ -57,6 +57,10 @@ const knipConfiguration: KnipConfig = {
         // Nitro's dev runner loads `miniflare` by name from the app root, so the app declares it and nothing in the app
         // Imports it. Nitro's own error names this as the fix for a missing runner package
         "miniflare",
+        // @TODO: https://github.com/nuxt/nuxt/pull/37770 — return to ranges when Nuxt 5 releases the client-only fix
+        // Knip resolves #app and nuxt/schema to the package names behind the aliases
+        "nuxt-nightly",
+        "@nuxt/schema-nightly",
         // Nuxt loads it by name when `nuxt analyze` turns `build.analyze` on, for the dependency score's bundle column,
         // So nothing in the app imports it
         "rollup-plugin-visualizer",
@@ -92,7 +96,12 @@ const knipConfiguration: KnipConfig = {
     // The benchmark reporter imports vitest's types alone, so a consumer that never benches needs no vitest: the peer
     // Is optional on purpose
     "packages/shared-node": { ignoreDependencies: ["vitest"] },
-    "packages/trpc-nuxt-module": { entry: ["test/fixture/nuxt.config.ts"] },
+    "packages/trpc-nuxt-module": {
+      entry: ["test/fixture/nuxt.config.ts"],
+      // @TODO: https://github.com/nuxt/nuxt/pull/37770 — return to ranges when Nuxt 5 releases the client-only fix
+      // Knip resolves the Vitest nuxt environment to the package behind the alias
+      ignoreDependencies: ["nuxt-nightly"],
+    },
     "packages/unplugin-pwa-nuxt": {
       // The build test runs `nuxt build` over the fixture app, so its config, its server route and its worker are named
       // By path
