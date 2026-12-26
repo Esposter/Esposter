@@ -1,0 +1,41 @@
+import type { LandmarkModel } from "#src/models/world/LandmarkModel";
+
+import { toPlacedParts } from "#src/services/world/toPlacedParts";
+import { takeOne } from "@esposter/shared";
+import { describe, expect, test } from "vitest";
+
+describe(toPlacedParts, () => {
+  const MESH = "a";
+  const placement: LandmarkModel["placements"][number] = {
+    mesh: MESH,
+    position: [0, 0, 0],
+    rotation: [0, 0, 0, 1],
+    scale: [1, 1, 1],
+  };
+
+  test("stands every place of a sculpted part on the one geometry", () => {
+    expect.hasAssertions();
+
+    const { glowing, plain } = toPlacedParts({
+      parts: {
+        [MESH]: {
+          stacks: [
+            {
+              position: [0, 0, 0],
+              rotation: [0, 0, 0, 1],
+              sections: [
+                { centre: [0, 0], colors: [0, 0, 0], height: 0, radii: [1, 1, 1] },
+                { centre: [0, 0], colors: [0, 0, 0], height: 1, radii: [1, 1, 1] },
+              ],
+            },
+          ],
+        },
+      },
+      placements: [placement, { ...placement, position: [1, 0, 0] }],
+    });
+
+    expect(glowing).toHaveLength(0);
+    expect(plain).toHaveLength(1);
+    expect(takeOne(plain).matrices).toHaveLength(2);
+  });
+});

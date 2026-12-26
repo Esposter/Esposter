@@ -64,7 +64,7 @@ describe(toPlacedLofts, () => {
     expect.hasAssertions();
 
     expect(() => toPlacedLofts({ lofts: {}, placements: [placement] })).toThrowErrorMatchingInlineSnapshot(
-      `[InvalidOperationError: Invalid operation: Read, name: a, has no lofts in its region's lofts record]`,
+      `[InvalidOperationError: Invalid operation: Read, name: a, is placed by a record that holds no such part]`,
     );
   });
 });
