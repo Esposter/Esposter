@@ -14,7 +14,6 @@ import type { LandmarkCollider, LightUniforms, WindUniforms } from "genshin-engi
 import type { BufferGeometry, DataTexture } from "three";
 
 import WorldLandmarkBuildingScene from "#src/components/World/Landmark/Building/Index.vue";
-import WorldLandmarkDomainEntranceScene from "#src/components/World/Landmark/DomainEntrance/Index.vue";
 import WorldLandmarkOfferingScene from "#src/components/World/Landmark/Offering/Index.vue";
 import WorldLandmarkPillarScene from "#src/components/World/Landmark/Pillar/Index.vue";
 import WorldLandmarkRockScene from "#src/components/World/Landmark/Rock/Index.vue";
@@ -22,16 +21,12 @@ import WorldLandmarkStatueScene from "#src/components/World/Landmark/Statue/Inde
 import WorldLandmarkTreeScene from "#src/components/World/Landmark/Tree/Index.vue";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
-import {
-  WAYPOINT_STAND_IN_COLOR,
-  WAYPOINT_STAND_IN_HEIGHT,
-  WAYPOINT_STAND_IN_WIDTH,
-} from "#src/services/map/constants";
 import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { OAK_BARK_PART, OAK_LEAF_PART } from "#src/services/windrise/constants";
 import { getWindrisePartColor } from "#src/services/windrise/getWindrisePartColor";
 import { getWindrisePartDetail } from "#src/services/windrise/getWindrisePartDetail";
 import { getExportedLandmarkIds } from "#src/services/world/getExportedLandmarkIds";
+import { LandmarkKindPillarMap } from "#src/services/world/LandmarkKindPillarMap";
 import {
   createBoxesGeometry,
   createDitherFadeNode,
@@ -212,21 +207,6 @@ onUnmounted(() => {
       :part-material
       :region-palettes
     />
-    <WorldLandmarkDomainEntranceScene
-      v-else-if="landmark.kind === LandmarkKind.DomainEntrance"
-      :get-ground-height
-      :landmark
-      :part-material
-    />
-    <WorldLandmarkPillarScene
-      v-else-if="landmark.kind === LandmarkKind.TeleportWaypoint"
-      :color="WAYPOINT_STAND_IN_COLOR"
-      :get-ground-height
-      :height="WAYPOINT_STAND_IN_HEIGHT"
-      :landmark
-      :part-material
-      :width="WAYPOINT_STAND_IN_WIDTH"
-    />
     <WorldLandmarkOfferingScene
       v-else-if="landmark.kind === LandmarkKind.Offering"
       :get-ground-height
@@ -238,6 +218,13 @@ onUnmounted(() => {
       :geometry="getRockGeometry(landmark)"
       :landmark
       :part-material
+    />
+    <WorldLandmarkPillarScene
+      v-else
+      :get-ground-height
+      :landmark
+      :part-material
+      :pillar="LandmarkKindPillarMap[landmark.kind]"
     />
   </SceneGroup>
 </template>

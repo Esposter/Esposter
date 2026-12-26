@@ -77,8 +77,3 @@ export const TELEPORT_FADE_OUT_MS = 801;
 export const TELEPORT_FADE_OUT_DURATION = `${TELEPORT_FADE_OUT_MS}ms`;
 export const TELEPORT_FADE_IN_MS = 200;
 export const TELEPORT_FADE_IN_DURATION = `${TELEPORT_FADE_IN_MS}ms`;
-// The stand-in a Teleport Waypoint draws until its own model is built: one pillar in one colour, standing where its
-// Arrival is
-export const WAYPOINT_STAND_IN_COLOR = "#c9b26b";
-export const WAYPOINT_STAND_IN_HEIGHT = 3;
-export const WAYPOINT_STAND_IN_WIDTH = 1.5;

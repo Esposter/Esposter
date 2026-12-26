@@ -14,16 +14,14 @@ describe("worldLandmarkPillarScene", () => {
     const landmark: LandmarkArrival = { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 };
     const { scene, screen } = await mountScene(
       h(PillarScene, {
-        color: "#ffffff",
         getGroundHeight: () => 0,
-        height: 3,
         landmark,
         partMaterial: createToonMaterial({
           color: "#ffffff",
           lightUniforms: createLightUniforms(),
           rampTexture: new DataTexture(),
         }),
-        width: 1,
+        pillar: { color: "#ffffff", height: 3, width: 1 },
       }),
     );
     const [group] = scene.children;
@@ -51,16 +49,14 @@ describe("worldLandmarkPillarScene", () => {
     const landmark: LandmarkArrival = { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 };
     const { scene, screen } = await mountScene(
       h(PillarScene, {
-        color: "#ffffff",
         getGroundHeight: () => 0,
-        height: 3,
         landmark,
         partMaterial: createToonMaterial({
           color: "#ffffff",
           lightUniforms: createLightUniforms(),
           rampTexture: new DataTexture(),
         }),
-        width: 1,
+        pillar: { color: "#ffffff", height: 3, width: 1 },
       }),
     );
     const [group] = scene.children;
