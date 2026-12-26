@@ -57,6 +57,6 @@
   Blocked: the animal icons are traced from the exports [genshin-fishing task 5.4](../genshin-fishing/tasks.md) names, which the owner runs; then `pnpm -C scripts genshin:parity trace <source>` per icon at full resolution.
 
 - [x] 7.2 [phase 6] Record the animal icons' art gap as an `Asset:` line under Phase 6 of the roadmap, in the form the Phase 2 lines use, naming the archive's Living Beings as the entry it is needed by. Verify: the line sits under Phase 6 in `openspec/changes/genshin-roadmap/tasks.md`, and `pnpm -C scripts exec vitest run src/services/openspec` passes.
-- [ ] 7.3 [phase 7] Check the published wildlife records and served files against the asset exclusion rule. Verify: a test named after 'The published wildlife assets contain no game files', written first and seen failing, checks the published keys and served files for game meshes, textures, clips and icons.
+- [ ] 7.3 [phase 7] Hold the published wildlife records to the asset exclusion rule, as [genshin-fishing task 8.4](../genshin-fishing/tasks.md) does its own. Verify: a test named after 'The published wildlife assets contain no game files', written first and seen failing, over the wildlife keys and the files they serve.
 
   Blocked: the check needs the animal records from tasks 6.6 to 6.8.
