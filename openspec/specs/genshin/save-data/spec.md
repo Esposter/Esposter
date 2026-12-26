@@ -132,13 +132,13 @@ A save the server has not acknowledged SHALL be kept in the browser under the ac
 
 - **GIVEN** a new session wrote its pending save in this browser
 - **WHEN** an older session receives an acknowledgement
-- **THEN** the older session SHALL leave the new journal intact
+- **THEN** the older session SHALL leave the new journal intact, whichever page opened first
 
 #### Scenario: A replaced session writes a journal after the lease moved
 
 - **GIVEN** a replaced session wrote its pending save in this browser after the current session started
 - **WHEN** the current session has an unacknowledged save
-- **THEN** the current session's save SHALL replace that journal
+- **THEN** the current session's save SHALL be journaled beside that journal
 
 #### Scenario: The next start adopts a journal of the session it replaced
 
@@ -148,9 +148,15 @@ A save the server has not acknowledged SHALL be kept in the browser under the ac
 
 #### Scenario: A journal of another session is discarded
 
-- **GIVEN** a journal holds an unacknowledged save from another session
-- **WHEN** a start is answered
+- **GIVEN** the browser held a journal of a session the start did not replace when the start was sent
+- **WHEN** the start is answered
 - **THEN** the journal is discarded
+
+#### Scenario: A journal written while a start is in flight is kept
+
+- **GIVEN** a session the start did not replace wrote a journal after the start was sent
+- **WHEN** the start is answered
+- **THEN** the journal is kept
 
 ### Requirement: Saves are sent by value, one at a time, on the autosave interval and at each grant
 

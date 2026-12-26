@@ -13,9 +13,10 @@ export const LocalStorageKey = {
   // Left
   EditorReaderStates: "editor-reader-states",
   EmojiSkinTone: "emoji-skin-tone",
-  // The Genshin save an account has not had acknowledged, kept per account with the session that held it, until it is,
-  // So a page left mid-save leaves it for the next start to adopt
-  GenshinPending: (userId: string) => `genshin-pending${LOCAL_STORAGE_KEY_SEPARATOR}${userId}`,
+  // The Genshin save an account has not had acknowledged, kept until it is, so a page left mid-save leaves it for the
+  // Next start to adopt. Scoped by session as well as account: two pages of one browser never write one key
+  GenshinPending: (userId: string, sessionId: string) =>
+    `genshin-pending${LOCAL_STORAGE_KEY_SEPARATOR}${userId}${LOCAL_STORAGE_KEY_SEPARATOR}${sessionId}`,
   // The Genshin save a signed-out player plays, kept with the browser until a sign-in uploads or merges it into the
   // Account
   GenshinSave: "genshin-save",

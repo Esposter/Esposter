@@ -120,10 +120,7 @@ describe(useGenshinSave, () => {
 
     const previousSessionId = v7();
     trpcMsw.genshin.startGenshin.mutation(() => {
-      localStorage.setItem(
-        LocalStorageKey.GenshinPending(userId),
-        JSON.stringify({ save: journalSave, sessionId: previousSessionId }),
-      );
+      localStorage.setItem(LocalStorageKey.GenshinPending(userId, previousSessionId), JSON.stringify(journalSave));
       return startResult({ isNew: false, previousSessionId });
     });
     const { promise: saveSent, resolve: resolveSaveSent } = Promise.withResolvers<void>();
@@ -142,12 +139,13 @@ describe(useGenshinSave, () => {
   test("loads the account's save though the browser blocks reading its journal", async () => {
     expect.hasAssertions();
 
+    const previousSessionId = v7();
     const getItem = localStorage.getItem.bind(localStorage);
     const getItemSpy = vi.spyOn(localStorage, "getItem").mockImplementation((key) => {
-      if (key === LocalStorageKey.GenshinPending(userId)) throw new DOMException("blocked");
+      if (key === LocalStorageKey.GenshinPending(userId, previousSessionId)) throw new DOMException("blocked");
       return getItem(key);
     });
-    trpcMsw.genshin.startGenshin.mutation(() => startResult());
+    trpcMsw.genshin.startGenshin.mutation(() => startResult({ isNew: false, previousSessionId }));
     const genshinSave = await mountGenshinSave();
     await until(genshinSave.isSaveLoaded).toBe(true);
 
@@ -177,62 +175,64 @@ describe(useGenshinSave, () => {
     page.onWorldSave(latest);
     wrapper?.unmount();
     wrapper = undefined;
-    const key = LocalStorageKey.GenshinPending(userId);
+    const key = LocalStorageKey.GenshinPending(userId, sessionId);
     const onLeave = localStorage.getItem(key);
     reply.resolve();
     await saving;
 
-    expect(onLeave).toBe(JSON.stringify({ save: latest, sessionId }));
+    expect(onLeave).toBe(JSON.stringify(latest));
     expect(localStorage.getItem(key)).toBeNull();
   });
 
-  test("an acknowledgement leaves a newer session's journal alone", async () => {
-    expect.hasAssertions();
-
-    const key = LocalStorageKey.GenshinPending(userId);
-    const nextJournal = JSON.stringify({ save: journalSave, sessionId: v7() });
-    trpcMsw.genshin.startGenshin.mutation(() => startResult());
-    trpcMsw.genshin.saveGenshin.mutation(() => {
-      localStorage.setItem(key, nextJournal);
-      return saveResult();
-    });
-    const page = await mountGenshinSave();
-    await until(page.isSaveLoaded).toBe(true);
-    await flushPromises();
-    page.onWorldSave(journalSave);
-    await page.onWorldGrant();
-
-    expect(localStorage.getItem(key)).toBe(nextJournal);
-  });
-
-  // A replaced page that never heard so can write its journal after this page's start. When this page's start was
-  // Retried past that page's own, the replaced page's session is the newer of the two
+  // The lease order is the server's, not the session ids': a page whose failed start was retried takes the lease from a
+  // Page that opened after it, so the session holding the lease can be the older of the two or the newer
   test.each([
     ["an older session", (olderSessionId: string) => olderSessionId],
-    ["the newer session its start replaced", (_olderSessionId: string, previousSessionId: string) => previousSessionId],
-  ])("the lease holder's journal replaces one written late by %s", async (_title, getReplacedSessionId) => {
+    ["a newer session", (_olderSessionId: string, newerSessionId: string) => newerSessionId],
+  ])("saving leaves the journal of %s alone", async (_title, getOtherSessionId) => {
     expect.hasAssertions();
 
-    const key = LocalStorageKey.GenshinPending(userId);
     const olderSessionId = v7();
-    const leaseSessionId = v7();
-    const previousSessionId = v7();
-    const replacedSessionId = getReplacedSessionId(olderSessionId, previousSessionId);
+    const pageSessionId = v7();
+    const newerSessionId = v7();
+    const otherKey = LocalStorageKey.GenshinPending(userId, getOtherSessionId(olderSessionId, newerSessionId));
+    const otherJournal = JSON.stringify({ ...journalSave, adventureExp: 2 });
     const journalsAtSend: (null | string)[] = [];
-    trpcMsw.genshin.startGenshin.mutation(() => startResult({ previousSessionId, sessionId: leaseSessionId }));
+    trpcMsw.genshin.startGenshin.mutation(() => startResult({ sessionId: pageSessionId }));
     trpcMsw.genshin.saveGenshin.mutation(() => {
-      journalsAtSend.push(localStorage.getItem(key));
+      journalsAtSend.push(localStorage.getItem(LocalStorageKey.GenshinPending(userId, pageSessionId)));
       return saveResult();
     });
     const page = await mountGenshinSave();
     await until(page.isSaveLoaded).toBe(true);
     await flushPromises();
-    localStorage.setItem(key, JSON.stringify({ save: EMPTY_GENSHIN_SAVE, sessionId: replacedSessionId }));
+    localStorage.setItem(otherKey, otherJournal);
     page.onWorldSave(journalSave);
     await page.onWorldGrant();
 
-    expect(journalsAtSend).toStrictEqual([JSON.stringify({ save: journalSave, sessionId: leaseSessionId })]);
-    expect(localStorage.getItem(key)).toBeNull();
+    expect(journalsAtSend).toStrictEqual([JSON.stringify(journalSave)]);
+    expect(localStorage.getItem(LocalStorageKey.GenshinPending(userId, pageSessionId))).toBeNull();
+    expect(localStorage.getItem(otherKey)).toBe(otherJournal);
+  });
+
+  // A journal written while the start is in flight can be of a session that took the lease after it
+  test("a start discards the journals held before it was sent and keeps one written since", async () => {
+    expect.hasAssertions();
+
+    const discardedKey = LocalStorageKey.GenshinPending(userId, v7());
+    const keptKey = LocalStorageKey.GenshinPending(userId, v7());
+    const journalJson = JSON.stringify(journalSave);
+    localStorage.setItem(discardedKey, journalJson);
+    trpcMsw.genshin.startGenshin.mutation(() => {
+      localStorage.setItem(keptKey, journalJson);
+      return startResult({ isNew: false, previousSessionId: v7() });
+    });
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+
+    expect(page.initialSave.value).toStrictEqual(EMPTY_GENSHIN_SAVE);
+    expect(localStorage.getItem(discardedKey)).toBeNull();
+    expect(localStorage.getItem(keptKey)).toBe(journalJson);
   });
 
   // A save is journaled before it is sent, so a page that dies mid-send leaves the save the account may already hold
@@ -242,7 +242,7 @@ describe(useGenshinSave, () => {
     const journalsAtSend: (null | string)[] = [];
     trpcMsw.genshin.startGenshin.mutation(() => startResult());
     trpcMsw.genshin.saveGenshin.mutation(() => {
-      journalsAtSend.push(localStorage.getItem(LocalStorageKey.GenshinPending(userId)));
+      journalsAtSend.push(localStorage.getItem(LocalStorageKey.GenshinPending(userId, sessionId)));
       return saveResult();
     });
     const genshinSave = await mountGenshinSave();
@@ -252,6 +252,6 @@ describe(useGenshinSave, () => {
     genshinSave.onWorldSave(journalSave);
     await genshinSave.onWorldGrant();
 
-    expect(journalsAtSend).toStrictEqual([JSON.stringify({ save: journalSave, sessionId })]);
+    expect(journalsAtSend).toStrictEqual([JSON.stringify(journalSave)]);
   });
 });

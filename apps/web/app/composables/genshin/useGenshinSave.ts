@@ -7,11 +7,11 @@ import { clearGuestSave } from "#src/services/genshin/clearGuestSave";
 import { START_GENSHIN_MUTATION_KEY } from "#src/services/genshin/constants";
 import { genshinLocalSave } from "#src/services/genshin/genshinLocalSave";
 import { getGenshinStartRetryDelayMs } from "#src/services/genshin/getGenshinStartRetryDelayMs";
-import { parseGenshinJournal } from "#src/services/genshin/parseGenshinJournal";
 import { readGuestSave } from "#src/services/genshin/readGuestSave";
 import { AUTOSAVE_INTERVAL_MS } from "#src/services/shared/constants";
 import { createSingleFlight } from "#src/services/shared/createSingleFlight";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
+import { parseJsonWithSchema } from "#src/services/shared/parseJsonWithSchema";
 import { checkIsTRPCConflict } from "#src/services/trpc/checkIsTRPCConflict";
 import { useAlertStore } from "#src/store/alert";
 import { useConnectionStore } from "#src/store/realtime/connection";
@@ -44,16 +44,15 @@ export const useGenshinSave = async () => {
   const isSaveLoaded = ref(false);
   const isStartRetrying = ref(false);
   const serverClockOffsetMs = ref(0);
-  // Acknowledgements can arrive after the page's reactive scope has stopped. Remember the exact
-  // Journal this session read or wrote so a late answer can leave a different session's changes alone.
-  let journalKey = "";
-  let journalJson: null | string = null;
+  // The account whose save the page plays, empty while it plays the browser's
+  let accountUserId = "";
   // The lease this page holds, empty while the page plays the browser's save, and the ETag of the blob as the last
   // Start Or save acknowledged it, which the next save is conditioned on
   let sessionId = "";
   let etag: string | undefined;
-  // The session this page's start replaced, whose journal gives way to this page's whichever page opened first
-  let previousSessionId: string | undefined;
+  // The journals the browser held as the last start was sent. A session journals only once its own start has answered,
+  // So each of these sessions held the lease before this page did, and a session that takes it after is never here
+  let earlierJournalKeys: string[] = [];
   // The save the page holds, and the JSON of the save the account or the browser last stored, so an unchanged save is
   // Never sent again. This is not `useSave`'s skip: its baseline is the state it was handed, while this one is the
   // Account's save as the start read it, which the journal and the lease's ETag are kept against, sent through a single
@@ -69,6 +68,7 @@ export const useGenshinSave = async () => {
     );
   };
   const startLease = async (startSessionId: string) => {
+    earlierJournalKeys = readJournalKeys();
     const sentAt = Date.now();
     const outcome = await executeMutation(() => $trpc.genshin.startGenshin.mutate({ sessionId: startSessionId }), {
       // The session, its etag and the clock are the server's, and the page holds its loading screen until the start
@@ -81,7 +81,6 @@ export const useGenshinSave = async () => {
 
     setServerClockOffset(outcome.result.serverNow, sentAt, Date.now());
     sessionId = outcome.result.sessionId;
-    previousSessionId = outcome.result.previousSessionId;
     etag = outcome.result.etag;
     return outcome.result;
   };
@@ -123,31 +122,28 @@ export const useGenshinSave = async () => {
   const retryStart = () => {
     retryStartNow?.();
   };
-  // Session ids are UUIDv7s, so they sort by when their pages opened. A journal this page did not read or write is kept
-  // Only when a newer session wrote it, so a replaced page's late write never stops the lease holder journaling
-  const checkIsNewerJournal = (stored: string) => {
-    const journal = parseGenshinJournal(stored);
-    return journal !== undefined && journal.sessionId !== previousSessionId && journal.sessionId > sessionId;
-  };
   // The journal holds the save the account has not acknowledged, and is cleared once it has. A page can be closed the
   // Moment it is hidden, so the journal is written at once rather than sent, and the next start adopts it only when it
   // Replaced the session that wrote it. Each save is journaled before it is sent, so the journal is never older than a
-  // Save the account may hold
+  // Save the account may hold. Its key is this session's own, so a page that lost the lease can never write over or
+  // Clear the journal of the page holding it
   const updateJournal = (save?: GenshinSave) => {
     getResult(() => {
       const storage = window.localStorage;
-      const stored = storage.getItem(journalKey);
-      if (stored !== null && stored !== journalJson && checkIsNewerJournal(stored)) return;
-
-      const next = save ? JSON.stringify({ save, sessionId }) : null;
-      if (stored === next) return;
-      if (next === null) storage.removeItem(journalKey);
-      else storage.setItem(journalKey, next);
-      journalJson = next;
+      const journalKey = LocalStorageKey.GenshinPending(accountUserId, sessionId);
+      if (save) storage.setItem(journalKey, JSON.stringify(save));
+      else storage.removeItem(journalKey);
     }).orTee(console.error);
   };
+  const readJournalKeys = () =>
+    getResult(() => {
+      const journalKeyPrefix = LocalStorageKey.GenshinPending(accountUserId, "");
+      return Object.keys(window.localStorage).filter((key) => key.startsWith(journalKeyPrefix));
+    })
+      .orTee(console.error)
+      .unwrapOr([]);
   const syncJournal = () => {
-    if (!journalKey || !sessionId || !isSaveLoaded.value || isReplaced.value) return;
+    if (!sessionId || !isSaveLoaded.value || isReplaced.value) return;
 
     updateJournal(JSON.stringify(latestSave) === persistedJson ? undefined : latestSave);
   };
@@ -221,19 +217,28 @@ export const useGenshinSave = async () => {
       (signal) => startUntilStarted(v7(), signal),
       async (start) => {
         if (!start) return;
+        const previousJournalKey =
+          start.previousSessionId && LocalStorageKey.GenshinPending(accountUserId, start.previousSessionId);
         // Read at the start's answer because another window could have written during the request.
-        journalJson = getResult(() => window.localStorage.getItem(journalKey))
-          .orTee(console.error)
-          .unwrapOr(null);
-        const journal = parseGenshinJournal(journalJson);
-        const adoptedJournal = journal && journal.sessionId === start.previousSessionId ? journal : undefined;
-
-        const baseSave = adoptedJournal?.save ?? start.save;
+        const journalJson = previousJournalKey
+          ? getResult(() => window.localStorage.getItem(previousJournalKey))
+              .orTee(console.error)
+              .unwrapOr(null)
+          : null;
+        const baseSave = (journalJson && parseJsonWithSchema(journalJson, genshinSaveSchema)) || start.save;
         const loadedSave = guestSave ? (start.isNew ? guestSave : mergeGenshinSave(baseSave, guestSave)) : baseSave;
         initialSave.value = loadedSave;
         latestSave = loadedSave;
         persistedJson = JSON.stringify(start.save);
         isSaveLoaded.value = true;
+        // The replaced sessions' journals are spent: the one adopted is this page's save, journaled anew by the persist
+        // Below, and any other is discarded
+        getResult(() => {
+          const spentJournalKeys = previousJournalKey
+            ? [...earlierJournalKeys, previousJournalKey]
+            : earlierJournalKeys;
+          for (const spentJournalKey of spentJournalKeys) window.localStorage.removeItem(spentJournalKey);
+        }).orTee(console.error);
         await persist();
         syncJournal();
         if (guestSave && JSON.stringify(latestSave) === persistedJson) clearGuestSave();
@@ -243,10 +248,10 @@ export const useGenshinSave = async () => {
   // The account's save loads in the background, so the page is not held in setup while a start is retried. Its loading
   // Screen waits on isSaveLoaded, and a failed start on isStartRetrying. The account is the one useReadData's session
   // Names, since the client's own session is still pending on a direct load
-  const readAccountSave = (accountUserId: string) => {
-    if (checkIsServer() || journalKey) return;
+  const readAccountSave = (userId: string) => {
+    if (checkIsServer() || accountUserId) return;
 
-    journalKey = LocalStorageKey.GenshinPending(accountUserId);
+    accountUserId = userId;
     getSynchronizedFunction(loadAccountSave)();
   };
   if (!checkIsServer()) {
