@@ -13,6 +13,7 @@ describe(fitReliefRamp, () => {
   const WATER: RgbColor = [0, 0, 200];
   const LAND: RgbColor = [0, 200, 0];
   const CLIFF: RgbColor = [100, 100, 100];
+  const PEAK: RgbColor = [200, 200, 200];
 
   test("gives the water, the land and the cliffs each its own colour", () => {
     expect.hasAssertions();
@@ -38,6 +39,18 @@ describe(fitReliefRamp, () => {
     assert.exists(ramp);
 
     expect(getReliefColor(ramp, 50, 0)).toStrictEqual(LAND);
+  });
+
+  test("the highest land keeps its colour where the land divides unevenly into stops", () => {
+    expect.hasAssertions();
+
+    const ramp = fitReliefRamp([
+      ...createSamples(LAND, 10, 0).slice(0, 24),
+      ...createSamples(PEAK, 200, 0).slice(0, 11),
+    ]);
+    assert.exists(ramp);
+
+    expect(getReliefColor(ramp, 200, 0)).toStrictEqual(PEAK);
   });
 
   test("an area with next to no samples has no colours", () => {

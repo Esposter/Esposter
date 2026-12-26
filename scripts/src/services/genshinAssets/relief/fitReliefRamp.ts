@@ -24,8 +24,15 @@ export const fitReliefRamp = (samples: readonly ReliefSample[]): ReliefRamp | un
   const land = gentle
     .filter(({ height }) => height > shore)
     .toSorted((firstSample, secondSample) => firstSample.height - secondSample.height);
-  const stopSize = Math.max(MIN_STOP_SAMPLES, Math.ceil(land.length / LAND_STOP_COUNT));
-  for (let start = 0; start < land.length; start += stopSize) bands.push(land.slice(start, start + stopSize));
+  // Split evenly, so no short band of the highest land is left over and dropped
+  const landStopCount = Math.min(LAND_STOP_COUNT, Math.floor(land.length / MIN_STOP_SAMPLES));
+  for (let index = 0; index < landStopCount; index++)
+    bands.push(
+      land.slice(
+        Math.floor((index * land.length) / landStopCount),
+        Math.floor(((index + 1) * land.length) / landStopCount),
+      ),
+    );
   const stops = bands
     .filter((band) => band.length >= MIN_STOP_SAMPLES)
     .map((band) => ({
