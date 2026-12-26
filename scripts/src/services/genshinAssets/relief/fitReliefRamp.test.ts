@@ -31,6 +31,15 @@ describe(fitReliefRamp, () => {
     expect(getReliefColor(ramp, -10, 2)).toStrictEqual(WATER);
   });
 
+  test("an area with little land over a wide sea gives that land its own colour", () => {
+    expect.hasAssertions();
+
+    const ramp = fitReliefRamp([...createSamples(WATER, -10, 0), ...createSamples(LAND, 50, 0).slice(0, 60)]);
+    assert.exists(ramp);
+
+    expect(getReliefColor(ramp, 50, 0)).toStrictEqual(LAND);
+  });
+
   test("an area with next to no samples has no colours", () => {
     expect.hasAssertions();
 
