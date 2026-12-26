@@ -226,13 +226,7 @@ export const GameDataKeys = {
         "2": "ground/liyue/bishui-plain/2",
         "3": "ground/liyue/bishui-plain/3",
       },
-      "chenyu-vale-southern-mountain": {
-        "0": "ground/liyue/chenyu-vale-southern-mountain/0",
-        "1": "ground/liyue/chenyu-vale-southern-mountain/1",
-        "2": "ground/liyue/chenyu-vale-southern-mountain/2",
-        "3": "ground/liyue/chenyu-vale-southern-mountain/3",
-        self: "ground/liyue/chenyu-vale-southern-mountain",
-      },
+      "chenyu-vale-southern-mountain": "ground/liyue/chenyu-vale-southern-mountain",
       "chenyu-vale-upper-vale": "ground/liyue/chenyu-vale-upper-vale",
       lisha: "ground/liyue/lisha",
       minlin: {
@@ -255,13 +249,7 @@ export const GameDataKeys = {
       "windwail-highland": "ground/mondstadt/windwail-highland",
     },
     natlan: {
-      atocpan: {
-        "0": "ground/natlan/atocpan/0",
-        "1": "ground/natlan/atocpan/1",
-        "2": "ground/natlan/atocpan/2",
-        "3": "ground/natlan/atocpan/3",
-        self: "ground/natlan/atocpan",
-      },
+      atocpan: "ground/natlan/atocpan",
       "basin-of-unnumbered-flames": "ground/natlan/basin-of-unnumbered-flames",
       "coatepec-mountain": "ground/natlan/coatepec-mountain",
       "easybreeze-holiday-resort": {
@@ -304,23 +292,10 @@ export const GameDataKeys = {
         "3": "ground/snezhnaya/fellfrost-peak/3",
       },
       "flamefeather-valley": "ground/snezhnaya/flamefeather-valley",
-      "volkodlak-tundra": {
-        "0": "ground/snezhnaya/volkodlak-tundra/0",
-        "1": "ground/snezhnaya/volkodlak-tundra/1",
-        "2": "ground/snezhnaya/volkodlak-tundra/2",
-        "3": "ground/snezhnaya/volkodlak-tundra/3",
-        self: "ground/snezhnaya/volkodlak-tundra",
-      },
+      "volkodlak-tundra": "ground/snezhnaya/volkodlak-tundra",
       "white-birch-snowgrave": {
         "0": "ground/snezhnaya/white-birch-snowgrave/0",
-        "1": {
-          "0-1-3": "ground/snezhnaya/white-birch-snowgrave/1/0-1-3",
-          "2": {
-            "0-2": "ground/snezhnaya/white-birch-snowgrave/1/2/0-2",
-            "1-3": "ground/snezhnaya/white-birch-snowgrave/1/2/1-3",
-          },
-          self: "ground/snezhnaya/white-birch-snowgrave/1",
-        },
+        "1": "ground/snezhnaya/white-birch-snowgrave/1",
         "2": "ground/snezhnaya/white-birch-snowgrave/2",
         "3": "ground/snezhnaya/white-birch-snowgrave/3",
       },

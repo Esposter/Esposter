@@ -10,7 +10,8 @@ import { runFits } from "#src/services/genshinAssets/fit/runFits";
 import { selectRetiredGroundKeys } from "#src/services/genshinAssets/fit/selectRetiredGroundKeys";
 
 // A region's fit: its ground pieces, and the fits it has beside them, such as its waterfalls. A publish that stores the
-// Region's pieces retires its plateau in the same step, once the lock holds a piece of every outlined area
+// Region's pieces retires what they replace in the same step: an area's older pieces, and the region's plateau once the
+// Lock holds a piece of every outlined area
 export const createRegionFit =
   (
     region: DerivedAssetComponent,

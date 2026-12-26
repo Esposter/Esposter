@@ -137,7 +137,7 @@ Each other region's open world is derived by `extract` from its capital's catalo
 | `scripts/src/services/genshinAssets/fit/joinGroundPieces.ts`            | A joined group as one square piece over the square of its quarters                                                  |
 | `scripts/src/services/genshinAssets/fit/checkIsSurfaceArea.ts`          | Whether an area lies on the surface layer, the only layer whose areas are a region's ground pieces                  |
 | `scripts/src/services/genshinAssets/fit/readGroundPieceAreas.ts`        | The catalogue's surface areas with an outline, each a region's ground piece                                         |
-| `scripts/src/services/genshinAssets/fit/selectRetiredGroundKeys.ts`     | The region's plateau a publish retires, once the lock holds a piece of every outlined area                          |
+| `scripts/src/services/genshinAssets/fit/selectRetiredGroundKeys.ts`     | What a ground publish retires: an area's older pieces, and the region's plateau once every outlined area has one    |
 | `scripts/src/services/genshinAssets/fit/computeTerrainDetail.ts`        | A heightfield's detail finer than a scale, whose RMS is a region's gate                                             |
 | `scripts/src/services/genshinAssets/fit/smoothTerrainGrid.ts`           | A heightfield's Gaussian mean at a scale, the land a city stands on                                                 |
 | `scripts/src/services/genshinAssets/fit/fitLoginScene.ts`               | The login screen's fits, each printing the error it leaves on screen                                                |

@@ -15,6 +15,19 @@ describe(selectRetiredGroundKeys, () => {
     ).toStrictEqual(["ground/a"]);
   });
 
+  test("an area published whole retires its older quarters, and one published in quarters its older whole", () => {
+    expect.hasAssertions();
+
+    expect(
+      selectRetiredGroundKeys({
+        areaIds: ["b", "bc", "d"],
+        lockKeys: ["ground/a/b/0", "ground/a/b/1/2", "ground/a/bc", "ground/a/d", "ground/e/b"],
+        publishedKeys: ["ground/a/b", "ground/a/d/0", "ground/a/d/1"],
+        region: "a",
+      }),
+    ).toStrictEqual(["ground/a/b/0", "ground/a/b/1/2", "ground/a/d"]);
+  });
+
   test("keeps the plateau while an outlined area has no piece in the lock after the publish", () => {
     expect.hasAssertions();
 
