@@ -13,17 +13,21 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 
 // The production wrapper passes the URL to the renderer. Observe that boundary without starting WebGPU.
 const receiveSceneExport = vi.hoisted(() => vi.fn<(url: string) => void>());
-vi.mock("genshin-world", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("genshin-world")>()),
-  WorldScreen: {
-    inheritAttrs: false,
-    props: ["sceneExportBaseUrl"],
-    setup: ({ sceneExportBaseUrl }: Pick<WorldScreenProps, "sceneExportBaseUrl">) => {
-      receiveSceneExport(sceneExportBaseUrl);
-      return () => null;
-    },
-  },
-}));
+vi.mock(import("genshin-world"), async (importOriginal) => {
+  const actual = await importOriginal();
+
+  return {
+    ...actual,
+    WorldScreen: {
+      inheritAttrs: false,
+      props: ["sceneExportBaseUrl"],
+      setup: ({ sceneExportBaseUrl }: Pick<WorldScreenProps, "sceneExportBaseUrl">) => {
+        receiveSceneExport(sceneExportBaseUrl);
+        return () => null;
+      },
+    } as unknown as typeof actual.WorldScreen,
+  };
+});
 
 vi.mock(import("#src/composables/genshin/useGenshinDevSaveCommands"), () => ({
   useGenshinDevSaveCommands: vi.fn<typeof useGenshinDevSaveCommands>(),

@@ -101,7 +101,7 @@ describe("dashboardGridTile", () => {
     const wrapper = createTile({ onOpen });
     await wrapper.trigger("keydown", { key: "Enter" });
 
-    expect(onOpen).toHaveBeenCalledOnce();
+    expect(onOpen).toHaveBeenCalledTimes(1);
   });
 
   test("a key pressed on a control inside the visual steps nothing", async () => {
