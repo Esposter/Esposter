@@ -29,6 +29,6 @@ const emit = defineEmits<{ add: []; select: [mapPin: MapPin] }>();
       :name="mapPin.name || gameText[GameTextKey.MapPin]"
       @select="emit('select', mapPin)"
     />
-    <MapRow :name="gameText[GameTextKey.MapPin]" @select="emit('add')" />
+    <MapRow :detail="gameText[GameTextKey.New]" :name="gameText[GameTextKey.MapPin]" @select="emit('add')" />
   </nav>
 </template>

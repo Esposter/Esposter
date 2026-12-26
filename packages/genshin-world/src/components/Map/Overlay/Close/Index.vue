@@ -17,6 +17,7 @@ interface Props {
 defineProps<Props>();
 const emit = defineEmits<{ close: [] }>();
 const closeButton = useTemplateRef("closeButton");
+defineExpose({ focus: () => closeButton.value?.focus() });
 // The map is a dialog over the world, so focus starts inside it
 onMounted(() => {
   closeButton.value?.focus();

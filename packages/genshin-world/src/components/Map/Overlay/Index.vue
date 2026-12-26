@@ -54,7 +54,7 @@ import { unprojectMapPoint } from "#src/services/map/unprojectMapPoint";
 import { useElementSize } from "@vueuse/core";
 import { GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
-import { computed, ref, shallowRef, useTemplateRef } from "vue";
+import { computed, ref, shallowRef, useTemplateRef, watch } from "vue";
 
 interface Props {
   camera: MapCamera;
@@ -103,6 +103,7 @@ const {
 } = defineProps<Props>();
 const emit = defineEmits<{ close: []; jump: [pose: WorldJumpPose]; "update:wallet": [wallet: Wallet] }>();
 const map = useTemplateRef("map");
+const closeButton = useTemplateRef("closeButton");
 // The catalogue point the view is centred on: the player's own until the map is dragged or moved to a region
 const centre = shallowRef<GroundPoint>(startCentre ?? { x: camera.x, z: camera.z });
 // The box round everything drawn, which the view stays over: a catalogue with nothing drawn has nowhere to pan to
@@ -243,6 +244,15 @@ const regionTag = computed(() => {
 });
 // The filled areas' progress, read out of the hidden drawing by a screen reader as a list of its own
 const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegments }) => progressSegments.length > 0));
+// A panel gives the focus back to what opened it. Where that is gone with the panel, as a removed pin's row is, the
+// Focus would fall to the page behind the map, so the close button takes it
+watch(
+  selection,
+  (newSelection) => {
+    if (!newSelection && window.document.activeElement === window.document.body) closeButton.value?.focus();
+  },
+  { flush: "post" },
+);
 </script>
 
 <template>
@@ -321,7 +331,7 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
       @update:wallet="(nextWallet) => emit('update:wallet', nextWallet)"
     />
     <MapOverlayDomainsOnly v-model="isDomainsOnly" :game-text />
-    <MapOverlayClose :game-text @close="emit('close')" />
+    <MapOverlayClose ref="closeButton" :game-text @close="emit('close')" />
     <MapOverlayRegions
       v-if="selection?.kind === MapSelectionKind.Regions"
       :catalogue

@@ -300,6 +300,8 @@ describe("mapOverlay", () => {
     await press(addRow);
 
     expect(placedName).toBe(mapPin.name);
+    // The row that adds a pin says so, since a placed pin with no name reads as the word Pin alone
+    expect(addRow?.textContent).toContain(ENGLISH_GAME_TEXT[GameTextKey.New]);
     expect(getElements(".mark")).toHaveLength(2);
   });
 
@@ -315,5 +317,21 @@ describe("mapOverlay", () => {
 
     expect(isInPanel).toBe(true);
     expect(document.activeElement).toBe(regionTag);
+  });
+
+  test("focus stays on the map once the pin opened from the list is removed", async () => {
+    expect.hasAssertions();
+
+    const mapPin = { kind: MapPinKind.Star, name: " ", ...waypoint.position };
+    await render(MapOverlay, { props: { ...props, landmarks: [], mapPins: [mapPin] } });
+    const placedRow = document.querySelector<HTMLElement>(".pins button");
+    placedRow?.focus();
+    await press(placedRow);
+    const deleteButton = document.querySelector<HTMLElement>(".panel .action");
+    deleteButton?.focus();
+    await press(deleteButton);
+
+    expect(document.querySelector(".panel")).toBeNull();
+    expect(document.activeElement).toBe(document.querySelector(".map-overlay > .close"));
   });
 });
