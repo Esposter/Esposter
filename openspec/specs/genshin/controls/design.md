@@ -29,7 +29,7 @@ flowchart TD
 - **Held and pressed.** An action is held while every code of one of its chords is held, and pressed on the read after its chord's last code went down with the rest held. A key pressed and let go between two reads still presses its action once; a key held down presses it once, however long the browser repeats it (`packages/genshin-engine/src/input/createInput.ts`).
 - **The longest chord wins.** When one press completes several chords, only the longest of them presses its action (`packages/genshin-engine/src/input/createInput.ts`). Holding the left bumper and pressing the right face button is the gadget alone, never the normal attack the face button is by itself, as the game's pad turns its face buttons into the shortcut wheel's while the bumper is held.
 - **A move and a look are axes, not actions.** `W`, `A`, `S` and `D`, the sticks and the locked pointer are read into the same state as numbers (`packages/genshin-engine/src/input/createInput.ts`, `packages/genshin-engine/src/input/constants.ts`).
-- **A blur lets every key go**, since the keys released while the page is away never reach it (`packages/genshin-engine/src/input/createInput.ts`, the `blur` listener).
+- **Losing focus clears held and pending input.** A release can happen while the page is away. The `blur` listener in `packages/genshin-engine/src/input/createInput.ts` clears held codes, unread presses, touch movement, turns and wheel steps. The next frame still polls the gamepad.
 
 ## The browser's own keys
 

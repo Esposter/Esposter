@@ -9,6 +9,7 @@ import {
   MOUSE_LOOK_MAX_PIXELS_PER_EVENT,
   MOUSE_LOOK_RADIANS_PER_PIXEL,
 } from "#src/input/constants";
+import { createIdleInputState } from "#src/input/createIdleInputState";
 import { createInput } from "#src/input/createInput";
 import { GamepadButton } from "#src/models/input/GamepadButton";
 import { InputAction } from "#src/models/input/InputAction";
@@ -51,15 +52,19 @@ describe(createInput, () => {
     });
   });
 
-  test("lets go of every key held when the target loses focus", () => {
+  test("discards held and pending input when the target loses focus", () => {
     expect.hasAssertions();
 
     const target = createTarget();
-    const { readInput } = createInput(target);
+    const { readInput, setTouchStick, turn } = createInput(target);
     target.dispatchEvent(Object.assign(new Event("keydown"), { code: KEY_CODE_FORWARD }));
+    target.dispatchEvent(Object.assign(new Event("keydown"), { code: "KeyM" }));
+    target.dispatchEvent(Object.assign(new Event("wheel"), { deltaY: POINTER_MOVE }));
+    setTouchStick(STICK_AXIS, STICK_AXIS);
+    turn(POINTER_MOVE, POINTER_MOVE);
     target.dispatchEvent(new Event("blur"));
 
-    expect(readInput(0).moveForward).toBe(0);
+    expect(readInput(0)).toStrictEqual(createIdleInputState());
   });
 
   test("hears nothing once disposed", () => {

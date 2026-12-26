@@ -44,6 +44,11 @@ export const createInput = (target: InputTarget): Input => {
   let pendingLookYaw = 0;
   let pendingLookPitch = 0;
   let pendingZoomSteps = 0;
+  const resetPendingMotion = () => {
+    pendingLookYaw = 0;
+    pendingLookPitch = 0;
+    pendingZoomSteps = 0;
+  };
   // Whether the next pointer move is the first since the pointer was locked, which Chromium reports as one spurious
   // Jump
   let isFirstMoveSinceLock = false;
@@ -107,6 +112,10 @@ export const createInput = (target: InputTarget): Input => {
     "blur",
     () => {
       heldCodes.clear();
+      pressedCodes.clear();
+      resetPendingMotion();
+      touchStickX = 0;
+      touchStickY = 0;
     },
     { signal },
   );
@@ -165,9 +174,7 @@ export const createInput = (target: InputTarget): Input => {
       inputState.lookPitch =
         pendingLookPitch - toDeadzoned(lookStickY) * GAMEPAD_LOOK_RADIANS_PER_SECOND * frameSeconds;
       inputState.zoomSteps = pendingZoomSteps;
-      pendingLookYaw = 0;
-      pendingLookPitch = 0;
-      pendingZoomSteps = 0;
+      resetPendingMotion();
       inputState.moveForward = toClamped(
         toAxis(heldCodes.has(KEY_CODE_FORWARD), heldCodes.has(KEY_CODE_BACKWARD)) - toDeadzoned(stickY) - touchStickY,
       );

@@ -41,6 +41,16 @@ An action SHALL be held while every code of one of its chords is held, and SHALL
 - **WHEN** the frame reads input
 - **THEN** the action is pressed once
 
+### Requirement: Losing focus clears pending input
+
+The input reader SHALL discard held codes, pending presses, touch movement, turns and wheel steps when the target loses focus.
+
+#### Scenario: A frame resumes after focus loss
+
+- **GIVEN** a press, a turn, a wheel step and touch movement before the next frame
+- **WHEN** the target loses focus and the next frame receives no new input
+- **THEN** the frame reads idle input
+
 ### Requirement: Bound browser keys lose their default except the focus keys
 
 The world SHALL prevent the browser's default for each bound key, except Enter, Space and Tab, which SHALL keep their defaults so a menu can be walked from the keyboard (`FOCUS_KEY_CODES`).
