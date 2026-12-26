@@ -39,12 +39,11 @@ describe(fitMeshPieces, () => {
     expect.hasAssertions();
 
     const { faces, vertices } = toBox(0.04, 1, 0.004);
-    const [piece, ...others] = fitMeshPieces(vertices, faces, readFaceColour);
+    const stacks = fitMeshPieces(vertices, faces, readFaceColour);
 
-    expect(others).toHaveLength(0);
-    expect(piece?.stacks).toHaveLength(4);
+    expect(stacks).toHaveLength(4);
     expect(
-      piece?.stacks.flatMap(({ sections }) => sections).every(({ radii }) => radii.length === STATUE_BLADE_ANGLE_COUNT),
+      stacks.flatMap(({ sections }) => sections).every(({ radii }) => radii.length === STATUE_BLADE_ANGLE_COUNT),
     ).toBe(true);
   });
 
@@ -58,9 +57,18 @@ describe(fitMeshPieces, () => {
       [2, 0, 0],
       [3, 0, 0],
     ];
-    const pieces = fitMeshPieces([...vertices, ...degenerate], [...faces, [8, 9, 10]], readFaceColour);
+    const boxStacks = fitMeshPieces(vertices, faces, readFaceColour);
+    const stacks = fitMeshPieces([...vertices, ...degenerate], [...faces, [8, 9, 10]], readFaceColour);
 
-    expect(pieces).toHaveLength(2);
-    expect(pieces.every(({ score }) => Number.isFinite(score))).toBe(true);
+    expect(stacks.length).toBeGreaterThan(boxStacks.length);
+    expect(
+      stacks
+        .flatMap(({ position, rotation, sections }) => [
+          ...position,
+          ...rotation,
+          ...sections.flatMap(({ radii }) => radii),
+        ])
+        .every((value) => Number.isFinite(value)),
+    ).toBe(true);
   });
 });

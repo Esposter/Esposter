@@ -33,6 +33,6 @@ export const fitWeaponModel = async (assetDirectory: string, { folder, mesh }: W
   return fitCutMeshPieces(
     vertices.map((vertex): Vector => toRightHanded(vertex)),
     faces,
-    createFaceColourReader({ faceUvs, uvs }, texture, [1, 1, 1]),
+    createFaceColourReader({ faceUvs, uvs }, texture),
   ).map((stack) => roundStack(stack, WEAPON_DECIMALS));
 };

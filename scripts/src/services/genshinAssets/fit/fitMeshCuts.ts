@@ -1,3 +1,4 @@
+import type { FaceColourReader } from "#src/models/genshinAssets/fit/FaceColourReader";
 import type { Vector } from "#src/models/shared/Vector";
 import type { StatueSection, StatueStack } from "genshin-engine";
 
@@ -25,7 +26,7 @@ export const fitMeshCuts = (
   vertices: readonly Vector[],
   faces: readonly Vector[],
   axis: Vector3,
-  readFaceColour: (face: number, weights: Readonly<Vector>) => Vector,
+  readFaceColour: FaceColourReader,
 ): StatueStack[] => {
   const along = axis.clone().normalize();
   // Any direction square to the axis will do, since each stack is turned to its own widest

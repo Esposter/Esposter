@@ -28,20 +28,19 @@ import { createSeededRandom } from "genshin-engine";
 export const fitSourceStacks = async (assets: string, source: PartSource): Promise<StatueStack[]> => {
   const { faces, readFacePaint, vertices } = await readMeshPaint(assets, source);
   const readFaceColour = (face: number, weights: Readonly<Vector>): Vector => readFacePaint(face, weights, 0).colour;
-  const fits = [
-    fitCutMeshPieces(vertices, faces, readFaceColour),
-    fitMeshPieces(vertices, faces, readFaceColour).flatMap(({ stacks }) => stacks),
-  ].map((fittedStacks) => {
-    const stacks = fittedStacks.map((stack) => roundStack(thinStack(stack), STATUE_DECIMALS));
-    const random = createSeededRandom(STATUE_FIT_SEED);
-    const samples = sampleMeshSurface(vertices, faces, STATUE_FIT_SAMPLE_COUNT, random);
-    const stackMesh = toStackMesh(stacks);
-    return {
-      score: scoreStandIn(samples, stackMesh, STATUE_FIT_SAMPLE_COUNT, random, STATUE_FIT_DISTANCE_METRES),
-      stacks,
-      triangleCount: stackMesh.faces.length,
-    };
-  });
+  const fits = [fitCutMeshPieces(vertices, faces, readFaceColour), fitMeshPieces(vertices, faces, readFaceColour)].map(
+    (fittedStacks) => {
+      const stacks = fittedStacks.map((stack) => roundStack(thinStack(stack), STATUE_DECIMALS));
+      const random = createSeededRandom(STATUE_FIT_SEED);
+      const samples = sampleMeshSurface(vertices, faces, STATUE_FIT_SAMPLE_COUNT, random);
+      const stackMesh = toStackMesh(stacks);
+      return {
+        score: scoreStandIn(samples, stackMesh, STATUE_FIT_SAMPLE_COUNT, random, STATUE_FIT_DISTANCE_METRES),
+        stacks,
+        triangleCount: stackMesh.faces.length,
+      };
+    },
+  );
   const affordableFits = fits.filter(({ triangleCount }) => triangleCount <= STACK_TRIANGLE_BUDGET * faces.length);
   const { stacks } =
     affordableFits.length > 0
