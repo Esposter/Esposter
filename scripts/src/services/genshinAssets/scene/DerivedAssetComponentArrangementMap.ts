@@ -58,6 +58,7 @@ export const DerivedAssetComponentArrangementMap: Record<DerivedAssetComponent, 
   // Export
   [DerivedAssetComponent.Inazuma]: EMPTY_ARRANGEMENT,
   [DerivedAssetComponent.Kannazuka]: EMPTY_ARRANGEMENT,
+  [DerivedAssetComponent.Landmarks]: EMPTY_ARRANGEMENT,
   [DerivedAssetComponent.LandOfLowerSetekh]: EMPTY_ARRANGEMENT,
   [DerivedAssetComponent.LandOfUpperSetekh]: EMPTY_ARRANGEMENT,
   [DerivedAssetComponent.LempoIsle]: EMPTY_ARRANGEMENT,

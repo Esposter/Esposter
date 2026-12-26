@@ -12,12 +12,10 @@ export interface WindriseSurfaces {
   [WindrisePartFamily.Ground]: WindriseGroundSurface;
   [WindrisePartFamily.Oak]: WindriseSurface;
   [WindrisePartFamily.Paving]: WindriseSurface;
-  [WindrisePartFamily.Statue]: WindriseSurface;
 }
 
 export const windriseSurfacesSchema = z.object({
   [WindrisePartFamily.Ground]: windriseGroundSurfaceSchema,
   [WindrisePartFamily.Oak]: windriseSurfaceSchema,
   [WindrisePartFamily.Paving]: windriseSurfaceSchema,
-  [WindrisePartFamily.Statue]: windriseSurfaceSchema,
 }) satisfies z.ZodType<WindriseSurfaces>;

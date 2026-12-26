@@ -49,6 +49,7 @@ import WorldEnemies from "#src/components/World/Enemies/Index.vue";
 import WorldFrostbearingTree from "#src/components/World/FrostbearingTree/Index.vue";
 import WorldGrass from "#src/components/World/Grass/Index.vue";
 import WorldInteractables from "#src/components/World/Interactables/Index.vue";
+import WorldLandmarkModels from "#src/components/World/LandmarkModels/Index.vue";
 import WorldLandmarks from "#src/components/World/Landmarks/Index.vue";
 import WorldLofts from "#src/components/World/Lofts/Index.vue";
 import WorldOriginGroup from "#src/components/World/OriginGroup/Index.vue";
@@ -239,7 +240,7 @@ interface Props {
   trounceBlossoms: ReadonlyMap<string, TrounceBlossom>;
   // The animals in the world, each stood at its place or fallen, which the session holds
   wildlifeList: Wildlife[];
-  // Windrise's records: its ground, its surfaces, its oak, plants, paving and statue, and its water
+  // Windrise's records: its ground, its surfaces, its oak, plants and paving, and its water
   windriseData: WindriseData;
   // The World Level the camps spawn at, from the player's Adventure EXP and quests
   worldLevel: number;
@@ -321,7 +322,7 @@ watchImmediate(
     model.receiveShadow = true;
   },
 );
-const { baseGrounds, groundLayers, oak, paving, plants, statue, surfaces, water } = windriseData;
+const { baseGrounds, groundLayers, oak, paving, plants, surfaces, water } = windriseData;
 // The ground's quadtree, which the terrain streams and the grass reads, bounded by the heights Windrise's ground and
 // Each region's ground laid over it stand between, and the records each terrain worker computes its tiles over
 const terrainOptions = reactive(createWindriseTerrainOptions(baseGrounds, []));
@@ -618,10 +619,19 @@ defineExpose({
       :ramp-texture
       :region-data-map
       :scene-export-map
-      :statue
       :surfaces
       :tree-geometry-cache
       :wind-uniforms
+    />
+    <WorldLandmarkModels
+      :get-ground-height="getCurrentGroundHeight"
+      :hidden-kinds="hiddenLandmarkKinds"
+      :kind-family-map="LandmarkKindWindrisePartFamilyMap"
+      :landmark-collider
+      :light-uniforms
+      :ramp-texture
+      :region-data-map
+      :scene-export-map
     />
     <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Lofts)" :user-data="loftsUserData">
       <WorldLofts :landmark-collider :light-uniforms :ramp-texture :region-data-map :scene-export-map />

@@ -5,6 +5,7 @@ import type { GroundPoint } from "genshin-engine";
 import type { PointLandmark, PointLandmarkKind, RegionId } from "genshin-world";
 
 import { findAreaId } from "#src/services/genshinAssets/fit/findAreaId";
+import { getLandmarkModelId } from "#src/services/genshinAssets/landmarks/getLandmarkModelId";
 import { GROUND_LAYER, INTERACTIVE_MAP_FIT_BAR } from "#src/services/genshinAssets/points/constants";
 import { matchPairs } from "#src/services/genshinAssets/points/matchPairs";
 import { PointLandmarkKindLabelIdMap } from "#src/services/genshinAssets/points/PointLandmarkKindLabelIdMap";
@@ -12,7 +13,8 @@ import { toLandmarkPlace } from "#src/services/genshinAssets/shared/toLandmarkPl
 import { toPointLandmarkId } from "genshin-world/definitions";
 
 // The landmarks of one kind the official map labels on the ground, each paired with a transport point of the scene
-// Within the fit's bar and standing at that point's own place, a jump to it landing at the point's arrival: each place
+// Within the fit's bar, drawn as its gadget's model and standing at that point's own place, a jump to it landing at the
+// Point's arrival: each place
 // And turn carried round the origin as the region's other places are, its id naming the region, the kind and the point,
 // Which the first-unlock rewards are keyed by too. A map point of another label or on an underground layer, and a
 // Transport point no label pairs with, give none
@@ -55,6 +57,7 @@ export const toPairedLandmarks = ({
         arrival: toLandmarkPlace(point, origin, getFloorOffset),
         id: toPointLandmarkId({ kind, pointId: Number(point.id), regionId: region }),
         kind,
+        modelId: getLandmarkModelId(point.gadgetId),
       };
     });
 };

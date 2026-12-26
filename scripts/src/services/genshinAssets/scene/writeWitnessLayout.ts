@@ -2,6 +2,7 @@ import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/Der
 import type { SceneLayout } from "genshin-engine";
 
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
+import { readDrawnScene } from "#src/services/genshinAssets/scene/readDrawnScene";
 import {
   GENSHIN_ASSETS_PRODUCER_PATHS,
   MAIN_TEXTURE_SLOT,
@@ -9,12 +10,7 @@ import {
   TERRAIN_TILE_SIZE,
 } from "#src/services/genshinAssets/shared/constants";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
-import { nameMeshPlacements } from "#src/services/genshinAssets/shared/nameMeshPlacements";
-import { readAssetNames } from "#src/services/genshinAssets/shared/readAssetNames";
-import { readComponentMaterials } from "#src/services/genshinAssets/shared/readComponentMaterials";
-import { readComponentPlacements } from "#src/services/genshinAssets/shared/readComponentPlacements";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
-import { selectFinestLevels } from "#src/services/genshinAssets/shared/selectFinestLevels";
 import { toRightHanded } from "#src/services/genshinAssets/shared/toRightHanded";
 import { toRightHandedRotation } from "#src/services/genshinAssets/shared/toRightHandedRotation";
 import { parseTerrainTileName } from "#src/services/genshinAssets/world/parseTerrainTileName";
@@ -44,47 +40,16 @@ export const writeWitnessLayout = async (
   const checkHasFile = (type: AssetType, name: string, extension: string): boolean =>
     existsSync(join(directory.assets, type, `${name}.${extension}`));
   const world = await readWorldOptions(component);
-  const [placements, materials, [originX, originY, originZ]] = await Promise.all([
-    readComponentPlacements(component, { isCopied: true, roots }),
-    readComponentMaterials(component),
+  const [scene, [originX, originY, originZ]] = await Promise.all([
+    readDrawnScene(component, roots),
     world ? readWorldOrigin(component) : [0, 0, 0],
   ]);
   const toWitness = ([x = 0, y = 0, z = 0]: readonly number[]): [number, number, number] =>
     toRightHanded([x - originX, y - originY, z - originZ]);
-  // A mesh a placement names by path ID (a skinned mesh in another file) is named through the asset index first
-  await nameMeshPlacements(placements);
-  const drawn = selectFinestLevels(placements, (mesh) => checkHasFile(AssetType.Mesh, mesh, "obj"));
-  const referencedIds = new Set([
-    ...drawn.flatMap(({ materials: drawnMaterials }) => drawnMaterials),
-    ...materials.flatMap(({ shaderPathId, textures }) => [
-      shaderPathId,
-      ...Object.values(textures).map(({ pathId }) => pathId),
-    ]),
-  ]);
-  const pathIdNameMap = await readAssetNames(referencedIds);
   const layout: SceneLayout = {
-    materials: Object.fromEntries(
-      materials.map(({ colors, floats, keywords, name, shaderPathId, textures }) => [
-        name,
-        {
-          colors,
-          floats,
-          keywords,
-          name,
-          shader: pathIdNameMap.get(shaderPathId) ?? "",
-          textures: Object.fromEntries(
-            Object.entries(textures).flatMap(([slot, { offset, pathId, scale }]) => {
-              const textureName = pathIdNameMap.get(pathId) ?? "";
-              return checkHasFile(AssetType.Texture2D, textureName, "png")
-                ? [[slot, { name: textureName, offset, scale }]]
-                : [];
-            }),
-          ),
-        },
-      ]),
-    ),
-    placements: drawn.map(({ materials: drawnMaterials, mesh, position, rotation, scale }) => ({
-      materials: drawnMaterials.map((pathId) => pathIdNameMap.get(pathId) ?? pathId),
+    materials: scene.materials,
+    placements: scene.placements.map(({ materials, mesh, position, rotation, scale }) => ({
+      materials,
       mesh,
       position: toWitness(position),
       rotation: toRightHandedRotation(rotation),

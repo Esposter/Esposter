@@ -1,23 +1,20 @@
 <script setup lang="ts">
 import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { RegionId } from "#src/models/shared/RegionId";
-import type { WindriseStatue } from "#src/models/windrise/WindriseStatue";
 import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
-import type { Landmark } from "#src/models/world/Landmark";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { RegionPaletteMap } from "#src/models/world/RegionPaletteMap";
 import type { RockLandmark } from "#src/models/world/RockLandmark";
 import type { TreeGeometryCache } from "#src/models/world/TreeGeometryCache";
 import type { TreeImpostor } from "#src/models/world/TreeImpostor";
 import type { TreeSpecies } from "#src/models/world/TreeSpecies";
+import type { BuiltLandmark } from "#src/services/world/BuiltLandmark";
 import type { LandmarkCollider, LightUniforms, WindUniforms } from "genshin-engine";
 import type { BufferGeometry, DataTexture } from "three";
 
 import WorldLandmarkBuildingScene from "#src/components/World/Landmark/Building/Index.vue";
 import WorldLandmarkOfferingScene from "#src/components/World/Landmark/Offering/Index.vue";
-import WorldLandmarkPillarScene from "#src/components/World/Landmark/Pillar/Index.vue";
 import WorldLandmarkRockScene from "#src/components/World/Landmark/Rock/Index.vue";
-import WorldLandmarkStatueScene from "#src/components/World/Landmark/Statue/Index.vue";
 import WorldLandmarkTreeScene from "#src/components/World/Landmark/Tree/Index.vue";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
@@ -25,8 +22,8 @@ import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { OAK_BARK_PART, OAK_LEAF_PART } from "#src/services/windrise/constants";
 import { getWindrisePartColor } from "#src/services/windrise/getWindrisePartColor";
 import { getWindrisePartDetail } from "#src/services/windrise/getWindrisePartDetail";
+import { checkIsBuiltLandmark } from "#src/services/world/BuiltLandmark";
 import { getExportedLandmarkIds } from "#src/services/world/getExportedLandmarkIds";
-import { LandmarkKindPillarMap } from "#src/services/world/LandmarkKindPillarMap";
 import {
   createBoxesGeometry,
   createDitherFadeNode,
@@ -54,9 +51,7 @@ interface Props {
   // The game's own exports the world draws, by component, in place of each landmark standing within a family of theirs
   // Its kind stands in for, which stays mounted, unseen, so the body and the camera still collide with ours
   sceneExportMap: ReadonlyMap<string, SceneExport>;
-  // The statue every Statue of The Seven is drawn as
-  statue: WindriseStatue;
-  // The families' surfaces, the oak's painting the trees and the statue's the statues
+  // The families' surfaces, the oak's painting the trees
   surfaces: WindriseSurfaces;
   // The geometry each species is grown from, shared with the placed trees' impostor and disposed by its owner
   treeGeometryCache: TreeGeometryCache;
@@ -75,13 +70,18 @@ const {
   surfaces,
   windUniforms,
 } = defineProps<Props>();
-// Every landmark of every region in reach, built by its kind's kit, so a region's landmarks appear as its data
-// Arrives and go when it is released
-const regionLandmarks = computed(() => [...regionDataMap.values()].flatMap(({ landmarks }) => landmarks));
+// Every landmark of every region in reach built by a kit of its kind, so a region's landmarks appear as its data
+// Arrives and go when it is released. A waypoint, a statue and a domain's door are drawn as models beside them, by
+// `World/LandmarkModels`
+const regionLandmarks = computed(() =>
+  [...regionDataMap.values()].flatMap(({ landmarks }) =>
+    landmarks.filter((landmark) => checkIsBuiltLandmark(landmark)),
+  ),
+);
 // A landmark is stood on the ground as it mounts, so the ground's height under it is part of its key: one whose ground
 // Has moved since, as a region's laid ground arrives after its landmarks, is mounted again. A rock stands where its
 // Record sets it, whatever the ground
-const getLandmarkKey = (landmark: Landmark): string => {
+const getLandmarkKey = (landmark: BuiltLandmark): string => {
   if (landmark.kind === LandmarkKind.Rock) return landmark.id;
   return `${landmark.id}:${getGroundHeight(landmark.position.x, landmark.position.z)}`;
 };
@@ -115,8 +115,7 @@ const landmarksGroup = new Group();
 useSceneGroup(landmarksGroup);
 const { own } = useSceneOwned();
 // One material for each kind of landmark, made once and shared by every landmark of it, each mesh carrying what tells
-// It from the rest: a building's or a statue's part its surface, a tree's mesh how far its impostor has faded in over
-// It
+// It from the rest: a building's part its surface, a tree's mesh how far its impostor has faded in over it
 const partMaterial = own(createToonMaterial({ isObjectSurface: true, lightUniforms, rampTexture }));
 const treeMeshMask = createDitherFadeNode(createObjectFadeNode()).not();
 const barkMaterial = own(
@@ -192,14 +191,6 @@ onUnmounted(() => {
       :tree-geometry="treeGeometryCache.get(landmark.species)"
       :tree-species-impostor-map
     />
-    <WorldLandmarkStatueScene
-      v-else-if="landmark.kind === LandmarkKind.StatueOfTheSeven"
-      :get-ground-height
-      :landmark
-      :part-material
-      :statue
-      :surfaces
-    />
     <WorldLandmarkBuildingScene
       v-else-if="landmark.kind === LandmarkKind.Building"
       :get-ground-height
@@ -213,18 +204,6 @@ onUnmounted(() => {
       :landmark
       :part-material
     />
-    <WorldLandmarkRockScene
-      v-else-if="landmark.kind === LandmarkKind.Rock"
-      :geometry="getRockGeometry(landmark)"
-      :landmark
-      :part-material
-    />
-    <WorldLandmarkPillarScene
-      v-else
-      :get-ground-height
-      :landmark
-      :part-material
-      :pillar="LandmarkKindPillarMap[landmark.kind]"
-    />
+    <WorldLandmarkRockScene v-else :geometry="getRockGeometry(landmark)" :landmark :part-material />
   </SceneGroup>
 </template>

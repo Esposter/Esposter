@@ -174,3 +174,5 @@ export const BLESSING_ARTIFACT_SET_NAMES: Readonly<Record<number, readonly strin
   37: ["Celestial Gift", "Disenchantment in Deep Shadow", "Berserker", "The Exile"],
   40: ["Scarlet Proof", "Heart of the Furnace", "The Exile", "Brave Heart"],
 };
+// The gadget at the way into Dvalin's lair, which the game draws as an effect alone, with no mesh of its own
+export const EFFECT_ENTRANCE_GADGET_ID = 70120005;

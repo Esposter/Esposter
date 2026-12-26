@@ -4,6 +4,7 @@ import type { ExportedMaterial } from "#src/models/genshinAssets/shared/Exported
 import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { EXTRACT_PRODUCER_PATHS, GROUP_BY_TYPE } from "#src/services/genshinAssets/blocks/constants";
+import { exportIndexedAssets } from "#src/services/genshinAssets/blocks/exportIndexedAssets";
 import { exportResolvedAssets } from "#src/services/genshinAssets/blocks/exportResolvedAssets";
 import {
   ANIMESTUDIO_TOOL,
@@ -23,6 +24,7 @@ import { readRootFiles } from "#src/services/genshinAssets/shared/readRootFiles"
 import { readSceneLayout } from "#src/services/genshinAssets/shared/readSceneLayout";
 import { resolveObjectPointer } from "#src/services/genshinAssets/shared/resolveObjectPointer";
 import { reviveSourcePathId } from "#src/services/genshinAssets/shared/reviveSourcePathId";
+import { selectStreamedMeshNames } from "#src/services/genshinAssets/shared/selectStreamedMeshNames";
 import { toMaterialTextures } from "#src/services/genshinAssets/shared/toMaterialTextures";
 import { walkAssetClosure } from "#src/services/genshinAssets/shared/walkAssetClosure";
 import { getLandmarkMeshes } from "#src/services/genshinAssets/witness/getLandmarkMeshes";
@@ -32,6 +34,7 @@ import { exportWorld } from "#src/services/genshinAssets/world/exportWorld";
 import { extractWorld } from "#src/services/genshinAssets/world/extractWorld";
 import { writeProvenance } from "#src/services/provenance/writeProvenance";
 import { parseCabMap } from "#src/services/recreation/animeStudio/parseCabMap";
+import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
 import { runAnimeStudio } from "#src/services/recreation/animeStudio/runAnimeStudio";
 import { parseMachineJson } from "#src/services/shared/parseMachineJson";
 import { withStagedFolders } from "#src/services/shared/withStagedFolders";
@@ -45,6 +48,7 @@ import { join } from "node:path";
 // Those are the meshes and materials they draw, and the textures each material samples.
 // Each pointer is resolved through its own file's external references.
 // It is exported from the block holding it, by its exact name.
+// A mesh the game streams in over a prefab's coarse one is found by its object's name and exported beside it.
 // Its meshes are OBJ, with every field beside each as JSON (the skin and bind poses an OBJ drops among them).
 // Its textures are PNG and its materials JSON, grouped by type.
 // Assets no pointer reaches are exported by the component's name pattern.
@@ -108,6 +112,18 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
         stagedDirectory.assets,
         AnimeStudioExportType.Raw,
       );
+      const streamedNames = selectStreamedMeshNames(
+        closure.objects.map(({ name }) => name),
+        drawn.assets.filter(({ type }) => type === AssetType.Mesh).map(({ name }) => name),
+      );
+      const streamedMeshes = await readIndexedAssets(
+        ({ name, type }) => type === AssetType.Mesh && streamedNames.has(name),
+        GENSHIN_ANIMESTUDIO_OPTIONS,
+      );
+      // A mesh the game streams by its name may be packed in several blocks, all the same
+      const uniqueStreamedMeshes = [...new Map(streamedMeshes.map((asset) => [asset.name, asset])).values()];
+      for (const exportType of [undefined, AnimeStudioExportType.Json])
+        exportIndexedAssets(uniqueStreamedMeshes, [AssetType.Mesh], stagedDirectory.assets, exportType);
       const materialDirectory = join(stagedDirectory.assets, AssetType.Material);
       // A material is exported under its name, so of several sharing one, it is unknown which the JSON holds.
       // It is also unknown which file its texture pointers resolve through.
@@ -156,7 +172,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
       const worldLines = world ? await extractWorld(world, stagedDirectory) : [];
       const unresolved = [...closure.unresolved, ...drawn.unresolved, ...sharedNames, ...sampled.unresolved];
       const summary = [
-        `${closure.objects.length} objects reached from ${roots.length} roots, ${drawn.assets.length} meshes and materials, ${sampled.assets.length} textures`,
+        `${closure.objects.length} objects reached from ${roots.length} roots, ${drawn.assets.length} meshes and materials, ${uniqueStreamedMeshes.length} finer meshes, ${sampled.assets.length} textures`,
         ...(derived?.lines ?? []),
         ...worldLines,
         ...(unresolved.length > 0

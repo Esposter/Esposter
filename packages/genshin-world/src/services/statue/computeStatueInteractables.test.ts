@@ -1,6 +1,7 @@
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 import { computeStatueInteractables } from "#src/services/statue/computeStatueInteractables";
 import { InteractionKind } from "genshin-interface";
 import { describe, expect, test } from "vitest";
@@ -16,6 +17,7 @@ describe(computeStatueInteractables, () => {
       heightOffset: 4,
       id: "mondstadt-seven-statue-4",
       kind: LandmarkKind.StatueOfTheSeven,
+      modelId: LandmarkModelId.StatueMondstadt,
       position: { x: 1, z: 2 },
       rotation: 0,
     };

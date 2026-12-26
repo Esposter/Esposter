@@ -71,11 +71,12 @@ const buildLandmarkGeometry = (landmark: Object3D, rootInverse: Matrix4): Buffer
 // Nodes it reaches, testing each triangle there as three's octree tests one
 export const createLandmarkCollider = (): LandmarkCollider => {
   const landmarkVolumeMap = new Map<Object3D, LandmarkVolume>();
-  let placedVolumes: LandmarkVolume[] = [];
+  // The copies each owner placed last
+  const ownerPlacedVolumesMap = new Map<string, LandmarkVolume[]>();
   // Every volume a query may reach, the landmarks' and the copies' in one list, which each query walks whole
   let volumes: LandmarkVolume[] = [];
   const syncVolumes = (): void => {
-    volumes = [...landmarkVolumeMap.values(), ...placedVolumes];
+    volumes = [...landmarkVolumeMap.values(), ...[...ownerPlacedVolumesMap.values()].flat()];
   };
   // Each placed geometry's hierarchy, kept while the geometry is, whichever copies of it stand
   const geometryBvhMap = new WeakMap<BufferGeometry, MeshBVH>();
@@ -189,8 +190,8 @@ export const createLandmarkCollider = (): LandmarkCollider => {
       }
       syncVolumes();
     },
-    syncPlacedGeometries: (placedGeometries: readonly PlacedGeometry[]) => {
-      placedVolumes = placedGeometries.flatMap(({ geometry, matrices }) => {
+    syncPlacedGeometries: (owner: string, placedGeometries: readonly PlacedGeometry[]) => {
+      const placedVolumes = placedGeometries.flatMap(({ geometry, matrices }) => {
         if (!geometry.boundingBox) geometry.computeBoundingBox();
         const { boundingBox } = geometry;
         if (!boundingBox || boundingBox.isEmpty()) return [];
@@ -209,6 +210,7 @@ export const createLandmarkCollider = (): LandmarkCollider => {
           placement: { isMirrored: matrix.determinant() < 0, matrix, toGeometry: matrix.clone().invert() },
         }));
       });
+      ownerPlacedVolumesMap.set(owner, placedVolumes);
       syncVolumes();
     },
   };

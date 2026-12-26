@@ -96,7 +96,7 @@ flowchart LR
 
   The crossing's figures, from `pnpm -C scripts genshin:parity load WorldScreen --crossing` on the production build, are a few requests and a few hundred KB of game data from the move on, which are Liyue's record and ground; tens of tiles rebuilt, the move settling in a few seconds, its `terrain-refresh` a few seconds from the ground's arrival, and a couple of seconds of long frames. The tile count is the tiles asked again over each arriving ground (`packages/genshin-world/src/composables/useTerrainResidency.ts`), so it moves with when those grounds land against the tiles already built. The budget holds these figures, each plus a tenth (`WorldScreen.crossing` in `scripts/src/services/genshinParity/load/ScreenLoadBudgetMap.ts`). The crossing enters Liyue's outline, so its budget holds what entering Liyue loads.
 
-- **Every landmark shares its kind's material** — `packages/genshin-world/src/components/World/Landmarks/Index.vue` makes one material per kind, once: `partMaterial` for a building's, a statue's and a domain entrance's parts, `barkMaterial` and `leafMaterial` for a tree's.
+- **Every landmark shares its kind's material** — `packages/genshin-world/src/components/World/Landmarks/Index.vue` makes one material per kind, once: `partMaterial` for a building's parts, `barkMaterial` and `leafMaterial` for a tree's.
 
 - **The carried quests are one record, read in one request.** The quests are published as one `quests/carried` record in `QuestIds`' order (`packages/genshin-world/src/services/quest/readQuests.ts`, `scripts/src/services/genshinText/buildQuests.ts`), so the quest store reads them in one request.
 

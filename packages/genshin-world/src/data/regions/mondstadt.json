@@ -15363,6 +15363,7 @@
       "entryId": 1,
       "id": "domain-entrance-1",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_35",
       "heightOffset": 0,
       "position": { "x": 598.93, "z": 292.71 },
@@ -15375,6 +15376,7 @@
       "entryId": 2,
       "id": "domain-entrance-2",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoorTemple",
       "titleTextKey": "UI_DUNGEON_ENTRY_37",
       "heightOffset": 0,
       "position": { "x": 367.06, "z": -1029.31 },
@@ -15387,6 +15389,7 @@
       "entryId": 6,
       "id": "domain-entrance-6",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_27",
       "heightOffset": 0,
       "position": { "x": -191.08, "z": -604.38 },
@@ -15399,6 +15402,7 @@
       "entryId": 10,
       "id": "domain-entrance-10",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_29",
       "heightOffset": 0,
       "position": { "x": -211.03, "z": -372.47 },
@@ -15411,6 +15415,7 @@
       "entryId": 12,
       "id": "domain-entrance-12",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_221",
       "heightOffset": 0,
       "position": { "x": -850.54, "z": -440.98 },
@@ -15423,6 +15428,7 @@
       "entryId": 37,
       "id": "domain-entrance-37",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_2003",
       "heightOffset": 0,
       "position": { "x": 1376.68, "z": -1314.24 },
@@ -15470,7 +15476,8 @@
       "areaId": "windwail-highland",
       "arrival": { "heightOffset": 0, "position": { "x": -35.94, "z": -688.41 }, "rotation": 0.6981 },
       "id": "mondstadt-seven-statue-3",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueMondstadt"
     },
     {
       "areaId": "galesong-hill",
@@ -15479,7 +15486,8 @@
       "kind": "StatueOfTheSeven",
       "position": { "x": 38.39, "z": -0.93 },
       "rotation": -1.6417,
-      "arrival": { "heightOffset": 0, "position": { "x": 44.38, "z": -0.51 }, "rotation": -1.5708 }
+      "arrival": { "heightOffset": 0, "position": { "x": 44.38, "z": -0.51 }, "rotation": -1.5708 },
+      "modelId": "StatueMondstadt"
     },
     {
       "heightOffset": 0,
@@ -15488,7 +15496,8 @@
       "areaId": "starfell-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 674.55, "z": 62.97 }, "rotation": 1.8326 },
       "id": "mondstadt-seven-statue-7",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueMondstadt"
     },
     {
       "heightOffset": 0,
@@ -15497,7 +15506,8 @@
       "areaId": "brightcrown-mountains",
       "arrival": { "heightOffset": 0, "position": { "x": 757.73, "z": -1444.31 }, "rotation": -0.3491 },
       "id": "mondstadt-seven-statue-29",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueMondstadt"
     },
     {
       "heightOffset": 0,
@@ -15506,7 +15516,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -714.87, "z": -243.82 }, "rotation": -2.4543 },
       "id": "mondstadt-seven-statue-204",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueMondstadt"
     },
     {
       "heightOffset": 0,
@@ -15515,7 +15526,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 1420.15, "z": -1184.66 }, "rotation": -2.2706 },
       "id": "mondstadt-seven-statue-1885",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueMondstadt"
     },
     {
       "heightOffset": 0,
@@ -15524,7 +15536,8 @@
       "areaId": "windwail-highland",
       "arrival": { "heightOffset": 0, "position": { "x": 102.88, "z": -399.62 }, "rotation": 2.6529 },
       "id": "mondstadt-waypoint-5",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15533,7 +15546,8 @@
       "areaId": "starfell-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 792.85, "z": 375.31 }, "rotation": 1.6717 },
       "id": "mondstadt-waypoint-6",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15542,7 +15556,8 @@
       "areaId": "starfell-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 301.17, "z": -146.22 }, "rotation": 0.0511 },
       "id": "mondstadt-waypoint-8",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15551,7 +15566,8 @@
       "areaId": "starfell-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 391.51, "z": -399.17 }, "rotation": 2.2591 },
       "id": "mondstadt-waypoint-10",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15560,7 +15576,8 @@
       "areaId": "starfell-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 406.9, "z": 238.74 }, "rotation": 0 },
       "id": "mondstadt-waypoint-11",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15569,7 +15586,8 @@
       "areaId": "starfell-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 89.24, "z": 269.71 }, "rotation": 0 },
       "id": "mondstadt-waypoint-12",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15578,7 +15596,8 @@
       "areaId": "galesong-hill",
       "arrival": { "heightOffset": 0, "position": { "x": -454.47, "z": 731.94 }, "rotation": 2.1817 },
       "id": "mondstadt-waypoint-13",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15587,7 +15606,8 @@
       "areaId": "galesong-hill",
       "arrival": { "heightOffset": 0, "position": { "x": -424.74, "z": 165.53 }, "rotation": 2.1817 },
       "id": "mondstadt-waypoint-14",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15596,7 +15616,8 @@
       "areaId": "windwail-highland",
       "arrival": { "heightOffset": 0, "position": { "x": -93.88, "z": -352.27 }, "rotation": 1.5708 },
       "id": "mondstadt-waypoint-15",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15605,7 +15626,8 @@
       "areaId": "brightcrown-mountains",
       "arrival": { "heightOffset": 0, "position": { "x": 763, "z": -1386.21 }, "rotation": 0 },
       "id": "mondstadt-waypoint-33",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15614,7 +15636,8 @@
       "areaId": "brightcrown-mountains",
       "arrival": { "heightOffset": 0, "position": { "x": 491.47, "z": -1303.92 }, "rotation": 0 },
       "id": "mondstadt-waypoint-34",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15623,7 +15646,8 @@
       "areaId": "brightcrown-mountains",
       "arrival": { "heightOffset": 0, "position": { "x": 892.31, "z": -1183.36 }, "rotation": 0 },
       "id": "mondstadt-waypoint-35",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15632,7 +15656,8 @@
       "areaId": "brightcrown-mountains",
       "arrival": { "heightOffset": 0, "position": { "x": 1025.51, "z": -1532.77 }, "rotation": 0 },
       "id": "mondstadt-waypoint-36",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15641,7 +15666,8 @@
       "areaId": "brightcrown-mountains",
       "arrival": { "heightOffset": 0, "position": { "x": 691.84, "z": -1605.4 }, "rotation": 0 },
       "id": "mondstadt-waypoint-37",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15650,7 +15676,8 @@
       "areaId": "windwail-highland",
       "arrival": { "heightOffset": 0, "position": { "x": 408.25, "z": -880.92 }, "rotation": 0.3988 },
       "id": "mondstadt-waypoint-57",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15659,7 +15686,8 @@
       "areaId": "windwail-highland",
       "arrival": { "heightOffset": 0, "position": { "x": 291.98, "z": -745.53 }, "rotation": -0.3469 },
       "id": "mondstadt-waypoint-58",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15668,7 +15696,8 @@
       "areaId": "starfell-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 832.33, "z": 6.62 }, "rotation": -3.1299 },
       "id": "mondstadt-waypoint-59",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15677,7 +15706,8 @@
       "areaId": "windwail-highland",
       "arrival": { "heightOffset": 0, "position": { "x": -27.44, "z": -1066.06 }, "rotation": 0.3687 },
       "id": "mondstadt-waypoint-61",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15686,7 +15716,8 @@
       "areaId": "brightcrown-mountains",
       "arrival": { "heightOffset": 0, "position": { "x": 691.45, "z": -827.01 }, "rotation": 2.424 },
       "id": "mondstadt-waypoint-69",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15695,7 +15726,8 @@
       "areaId": "starfell-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 373.19, "z": -517.41 }, "rotation": -2.5741 },
       "id": "mondstadt-waypoint-122",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15704,7 +15736,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -963.67, "z": -561.64 }, "rotation": 0 },
       "id": "mondstadt-waypoint-205",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15713,7 +15746,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -621.64, "z": -422.61 }, "rotation": 0.0921 },
       "id": "mondstadt-waypoint-206",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15722,7 +15756,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -1029.92, "z": -260.19 }, "rotation": 0.4774 },
       "id": "mondstadt-waypoint-208",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15731,7 +15766,8 @@
       "areaId": "windwail-highland",
       "arrival": { "heightOffset": 0, "position": { "x": -291.44, "z": -136.37 }, "rotation": -0.1397 },
       "id": "mondstadt-waypoint-209",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15740,7 +15776,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -728.03, "z": -856.31 }, "rotation": 2.4001 },
       "id": "mondstadt-waypoint-210",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15749,7 +15786,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -430.73, "z": -693.14 }, "rotation": 2.4287 },
       "id": "mondstadt-waypoint-211",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15758,7 +15796,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -555.36, "z": -257.08 }, "rotation": 2.2571 },
       "id": "mondstadt-waypoint-212",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15767,7 +15806,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -860.99, "z": -253.77 }, "rotation": -0.3078 },
       "id": "mondstadt-waypoint-213",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15776,7 +15816,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -1029.16, "z": -780.7 }, "rotation": -2.6765 },
       "id": "mondstadt-waypoint-214",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15785,7 +15826,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -654.13, "z": -710.58 }, "rotation": 1.1239 },
       "id": "mondstadt-waypoint-222",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15794,7 +15836,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -1063.64, "z": 67.5 }, "rotation": -0.0541 },
       "id": "mondstadt-waypoint-225",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15803,7 +15846,8 @@
       "areaId": "dragonspine",
       "arrival": { "heightOffset": 0, "position": { "x": -852.87, "z": -471.02 }, "rotation": 3.1357 },
       "id": "mondstadt-waypoint-228",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15812,7 +15856,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 1987.01, "z": -738.95 }, "rotation": 2.4068 },
       "id": "mondstadt-waypoint-1865",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15821,7 +15866,8 @@
       "areaId": "brightcrown-mountains",
       "arrival": { "heightOffset": 0, "position": { "x": 984.45, "z": -954.03 }, "rotation": -0.6402 },
       "id": "mondstadt-waypoint-1884",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15830,7 +15876,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 1202.06, "z": -1110.78 }, "rotation": -1.5795 },
       "id": "mondstadt-waypoint-1922",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15839,7 +15886,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 1608.99, "z": -1064.59 }, "rotation": -2.5662 },
       "id": "mondstadt-waypoint-1923",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15848,7 +15896,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 1651.33, "z": -971.42 }, "rotation": -3.066 },
       "id": "mondstadt-waypoint-1924",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15857,7 +15906,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 1701.25, "z": -1021.68 }, "rotation": -1.8087 },
       "id": "mondstadt-waypoint-1925",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15866,7 +15916,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 2220.48, "z": -1039.2 }, "rotation": -1.8662 },
       "id": "mondstadt-waypoint-1959",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15875,7 +15926,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 998.11, "z": -518.01 }, "rotation": 2.8121 },
       "id": "mondstadt-waypoint-2009",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15884,7 +15936,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 1099.93, "z": -813.83 }, "rotation": -1.2339 },
       "id": "mondstadt-waypoint-2033",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15893,7 +15946,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 1732.1, "z": -949.41 }, "rotation": -0.6832 },
       "id": "mondstadt-waypoint-2034",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -15902,7 +15956,8 @@
       "areaId": "windrest-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 1710.29, "z": -757.33 }, "rotation": 2.4772 },
       "id": "mondstadt-waypoint-2051",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "areaId": "galesong-hill",

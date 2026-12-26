@@ -115,4 +115,19 @@ describe(createMaterialPaintReader, () => {
     expect(readLamp({ ...point, uv: [0.5, 0] }).glow).toStrictEqual([0, 0, 0]);
     expect(readWindow(point).glow).toStrictEqual([2, 2, 2]);
   });
+
+  test.each([
+    ["a furnace's emission type", { _EmissionStrength: 2, Emission_Type: 1 }, [2, 2, 2]],
+    ["a statue's own switch", { _EmissionStrenght: 3, _EnableEmission: 1 }, [3, 3, 3]],
+    ["neither", { _EmissionStrength: 2, Emission_Type: 0 }, [0, 0, 0]],
+  ])("a material is lit by its shader's own switch: %s", (_name, floats, glow) => {
+    expect.hasAssertions();
+
+    const readPaint = createMaterialPaintReader(
+      createMaterial({ colors: { _EmissionColor: [1, 1, 1, 1] }, floats }),
+      {},
+    );
+
+    expect(readPaint(point).glow).toStrictEqual(glow);
+  });
 });

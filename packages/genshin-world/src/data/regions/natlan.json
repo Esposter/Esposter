@@ -5151,6 +5151,7 @@
       "entryId": 29,
       "id": "domain-entrance-29",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_1186",
       "heightOffset": 0,
       "position": { "x": -3755.45, "z": -9059.75 },
@@ -5163,6 +5164,7 @@
       "entryId": 30,
       "id": "domain-entrance-30",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_1188",
       "heightOffset": 0,
       "position": { "x": -3763.16, "z": -9440.22 },
@@ -5175,6 +5177,7 @@
       "entryId": 31,
       "id": "domain-entrance-31",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_1190",
       "heightOffset": 0,
       "position": { "x": -4309.4, "z": -10309.43 },
@@ -5187,6 +5190,7 @@
       "entryId": 32,
       "id": "domain-entrance-32",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_1191",
       "heightOffset": 0,
       "position": { "x": -5271.73, "z": -11815.07 },
@@ -5201,7 +5205,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3290.78, "z": -9026.44 }, "rotation": 0.508 },
       "id": "natlan-seven-statue-1166",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueNatlan"
     },
     {
       "heightOffset": 0,
@@ -5210,7 +5215,8 @@
       "areaId": "basin-of-unnumbered-flames",
       "arrival": { "heightOffset": 0, "position": { "x": -3817.97, "z": -9864.48 }, "rotation": 1.4767 },
       "id": "natlan-seven-statue-1167",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueNatlan"
     },
     {
       "heightOffset": 0,
@@ -5219,7 +5225,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4564.61, "z": -9849.15 }, "rotation": 2.4083 },
       "id": "natlan-seven-statue-1168",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueNatlan"
     },
     {
       "heightOffset": 0,
@@ -5228,7 +5235,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4109.99, "z": -9927.85 }, "rotation": 0.5577 },
       "id": "natlan-seven-statue-1169",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueNatlan"
     },
     {
       "heightOffset": 0,
@@ -5237,7 +5245,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2502.98, "z": -11025.1 }, "rotation": -0.9015 },
       "id": "natlan-seven-statue-1233",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueNatlan"
     },
     {
       "heightOffset": 0,
@@ -5246,7 +5255,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4505.23, "z": -11293.16 }, "rotation": 0.5018 },
       "id": "natlan-seven-statue-1359",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueNatlan"
     },
     {
       "heightOffset": 0,
@@ -5255,7 +5265,8 @@
       "areaId": "quahuacan-cliff",
       "arrival": { "heightOffset": 0, "position": { "x": -3179.37, "z": -11106.66 }, "rotation": -2.8192 },
       "id": "natlan-seven-statue-1429",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueNatlan"
     },
     {
       "heightOffset": 0,
@@ -5264,7 +5275,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3322.66, "z": -8501.38 }, "rotation": 0.1292 },
       "id": "natlan-waypoint-1170",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5273,7 +5285,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3446.99, "z": -9240.85 }, "rotation": -0.0882 },
       "id": "natlan-waypoint-1172",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5282,7 +5295,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3305.99, "z": -9542.85 }, "rotation": 0.0371 },
       "id": "natlan-waypoint-1173",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5291,7 +5305,8 @@
       "areaId": "basin-of-unnumbered-flames",
       "arrival": { "heightOffset": 0, "position": { "x": -3464.44, "z": -9973.67 }, "rotation": -2.972 },
       "id": "natlan-waypoint-1174",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5300,7 +5315,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3159.05, "z": -9938.06 }, "rotation": 1.4843 },
       "id": "natlan-waypoint-1175",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5309,7 +5325,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3366.62, "z": -9719.67 }, "rotation": 0.9411 },
       "id": "natlan-waypoint-1176",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5318,7 +5335,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3634.03, "z": -9525.43 }, "rotation": 0.5694 },
       "id": "natlan-waypoint-1177",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5327,7 +5345,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4195.94, "z": -10207.47 }, "rotation": 2.1892 },
       "id": "natlan-waypoint-1178",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5336,7 +5355,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4232.58, "z": -9639.88 }, "rotation": -1.2494 },
       "id": "natlan-waypoint-1179",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5345,7 +5365,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -3936.75, "z": -9112.22 }, "rotation": -1.3616 },
       "id": "natlan-waypoint-1181",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5354,7 +5375,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3640.62, "z": -9124.64 }, "rotation": -0.2926 },
       "id": "natlan-waypoint-1182",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5363,7 +5385,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4139.96, "z": -9013.69 }, "rotation": 0 },
       "id": "natlan-waypoint-1183",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5372,7 +5395,8 @@
       "areaId": "basin-of-unnumbered-flames",
       "arrival": { "heightOffset": 0, "position": { "x": -3952.64, "z": -9941.31 }, "rotation": -0.4125 },
       "id": "natlan-waypoint-1184",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5381,7 +5405,8 @@
       "areaId": "basin-of-unnumbered-flames",
       "arrival": { "heightOffset": 0, "position": { "x": -3347.59, "z": -10308.26 }, "rotation": -2.9867 },
       "id": "natlan-waypoint-1185",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5390,7 +5415,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4085.6, "z": -9639.3 }, "rotation": 2.0938 },
       "id": "natlan-waypoint-1219",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5399,7 +5425,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3703.89, "z": -9698.52 }, "rotation": 0.2956 },
       "id": "natlan-waypoint-1220",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5408,7 +5435,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4115.63, "z": -9241.45 }, "rotation": 1.7664 },
       "id": "natlan-waypoint-1227",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5417,7 +5445,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4633.01, "z": -9930.77 }, "rotation": 1.8769 },
       "id": "natlan-waypoint-1228",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5426,7 +5455,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4732.67, "z": -9620.06 }, "rotation": -2.1573 },
       "id": "natlan-waypoint-1238",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5435,7 +5465,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3224.68, "z": -9259.73 }, "rotation": 2.4234 },
       "id": "natlan-waypoint-1239",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5444,7 +5475,8 @@
       "areaId": "quahuacan-cliff",
       "arrival": { "heightOffset": 0, "position": { "x": -3006.43, "z": -10815.15 }, "rotation": -0.8915 },
       "id": "natlan-waypoint-1243",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5453,7 +5485,8 @@
       "areaId": "quahuacan-cliff",
       "arrival": { "heightOffset": 0, "position": { "x": -2741.36, "z": -10986.37 }, "rotation": -0.8859 },
       "id": "natlan-waypoint-1244",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5462,7 +5495,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2290.39, "z": -11142.73 }, "rotation": -1.7635 },
       "id": "natlan-waypoint-1245",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5471,7 +5505,8 @@
       "areaId": "basin-of-unnumbered-flames",
       "arrival": { "heightOffset": 0, "position": { "x": -3746.84, "z": -10005.42 }, "rotation": 0.0444 },
       "id": "natlan-waypoint-1246",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5480,7 +5515,8 @@
       "areaId": "basin-of-unnumbered-flames",
       "arrival": { "heightOffset": 0, "position": { "x": -3737.42, "z": -10327.41 }, "rotation": 0.1286 },
       "id": "natlan-waypoint-1249",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5489,7 +5525,8 @@
       "areaId": "basin-of-unnumbered-flames",
       "arrival": { "heightOffset": 0, "position": { "x": -3762.2, "z": -10245.19 }, "rotation": 0.3026 },
       "id": "natlan-waypoint-1250",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5498,7 +5535,8 @@
       "areaId": "basin-of-unnumbered-flames",
       "arrival": { "heightOffset": 0, "position": { "x": -3855.2, "z": -10351.04 }, "rotation": 2.9276 },
       "id": "natlan-waypoint-1251",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5507,7 +5545,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3243.17, "z": -8796.59 }, "rotation": -0.0258 },
       "id": "natlan-waypoint-1252",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5516,7 +5555,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4111.76, "z": -9764.7 }, "rotation": -2.6896 },
       "id": "natlan-waypoint-1253",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5525,7 +5565,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0.6, "position": { "x": -4568.99, "z": -10185.85 }, "rotation": 0.8527 },
       "id": "natlan-waypoint-1254",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5534,7 +5575,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2261.57, "z": -11080.67 }, "rotation": -0.1943 },
       "id": "natlan-waypoint-1268",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5543,7 +5585,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2279.6, "z": -10943.13 }, "rotation": 3.0109 },
       "id": "natlan-waypoint-1269",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5552,7 +5595,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4335.99, "z": -9904.85 }, "rotation": 1.7971 },
       "id": "natlan-waypoint-1270",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5561,7 +5605,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4262, "z": -9326.09 }, "rotation": 2.0951 },
       "id": "natlan-waypoint-1271",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5570,7 +5615,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4898.99, "z": -10011.85 }, "rotation": -0.3538 },
       "id": "natlan-waypoint-1272",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5579,7 +5625,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3110.75, "z": -9667.77 }, "rotation": 2.4118 },
       "id": "natlan-waypoint-1273",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5588,7 +5635,8 @@
       "areaId": "basin-of-unnumbered-flames",
       "arrival": { "heightOffset": 0, "position": { "x": -3528.43, "z": -10175.98 }, "rotation": -0.0121 },
       "id": "natlan-waypoint-1274",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5597,7 +5645,8 @@
       "areaId": "quahuacan-cliff",
       "arrival": { "heightOffset": 0, "position": { "x": -3169.12, "z": -10854.27 }, "rotation": -1.6956 },
       "id": "natlan-waypoint-1284",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5606,7 +5655,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4911.85, "z": -9814.65 }, "rotation": 2.6146 },
       "id": "natlan-waypoint-1297",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5615,7 +5665,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3618.91, "z": -10496.62 }, "rotation": 0.3179 },
       "id": "natlan-waypoint-1298",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5624,7 +5675,8 @@
       "areaId": "quahuacan-cliff",
       "arrival": { "heightOffset": 0, "position": { "x": -3230.44, "z": -10612.07 }, "rotation": -1.8495 },
       "id": "natlan-waypoint-1299",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5633,7 +5685,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3434.81, "z": -10973.63 }, "rotation": -1.2676 },
       "id": "natlan-waypoint-1300",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5642,7 +5695,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3511.06, "z": -10952.68 }, "rotation": -1.3176 },
       "id": "natlan-waypoint-1301",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5651,7 +5705,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3497.17, "z": -11256.64 }, "rotation": -0.4107 },
       "id": "natlan-waypoint-1302",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5660,7 +5715,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2227.46, "z": -11285.83 }, "rotation": -0.1376 },
       "id": "natlan-waypoint-1303",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5669,7 +5725,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2029.8, "z": -11379.99 }, "rotation": -3.068 },
       "id": "natlan-waypoint-1305",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5678,7 +5735,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2202.26, "z": -11194.89 }, "rotation": -0.9365 },
       "id": "natlan-waypoint-1314",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5687,7 +5745,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2052.85, "z": -11294.3 }, "rotation": 2.8513 },
       "id": "natlan-waypoint-1316",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5696,7 +5755,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3653.98, "z": -11049.53 }, "rotation": -0.0752 },
       "id": "natlan-waypoint-1318",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5705,7 +5765,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3562.86, "z": -10738.28 }, "rotation": -0.3589 },
       "id": "natlan-waypoint-1319",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5714,7 +5775,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2284.96, "z": -11432.84 }, "rotation": 0.2964 },
       "id": "natlan-waypoint-1320",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5723,7 +5785,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4641.41, "z": -9140.29 }, "rotation": 2.6005 },
       "id": "natlan-waypoint-1324",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5732,7 +5795,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3269, "z": -11995.35 }, "rotation": -2.9055 },
       "id": "natlan-waypoint-1325",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5741,7 +5805,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4003.13, "z": -8914.55 }, "rotation": 2.3673 },
       "id": "natlan-waypoint-1327",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5750,7 +5815,8 @@
       "areaId": "quahuacan-cliff",
       "arrival": { "heightOffset": 0, "position": { "x": -3312.54, "z": -10578 }, "rotation": 2.7299 },
       "id": "natlan-waypoint-1329",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5759,7 +5825,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -1717.98, "z": -10937.27 }, "rotation": -1.2188 },
       "id": "natlan-waypoint-1332",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5768,7 +5835,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2462.49, "z": -10469.25 }, "rotation": -0.3491 },
       "id": "natlan-waypoint-1333",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5777,7 +5845,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2532.77, "z": -11297.53 }, "rotation": -2.3577 },
       "id": "natlan-waypoint-1334",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5786,7 +5855,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4011.53, "z": -9322.21 }, "rotation": 2.3726 },
       "id": "natlan-waypoint-1336",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5795,7 +5865,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3247.5, "z": -9767.94 }, "rotation": -0.5359 },
       "id": "natlan-waypoint-1337",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5804,7 +5875,8 @@
       "areaId": "coatepec-mountain",
       "arrival": { "heightOffset": 0, "position": { "x": -4178.15, "z": -9469.08 }, "rotation": 0.0921 },
       "id": "natlan-waypoint-1341",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5813,7 +5885,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -1863.78, "z": -11337.4 }, "rotation": -1.6018 },
       "id": "natlan-waypoint-1349",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5822,7 +5895,8 @@
       "areaId": "quahuacan-cliff",
       "arrival": { "heightOffset": 0, "position": { "x": -3374.64, "z": -10658.48 }, "rotation": 2.6464 },
       "id": "natlan-waypoint-1350",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5831,7 +5905,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -1403.87, "z": -11872.81 }, "rotation": -0.8948 },
       "id": "natlan-waypoint-1363",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5840,7 +5915,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4906.99, "z": -11451.85 }, "rotation": 2.1385 },
       "id": "natlan-waypoint-1371",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5849,7 +5925,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4543.78, "z": -11862.45 }, "rotation": 2.034 },
       "id": "natlan-waypoint-1372",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5858,7 +5935,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -5023.6, "z": -11837.82 }, "rotation": -1.9435 },
       "id": "natlan-waypoint-1373",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5867,7 +5945,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4999.74, "z": -11546.23 }, "rotation": 0.6776 },
       "id": "natlan-waypoint-1374",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5876,7 +5955,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4105.4, "z": -10789.47 }, "rotation": 0.7498 },
       "id": "natlan-waypoint-1392",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5885,7 +5965,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4554.99, "z": -11062.85 }, "rotation": 2.9641 },
       "id": "natlan-waypoint-1394",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5894,7 +5975,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4309.9, "z": -10980.65 }, "rotation": -0.1398 },
       "id": "natlan-waypoint-1395",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5903,7 +5985,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4254.55, "z": -11105.2 }, "rotation": 0.9175 },
       "id": "natlan-waypoint-1396",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5912,7 +5995,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4106.99, "z": -11150.85 }, "rotation": 0.8605 },
       "id": "natlan-waypoint-1405",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5921,7 +6005,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4410.73, "z": -9553.23 }, "rotation": 2.971 },
       "id": "natlan-waypoint-1407",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5930,7 +6015,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4563.48, "z": -9613.6 }, "rotation": 1.496 },
       "id": "natlan-waypoint-1408",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5939,7 +6025,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2108.13, "z": -11226.55 }, "rotation": 0.7199 },
       "id": "natlan-waypoint-1417",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5948,7 +6035,8 @@
       "areaId": "toyac-springs",
       "arrival": { "heightOffset": 0, "position": { "x": -4811.84, "z": -9558.72 }, "rotation": 0.3487 },
       "id": "natlan-waypoint-1418",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5957,7 +6045,8 @@
       "areaId": "tequemecan-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3536.1, "z": -8900.99 }, "rotation": 0 },
       "id": "natlan-waypoint-1419",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5966,7 +6055,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -1637.18, "z": -11235.6 }, "rotation": 1.2331 },
       "id": "natlan-waypoint-1421",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5975,7 +6065,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3699.96, "z": -10663.67 }, "rotation": -0.5135 },
       "id": "natlan-waypoint-1427",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5984,7 +6075,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4427.99, "z": -11527.85 }, "rotation": 1.668 },
       "id": "natlan-waypoint-1428",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -5993,7 +6085,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3744.06, "z": -10905.2 }, "rotation": -1.7172 },
       "id": "natlan-waypoint-1432",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6002,7 +6095,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -5166.99, "z": -11190.85 }, "rotation": -1.0409 },
       "id": "natlan-waypoint-1437",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6011,7 +6105,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4958.99, "z": -12061.85 }, "rotation": 1.225 },
       "id": "natlan-waypoint-1438",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6020,7 +6115,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4741.99, "z": -11079.85 }, "rotation": 0.5095 },
       "id": "natlan-waypoint-1439",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6029,7 +6125,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4252.99, "z": -12192.85 }, "rotation": -2.5314 },
       "id": "natlan-waypoint-1440",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6038,7 +6135,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -5642.99, "z": -12272.85 }, "rotation": 1.3621 },
       "id": "natlan-waypoint-1448",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6047,7 +6145,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2243.99, "z": -10691.43 }, "rotation": 1.4754 },
       "id": "natlan-waypoint-1449",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6056,7 +6155,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4052.99, "z": -10549.85 }, "rotation": 2.0043 },
       "id": "natlan-waypoint-1465",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6065,7 +6165,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -2081.55, "z": -11540.75 }, "rotation": -0.7459 },
       "id": "natlan-waypoint-1477",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6074,7 +6175,8 @@
       "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3747.99, "z": -10861.85 }, "rotation": 2.6177 },
       "id": "natlan-waypoint-1480",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6083,7 +6185,8 @@
       "areaId": "ochkanatlan",
       "arrival": { "heightOffset": 0, "position": { "x": -1918.76, "z": -10454.73 }, "rotation": 1.245 },
       "id": "natlan-waypoint-1490",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6092,7 +6195,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -5530.89, "z": -13220.35 }, "rotation": 1.358 },
       "id": "natlan-waypoint-1518",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6101,7 +6205,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4756.78, "z": -11654.98 }, "rotation": 0.7894 },
       "id": "natlan-waypoint-1526",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6110,7 +6215,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -4694.34, "z": -10911.13 }, "rotation": 1.5504 },
       "id": "natlan-waypoint-1535",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6119,7 +6225,8 @@
       "areaId": "atocpan",
       "arrival": { "heightOffset": 0, "position": { "x": -5205.25, "z": -11630.89 }, "rotation": 2.9799 },
       "id": "natlan-waypoint-1542",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6128,7 +6235,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1509.69, "z": -15021.96 }, "rotation": 0.355 },
       "id": "natlan-waypoint-1592",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6137,7 +6245,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1419.06, "z": -15246.03 }, "rotation": 0.6787 },
       "id": "natlan-waypoint-1593",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6146,7 +6255,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1561.77, "z": -15172.35 }, "rotation": 2.5196 },
       "id": "natlan-waypoint-1594",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6155,7 +6265,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1468.76, "z": -15421.1 }, "rotation": 1.913 },
       "id": "natlan-waypoint-1595",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6164,7 +6275,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1123.15, "z": -15380.58 }, "rotation": -1.9207 },
       "id": "natlan-waypoint-1596",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6173,7 +6285,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1225.78, "z": -15212.55 }, "rotation": 2.8265 },
       "id": "natlan-waypoint-1597",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6182,7 +6295,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1051.38, "z": -14995.17 }, "rotation": 1.0142 },
       "id": "natlan-waypoint-1598",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6191,7 +6305,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1510.18, "z": -14896.53 }, "rotation": 0.3534 },
       "id": "natlan-waypoint-1600",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6200,7 +6315,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1082.2, "z": -15486.1 }, "rotation": -0.4558 },
       "id": "natlan-waypoint-1602",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6209,7 +6325,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1262.04, "z": -15433.95 }, "rotation": 0.9466 },
       "id": "natlan-waypoint-1603",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6218,7 +6335,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1089.6, "z": -15703.65 }, "rotation": -0.4763 },
       "id": "natlan-waypoint-1604",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6227,7 +6345,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -889.5, "z": -15904.05 }, "rotation": -0.9254 },
       "id": "natlan-waypoint-1605",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6236,7 +6355,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1331.23, "z": -15921.13 }, "rotation": -1.8831 },
       "id": "natlan-waypoint-1606",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6245,7 +6365,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -470.23, "z": -15494.52 }, "rotation": 2.9615 },
       "id": "natlan-waypoint-1607",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6254,7 +6375,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -448.08, "z": -15248.95 }, "rotation": -2.0794 },
       "id": "natlan-waypoint-1609",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6263,7 +6385,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -364.48, "z": -15189.46 }, "rotation": -0.7503 },
       "id": "natlan-waypoint-1610",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6272,7 +6395,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -771.13, "z": -15314.46 }, "rotation": -2.1397 },
       "id": "natlan-waypoint-1611",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6281,7 +6405,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1264.27, "z": -15560.23 }, "rotation": 0.1934 },
       "id": "natlan-waypoint-1643",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6290,7 +6415,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -2223.4, "z": -14882.72 }, "rotation": -2.8956 },
       "id": "natlan-waypoint-1644",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6299,7 +6425,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -1165.05, "z": -15999.99 }, "rotation": 0.5886 },
       "id": "natlan-waypoint-1645",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6308,7 +6435,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -543.95, "z": -16308.63 }, "rotation": -0.6968 },
       "id": "natlan-waypoint-1646",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6317,7 +6445,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -471.05, "z": -16456.33 }, "rotation": 2.7822 },
       "id": "natlan-waypoint-1647",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6326,7 +6455,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -282.48, "z": -16318.92 }, "rotation": -2.9207 },
       "id": "natlan-waypoint-1649",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -6335,7 +6465,8 @@
       "areaId": "easybreeze-holiday-resort",
       "arrival": { "heightOffset": 0, "position": { "x": -259.97, "z": -16467.77 }, "rotation": 0.9251 },
       "id": "natlan-waypoint-1650",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "areaId": "toyac-springs",

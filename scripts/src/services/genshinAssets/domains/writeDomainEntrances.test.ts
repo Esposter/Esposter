@@ -13,7 +13,7 @@ import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWo
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { readExcelTable } from "#src/services/genshinText/readExcelTable";
 import { GameTextKey } from "genshin-text";
-import { DomainKind, LandmarkKind, RegionId } from "genshin-world/definitions";
+import { DomainKind, LandmarkKind, LandmarkModelId, RegionId } from "genshin-world/definitions";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/genshinAssets/shared/readCatalogueAreaPlaceMap"));
@@ -37,6 +37,7 @@ describe(writeDomainEntrances, () => {
   const point: DumpedScenePoint = {
     $type: "Point",
     areaId: 5,
+    gadgetId: 70120001,
     pos: { x: 1470, y: 244, z: -320 },
     titleTextID: GameTextKey.DomainTitle,
     tranPos: { x: 1473.9225, y: 243.6, z: -321.23572 },
@@ -50,6 +51,7 @@ describe(writeDomainEntrances, () => {
     heightOffset: 244,
     id: "domain-entrance-13",
     kind: LandmarkKind.DomainEntrance,
+    modelId: LandmarkModelId.DomainDoor,
     position: { x: 1470, z: 320 },
     rotation: 0,
     titleTextKey: GameTextKey.DomainTitle,

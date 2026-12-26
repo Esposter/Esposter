@@ -1,8 +1,8 @@
 import type { AssetPlacement } from "#src/models/genshinAssets/shared/AssetPlacement";
 
+import { parseLevelOfDetail } from "#src/services/genshinAssets/shared/parseLevelOfDetail";
 import { toGroupKey } from "#src/services/genshinAssets/shared/toGroupKey";
 
-const LEVEL_OF_DETAIL_REGEX = /^(?<part>.+)_Lod(?<level>\d+)$/u;
 // The placements a render draws: a scene places each level of an object's part together under one LOD group, so of
 // Those levels only the finest with a mesh exported is kept, each object on its own: a far tower placed with its coarse
 // Levels alone, or one coarse level standing on its own, is drawn at its finest, not dropped for another tower's finer
@@ -13,15 +13,15 @@ export const selectFinestLevels = (
 ): AssetPlacement[] => {
   const groupLevelMap = new Map<string, number>();
   for (const { father, mesh } of placements) {
-    const groups = LEVEL_OF_DETAIL_REGEX.exec(mesh)?.groups;
-    if (!groups?.part || !checkHasMesh(mesh)) continue;
-    const key = toGroupKey(father, groups.part);
-    const level = Number(groups.level);
+    const levelOfDetail = parseLevelOfDetail(mesh);
+    if (!levelOfDetail || !checkHasMesh(mesh)) continue;
+    const { level, part } = levelOfDetail;
+    const key = toGroupKey(father, part);
     groupLevelMap.set(key, Math.min(level, groupLevelMap.get(key) ?? level));
   }
   return placements.filter(({ father, mesh }) => {
     if (!checkHasMesh(mesh)) return false;
-    const groups = LEVEL_OF_DETAIL_REGEX.exec(mesh)?.groups;
-    return !groups?.part || groupLevelMap.get(toGroupKey(father, groups.part)) === Number(groups.level);
+    const levelOfDetail = parseLevelOfDetail(mesh);
+    return !levelOfDetail || groupLevelMap.get(toGroupKey(father, levelOfDetail.part)) === levelOfDetail.level;
   });
 };

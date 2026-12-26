@@ -41,6 +41,7 @@ export const DerivedAssetSoundEffectMap: Record<DerivedAssetComponent, Record<st
   // References sought list, as a city's do, so it has none yet
   [DerivedAssetComponent.Inazuma]: {},
   [DerivedAssetComponent.Kannazuka]: {},
+  [DerivedAssetComponent.Landmarks]: {},
   [DerivedAssetComponent.LandOfLowerSetekh]: {},
   [DerivedAssetComponent.LandOfUpperSetekh]: {},
   [DerivedAssetComponent.LempoIsle]: {},

@@ -29,7 +29,7 @@ vi.mock(import("node:fs/promises"), async (importOriginal) => ({
 
 const createTransportPoint = (id: string, position: GroundPoint): SceneTransportPoint => {
   const place = { height: 0, position, turnDegrees: 0 };
-  return { ...place, id, stand: place };
+  return { ...place, gadgetId: 0, id, stand: place };
 };
 
 describe(fitInteractiveMap, () => {

@@ -367,6 +367,8 @@ export const MAP_LABELS_KEY: string = `${GameDataset.MapLabels}/subareas`;
 // Holds 201, which the table names Windrise. The point's `areaId` is its level-one area, so it is not this field. The
 // Dump leaves the field out of a point at its default, 0, which names no area
 export const SCENE_POINT_AREA_FIELD = "KGMHCENIDHG";
+// The gadget a scene point stands, by its row in the gadget table
+export const SCENE_POINT_GADGET_FIELD = "gadgetId";
 // The two places a transport point of the scene holds, each by the fields its position and its turn are in: where the
 // Statue, the waypoint or the entrance stands, and where a jump to it lands, a few steps from there
 export const SCENE_POINT_STAND_FIELDS = { position: "pos", rotation: "rot" };
@@ -383,12 +385,12 @@ export const TOWER_BAND_HEIGHT = 2;
 export const TOWER_RADIUS_TOLERANCE = 0.03;
 // A tower's mesh at one level of detail, the tower being its name without the level
 export const TOWER_MESH_REGEX: RegExp = /^(?<part>LoginScene_Build\d+_\d+)_Lod(?<level>\d)$/u;
-// The Statue of The Seven is fitted piece by piece, each piece of its meshes as the statue kit's stacks, their sections
+// A sculpted landmark is fitted piece by piece, each piece of its meshes as the statue kit's stacks, their sections
 // Five centimetres apart: one upright, its radii at 32 angles, or split into as many blades as `STATUE_BLADE_COUNTS`
 // Holds, each along its own length, its radii at 12 angles, a blade of fewer than `STATUE_BLADE_MIN_SAMPLES` of the
 // Piece's samples left out. A piece is read as `STATUE_FIT_SAMPLE_COUNT` points spread over its surface by area, and
 // Each candidate is scored on `STATUE_SCORE_SAMPLE_COUNT` of each surface, its distance over the three centimetres a
-// Pixel of the Windrise reference spans at the statue. Its numbers are kept to the millimetre, since a leaf's blade is
+// Pixel of the Windrise reference spans at its statue. Its numbers are kept to the millimetre, since a leaf's blade is
 // Under a centimetre thick
 export const STATUE_ANGLE_COUNT = 32;
 export const STATUE_SECTION_HEIGHT = 0.05;
@@ -399,6 +401,15 @@ export const STATUE_FIT_SAMPLE_COUNT = 20_000;
 export const STATUE_SCORE_SAMPLE_COUNT = 2000;
 export const STATUE_FIT_DISTANCE_METRES = 0.03;
 export const STATUE_DECIMALS = 3;
+// A fitted stack is thinned while its wall stays within this share of the lesser of its mean radius and its height,
+// Held between the two distances in metres, so a small figure keeps the shape a plinth can lose, and while its colours
+// Stay within the share of a channel
+export const STACK_THIN_SHARE = 0.08;
+export const STACK_THIN_MIN_DISTANCE = 0.008;
+export const STACK_THIN_MAX_DISTANCE = 0.04;
+export const STACK_THIN_COLOUR = 0.1;
+// How many times its mesh's own triangles a part's stacks may draw before the lighter of its two fits is taken
+export const STACK_TRIANGLE_BUDGET = 4.5;
 // A statue's colour at each of its stacks' vertices is the mean of the colours its piece's export textures paint at the
 // Six of the piece's fitted points nearest it, its export material's tint included
 export const STATUE_COLOUR_NEAREST_COUNT = 6;
@@ -418,8 +429,6 @@ export const WEAPON_MIN_SECTION_HEIGHT = 0.0001;
 export const WEAPON_DECIMALS = 4;
 export const WEAPON_SCORE_SAMPLE_COUNT = 1000;
 export const WEAPON_FIT_DISTANCE_METRES = 0.003;
-export const STATUE_MESH_REGEX: RegExp = /^Stages_MdGoddess/u;
-export const STATUE_FIGURE_MESH_REGEX: RegExp = /^Stages_MdGoddess_Lite/u;
 // The great oak as its export's Lod1 meshes: its canopy's clusters grouped from the leaf's card centres by a seeded
 // K-means, the same export always clustering the same way, as many as the shape pass's envelope stops reading nearer
 // At, about five cards a cluster (`Oak.reference`)

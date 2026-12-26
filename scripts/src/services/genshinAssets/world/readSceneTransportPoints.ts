@@ -3,6 +3,7 @@ import type { SceneTransportPoint } from "#src/models/genshinAssets/world/SceneT
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import {
   SCENE_POINT_AREA_FIELD,
+  SCENE_POINT_GADGET_FIELD,
   SCENE_POINT_STAND_FIELDS,
   SCENE_POINT_TRANSPORT_FIELDS,
 } from "#src/services/genshinAssets/shared/constants";
@@ -22,6 +23,7 @@ export const readSceneTransportPoints = async (): Promise<SceneTransportPoint[]>
     const stand = toScenePlace(point, SCENE_POINT_STAND_FIELDS);
     if (!arrival || !stand) return [];
     const area = point[SCENE_POINT_AREA_FIELD];
-    return [{ ...arrival, area: typeof area === "number" ? area : undefined, id, stand }];
+    const gadgetId = point[SCENE_POINT_GADGET_FIELD];
+    return [{ ...arrival, area: typeof area === "number" ? area : undefined, gadgetId, id, stand }];
   });
 };

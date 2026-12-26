@@ -27112,6 +27112,7 @@
       "entryId": 19,
       "id": "domain-entrance-19",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_505",
       "heightOffset": 0,
       "position": { "x": -1983.87, "z": -4279.86 },
@@ -27124,6 +27125,7 @@
       "entryId": 20,
       "id": "domain-entrance-20",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_507",
       "heightOffset": 0,
       "position": { "x": -2454.52, "z": -3476.78 },
@@ -27136,6 +27138,7 @@
       "entryId": 21,
       "id": "domain-entrance-21",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_509",
       "heightOffset": 0,
       "position": { "x": -3638.44, "z": -4740.72 },
@@ -27148,6 +27151,7 @@
       "entryId": 22,
       "id": "domain-entrance-22",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_758",
       "heightOffset": 0,
       "position": { "x": -3296.32, "z": -5556.6 },
@@ -27160,6 +27164,7 @@
       "entryId": 23,
       "id": "domain-entrance-23",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoor",
       "titleTextKey": "UI_DUNGEON_ENTRY_803",
       "heightOffset": 0,
       "position": { "x": -1962.38, "z": -7319.68 },
@@ -27196,7 +27201,8 @@
       "areaId": "lokapala-jungle",
       "arrival": { "heightOffset": 0, "position": { "x": -1894.04, "z": -3609.47 }, "rotation": -1.8975 },
       "id": "sumeru-seven-statue-462",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeru"
     },
     {
       "heightOffset": 0,
@@ -27205,7 +27211,8 @@
       "areaId": "ardravi-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3313.47, "z": -3834.74 }, "rotation": 1.5708 },
       "id": "sumeru-seven-statue-463",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeru"
     },
     {
       "heightOffset": 0,
@@ -27214,7 +27221,8 @@
       "areaId": "vanarana",
       "arrival": { "heightOffset": 0, "position": { "x": -1987.57, "z": -4720.46 }, "rotation": -1.8478 },
       "id": "sumeru-seven-statue-464",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeru"
     },
     {
       "heightOffset": 0,
@@ -27223,7 +27231,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -3063.9, "z": -4664.77 }, "rotation": 1.7619 },
       "id": "sumeru-seven-statue-465",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeru"
     },
     {
       "heightOffset": 0,
@@ -27232,7 +27241,8 @@
       "areaId": "avidya-forest",
       "arrival": { "heightOffset": 0, "position": { "x": -2713.91, "z": -3564.73 }, "rotation": -0.0794 },
       "id": "sumeru-seven-statue-471",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeru"
     },
     {
       "heightOffset": 0,
@@ -27241,7 +27251,8 @@
       "areaId": "lost-nursery",
       "arrival": { "heightOffset": 0, "position": { "x": -2608.99, "z": -5288.85 }, "rotation": -2.7051 },
       "id": "sumeru-seven-statue-472",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeru"
     },
     {
       "heightOffset": 0,
@@ -27250,7 +27261,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -3878.9, "z": -5260.25 }, "rotation": 0.1538 },
       "id": "sumeru-seven-statue-534",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeruDesert"
     },
     {
       "heightOffset": 0,
@@ -27259,7 +27271,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4051.05, "z": -6261.3 }, "rotation": 0.3327 },
       "id": "sumeru-seven-statue-535",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeruDesert"
     },
     {
       "heightOffset": 0,
@@ -27268,7 +27281,8 @@
       "areaId": "land-of-upper-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -4804.66, "z": -5737.89 }, "rotation": 0.0916 },
       "id": "sumeru-seven-statue-536",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeruDesert"
     },
     {
       "heightOffset": 0,
@@ -27277,7 +27291,8 @@
       "areaId": "vissudha-field",
       "arrival": { "heightOffset": 0, "position": { "x": -2480.66, "z": -4519.96 }, "rotation": -0.1553 },
       "id": "sumeru-seven-statue-625",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeru"
     },
     {
       "heightOffset": 0,
@@ -27286,7 +27301,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -3477.07, "z": -6331.27 }, "rotation": -1.2024 },
       "id": "sumeru-seven-statue-629",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeruDesert"
     },
     {
       "heightOffset": 0,
@@ -27295,7 +27311,8 @@
       "areaId": "gavireh-lajavard",
       "arrival": { "heightOffset": 0, "position": { "x": -1409.87, "z": -7454.86 }, "rotation": 0.0225 },
       "id": "sumeru-seven-statue-744",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeruDesert"
     },
     {
       "heightOffset": 0,
@@ -27304,7 +27321,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -1271.19, "z": -7209.57 }, "rotation": 3.0705 },
       "id": "sumeru-seven-statue-811",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSumeruDesert"
     },
     {
       "heightOffset": 0,
@@ -27313,7 +27331,8 @@
       "areaId": "lost-nursery",
       "arrival": { "heightOffset": 0, "position": { "x": -2500.8, "z": -4959.95 }, "rotation": 0.0256 },
       "id": "sumeru-waypoint-480",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27322,7 +27341,8 @@
       "areaId": "lost-nursery",
       "arrival": { "heightOffset": 0, "position": { "x": -2463.24, "z": -5110.82 }, "rotation": 2.8733 },
       "id": "sumeru-waypoint-481",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27331,7 +27351,8 @@
       "areaId": "avidya-forest",
       "arrival": { "heightOffset": 0, "position": { "x": -2266.99, "z": -4137.85 }, "rotation": 0.4957 },
       "id": "sumeru-waypoint-482",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27340,7 +27361,8 @@
       "areaId": "lokapala-jungle",
       "arrival": { "heightOffset": 0, "position": { "x": -1880, "z": -4070.89 }, "rotation": 1.8347 },
       "id": "sumeru-waypoint-483",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27349,7 +27371,8 @@
       "areaId": "lokapala-jungle",
       "arrival": { "heightOffset": 0, "position": { "x": -1883.24, "z": -3749.98 }, "rotation": -0.5046 },
       "id": "sumeru-waypoint-484",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27358,7 +27381,8 @@
       "areaId": "lokapala-jungle",
       "arrival": { "heightOffset": 0, "position": { "x": -1745.8, "z": -3667.06 }, "rotation": 1.4835 },
       "id": "sumeru-waypoint-485",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27367,7 +27391,8 @@
       "areaId": "vissudha-field",
       "arrival": { "heightOffset": 0, "position": { "x": -2054.06, "z": -5192.85 }, "rotation": -2.3282 },
       "id": "sumeru-waypoint-486",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27376,7 +27401,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -2800.99, "z": -4471.85 }, "rotation": -1.0766 },
       "id": "sumeru-waypoint-487",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27385,7 +27411,8 @@
       "areaId": "vissudha-field",
       "arrival": { "heightOffset": 0, "position": { "x": -2386.8, "z": -4972.72 }, "rotation": 0.5372 },
       "id": "sumeru-waypoint-488",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27394,7 +27421,8 @@
       "areaId": "vanarana",
       "arrival": { "heightOffset": 0, "position": { "x": -2078.97, "z": -4521.41 }, "rotation": -0.0942 },
       "id": "sumeru-waypoint-489",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27403,7 +27431,8 @@
       "areaId": "vissudha-field",
       "arrival": { "heightOffset": 0, "position": { "x": -2488.35, "z": -4758.25 }, "rotation": 0.3368 },
       "id": "sumeru-waypoint-490",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27412,7 +27441,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -2878.74, "z": -5260.94 }, "rotation": 2.5694 },
       "id": "sumeru-waypoint-491",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27421,7 +27451,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -3691.64, "z": -4586.14 }, "rotation": 2.0239 },
       "id": "sumeru-waypoint-492",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27430,7 +27461,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -3306.85, "z": -4906.75 }, "rotation": -1.8446 },
       "id": "sumeru-waypoint-493",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27439,7 +27471,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -3882.99, "z": -4813.85 }, "rotation": -2.8354 },
       "id": "sumeru-waypoint-494",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27448,7 +27481,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -3359.99, "z": -4702.85 }, "rotation": 2.2166 },
       "id": "sumeru-waypoint-495",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27457,7 +27491,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -3469.98, "z": -4744.86 }, "rotation": 2.6397 },
       "id": "sumeru-waypoint-496",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27466,7 +27501,8 @@
       "areaId": "ardravi-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3105.81, "z": -4061.31 }, "rotation": -1.68 },
       "id": "sumeru-waypoint-497",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27475,7 +27511,8 @@
       "areaId": "avidya-forest",
       "arrival": { "heightOffset": 0, "position": { "x": -2906.23, "z": -3899.05 }, "rotation": 1.0647 },
       "id": "sumeru-waypoint-498",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27484,7 +27521,8 @@
       "areaId": "ardravi-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3679.77, "z": -4073.63 }, "rotation": -0.3002 },
       "id": "sumeru-waypoint-499",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27493,7 +27531,8 @@
       "areaId": "ardravi-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3824.88, "z": -3946.69 }, "rotation": 2.9553 },
       "id": "sumeru-waypoint-500",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27502,7 +27541,8 @@
       "areaId": "ardravi-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3086.99, "z": -3555.85 }, "rotation": 1.1849 },
       "id": "sumeru-waypoint-502",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27511,7 +27551,8 @@
       "areaId": "ardravi-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3488.99, "z": -3555.85 }, "rotation": -0.4692 },
       "id": "sumeru-waypoint-517",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27520,7 +27561,8 @@
       "areaId": "ardravi-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3371.99, "z": -3779.85 }, "rotation": -0.1411 },
       "id": "sumeru-waypoint-518",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27529,7 +27571,8 @@
       "areaId": "ardravi-valley",
       "arrival": { "heightOffset": 0, "position": { "x": -3569.74, "z": -3513.15 }, "rotation": -1.2325 },
       "id": "sumeru-waypoint-519",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27538,7 +27581,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -4053.54, "z": -5344.94 }, "rotation": 0.01 },
       "id": "sumeru-waypoint-537",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27547,7 +27591,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -4354.3, "z": -5303.43 }, "rotation": 0.3214 },
       "id": "sumeru-waypoint-538",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27556,7 +27601,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -4234.73, "z": -5958.79 }, "rotation": 0.0321 },
       "id": "sumeru-waypoint-539",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27565,7 +27611,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -4344.48, "z": -5718.73 }, "rotation": -0.0819 },
       "id": "sumeru-waypoint-540",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27574,7 +27621,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -3684.74, "z": -6316.63 }, "rotation": -1.2767 },
       "id": "sumeru-waypoint-541",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27583,7 +27631,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -3324.02, "z": -6044.46 }, "rotation": 2.9748 },
       "id": "sumeru-waypoint-542",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27592,7 +27641,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -3763.98, "z": -5676.89 }, "rotation": 0.3745 },
       "id": "sumeru-waypoint-543",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27601,7 +27651,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4240.85, "z": -6435.55 }, "rotation": 0 },
       "id": "sumeru-waypoint-544",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27610,7 +27661,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4676.93, "z": -6417.04 }, "rotation": 0 },
       "id": "sumeru-waypoint-545",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27619,7 +27671,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4508.33, "z": -6825.42 }, "rotation": 0 },
       "id": "sumeru-waypoint-546",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27628,7 +27681,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4335.77, "z": -6918 }, "rotation": -0.7201 },
       "id": "sumeru-waypoint-547",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27637,7 +27691,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -3942.6, "z": -6807.52 }, "rotation": 1.2373 },
       "id": "sumeru-waypoint-548",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27646,7 +27701,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4335.56, "z": -6644.66 }, "rotation": -1.5708 },
       "id": "sumeru-waypoint-549",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27655,7 +27711,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4731.27, "z": -6983.34 }, "rotation": -2.1004 },
       "id": "sumeru-waypoint-550",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27664,7 +27721,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4014.83, "z": -7241.81 }, "rotation": -2.1886 },
       "id": "sumeru-waypoint-551",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27673,7 +27731,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4239.72, "z": -6665.14 }, "rotation": -0.0078 },
       "id": "sumeru-waypoint-552",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27682,7 +27741,8 @@
       "areaId": "land-of-upper-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -4622.32, "z": -6077.47 }, "rotation": -0.5171 },
       "id": "sumeru-waypoint-553",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27691,7 +27751,8 @@
       "areaId": "land-of-upper-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -4615.26, "z": -5658.81 }, "rotation": -0.5781 },
       "id": "sumeru-waypoint-555",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27700,7 +27761,8 @@
       "areaId": "land-of-upper-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -4872.32, "z": -5898.49 }, "rotation": 1.4616 },
       "id": "sumeru-waypoint-557",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27709,7 +27771,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -3987.25, "z": -5644.42 }, "rotation": 2.3704 },
       "id": "sumeru-waypoint-558",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27718,7 +27781,8 @@
       "areaId": "avidya-forest",
       "arrival": { "heightOffset": 0, "position": { "x": -2306.31, "z": -3960.95 }, "rotation": 0.3433 },
       "id": "sumeru-waypoint-575",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27727,7 +27791,8 @@
       "areaId": "lost-nursery",
       "arrival": { "heightOffset": 0, "position": { "x": -2620.61, "z": -5082.79 }, "rotation": -0.2497 },
       "id": "sumeru-waypoint-577",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27736,7 +27801,8 @@
       "areaId": "avidya-forest",
       "arrival": { "heightOffset": 0, "position": { "x": -2513.28, "z": -3734.05 }, "rotation": -1.5845 },
       "id": "sumeru-waypoint-586",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27745,7 +27811,8 @@
       "areaId": "lokapala-jungle",
       "arrival": { "heightOffset": 0, "position": { "x": -1782.79, "z": -3346.85 }, "rotation": 0.8447 },
       "id": "sumeru-waypoint-587",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27754,7 +27821,8 @@
       "areaId": "avidya-forest",
       "arrival": { "heightOffset": 0, "position": { "x": -2320.56, "z": -3487.29 }, "rotation": -0.8611 },
       "id": "sumeru-waypoint-588",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27763,7 +27831,8 @@
       "areaId": "avidya-forest",
       "arrival": { "heightOffset": 0, "position": { "x": -2651.22, "z": -3968.7 }, "rotation": -0.9466 },
       "id": "sumeru-waypoint-589",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27772,7 +27841,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -3553.99, "z": -5136.85 }, "rotation": -1.7623 },
       "id": "sumeru-waypoint-599",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27781,7 +27851,8 @@
       "areaId": "vissudha-field",
       "arrival": { "heightOffset": 0, "position": { "x": -2245.3, "z": -4364.3 }, "rotation": 1.9806 },
       "id": "sumeru-waypoint-602",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27790,7 +27861,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -2676.99, "z": -4858.85 }, "rotation": -0.3432 },
       "id": "sumeru-waypoint-603",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27799,7 +27871,8 @@
       "areaId": "vissudha-field",
       "arrival": { "heightOffset": 0, "position": { "x": -2603.24, "z": -4334.98 }, "rotation": 2.4127 },
       "id": "sumeru-waypoint-604",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27808,7 +27881,8 @@
       "areaId": "lokapala-jungle",
       "arrival": { "heightOffset": 0, "position": { "x": -2034.05, "z": -3799.1 }, "rotation": 1.8675 },
       "id": "sumeru-waypoint-605",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27817,7 +27891,8 @@
       "areaId": "lokapala-jungle",
       "arrival": { "heightOffset": 0, "position": { "x": -1540.3, "z": -3676.99 }, "rotation": 2.0246 },
       "id": "sumeru-waypoint-606",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27826,7 +27901,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -2968.99, "z": -4402.85 }, "rotation": 0.0433 },
       "id": "sumeru-waypoint-612",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27835,7 +27911,8 @@
       "areaId": "avidya-forest",
       "arrival": { "heightOffset": 0, "position": { "x": -2453.72, "z": -3918.47 }, "rotation": -0.391 },
       "id": "sumeru-waypoint-615",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27844,7 +27921,8 @@
       "areaId": "avidya-forest",
       "arrival": { "heightOffset": 0, "position": { "x": -2181.99, "z": -4143.85 }, "rotation": -3.1364 },
       "id": "sumeru-waypoint-616",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27853,7 +27931,8 @@
       "areaId": "vissudha-field",
       "arrival": { "heightOffset": 0, "position": { "x": -2218, "z": -4557.85 }, "rotation": -1.2084 },
       "id": "sumeru-waypoint-623",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27862,7 +27941,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -3915.34, "z": -5363.12 }, "rotation": -1.0988 },
       "id": "sumeru-waypoint-626",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27871,7 +27951,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -3352.79, "z": -6687.34 }, "rotation": 0.2401 },
       "id": "sumeru-waypoint-631",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27880,7 +27961,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -3121.93, "z": -6754.29 }, "rotation": -1.0549 },
       "id": "sumeru-waypoint-632",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27889,7 +27971,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -3197.15, "z": -7026.6 }, "rotation": 2.0786 },
       "id": "sumeru-waypoint-633",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27898,7 +27981,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2961.46, "z": -5839.12 }, "rotation": -1.7632 },
       "id": "sumeru-waypoint-634",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27907,7 +27991,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2869.66, "z": -6032.08 }, "rotation": -2.3085 },
       "id": "sumeru-waypoint-635",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27916,7 +28001,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2388.66, "z": -6435.46 }, "rotation": 3.0378 },
       "id": "sumeru-waypoint-636",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27925,7 +28011,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2536.79, "z": -5859.36 }, "rotation": -3.1041 },
       "id": "sumeru-waypoint-637",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27934,7 +28021,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2410.12, "z": -5540.02 }, "rotation": 0.4353 },
       "id": "sumeru-waypoint-638",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27943,7 +28031,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -3226.01, "z": -6464.06 }, "rotation": -2.3347 },
       "id": "sumeru-waypoint-639",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27952,7 +28041,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2151.39, "z": -5961.12 }, "rotation": -0.1862 },
       "id": "sumeru-waypoint-640",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27961,7 +28051,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2596.34, "z": -6957.12 }, "rotation": 0.4498 },
       "id": "sumeru-waypoint-641",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27970,7 +28061,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2087.35, "z": -6567.77 }, "rotation": -2.6076 },
       "id": "sumeru-waypoint-642",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -27979,7 +28071,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2294.22, "z": -6851.12 }, "rotation": 0.6821 },
       "id": "sumeru-waypoint-643",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27988,7 +28081,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2586.85, "z": -6221.14 }, "rotation": 3.0422 },
       "id": "sumeru-waypoint-644",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -27997,7 +28091,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2655.81, "z": -6685.07 }, "rotation": 0.0015 },
       "id": "sumeru-waypoint-645",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28006,7 +28101,8 @@
       "areaId": "vissudha-field",
       "arrival": { "heightOffset": 0, "position": { "x": -2127.8, "z": -5309.64 }, "rotation": 3.0345 },
       "id": "sumeru-waypoint-652",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28015,7 +28111,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4555.7, "z": -7010.77 }, "rotation": -2.7508 },
       "id": "sumeru-waypoint-653",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28024,7 +28121,8 @@
       "areaId": "ashavan-realm",
       "arrival": { "heightOffset": 0, "position": { "x": -3623.99, "z": -4395.85 }, "rotation": -3.1032 },
       "id": "sumeru-waypoint-655",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28033,7 +28131,8 @@
       "areaId": "lokapala-jungle",
       "arrival": { "heightOffset": 0, "position": { "x": -1784.2, "z": -4194.36 }, "rotation": -1.0533 },
       "id": "sumeru-waypoint-665",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28042,7 +28141,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2686.99, "z": -6206.8 }, "rotation": 1.8383 },
       "id": "sumeru-waypoint-666",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28051,7 +28151,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2400.13, "z": -6760.54 }, "rotation": -0.6759 },
       "id": "sumeru-waypoint-667",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28060,7 +28161,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -2710.44, "z": -7310.38 }, "rotation": -2.2248 },
       "id": "sumeru-waypoint-668",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28069,7 +28171,8 @@
       "areaId": "land-of-upper-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -4601.39, "z": -5476.9 }, "rotation": -1.3214 },
       "id": "sumeru-waypoint-691",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28078,7 +28181,8 @@
       "areaId": "hypostyle-desert",
       "arrival": { "heightOffset": 0, "position": { "x": -4465.7, "z": -6062.67 }, "rotation": -0.6339 },
       "id": "sumeru-waypoint-702",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28087,7 +28191,8 @@
       "areaId": "land-of-lower-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -3556.02, "z": -5538.71 }, "rotation": -2.0155 },
       "id": "sumeru-waypoint-703",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28096,7 +28201,8 @@
       "areaId": "land-of-upper-setekh",
       "arrival": { "heightOffset": 0, "position": { "x": -5071.99, "z": -6057.88 }, "rotation": -1.9571 },
       "id": "sumeru-waypoint-706",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28105,7 +28211,8 @@
       "areaId": "gavireh-lajavard",
       "arrival": { "heightOffset": 0, "position": { "x": -1337.7, "z": -7946.71 }, "rotation": -2.1455 },
       "id": "sumeru-waypoint-745",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28114,7 +28221,8 @@
       "areaId": "gavireh-lajavard",
       "arrival": { "heightOffset": 0, "position": { "x": -1547.07, "z": -7876.42 }, "rotation": -0.1221 },
       "id": "sumeru-waypoint-746",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28123,7 +28231,8 @@
       "areaId": "gavireh-lajavard",
       "arrival": { "heightOffset": 0, "position": { "x": -1412.41, "z": -7625.29 }, "rotation": 2.7379 },
       "id": "sumeru-waypoint-747",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28132,7 +28241,8 @@
       "areaId": "gavireh-lajavard",
       "arrival": { "heightOffset": 0, "position": { "x": -1213.88, "z": -8013.95 }, "rotation": 2.8633 },
       "id": "sumeru-waypoint-748",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28141,7 +28251,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -1151.03, "z": -7606.65 }, "rotation": 2.9038 },
       "id": "sumeru-waypoint-749",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28150,7 +28261,8 @@
       "areaId": "gavireh-lajavard",
       "arrival": { "heightOffset": 0, "position": { "x": -1164.41, "z": -7882.26 }, "rotation": -2.8418 },
       "id": "sumeru-waypoint-750",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28159,7 +28271,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -1448.88, "z": -6965.99 }, "rotation": 1.643 },
       "id": "sumeru-waypoint-751",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28168,7 +28281,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -1034.03, "z": -7327.26 }, "rotation": -1.4965 },
       "id": "sumeru-waypoint-752",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28177,7 +28291,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -1147.48, "z": -7260.85 }, "rotation": 0.0476 },
       "id": "sumeru-waypoint-753",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28186,7 +28301,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -1068.26, "z": -7590.73 }, "rotation": -0.986 },
       "id": "sumeru-waypoint-754",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28195,7 +28311,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -1091.62, "z": -7057.03 }, "rotation": -1.4222 },
       "id": "sumeru-waypoint-764",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28204,7 +28321,8 @@
       "areaId": "gavireh-lajavard",
       "arrival": { "heightOffset": 0, "position": { "x": -1887.51, "z": -7427.86 }, "rotation": -1.7164 },
       "id": "sumeru-waypoint-767",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28213,7 +28331,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -3653.9, "z": -6798.63 }, "rotation": 1.2752 },
       "id": "sumeru-waypoint-782",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28222,7 +28341,8 @@
       "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -3537.33, "z": -7090.62 }, "rotation": -0.2625 },
       "id": "sumeru-waypoint-783",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "WaypointDesert"
     },
     {
       "heightOffset": 0,
@@ -28231,7 +28351,8 @@
       "areaId": "gavireh-lajavard",
       "arrival": { "heightOffset": 0, "position": { "x": -1505.94, "z": -8084.34 }, "rotation": -2.7807 },
       "id": "sumeru-waypoint-797",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28240,7 +28361,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -1359.31, "z": -6991.49 }, "rotation": -1.8433 },
       "id": "sumeru-waypoint-798",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28249,7 +28371,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -1468.4, "z": -7156.62 }, "rotation": 1.3134 },
       "id": "sumeru-waypoint-855",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28258,7 +28381,8 @@
       "areaId": "gavireh-lajavard",
       "arrival": { "heightOffset": 0, "position": { "x": -2218.1, "z": -7265.1 }, "rotation": -0.881 },
       "id": "sumeru-waypoint-887",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28267,7 +28391,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -442.39, "z": -6760.07 }, "rotation": -2.6482 },
       "id": "sumeru-waypoint-912",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28276,7 +28401,8 @@
       "areaId": "realm-of-farakhkert",
       "arrival": { "heightOffset": 0, "position": { "x": -679.89, "z": -7257.86 }, "rotation": -3.0523 },
       "id": "sumeru-waypoint-1021",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -28285,7 +28411,8 @@
       "areaId": "lokapala-jungle",
       "arrival": { "heightOffset": 0, "position": { "x": -1485.45, "z": -4545.54 }, "rotation": -2.7435 },
       "id": "sumeru-waypoint-1240",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     }
   ],
   "residents": [

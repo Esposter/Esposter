@@ -16,6 +16,7 @@ describe("worldRiversScene", () => {
       enemyCamps: [],
       goToPlaces: [],
       id: RegionId.Mondstadt,
+      landmarkModelMap: new Map(),
       landmarks: [],
       outcropPlaces: [],
       regionPalettes: {},

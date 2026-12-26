@@ -40,7 +40,6 @@ flowchart TD
 - **Offer and Offer All make the same offer** — the model offers every held Oculus at once, so both pills emit the one offer until the game's split between a single offer and all is modelled.
 - **The resonating light's length and how long it holds the player are not built** — the resonance is instant. The nearest clip found is of another statue, so the measures wait on a recording of Windrise's statue.
 - **The Traveler's constellations for her element are not given yet** — they come with the [constellations](../../../changes/genshin-constellations/design.md) design.
-- **Every region's statue wears Mondstadt's form** — each region holds its statues, and `Landmarks` draws Windrise's fitted statue at each until a nation's own record reaches it ([genshin-assets-world](../../../changes/genshin-assets-world/tasks.md), task 2.3). A Statue of the New Moon stands as a pillar until its own kit is built ([exploring](../exploring/design.md)).
 
 ## Key files
 

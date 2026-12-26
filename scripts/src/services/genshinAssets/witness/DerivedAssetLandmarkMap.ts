@@ -78,6 +78,7 @@ export const DerivedAssetLandmarkMap: Record<DerivedAssetComponent, Record<strin
     },
   },
   [DerivedAssetComponent.Kannazuka]: {},
+  [DerivedAssetComponent.Landmarks]: {},
   [DerivedAssetComponent.LandOfLowerSetekh]: {},
   [DerivedAssetComponent.LandOfUpperSetekh]: {},
   [DerivedAssetComponent.LempoIsle]: {},

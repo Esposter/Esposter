@@ -3,7 +3,7 @@
   "gameVersion": "7.3.0",
   "operatingSystem": { "platform": "win32", "release": "10.0.19045", "version": "Windows 10 Home" },
   "producer": {
-    "commit": "8697f86446811598ca291278db26fcdf25dd8411",
+    "commit": "4c32d8234120ab947a985cab46ec70a8b821296d",
     "isDirty": true,
     "producerPaths": [
       "scripts/src/models/genshinAssets",

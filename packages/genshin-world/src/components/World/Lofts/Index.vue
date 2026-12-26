@@ -83,7 +83,10 @@ const syncLampLight = (lamps: readonly Lamp[]) => {
 };
 // The collider follows the regions in reach, and a region gone out of it frees what its lofts hold on the GPU
 const syncRegionLofts = (drawnRegionLofts: readonly RegionLofts[]) => {
-  landmarkCollider.syncPlacedGeometries(drawnRegionLofts.flatMap(({ placedLofts }) => placedLofts));
+  landmarkCollider.syncPlacedGeometries(
+    "lofts",
+    drawnRegionLofts.flatMap(({ placedLofts }) => placedLofts),
+  );
   for (const [record, regionLofts] of recordRegionLoftsMap)
     if (!drawnRegionLofts.includes(regionLofts)) {
       for (const mesh of regionLofts.meshes) mesh.dispose();

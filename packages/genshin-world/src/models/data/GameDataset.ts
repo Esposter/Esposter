@@ -38,6 +38,7 @@ export const GameDataset = {
   Items: "items",
   Kits: "kits",
   KitSources: "kitSources",
+  LandmarkModels: "landmarkModels",
   LeyLine: "leyLine",
   LoadingScreens: "loadingScreens",
   LoadingTipText: "loadingTipText",

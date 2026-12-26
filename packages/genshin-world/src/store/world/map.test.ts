@@ -21,6 +21,7 @@ import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 import { readMondstadtExplorationAreas } from "#src/services/exploration/readMondstadtExplorationAreas";
 import { EMPTY_INVENTORY, EMPTY_WALLET, MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
@@ -133,6 +134,7 @@ describe(useWorldMapStore, () => {
     heightOffset: 0,
     id: "c",
     kind: LandmarkKind.StatueOfTheSeven,
+    modelId: LandmarkModelId.StatueMondstadt,
     position: { x: 20, z: 0 },
     rotation: 0,
   };
@@ -144,6 +146,7 @@ describe(useWorldMapStore, () => {
     heightOffset: 0,
     id: `${REGION_ID}-waypoint-${TRANS_POINT_ID}`,
     kind: LandmarkKind.TeleportWaypoint,
+    modelId: LandmarkModelId.Waypoint,
     position: { x: 500, z: 0 },
     rotation: 0,
   };
@@ -553,6 +556,7 @@ describe(useWorldMapStore, () => {
       heightOffset: 0,
       id: "e",
       kind: LandmarkKind.StatueOfTheNewMoon,
+      modelId: LandmarkModelId.StatueNewMoonFirst,
       position: { x: 700, z: 0 },
       rotation: 0,
     };

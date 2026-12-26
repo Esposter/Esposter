@@ -1862,6 +1862,108 @@
       "scope": "items/reliquarySets",
       "sha256": "3d71b5201ade32dbbdca8523e024478e8568c592e2052dec1e27e4141c9525d4"
     },
+    "landmarkModels/DomainDoor": {
+      "bytes": 29535,
+      "extension": ".json",
+      "scope": "landmarkModels/DomainDoor",
+      "sha256": "83fc689144fc3aa310d9a4bcf685b104b9515f0b8949844ad35cf53acdcaed19"
+    },
+    "landmarkModels/DomainDoorNorthern": {
+      "bytes": 29670,
+      "extension": ".json",
+      "scope": "landmarkModels/DomainDoorNorthern",
+      "sha256": "758a349b6c7c45676044052f0aca8b0450394facb631d8cab468b4c8afc1b3b4"
+    },
+    "landmarkModels/DomainDoorTemple": {
+      "bytes": 40530,
+      "extension": ".json",
+      "scope": "landmarkModels/DomainDoorTemple",
+      "sha256": "dc97592baf002c5e6319179670b3286f74daf25fc6974bef55822927ba679261"
+    },
+    "landmarkModels/StatueFontaine": {
+      "bytes": 360077,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueFontaine",
+      "sha256": "06dd7b5bcc6af63975d43cc1f5272b4fea51449fd7042813588b435fab24440a"
+    },
+    "landmarkModels/StatueInazuma": {
+      "bytes": 429148,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueInazuma",
+      "sha256": "30ab647ca5ec3091f6b4e284346ccba3db044d3bb7c4d100a206bbbe83483087"
+    },
+    "landmarkModels/StatueLiyue": {
+      "bytes": 361167,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueLiyue",
+      "sha256": "752b70c7af60a2943108957e05818875a287b5e6d12992f19a2cce8146275b25"
+    },
+    "landmarkModels/StatueMondstadt": {
+      "bytes": 393639,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueMondstadt",
+      "sha256": "dd3b7f78b4ff7dc4a07bf739c1281f7617b0396605fc9207807695089c7bb5d6"
+    },
+    "landmarkModels/StatueNatlan": {
+      "bytes": 433677,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueNatlan",
+      "sha256": "1640573cbd1fe436d5a58339162913de2ed135bfd906fbe25d68caab21e0a3ba"
+    },
+    "landmarkModels/StatueNewMoonFirst": {
+      "bytes": 552145,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueNewMoonFirst",
+      "sha256": "5221d514fe1d420d929b6ab95ce59ee602f4471a6a137656f1ff147afd7124b3"
+    },
+    "landmarkModels/StatueNewMoonSecond": {
+      "bytes": 1216388,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueNewMoonSecond",
+      "sha256": "419c0b7560d326981166832e8ba95f2fccb97e46e876b4dc5c270a83ca139711"
+    },
+    "landmarkModels/StatueNewMoonThird": {
+      "bytes": 1700699,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueNewMoonThird",
+      "sha256": "67c050ace82e92742baf21429dfd9bea4d2519704fc0d041100ced786156b870"
+    },
+    "landmarkModels/StatueSnezhnaya": {
+      "bytes": 448146,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueSnezhnaya",
+      "sha256": "cc41a5dc663fcc387c45a02443da2811d5a0104250759ed5ee0b7a3f947646b2"
+    },
+    "landmarkModels/StatueSumeru": {
+      "bytes": 496746,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueSumeru",
+      "sha256": "9842e2f22c7b687ac35683a7df085162eee7440218c156c2a1cf5ebb5b588c1e"
+    },
+    "landmarkModels/StatueSumeruDesert": {
+      "bytes": 498977,
+      "extension": ".json",
+      "scope": "landmarkModels/StatueSumeruDesert",
+      "sha256": "4409ece7029089b0c3089390467db1f8cc2b485108c70f29958833dd20bba3ff"
+    },
+    "landmarkModels/Waypoint": {
+      "bytes": 92261,
+      "extension": ".json",
+      "scope": "landmarkModels/Waypoint",
+      "sha256": "820c4bbf5f410414a00e5eee95c6d4415c3cd17dea6ed2257920dd2f9acafdf7"
+    },
+    "landmarkModels/WaypointDesert": {
+      "bytes": 92663,
+      "extension": ".json",
+      "scope": "landmarkModels/WaypointDesert",
+      "sha256": "ad94c44c6be6ba5766460ce9755d25a0dc96bf66b14d48c7b114a84bf82300f5"
+    },
+    "landmarkModels/WaypointUnderwater": {
+      "bytes": 92257,
+      "extension": ".json",
+      "scope": "landmarkModels/WaypointUnderwater",
+      "sha256": "ec8a2ed02d8b1142ae2ed0a4074c2d15d2968a296d857c288562048bf80e7767"
+    },
     "leyLine/cities": {
       "bytes": 99,
       "extension": ".json",
@@ -3847,12 +3949,6 @@
       "extension": ".json",
       "scope": "windrise/plants",
       "sha256": "946a6e8ffbec3108e329f8b117102f33e66e3f47a69bd34808e8f4b6003d11f6"
-    },
-    "windrise/statue": {
-      "bytes": 614162,
-      "extension": ".json",
-      "scope": "windrise/statue",
-      "sha256": "2c346fc0de7b55f99d25437947864f0db3921662d4952277b9513593b8fd599b"
     },
     "windrise/surfaces": {
       "bytes": 6289,

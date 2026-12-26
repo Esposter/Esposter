@@ -32,6 +32,7 @@ export const DerivedAssetComponent = {
   HypostyleDesert: "hypostyle-desert",
   Inazuma: "inazuma",
   Kannazuka: "kannazuka",
+  Landmarks: "landmarks",
   LandOfLowerSetekh: "land-of-lower-setekh",
   LandOfUpperSetekh: "land-of-upper-setekh",
   LempoIsle: "lempo-isle",

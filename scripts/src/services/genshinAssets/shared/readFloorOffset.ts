@@ -53,7 +53,7 @@ export const readFloorOffset = async (
     }),
   );
   const collider = createLandmarkCollider();
-  collider.syncPlacedGeometries(placedGeometries.flat());
+  collider.syncPlacedGeometries("buildings", placedGeometries.flat());
   return (height, point) => {
     const groundHeight = getWorldHeight(point.x, point.z);
     const pose = { heightOffset: height - originY - groundHeight, point, yaw: 0 };

@@ -1,7 +1,6 @@
 import type { WindriseOak } from "#src/models/windrise/WindriseOak";
 import type { WindrisePaving } from "#src/models/windrise/WindrisePaving";
 import type { WindrisePlant } from "#src/models/windrise/WindrisePlant";
-import type { WindriseStatue } from "#src/models/windrise/WindriseStatue";
 import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
 import type { WindriseWater } from "#src/models/windrise/WindriseWater";
 import type { RegionGround } from "#src/models/world/RegionGround";
@@ -15,7 +14,6 @@ export interface WindriseData {
   oak: WindriseOak;
   paving: WindrisePaving;
   plants: WindrisePlant[];
-  statue: WindriseStatue;
   surfaces: WindriseSurfaces;
   water: WindriseWater;
 }

@@ -1,6 +1,7 @@
 import type { DerivedAssetComponentOptions } from "#src/models/genshinAssets/shared/DerivedAssetComponentOptions";
 
 import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
+import { LandmarkModelRootMap } from "#src/services/genshinAssets/landmarks/LandmarkModelRootMap";
 import {
   AVATAR_ICON_PREFIX,
   LOGIN_DOOR_MESH,
@@ -99,6 +100,8 @@ export const DerivedAssetComponentMap: Record<DerivedAssetComponent, DerivedAsse
   [DerivedAssetComponent.Kannazuka]: DERIVED_WORLD_OPTIONS,
   [DerivedAssetComponent.LandOfLowerSetekh]: DERIVED_WORLD_OPTIONS,
   [DerivedAssetComponent.LandOfUpperSetekh]: DERIVED_WORLD_OPTIONS,
+  // What the game stands at its waypoints, statues and domain doors, each a gadget's prefab, laid out on its own
+  [DerivedAssetComponent.Landmarks]: { roots: Object.values(LandmarkModelRootMap), screen: "WorldScreen" },
   [DerivedAssetComponent.LempoIsle]: DERIVED_WORLD_OPTIONS,
   [DerivedAssetComponent.LiffeyRegion]: DERIVED_WORLD_OPTIONS,
   [DerivedAssetComponent.Lisha]: DERIVED_WORLD_OPTIONS,

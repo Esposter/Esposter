@@ -13,13 +13,13 @@ import { createRegionRuinsFit } from "#src/services/genshinAssets/fit/createRegi
 import { createSoundEffectEntry } from "#src/services/genshinAssets/fit/createSoundEffectEntry";
 import { fitLoginScene } from "#src/services/genshinAssets/fit/fitLoginScene";
 import { fitProps } from "#src/services/genshinAssets/fit/fitProps";
-import { fitRegionStatue } from "#src/services/genshinAssets/fit/fitRegionStatue";
 import { fitRegionWaters } from "#src/services/genshinAssets/fit/fitRegionWaters";
 import { fitRiverCourses } from "#src/services/genshinAssets/fit/fitRiverCourses";
 import { fitWaterfallSheets } from "#src/services/genshinAssets/fit/fitWaterfallSheets";
 import { fitWeaponShapes } from "#src/services/genshinAssets/fit/fitWeaponShapes";
 import { fitWindriseScene } from "#src/services/genshinAssets/fit/fitWindriseScene";
 import { runFits } from "#src/services/genshinAssets/fit/runFits";
+import { fitLandmarkModels } from "#src/services/genshinAssets/landmarks/fitLandmarkModels";
 
 // A region's plants and rocks, the two records every region with rocks fits beside each other
 const createRegionPlantsRocksFits = (region: DerivedAssetComponent) => ({
@@ -49,12 +49,12 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
     ...createRegionPlantsRocksFits(DerivedAssetComponent.Inazuma),
     waterfalls: (fitOptions) => fitWaterfallSheets(DerivedAssetComponent.Inazuma, fitOptions),
   }),
+  [DerivedAssetComponent.Landmarks]: () => fitLandmarkModels(),
   // Its rocks are not fitted yet: its karst and stone forests are built by the Liyue change, and the rest wait on that
   // Split
   [DerivedAssetComponent.Liyue]: createRegionFit(DerivedAssetComponent.Liyue, {
     plants: createRegionPlantsFit(DerivedAssetComponent.Liyue),
     rivers: (fitOptions) => fitRiverCourses(DerivedAssetComponent.Liyue, fitOptions),
-    statue: () => fitRegionStatue(DerivedAssetComponent.Liyue),
     waterfalls: (fitOptions) => fitWaterfallSheets(DerivedAssetComponent.Liyue, fitOptions),
   }),
   [DerivedAssetComponent.Login]: fitLoginScene,
@@ -64,7 +64,6 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
   }),
   [DerivedAssetComponent.Natlan]: createRegionFit(DerivedAssetComponent.Natlan, {
     ...createRegionPlantsRocksFits(DerivedAssetComponent.Natlan),
-    statue: () => fitRegionStatue(DerivedAssetComponent.Natlan),
     waterfalls: (fitOptions) => fitWaterfallSheets(DerivedAssetComponent.Natlan, fitOptions),
   }),
   [DerivedAssetComponent.NodKrai]: createRegionFit(
@@ -77,13 +76,11 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
     "ground-paint": createRegionGroundPaintFit(DerivedAssetComponent.Snezhnaya),
     lofts: createRegionLoftsFit(DerivedAssetComponent.Snezhnaya),
     plants: createRegionPlantsFit(DerivedAssetComponent.Snezhnaya),
-    statue: () => fitRegionStatue(DerivedAssetComponent.Snezhnaya),
     waters: (fitOptions) => fitRegionWaters(DerivedAssetComponent.Snezhnaya, fitOptions),
   }),
   [DerivedAssetComponent.Sumeru]: createRegionFit(DerivedAssetComponent.Sumeru, {
     ...createRegionPlantsRocksFits(DerivedAssetComponent.Sumeru),
     ruins: createRegionRuinsFit(DerivedAssetComponent.Sumeru),
-    statue: () => fitRegionStatue(DerivedAssetComponent.Sumeru),
     waterfalls: (fitOptions) => fitWaterfallSheets(DerivedAssetComponent.Sumeru, fitOptions),
   }),
   // The Traveler's motion: her locomotion clips, each sampled over its own span at the fewest knots the tolerance

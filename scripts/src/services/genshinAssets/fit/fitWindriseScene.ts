@@ -11,7 +11,6 @@ import { fitMapLabels } from "#src/services/genshinAssets/fit/fitMapLabels";
 import { fitRegionCapitals } from "#src/services/genshinAssets/fit/fitRegionCapitals";
 import { fitRegionLandmarks } from "#src/services/genshinAssets/fit/fitRegionLandmarks";
 import { fitRegionPlants } from "#src/services/genshinAssets/fit/fitRegionPlants";
-import { fitRegionStatue } from "#src/services/genshinAssets/fit/fitRegionStatue";
 import { fitSurfaceColours } from "#src/services/genshinAssets/fit/fitSurfaceColours";
 import { fitWindriseOak } from "#src/services/genshinAssets/fit/fitWindriseOak";
 import { fitWindrisePaving } from "#src/services/genshinAssets/fit/fitWindrisePaving";
@@ -34,11 +33,11 @@ import {
 } from "genshin-world/definitions";
 
 // Windrise's parts fitted as our own generators' parameters, each a record under `windrise/`: its ground as hills, its
-// Oak's canopy as clusters and its trunk's taper read off the export, its statue as stacks fitted piece by piece to its
-// Meshes, its families' surface colours and each part's as the export's textures paint them, and its water's level over
-// The oak's foot, the last three exact, and its ground's layers as a field of their shares over its tiles' cells. Its
-// Landmarks' places and turns are written into Mondstadt's region data, every region's capital is placed with them and
-// Every area of the catalogue outlined, round the same origin, since the oak's foot is the whole world's
+// Oak's canopy as clusters and its trunk's taper read off the export, its families' surface colours and each part's as
+// The export's textures paint them, and its water's level over the oak's foot, the last three exact, and its ground's
+// Layers as a field of their shares over its tiles' cells. Its landmarks' places and turns are written into Mondstadt's
+// Region data, every region's capital is placed with them and every area of the catalogue outlined, round the same
+// Origin, since the oak's foot is the whole world's
 export const fitWindriseScene = (only: readonly string[], options: DryRunOptions): Promise<GameDataBuild> =>
   runFits(
     // The fit steps in the order they run, one after the other
@@ -89,7 +88,6 @@ export const fitWindriseScene = (only: readonly string[], options: DryRunOptions
           objects: { [`${GameDataset.Windrise}/plants`]: await fitRegionPlants(DerivedAssetComponent.Windrise) },
         }),
       ],
-      ["statue", () => fitRegionStatue(DerivedAssetComponent.Windrise)],
       // The surfaces record holds the families its reader parses: the grass has no mesh in the exports to read. The
       // Ground's family also holds each of its layers' colours, which the tiles' own cells class
       [

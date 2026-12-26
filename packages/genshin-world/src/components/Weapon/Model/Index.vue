@@ -4,7 +4,7 @@ import type { WeaponShape } from "#src/models/weapon/WeaponShape";
 import { computeWeaponModelPose } from "#src/services/weapon/computeWeaponModelPose";
 import { WEAPON_MODEL_READY_FRAME_COUNT, WEAPON_MODEL_TILT_DEGREES } from "#src/services/weapon/constants";
 import { WINDRISE_RAMP_OPTIONS } from "#src/services/windrise/constants";
-import { createLightUniforms, createRampTexture, createStatueGeometries, createToonMaterial } from "genshin-engine";
+import { createLightUniforms, createRampTexture, createStacksGeometry, createToonMaterial } from "genshin-engine";
 import { Box3, MathUtils } from "three";
 import { SceneGroup, SceneMesh, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
@@ -25,15 +25,9 @@ const material = own(
     rampTexture: own(createRampTexture(WINDRISE_RAMP_OPTIONS)),
   }),
 );
-// The model is one part, so its stacks merge into one geometry
-const geometries = Object.values(
-  createStatueGeometries(weaponShape.stacks.map((stack) => ({ ...stack, part: "weapon" }))),
-).map((geometry) => own(geometry));
-const box = new Box3();
-for (const geometry of geometries) {
-  geometry.computeBoundingBox();
-  if (geometry.boundingBox) box.union(geometry.boundingBox);
-}
+const geometry = own(createStacksGeometry(weaponShape.stacks));
+geometry.computeBoundingBox();
+const box = geometry.boundingBox ?? new Box3();
 const { offset, position, scale } = computeWeaponModelPose(box, lengthShare);
 // The mesh lies along its own z, its tip on the negative side and its flat facing y. It is turned upright with the tip
 // Down, then swung in the plane of the screen
@@ -47,6 +41,6 @@ useSceneFrame(() => {
 
 <template>
   <SceneGroup :position :rotation :scale="[scale, scale, scale]">
-    <SceneMesh v-for="(geometry, index) of geometries" :key="index" :geometry :material :position="offset" />
+    <SceneMesh :geometry :material :position="offset" />
   </SceneGroup>
 </template>

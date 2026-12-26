@@ -11,7 +11,7 @@ const loftRingSchema = z.tuple([
   z.number(),
 ]) satisfies z.ZodType<LoftRing>;
 
-const loftSchema = z.object({
+export const loftSchema = z.object({
   color: z.int().nonnegative(),
   faces: z.array(z.int().nonnegative()).optional(),
   glow: transformTupleShape.position.optional(),

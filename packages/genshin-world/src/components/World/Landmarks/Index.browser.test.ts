@@ -1,9 +1,7 @@
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
-import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 
 import WorldLandmarksScene from "#src/components/World/Landmarks/Index.vue";
-import { DomainKind } from "#src/models/domains/DomainKind";
 import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
@@ -11,7 +9,6 @@ import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createWindriseSurfaces } from "#src/services/windrise/createWindriseSurfaces.fixture";
 import { createLandmarkCollider, createLightUniforms, createWindUniforms } from "genshin-engine";
-import { GameTextKey } from "genshin-text";
 import { BoxGeometry, DataTexture, Group, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
@@ -27,6 +24,7 @@ describe("worldLandmarksScene", () => {
     enemyCamps: [],
     goToPlaces: [],
     id: RegionId.Mondstadt,
+    landmarkModelMap: new Map(),
     landmarks: [offering],
     outcropPlaces: [],
     regionPalettes: {},
@@ -35,7 +33,6 @@ describe("worldLandmarksScene", () => {
     waterfalls: [],
     waters: [],
   };
-  const statue = { parts: [] };
   const treeGeometryCache = {
     dispose: () => undefined,
     get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),
@@ -55,7 +52,6 @@ describe("worldLandmarksScene", () => {
         rampTexture: new DataTexture(),
         regionDataMap: new Map([[offeringRegion.id, offeringRegion]]),
         sceneExportMap: new Map(),
-        statue,
         surfaces: createWindriseSurfaces(),
         treeGeometryCache,
         windUniforms: createWindUniforms(),
@@ -100,7 +96,6 @@ describe("worldLandmarksScene", () => {
               rampTexture,
               regionDataMap,
               sceneExportMap,
-              statue,
               surfaces,
               treeGeometryCache,
               windUniforms,
@@ -118,87 +113,6 @@ describe("worldLandmarksScene", () => {
 
     expect(fallBefore).toBeLessThan(dropHeight);
     expect(castDown()).toBeCloseTo(fallBefore - 5, 0);
-
-    await screen.unmount();
-  });
-
-  test("a domain entrance's pillar stands on the ground at its own place, and follows that ground when it arrives later", async () => {
-    expect.hasAssertions();
-
-    const position = { x: 10, z: 10 };
-    const entrance: DomainEntranceLandmark = {
-      areaId: "areaId",
-      arrival: { heightOffset: 0, position: { x: 0, z: 0 }, rotation: 0 },
-      domainKind: DomainKind.Trounce,
-      entryId: 1,
-      heightOffset: 0,
-      id: "id",
-      kind: LandmarkKind.DomainEntrance,
-      position,
-      rotation: 0,
-      titleTextKey: GameTextKey.Traveler,
-    };
-    const region: LoadedRegion = {
-      enemyCamps: [],
-      goToPlaces: [],
-      id: RegionId.Mondstadt,
-      landmarks: [entrance],
-      outcropPlaces: [],
-      regionPalettes: {},
-      residents: [],
-      rivers: [],
-      waterfalls: [],
-      waters: [],
-    };
-    // The ground under the entrance arrives after the pillar mounts, while the ground under its arrival never changes
-    const getGroundHeight = shallowRef<(x: number, z: number) => number>(() => 0);
-    const landmarkCollider = createLandmarkCollider();
-    const lightUniforms = createLightUniforms();
-    const rampTexture = new DataTexture();
-    const regionDataMap = new Map([[region.id, region]]);
-    const sceneExportMap = new Map();
-    const surfaces = createWindriseSurfaces();
-    const windUniforms = createWindUniforms();
-    const { screen } = await mountScene(
-      h(
-        defineComponent({
-          setup: () => () =>
-            h(WorldLandmarksScene, {
-              getGroundHeight: getGroundHeight.value,
-              hiddenKinds: [],
-              landmarkCollider,
-              lightUniforms,
-              rampTexture,
-              regionDataMap,
-              sceneExportMap,
-              statue,
-              surfaces,
-              treeGeometryCache,
-              windUniforms,
-            }),
-        }),
-      ),
-    );
-    // How far a sphere dropped from above the entrance falls before it reaches the pillar's collider
-    const dropHeight = 20;
-    const castDown = () =>
-      landmarkCollider.castSphere(
-        new Vector3(position.x, dropHeight, position.z),
-        new Vector3(0, -1, 0),
-        dropHeight,
-        0.1,
-      ) ?? 0;
-    const fallBefore = castDown();
-    getGroundHeight.value = (x) => (x === position.x ? 5 : 0);
-    await nextTick();
-
-    expect(fallBefore).toBeLessThan(dropHeight);
-    expect(castDown()).toBeCloseTo(fallBefore - 5, 0);
-
-    getGroundHeight.value = (x) => (x === position.x ? -3 : 0);
-    await nextTick();
-
-    expect(castDown()).toBeCloseTo(fallBefore + 3, 0);
 
     await screen.unmount();
   });

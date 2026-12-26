@@ -22,7 +22,8 @@ const prefabLandmarkIds: ReadonlySet<string> = new Set(
 );
 // Every region's Teleport Waypoints and statues, written into its data as landmarks of their own kinds in place of the
 // Ones an earlier run wrote. Each is paired with the scene's transport point it stands at, from the official map points
-// Of the region's own map area. A statue whose prefab places it is left as it stands, and a region whose map fit is
+// Of the region's own map area. A statue whose prefab places it is left where it stands and takes its
+// Point's model, and a region whose map fit is
 // Over its bar holds none, so its earlier run's are replaced by none. A dry run counts them and writes nothing
 export const fitRegionWaypoints = async ({ isDryRun }: DryRunOptions): Promise<string> => {
   const [{ origin, points, regionFits, transform }, getWorldHeight, transportPoints] = await Promise.all([
@@ -46,9 +47,12 @@ export const fitRegionWaypoints = async ({ isDryRun }: DryRunOptions): Promise<s
         toPairedLandmarks({ areas, getFloorOffset, kind, mapPoints, origin, region, transform, transportPoints }),
       );
       const landmarks = orderLandmarks([
-        ...data.landmarks.filter(
-          ({ id, kind }) => prefabLandmarkIds.has(id) || !kind || !(kind in PointLandmarkKindIdWordMap),
-        ),
+        ...data.landmarks
+          .filter(({ id, kind }) => prefabLandmarkIds.has(id) || !kind || !(kind in PointLandmarkKindIdWordMap))
+          .map((landmark) => {
+            const point = paired.find(({ id }) => id === landmark.id);
+            return point ? { ...landmark, modelId: point.modelId } : landmark;
+          }),
         ...paired.filter(({ id }) => !prefabLandmarkIds.has(id)),
       ]);
       await writeRegionData(file, { ...data, landmarks }, { isDryRun });

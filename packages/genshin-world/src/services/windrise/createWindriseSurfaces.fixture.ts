@@ -15,5 +15,4 @@ export const createWindriseSurfaces = (): WindriseSurfaces => ({
   [WindrisePartFamily.Ground]: { ...createPlainSurface(), layers: {} },
   [WindrisePartFamily.Oak]: createPlainSurface(),
   [WindrisePartFamily.Paving]: createPlainSurface(),
-  [WindrisePartFamily.Statue]: createPlainSurface(),
 });

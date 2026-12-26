@@ -69,7 +69,7 @@ describe(createLandmarkCollider, () => {
     const matrices = Array.from({ length: copyCount }, (_copy, copy) =>
       new Matrix4().makeTranslation((copy % rowLength) * 20, 0, Math.floor(copy / rowLength) * 20),
     );
-    landmarkCollider.syncPlacedGeometries([{ geometry: createKnot(4000).geometry, matrices }]);
+    landmarkCollider.syncPlacedGeometries("", [{ geometry: createKnot(4000).geometry, matrices }]);
     const capsule = new Capsule(new Vector3(5, 0, 0), new Vector3(5, 0.5, 0), 0.3);
     const origin = new Vector3(6, 0, 20);
     const direction = new Vector3(0, 0, -1);

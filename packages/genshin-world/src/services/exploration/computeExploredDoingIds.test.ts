@@ -3,6 +3,7 @@ import type { StatueOfTheNewMoonLandmark } from "#src/models/world/StatueOfTheNe
 
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
 import { createStatue } from "#src/services/shared/createStatue.test";
 import { describe, expect, test } from "vitest";
@@ -43,6 +44,7 @@ describe(computeExploredDoingIds, () => {
       heightOffset: 0,
       id: "",
       kind: LandmarkKind.StatueOfTheNewMoon,
+      modelId: LandmarkModelId.StatueNewMoonFirst,
       position: { x: 0, z: 0 },
       rotation: 0,
     };

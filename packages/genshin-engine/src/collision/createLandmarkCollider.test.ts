@@ -71,7 +71,7 @@ describe(createLandmarkCollider, () => {
     // Turned a quarter about the upright, the bar reaches along z from x = 9.5, and nothing of it lies along x
     const matrix = new Matrix4().makeRotationY(-Math.PI / 2).setPosition(9.5, 0, 0);
     const landmarkCollider = createLandmarkCollider();
-    landmarkCollider.syncPlacedGeometries([{ geometry: createBarGeometry(), matrices: [matrix] }]);
+    landmarkCollider.syncPlacedGeometries("", [{ geometry: createBarGeometry(), matrices: [matrix] }]);
     const besideBar = new Capsule(new Vector3(8.75, 0, 5), new Vector3(8.75, 0.25, 5), RADIUS);
     const capsulePush = landmarkCollider.pushCapsule(besideBar);
 
@@ -87,7 +87,7 @@ describe(createLandmarkCollider, () => {
 
     // Mirrored across x, the bar reaches from the origin to x = -10
     const landmarkCollider = createLandmarkCollider();
-    landmarkCollider.syncPlacedGeometries([
+    landmarkCollider.syncPlacedGeometries("", [
       { geometry: createBarGeometry(), matrices: [new Matrix4().makeScale(-1, 1, 1)] },
     ]);
     const capsulePush = landmarkCollider.pushCapsule(
@@ -105,13 +105,28 @@ describe(createLandmarkCollider, () => {
     const geometry = createBarGeometry();
     const castDown = (): number =>
       landmarkCollider.castSphere(new Vector3(5, 20, 0), new Vector3(0, -1, 0), 40, RADIUS) ?? 0;
-    landmarkCollider.syncPlacedGeometries([{ geometry, matrices: [new Matrix4().makeTranslation(0, 10, 0)] }]);
+    landmarkCollider.syncPlacedGeometries("", [{ geometry, matrices: [new Matrix4().makeTranslation(0, 10, 0)] }]);
     const highTravelled = castDown();
-    landmarkCollider.syncPlacedGeometries([{ geometry, matrices: [new Matrix4()] }]);
+    landmarkCollider.syncPlacedGeometries("", [{ geometry, matrices: [new Matrix4()] }]);
     const lowTravelled = castDown();
-    landmarkCollider.syncPlacedGeometries([]);
+    landmarkCollider.syncPlacedGeometries("", []);
 
     expect(lowTravelled - highTravelled).toBeCloseTo(10, 0);
     expect(castDown()).toBe(40);
+  });
+
+  test("an owner's copies are replaced without dropping another's", () => {
+    expect.hasAssertions();
+
+    const landmarkCollider = createLandmarkCollider();
+    const geometry = createBarGeometry();
+    const castDown = (): number =>
+      landmarkCollider.castSphere(new Vector3(5, 20, 0), new Vector3(0, -1, 0), 40, RADIUS) ?? 0;
+    landmarkCollider.syncPlacedGeometries("a", [{ geometry, matrices: [new Matrix4()] }]);
+    landmarkCollider.syncPlacedGeometries("b", [{ geometry, matrices: [new Matrix4().makeTranslation(0, 10, 0)] }]);
+    const highTravelled = castDown();
+    landmarkCollider.syncPlacedGeometries("b", []);
+
+    expect(castDown() - highTravelled).toBeCloseTo(10, 0);
   });
 });

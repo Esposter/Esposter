@@ -8,6 +8,7 @@ export const createLoadedRegion = (id: RegionId): LoadedRegion => ({
   enemyCamps: [],
   goToPlaces: [],
   id,
+  landmarkModelMap: new Map(),
   landmarks: [],
   outcropPlaces: [],
   regionPalettes: {},

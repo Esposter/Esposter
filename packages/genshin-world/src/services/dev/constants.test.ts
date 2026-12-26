@@ -4,6 +4,7 @@ import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 
 import { MaterialType } from "#src/models/inventory/MaterialType";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
@@ -42,6 +43,7 @@ export const DEV_LANDMARK: StatueLandmark = {
   heightOffset: 1,
   id: "windrise-statue",
   kind: LandmarkKind.StatueOfTheSeven,
+  modelId: LandmarkModelId.StatueMondstadt,
   position: { x: 0, z: 0 },
   rotation: 0,
 };

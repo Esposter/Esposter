@@ -4,7 +4,6 @@ import { groundLayerFieldSchema } from "#src/models/windrise/groundLayerFieldSch
 import { windriseOakSchema } from "#src/models/windrise/WindriseOak";
 import { windrisePavingSchema } from "#src/models/windrise/WindrisePaving";
 import { windrisePlantSchema } from "#src/models/windrise/WindrisePlant";
-import { windriseStatueSchema } from "#src/models/windrise/WindriseStatue";
 import { windriseSurfacesSchema } from "#src/models/windrise/WindriseSurfaces";
 import { windriseWaterSchema } from "#src/models/windrise/WindriseWater";
 import { regionGroundSchema } from "#src/models/world/RegionGround";
@@ -18,7 +17,7 @@ import { z } from "zod";
 // The regions' grounds laid over Windrise's are read with each region as it comes within reach.
 // The Plants are read as their record, whose plant names are unique
 export const readWindriseData = async (gameDataBaseUrl: string): Promise<WindriseData> => {
-  const [baseGrounds, groundLayers, oak, paving, plantsRecord, statue, surfaces, water] = await Promise.all([
+  const [baseGrounds, groundLayers, oak, paving, plantsRecord, surfaces, water] = await Promise.all([
     readWindriseBaseGrounds(gameDataLockKeys, (key) => readGameData(gameDataBaseUrl, key, regionGroundSchema)),
     readGameData(gameDataBaseUrl, "windrise/ground-layers", groundLayerFieldSchema),
     readGameData(gameDataBaseUrl, "windrise/oak", windriseOakSchema),
@@ -28,9 +27,8 @@ export const readWindriseData = async (gameDataBaseUrl: string): Promise<Windris
       "windrise/plants",
       z.object({ plants: createUniqueArraySchema(windrisePlantSchema, "name") }),
     ),
-    readGameData(gameDataBaseUrl, "windrise/statue", windriseStatueSchema),
     readGameData(gameDataBaseUrl, "windrise/surfaces", windriseSurfacesSchema),
     readGameData(gameDataBaseUrl, "windrise/water", windriseWaterSchema),
   ]);
-  return { baseGrounds, groundLayers, oak, paving, plants: plantsRecord.plants, statue, surfaces, water };
+  return { baseGrounds, groundLayers, oak, paving, plants: plantsRecord.plants, surfaces, water };
 };

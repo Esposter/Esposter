@@ -1,6 +1,7 @@
 import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
 
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 import { findNearestTeleportWaypoint } from "#src/services/map/findNearestTeleportWaypoint";
 import { createStatue } from "#src/services/shared/createStatue.test";
 import { describe, expect, test } from "vitest";
@@ -20,6 +21,7 @@ describe(findNearestTeleportWaypoint, () => {
       heightOffset: 0,
       id: FAR_WAYPOINT_ID,
       kind: LandmarkKind.TeleportWaypoint,
+      modelId: LandmarkModelId.Waypoint,
       position: { x: 9, z: 0 },
       rotation: 0,
     };

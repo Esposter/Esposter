@@ -106,12 +106,10 @@ export const worldTables: WorldStaticTables = {
     oak: { clusters: [], limbs: [], roots: [] },
     paving: { placements: [], shapes: {} },
     plants: [],
-    statue: { parts: [] },
     surfaces: {
       [WindrisePartFamily.Ground]: { ...emptyWindriseSurface, layers: {} },
       [WindrisePartFamily.Oak]: emptyWindriseSurface,
       [WindrisePartFamily.Paving]: emptyWindriseSurface,
-      [WindrisePartFamily.Statue]: emptyWindriseSurface,
     },
     water: { level: 0 },
   },

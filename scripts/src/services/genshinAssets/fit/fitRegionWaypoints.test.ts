@@ -51,6 +51,7 @@ describe(fitRegionWaypoints, () => {
     subregion: "",
     weathers: [],
   };
+  const WAYPOINT_GADGET_ID = 70110002;
   // One place each region's map marks as a waypoint and as a statue, where the one transport point of the scene stands
   const points = Array.from(RegionIds, (region) => InteractiveMapRegionMap[region].areaId).flatMap((area_id) =>
     [INTERACTIVE_MAP_WAYPOINT_LABEL_ID, INTERACTIVE_MAP_STATUE_LABEL_ID].map((label_id) => ({
@@ -85,7 +86,9 @@ describe(fitRegionWaypoints, () => {
     vi.mocked(readCatalogueRegions).mockResolvedValue(Array.from(RegionIds, (id) => ({ areas: [AREA], id, name: "" })));
     vi.mocked(readFloorOffset).mockResolvedValue(() => 0);
     vi.mocked(readWorldGroundHeight).mockResolvedValue(() => 0);
-    vi.mocked(readSceneTransportPoints).mockResolvedValue([{ ...PLACE, id: POINT_ID, stand: PLACE }]);
+    vi.mocked(readSceneTransportPoints).mockResolvedValue([
+      { ...PLACE, gadgetId: WAYPOINT_GADGET_ID, id: POINT_ID, stand: PLACE },
+    ]);
   });
 
   test("every region is given its waypoints and its own kind of statue", async () => {

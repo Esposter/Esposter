@@ -1,9 +1,10 @@
 import type { ExcelDungeonEntryRow } from "#src/models/genshinAssets/domains/ExcelDungeonEntryRow";
 import type { DumpedScenePoint } from "#src/models/genshinAssets/world/DumpedScenePoint";
 
+import { EFFECT_ENTRANCE_GADGET_ID } from "#src/services/genshinAssets/domains/constants";
 import { toDomainEntrance } from "#src/services/genshinAssets/domains/toDomainEntrance";
 import { GameTextKey } from "genshin-text";
-import { DomainKind, LandmarkKind } from "genshin-world/definitions";
+import { DomainKind, LandmarkKind, LandmarkModelId } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 const createEntry = (overrides: Partial<ExcelDungeonEntryRow>): ExcelDungeonEntryRow => ({
@@ -23,6 +24,7 @@ describe(toDomainEntrance, () => {
     const point: DumpedScenePoint = {
       $type: "Point",
       areaId: 5,
+      gadgetId: 70120001,
       pos: { x: 140, y: 31, z: 290 },
       rot: { y: 45 },
       titleTextID: GameTextKey.DomainEntrance24,
@@ -37,6 +39,7 @@ describe(toDomainEntrance, () => {
       gameAreaId: 5,
       id: "domain-entrance-1",
       kind: LandmarkKind.DomainEntrance,
+      modelId: LandmarkModelId.DomainDoor,
       stand: { height: 31, position: { x: 140, z: 290 }, turnDegrees: 45 },
       titleTextKey: GameTextKey.DomainEntrance24,
     });
@@ -47,6 +50,7 @@ describe(toDomainEntrance, () => {
 
     const point: DumpedScenePoint = {
       $type: "Point",
+      gadgetId: 70120001,
       pos: { x: 150, y: 30, z: 300 },
       titleTextID: GameTextKey.DomainEntrance24,
       tranPos: { x: 150, y: 30, z: 300 },
@@ -59,16 +63,18 @@ describe(toDomainEntrance, () => {
       gameAreaId: 0,
       id: "domain-entrance-1006",
       kind: LandmarkKind.DomainEntrance,
+      modelId: LandmarkModelId.DomainDoor,
       stand: { height: 30, position: { x: 150, z: 300 }, turnDegrees: 0 },
       titleTextKey: GameTextKey.DomainEntrance24,
     });
   });
 
-  test("a zero component left out of a position reads as zero, and a point with no area names none", () => {
+  test("a zero component left out of a position reads as zero, a point with no area names none, and an entrance drawn as an effect alone has no model", () => {
     expect.hasAssertions();
 
     const point: DumpedScenePoint = {
       $type: "Point",
+      gadgetId: EFFECT_ENTRANCE_GADGET_ID,
       pos: { y: 30, z: 300 },
       titleTextID: GameTextKey.DomainEntrance24,
       tranPos: { y: 30, z: 300 },

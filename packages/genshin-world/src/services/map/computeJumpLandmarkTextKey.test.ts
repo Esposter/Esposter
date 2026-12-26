@@ -3,6 +3,7 @@ import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceL
 
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 import { computeJumpLandmarkTextKey } from "#src/services/map/computeJumpLandmarkTextKey";
 import { createStatue } from "#src/services/shared/createStatue.test";
 import { GameTextKey } from "genshin-text";
@@ -39,6 +40,7 @@ describe(computeJumpLandmarkTextKey, () => {
       heightOffset: 0,
       id: "",
       kind: LandmarkKind.TeleportWaypoint,
+      modelId: LandmarkModelId.Waypoint,
       position: { x: 0, z: 0 },
       rotation: 0,
     };

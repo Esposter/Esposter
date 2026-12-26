@@ -52,7 +52,7 @@ export const getMaterialTextureNames = ({
     cover: layered && diffuse,
     glowMask: layered
       ? textures[BuildingShaderProperty.LayeredDetailMask]?.name
-      : textures[BuildingShaderProperty.DetailMask]?.name,
+      : (textures[BuildingShaderProperty.DetailMask] ?? textures[BuildingShaderProperty.StatueEmissionMask])?.name,
     roomTint: textures[BuildingShaderProperty.RoomTintTexture]?.name,
   };
 };
@@ -81,7 +81,12 @@ export const createMaterialPaintReader = (
   // A lit window shows its room through its glass, in the room's midnight tint and under its own light, and any other
   // Lamp gives off its emission
   const isRoom = keywords.includes("ENABLE_INTERIORLIGHT_ON");
-  const isGlowing = isRoom || keywords.includes("ENABLE_SCENE_EMISSION");
+  const isStatue = Boolean(floats[BuildingShaderProperty.StatueEmission]);
+  const isGlowing =
+    isRoom ||
+    isStatue ||
+    Boolean(floats[BuildingShaderProperty.EmissionType]) ||
+    keywords.includes("ENABLE_SCENE_EMISSION");
   const roomLight =
     (floats[BuildingShaderProperty.RoomIntensity] ?? 0) *
     (floats[BuildingShaderProperty.RoomRange] ?? 0) ** 2 *
@@ -92,7 +97,8 @@ export const createMaterialPaintReader = (
       (takeOne(roomTintColour, channel) + (colors[BuildingShaderProperty.RoomColor]?.[channel] ?? 0) * roomLight) *
       (floats[BuildingShaderProperty.RoomBrightness] ?? 1),
   );
-  const emissionStrength = floats[BuildingShaderProperty.EmissionStrength] ?? 1;
+  const emissionStrength =
+    floats[isStatue ? BuildingShaderProperty.StatueEmissionStrength : BuildingShaderProperty.EmissionStrength] ?? 1;
   const glow = isRoom
     ? multiply(roomColour, [red, green, blue])
     : mapVector((channel) => (colors[BuildingShaderProperty.EmissionColor]?.[channel] ?? 0) * emissionStrength);

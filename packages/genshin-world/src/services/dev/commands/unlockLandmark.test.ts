@@ -4,6 +4,7 @@ import type { WaypointLandmark } from "#src/models/world/WaypointLandmark";
 import { DevUnlockKind } from "#src/models/dev/DevUnlockKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { unlockLandmark } from "#src/services/dev/commands/unlockLandmark";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
@@ -32,6 +33,7 @@ describe(unlockLandmark, () => {
     heightOffset: 0,
     id: WAYPOINT_ID,
     kind: LandmarkKind.TeleportWaypoint,
+    modelId: LandmarkModelId.Waypoint,
     position: { x: 0, z: 0 },
     rotation: 0,
   };

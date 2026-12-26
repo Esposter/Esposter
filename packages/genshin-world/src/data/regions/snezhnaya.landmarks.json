@@ -5,6 +5,7 @@
       "entryId": 38,
       "id": "domain-entrance-38",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoorNorthern",
       "titleTextKey": "UI_DUNGEON_ENTRY_2074",
       "heightOffset": 0,
       "position": { "x": 6494.91, "z": -8158.45 },
@@ -17,6 +18,7 @@
       "entryId": 39,
       "id": "domain-entrance-39",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoorNorthern",
       "titleTextKey": "UI_DUNGEON_ENTRY_2106",
       "heightOffset": 0,
       "position": { "x": 7163.25, "z": -8190.88 },
@@ -29,6 +31,7 @@
       "entryId": 40,
       "id": "domain-entrance-40",
       "kind": "DomainEntrance",
+      "modelId": "DomainDoorNorthern",
       "titleTextKey": "UI_DUNGEON_ENTRY_2075",
       "heightOffset": 0,
       "position": { "x": 7029.81, "z": -8737.85 },
@@ -43,7 +46,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 5702.55, "z": -9107.56 }, "rotation": -2.9649 },
       "id": "snezhnaya-seven-statue-1757",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSnezhnaya"
     },
     {
       "heightOffset": 85.09,
@@ -52,7 +56,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 85.4, "position": { "x": 7594.35, "z": -8018.64 }, "rotation": -2.2689 },
       "id": "snezhnaya-seven-statue-1758",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSnezhnaya"
     },
     {
       "heightOffset": 0,
@@ -61,7 +66,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6430.67, "z": -7917.6 }, "rotation": 1.7085 },
       "id": "snezhnaya-seven-statue-1759",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSnezhnaya"
     },
     {
       "heightOffset": 0,
@@ -70,7 +76,8 @@
       "areaId": "flamefeather-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 7382.89, "z": -9157.13 }, "rotation": 1.6647 },
       "id": "snezhnaya-seven-statue-1760",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSnezhnaya"
     },
     {
       "heightOffset": 0,
@@ -79,7 +86,8 @@
       "areaId": "white-birch-snowgrave",
       "arrival": { "heightOffset": 0, "position": { "x": 7828.49, "z": -6964.66 }, "rotation": -2.0388 },
       "id": "snezhnaya-seven-statue-1761",
-      "kind": "StatueOfTheSeven"
+      "kind": "StatueOfTheSeven",
+      "modelId": "StatueSnezhnaya"
     },
     {
       "heightOffset": 0,
@@ -88,7 +96,8 @@
       "areaId": "white-birch-snowgrave",
       "arrival": { "heightOffset": 0, "position": { "x": 7509.77, "z": -7133.5 }, "rotation": -1.8604 },
       "id": "snezhnaya-waypoint-1785",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -97,7 +106,8 @@
       "areaId": "white-birch-snowgrave",
       "arrival": { "heightOffset": 0, "position": { "x": 8497.28, "z": -6794.17 }, "rotation": -1.8056 },
       "id": "snezhnaya-waypoint-1833",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -106,7 +116,8 @@
       "areaId": "white-birch-snowgrave",
       "arrival": { "heightOffset": 0, "position": { "x": 8536.56, "z": -6667.08 }, "rotation": 1.3756 },
       "id": "snezhnaya-waypoint-1834",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -115,7 +126,8 @@
       "areaId": "white-birch-snowgrave",
       "arrival": { "heightOffset": 0, "position": { "x": 8425.11, "z": -6752.47 }, "rotation": -1.2994 },
       "id": "snezhnaya-waypoint-1835",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -124,7 +136,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 5137.3, "z": -9951.48 }, "rotation": -2.5318 },
       "id": "snezhnaya-waypoint-1842",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -133,7 +146,8 @@
       "areaId": "flamefeather-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 7235.08, "z": -9507.72 }, "rotation": 0.6031 },
       "id": "snezhnaya-waypoint-1914",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -142,7 +156,8 @@
       "areaId": "flamefeather-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 7222.48, "z": -9674.43 }, "rotation": -0.7996 },
       "id": "snezhnaya-waypoint-1915",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -151,7 +166,8 @@
       "areaId": "flamefeather-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 6895.96, "z": -9760.44 }, "rotation": 1.0261 },
       "id": "snezhnaya-waypoint-1916",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -160,7 +176,8 @@
       "areaId": "flamefeather-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 6864.29, "z": -9899.44 }, "rotation": 0.1442 },
       "id": "snezhnaya-waypoint-1917",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -169,7 +186,8 @@
       "areaId": "flamefeather-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 6816.65, "z": -10087.88 }, "rotation": -0.5826 },
       "id": "snezhnaya-waypoint-1918",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -178,7 +196,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 6782.01, "z": -7807.85 }, "rotation": 1.8631 },
       "id": "snezhnaya-waypoint-1927",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -187,7 +206,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6251.01, "z": -7987.85 }, "rotation": -3.0584 },
       "id": "snezhnaya-waypoint-1930",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -196,7 +216,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6494.71, "z": -7588.94 }, "rotation": 2.9277 },
       "id": "snezhnaya-waypoint-1931",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -205,7 +226,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6349.7, "z": -7472.16 }, "rotation": -2.5862 },
       "id": "snezhnaya-waypoint-1932",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -214,7 +236,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6296.13, "z": -7367.73 }, "rotation": 1.3553 },
       "id": "snezhnaya-waypoint-1933",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -223,7 +246,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6077.34, "z": -7504.73 }, "rotation": -1.9017 },
       "id": "snezhnaya-waypoint-1934",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -232,7 +256,8 @@
       "areaId": "white-birch-snowgrave",
       "arrival": { "heightOffset": 0, "position": { "x": 8188.32, "z": -6801.19 }, "rotation": -1.7194 },
       "id": "snezhnaya-waypoint-1939",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 14.37,
@@ -241,7 +266,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 14.41, "position": { "x": 7409.43, "z": -8175.55 }, "rotation": -2.2571 },
       "id": "snezhnaya-waypoint-1963",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -250,7 +276,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 8130.5, "z": -7755.52 }, "rotation": 2.8236 },
       "id": "snezhnaya-waypoint-1969",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -259,7 +286,8 @@
       "areaId": "flamefeather-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 7135.49, "z": -9773.22 }, "rotation": 1.5372 },
       "id": "snezhnaya-waypoint-1970",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -268,7 +296,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 8121.89, "z": -8052.23 }, "rotation": -2.2362 },
       "id": "snezhnaya-waypoint-1997",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -277,7 +306,8 @@
       "areaId": "white-birch-snowgrave",
       "arrival": { "heightOffset": 0, "position": { "x": 7487.8, "z": -7244.41 }, "rotation": 2.6817 },
       "id": "snezhnaya-waypoint-2004",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -286,7 +316,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 7635.02, "z": -8204.04 }, "rotation": -2.1581 },
       "id": "snezhnaya-waypoint-2014",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 15.92,
@@ -295,7 +326,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 10.87, "position": { "x": 7466.43, "z": -7780.59 }, "rotation": 2.3683 },
       "id": "snezhnaya-waypoint-2015",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -304,7 +336,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 7587.37, "z": -8914.91 }, "rotation": -1.2599 },
       "id": "snezhnaya-waypoint-2064",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -313,7 +346,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 6269.64, "z": -9517.46 }, "rotation": 0.7586 },
       "id": "snezhnaya-waypoint-2071",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -322,7 +356,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 7143.6, "z": -7382.2 }, "rotation": -1.5911 },
       "id": "snezhnaya-waypoint-2080",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -331,7 +366,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 7330.39, "z": -8821.95 }, "rotation": -1.8071 },
       "id": "snezhnaya-waypoint-2081",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -340,7 +376,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 6082.3, "z": -9372.94 }, "rotation": -2.5063 },
       "id": "snezhnaya-waypoint-2121",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -349,7 +386,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 5881.01, "z": -7913.85 }, "rotation": -2.5336 },
       "id": "snezhnaya-waypoint-2122",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 9.1,
@@ -358,7 +396,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 9.31, "position": { "x": 8286.45, "z": -8607.31 }, "rotation": -2.1591 },
       "id": "snezhnaya-waypoint-2123",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -367,7 +406,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 6630.61, "z": -9080.61 }, "rotation": -2.5056 },
       "id": "snezhnaya-waypoint-2128",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -376,7 +416,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 7420.32, "z": -8430.93 }, "rotation": -1.6584 },
       "id": "snezhnaya-waypoint-2130",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -385,7 +426,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 6010.78, "z": -8408.52 }, "rotation": 2.7623 },
       "id": "snezhnaya-waypoint-2134",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -394,7 +436,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 6072.66, "z": -8733.29 }, "rotation": -0.8105 },
       "id": "snezhnaya-waypoint-2135",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -403,7 +446,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 6650.53, "z": -8829.25 }, "rotation": -3.082 },
       "id": "snezhnaya-waypoint-2136",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -412,7 +456,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6632.38, "z": -8063.14 }, "rotation": -1.7442 },
       "id": "snezhnaya-waypoint-2137",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -421,7 +466,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6343.01, "z": -7440.85 }, "rotation": 2.9277 },
       "id": "snezhnaya-waypoint-2138",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -430,7 +476,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6452.01, "z": -7513.85 }, "rotation": 2.1577 },
       "id": "snezhnaya-waypoint-2139",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -439,7 +486,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6358.18, "z": -7394.85 }, "rotation": 2.7859 },
       "id": "snezhnaya-waypoint-2140",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -448,7 +496,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6429.43, "z": -7485.99 }, "rotation": -2.5078 },
       "id": "snezhnaya-waypoint-2141",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 12.4,
@@ -457,7 +506,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 10.34, "position": { "x": 7734.37, "z": -7956.58 }, "rotation": 2.2908 },
       "id": "snezhnaya-waypoint-2144",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 43.52,
@@ -466,7 +516,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 47.91, "position": { "x": 8020.06, "z": -7960.07 }, "rotation": -1.2564 },
       "id": "snezhnaya-waypoint-2145",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0.28,
@@ -475,7 +526,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 7679.99, "z": -7947.33 }, "rotation": -2.3149 },
       "id": "snezhnaya-waypoint-2146",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -484,7 +536,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 7766.46, "z": -8133.82 }, "rotation": 1.9535 },
       "id": "snezhnaya-waypoint-2147",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 1.78,
@@ -493,7 +546,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0.61, "position": { "x": 7690.61, "z": -7850.36 }, "rotation": -0.7019 },
       "id": "snezhnaya-waypoint-2148",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -502,7 +556,8 @@
       "areaId": "flamefeather-valley",
       "arrival": { "heightOffset": 0, "position": { "x": 7011.48, "z": -9681.32 }, "rotation": 1.0909 },
       "id": "snezhnaya-waypoint-2150",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -511,7 +566,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6840.92, "z": -8207.29 }, "rotation": -2.2486 },
       "id": "snezhnaya-waypoint-2152",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -520,7 +576,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 7075.66, "z": -8403.47 }, "rotation": -1.551 },
       "id": "snezhnaya-waypoint-2164",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -529,7 +586,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 6794.72, "z": -8595.75 }, "rotation": 2.9026 },
       "id": "snezhnaya-waypoint-2174",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -538,7 +596,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 5610.96, "z": -9241.02 }, "rotation": -1.9988 },
       "id": "snezhnaya-waypoint-2185",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -547,7 +606,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 6803.74, "z": -9532.17 }, "rotation": 0.7595 },
       "id": "snezhnaya-waypoint-2186",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -556,7 +616,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 8184.41, "z": -8177.62 }, "rotation": -1.3782 },
       "id": "snezhnaya-waypoint-2187",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -565,7 +626,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 5836.94, "z": -8944.47 }, "rotation": -2.3701 },
       "id": "snezhnaya-waypoint-2198",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -574,7 +636,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 7773.22, "z": -8848.01 }, "rotation": -2.634 },
       "id": "snezhnaya-waypoint-2204",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -583,7 +646,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 7065.4, "z": -9065.61 }, "rotation": -2.2348 },
       "id": "snezhnaya-waypoint-2205",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -592,7 +656,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 6785.01, "z": -7345.85 }, "rotation": 2.3867 },
       "id": "snezhnaya-waypoint-2219",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -601,7 +666,8 @@
       "areaId": "everfrozen-earth",
       "arrival": { "heightOffset": 0, "position": { "x": 6785.01, "z": -7875.85 }, "rotation": 2.7925 },
       "id": "snezhnaya-waypoint-2220",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -610,7 +676,8 @@
       "areaId": "white-birch-snowgrave",
       "arrival": { "heightOffset": 0, "position": { "x": 8602.52, "z": -6800.79 }, "rotation": 1.414 },
       "id": "snezhnaya-waypoint-2225",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -619,7 +686,8 @@
       "areaId": "volkodlak-tundra",
       "arrival": { "heightOffset": 0, "position": { "x": 6451.71, "z": -8654.65 }, "rotation": 2.9512 },
       "id": "snezhnaya-waypoint-2228",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     },
     {
       "heightOffset": 0,
@@ -628,7 +696,8 @@
       "areaId": "fellfrost-peak",
       "arrival": { "heightOffset": 0, "position": { "x": 5766.12, "z": -7545.15 }, "rotation": -2.3515 },
       "id": "snezhnaya-waypoint-2262",
-      "kind": "TeleportWaypoint"
+      "kind": "TeleportWaypoint",
+      "modelId": "Waypoint"
     }
   ]
 }

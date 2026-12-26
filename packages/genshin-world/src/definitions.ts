@@ -121,6 +121,8 @@ export { authoredCatalogueSchema } from "#src/models/world/AuthoredCatalogue";
 export { BuildingKit } from "#src/models/world/BuildingKit";
 export { catalogueOutlinesSchema } from "#src/models/world/CatalogueOutlines";
 export { LandmarkKind } from "#src/models/world/LandmarkKind";
+export { type LandmarkModel, landmarkModelSchema, type LandmarkPart } from "#src/models/world/LandmarkModel";
+export { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 export { regionGroundSchema } from "#src/models/world/RegionGround";
 export { residentSchema } from "#src/models/world/Resident";
 export { residentBodiesSchema } from "#src/models/world/ResidentBodies";

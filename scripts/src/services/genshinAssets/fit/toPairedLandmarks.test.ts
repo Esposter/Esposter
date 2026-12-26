@@ -8,7 +8,7 @@ import {
   INTERACTIVE_MAP_STATUE_LABEL_ID,
   INTERACTIVE_MAP_WAYPOINT_LABEL_ID,
 } from "#src/services/genshinAssets/points/constants";
-import { LandmarkKind, RegionId } from "genshin-world/definitions";
+import { LandmarkKind, LandmarkModelId, RegionId } from "genshin-world/definitions";
 import { describe, expect, test } from "vitest";
 
 const createMapPoint = (overrides: Partial<InteractiveMapPoint>): InteractiveMapPoint => ({
@@ -31,6 +31,7 @@ describe(toPairedLandmarks, () => {
     { x: -100, z: 100 },
   ];
   const TRANSPORT_POINT: SceneTransportPoint = {
+    gadgetId: 70110002,
     height: 30,
     id: "7",
     position: { x: 150, z: 300 },
@@ -70,6 +71,7 @@ describe(toPairedLandmarks, () => {
         heightOffset: 7,
         id: "nod-krai-waypoint-7",
         kind: LandmarkKind.TeleportWaypoint,
+        modelId: LandmarkModelId.Waypoint,
         position: { x: 45, z: -100 },
         rotation: 0,
       },
@@ -117,6 +119,7 @@ describe(toPairedLandmarks, () => {
         heightOffset: 7,
         id: "nod-krai-new-moon-statue-7",
         kind: LandmarkKind.StatueOfTheNewMoon,
+        modelId: LandmarkModelId.Waypoint,
         position: { x: 45, z: -100 },
         rotation: 0,
       },

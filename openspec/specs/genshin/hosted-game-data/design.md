@@ -199,7 +199,7 @@ There is no client-side hash check: TLS, the immutable keys and the schema parse
 - **A ground keeps its residual's fade and clearings.** Each ground reads its residual through the engine's terrain residual, which carries the fade and its clearings, so the world's height draws the residual each fit wrote, and none past the fade's grid.
 - **A ground's features are any of the three kinds.** The ground fits draw plateaus, cliffs and ridges, so the schema takes the union of the three kinds' schemas (`terrainFeatureSchema`), and a region's authored ground, which holds plateaus alone, parses under the same union.
 - **A record keyed by an id refuses duplicates.** Plant names and wildlife place ids are unique in the records, so their arrays take `createUniqueArraySchema`. A residual's clearings repeat in the record, so theirs stay a plain array.
-- **A statue section is the engine's `StatueSection`.** Its centre, height and radii are not a lathe section's, so no lathe schema is reused (`packages/genshin-world/src/models/windrise/WindriseStatue.ts`).
+- **A statue section is the engine's `StatueSection`.** Its centre, height and radii are not a lathe section's, so no lathe schema is reused (`packages/genshin-world/src/models/statue/statueStackSchema.ts`).
 - **A surface part's palette is not read.** The surfaces' parts carry a palette no reader uses (`{cache-root}/content/3c3b88800bfee0a250fa09106005e0367e0904777730db964127f5bf987e82ef`, a single line of JSON, where each part holds a `palette`), and `windriseSurfacePartSchema` in `packages/genshin-world/src/models/windrise/WindriseSurface.ts` keeps no palette key, so its schema drops it.
 
 ## Notes
