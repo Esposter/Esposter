@@ -5,7 +5,7 @@ import type { ShallowRef } from "vue";
 
 import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
-import { shallowRef } from "vue";
+import { shallowRef, watch } from "vue";
 
 // The character is placed once a jump's loading screen covers the view, and the screen lifts only once the regions the
 // Camera stands in have settled there, so the character is not seen over ground still being read. It is placed again as
@@ -22,11 +22,19 @@ export const useWorldTeleportPlacement = ({
   const worldMapStore = useWorldMapStore();
   const { jumpPose } = storeToRefs(worldMapStore);
   const teleportProgress = shallowRef(0);
+  // The completed screen fades out at full progress. Reset as the next one appears, before placement.
+  // The same pose can be requested again in the tick that cleared it.
+  watch(
+    jumpPose,
+    (pose) => {
+      if (pose) teleportProgress.value = 0;
+    },
+    { flush: "sync" },
+  );
   let placedTeleportPose: undefined | WorldJumpPose;
   const placeTeleport = () => {
     if (!jumpPose.value || jumpPose.value === placedTeleportPose) return;
     placedTeleportPose = jumpPose.value;
-    teleportProgress.value = 0;
     character.value?.place(placedTeleportPose);
   };
   const liftTeleport = () => {

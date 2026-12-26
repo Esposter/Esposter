@@ -60,7 +60,7 @@ Dragging SHALL pan the map by the metres its pixels cover, and the wheel and the
 
 ### Requirement: Choosing a landmark jumps the character
 
-Choosing a landmark on the map or in the jump list SHALL cover the screen with the loading screen, place the character at the landmark's arrival facing its turn, and uncover the world once the land there has loaded or failed to.
+Choosing a landmark on the map or in the jump list SHALL cover the screen with the loading screen, place the character at the landmark's arrival facing its turn, and uncover the world once the land there has loaded or failed to. Each trip SHALL start at zero progress.
 
 #### Scenario: Jump to a statue
 
@@ -71,6 +71,12 @@ Choosing a landmark on the map or in the jump list SHALL cover the screen with t
 
 - **WHEN** the region a jump lands in has not loaded
 - **THEN** the loading screen holds until it has, its marks lit as it loads
+
+#### Scenario: A second trip starts at zero before the loading screen covers the view
+
+- **GIVEN** the previous trip finished at 100% progress
+- **WHEN** another trip starts, even to the same destination
+- **THEN** the new loading screen reports zero progress as it appears
 
 ### Requirement: The loading screen shows the land jumped to
 
