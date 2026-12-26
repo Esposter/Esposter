@@ -76,37 +76,37 @@ vi.mock(import("#src/composables/ui/useUiDisplay"), async (importOriginal) => {
   };
 });
 
+const mountCanvas = async () => {
+  // Happy-dom tears down an iframe before Vue can unmount its teleported children. A separate document
+  // Survives teardown but shares the parent window, so stop the original key there as an iframe would
+  const canvas = document.implementation.createHTMLDocument();
+  canvas.addEventListener("keydown", (event) => {
+    event.stopPropagation();
+  });
+  vi.spyOn(canvasFrame, "useCanvasFrame").mockReturnValue({
+    frameBody: computed(() => canvas.body),
+    frameStyle: computed(() => ({})),
+    loaded: Promise.resolve(),
+  });
+  const resourceId = v7();
+  const pageBuilderDocumentStore = usePageBuilderDocumentStore();
+  const { setDocument } = pageBuilderDocumentStore;
+  setDocument(resourceId, webpageKind, {
+    content: [createTestTextNode(TEST_ROOT_TEXT_ID, {}), createTestTextNode(TEST_OTHER_ID, {})],
+    root: TEST_ROOT,
+  });
+  const pageBuilderCanvasStore = usePageBuilderCanvasStore();
+  const { setSelectedNodeId } = pageBuilderCanvasStore;
+  setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
+  await mountSuspendedInHost(PageBuilderEditor, { attachTo: document.body, props: { kind: webpageKind, resourceId } });
+  return { canvas: canvas.body, resourceId };
+};
+
 describe("pageBuilderEditor", () => {
   const { trpcMsw } = setupMswTrpc();
   // The settings tabs are the inspector's, which the layout names by its region's name
   const settingsTabs = `[role="tablist"][aria-label="${PAGE_BUILDER_REGION_NAME_MAP[PAGE_BUILDER_REGION_ID_MAP.Inspector]}"] [role="tab"]`;
   const problemRows = '[role="dialog"] button';
-  const mountCanvas = async () => {
-    // Happy-dom tears down an iframe before Vue can unmount its teleported children. A separate document
-    // Survives teardown but shares the parent window, so stop the original key there as an iframe would
-    const canvas = document.implementation.createHTMLDocument();
-    canvas.addEventListener("keydown", (event) => {
-      event.stopPropagation();
-    });
-    vi.spyOn(canvasFrame, "useCanvasFrame").mockReturnValue({
-      frameBody: computed(() => canvas.body),
-      frameStyle: computed(() => ({})),
-      loaded: Promise.resolve(),
-    });
-    const resourceId = v7();
-    const { setDocument } = usePageBuilderDocumentStore();
-    setDocument(resourceId, webpageKind, {
-      content: [createTestTextNode(TEST_ROOT_TEXT_ID, {}), createTestTextNode(TEST_OTHER_ID, {})],
-      root: TEST_ROOT,
-    });
-    const { setSelectedNodeId } = usePageBuilderCanvasStore();
-    setSelectedNodeId(resourceId, TEST_ROOT_TEXT_ID);
-    await mountSuspendedInHost(PageBuilderEditor, {
-      attachTo: document.body,
-      props: { kind: webpageKind, resourceId },
-    });
-    return { canvas: canvas.body, resourceId };
-  };
 
   beforeEach(() => {
     display.isCompact = false;
@@ -600,7 +600,8 @@ describe("pageBuilderEditor", () => {
     expect.hasAssertions();
 
     const { canvas, resourceId } = await mountCanvas();
-    const { getEditingNodeId } = usePageBuilderCanvasStore();
+    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
+    const { getEditingNodeId } = pageBuilderCanvasStore;
     const button = canvas.ownerDocument.createElement("button");
     canvas.append(button);
 
@@ -647,7 +648,8 @@ describe("pageBuilderEditor", () => {
     expect.hasAssertions();
 
     const { canvas, resourceId } = await mountCanvas();
-    const { getSelectedNodeId } = usePageBuilderCanvasStore();
+    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
+    const { getSelectedNodeId } = pageBuilderCanvasStore;
 
     await pressKey({ key: "ArrowDown" }, canvas);
 
@@ -658,8 +660,10 @@ describe("pageBuilderEditor", () => {
     expect.hasAssertions();
 
     const { canvas, resourceId } = await mountCanvas();
-    const { getSelectedNodeId } = usePageBuilderCanvasStore();
-    const { getDocument } = usePageBuilderDocumentStore();
+    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
+    const { getSelectedNodeId } = pageBuilderCanvasStore;
+    const pageBuilderDocumentStore = usePageBuilderDocumentStore();
+    const { getDocument } = pageBuilderDocumentStore;
 
     await pressKey({ altKey: true, key: "ArrowDown" }, canvas);
 
@@ -674,7 +678,8 @@ describe("pageBuilderEditor", () => {
     expect.hasAssertions();
 
     const { canvas, resourceId } = await mountCanvas();
-    const { getDocument } = usePageBuilderDocumentStore();
+    const pageBuilderDocumentStore = usePageBuilderDocumentStore();
+    const { getDocument } = pageBuilderDocumentStore;
 
     await pressKey({ key: "Delete" }, canvas);
 
@@ -685,7 +690,8 @@ describe("pageBuilderEditor", () => {
     expect.hasAssertions();
 
     const { canvas, resourceId } = await mountCanvas();
-    const { getEditingNodeId } = usePageBuilderCanvasStore();
+    const pageBuilderCanvasStore = usePageBuilderCanvasStore();
+    const { getEditingNodeId } = pageBuilderCanvasStore;
 
     await pressKey({ key: "Enter" }, canvas);
 
