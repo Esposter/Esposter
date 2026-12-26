@@ -23,8 +23,8 @@ const colors = computed(() => (isNight ? TELEPORT_NIGHT_COLORS : TELEPORT_DAY_CO
 </script>
 
 <template>
-  <!-- The game's loading screen between two places: the emblem of the land jumped to, a tip growing upwards from the foot
-    of the screen, and the seven marks lit along a line as the land loads -->
+  <!-- The game's loading screen between two places: the emblem of the land jumped to, a tip growing upwards from the
+    foot of the screen, and the seven marks lit along a line as the land loads -->
   <GameScreen class="teleport-loading">
     <template v-if="loadingScreen">
       <HudGlyph class="emblem" :glyph-layers="loadingScreen.emblemLayers" />

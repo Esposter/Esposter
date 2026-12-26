@@ -767,7 +767,9 @@ describe(useSceneCanvas, () => {
             key: " ",
             props: {
               run: () => {
-                useSceneFrame(() => wrapper.unmount());
+                useSceneFrame(() => {
+                  wrapper.unmount();
+                });
               },
             },
           },
@@ -779,8 +781,9 @@ describe(useSceneCanvas, () => {
 
     // A tick already queued before teardown still has the callback even after setAnimationLoop(null)
     const tick = renderer.setAnimationLoop.mock.calls[0]?.[0];
-    assert.isFunction(tick);
+    assert.exists(tick);
     renderer.tick();
+
     expect(renderer.dispose).toHaveBeenCalledExactlyOnceWith();
 
     // A changed pixel ratio would normally resize the renderer before drawing

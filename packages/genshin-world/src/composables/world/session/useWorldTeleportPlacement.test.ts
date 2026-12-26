@@ -11,9 +11,11 @@ describe(useWorldTeleportPlacement, () => {
     setActivePinia(createPinia());
     const worldMapStore = useWorldMapStore();
     const scope = effectScope();
-    onTestFinished(() => scope.stop());
+    onTestFinished(() => {
+      scope.stop();
+    });
     const placement = scope.run(() =>
-      useWorldTeleportPlacement({ character: shallowRef(null), windrise: shallowRef(null) }),
+      useWorldTeleportPlacement({ character: shallowRef<null>(null), windrise: shallowRef<null>(null) }),
     );
     const pose = { heightOffset: 0, point: { x: 1, z: 2 }, yaw: 0 };
     worldMapStore.jumpPose = pose;
