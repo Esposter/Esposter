@@ -109,12 +109,12 @@ Snezhnograd's roofs and ledges SHALL carry snow where the game lays it.
 - **WHEN** the player looks at them
 - **THEN** snow lies on the roofs and the walls under them are bare
 
-### Requirement: Snezhnaya's extraction completes without a capital place
+### Requirement: Snezhnaya's open world is placed round its capital's waypoints
 
-Extracting Snezhnaya SHALL complete, and its open world SHALL be written, while its capital has no place in the region capital map.
+Snezhnaya's open world SHALL be derived round Snezhnograd's place, the median of the waypoints the game files under the city, though no landmark of the region draws the city.
 
-#### Scenario: Snezhnaya's extraction derives its world without a capital
+#### Scenario: A capital no landmark draws is placed by its waypoints
 
-- **GIVEN** Snezhnaya's region has no capital place in the region capital map
-- **WHEN** Snezhnaya's region is extracted
-- **THEN** the extraction completes and its open world is written
+- **GIVEN** Snezhnaya's region data holds no landmark for Snezhnograd
+- **WHEN** the capital's place is read
+- **THEN** it is the median place of the waypoints the game files under Snezhnograd

@@ -47,7 +47,7 @@ flowchart TD
 | `packages/genshin-world/src/services/world/createWorldHeight.ts`                 | The world's one ground: Windrise's base, its plateaus, each piece its outline's surface      |
 | `packages/genshin-world/src/models/world/RegionGround.ts`                        | A region's ground: fitted hills, or plateaus where no fit has drawn                          |
 | `scripts/src/services/genshinAssets/fit/fitRegionCapitals.ts`                    | Every capital stood at its waypoints, and an unfitted plateau raised                         |
-| `scripts/src/services/genshinAssets/fit/RegionCapitalMap.ts`                     | Each region's first landmark and the game's areas that place it                              |
+| `scripts/src/services/genshinAssets/fit/RegionCapitalMap.ts`                     | Each region's capital: the game's areas that place it, and its landmark                      |
 | `scripts/src/services/genshinAssets/palette/PaletteFamilyMap.ts`                 | Each region's kit fields and the texture families sampled for them                           |
 | `packages/genshin-world/src/services/fontaine/FontainePartFamilyMeshRegexMap.ts` | The Court's buildings and ground, matched by mesh name                                       |
 | `packages/genshin-world/src/services/fontaine/FontaineUndrawnMeshRegexMap.ts`    | The Court's other meshes, sorted by kind as not drawn yet                                    |

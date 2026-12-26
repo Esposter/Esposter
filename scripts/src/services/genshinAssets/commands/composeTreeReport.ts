@@ -3,7 +3,6 @@ import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/Der
 import { SceneTreeFlag } from "#src/models/genshinAssets/scene/SceneTreeFlag";
 import { findNodes } from "#src/services/genshinAssets/commands/findNodes";
 import { pruneNode } from "#src/services/genshinAssets/commands/pruneNode";
-import { RegionCapitalMap } from "#src/services/genshinAssets/fit/RegionCapitalMap";
 import { composeSceneTree } from "#src/services/genshinAssets/scene/composeSceneTree";
 import { formatSceneTree } from "#src/services/genshinAssets/scene/formatSceneTree";
 import { readComponentLayout } from "#src/services/genshinAssets/shared/readComponentLayout";
@@ -37,7 +36,7 @@ export const composeTreeReport = async (
     `unplaced spawns: ${unplacedSpawnCount} tops collapsed at the origin, dropped from the witness`,
     `lost fathers: ${lostFathers.length}`,
   ];
-  if (checkIsRegionId(component) && RegionCapitalMap[component]) {
+  if (checkIsRegionId(component)) {
     const place = await readCapitalWorldPlace(component);
     const placements = await readComponentPlacements(component, { isCopied: true });
     lines.push(
