@@ -1,8 +1,10 @@
+import type { PointLandmarkKind } from "#src/models/world/PointLandmarkKind";
+
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 
-// The kinds of landmark that stand at a transport point of the scene, each with the word its id carries
+// The word the id of each landmark that stands at a transport point carries for its kind
 export const PointLandmarkKindIdWordMap = {
   [LandmarkKind.StatueOfTheNewMoon]: "new-moon-statue",
   [LandmarkKind.StatueOfTheSeven]: "seven-statue",
   [LandmarkKind.TeleportWaypoint]: "waypoint",
-} as const satisfies Partial<Record<LandmarkKind, string>>;
+} as const satisfies Record<PointLandmarkKind, string>;
