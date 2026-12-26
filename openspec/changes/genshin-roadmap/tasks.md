@@ -423,7 +423,7 @@ The References sought are the items below that name a clip or still file (a `.mk
 - [ ] **Wildlife flight, Crimson Fox** — `wildlife-flee-crimson-fox.mkv`, waits on [wildlife](../genshin-wildlife/design.md). Searched on the wiki and YouTube, standard and extended, none found: the results are capture guides and a feed-the-fox quest, with no flight shown. Checked on screen, not it: `Q4SDeCtVqe8` (archive pages and field scenes, no fox fleeing).
 - [ ] **Fishing reel** — `fishing-reel.mkv`, waits on [fishing](../genshin-fishing/design.md). Not yet searched: the reel's recording that sets a fish's travel.
 - [ ] **Fishing point pools** — `fishing-point-pool.mkv`, waits on [fishing](../genshin-fishing/design.md). Searched on the wiki and YouTube, standard and extended, none found: the spot guides list fish per point, not catches by day and night. Checked on screen, not it: `3C-x2foN6Ik` (a day catch and the bait dialog with no night catch, under commentary captions).
-- [ ] **The animal icons are discs.** [Wildlife assets](../genshin-wildlife/design.md#asset-plan) — the archive's Living Beings draws no animal icon, and the game's animal icon textures cannot ship. Each one is traced into a path of ours once it is exported (task 4.2 of that change).
+- [ ] **The animal icons are discs.** [Wildlife assets](../genshin-wildlife/design.md#asset-plan) — the archive's Living Beings draws no animal icon, and the game's animal icon textures cannot ship. Each one is traced into a path of ours once it is exported (genshin-wildlife task 7.1).
 
   Asset: animal icons (the icon each animal wears in the archive's Living Beings) | needed by: Archive, Living Beings | form: mark | seen in: archive-screen, the Living Beings list | source: the game's `UI_AnimalIcon_*` textures, exported by `genshin:assets sprites`; cannot be shipped (game art) | note: a disc stands in until the trace
 
@@ -452,19 +452,19 @@ The References sought are the items below that name a clip or still file (a `.mk
 
 ### Assets and references
 
-- [ ] **The fishing and wildlife family's world art cannot ship.** [Fishing assets](../genshin-fishing/design.md#asset-plan) and [wildlife assets](../genshin-wildlife/design.md#asset-plan) — each piece the family draws as a stand-in, which its own shape replaces once fitted, as that change's "Not shippable" table records.
+- [ ] **The fishing and wildlife family's world art cannot ship.** [Fishing assets](../genshin-fishing/design.md#asset-plan) and [wildlife assets](../genshin-wildlife/design.md#asset-plan) — each piece the family draws as a stand-in, which its own shape replaces once fitted, as the "Not shippable" table of each change records.
 
-  Asset: fishing rod model and texture | needed by: Fishing, the rod in the character's hand while a line is out | form: mesh | seen in: the reel screen and the cast | source: the install's blocks, about ten rod models and their textures; cannot be shipped (game art) | note: a tapered rod stands in until task 3.8 of that change
+  Asset: fishing rod model and texture | needed by: Fishing, the rod in the character's hand while a line is out | form: mesh | seen in: the reel screen and the cast | source: the install's blocks, about ten rod models and their textures; cannot be shipped (game art) | note: a tapered rod stands in until genshin-fishing task 7.2
 
-  Asset: fishing float effect | needed by: Fishing, the float on the water at the lure | form: mesh | seen in: the cast | source: the install's blocks, one float effect; cannot be shipped (game art) | note: a generated float stands in until task 3.9
+  Asset: fishing float effect | needed by: Fishing, the float on the water at the lure | form: mesh | seen in: the cast | source: the install's blocks, one float effect; cannot be shipped (game art) | note: a generated float stands in until genshin-fishing task 7.3
 
-  Asset: cast and splash effects (the cast effect, the ripple and splash names) | needed by: Fishing, the cast, the strike's splash and the fishing points' rings | form: texture, mesh | seen in: the cast and the strike | source: the asset index's effect names and the install's blocks; cannot be shipped (game art) | note: the engine's water ripple stands in until task 3.10
+  Asset: cast and splash effects (the cast effect, the ripple and splash names) | needed by: Fishing, the cast, the strike's splash and the fishing points' rings | form: texture, mesh | seen in: the cast and the strike | source: the asset index's effect names and the install's blocks; cannot be shipped (game art) | note: the engine's water ripple stands in until genshin-fishing task 7.4
 
-  Asset: fish meshes and textures (the fishable models, each reached through its codex row) | needed by: Fishing, the hooked fish at the lure | form: mesh | seen in: the reel screen | source: the install's blocks, reached through the codex rows' model paths; cannot be shipped (game art) | note: a fish stand-in per category stands in until task 3.7
+  Asset: fish meshes and textures (the fishable models, each reached through its codex row) | needed by: Fishing, the hooked fish at the lure | form: mesh | seen in: the reel screen | source: the install's blocks, reached through the codex rows' model paths; cannot be shipped (game art) | note: one standard fish stand-in stands in until genshin-fishing task 7.1
 
-  Asset: animal and critter meshes (the fleeing kinds and the critter groups) | needed by: Wildlife, the fleeing animals and the critters at their points | form: mesh | seen in: the world's animals and critters | source: the asset index's animal model names, about a hundred and fifty; cannot be shipped (game art) | note: capsules and stand-ins stand in until tasks 3.5 and 3.6
+  Asset: animal and critter meshes (the fleeing kinds and the critter groups) | needed by: Wildlife, the fleeing animals and the critters at their points | form: mesh | seen in: the world's animals and critters | source: the asset index's animal model names, about a hundred and fifty; cannot be shipped (game art) | note: capsules and stand-ins stand in until genshin-wildlife tasks 6.6 and 6.7
 
-  Asset: fishing-area prop meshes and textures | needed by: Fishing, the fishing-area props in each region | form: mesh, texture | seen in: the four regions' fishing points | source: each region's exported witness-layout meshes; cannot be shipped (game art) | note: a generated stand-in per prop stands in until task 3.12
+  Asset: fishing-area prop meshes and textures | needed by: Fishing, the fishing-area props in each region | form: mesh, texture | seen in: the four regions' fishing points | source: each region's exported witness-layout meshes; cannot be shipped (game art) | note: a generated stand-in per prop stands in until genshin-fishing task 7.5
 
   Asset: pet meshes (the cat and the dog) | needed by: Wildlife's pet kind, genshin-wildlife task 5.1 | form: mesh | seen in: the world's pets | source: the asset index's cat and dog model names; cannot be shipped (game art) | note: none drawn until the pet kind lands
 
