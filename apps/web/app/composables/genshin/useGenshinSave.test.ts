@@ -93,6 +93,26 @@ describe(useGenshinSave, () => {
     expect(retriedSessionId).toBe(firstSessionId);
   });
 
+  test("leaving during a pending start prevents a late failure from scheduling a retry", async () => {
+    expect.hasAssertions();
+
+    const sent = Promise.withResolvers<void>();
+    const reply = Promise.withResolvers<void>();
+    trpcMsw.genshin.startGenshin.mutation(async () => {
+      sent.resolve();
+      await reply.promise;
+      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+    });
+    const page = await mountGenshinSave();
+    await sent.promise;
+    wrapper?.unmount();
+    wrapper = undefined;
+    reply.resolve();
+    await flushPromises();
+
+    expect(page.isStartRetrying.value).toBe(false);
+  });
+
   // Another window of the browser can write the journal while this page's start is in flight, and the journal it wrote
   // Is the one the start adopts
   test("adopts the journal as the browser holds it when the start answers, not as the page first read it", async () => {
@@ -134,6 +154,55 @@ describe(useGenshinSave, () => {
     expect(genshinSave.initialSave.value).toStrictEqual(EMPTY_GENSHIN_SAVE);
 
     getItemSpy.mockRestore();
+  });
+
+  test("leaving during a save journals the newest change before the first save answers", async () => {
+    expect.hasAssertions();
+
+    const sent = Promise.withResolvers<void>();
+    const reply = Promise.withResolvers<void>();
+    trpcMsw.genshin.startGenshin.mutation(() => startResult());
+    trpcMsw.genshin.saveGenshin.mutation(async () => {
+      sent.resolve();
+      await reply.promise;
+      return saveResult();
+    });
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+    await flushPromises();
+    page.onWorldSave(journalSave);
+    const saving = page.onWorldGrant();
+    await sent.promise;
+    const latest = { ...journalSave, adventureExp: 2 };
+    page.onWorldSave(latest);
+    wrapper?.unmount();
+    wrapper = undefined;
+    const key = LocalStorageKey.GenshinPending(userId);
+    const onLeave = localStorage.getItem(key);
+    reply.resolve();
+    await saving;
+
+    expect(onLeave).toBe(JSON.stringify({ save: latest, sessionId }));
+    expect(localStorage.getItem(key)).toBeNull();
+  });
+
+  test("an acknowledgement leaves a newer session's journal alone", async () => {
+    expect.hasAssertions();
+
+    const key = LocalStorageKey.GenshinPending(userId);
+    const nextJournal = JSON.stringify({ save: journalSave, sessionId: v7() });
+    trpcMsw.genshin.startGenshin.mutation(() => startResult());
+    trpcMsw.genshin.saveGenshin.mutation(() => {
+      localStorage.setItem(key, nextJournal);
+      return saveResult();
+    });
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+    await flushPromises();
+    page.onWorldSave(journalSave);
+    await page.onWorldGrant();
+
+    expect(localStorage.getItem(key)).toBe(nextJournal);
   });
 
   // A save is journaled before it is sent, so a page that dies mid-send leaves the save the account may already hold

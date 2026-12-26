@@ -88,6 +88,12 @@ A signed-in player whose start fails SHALL see the loading screen held, with the
 - **WHEN** the player presses Retry
 - **THEN** the next attempt begins at once
 
+#### Scenario: Leaving while a start is pending
+
+- **GIVEN** a start request is still in flight
+- **WHEN** the page closes and the request fails
+- **THEN** the closed page SHALL schedule no further retry
+
 ### Requirement: A retried start is answered by the start it already took
 
 A start retried under the same session SHALL be answered by the start that its first write took, rather than replacing the player's own session.
@@ -114,6 +120,19 @@ A save the server has not acknowledged SHALL be kept in the browser under the ac
 - **GIVEN** a save has not been acknowledged
 - **WHEN** the page is hidden or left
 - **THEN** the save is kept in the browser under the account
+
+#### Scenario: Leaving while a previous save is in flight
+
+- **GIVEN** the player made another change while the first save was in flight
+- **WHEN** the page unmounts
+- **THEN** the journal SHALL contain the newest change before the first save answers
+- **AND** the journal SHALL clear when the server acknowledges the newest change
+
+#### Scenario: Another session writes a journal before an acknowledgement
+
+- **GIVEN** a new session wrote its pending save in this browser
+- **WHEN** an older session receives an acknowledgement
+- **THEN** the older session SHALL leave the new journal intact
 
 #### Scenario: The next start adopts a journal of the session it replaced
 

@@ -15,7 +15,6 @@ import { checkIsTRPCConflict } from "#src/services/trpc/checkIsTRPCConflict";
 import { useAlertStore } from "#src/store/alert";
 import { useConnectionStore } from "#src/store/realtime/connection";
 import { checkIsServer, getResult, getSynchronizedFunction, InvalidOperationError, Operation } from "@esposter/shared";
-import { StorageSerializers } from "@vueuse/core";
 import {
   createStartingGenshinSave,
   EMPTY_GENSHIN_SAVE,
@@ -44,14 +43,10 @@ export const useGenshinSave = async () => {
   const isSaveLoaded = ref(false);
   const isStartRetrying = ref(false);
   const serverClockOffsetMs = ref(0);
-  // The account whose journal the page keeps, empty until its save is read, and the journal under it. The journal holds
-  // The save the account has not acknowledged, so a page left mid-save leaves it for the next start to adopt
-  const journalUserId = ref("");
-  const journalJson = useLocalStorage<null | string>(() => LocalStorageKey.GenshinPending(journalUserId.value), null, {
-    flush: "sync",
-    listenToStorageChanges: false,
-    serializer: StorageSerializers.string,
-  });
+  // Acknowledgements can arrive after the page's reactive scope has stopped. Remember the exact
+  // Journal this session read or wrote so a late answer can leave a different session's changes alone.
+  let journalKey = "";
+  let journalJson: null | string = null;
   // The lease this page holds, empty while the page plays the browser's save, and the ETag of the blob as the last
   // Start Or save acknowledged it, which the next save is conditioned on
   let sessionId = "";
@@ -86,24 +81,18 @@ export const useGenshinSave = async () => {
     etag = outcome.result.etag;
     return outcome.result;
   };
-  // A start that fails is retried with backoff until it takes, the page's loading screen held meanwhile, and the wait
-  // Is Cut short by the page's retry or by the run's abort once the page is left. No copy of the browser's save stands
-  // In For the account's while it waits
+  // The timer, Retry button and page teardown all end the same wait. Release the other two on every attempt.
   const waitForStartRetry = (delayMs: number, signal: AbortSignal) => {
     const { promise, resolve } = Promise.withResolvers<void>();
-    retryStartNow = () => {
+    const finishWait = () => {
+      window.clearTimeout(timeoutId);
+      signal.removeEventListener("abort", finishWait);
+      retryStartNow = undefined;
       resolve();
     };
-    signal.addEventListener(
-      "abort",
-      () => {
-        resolve();
-      },
-      { once: true },
-    );
-    window.setTimeout(() => {
-      resolve();
-    }, delayMs);
+    const timeoutId = window.setTimeout(finishWait, delayMs);
+    retryStartNow = finishWait;
+    signal.addEventListener("abort", finishWait);
     return promise;
   };
   // Every attempt sends the page's one session id, so an attempt whose write landed and whose response was lost is
@@ -115,6 +104,7 @@ export const useGenshinSave = async () => {
       if (signal.aborted) return undefined;
 
       const start = await startLease(startSessionId);
+      if (signal.aborted) return undefined;
       if (start) {
         isStartRetrying.value = false;
         return start;
@@ -133,14 +123,24 @@ export const useGenshinSave = async () => {
   // Moment it is hidden, so the journal is written at once rather than sent, and the next start adopts it only when it
   // Replaced the session that wrote it. Each save is journaled before it is sent, so the journal is never older than a
   // Save the account may hold
-  const writeJournal = (save: GenshinSave) => {
-    journalJson.value = JSON.stringify({ save, sessionId });
+  const updateJournal = (save?: GenshinSave) => {
+    getResult(() => {
+      // oxlint-disable-next-line no-restricted-properties -- runtime: offline saves outlive the page's watchers
+      const storage = window.localStorage;
+      const stored = storage.getItem(journalKey);
+      if (stored !== null && stored !== journalJson) return;
+
+      const next = save ? JSON.stringify({ save, sessionId }) : null;
+      if (stored === next) return;
+      if (next === null) storage.removeItem(journalKey);
+      else storage.setItem(journalKey, next);
+      journalJson = next;
+    }).orTee(console.error);
   };
   const syncJournal = () => {
-    if (!journalUserId.value || !sessionId || !isSaveLoaded.value || isReplaced.value) return;
+    if (!journalKey || !sessionId || !isSaveLoaded.value || isReplaced.value) return;
 
-    if (JSON.stringify(latestSave) === persistedJson) journalJson.value = null;
-    else writeJournal(latestSave);
+    updateJournal(JSON.stringify(latestSave) === persistedJson ? undefined : latestSave);
   };
   // One save at a time: a save requested while one is in flight is sent once after it settles, carrying the newest save
   // And the ETag that save acknowledged, so the page never sends a save over one it has not heard back about
@@ -173,7 +173,7 @@ export const useGenshinSave = async () => {
     const currentEtag = etag;
     const currentSessionId = sessionId;
     const sentAt = Date.now();
-    writeJournal(save);
+    updateJournal(save);
     const outcome = await executeMutation(
       () =>
         $trpc.genshin.saveGenshin.mutate({ etag: currentEtag, save: parsedResult.data, sessionId: currentSessionId }),
@@ -206,29 +206,21 @@ export const useGenshinSave = async () => {
     persistedJson = JSON.stringify(latestSave);
     isSaveLoaded.value = true;
   };
-  const loadAccountSave = (accountUserId: string) => {
+  const loadAccountSave = () => {
     const guestSave = readGuestSave();
     return runScope.run(
       (signal) => startUntilStarted(v7(), signal),
       async (start) => {
         if (!start) return;
-        // The journal is read from the browser as it stands now, not from the copy this page cached when it was keyed,
-        // Since another window of the browser may have written it since. It is adopted only by the start that replaced
-        // The session which wrote it, since only then is the save it holds the one the account would have kept. Any
-        // Other Journal is out of date, so it is discarded. A browser that blocks its storage throws on this read,
-        // Which is Logged and read as no journal, so the load still lands
-        const journal = parseGenshinJournal(
-          getResult(
-            // The journal is the offline save system's, read imperatively the
-            /* oxlint-disable-next-line no-restricted-properties -- runtime: way `readGuestSave` reads the
-               guest's copy */
-            () => window.localStorage.getItem(LocalStorageKey.GenshinPending(accountUserId)),
-          )
-            .orTee(console.error)
-            .unwrapOr(null),
-        );
+        // Read at the start's answer because another window could have written during the request.
+        journalJson = getResult(
+          // oxlint-disable-next-line no-restricted-properties -- runtime: read the offline save at lease acquisition
+          () => window.localStorage.getItem(journalKey),
+        )
+          .orTee(console.error)
+          .unwrapOr(null);
+        const journal = parseGenshinJournal(journalJson);
         const adoptedJournal = journal && journal.sessionId === start.previousSessionId ? journal : undefined;
-        if (journal && !adoptedJournal) journalJson.value = null;
 
         const baseSave = adoptedJournal?.save ?? start.save;
         const loadedSave = guestSave ? (start.isNew ? guestSave : mergeGenshinSave(baseSave, guestSave)) : baseSave;
@@ -246,10 +238,10 @@ export const useGenshinSave = async () => {
   // Screen waits on isSaveLoaded, and a failed start on isStartRetrying. The account is the one useReadData's session
   // Names, since the client's own session is still pending on a direct load
   const readAccountSave = (accountUserId: string) => {
-    if (checkIsServer() || journalUserId.value) return;
+    if (checkIsServer() || journalKey) return;
 
-    journalUserId.value = accountUserId;
-    getSynchronizedFunction(loadAccountSave)(accountUserId);
+    journalKey = LocalStorageKey.GenshinPending(accountUserId);
+    getSynchronizedFunction(loadAccountSave)();
   };
   if (!checkIsServer()) {
     // A session another sign-in replaced hears it on the person's user socket, which carries the replacing
