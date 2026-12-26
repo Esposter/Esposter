@@ -3,6 +3,79 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.25.0](https://github.com/Esposter/Esposter/compare/v4.24.2...v4.25.0) (2026-12-26)
+
+### Bug Fixes
+
+* clear the lint errors and stale citations the full suite run failed on ([ccce80c](https://github.com/Esposter/Esposter/commit/ccce80cf4be00438828a7afdae4ef8585dbc1ff8))
+* clear the lint errors that keep the branch from deploying ([9f37085](https://github.com/Esposter/Esposter/commit/9f370853d3c1c29f23a4712c0716284d1a660f5d))
+* clear the unused files, exports and dependency the lint job reported ([3782549](https://github.com/Esposter/Esposter/commit/378254962aa08f7e892938fc6dee3ef94fb8c66e))
+* **genshin-assets:** a ground publish retires the pieces it replaces, so no area is laid twice ([ae7f4d3](https://github.com/Esposter/Esposter/commit/ae7f4d329bb2b98364caae41a2c423223fdcd2d2))
+* **genshin-assets:** a landmark is filed under the area it stands in, and a map picture's edge keeps its slope ([f4e3807](https://github.com/Esposter/Esposter/commit/f4e3807162173f5ffd6c3baf050a8489adffec3f))
+* **genshin-engine:** settle grass bends at zero and skip idle trail scans ([06a52ae](https://github.com/Esposter/Esposter/commit/06a52ae23a92edf54e05d67079bab96fb5bcb98b))
+* **genshin-parity:** approve draws the image it says it wrote ([2a43b9e](https://github.com/Esposter/Esposter/commit/2a43b9ef14babfee671339223763cf2cdf42a728))
+* **genshin-parity:** the login's door frames hold their glide, and a tool's camera keeps its lens ([cd1f07a](https://github.com/Esposter/Esposter/commit/cd1f07aba7dbe5d839db99bcfde911c39ac35a37))
+* **genshin-windrise:** the stream block the game moves in 7.3.0 is the one named ([bb6dadc](https://github.com/Esposter/Esposter/commit/bb6dadc90f89a6791c1eb3bd5e9338bf489b2fd4))
+* **genshin-world:** a collect objective advances only for a pick the bag took ([1f68ef2](https://github.com/Esposter/Esposter/commit/1f68ef2ca4d6ae516e9ba89b544a87595fb5a76f))
+* **genshin-world:** a jump onto a floor just under its start stands on it ([9d7a495](https://github.com/Esposter/Esposter/commit/9d7a4951c99f4e77748917b74d1d548680c40cdf))
+* **genshin-world:** a screen reader reads the loading screen's tip ([0850d3b](https://github.com/Esposter/Esposter/commit/0850d3b4dfbfb2214b67ca781b85b88719c1538a))
+* **genshin-world:** a Statue of the New Moon stands in the world, and a kind nothing draws fails the typecheck ([4ae3f05](https://github.com/Esposter/Esposter/commit/4ae3f059eeaeb1082e7e840a6dbb6a3c2b69fe9f))
+* **genshin-world:** claim all flags a full bag only for a mail it left with a row ([6aa1662](https://github.com/Esposter/Esposter/commit/6aa1662f5df54dad561ff412f4b195d12208a22e))
+* **genshin-world:** keep airborne movement from bending grass below ([ff2d65f](https://github.com/Esposter/Esposter/commit/ff2d65f4051ca92ae1c6ec6f0697f36139da19c8))
+* **genshin-world:** reset stale loading progress when a new trip starts ([2b60f77](https://github.com/Esposter/Esposter/commit/2b60f77cb0727a9eb0e99d145232ccee4bc24c12))
+* **genshin-world:** Snezhnaya's haze lies in the valley and leaves the city standing clear ([9a39c89](https://github.com/Esposter/Esposter/commit/9a39c89df47fa1297e6bf1936b83e3d22a11f049))
+* **genshin-world:** Snezhnaya's night is written once, and the sky settings' comment keeps the print width ([bae7f47](https://github.com/Esposter/Esposter/commit/bae7f47868005b8ad4ba934a3a8440bb03cbcb4a))
+* **genshin-world:** the lofts are built in a watch, not in a computed ([8101411](https://github.com/Esposter/Esposter/commit/81014115cccf6d09c9ef4652c0ad232a061c1f56))
+* **genshin-world:** the login is lit without the recording's bloom, so its own closes ([e5464b3](https://github.com/Esposter/Esposter/commit/e5464b3e0b1dff79d088483bbf6804871a26e969))
+* **genshin-world:** the login's door and towers are fitted again, so their stone holds its gates ([6612846](https://github.com/Esposter/Esposter/commit/66128466dad5f444cc69ac1a7557b8c1b4404d35))
+* **genshin-world:** the map keeps the focus once a pin is removed, and its list says which row adds one ([d2c5e34](https://github.com/Esposter/Esposter/commit/d2c5e34b98055604766df704a01772473f794fb7))
+* **genshin-world:** the offerings record is keyed by OfferingKind ([a2bec34](https://github.com/Esposter/Esposter/commit/a2bec34925087da675e318ee146907d4dd99f23f))
+* **genshin:archive:** the mirror floor lies its share of the frame under the middle, not twice it ([d7ae619](https://github.com/Esposter/Esposter/commit/d7ae61966894e0aa9123d1d7ad4e8c1c8c0b91c1))
+* **genshin:archive:** the mirrored weapon is flipped about the floor, so its reflection is back under it ([7190432](https://github.com/Esposter/Esposter/commit/71904322b2a05c825bceb9683da5ba2f10a5edfc))
+* **genshin:assets:** a weapon's icon is posed from the lean the game's icons share, so none stands upside down ([d919d01](https://github.com/Esposter/Esposter/commit/d919d01b1c7213430dc1438e4e855f4c33e9c10c))
+* **genshin:assets:** a weapon's root is the smallest prefab drawing its mesh ([0eb09dd](https://github.com/Esposter/Esposter/commit/0eb09dd1db5bfb31138e5d405cbcf0bbda15eed9))
+* **genshin:assets:** the copies of a held mesh are one mesh to its roots ([fd9dae6](https://github.com/Esposter/Esposter/commit/fd9dae67db8f9b6417b40477d4e6d6a3f5f1e4c1))
+* **genshin:** a pin is offered only where the save holds one, and drawn while only domains show ([dae7eeb](https://github.com/Esposter/Esposter/commit/dae7eeb7e8dbc59fab415347eb0417b163d17a5f))
+* **genshin:** a weapon's fitted shape no longer shares its component's name ([c51ee9c](https://github.com/Esposter/Esposter/commit/c51ee9c6b00f31c2f91a3355c60c90713f834797))
+* **genshin:** the grass grows on its own ground again ([1f409ec](https://github.com/Esposter/Esposter/commit/1f409ec616b3f9f35f51a3a9820f385e2b799099))
+* **genshin:** the loft and water code passes the queue's lint, and both components are in their registers ([764e2f9](https://github.com/Esposter/Esposter/commit/764e2f987e9c810f057e76ef8b0eb50aad1eda77))
+* **genshin:** waypoints, statues and domain doors stand at their own place, on a floor the world has ([3febb66](https://github.com/Esposter/Esposter/commit/3febb66c68a16179e6fe7036cb7e53fa3e8f52ba))
+
+### Features
+
+* **genshin-world:** a teleport passes through the game's loading screen, and Nod-Krai's land is drawn whole ([0499238](https://github.com/Esposter/Esposter/commit/0499238eeebeeee4294c84e0570f8ca6b6cf2ddd))
+* **genshin-world:** Anastasya's kit ([c8679c2](https://github.com/Esposter/Esposter/commit/c8679c2842ebb211886d2313cec8073620b901e6))
+* **genshin-world:** Danica's kit ([4d1bc45](https://github.com/Esposter/Esposter/commit/4d1bc45df3d23dd5ab2277892308df83cb3ed5aa))
+* **genshin-world:** Fontaine's ground is laid in its eleven pieces, each held to its own gate ([c461c9f](https://github.com/Esposter/Esposter/commit/c461c9f2da4953d5a968761eaaa4b6c5b5cde5cb))
+* **genshin-world:** Snezhnaya's ground is the game's own, fitted in nineteen pieces that each hold their gate ([37ef107](https://github.com/Esposter/Esposter/commit/37ef107e4d2c84a9d3d50df5c6bb2836585703fa))
+* **genshin-world:** Snezhnograd stands as the game places it ([ea44fb6](https://github.com/Esposter/Esposter/commit/ea44fb61f5e98d4c29b4f5357e86d5fc516e6893))
+* **genshin-world:** Snezhnograd's hall is drawn in the city's own brick, and its exports are claimed by kind ([1568e0b](https://github.com/Esposter/Esposter/commit/1568e0be3fdf623b591c5960c1524db4271b0df0))
+* **genshin-world:** the login's dawn, dusk and night clouds are solved on their skies' readings ([3336297](https://github.com/Esposter/Esposter/commit/3336297858bcb3ad97fb3d73744ac8e37af200d2))
+* **genshin-world:** the valley under Snezhnograd is dry, and Snezhnaya's sea and ponds are the game's ([27de19b](https://github.com/Esposter/Esposter/commit/27de19b8d21c27efbb035e7b35058bde04a9cf33))
+* **genshin-world:** the weapon roots are the 7.3 install's, reaching nearly every held mesh ([7dd07c8](https://github.com/Esposter/Esposter/commit/7dd07c81dd8e44787d7fc192c96b219d6287c84d))
+* **genshin:archive:** an open weapon's tile draws the weapon, on the face the game gives its rarity ([d3a4bdb](https://github.com/Esposter/Esposter/commit/d3a4bdb99aecec72e5adf6d15fd5fc6c3a10adaf))
+* **genshin:archive:** the picked weapon hangs at the right over its mirror image, once its entry is open ([047d7ee](https://github.com/Esposter/Esposter/commit/047d7eeb79b0ab284b687f2cb9f85f4cebf8f328))
+* **genshin:assets:** a held weapon is read off level cuts of its mesh, and a guard's gaps stand open ([b95c4f8](https://github.com/Esposter/Esposter/commit/b95c4f8b98f858ddde19dbafe42dbe7b2f8411df))
+* **genshin:assets:** a region's buildings, streets and cliffs are fitted as lofts ([ea1d891](https://github.com/Esposter/Esposter/commit/ea1d891c97503947baf74aff2ef2aa8b5c866968))
+* **genshin:assets:** a weapon's icon is flat regions in its own shape's colours, and a weapon wearing another's mesh finds it ([cfe4afa](https://github.com/Esposter/Esposter/commit/cfe4afa94d2aeb506ae6581319bbcced65a63a40))
+* **genshin:world:** the game's outlines are a record of their own, and Snezhnograd stands where the game has it ([6163d10](https://github.com/Esposter/Esposter/commit/6163d108e97d303dcd4eeced5f3aabdc57d0529b))
+* **genshin:** each region has its own sky, haze and ground, and Snezhnaya's are the game's ([43f9e78](https://github.com/Esposter/Esposter/commit/43f9e783942b3caa8e9af2409410588e3baf9087))
+* **genshin:** every held weapon's shape is published, an entry a weapon ([3b2b7f5](https://github.com/Esposter/Esposter/commit/3b2b7f5077bd6b16bd495dcd843e1b1319030f51))
+* **genshin:** every region can be travelled to, and one closed set of regions keys every table ([e6cce06](https://github.com/Esposter/Esposter/commit/e6cce06d8ccba03cb18e5ec318ab20b9049fbb9e))
+* **genshin:** pins on the map, jumps that land on the floor, and places off the surface on maps of their own ([c37706f](https://github.com/Esposter/Esposter/commit/c37706f7212a855fdc1877b5ec59cddd19e4ded6))
+* **genshin:** Snezhnograd wears its own walls and snow, and its windows light the city at night ([a517cda](https://github.com/Esposter/Esposter/commit/a517cda3462df4cb449240b67d4c540ae86a008b))
+* **genshin:** soft cloud banks stand along Snezhnaya's horizon ([8172761](https://github.com/Esposter/Esposter/commit/8172761822b880b9cd646d9410093f534d6c3a98))
+* **genshin:** the bag and Paimon's Bargains draw their weapons, and a weapon's Details opens its page ([647f1e7](https://github.com/Esposter/Esposter/commit/647f1e735b394636b19cd53b479af5fbf53cea39))
+* **genshin:** the map draws the land of every lit area, from the world's own ground ([864f37f](https://github.com/Esposter/Esposter/commit/864f37f60f14c96336de791372aeb8325fc22652))
+* **genshin:** the open map is drawn as the game draws it, and moves, narrows and names what is locked ([1473d5a](https://github.com/Esposter/Esposter/commit/1473d5af702c6fddc9e894ec46f6dcdf54c7c5f9))
+* **genshin:** the weapon screen hangs the picked weapon's shape behind its panels ([f323fe1](https://github.com/Esposter/Esposter/commit/f323fe19a54a5012455d9b2682a9e67b8e3b2947))
+* **genshin:** waypoints, statues and domain doors are drawn as the game's own models ([f88b66a](https://github.com/Esposter/Esposter/commit/f88b66a81db90108e539cc00467b32b71014d7f3))
+
+### Performance Improvements
+
+* **genshin-engine:** step only active grass bends ([f31100d](https://github.com/Esposter/Esposter/commit/f31100d5c1e44e1c39aecccfd363bacbf10dcb4f))
+* **genshin-world:** reuse a frame callback and preserve renderer counter settings ([1d97560](https://github.com/Esposter/Esposter/commit/1d975602f04c5c4cd48e3ae207830fe11ab26f41))
+
 ## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
 
 ### Bug Fixes

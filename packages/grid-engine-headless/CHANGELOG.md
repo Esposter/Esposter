@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.25.0](https://github.com/Esposter/Esposter/compare/v4.24.2...v4.25.0) (2026-12-26)
+
+### Features
+
+* **grid-engine-headless:** expose gate closure independently of doorway occupancy ([573bc54](https://github.com/Esposter/Esposter/commit/573bc54d00cf5d777a0385cc3f759a7c40787803))
+* **grid-engine-headless:** let characters hold pressure gates open for each other ([8885187](https://github.com/Esposter/Esposter/commit/888518715f4dff9e87ab091ec6633336a2d627c0))
+
 ## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
 
 **Note:** Version bump only for package grid-engine-headless
