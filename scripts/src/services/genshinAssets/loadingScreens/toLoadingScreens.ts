@@ -3,20 +3,11 @@ import type { LoadingTipRow } from "#src/models/genshinAssets/loadingScreens/Loa
 import type { LoadingScreens } from "genshin-world";
 import type { Except } from "type-fest";
 
+import { checkIsUnconditioned } from "#src/services/genshinAssets/loadingScreens/checkIsUnconditioned";
 import { TRANSPORT_SITUATION_TYPE } from "#src/services/genshinAssets/loadingScreens/constants";
 import { OPEN_WORLD_SCENE_ID } from "#src/services/genshinAssets/shared/constants";
 import { getOrCreate } from "@esposter/shared";
 
-// Whether a tip is anyone's to read. The rest name what a player must have finished or reached first, and are left out
-// Rather than shown before their story
-const checkIsUnconditioned = ({
-  disableQuestIdList,
-  limitOpenState,
-  minLevel,
-  preMainQuestIds,
-  preQuestIdList,
-}: LoadingTipRow): boolean =>
-  !(disableQuestIdList.length > 0 || limitOpenState || minLevel || preMainQuestIds || preQuestIdList.length > 0);
 // The loading screen of every catalogue area a jump across the open world can land in: the picture the game's row for
 // The area names, and the tips of every row the area has, in the city or out of it, that hold for any player. An area
 // With no catalogue area or no tip has no screen of its own

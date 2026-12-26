@@ -1,10 +1,9 @@
 import type { GlyphTones } from "#src/models/genshinAssets/skillGlyphs/GlyphTones";
 import type { GlyphLayer } from "genshin-world";
 
-import { GLYPH_PATH_DECIMALS, GLYPH_SIZE } from "#src/services/genshinAssets/skillGlyphs/constants";
+import { traceSharesPath } from "#src/services/genshinAssets/shared/traceSharesPath";
 import { getToneSplits } from "#src/services/genshinAssets/skillGlyphs/getToneSplits";
 import { readWhiteShares } from "#src/services/genshinAssets/skillGlyphs/readWhiteShares";
-import { traceMask } from "#src/services/genshinParity/shared/traceMask";
 import sharp from "sharp";
 
 // An icon as the layers a HUD button draws it in, on its 128 unit square: its mark read as each pixel's share of white
@@ -25,18 +24,11 @@ export const traceToneLayers = async (
     readWhiteShares(enlarged.clone(), size),
     readWhiteShares(enlarged.clone().blur(scale), size),
   ]);
-  const tracePath = (splitShares: Float32Array, split: number) =>
-    traceMask(
-      Uint8Array.from(splitShares, (share) => Number(share > split)),
-      size,
-      size,
-      { decimals: GLYPH_PATH_DECIMALS, unitsPerPixel: GLYPH_SIZE / size },
-    ).join(" ");
   const [markSplit = 0, whiteSplit] = getToneSplits(shares);
-  if (whiteSplit === undefined) return [{ opacity: white, path: tracePath(shares, markSplit) }];
+  if (whiteSplit === undefined) return [{ opacity: white, path: traceSharesPath(shares, markSplit, size) }];
   return [
-    { opacity: pale, path: tracePath(smoothShares, markSplit) },
+    { opacity: pale, path: traceSharesPath(smoothShares, markSplit, size) },
     // The white shape over the pale one, in the share that brings the two together to the white's
-    { opacity: Number(((white - pale) / (1 - pale)).toFixed(2)), path: tracePath(shares, whiteSplit) },
+    { opacity: Number(((white - pale) / (1 - pale)).toFixed(2)), path: traceSharesPath(shares, whiteSplit, size) },
   ];
 };
