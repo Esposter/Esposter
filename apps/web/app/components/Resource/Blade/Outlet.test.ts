@@ -36,12 +36,14 @@ describe("resourceBladeOutlet", () => {
     const component = mountInHost(ResourceBladeOutlet, {
       props: { activeBlade: ResourceBladeSlug.Data, isPending: false, resource },
     });
+
     expect(component.get('[role="status"]').text()).toContain("Loading");
+
     await flushPromises();
-    expect(component.find('[role="status"]').exists()).toBe(false);
-    expect(component.get("p").text()).toBe("a");
     const body = component.get(".ui-region-body");
 
+    expect(component.find('[role="status"]').exists()).toBe(false);
+    expect(component.get("p").text()).toBe("a");
     expect(body.classes()).toContain("p-3");
     expect(body.element.contains(component.get("p").element)).toBe(true);
   });
