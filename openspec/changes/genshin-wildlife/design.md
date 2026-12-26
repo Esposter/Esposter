@@ -78,3 +78,121 @@ packages/genshin-world/src/services/wildlife/
 - `wildlife-flee-white-pigeon.mkv` — a White Pigeon in Windrise's area approached from about ten metres until it runs, the flight followed to where it stands idle, 15 seconds at most; its escape radius, escape time and flight speed are read from it, to replace the provisional constants in `packages/genshin-world/src/services/wildlife/constants.ts`. On the wiki and YouTube, none found.
 - `wildlife-flee-squirrel.mkv` — the same flight from a Squirrel in Windrise's area, 15 seconds at most, read into the same constants. On the wiki and YouTube, none found.
 - `wildlife-flee-crimson-fox.mkv` — the same flight from a Crimson Fox in Windrise's area, 15 seconds at most, read into the same constants. On the wiki and YouTube, none found.
+
+## Asset plan
+
+### What the game has
+
+`{data-root}` is the machine's data root. The install is the game's own folder, which the fleet detects as the `game-install` capability (`scripts/src/services/fleet/readDetectedCapabilities.ts`).
+
+| Item                           | Where it is read from                                                                                          | Magnitude                                                                        | On the Mac                         |
+| :----------------------------- | :------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- | :--------------------------------- |
+| Animal models                  | the same index                                                                                                 | about a hundred and fifty model names over about fifty bases                     | yes                                |
+| Animal clips                   | the same index                                                                                                 | over a thousand clip names, the fleeing kinds' run clips among them              | yes; no clip timings exported yet  |
+| Critter gather rows            | `EnvAnimalGatherExcelConfigData.json` in the parity folder                                                     | about sixty rows, most of them monsters; some with no describe row               | yes                                |
+| Animal describe and codex rows | `AnimalDescribeExcelConfigData.json` and `AnimalCodexExcelConfigData.json` in the parity folder                | several hundred rows, about sixty of them fish                                   | yes                                |
+| Critter and animal map points  | `points.json` in `{data-root}/genshin-parity/references/interactive-map/`, the Animals group of its label tree | several thousand points                                                          | yes                                |
+| Pet and pot animal rows        | the codex's cat and dog rows; `HomeworldAnimalExcelConfigData.json` for the Serenitea Pot                      | cat and dog rows, and about two hundred pot rows none of which joins a codex row | yes; no builder reads the pot rows |
+| Animal icons                   | `UI_AnimalIcon_*` textures under `{data-root}/genshin-parity/extracted/characters/playergirl/raw/`             | sixteen icons                                                                    | yes, for those sixteen only        |
+| Flight recordings              | none; the roadmap's References sought                                                                          | none found                                                                       | no                                 |
+
+The Mac holds the install's blocks, the asset index and the map built from them, so the animal and fishing bytes are reachable on the Mac and not only on the PC. Nothing here checks the PC's install.
+
+### What the repo draws today
+
+| Piece                  | File and symbol                                                                   | What it is                                                                                                                               | How close to the game                |
+| :--------------------- | :-------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------- |
+| Fleeing animals        | `packages/genshin-world/src/components/World/Wildlife/Index.vue`, `WorldWildlife` | One instanced capsule per animal, sized by `packages/genshin-world/src/services/wildlife/constants.ts`; mounted outside the witness only | not measured; no reference shows one |
+| Crystalflies           | `packages/genshin-world/src/services/wildlife/pickUpMaterialSource.ts`            | Picked up as an item; no body                                                                                                            | none                                 |
+| Archive, Living Beings | `packages/genshin-world/src/components/Archive/Screen/Index.vue`                  | No animal icon is drawn                                                                                                                  | none                                 |
+| World export families  | `packages/genshin-world/src/services/world/WorldSceneExportFamilyMeshRegexMap.ts` | Each region's building family, and Windrise's oak, paving and statue; no prop family                                                     | none                                 |
+
+### The gap
+
+| Id  | Gap                                                             | Why it matters                                                                                 | Smallest piece                                                         | Needs                                                                      |
+| :-- | :-------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------- | :------------------------------------------------------------------------- |
+| W1  | Fleeing kinds are capsules                                      | Every White Pigeon, Crimson Fox, Squirrel and Boar in the world is a capsule                   | One silhouette per kind, sized from its exported bounds                | Stand-in: any. Sizing and likeness: the install                            |
+| W2  | Critters are not drawn                                          | The gather-row critters and the animal points stand bare, and butterfly kinds have no stand-in | One stand-in per species group at its points                           | Stand-in: any. Likeness: the install                                       |
+| W3  | Flight numbers are provisional                                  | The speed is a placeholder and the escape time is a gadget's; no flight recording was found    | The speed and the escape time from each run clip                       | The install, for the clip bytes                                            |
+| W4  | Critter groups beyond the crystalflies are not material sources | The wildlife design lists them as picked up, but the build publishes the crystalflies only     | Their labels, joined to their gather rows                              | Any: the points and tables are here                                        |
+| W5  | No pet                                                          | Cats and dogs are deferred by the wildlife change, and their models are in the index           | Their models fitted and published, drawn once the pet kind lands       | The install                                                                |
+| I1  | Icons are discs                                                 | The bag, the prompts and the codex show discs, since the game's icon files cannot ship         | Traced glyphs of the fish, bait and rod icons, and of the animal icons | The exports need the install; each trace needs a full-resolution reference |
+
+### The conversion path
+
+The [shared conversion sequence](../genshin-fishing/design.md#the-conversion-path) applies to both consumers.
+
+- **W1, fleeing kinds.** Extract `animals`; bounds, [genshin-fishing task 5.2](../genshin-fishing/tasks.md); fit and publish under task 6.6, checked by `pnpm -C scripts genshin:assets fit animals --dry-run` and `genshin:data verify`. Check: a reference of a kind's flight, if a public still shows one (`pnpm -C scripts genshin:parity fetch` finds the source); until one is recorded, the test named for the fleeing kinds' silhouettes in task 6.2 is the check.
+- **W2, critters.** Extract `animals`; bounds, [genshin-fishing task 5.2](../genshin-fishing/tasks.md); fit and publish under task 6.7. Check as W1.
+- **W3, flight numbers.** Clips: `pnpm -C scripts genshin:assets clips animals`, which exports each run clip as JSON once [genshin-fishing task 5.1](../genshin-fishing/tasks.md) names the `animals` component. Timings: `pnpm -C scripts genshin:assets timings '<clip pattern>'`, which exists and prints seconds and events. Root motion: no command yet; task 6.1 writes `genshin:assets motion`. The write into the wildlife constants is task 6.5, a manual edit checked by the wildlife tests, with no fit.
+- **W4, material sources.** `pnpm -C scripts genshin:assets materialSources --dry-run` exists and publishes the crystalflies; task 6.4 adds the other labels and their join, checked by the same dry run.
+- **W5, pets.** Extract `animals` (its cat and dog names); fit and publish under task 6.8. The pet kind that draws them is [genshin-wildlife](../genshin-wildlife/design.md) task 5.1.
+- **I1, icons.** Export: the named-icon command that [interface art](../../specs/genshin/interface-art/design.md) built, which [genshin-fishing task 5.4](../genshin-fishing/tasks.md) calls with the fishing names. Trace: `pnpm -C scripts genshin:parity trace <source>`, which exists, on each exported icon at full resolution (task 7.1). Publish: none. A traced path is a shape of ours and ships in the code, as the parity glyphs do.
+
+### Already specified
+
+| Gap                       | Owner                                                                                                    | What it already holds                                                               | What this change adds                                               |
+| :------------------------ | :------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- | :------------------------------------------------------------------ |
+| W1 and W3                 | [genshin-wildlife](../genshin-wildlife/design.md), "Measured", and the roadmap's three open flight items | The rule that flight numbers come from recordings, and the flight items, none found | The clip route, task 6.1 and task 6.5; a found recording still wins |
+| W1                        | [genshin-wildlife](../genshin-wildlife/design.md), "The placement" and the capsule                       | The placement, the flight and the capsule stand-in                                  | The silhouettes, task 6.2                                           |
+| W4                        | [genshin-wildlife](../genshin-wildlife/design.md), "Three kinds" and its crystalfly dataset              | The decision that critters are picked up as items                                   | The labels and their joins, task 6.4                                |
+| W5                        | [genshin-wildlife](../genshin-wildlife/design.md) task 5.1, deferred                                     | The pet kind, which waits on a map label                                            | The pet models, task 6.8                                            |
+| I1, codex                 | [archive](../../specs/genshin/archive/design.md), Living Beings, open on the wildlife strike             | The codex route                                                                     | The traced animal icons, task 7.1                                   |
+| Serenitea Pot animal rows | [serenitea pot](../genshin-serenitea-pot/design.md)                                                      | Its own rows; no page names the pot's animal table                                  | Nothing; the rows are recorded above and read by no task            |
+| Pipeline                  | [derived assets](../../specs/genshin/derived-assets/design.md)                                           | The pipeline, the component and fit steps, and "only our parameters ship"           | The family's components and commands, sections 6 and 7              |
+| Phases                    | [phases](../genshin-phases/design.md)                                                                    | The gates and the marker each task carries                                          | The marker on each task                                             |
+
+### Not shippable
+
+These are the game's art, which cannot ship. Each row names the stand-in that draws the piece until one of our generated or traced shapes replaces it.
+
+| Art           | Names, by magnitude                                                                                                  | Form    | Stand-in until                                                                         |
+| :------------ | :------------------------------------------------------------------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------- |
+| Animal models | about a hundred and fifty names                                                                                      | mesh    | tasks 6.6, 6.7 and 6.8 (W1, W2, W5)                                                    |
+| Animal clips  | over a thousand names                                                                                                | clip    | never ship; their speed and time may, task 6.5 (W3)                                    |
+| Icons         | the animal icons, the fish, bait and rod icons, the Serenitea Pot's fishable icons, and the tutorial's fishing icons | texture | traced glyphs, task 7.1, or the disc; the tutorial's own screen is outside this change |
+| Pet models    | the cat and dog names                                                                                                | mesh    | task 6.8 (W5)                                                                          |
+
+### Decisions
+
+- **Our shapes ship; the game's bytes never do.** Stand-ins and fits are generated by our code, and the game's files are read for numbers, bounds and traces. Rejected: shipping an exported mesh, which would look right at once, because the derived-assets rule and the refusal of game art rule it out.
+- **The animals and the fishing scene are two components.** Each is a `DerivedAssetComponent` member named over the index, so extract, clips, bounds and fit share the one path the recipe already has. Rejected: a separate exporter for the animals, which would copy the closure walk. Each names the world screen as its screen, as the Fontaine component does, since neither has a screen of its own.
+- **Flight numbers come from the run clip, and a recording wins when one is found.** The roadmap's three flight searches found none, and a run clip is the game's own motion. Rejected: keeping the provisional numbers until a recording turns up, since none is coming. The escape radius stays provisional, because no clip gives it: it is a trigger distance, not a motion.
+- **Icons are traced, never shipped.** A game icon is exported to the references folder, traced at full resolution into a path of ours, and only the path ships. Rejected: the disc forever, since the parity loop's glyph route already turns a game mark into a shape of ours (`.agents/skills/genshin-parity/references/glyphs.md`).
+- **A stand-in belongs to its system's phase, and the likeness to phase 7.** A stand-in is what the fishing or wildlife system needs in order to be done, so it is phase 6; a likeness is art fidelity, phase 7. Rejected: holding the stand-ins until the likeness, which would park each system behind art its gate does not ask for.
+- **Pets are fitted now and drawn when their kind lands.** Rejected: inventing a pet kind here, since the wildlife change owns the kind and the map has no pet label to carry it.
+- **Critter groups join by the name join the crystalflies use.** A second join key would be a second copy of the same match. Rows that do not join print as unmatched and stay out of the dataset.
+- **The Coral Butterfly is picked up as a critter, and no butterfly kind gets a stand-in.** Its gather row gives an item, so task 6.4 joins it as a material source, and the premise that butterflies have no gather row was wrong for that one kind. Rejected: leaving it out of the join, which would leave a row the gather table holds unread.
+- **A critter stands at its points unless its picked item is a chest, which the dump's material type says.** The dump names no butterfly kind, and the label tree gives every critter a flat leaf under Animals, so no group is there to read. The Coral Butterfly's gather item (`MATERIAL_CHEST`) is the one critter item typed a chest; every other gives an exchange, quest or consumable item. The build reads `hasStandIn` onto each source's kind, and the world reads the flag. An item the material table lacks is refused rather than given a stand-in, and the dump names every gather item, so none is refused today. Rejected: the item id, which is a hand id; matching the name, which breaks in the game's other languages.
+
+### Key files
+
+| File                                                                                | Role                                                          |
+| :---------------------------------------------------------------------------------- | :------------------------------------------------------------ |
+| `scripts/src/models/genshinAssets/shared/DerivedAssetComponent.ts`                  | The enum gains `animals` and `fishing`                        |
+| `scripts/src/services/genshinAssets/shared/DerivedAssetComponentMap.ts`             | Each component's name patterns, clip pattern and world screen |
+| `scripts/src/services/genshinAssets/fit/DerivedAssetFitMap.ts`                      | The family's fits, registered beside the existing ones        |
+| `scripts/src/services/genshinAssets/commands/genshinAssetsCommand.ts`               | Gains `bounds`, `motion` and `find`                           |
+| `scripts/src/services/genshinAssets/commands/clipsCommand.ts`                       | Exports the clips the motion read and the bounds read take    |
+| `scripts/src/services/genshinAssets/timings/readClipTimings.ts`                     | The timings the motion read sits beside                       |
+| `scripts/src/services/genshinAssets/materialSources/constants.ts`                   | The label list the critter groups join                        |
+| `scripts/src/services/genshinAssets/materialSources/readMaterialSourceItemIdMap.ts` | The name join the critter groups reuse                        |
+| `scripts/src/services/genshinAssets/wildlife/buildWildlifePlaces.ts`                | The wildlife dataset the kinds are placed from                |
+| `scripts/src/services/genshinParity/commands/traceCommand.ts`                       | Traces each exported icon into a path                         |
+| `packages/genshin-world/src/services/wildlife/constants.ts`                         | The flight numbers and the capsule the silhouettes replace    |
+| `packages/genshin-world/src/services/wildlife/checkWildlifeStepHit.ts`              | The flight step the speed and the time feed                   |
+| `packages/genshin-world/src/components/World/Wildlife/Index.vue`                    | Draws the animals, now as silhouettes                         |
+| `packages/genshin-world/src/services/wildlife/pickUpMaterialSource.ts`              | Picks up a critter as its item                                |
+| `packages/genshin-world/src/components/Archive/Screen/Index.vue`                    | Draws the traced animal icons in Living Beings                |
+| `packages/genshin-world/src/generated/gameDataLock.json`                            | Moves on each publish                                         |
+| `openspec/changes/genshin-roadmap/tasks.md`                                         | Gains the `Asset:` lines the art gaps need                    |
+
+```text
+packages/genshin-engine/src/kits/wildlife/
+  createSilhouetteGeometry.ts  one silhouette per fleeing kind (W1)
+  createCritterGeometry.ts     one stand-in per critter group (W2)
+```
+
+### Sources
+
+- [AnimeStudio](https://github.com/Escartem/AnimeStudio): the exporter the install's blocks are read through, as the derived-assets page cites it.

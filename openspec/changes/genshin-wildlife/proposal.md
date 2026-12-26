@@ -15,6 +15,8 @@ The world's animals give what the game gives them, and react to the player as th
 - Pets cannot be struck or picked up.
 - Animals come back on the game's refresh, by their kind's policy.
 
+The [asset plan](design.md#asset-plan) covers animals, critters, pets and archive icons. The shared icon export belongs to [fishing task 5.4](../genshin-fishing/tasks.md).
+
 ## Capabilities
 
 - **genshin/wildlife** (modified)

@@ -1,5 +1,20 @@
 schema: spec-driven
 affected_areas: [genshin]
-x-phase: 6
+x-phase: 0
 x-model: claude-opus-5-5
-x-touches: ["packages/genshin-world/src/services/fishing/**", "packages/genshin-world/src/models/fishing/**"]
+x-touches:
+  [
+    "packages/genshin-world/src/services/fishing/**",
+    "packages/genshin-world/src/models/fishing/**",
+    "scripts/src/services/genshinAssets/**",
+    "scripts/src/services/genshinParity/**",
+    "scripts/src/models/genshinAssets/**",
+    "packages/genshin-world/src/components/Fishing/**",
+    "packages/genshin-world/src/generated/gameDataLock.json",
+    "packages/genshin-engine/src/kits/**",
+    "packages/genshin-interface/src/components/InteractionPrompts/**",
+    "packages/genshin-text/src/**",
+    "openspec/changes/genshin-roadmap/**",
+  ]
+x-waiting: "5.4 needs the owner’s icon export. 6.7 needs ground coverage. The remaining fits need the owner’s exports, and 8.4 needs the published records."
+x-needs: [game-install, game-exports, media-engine]

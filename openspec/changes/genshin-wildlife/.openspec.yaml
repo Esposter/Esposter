@@ -2,5 +2,18 @@ schema: spec-driven
 affected_areas: [genshin]
 x-phase: 4
 x-model: claude-haiku-5-5
-x-touches: ["packages/genshin-world/src/services/wildlife/**", "packages/genshin-world/src/models/wildlife/**"]
-x-waiting: "1.4 waits on the refresh each kind follows, which no dataset the build reads holds; 5.1 waits on the official map's Animals subtree carrying a Mondstadt cat or dog label, the source the design names"
+x-touches:
+  [
+    "packages/genshin-world/src/services/wildlife/**",
+    "packages/genshin-world/src/models/wildlife/**",
+    "scripts/src/services/genshinAssets/**",
+    "scripts/src/services/genshinParity/**",
+    "scripts/src/models/genshinAssets/**",
+    "packages/genshin-world/src/components/World/Wildlife/**",
+    "packages/genshin-world/src/components/Archive/**",
+    "packages/genshin-world/src/generated/gameDataLock.json",
+    "packages/genshin-engine/src/kits/**",
+    "openspec/changes/genshin-roadmap/**",
+  ]
+x-waiting: "1.4 waits on the refresh each kind follows, which no dataset the build reads holds; 5.1 waits on the official map's Animals subtree carrying a Mondstadt cat or dog label, the source the design names; 6.5 to 6.8 need the owner’s exports, 7.1 needs the shared icon export, and 7.3 needs the published records."
+x-needs: [game-install, game-exports, media-engine]

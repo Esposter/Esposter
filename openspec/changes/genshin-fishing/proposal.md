@@ -16,6 +16,8 @@ A player casts at a fishing point, waits for a fish to nibble and bite, strikes,
 - Each bait draws only its own fish, and each point draws from its region's pools.
 - Fish are exchanged at the region's Fishing Association for its goods.
 
+The [asset plan](design.md#asset-plan) covers fishing equipment, effects, props, the reel and icons. Task 5.4 also owns the shared icon export that wildlife needs.
+
 ## Capabilities
 
 - **genshin/fishing** (modified)

@@ -105,3 +105,126 @@ Fish SHALL be exchanged at the region's Fishing Association for the goods its sh
 - **GIVEN** the player has every fish a good's costs name
 - **WHEN** the player buys the good at the region's Fishing Association
 - **THEN** the good is given and the fish are spent
+
+### Requirement: Fishing equipment and fish are drawn from shapes of ours and never from the game's bytes
+
+The recreation SHALL draw every fish, rod, float, splash and prop from shapes of its own, serving none of the game's meshes, textures, clips or icons for them.
+
+#### Scenario: The published fishing assets contain no game files
+
+- **GIVEN** the recreation is built and deployed
+- **WHEN** its published data and its served files are listed
+- **THEN** no mesh, texture, clip or icon of a fish, rod, float or prop of the game is among them
+
+#### Scenario: A family asset without fitted parameters is drawn as its stand-in
+
+- **GIVEN** a fish has no fitted parameters yet
+- **WHEN** the scene draws it
+- **THEN** its generated stand-in is drawn instead
+
+### Requirement: A hooked fish is drawn at the lure
+
+While a fish is hooked, the scene SHALL draw one fish body at the lure's point, taken from the fish's own record.
+
+#### Scenario: A hooked fish is drawn at the lure
+
+- **GIVEN** a fish is hooked on the reel
+- **WHEN** the reel's scene is shown
+- **THEN** one fish body stands at the lure's point
+
+#### Scenario: A fish with no codex model is drawn as the standard stand-in
+
+- **GIVEN** a fish's record names a codex row that has no model
+- **WHEN** the fish is hooked
+- **THEN** the standard fish stand-in stands at the lure instead, whatever the fish's category
+
+#### Scenario: A fish record keeps its monster id and category
+
+- **GIVEN** a fish is in the fishing dataset
+- **WHEN** its record is read
+- **THEN** the record names the fish's monster id and its category, the feature tag its monster holds that a fishing bait weights
+
+### Requirement: A cast shows a rod and a float until the line is reeled in
+
+While a line is out, the scene SHALL show a rod in the character's hand and a float on the water at the lure's point, until the line is reeled in or lost.
+
+#### Scenario: A cast shows the rod and the float
+
+- **GIVEN** a line is out at a fishing point
+- **WHEN** the cast is shown
+- **THEN** the character holds a rod
+- **AND** the float rests at the lure's point
+
+#### Scenario: Reeling in clears the rod and the float
+
+- **GIVEN** a line is out
+- **WHEN** the line is reeled in
+- **THEN** the rod and the float leave the scene
+
+### Requirement: A strike that catches the bite throws a splash
+
+A strike that catches the bite SHALL throw a splash and rings out from the lure on the water.
+
+#### Scenario: A struck bite shows a splash
+
+- **GIVEN** a fish is biting
+- **WHEN** the player strikes
+- **THEN** a splash and rings appear at the lure
+
+#### Scenario: A strike with no bite shows no splash
+
+- **GIVEN** no fish is biting
+- **WHEN** the player strikes
+- **THEN** no splash appears
+
+### Requirement: A fishing point shows its ripple ring only while its region has fish
+
+A fishing point SHALL show a ripple ring at its place only while a stock of its region still has fish.
+
+#### Scenario: A point with fish left shows its ring
+
+- **GIVEN** a region's stock still has fish at the hour
+- **WHEN** the point is in reach
+- **THEN** its ripple ring shows at the point
+
+#### Scenario: A point whose stock is empty shows no ring
+
+- **GIVEN** every fish of the region's stock is caught
+- **WHEN** the point is in reach
+- **THEN** no ripple ring shows at the point
+
+### Requirement: A fishing-area prop stands where its region's layout places it
+
+A fishing-area prop SHALL stand at the place its region's layout gives, drawn as one of our stand-ins.
+
+#### Scenario: A prop stands at its layout's place
+
+- **GIVEN** a region's layout places a fishing prop
+- **WHEN** the region loads
+- **THEN** the prop stands at that place
+
+#### Scenario: A prop without a layout place is not drawn
+
+- **GIVEN** a fishing prop has no place in any layout
+- **WHEN** the region loads
+- **THEN** no stand-in is drawn for it
+
+### Requirement: An icon is a traced glyph of ours or a disc, never the game's image
+
+A fish, bait or rod icon SHALL be drawn as a glyph traced into a path of ours or as a disc, and never as the game's own image file.
+
+#### Scenario: A traced icon replaces a disc
+
+- **GIVEN** a fish's icon has been traced
+- **WHEN** the fish shows in the bag
+- **THEN** the traced glyph shows where the disc was
+
+### Requirement: The reel's challenge panel shows its words from the game's text
+
+The reel's challenge panel SHALL show its words from the game's text by key, in the reader's game language.
+
+#### Scenario: The challenge panel shows the game's words in the reader's language
+
+- **GIVEN** the reader's game language is set
+- **WHEN** the reel's challenge is shown
+- **THEN** the panel's words come from the game's text of that language, by key
