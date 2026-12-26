@@ -16,8 +16,8 @@ const FOREIGN_ROOT_NAMES = ["math", "svg"];
 const FOREIGN_OBJECT_SELECTOR = "VElement[rawName=/^foreignObject$/i]";
 const FOREIGN_ROOT_SELECTOR = `VElement[rawName=/^(?:${FOREIGN_ROOT_NAMES.join("|")})$/]`;
 const VUE_OUTLET_NAMES = new Set(["slot", "template"]);
-// The one name HTML's list shares with SVG: HTML only parses it as an old spelling of `img`, so a template that writes
-// It is drawing inside its parent's svg
+// The one name of HTML's list that HTML has no element of: its parser reads it as an old spelling of `img`, so a
+// Template that writes it is drawing SVG's own element inside its parent's svg
 const SVG_IMAGE_NAME = "image";
 const VUE_RESERVED_ATTRIBUTE_NAMES = ["key", "ref"];
 const MESSAGE =
