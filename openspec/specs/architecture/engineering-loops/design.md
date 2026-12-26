@@ -24,7 +24,7 @@ flowchart TD
     FINISH["finishing audit"] --> CHECKS["the touched tests"]
     CHECKS --> QUEUE["review-queue — ai/queue"]
     QUEUE -->|"every push"| CI["CI on the push"]
-    QUEUE --> REVIEW["review — haiku reviewers over each window of ai/queue"]
+    QUEUE --> REVIEW["review — opus reviewers over each window of ai/queue"]
     REVIEW -->|"main fast-forwards to the window's end"| CI
     REVIEW -->|"fixer fixes the findings on ai/queue"| QUEUE
     REVIEW -->|"a passed window's findings"| REVIEWISSUE["a review issue per chunk of findings"]

@@ -13,7 +13,7 @@ describe(getSessionCommand, () => {
     vi.stubEnv("REVIEW_PROVIDER", "").stubEnv("REVIEW_MODEL", "").stubEnv("REVIEW_EFFORT", "");
     const { args } = getSessionCommand(ReviewSessionRole.Reviewer);
 
-    expect(args).toContain("haiku");
+    expect(args).toContain("opus");
     expect(args).toContain("--allowedTools");
     expect(args).not.toContain("--effort");
   });
@@ -59,7 +59,7 @@ describe(getSessionCommand, () => {
     vi.stubEnv("REVIEW_PROVIDER", "codex").stubEnv("REVIEW_MODEL", "a").stubEnv("CODEX_API_KEY", "b");
     const { args, env } = getSessionCommand(role);
 
-    expect(args).toContain("haiku");
+    expect(args).toContain("opus");
     expect(env.CODEX_API_KEY).toBeUndefined();
   });
 

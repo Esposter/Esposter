@@ -12,7 +12,7 @@ export const ReviewProviderDefinitionMap: Record<ReviewProvider, ReviewProviderD
       CLAUDE_CODE_PACKAGE,
       "-p",
       "--model",
-      model || "haiku",
+      model || "opus",
       "--output-format",
       "json",
       ...(effort ? ["--effort", effort] : []),

@@ -9,7 +9,7 @@
 - [Claude interface](claude-interface/README.md) — Claude Code given a personality and a voice: a Genshin persona plugin picked by the calendar, replies spoken in each character's own cloned voice, and a set of mods in the persona's colours.
 - [Cost & Security Posture](cost-and-security-posture/design.md) — the cost ceiling the estate runs under, and the posture decisions it keeps on purpose.
 - [Observability](observability/design.md) — why no paid telemetry is provisioned, and what the estate relies on instead.
-- [Review](review/design.md) — how what lands on `ai/queue` is reviewed: read-only haiku reviewers over amount-capped windows, one haiku fixer, and `main` advanced to each reviewed window — replacing CodeRabbit and the review collector.
+- [Review](review/design.md) — how what lands on `ai/queue` is reviewed: read-only opus reviewers over amount-capped windows, one opus fixer for each issue, and `main` advanced to each reviewed window — replacing CodeRabbit and the review collector.
 - [Typed decisions](typed-decisions/design.md) — which tier answers a gate, a severity or a triage, and why the cheapest session is the one never spawned.
 - [Deferred](../../deferred/infra/) — ideas waiting on a trigger.
 - [Rejected](../../rejected/infra/) — ideas decided against, one page each.
