@@ -440,8 +440,8 @@ catalogs:
       specifier: ^15.1.0
       version: 15.1.0
     apexcharts:
-      specifier: ^8.10.1
-      version: 8.10.1
+      specifier: ^8.10.2
+      version: 8.10.2
     better-auth:
       specifier: ^1.7.32
       version: 1.7.32
@@ -980,7 +980,7 @@ importers:
         version: 15.1.0(vue-router@5.7.7(@vue/compiler-sfc@3.6.0-rc.19)(esbuild@0.28.2)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.6.0-rc.19(typescript@6.0.3)))(rolldown@1.6.0)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.6.0-rc.19(typescript@6.0.3))(webpack@5.114.4(cssnano@7.1.9(postcss@8.5.35))(csso@5.0.5)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.35)(sharp@0.35.6(@types/node@26.6.12))(svgo@4.1.0)(uglify-js@3.19.3)))(vue@3.6.0-rc.19(typescript@6.0.3))
       apexcharts:
         specifier: 'catalog:'
-        version: 8.10.1
+        version: 8.10.2
       better-auth:
         specifier: 'catalog:'
         version: 1.7.32(@opentelemetry/api@1.9.1)(drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261223.1)(@opentelemetry/api@1.9.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7))(oxc-parser@0.164.0))(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261223.1)(@opentelemetry/api@1.9.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2)(vue@3.6.0-rc.19(typescript@6.0.3))
@@ -6614,8 +6614,8 @@ packages:
   apex-commons@0.11.1:
     resolution: {integrity: sha512-NZSuYHD8Yhag7c9a7eeRoYjd01XaIRQ5bE2KBgZU3J59FSs9CzZa7kzYIIs5ibLfEGES3ShbD8aDYhqrMisKSQ==}
 
-  apexcharts@8.10.1:
-    resolution: {integrity: sha512-PBhm6fs9pyc2M27EV0dJ8LkHPUQVgQ7IyKEWuEABEnSV9r53tfQapynLsme3kRy11kY3/FeoOGWEZyV0br886w==}
+  apexcharts@8.10.2:
+    resolution: {integrity: sha512-Nd4mKvbdZaTG7l6+vNKQT2MbC3vw9mxqDmBfaUAlm2fvafT+lmfU3jW1T4viWO3wXESjPBrU7UWG/m9vjT4udw==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
 
   archiver-node@9.0.1:
@@ -16042,7 +16042,7 @@ snapshots:
 
   apex-commons@0.11.1: {}
 
-  apexcharts@8.10.1:
+  apexcharts@8.10.2:
     dependencies:
       apex-commons: 0.11.1
 
