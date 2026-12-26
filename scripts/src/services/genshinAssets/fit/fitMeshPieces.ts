@@ -23,5 +23,5 @@ export const fitMeshPieces: MeshStacksFit = (vertices, faces, readFaceColour) =>
       samples,
       random,
       createNearestColourReader(points, colours, STATUE_COLOUR_NEAREST_COUNT),
-    ).stacks;
+    );
   });

@@ -28,7 +28,7 @@ export const fitStatueComponent = (
   samples: readonly MeshSample[],
   random: () => number,
   readColour: (point: Readonly<Vector>) => number,
-): { score: number; stacks: StatueStack[] } => {
+): StatueStack[] => {
   const fitUpright = (readVertexColour: (point: Readonly<Vector>) => number): StatueStack[] => [
     fitStatueStack(points, {
       angleCount: STATUE_ANGLE_COUNT,
@@ -48,7 +48,7 @@ export const fitStatueComponent = (
         }),
       );
   });
-  const { fit, score } = [fitUpright, ...bladeFits]
+  const { fit } = [fitUpright, ...bladeFits]
     .map((fitStacks) => ({
       fit: fitStacks,
       score: scoreStandIn(
@@ -60,5 +60,5 @@ export const fitStatueComponent = (
       ),
     }))
     .reduce((best, candidate) => (candidate.score < best.score ? candidate : best));
-  return { score, stacks: fit(readColour) };
+  return fit(readColour);
 };
