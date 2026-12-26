@@ -598,3 +598,6 @@ export const WATER_MAX_GROUND_DISTANCE = 12;
 // As the world has. A cell's water is placed from the cell's centre
 export const WATER_CELL_SIZE: number = TERRAIN_TILE_SIZE / 2;
 export const WATER_CELL_HEIGHT = 400;
+// A traced glyph's paths are written to a tenth of a unit of its 128 unit square
+export const GLYPH_SIZE = 128;
+export const GLYPH_PATH_DECIMALS = 1;

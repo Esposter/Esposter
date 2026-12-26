@@ -15,10 +15,8 @@ export const SkillGlyphTonesMap: Readonly<Record<SkillGlyphTones, GlyphTones>> =
   [SkillGlyphTones.Skill]: { pale: 0.38, white: 0.78 },
 };
 // A talent's icon is enlarged this many times before it is traced, so its antialiased edge becomes a curve rather than
-// A staircase of its pixels, and its paths are written to a tenth of a unit of the glyph's 128 unit square
+// A staircase of its pixels
 export const TALENT_ICON_TRACE_SCALE = 4;
-export const GLYPH_SIZE = 128;
-export const GLYPH_PATH_DECIMALS = 1;
 // An icon's mark is read as each pixel's share of white over its disc's own shade, the shade of its row's darkest
 // Tenth, since the disc is graded from top to bottom. The shares are counted in twentieths, those under a twentieth
 // Being the disc's own grain

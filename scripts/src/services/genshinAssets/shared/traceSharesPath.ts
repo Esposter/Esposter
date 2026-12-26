@@ -1,4 +1,4 @@
-import { GLYPH_PATH_DECIMALS, GLYPH_SIZE } from "#src/services/genshinAssets/skillGlyphs/constants";
+import { GLYPH_PATH_DECIMALS, GLYPH_SIZE } from "#src/services/genshinAssets/shared/constants";
 import { traceMask } from "#src/services/genshinParity/shared/traceMask";
 
 // The shape a square picture's shares above a split make, as one filled path on a glyph's 128 unit square
