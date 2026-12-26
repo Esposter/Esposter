@@ -153,7 +153,8 @@ const mergeMapPins = (account: MapPin[], guest: MapPin[]): MapPin[] =>
 // Is the copy changed later, since the one change of it the player made last is the one they still stand by. The day's
 // Commissions are the copy dealt later, the day the player is on. The Traveler's name is the account's, or the guest's
 // While the account has chosen none. The characters both copies hold are the copy further on, and a character only the
-// Guest holds is kept. The learned dishes union.
+// Guest holds is kept. The learned dishes union. The map's pins are the account's, then the guest's at the places where
+// The account has none, up to the most the map holds.
 export const mergeGenshinSave = (account: GenshinSave, guest: GenshinSave): GenshinSave => {
   const minedOutcrops = mergeMinedOutcrops(account.minedOutcrops ?? [], guest.minedOutcrops ?? []);
   const mapPins = mergeMapPins(account.mapPins ?? [], guest.mapPins ?? []);
