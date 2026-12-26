@@ -112,7 +112,7 @@ Where the install and `{data-root}` are, and which machine holds the bytes, is t
 | W2  | Critters are stand-ins         | Every critter group is drawn as the same generated shape                                    | A silhouette fitted to each species group's mesh, task 6.7       | The install                                     |
 | W3  | Flight numbers are provisional | The speed is a placeholder and the escape time is a gadget's; no flight recording was found | The speed and the escape time from each run clip                 | The install, for the clip bytes                 |
 | W5  | No pet                         | Cats and dogs are deferred by the wildlife change, and their models are in the index        | Their models fitted and published, drawn once the pet kind lands | The install                                     |
-| I1  | Animal icons are discs         | The Archive's Living Beings and a critter's prompt show a disc for every animal             | A traced glyph for each of the sixteen icons exported so far     | The full-resolution icon each trace starts from |
+| I1  | No animal icon is drawn        | The Archive's Living Beings tiles are bare, and a critter's prompt shows a disc             | A traced glyph for each of the sixteen icons exported so far     | The full-resolution icon each trace starts from |
 
 ### The conversion path
 
