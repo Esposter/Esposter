@@ -58,7 +58,8 @@ export const fitGroundPieces = async (
         indices.map((index) => takeOne(quarters, index).piece),
         getGroundPieceKey(next.piece.key, indices),
       );
-    // Every joined group the search fits is kept, so one it does not keep reports its bar beside the split
+    // Every joined group the search fits is kept, so one it does not keep reports its bar beside the split. Such a
+    // One may hold alone, refused by the region's composition, so its notes are kept and its ground is not
     const attempts: GroundPieceFit[] = [];
     const groups = await groupGroundQuarters(
       quarters.map(({ fit }) => fit),
@@ -89,7 +90,7 @@ export const fitGroundPieces = async (
         ],
         objects: {},
       },
-      ...discarded.map(({ build }) => build),
+      ...discarded.map(({ build }) => ({ notes: build.notes, objects: {} })),
     );
     pending.push(...groupPieces.toReversed());
   }
