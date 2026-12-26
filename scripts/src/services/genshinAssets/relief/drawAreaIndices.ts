@@ -1,4 +1,5 @@
-import type { CatalogueRegion, MapBox } from "genshin-world";
+import type { TerrainBounds } from "genshin-engine";
+import type { CatalogueRegion } from "genshin-world";
 
 import { RELIEF_CELL_SIZE } from "genshin-world/definitions";
 import sharp from "sharp";
@@ -7,7 +8,7 @@ import sharp from "sharp";
 // The outlines are filled as shapes, so a region's millions of cells cost one drawing instead of a distance each
 export const drawAreaIndices = async (
   areas: CatalogueRegion["areas"],
-  { maxX, maxZ, minX, minZ }: MapBox,
+  { maxX, maxZ, minX, minZ }: TerrainBounds,
 ): Promise<Uint8Array> => {
   const [width, height] = [maxX - minX, maxZ - minZ];
   const polygons = areas

@@ -1,8 +1,8 @@
-import type { MapBox } from "#src/models/map/MapBox";
 import type { CatalogueArea } from "#src/models/world/CatalogueArea";
+import type { TerrainBounds } from "genshin-engine";
 
 // The box round every outline of the areas, and none where no area is drawn
-export const computeAreasBox = (areas: readonly Pick<CatalogueArea, "outline">[]): MapBox | undefined => {
+export const computeAreasBox = (areas: readonly Pick<CatalogueArea, "outline">[]): TerrainBounds | undefined => {
   const points = areas.flatMap(({ outline }) => outline);
   if (points.length === 0) return undefined;
   const xs = points.map(({ x }) => x);

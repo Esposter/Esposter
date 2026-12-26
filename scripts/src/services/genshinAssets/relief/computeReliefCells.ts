@@ -1,6 +1,6 @@
 import type { ReliefCells } from "#src/models/genshinAssets/relief/ReliefCells";
 import type { WorldLand } from "#src/models/genshinAssets/relief/WorldLand";
-import type { MapBox } from "genshin-world";
+import type { TerrainBounds } from "genshin-engine";
 
 import { blurGrey } from "#src/services/genshinParity/shared/blurGrey";
 import { RELIEF_CELL_SIZE } from "genshin-world/definitions";
@@ -16,7 +16,7 @@ const LIGHT_MAX = 1.16;
 // A region's land over the box its relief is drawn on. The map's up is the catalogue's rising x and its right the
 // Rising z, so land facing the top left falls as x rises and climbs as z does
 export const computeReliefCells = (
-  { maxX, maxZ, minX, minZ }: MapBox,
+  { maxX, maxZ, minX, minZ }: TerrainBounds,
   { getGroundHeight, getHeightOverWater }: WorldLand,
 ): ReliefCells => {
   const columns = (maxX - minX) / RELIEF_CELL_SIZE;

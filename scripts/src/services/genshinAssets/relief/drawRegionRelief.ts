@@ -1,5 +1,6 @@
 import type { WorldLand } from "#src/models/genshinAssets/relief/WorldLand";
-import type { CatalogueRegion, MapBox } from "genshin-world";
+import type { TerrainBounds } from "genshin-engine";
+import type { CatalogueRegion } from "genshin-world";
 
 import { computeReliefCells } from "#src/services/genshinAssets/relief/computeReliefCells";
 import { drawAreaIndices } from "#src/services/genshinAssets/relief/drawAreaIndices";
@@ -15,7 +16,7 @@ const RELIEF_QUALITY = 80;
 // Area is painted in on the game's own map, as WebP. No pixel of the game's picture is in it
 export const drawRegionRelief = async (
   { areas }: CatalogueRegion,
-  box: MapBox,
+  box: TerrainBounds,
   land: WorldLand,
   origin: readonly [number, number, number],
 ): Promise<Buffer> => {

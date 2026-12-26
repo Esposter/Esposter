@@ -1,5 +1,4 @@
-import type { MapBox } from "#src/models/map/MapBox";
-import type { GroundPoint } from "genshin-engine";
+import type { GroundPoint, TerrainBounds } from "genshin-engine";
 import type { Ref } from "vue";
 
 import { clampToBox } from "#src/services/map/clampToBox";
@@ -16,7 +15,7 @@ export const useMapPan = (
   // The catalogue point the view is centred on, which a drag moves
   centre: Ref<GroundPoint>,
   // The box a drag keeps the centre in, so the view never leaves the land behind
-  panBox: MapBox,
+  panBox: TerrainBounds,
 ) => {
   // A press's start and last place, and whether it has travelled far enough to pan. These are not drawn, so they are
   // Plain variables rather than state

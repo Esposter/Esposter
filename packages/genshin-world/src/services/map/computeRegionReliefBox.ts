@@ -1,5 +1,5 @@
-import type { MapBox } from "#src/models/map/MapBox";
 import type { CatalogueRegion } from "#src/models/world/CatalogueRegion";
+import type { TerrainBounds } from "genshin-engine";
 
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { computeAreasBox } from "#src/services/map/computeAreasBox";
@@ -7,7 +7,7 @@ import { RELIEF_CELL_SIZE } from "#src/services/map/constants";
 
 // The box a region's relief is drawn over: its surface areas', out to whole cells of the picture, and none for a region
 // With no area drawn. The fit that paints it and the map that lays it both read it from here
-export const computeRegionReliefBox = ({ areas }: Pick<CatalogueRegion, "areas">): MapBox | undefined => {
+export const computeRegionReliefBox = ({ areas }: Pick<CatalogueRegion, "areas">): TerrainBounds | undefined => {
   const box = computeAreasBox(areas.filter(({ layer }) => layer === WorldLayer.Surface));
   return (
     box && {
