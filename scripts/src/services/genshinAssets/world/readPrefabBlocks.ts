@@ -9,7 +9,7 @@ import { getOrCreate } from "@esposter/shared";
 
 // The blocks the game object of each asset's name may stand in, by that name.
 // Those are the block indexing the asset, plus, for an asset the caller follows, the blocks below.
-// A Building's mesh and a held weapon's are such assets.
+// A Building's mesh, a held weapon's and a part's of a prefab no mesh is named exactly as are such assets.
 // It also takes the block of each file depending on the file holding it that the asset index lists no asset in.
 // A Building's LOD level is a prefab file of its own, depending on its mesh's, in a block that need not index it.
 // A file the index lists assets in (a MonoBehaviour, an Animator) is a gadget or a scene drawing the mesh as a child.

@@ -47,7 +47,8 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Those blobs are all read by path hash.
 // The placements those select are read too: every one in view, and each architecture placement within the radius.
 // Each prefab of them is rooted at the game object its name finds in the blocks that name its mesh.
-// For a building, it is rooted in the blocks that hold its prefab file (`readPrefabBlocks`).
+// For a building, or a prefab no mesh is named exactly as, it is also rooted in the blocks that hold its prefab file
+// (`readPrefabBlocks`).
 // Failing that, it is rooted in any block dumped for the derivation.
 // A game object's block need not index its own mesh.
 // The 2x2 of terrain tiles its place stands in is read as well.
@@ -153,7 +154,7 @@ export const deriveCapitalWorld = async (
   const dumpedBlocks = [...new Set([...nameBlocksMap.values()].flat())];
   const meshBlocks = new Set(prefabMeshes.map(({ block }) => block));
   lines.push(
-    `${dumpedBlocks.length} blocks dumped for the prefabs' game objects, ${dumpedBlocks.filter((block) => !meshBlocks.has(block)).length} of them for a building's prefab file alone`,
+    `${dumpedBlocks.length} blocks dumped for the prefabs' game objects, ${dumpedBlocks.filter((block) => !meshBlocks.has(block)).length} of them for a prefab file alone`,
   );
   await dumpLayouts(dumpedBlocks);
   const namedObjectsMap = await readNamedObjects(directory.layout, indexedNames);
@@ -161,7 +162,7 @@ export const deriveCapitalWorld = async (
   const unrootedNames = new Set<string>();
   for (const [prefabId, name] of prefabNames) {
     // A name's game object is looked for first in the blocks indexing its mesh.
-    // For a building, it is the blocks holding its prefab file.
+    // For a building, or a prefab no mesh is named exactly as, it is also looked for in those holding its prefab file.
     // Then it is looked for in every dumped block.
     // The index may name a prefab's mesh in a block its game object does not stand in.
     const namedObjects = namedObjectsMap.get(name) ?? [];
