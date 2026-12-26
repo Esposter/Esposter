@@ -22,9 +22,6 @@ const { swatches = [] } = defineProps<Props>();
 const id = useId();
 // Mounted on the client only: the browser reads a colour off the document, which a server render does not have
 const isMounted = shallowRef(false);
-onMounted(() => {
-  isMounted.value = true;
-});
 const getReference = (name: string) => `var(--${name})`;
 const checkIsSelected = (name: string) => modelValue.value === getReference(name);
 const selectedSwatch = computed(() => swatches.find(({ name }) => checkIsSelected(name)));
@@ -46,6 +43,10 @@ const pickerValue = computed({
 // The check mark is drawn over a swatch's fill, so it takes whichever of black and white contrasts with that fill.
 // Before mount the browser has read no fill, so it is taken as the picker's default
 const getCheckColor = (fill: string) => getContrastingColor(readHexColor(fill) ?? DEFAULT_PICKER_COLOR);
+
+onMounted(() => {
+  isMounted.value = true;
+});
 </script>
 
 <template>
