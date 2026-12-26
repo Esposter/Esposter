@@ -59,23 +59,25 @@ export const fitGaussianHills = ({
   recentre();
   const blur = (values: Float64Array, widthCells: number): Float64Array => {
     const reachCells = Math.ceil(GAUSSIAN_REACH_WIDTHS * widthCells);
-    const kernel = Array.from({ length: 2 * reachCells + 1 }, (_value, offset) =>
+    const kernel = Float64Array.from({ length: 2 * reachCells + 1 }, (_value, offset) =>
       Math.exp(-((offset - reachCells) ** 2) / (2 * widthCells ** 2)),
     );
     const kernelSum = kernel.reduce((sum, value) => sum + value, 0);
-    const convolve = (source: Float64Array, isAlongRows: boolean): Float64Array =>
-      Float64Array.from({ length: source.length }, (_value, index) => {
-        const row = Math.floor(index / size);
-        const column = index % size;
-        let sum = 0;
-        for (const [offset, value] of kernel.entries()) {
-          const shift = offset - reachCells;
-          const shiftedRow = isAlongRows ? row : Math.min(Math.max(row + shift, 0), size - 1);
-          const shiftedColumn = isAlongRows ? Math.min(Math.max(column + shift, 0), size - 1) : column;
-          sum += value * (source[shiftedRow * size + shiftedColumn] ?? 0);
+    const convolve = (source: Float64Array, isAlongRows: boolean): Float64Array => {
+      const convolved = new Float64Array(source.length);
+      for (let row = 0; row < size; row++)
+        for (let column = 0; column < size; column++) {
+          let sum = 0;
+          for (let offset = 0; offset < kernel.length; offset++) {
+            const shift = offset - reachCells;
+            const shiftedRow = isAlongRows ? row : Math.min(Math.max(row + shift, 0), size - 1);
+            const shiftedColumn = isAlongRows ? Math.min(Math.max(column + shift, 0), size - 1) : column;
+            sum += (kernel[offset] ?? 0) * (source[shiftedRow * size + shiftedColumn] ?? 0);
+          }
+          convolved[row * size + column] = sum / kernelSum;
         }
-        return sum / kernelSum;
-      });
+      return convolved;
+    };
     return convolve(convolve(values, true), false);
   };
   // A hill's height set to the weighted least-squares one over its reach against what every other hill leaves, its
