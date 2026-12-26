@@ -28,9 +28,8 @@ export const readWorldLand = async (): Promise<WorldLand> => {
   const getWaterLevel = createWaterLevelQuery(seaLevel, regionWaters);
   return {
     getGroundHeight,
-    getHeightOverWater: (x, z) => {
+    getHeightOverWater: (x, z, groundHeight) => {
       const waterLevel = getWaterLevel(x, z);
-      const groundHeight = getGroundHeight(x, z);
       return waterLevel === NO_WATER_LEVEL
         ? Math.max(groundHeight - seaLevel, DRY_HEIGHT_MIN)
         : groundHeight - waterLevel;

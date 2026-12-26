@@ -5612,7 +5612,7 @@
       "heightOffset": 0,
       "position": { "x": -3624.09, "z": -10497.46 },
       "rotation": 0,
-      "areaId": "basin-of-unnumbered-flames",
+      "areaId": "tezcatepetonco-range",
       "arrival": { "heightOffset": 0, "position": { "x": -3618.91, "z": -10496.62 }, "rotation": 0.3179 },
       "id": "natlan-waypoint-1298",
       "kind": "TeleportWaypoint"

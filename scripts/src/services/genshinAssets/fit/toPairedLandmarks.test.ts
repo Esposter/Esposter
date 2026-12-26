@@ -76,6 +76,26 @@ describe(toPairedLandmarks, () => {
     ]);
   });
 
+  test("a landmark is of the area it stands in, not the one a jump to it lands in", () => {
+    expect.hasAssertions();
+
+    const [landmark] = toPairedLandmarks({
+      areas: [
+        { id: "landing", outline: AREA_OUTLINE.map(({ x, z }) => ({ x: Math.max(x, 47), z })) },
+        { id: "stand", outline: AREA_OUTLINE.map(({ x, z }) => ({ x: Math.min(x, 47), z })) },
+      ],
+      getFloorOffset: () => 0,
+      kind: LandmarkKind.TeleportWaypoint,
+      mapPoints: [createMapPoint({})],
+      origin: ORIGIN,
+      region: RegionId.NodKrai,
+      transform: IDENTITY_TRANSFORM,
+      transportPoints: [TRANSPORT_POINT],
+    });
+
+    expect(landmark?.areaId).toBe("stand");
+  });
+
   test("a Statue of the New Moon is paired from the Statue of The Seven's label", () => {
     expect.hasAssertions();
 

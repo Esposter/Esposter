@@ -27,14 +27,17 @@ export const computeReliefCells = (
     for (let column = 0; column < columns; column++) {
       const cell = row * columns + column;
       const [cellX, cellZ] = [minX + (column + 0.5) * RELIEF_CELL_SIZE, minZ + (row + 0.5) * RELIEF_CELL_SIZE];
-      heights[cell] = getHeightOverWater(cellX, cellZ);
-      rawGround[cell] = getGroundHeight(cellX, cellZ);
+      const groundHeight = getGroundHeight(cellX, cellZ);
+      heights[cell] = getHeightOverWater(cellX, cellZ, groundHeight);
+      rawGround[cell] = groundHeight;
     }
   const ground = blurGrey(rawGround, columns, rows, GROUND_BLUR_CELLS);
   const slopes = new Float32Array(heights.length);
   const lights = new Float32Array(heights.length);
+  // The rise across a cell from its neighbours each way, and from the one it has at the box's edge
   const getRise = (cell: number, step: number, isFirst: boolean, isLast: boolean): number =>
-    ((ground[cell + (isLast ? 0 : step)] ?? 0) - (ground[cell - (isFirst ? 0 : step)] ?? 0)) / (2 * RELIEF_CELL_SIZE);
+    ((ground[cell + (isLast ? 0 : step)] ?? 0) - (ground[cell - (isFirst ? 0 : step)] ?? 0)) /
+    ((isFirst || isLast ? 1 : 2) * RELIEF_CELL_SIZE);
   for (let row = 0; row < rows; row++)
     for (let column = 0; column < columns; column++) {
       const cell = row * columns + column;

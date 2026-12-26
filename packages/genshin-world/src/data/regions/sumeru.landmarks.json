@@ -1081,7 +1081,7 @@
       "heightOffset": 0,
       "position": { "x": -3646.09, "z": -6804.42 },
       "rotation": 1.4351,
-      "areaId": "hypostyle-desert",
+      "areaId": "desert-of-hadramaveth",
       "arrival": { "heightOffset": 0, "position": { "x": -3653.9, "z": -6798.63 }, "rotation": 1.2752 },
       "id": "sumeru-waypoint-782",
       "kind": "TeleportWaypoint"

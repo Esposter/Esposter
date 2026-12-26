@@ -48,11 +48,11 @@ export const toPairedLandmarks = ({
   return transportPoints
     .filter((_value, index) => pairedIndexes.has(index))
     .map((point) => {
-      const arrival = toLandmarkPlace(point, origin, getFloorOffset);
+      const stand = toLandmarkPlace(point.stand, origin, getFloorOffset);
       return {
-        ...toLandmarkPlace(point.stand, origin, getFloorOffset),
-        areaId: findAreaId(areas, arrival.position),
-        arrival,
+        ...stand,
+        areaId: findAreaId(areas, stand.position),
+        arrival: toLandmarkPlace(point, origin, getFloorOffset),
         id: toPointLandmarkId({ kind, pointId: Number(point.id), regionId: region }),
         kind,
       };
