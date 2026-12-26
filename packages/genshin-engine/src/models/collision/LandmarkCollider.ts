@@ -7,8 +7,8 @@ import type { Capsule } from "three/examples/jsm/math/Capsule.js";
 // Hierarchy built once in the frame of the group the landmarks are placed in. A sphere's radius must be more than none
 export interface LandmarkCollider {
   // How far a sphere of the radius travels from the origin along the unit direction before it touches a landmark, at
-  // Most the distance given
-  castSphere: (origin: Vector3, direction: Vector3, distance: number, radius: number) => number;
+  // Most the distance given, or nothing where it touches one at the origin already
+  castSphere: (origin: Vector3, direction: Vector3, distance: number, radius: number) => number | undefined;
   // How the capsule is pushed out of every landmark it overlaps, or nothing where it overlaps none
   pushCapsule: (capsule: Capsule) => CapsulePush | undefined;
   // A hierarchy for each of the root's children not yet held, and none for those no longer its children

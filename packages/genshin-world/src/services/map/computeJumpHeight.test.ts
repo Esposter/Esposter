@@ -25,6 +25,20 @@ describe(computeJumpHeight, () => {
     expect(computeJumpHeight(pose, () => GROUND_HEIGHT, createLandmarkCollider(), RADIUS)).toBe(GROUND_HEIGHT);
   });
 
+  test("a jump onto a floor just under the place looked from stands over it", () => {
+    expect.hasAssertions();
+
+    // The floor's top is under the lowest point of the clear start by less than the cast's first stride
+    const floorHeight = GROUND_HEIGHT + 0.9;
+    const terrace = new Mesh(new BoxGeometry(4, 2, 4).translate(0, floorHeight - 1, 0));
+    const landmarkCollider = createLandmarkCollider();
+    landmarkCollider.syncLandmarks(new Group().add(terrace));
+
+    expect(
+      computeJumpHeight({ ...pose, heightOffset: 0 }, () => GROUND_HEIGHT, landmarkCollider, RADIUS),
+    ).toBeGreaterThan(floorHeight);
+  });
+
   test("a jump into something built keeps the game's height", () => {
     expect.hasAssertions();
 

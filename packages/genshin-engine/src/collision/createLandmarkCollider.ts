@@ -152,7 +152,7 @@ export const createLandmarkCollider = (): LandmarkCollider => {
       for (let strideIndex = 0; strideIndex <= strideCount; strideIndex++) {
         const travelled = Math.min(strideIndex * stride, distance);
         sphere.center.copy(origin).addScaledVector(direction, travelled);
-        if (checkIsSphereTouching()) return Math.max(0, travelled - stride);
+        if (checkIsSphereTouching()) return strideIndex === 0 ? undefined : Math.max(0, travelled - stride);
       }
       return distance;
     },

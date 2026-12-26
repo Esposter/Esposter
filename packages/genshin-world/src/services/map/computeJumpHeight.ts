@@ -20,5 +20,5 @@ export const computeJumpHeight = (
   const reach = Math.max(heightOffset, 0) + FLOOR_CLEARANCE;
   const origin = new Vector3(point.x, groundHeight + radius + reach, point.z);
   const travelled = landmarkCollider.castSphere(origin, DOWN, reach, radius);
-  return groundHeight + (travelled > 0 ? reach - travelled : Math.max(heightOffset, 0));
+  return groundHeight + (travelled === undefined ? Math.max(heightOffset, 0) : reach - travelled);
 };

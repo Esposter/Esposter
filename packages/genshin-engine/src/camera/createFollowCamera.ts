@@ -94,7 +94,7 @@ export const createFollowCamera = ({
         turn();
       }
       armDirection.set(Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
-      const landmarkReach = landmarkCollider.castSphere(pivot, armDirection, distance, FOLLOW_CAMERA_CLEARANCE);
+      const landmarkReach = landmarkCollider.castSphere(pivot, armDirection, distance, FOLLOW_CAMERA_CLEARANCE) ?? 0;
       // A landmark never pulls the eye in under the minimum distance, so it cannot collapse the arm onto the body. The
       // Ground or the water's surface under the arm wins over that minimum, so the eye stays above it, even at the
       // Pivot

@@ -111,7 +111,7 @@ describe("worldLandmarksScene", () => {
     // How far a sphere dropped from above the landmark falls before it reaches the landmark's collider
     const dropHeight = 20;
     const castDown = () =>
-      landmarkCollider.castSphere(new Vector3(0, dropHeight, 0), new Vector3(0, -1, 0), dropHeight, 0.1);
+      landmarkCollider.castSphere(new Vector3(0, dropHeight, 0), new Vector3(0, -1, 0), dropHeight, 0.1) ?? 0;
     const fallBefore = castDown();
     getGroundHeight.value = () => 5;
     await nextTick();
@@ -187,7 +187,7 @@ describe("worldLandmarksScene", () => {
         new Vector3(0, -1, 0),
         dropHeight,
         0.1,
-      );
+      ) ?? 0;
     const fallBefore = castDown();
     getGroundHeight.value = (x) => (x === position.x ? 5 : 0);
     await nextTick();

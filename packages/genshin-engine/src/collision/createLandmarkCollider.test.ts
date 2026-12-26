@@ -54,6 +54,17 @@ describe(createLandmarkCollider, () => {
     expect(travelled).toBe(8.25);
   });
 
+  test("casts a sphere no distance onto a landmark a stride away, and not at all where it starts touching one", () => {
+    expect.hasAssertions();
+
+    const landmarkCollider = createLandmarkCollider();
+    landmarkCollider.syncLandmarks(createRoot());
+    const direction = new Vector3(1, 0, 0);
+
+    expect(landmarkCollider.castSphere(new Vector3(8.4, 0, 0), direction, 20, RADIUS)).toBe(0);
+    expect(landmarkCollider.castSphere(new Vector3(8.75, 0, 0), direction, 20, RADIUS)).toBeUndefined();
+  });
+
   test("pushes a capsule out of a placed copy where its place turns it", () => {
     expect.hasAssertions();
 
@@ -93,7 +104,7 @@ describe(createLandmarkCollider, () => {
     const landmarkCollider = createLandmarkCollider();
     const geometry = createBarGeometry();
     const castDown = (): number =>
-      landmarkCollider.castSphere(new Vector3(5, 20, 0), new Vector3(0, -1, 0), 40, RADIUS);
+      landmarkCollider.castSphere(new Vector3(5, 20, 0), new Vector3(0, -1, 0), 40, RADIUS) ?? 0;
     landmarkCollider.syncPlacedGeometries([{ geometry, matrices: [new Matrix4().makeTranslation(0, 10, 0)] }]);
     const highTravelled = castDown();
     landmarkCollider.syncPlacedGeometries([{ geometry, matrices: [new Matrix4()] }]);
