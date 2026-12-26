@@ -15,6 +15,7 @@ const createRegistry = (camera: PerspectiveCamera): SceneRegistry => ({
   draws: [],
   frames: [],
   framesDrawn: new Set(),
+  isDisposed: false,
 });
 // A manual loop over a fake renderer, on a box with no area that its resizes set
 const createLoop = (registry: SceneRegistry, options: { onReady?: () => void } = {}) =>

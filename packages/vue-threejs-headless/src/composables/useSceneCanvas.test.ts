@@ -692,11 +692,13 @@ describe(useSceneCanvas, () => {
     onTestFinished(() => {
       vi.unstubAllGlobals();
     });
+    const renderer = createFakeRenderer();
+    const onError = vi.fn<(error: unknown) => void>();
     const wrapper = mount(SceneCanvasComposableHost, {
       experimentalVapor: true,
       props: {
-        createRenderer: () => createFakeRenderer() as unknown as WebGPURenderer,
-        onError: vi.fn<(error: unknown) => void>(),
+        createRenderer: () => renderer as unknown as WebGPURenderer,
+        onError,
         renderMode: SceneRenderMode.Always,
       },
     });
@@ -704,7 +706,12 @@ describe(useSceneCanvas, () => {
 
     wrapper.unmount();
 
+    renderer.setSize.mockClear();
+    resizeObserver.report([{ contentRect: { height: 20, width: 30 } } as ResizeObserverEntry]);
+
     expect(resizeObserver.disconnect).toHaveBeenCalledExactlyOnceWith();
+    expect(renderer.setSize).not.toHaveBeenCalled();
+    expect(onError).not.toHaveBeenCalled();
   });
 
   test("a remounted canvas builds a renderer of its own, and releases the first one", async () => {
@@ -753,15 +760,38 @@ describe(useSceneCanvas, () => {
       props: {
         createRenderer: () => renderer as unknown as WebGPURenderer,
         onError,
-        pieces: [createCameraPiece(new PerspectiveCamera())],
+        pieces: [
+          createCameraPiece(new PerspectiveCamera()),
+          {
+            component: ScenePiece,
+            key: " ",
+            props: {
+              run: () => {
+                useSceneFrame(() => wrapper.unmount());
+              },
+            },
+          },
+        ],
         renderMode: SceneRenderMode.Always,
       },
     });
     await flushPromises();
 
-    wrapper.unmount();
+    // A tick already queued before teardown still has the callback even after setAnimationLoop(null)
+    const tick = renderer.setAnimationLoop.mock.calls[0]?.[0];
+    assert.isFunction(tick);
     renderer.tick();
+    expect(renderer.dispose).toHaveBeenCalledExactlyOnceWith();
 
+    // A changed pixel ratio would normally resize the renderer before drawing
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
+    vi.stubGlobal("devicePixelRatio", 0.1);
+    renderer.setSize.mockClear();
+    tick(performance.now());
+
+    expect(renderer.setSize).not.toHaveBeenCalled();
     expect(renderer.render).not.toHaveBeenCalled();
     expect(onError).not.toHaveBeenCalled();
   });

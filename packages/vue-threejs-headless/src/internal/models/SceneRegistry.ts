@@ -11,4 +11,5 @@ export interface SceneRegistry {
   draws: { draw: () => boolean }[];
   frames: { callback: SceneFrameCallback; priority: number }[];
   framesDrawn: Set<{ callback: SceneFrameCallback }>;
+  isDisposed: boolean;
 }

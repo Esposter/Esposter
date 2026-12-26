@@ -37,13 +37,13 @@ export const useSceneCanvas = (
     draws: [],
     frames: [],
     framesDrawn: new Set(),
+    isDisposed: false,
   };
   const scene = new Scene();
   const size: SceneSize = { height: 0, pixelRatio: 1, width: 0 };
   let renderer: undefined | WebGPURenderer;
   let loop: SceneLoop | undefined;
   let resizeObserver: ResizeObserver | undefined;
-  let isDisposed = false;
   // A renderer whose init is pending is disposed when the init settles, since init cannot be cut short
   let isInitializing = false;
   // Both calls start in the same tick, so the teardown is complete on return, and the renderer's promises settle after
@@ -56,12 +56,12 @@ export const useSceneCanvas = (
 
   const context: SceneContext = {
     advance: () => {
-      if (!isDisposed) loop?.advance();
+      loop?.advance();
     },
     camera: registry.camera,
     isReady,
     get renderer() {
-      if (!isReady.value || isDisposed || !renderer) throw new SceneNotReadyError();
+      if (!isReady.value || registry.isDisposed || !renderer) throw new SceneNotReadyError();
 
       return renderer;
     },
@@ -76,7 +76,7 @@ export const useSceneCanvas = (
   });
   // Either order against the pieces: each step is idempotent, so a piece torn down first leaves nothing to free twice
   onScopeDispose(() => {
-    isDisposed = true;
+    registry.isDisposed = true;
     resizeObserver?.disconnect();
     registry.frames = [];
     registry.framesDrawn.clear();
@@ -105,12 +105,12 @@ export const useSceneCanvas = (
       const isInitialized = await getResultAsync(() => sceneRenderer.init()).match(
         () => true,
         (error) => {
-          if (!isDisposed) onError(error);
+          if (!registry.isDisposed) onError(error);
           return false;
         },
       );
       isInitializing = false;
-      if (!isInitialized || isDisposed) {
+      if (!isInitialized || registry.isDisposed) {
         // Cleared before the dispose, so the teardown that follows does not dispose the same renderer a second time
         renderer = undefined;
         await getResultAsync(() => sceneRenderer.dispose()).match(noop, onError);
@@ -119,7 +119,7 @@ export const useSceneCanvas = (
     }
     isReady.value = true;
     await nextTick();
-    if (isDisposed) return;
+    if (registry.isDisposed) return;
 
     const sceneLoop = createSceneLoop(sceneRenderer, scene, registry, size, { ...options, onError }, readRenderMode());
     loop = sceneLoop;
@@ -128,9 +128,11 @@ export const useSceneCanvas = (
     const container = element.parentElement ?? element;
     sceneLoop.resize(getContentBox(container));
     resizeObserver = new ResizeObserver((entries) => {
-      for (const { contentRect } of entries)
+      for (const { contentRect } of entries) {
+        if (registry.isDisposed) return;
         if (sceneLoop.resize(contentRect)) sceneLoop.redraw();
         else sceneLoop.reportNoArea();
+      }
     });
     resizeObserver.observe(container);
     await sceneLoop.begin();

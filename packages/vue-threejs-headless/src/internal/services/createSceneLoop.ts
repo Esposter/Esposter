@@ -90,14 +90,14 @@ export const createSceneLoop = (
   };
   // The owed ready signal goes with the first frame that drew, whether the loop drew it or a resize did
   const settleReady = (isDrawn: boolean): void => {
-    if (isDrawn && isReadyPending) {
+    if (isDrawn && isReadyPending && !registry.isDisposed) {
       isReadyPending = false;
       onReady?.();
     }
   };
   // The timer is read on every tick, and advance reads the same one, so a frame's delta never mixes two time bases
   const runFrame = (): void => {
-    if (!hasArea) return;
+    if (registry.isDisposed || !hasArea) return;
     // A device pixel ratio that changed (a window moved to another screen) resizes the drawing buffer at the new ratio
     if (readPixelRatio() !== size.pixelRatio)
       runIsolated(() => {
@@ -113,6 +113,8 @@ export const createSceneLoop = (
         runIsolated(() => {
           entry.callback(clock);
         });
+    // A frame callback can synchronously unmount the host and release its renderer
+    if (registry.isDisposed) return;
     const isDrawn = getResult(draw).match(
       (drawn) => drawn,
       (error) => {
