@@ -538,6 +538,10 @@ export const GameTextKey = {
   MailStar: "UI_MAIL_STAR",
 
   Map: "UI_STC_MAP_TITLE",
+  // A pin the player places on the map, the count of them against the most the map holds, and its removal
+  MapPin: "UI_MAP_CUSTOMDESC_TITLE",
+  MapPinCount: "UI_MAP_CUSTOMDESC",
+  MapPinDelete: "UI_MUSIC_GAME_UGC_DELETE",
   MasterlessStardust: "3899400612",
   MasterlessStarglitter: "1417946372",
   // The Stella Fortuna a five-star drawn past its six constellations brings, which activates no constellation

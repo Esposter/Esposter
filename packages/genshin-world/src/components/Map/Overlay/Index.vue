@@ -2,6 +2,8 @@
 import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { MapCamera } from "#src/models/map/MapCamera";
+import type { MapPin } from "#src/models/map/MapPin";
+import type { MapSelection } from "#src/models/map/MapSelection";
 import type { MapSubareaLabel } from "#src/models/map/MapSubareaLabel";
 import type { ResinParam } from "#src/models/originalResin/ResinParam";
 import type { Catalogue } from "#src/models/world/Catalogue";
@@ -16,6 +18,7 @@ import MapOverlayChoices from "#src/components/Map/Overlay/Choices/Index.vue";
 import MapOverlayClose from "#src/components/Map/Overlay/Close/Index.vue";
 import MapOverlayDomainsOnly from "#src/components/Map/Overlay/DomainsOnly/Index.vue";
 import MapOverlayLabels from "#src/components/Map/Overlay/Labels/Index.vue";
+import MapOverlayPin from "#src/components/Map/Overlay/Pin/Index.vue";
 import MapOverlayRegions from "#src/components/Map/Overlay/Regions/Index.vue";
 import MapOverlayRegionTag from "#src/components/Map/Overlay/RegionTag/Index.vue";
 import MapOverlayResin from "#src/components/Map/Overlay/Resin/Index.vue";
@@ -23,9 +26,12 @@ import MapOverlayTeleport from "#src/components/Map/Overlay/Teleport/Index.vue";
 import MapOverlayZoom from "#src/components/Map/Overlay/Zoom/Index.vue";
 import MapPointer from "#src/components/Map/Pointer/Index.vue";
 import { useMapPan } from "#src/composables/useMapPan";
+import { MapPinKind } from "#src/models/map/MapPinKind";
+import { MapSelectionKind } from "#src/models/map/MapSelectionKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeExplorationProgress } from "#src/services/exploration/computeExplorationProgress";
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
+import { checkIsSameMapPlace } from "#src/services/map/checkIsSameMapPlace";
 import { computeAreaLabels } from "#src/services/map/computeAreaLabels";
 import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";
 import { computeHeldPlace } from "#src/services/map/computeHeldPlace";
@@ -38,7 +44,10 @@ import {
 import { findAreaAt } from "#src/services/map/findAreaAt";
 import { findAreaNameAt } from "#src/services/map/findAreaNameAt";
 import { findOverlappingLandmarks } from "#src/services/map/findOverlappingLandmarks";
+import { getOtherMapPins } from "#src/services/map/getOtherMapPins";
+import { placeMapPin } from "#src/services/map/placeMapPin";
 import { projectMapPoint } from "#src/services/map/projectMapPoint";
+import { unprojectMapPoint } from "#src/services/map/unprojectMapPoint";
 import { useElementSize } from "@vueuse/core";
 import { GameScreen } from "genshin-interface";
 import { fillGameTextValues, GameTextKey, splitGameTextColors } from "genshin-text";
@@ -71,6 +80,8 @@ interface Props {
   // The wallet, whose Original Resin the top bar counts as it regenerates to the moment the map opens
   wallet: Wallet;
 }
+// The pins the player placed, which the pin's panel places and removes
+const mapPins = defineModel<readonly MapPin[]>("mapPins", { required: true });
 // The drawn metres across the map's width, which the wheel and the slider change from the page's zoom
 const metres = defineModel<number>("metres", { required: true });
 const {
@@ -101,27 +112,49 @@ const isDomainsOnly = ref(false);
 const checkIsShown = ({ kind }: JumpLandmark): boolean => !isDomainsOnly.value || kind === LandmarkKind.DomainEntrance;
 const shownLandmarks = computed(() => landmarks.filter((landmark) => checkIsShown(landmark)));
 const shownLockedLandmarks = computed(() => lockedLandmarks.filter((landmark) => checkIsShown(landmark)));
-// What the side panel holds: the landmarks chosen on the map or in the list, or the regions the map can be moved to.
-// One landmark alone is named with its Teleport button, and several under one press are each offered first. Nothing
-// Chosen jumps by itself, so a stray press on the map never teleports
-const chosenLandmarks = shallowRef<JumpLandmark[]>([]);
-const isRegionsOpen = ref(false);
-const chooseLandmarks = (nextLandmarks: JumpLandmark[]) => {
-  isRegionsOpen.value = false;
-  chosenLandmarks.value = nextLandmarks;
+// What was chosen on the map, which the side panel holds. One landmark alone is named with its Teleport button, and
+// Several under one press are each offered first. Nothing chosen jumps by itself, so a stray press never teleports
+const selection = shallowRef<MapSelection>();
+const closePanel = () => {
+  selection.value = undefined;
 };
-const openRegions = () => {
-  chosenLandmarks.value = [];
-  isRegionsOpen.value = true;
+const chooseLandmarks = (chosenLandmarks: JumpLandmark[]) => {
+  selection.value = { kind: MapSelectionKind.Landmarks, landmarks: chosenLandmarks };
 };
-const closeRegions = () => {
-  isRegionsOpen.value = false;
+const choosePin = (pin: MapPin) => {
+  selection.value = { kind: MapSelectionKind.Pin, pin };
 };
 const showPlace = ({ x, z }: GroundPoint) => {
   centre.value = { x, z };
-  closeRegions();
+  closePanel();
 };
+const chosenLandmarks = computed(() =>
+  selection.value?.kind === MapSelectionKind.Landmarks ? selection.value.landmarks : [],
+);
 const chosenLandmark = computed(() => (chosenLandmarks.value.length === 1 ? chosenLandmarks.value[0] : undefined));
+const chosenPin = computed(() => (selection.value?.kind === MapSelectionKind.Pin ? selection.value.pin : undefined));
+const isChosenPinPlaced = computed(() =>
+  mapPins.value.some((mapPin) => chosenPin.value && checkIsSameMapPlace(mapPin, chosenPin.value)),
+);
+// A new pin is drawn at its place while its panel is open, before it is placed
+const shownPins = computed(() => {
+  if (isDomainsOnly.value) return [];
+  return chosenPin.value && !isChosenPinPlaced.value ? [...mapPins.value, chosenPin.value] : mapPins.value;
+});
+// A press on open land offers a pin there, to the metre
+const chooseOpenLand = (event: MouseEvent) => {
+  if (!map.value) return;
+  const bounds = map.value.getBoundingClientRect();
+  const metresPerPixel = metres.value / Math.max(bounds.width, bounds.height);
+  const place = unprojectMapPoint(
+    {
+      x: (event.clientX - bounds.left - bounds.width / 2) * metresPerPixel,
+      y: (event.clientY - bounds.top - bounds.height / 2) * metresPerPixel,
+    },
+    centre.value,
+  );
+  choosePin({ kind: MapPinKind.Star, name: "", x: Math.round(place.x), z: Math.round(place.z) });
+};
 // The player's place in the view, and where the view's edge holds their arrow once they are out of it. The view is
 // Drawn over the screen's larger side
 const playerPlace = computed(() => projectMapPoint(camera, centre.value));
@@ -162,9 +195,16 @@ const areaLabels = computed(() =>
     };
   }),
 );
-// Each subarea's name at its place, named in the reader's language; a subarea whose text the language lacks is left out
+// The names of the subareas on lit land, since the map names nothing it has not filled in
+const litSubareaLabels = computed(() =>
+  subareaLabels.filter(({ x, z }) => {
+    const area = findAreaAt(catalogue, x, z);
+    return Boolean(area && litAreaIds.value.has(area.id));
+  }),
+);
+// Each lit subarea's name at its place, in the reader's language; one whose text the language lacks is left out
 const subareaNames = computed(() =>
-  subareaLabels.flatMap(({ nameTextId, x, z }) => {
+  litSubareaLabels.value.flatMap(({ nameTextId, x, z }) => {
     const name = nameText[nameTextId];
     const offset = MAP_SUBAREA_LABEL_OFFSETS[nameTextId] ?? { x: 0, z: 0 };
     return name ? [{ name, ...projectMapPoint({ x: x + offset.x, z: z + offset.z }, centre.value) }] : [];
@@ -197,6 +237,7 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
       :viewBox="`${-metres / 2} ${-metres / 2} ${metres} ${metres}`"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
+      @click="(event) => chooseOpenLand(event)"
       @click.capture="(event) => onMapClickCapture(event)"
       @pointercancel="onMapPointerUp()"
       @pointerdown="(event) => onMapPointerDown(event)"
@@ -210,9 +251,11 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
         :landmarks="shownLandmarks"
         :lit-area-ids
         :locked-landmarks="shownLockedLandmarks"
+        :map-pins="shownPins"
         :mark-radius
         @select="(landmark) =>
           chooseLandmarks(findOverlappingLandmarks(landmark, [...shownLandmarks, ...shownLockedLandmarks], markRadius))"
+        @select-pin="(mapPin) => choosePin(mapPin)"
       >
         <template #names>
           <MapOverlayLabels :area-labels :metres :subarea-names />
@@ -237,7 +280,7 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
     <MapOverlayRegionTag
       :name="regionTag?.name || gameText[GameTextKey.Map]"
       :progress-segments="regionTag?.progressSegments ?? []"
-      @open="openRegions()"
+      @open="selection = { kind: MapSelectionKind.Regions }"
     />
     <MapOverlayResin
       :game-text
@@ -249,11 +292,11 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
     <MapOverlayDomainsOnly v-model="isDomainsOnly" :game-text />
     <MapOverlayClose :game-text @close="emit('close')" />
     <MapOverlayRegions
-      v-if="isRegionsOpen"
+      v-if="selection?.kind === MapSelectionKind.Regions"
       :catalogue
       :game-text
       @choose="(regionCentre) => showPlace(regionCentre)"
-      @close="closeRegions()"
+      @close="closePanel()"
     />
     <MapOverlayTeleport
       v-else-if="chosenLandmark"
@@ -261,8 +304,25 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
       :game-text
       :is-locked="lockedLandmarks.includes(chosenLandmark)"
       :landmark="chosenLandmark"
-      @close="chooseLandmarks([])"
+      @close="closePanel()"
       @jump="(pose) => emit('jump', pose)"
+    />
+    <MapOverlayPin
+      v-else-if="chosenPin"
+      :key="`${chosenPin.x},${chosenPin.z}`"
+      :game-text
+      :is-placed="isChosenPinPlaced"
+      :map-pin="chosenPin"
+      :placed-count="mapPins.length"
+      @close="closePanel()"
+      @place="(mapPin) => {
+        mapPins = placeMapPin(mapPins, mapPin);
+        closePanel();
+      }"
+      @remove="() => {
+        if (chosenPin) mapPins = getOtherMapPins(mapPins, chosenPin);
+        closePanel();
+      }"
     />
     <MapOverlayChoices
       v-else-if="chosenLandmarks.length > 1"
@@ -270,7 +330,7 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
       :game-text
       :landmarks="chosenLandmarks"
       @choose="(landmark) => chooseLandmarks([landmark])"
-      @close="chooseLandmarks([])"
+      @close="closePanel()"
     />
   </GameScreen>
 </template>

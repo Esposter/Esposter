@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { MapPin } from "#src/models/map/MapPin";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 import type { GroundPoint } from "genshin-engine";
@@ -19,13 +20,15 @@ interface Props {
   litAreaIds: ReadonlySet<string>;
   // The locked landmarks the map marks (`computeShownLockedLandmarks`), under the unlocked ones
   lockedLandmarks: JumpLandmark[];
+  // The pins the player placed, over the landmarks
+  mapPins: readonly MapPin[];
   // How far a landmark's mark reaches from its point, in metres, so a mark is drawn one size at any view's scale
   markRadius: number;
 }
 
 defineSlots<{ default?: () => unknown; names?: () => unknown }>();
 const { catalogue, centre } = defineProps<Props>();
-const emit = defineEmits<{ select: [landmark: JumpLandmark] }>();
+const emit = defineEmits<{ select: [landmark: JumpLandmark]; selectPin: [mapPin: MapPin] }>();
 const drawingId = useId();
 const frameTransform = computed(() => computeMapFrameTransform(centre));
 const areaOutlines = computed(() =>
@@ -57,20 +60,26 @@ const areaOutlines = computed(() =>
     <MapDrawingMark
       v-for="landmark of lockedLandmarks"
       :key="landmark.id"
-      :drawing-id
-      is-locked
-      :landmark
+      :def-id="`${drawingId}-${landmark.kind}-locked`"
       :mark-radius
+      :position="landmark.position"
       @select="emit('select', landmark)"
     />
     <MapDrawingMark
       v-for="landmark of landmarks"
       :key="landmark.id"
-      :drawing-id
-      :is-locked="false"
-      :landmark
+      :def-id="`${drawingId}-${landmark.kind}`"
       :mark-radius
+      :position="landmark.position"
       @select="emit('select', landmark)"
+    />
+    <MapDrawingMark
+      v-for="mapPin of mapPins"
+      :key="`${mapPin.x},${mapPin.z}`"
+      :def-id="`${drawingId}-pin-${mapPin.kind}`"
+      :mark-radius
+      :position="mapPin"
+      @select="emit('selectPin', mapPin)"
     />
     <slot />
   </g>

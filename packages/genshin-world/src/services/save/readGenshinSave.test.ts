@@ -15,6 +15,7 @@ import { FishingStockType } from "#src/models/fishing/FishingStockType";
 import { Currency } from "#src/models/inventory/Currency";
 import { DestroyRule } from "#src/models/inventory/DestroyRule";
 import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
+import { MapPinKind } from "#src/models/map/MapPinKind";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
 import { QuestId } from "#src/models/quest/QuestId";
 import { RegionId } from "#src/models/shared/RegionId";
@@ -249,6 +250,7 @@ describe(readGenshinSave, () => {
       nextId: 2,
       quickSwapItemIds: [],
     },
+    mapPins: [{ kind: MapPinKind.Star, name: "", x: 0, z: 0 }],
     offerings: { frostbearingTree: FROSTBEARING_TREE_PROGRESS },
     openedChests: [CHEST_ID],
     party: PARTY_SAVE,

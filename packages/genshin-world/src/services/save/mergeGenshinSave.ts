@@ -7,6 +7,7 @@ import type { EncounterPointsSave } from "#src/models/commission/EncounterPoints
 import type { LongTermEncounterPointsSave } from "#src/models/commission/LongTermEncounterPointsSave";
 import type { ClearedCamp } from "#src/models/exploration/ClearedCamp";
 import type { MinedOutcropSave } from "#src/models/gathering/MinedOutcropSave";
+import type { MapPin } from "#src/models/map/MapPin";
 import type { ReputationProgress } from "#src/models/reputation/ReputationProgress";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { SpiralAbyssCycleSave, SpiralAbyssSave } from "#src/models/spiralAbyss/SpiralAbyssSave";
@@ -14,6 +15,8 @@ import type { TipSave } from "#src/models/tip/TipSave";
 
 import { ArchiveSection } from "#src/models/archive/ArchiveSection";
 import { checkIsSameHeldMail } from "#src/services/mail/checkIsSameHeldMail";
+import { checkIsSameMapPlace } from "#src/services/map/checkIsSameMapPlace";
+import { MAX_MAP_PIN_COUNT } from "#src/services/save/constants";
 
 // Whether an ISO instant is later than another
 const checkIsLaterInstant = (instant: string, than: string): boolean =>
@@ -127,6 +130,12 @@ const mergeTips = (account: TipSave, guest: TipSave): TipSave => {
     shown: [...shown],
   };
 };
+// The account's pins, then the guest's that stand where the account has none, up to the most the map holds
+const mergeMapPins = (account: MapPin[], guest: MapPin[]): MapPin[] =>
+  [
+    ...account,
+    ...guest.filter((guestPin) => !account.some((accountPin) => checkIsSameMapPlace(accountPin, guestPin))),
+  ].slice(0, MAX_MAP_PIN_COUNT);
 // A guest's save merged into the account's one when both exist. A record of a settlement that paid into or out of the
 // Bag or the wallet is the account's copy, since the merge keeps the account's bag and wallet, and a guest's copy of
 // One would claim a payment the account never received or charge one it never made. That covers each mail's claimed
@@ -147,6 +156,7 @@ const mergeTips = (account: TipSave, guest: TipSave): TipSave => {
 // Guest holds is kept. The learned dishes union.
 export const mergeGenshinSave = (account: GenshinSave, guest: GenshinSave): GenshinSave => {
   const minedOutcrops = mergeMinedOutcrops(account.minedOutcrops ?? [], guest.minedOutcrops ?? []);
+  const mapPins = mergeMapPins(account.mapPins ?? [], guest.mapPins ?? []);
   const forgeLearnedRecipeIds = [
     ...new Set([...(account.forging?.learnedRecipeIds ?? []), ...(guest.forging?.learnedRecipeIds ?? [])]),
   ];
@@ -220,6 +230,7 @@ export const mergeGenshinSave = (account: GenshinSave, guest: GenshinSave): Gens
     openedChests: account.openedChests,
     party: account.party,
     puzzles: account.puzzles,
+    ...(mapPins.length > 0 && { mapPins }),
     ...(minedOutcrops.length > 0 && { minedOutcrops }),
     ...(account.bossDefeats && { bossDefeats: account.bossDefeats }),
     ...(account.lastTeleportAts && { lastTeleportAts: account.lastTeleportAts }),

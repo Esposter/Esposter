@@ -27,6 +27,7 @@ import { walletSaveSchema } from "#src/models/inventory/WalletSave";
 import { investigationDaySaveSchema } from "#src/models/investigation/InvestigationDaySave";
 import { mailSaveSchema } from "#src/models/mail/MailSave";
 import { lastTeleportsSaveSchema } from "#src/models/map/LastTeleportsSave";
+import { mapPinsSaveSchema } from "#src/models/map/MapPin";
 import { unlockedLandmarkSaveSchema } from "#src/models/map/UnlockedLandmarkSave";
 import { offeringsSaveSchema } from "#src/models/offering/offeringsSaveSchema";
 import { partySaveSchema } from "#src/models/party/PartySave";
@@ -120,6 +121,8 @@ export const genshinSaveSchema = z
     // The mails the player holds, each once per delivery by its id and when it was delivered, with whether it was
     // Claimed and read
     mails: createUniqueArraySchema(mailSaveSchema, ["id", "deliveredAt"]).max(MAX_STORED_MAIL_COUNT),
+    // The pins the player placed on the map, each once by its place, absent while none is placed
+    mapPins: mapPinsSaveSchema.optional(),
     // The mining outcrops mined since the last reset, each once by its place's id, absent while none is mined
     minedOutcrops: createUniqueArraySchema(minedOutcropSaveSchema, "id").max(MAX_MINED_OUTCROP_COUNT).optional(),
     // The namecard the profile shows, by its item id

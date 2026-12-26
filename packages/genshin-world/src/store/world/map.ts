@@ -1,3 +1,4 @@
+import type { MapPin } from "#src/models/map/MapPin";
 import type { MapSubareaLabel } from "#src/models/map/MapSubareaLabel";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { TransPointReward } from "#src/models/transPoint/TransPointReward";
@@ -96,6 +97,8 @@ export const useWorldMapStore = defineStore("world/map", () => {
   const shownLockedLandmarks = computed(() =>
     computeShownLockedLandmarks(unlockedLandmarks.value, lockedJumpLandmarks.value),
   );
+  // The pins the player placed, which the open map places and removes
+  const mapPins = shallowRef<readonly MapPin[]>([]);
   // A jump's pose while the screen is faded for it: set, the screen fades out, and once that fade ends the
   // Character is placed and the pose let go, so the screen fades back in
   const jumpPose = shallowRef<WorldJumpPose>();
@@ -103,8 +106,10 @@ export const useWorldMapStore = defineStore("world/map", () => {
     regionDataBaseUrl: string,
     savedUnlockedLandmarkIds: ReadonlySet<string>,
     characterBody: { position: GroundPoint },
+    savedMapPins: readonly MapPin[],
   ) => {
     unlockedLandmarkIds.value = savedUnlockedLandmarkIds;
+    mapPins.value = savedMapPins;
     // A team that falls and is revived is jumped to the unlocked waypoint nearest where its character stands
     events.on("partyRevived", () => {
       const nearestWaypoint = findNearestTeleportWaypoint(unlockedLandmarks.value, characterBody.position);
@@ -153,6 +158,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
     transPointUnlocks.value = [];
     transPointRewards.value = undefined;
     unlockedLandmarkIds.value = new Set();
+    mapPins.value = [];
     jumpPose.value = undefined;
     mapZoom.value = MAP_REFERENCE_ZOOM_METRES;
   };
@@ -202,8 +208,11 @@ export const useWorldMapStore = defineStore("world/map", () => {
     jumpPose.value = pose;
     events.emit("teleport", pose);
   };
-  // The landmarks unlocked, as the save holds them
-  const toSave = (): Pick<GenshinSave, "unlockedLandmarks"> => ({ unlockedLandmarks: [...unlockedLandmarkIds.value] });
+  // The landmarks unlocked and the pins placed, as the save holds them
+  const toSave = (): Pick<GenshinSave, "mapPins" | "unlockedLandmarks"> => ({
+    ...(mapPins.value.length > 0 && { mapPins: [...mapPins.value] }),
+    unlockedLandmarks: [...unlockedLandmarkIds.value],
+  });
 
   register(toSave);
   return {
@@ -213,6 +222,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
     jumpPose,
     jumpTo,
     lockedJumpLandmarks,
+    mapPins,
     mapZoom,
     shownLockedLandmarks,
     start,

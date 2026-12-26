@@ -15,6 +15,7 @@ import { useWorldExploration } from "#src/composables/useWorldExploration";
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
 import { Currency } from "#src/models/inventory/Currency";
+import { MapPinKind } from "#src/models/map/MapPinKind";
 import { QuestId, QuestIds } from "#src/models/quest/QuestId";
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
@@ -38,6 +39,7 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { createInteractQuest } from "#src/store/progression/quests.fixture";
 import { useWorldReputationStore } from "#src/store/progression/reputation";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
@@ -237,7 +239,7 @@ describe(useWorldMapStore, () => {
       reputation: startingReputation,
       requestClaimedAts: savedRequestClaimedAts,
     });
-    worldMapStore.start(REGION_DATA_BASE_URL, savedUnlockedLandmarkIds, characterBody);
+    worldMapStore.start(REGION_DATA_BASE_URL, savedUnlockedLandmarkIds, characterBody, []);
     // A landmark is activated from its prompt, which the player reaches only once the world's first frame is drawn
     worldSessionStore.markWorldReady();
     useWorldExploration({ placedDoings, recordedDoingIds, savedUnlockedLandmarkIds });
@@ -687,10 +689,10 @@ describe(useWorldMapStore, () => {
       wallet: EMPTY_WALLET,
     });
     const worldMapStore = useWorldMapStore();
-    worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
+    worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY, []);
     worldSessionStore.stop();
     worldMapStore.stop();
-    worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY);
+    worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY, []);
     await flushReads();
     const { isJumpLandmarksLoaded, jumpLandmarks } = storeToRefs(worldMapStore);
     const loadedLandmarkCount = jumpLandmarks.value.length;
@@ -700,6 +702,22 @@ describe(useWorldMapStore, () => {
 
     expect(isJumpLandmarksLoaded.value).toBe(true);
     expect(jumpLandmarks.value).toHaveLength(loadedLandmarkCount);
+  });
+
+  test("a pin is kept with the player's progress", () => {
+    expect.hasAssertions();
+
+    const pin = { kind: MapPinKind.Star, name: "", x: 0, z: 0 };
+    startTestWorldSession(worldOverrides, { inventory: { ...EMPTY_INVENTORY }, wallet: EMPTY_WALLET });
+    const worldMapStore = useWorldMapStore();
+    worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY, []);
+    worldMapStore.mapPins = [pin];
+    const worldSaveStore = useWorldSaveStore();
+    const { mapPins } = worldSaveStore.toSave();
+    worldMapStore.stop();
+    worldMapStore.start(REGION_DATA_BASE_URL, new Set(), CHARACTER_BODY, mapPins ?? []);
+
+    expect(worldMapStore.mapPins).toStrictEqual([pin]);
   });
 
   test("a session that stops before the rewards table lands neither unlocks the waypoint nor pays it", async () => {

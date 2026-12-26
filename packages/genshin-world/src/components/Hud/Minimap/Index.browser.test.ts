@@ -21,6 +21,7 @@ describe("hudMinimap", () => {
         interfaceRects,
         landmarks: [landmark],
         lockedLandmarks: [],
+        mapPins: [],
         nearOculusPlaces: [],
         parent: { anchorMax: [0, 1], anchorMin: [0, 1], pivot: [0, 1], position: [0, 0], size: [200, 200] },
       },

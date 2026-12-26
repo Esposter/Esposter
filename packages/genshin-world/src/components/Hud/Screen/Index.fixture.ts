@@ -62,6 +62,7 @@ export const props = {
   isTouch: true,
   landmarks: [],
   lockedLandmarks: [],
+  mapPins: [],
   maxStamina: STAMINA_MAX,
   // Venti's figures as the frame shows them: his skill off cooldown, and his burst, which costs 60 Energy, filled to
   // 0.236 of its disc's height (21 of its 89 pixels)

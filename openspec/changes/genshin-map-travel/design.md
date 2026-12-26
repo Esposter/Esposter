@@ -28,6 +28,8 @@ flowchart TD
 - **The map says what is there before it says what is yours.** An area is dark until a landmark in it is unlocked, as now, but dark is drawn: its outline, its name and its statue. A lit area shows its locked waypoints as locked. A chosen locked landmark names itself and offers no Teleport.
 - **The land is our own.** The game's painted map is its art and is not drawn. Each region's published ground already holds heights and paint, and a small picture of it, lit from the north-west, is published for the map. The browser draws one picture for each region and reads no ground for it.
 - **Marks are placed by the frame, not turned by it.** The land and the outlines are turned into the map's frame. A mark's place is projected and the mark itself is drawn upright.
+- **A pin is known by its place.** The save holds each pin as its kind, its name and its place to the metre, and one placed where another stands takes its place, so nothing gives a pin an id of its own. The game's words give the most a player holds (`UI_MAP_CUSTOMDESC` is its count over that number), and its seven icons are redrawn by hand as paths. A press on open land offers a pin there, already drawn, and the panel's layout is provisional, since no captured map shows a pin being placed.
+- **A name goes with its area's light.** The game names nothing on land it has not lit, so a subarea is named only where the area under it is lit.
 - **A jump lands at the game's height.** The arrival's height comes with its point, so a jump to a city's street lands on the street, and the ground's height is used only where nothing is built.
 
 ## Decisions

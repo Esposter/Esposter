@@ -10,6 +10,7 @@ import { Attribute } from "#src/models/character/Attribute";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currencies } from "#src/models/inventory/Currency";
 import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
+import { MapPinKinds } from "#src/models/map/MapPinKind";
 import { BlossomKind } from "#src/models/originalResin/BlossomKind";
 import { RegionIds } from "#src/models/shared/RegionId";
 import { MAX_ADVENTURE_RANK } from "#src/services/adventureRank/constants";
@@ -50,6 +51,12 @@ export const MAX_PARTY_TEAM_NAME_LENGTH = 32;
 // The most of each list a save may hold: a landmark or quest is unique, and a player holds fewer characters
 // Than the bound
 export const MAX_UNLOCKED_LANDMARK_COUNT = 1024;
+// The most pins the game lets a player place on the map
+export const MAX_MAP_PIN_COUNT = 350;
+// How far from the world's origin a pin may stand either way, in metres, past every region's furthest shore
+export const MAX_MAP_PIN_COORDINATE = 99_999;
+// Provisional: the game refuses a name it calls too long and says nowhere how long that is
+export const MAX_MAP_PIN_NAME_LENGTH = 20;
 // The chests a player opens once each, so the bound is every chest the world's regions hold at once with room to spare
 export const MAX_OPENED_CHEST_COUNT = 4096;
 // The one-time domains a player clears once each: only those enter the save, so the bound is every domain the game has
@@ -377,6 +384,13 @@ export const MAX_GENSHIN_SAVE_LENGTH: number =
       stepIndex: MAX_SAVE_NUMBER,
     }) +
   MAX_UNLOCKED_LANDMARK_COUNT * getListEntryLength(MAX_SAVE_ID) +
+  MAX_MAP_PIN_COUNT *
+    getListEntryLength({
+      kind: getLongestMember(MapPinKinds),
+      name: "x".repeat(MAX_MAP_PIN_NAME_LENGTH),
+      x: -MAX_MAP_PIN_COORDINATE,
+      z: -MAX_MAP_PIN_COORDINATE,
+    }) +
   MAX_OPENED_CHEST_COUNT * getListEntryLength(MAX_SAVE_ID) +
   MAX_CLEARED_CAMP_COUNT *
     getListEntryLength({ id: MAX_SAVE_ID, position: { x: MAX_SAVE_NUMBER, z: MAX_SAVE_NUMBER } }) +

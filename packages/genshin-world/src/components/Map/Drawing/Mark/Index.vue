@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import type { JumpLandmark } from "#src/services/world/JumpLandmark";
+import type { GroundPoint } from "genshin-engine";
 
 import { MAP_MARK_RADIUS_PIXELS } from "#src/services/map/constants";
 import { INTERACTION_HOVER_DURATION, INTERACTION_REST_DURATION } from "genshin-interface/constants";
 
 interface Props {
-  // The drawing's own id, which names the mark of each kind it defines
-  drawingId: string;
-  // Whether the player has yet to unlock the landmark, whose mark is then drawn in greys
-  isLocked: boolean;
-  // The landmark the mark stands on, drawn at its place in the catalogue's metres
-  landmark: JumpLandmark;
+  // The id the drawing defines the mark's shape under (`Map/Drawing/Defs`)
+  defId: string;
   // How far the mark reaches from its point, in metres, so a mark is drawn one size at any view's scale
   markRadius: number;
+  // Where the mark stands, in the catalogue's metres
+  position: GroundPoint;
 }
 
 defineProps<Props>();
@@ -24,11 +22,9 @@ const emit = defineEmits<{ select: [] }>();
     to stand upright at its place -->
   <use
     class="mark"
-    :href="`#${drawingId}-${landmark.kind}${isLocked ? '-locked' : ''}`"
-    :transform="
-      `translate(${landmark.position.x} ${landmark.position.z}) rotate(90) scale(${markRadius / MAP_MARK_RADIUS_PIXELS})`
-    "
-    @click="emit('select')"
+    :href="`#${defId}`"
+    :transform="`translate(${position.x} ${position.z}) rotate(90) scale(${markRadius / MAP_MARK_RADIUS_PIXELS})`"
+    @click.stop="emit('select')"
   />
 </template>
 

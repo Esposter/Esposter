@@ -21,5 +21,5 @@
 
 ## 3. The jump
 
-- [ ] 3.1 Land a jump at its arrival's own height where something is built there. Verify: a test named after the scenario 'A jump into a city lands on its street'.
-- [ ] 3.2 Keep the pins a player places on the map. Verify: a test named after the scenario 'A pin is kept with the player's progress'.
+- [x] 3.1 Land a jump at its arrival's own height where something is built there. Verify: a test named after the scenario 'A jump into a city lands on its street'.
+- [x] 3.2 Keep the pins a player places on the map. Verify: a test named after the scenario 'A pin is kept with the player's progress'.

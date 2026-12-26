@@ -4,6 +4,7 @@ import { Attribute, Attributes } from "#src/models/character/Attribute";
 import { CombatTalent } from "#src/models/character/CombatTalent";
 import { Currencies, Currency } from "#src/models/inventory/Currency";
 import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
+import { MapPinKind } from "#src/models/map/MapPinKind";
 import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { partySaveSchema } from "#src/models/party/PartySave";
 import { genshinSaveSchema } from "#src/models/save/GenshinSave";
@@ -38,6 +39,9 @@ import {
   MAX_CRAFTING_RECIPE_COUNT,
   MAX_ENEMY_RESPAWN_COUNT,
   MAX_FOUND_OCULUS_COUNT,
+  MAX_MAP_PIN_COORDINATE,
+  MAX_MAP_PIN_COUNT,
+  MAX_MAP_PIN_NAME_LENGTH,
   MAX_OBJECTIVE_COUNT,
   MAX_OFFERING_ITEM_KIND_COUNT,
   MAX_OPENED_CHEST_COUNT,
@@ -324,6 +328,12 @@ describe("genshinSaveSchema", () => {
       tips: { queued: [], shown: Array.from({ length: MAX_SHOWN_TIP_COUNT }, (_value, index) => maxNumber - index) },
       travelerBirthday: { day: 31, month: 12 },
       travelerName: "a".repeat(MAX_TRAVELER_NAME_LENGTH),
+      mapPins: Array.from({ length: MAX_MAP_PIN_COUNT }, (_value, index) => ({
+        kind: MapPinKind.Collect,
+        name: "a".repeat(MAX_MAP_PIN_NAME_LENGTH),
+        x: index - MAX_MAP_PIN_COORDINATE,
+        z: -MAX_MAP_PIN_COORDINATE,
+      })),
       unlockedLandmarks: Array.from({ length: MAX_UNLOCKED_LANDMARK_COUNT }, (_value, index) =>
         String(index).padStart(MAX_SAVE_ID_LENGTH, "0"),
       ),

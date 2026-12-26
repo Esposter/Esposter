@@ -54,6 +54,7 @@ export const readGenshinSave = (
     lastTeleportAts,
     longTermEncounterPoints,
     mails,
+    mapPins,
     minedOutcrops,
     namecardItemId,
     offerings,
@@ -127,6 +128,7 @@ export const readGenshinSave = (
     ),
     longTermEncounterPoints,
     mails,
+    mapPins: mapPins ?? [],
     minedOutcrops: (minedOutcrops ?? []).map(({ id, minedAt }) => ({ id, minedAt: Temporal.Instant.from(minedAt) })),
     namecardItemId,
     offeringProgressMap: new Map(

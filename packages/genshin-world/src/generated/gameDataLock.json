@@ -489,10 +489,10 @@
       "sha256": "a88a2445e05881ca63399cc4500beedb00d22ca4b05b0e0279445704c32b6f50"
     },
     "catalogue/catalogue": {
-      "bytes": 26216,
+      "bytes": 26236,
       "extension": ".json",
       "scope": "catalogue/catalogue",
-      "sha256": "ef8a70f259d8d5ddcf38e83be5dde6ca508e1f450661ed0153928911704fbab1"
+      "sha256": "3e772b4b0bd6ed236c3d8571d63d3bb63d126bfcfe8ee747d02bae35f5a73958"
     },
     "catalogue/outlines": {
       "bytes": 144845,

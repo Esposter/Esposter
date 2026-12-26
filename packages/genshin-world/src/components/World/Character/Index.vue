@@ -31,6 +31,7 @@ import { CAMERA_FRAME_PRIORITY, FIXED_STEP_SECONDS } from "#src/services/constan
 import { createKitState } from "#src/services/kit/createKitState";
 import { getBuffedCombatant } from "#src/services/kit/effects/getBuffedCombatant";
 import { stepActiveKit } from "#src/services/kit/stepActiveKit";
+import { computeJumpHeight } from "#src/services/map/computeJumpHeight";
 import { GENSHIN_SETTINGS_DEFAULTS } from "#src/services/menu/constants";
 import { checkIsCharacterDown } from "#src/services/party/checkIsCharacterDown";
 import { PARTY_MEMBER_BURST_INPUT_ACTIONS } from "#src/services/party/constants";
@@ -335,10 +336,12 @@ defineExpose({
   get phase() {
     return characterController.phase;
   },
-  // A jump stands the body on the ground at its pose's point, facing the pose's yaw, with the camera level behind it. A
-  // Jump ends an action in progress
-  place: ({ point, yaw }: WorldJumpPose) => {
-    characterController.place(placedPosition.set(point.x, getGroundHeight(point.x, point.z), point.z), yaw);
+  // A jump stands the body at its pose's point, on what is built there or on the ground, facing the pose's yaw, with
+  // The camera level behind it. A jump ends an action in progress
+  place: (pose: WorldJumpPose) => {
+    const { point, yaw } = pose;
+    const height = computeJumpHeight(pose, getGroundHeight, landmarkCollider, locomotion.capsuleRadius);
+    characterController.place(placedPosition.set(point.x, height, point.z), yaw);
     kitState = createKitState();
     emit("clearKitEffects");
     followCamera?.reset(yaw);

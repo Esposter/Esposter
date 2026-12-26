@@ -28,7 +28,7 @@ const emit = defineEmits<{ select: [] }>();
     :transform="heldPlace
       ? `translate(${heldPlace.x} ${heldPlace.y}) scale(${size / MAP_MARK_RADIUS_PIXELS})`
       : `translate(${x} ${y}) rotate(${computeMapTurn(yaw)}) scale(${size / MAP_MARK_RADIUS_PIXELS})`"
-    @click="heldPlace && emit('select')"
+    @click.stop="heldPlace && emit('select')"
   >
     <template v-if="heldPlace">
       <circle class="disc" r="35" />

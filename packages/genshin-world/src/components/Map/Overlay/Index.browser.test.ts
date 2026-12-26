@@ -1,7 +1,9 @@
+import type { MapPin } from "#src/models/map/MapPin";
 import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 
 import { props } from "#src/components/Map/Overlay/Index.fixture";
 import MapOverlay from "#src/components/Map/Overlay/Index.vue";
+import { MapPinKind } from "#src/models/map/MapPinKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeRegionCentre } from "#src/services/map/computeRegionCentre";
@@ -9,7 +11,7 @@ import { computeShownLockedLandmarks } from "#src/services/map/computeShownLocke
 import { checkIsStatueKind } from "#src/services/statue/checkIsStatueKind";
 import { takeOne } from "@esposter/shared";
 import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
-import { assert, describe, expect, test } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { nextTick } from "vue";
 
@@ -91,6 +93,7 @@ describe("mapOverlay", () => {
     await render(MapOverlay, { props: { ...props, landmarks: [], lockedLandmarks: [waypoint] } });
 
     expect(getElements(".area-lit")).toHaveLength(0);
+    expect(getElements(".area-name, .subarea-name")).toHaveLength(0);
     expect(document.querySelectorAll(".jumps button")).toHaveLength(0);
   });
 
@@ -162,6 +165,28 @@ describe("mapOverlay", () => {
     expect(document.querySelector(".map > g")?.getAttribute("transform")).toBe(
       `matrix(0 -1 1 0 ${-centre.z} ${centre.x})`,
     );
+    expect(document.querySelector(".panel")).toBeNull();
+  });
+
+  test("a press on open land offers a pin there", async () => {
+    expect.hasAssertions();
+
+    const onUpdateMapPins = vi.fn<(mapPins: readonly MapPin[]) => void>();
+    const centre = { x: Math.round(waypoint.position.x), z: Math.round(waypoint.position.z) };
+    await render(MapOverlay, {
+      props: { ...props, landmarks: [], "onUpdate:mapPins": onUpdateMapPins, startCentre: centre },
+    });
+    const map = document.querySelector(".map");
+    assert.exists(map);
+    const { height, left, top, width } = map.getBoundingClientRect();
+    map.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: left + width / 2, clientY: top + height / 2 }));
+    await nextTick();
+    // The new pin is on the map before it is placed
+    const markCount = getElements(".mark").length;
+    await press([...document.querySelectorAll(".panel button")].at(-1));
+
+    expect(markCount).toBe(1);
+    expect(onUpdateMapPins).toHaveBeenCalledExactlyOnceWith([{ kind: MapPinKind.Star, name: "", ...centre }]);
     expect(document.querySelector(".panel")).toBeNull();
   });
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { HudInterfaceRects } from "#src/models/hud/HudInterfaceRects";
 import type { MapCamera } from "#src/models/map/MapCamera";
+import type { MapPin } from "#src/models/map/MapPin";
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { JumpLandmark } from "#src/services/world/JumpLandmark";
@@ -29,6 +30,8 @@ interface Props {
   // The landmarks the player has unlocked, and the locked ones the map marks
   landmarks: JumpLandmark[];
   lockedLandmarks: JumpLandmark[];
+  // The pins the player placed on the map
+  mapPins: readonly MapPin[];
   // The Oculi near the player that are not yet found, each marked on the minimap with a sound as it comes near
   nearOculusPlaces: OculusPlace[];
   // The resolved rect of `GrpMiniMap`, which the tree hangs the back and the marks under
@@ -65,6 +68,7 @@ watch(
           :landmarks
           :lit-area-ids
           :locked-landmarks
+          :map-pins
           :mark-radius="MINIMAP_RADIUS * 2 * MAP_MARK_SHARE"
         >
           <circle

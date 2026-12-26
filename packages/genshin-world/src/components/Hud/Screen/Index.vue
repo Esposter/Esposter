@@ -6,6 +6,7 @@ import type { HudMember } from "#src/models/hud/HudMember";
 import type { SkillGlyphs } from "#src/models/hud/SkillGlyphs";
 import type { InteractionPrompts } from "#src/models/interaction/InteractionPrompts";
 import type { MapCamera } from "#src/models/map/MapCamera";
+import type { MapPin } from "#src/models/map/MapPin";
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
 import type { Party } from "#src/models/party/Party";
 import type { Quest } from "#src/models/quest/Quest";
@@ -61,6 +62,8 @@ interface Props {
   landmarks: JumpLandmark[];
   // The locked landmarks the minimap marks
   lockedLandmarks: JumpLandmark[];
+  // The pins the player placed on the map
+  mapPins: readonly MapPin[];
   // The party's stamina pool, which the meter's arc holds whole
   maxStamina: number;
   // The field member's HP, level and cooldowns, hidden until the character on the field is known
@@ -131,6 +134,7 @@ const emit = defineEmits<{
             :interface-rects
             :landmarks
             :locked-landmarks
+            :map-pins
             :near-oculus-places
             :parent="miniMapRect"
             @open="emit('openMap')"

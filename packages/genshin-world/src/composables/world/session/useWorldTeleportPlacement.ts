@@ -7,8 +7,9 @@ import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
 
 // The character is placed as the teleport's fade covers the view, and the fade lifts only once the regions the camera
-// Stands in have settled there, so the character is not seen over ground still being read. A read that fails settles
-// Too, so a failed read lifts the fade rather than holding it
+// Stands in have settled there, so the character is not seen over ground still being read. It is placed again as they
+// Settle, since only then is what the jump lands on built. A read that fails settles too, so a failed read lifts the
+// Fade rather than holding it
 export const useWorldTeleportPlacement = ({
   character,
   windrise,
@@ -32,6 +33,7 @@ export const useWorldTeleportPlacement = ({
       return;
     }
     if (!(windrise.value?.isRegionDataSettled ?? true)) return;
+    character.value?.place(placedTeleportPose);
     placedTeleportPose = undefined;
     jumpPose.value = undefined;
   };

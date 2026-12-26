@@ -37,6 +37,7 @@ export const props = {
   gameText: ENGLISH_GAME_TEXT,
   landmarks,
   lockedLandmarks: [],
+  mapPins: [],
   metres: MAP_REFERENCE_ZOOM_METRES,
   nameText: await NameTextLoaderMap[GameLanguage.English](GAME_DATA_LOCAL_BASE_URL),
   now,

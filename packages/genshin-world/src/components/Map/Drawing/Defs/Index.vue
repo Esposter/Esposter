@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 
+import { MapPinKinds } from "#src/models/map/MapPinKind";
 import { JumpLandmarkKindMarkLayersMap } from "#src/services/map/JumpLandmarkKindMarkLayersMap";
+import { MapPinKindPathMap } from "#src/services/map/MapPinKindPathMap";
 
 interface Props {
   // The drawing's own id, which each mark's name begins with, since the minimap and the open map each hold a drawing
@@ -16,7 +18,8 @@ const kindMarkLayers = Object.entries(JumpLandmarkKindMarkLayersMap) as [
 </script>
 
 <template>
-  <!-- Each kind's mark, drawn once unlocked and once locked, so every landmark on the map is one element naming its own -->
+  <!-- Each kind's mark, drawn once unlocked and once locked, and each pin's icon, so everything marked on the map is one
+    element naming its own -->
   <defs>
     <template v-for="[kind, layers] of kindMarkLayers" :key="kind">
       <g :id="`${drawingId}-${kind}`">
@@ -26,6 +29,14 @@ const kindMarkLayers = Object.entries(JumpLandmarkKindMarkLayersMap) as [
         <path v-for="{ d, fill } of layers" :key="d" class="layer layer-locked" :d :style="{ '--fill': fill }" />
       </g>
     </template>
+    <path
+      v-for="kind of MapPinKinds"
+      :id="`${drawingId}-pin-${kind}`"
+      :key="`pin-${kind}`"
+      class="pin"
+      :d="MapPinKindPathMap[kind]"
+      fill-rule="evenodd"
+    />
   </defs>
 </template>
 
@@ -44,5 +55,12 @@ const kindMarkLayers = Object.entries(JumpLandmarkKindMarkLayersMap) as [
 /* Provisional: a locked landmark's mark in greys, dimmer than an unlocked one's, as no captured map shows one */
 .layer-locked {
   fill: oklch(from var(--fill) calc(l * 0.62) 0 0);
+}
+
+.pin {
+  fill: white;
+  stroke: rgb(58 74 74 / 0.75);
+  stroke-width: 3;
+  paint-order: stroke;
 }
 </style>

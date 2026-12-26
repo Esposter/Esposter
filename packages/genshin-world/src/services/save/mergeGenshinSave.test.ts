@@ -3,6 +3,7 @@ import type { ReputationBountyHunt } from "#src/models/reputation/ReputationBoun
 
 import { ArchiveSection } from "#src/models/archive/ArchiveSection";
 import { CombatTalent } from "#src/models/character/CombatTalent";
+import { MapPinKind } from "#src/models/map/MapPinKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { mergeGenshinSave } from "#src/services/save/mergeGenshinSave";
@@ -121,6 +122,17 @@ describe(mergeGenshinSave, () => {
     const guest = { ...EMPTY_GENSHIN_SAVE, unlockedLandmarks: [OTHER_LANDMARK_ID, LANDMARK_ID] };
 
     expect(mergeGenshinSave(account, guest).unlockedLandmarks).toStrictEqual([LANDMARK_ID, OTHER_LANDMARK_ID]);
+  });
+
+  test("keeps the account's pin where both copies placed one", () => {
+    expect.hasAssertions();
+
+    const accountPin = { kind: MapPinKind.Star, name: "", x: 0, z: 0 };
+    const guestPin = { ...accountPin, x: 1 };
+    const account = { ...EMPTY_GENSHIN_SAVE, mapPins: [accountPin] };
+    const guest = { ...EMPTY_GENSHIN_SAVE, mapPins: [{ ...accountPin, kind: MapPinKind.Quest }, guestPin] };
+
+    expect(mergeGenshinSave(account, guest).mapPins).toStrictEqual([accountPin, guestPin]);
   });
 
   test("a rank reward claimed only in the guest's copy is claimed again on the account, its reward paid into the guest's bag", () => {

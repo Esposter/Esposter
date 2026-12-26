@@ -130,7 +130,7 @@ export const roundTripGenshinSave = async (savedState: GenshinSaveState): Promis
   startMail(savedState.mails, savedState.travelerBirthday);
   const worldMapStore = useWorldMapStore();
   const { start: startMap } = worldMapStore;
-  startMap(GAME_DATA_LOCAL_BASE_URL, savedState.unlockedLandmarkIds, { position: { x: 0, z: 0 } });
+  startMap(GAME_DATA_LOCAL_BASE_URL, savedState.unlockedLandmarkIds, { position: { x: 0, z: 0 } }, savedState.mapPins);
   const worldPuzzlesStore = useWorldPuzzlesStore();
   const { start: startPuzzles } = worldPuzzlesStore;
   startPuzzles({

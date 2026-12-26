@@ -19,6 +19,7 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { InvestigationDay } from "#src/models/investigation/InvestigationDay";
 import type { MailSave } from "#src/models/mail/MailSave";
+import type { MapPin } from "#src/models/map/MapPin";
 import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
 import type { Party } from "#src/models/party/Party";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
@@ -80,6 +81,7 @@ export interface GenshinSaveState {
   lastTeleportAts: ReadonlyMap<string, Temporal.Instant>;
   longTermEncounterPoints: LongTermEncounterPoints;
   mails: MailSave[];
+  mapPins: readonly MapPin[];
   minedOutcrops: readonly MinedOutcrop[];
   namecardItemId: number;
   offeringProgressMap: ReadonlyMap<string, OfferingProgressSave>;
