@@ -9,8 +9,20 @@ describe("restrictedWrapperInstanceSyntaxes", () => {
       {
         filePath: "emit.test.ts",
         name: "a component test reading a wrapper instance",
-        source: "wrapper.findComponent(a).vm.$emit(b);",
+        source: "wrapper.vm.$emit(b);",
         violations: 1,
+      },
+      {
+        filePath: "child.test.ts",
+        name: "a component test locating a child by component",
+        source: "wrapper.findComponent(Child); wrapper.getComponent(Child); wrapper.findAllComponents(Child);",
+        violations: 3,
+      },
+      {
+        filePath: "parent.test.ts",
+        name: "a parent reading a public ref",
+        source: "const field = shallowRef(); mountInHost(() => h(Field, { ref: field })); field.value?.element;",
+        violations: 0,
       },
       {
         filePath: "dom.test.ts",

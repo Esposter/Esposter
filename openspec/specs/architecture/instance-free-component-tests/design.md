@@ -1,6 +1,6 @@
 # Instance-free component tests
 
-A component test drives a component the way a person does and reads what it renders. It never reads the mounted instance through the wrapper's instance proxy, which a component compiled without a virtual DOM does not have, so the same test passes against either compilation of a component. A lint ban holds the rule, and shared helpers make each replacement one line.
+A test observes what the user sees or what a parent can access. A wrapper can read private setup state even after the component stops exposing it. A parent ref catches that regression.
 
 ## How it works
 
@@ -13,7 +13,7 @@ flowchart TD
   B -->|"what the component shows"| D["Read the rendered DOM"]
   B -->|"the next tick"| E["Await the nextTick import"]
   B -->|"a composable's result"| F["Read what mountComposable returns"]
-  B -->|"state exposed on purpose, or unreachable"| G["Read it under a directive that names why"]
+  B -->|"exposed API"| G["Read a parent ref"]
   C --> H["Passes in both modes"]
   D --> H
   E --> H
@@ -27,11 +27,11 @@ A test that emits a model update from a select's instance only proves the parent
 - A file field refuses a file its accept list rejects before it speaks, so a picked file carries a type the field takes.
 - `mountComposable` composes a composable inside a mounted component, for the ones that bind to a surface's lifetime, and returns what the composable returned with its refs unwrapped, so a test reads the result and not a component's instance.
 
-A read the DOM cannot reach stays, under a disable directive whose reason opens with its kind. An `exception` directive is for a binding a component exposes on purpose and the test is about, and a `runtime` directive is for what the test environment cannot supply, such as the canvas frame's document under happy-dom. A file with several such reads takes one file-level directive, which the comments rule asks for.
+For a public method or value, render the component with a typed shallow ref in its parent. The text field test compares the element exposed to the parent with the actual input. Removing `defineExpose` must break that test.
 
 ## Decisions
 
-- **The ban is the instance proxy and nothing wider.** Reading a component's props, setting them and reading its emitted events are not banned, since whether they work on a component compiled without a virtual DOM is the test utilities' own Vapor support to decide, and that has not shipped. Banning what may still work would force a rewrite that support could make unnecessary.
+- **Ban wrapper instance reads and child lookups.** In Vue test files the selector checks `.vm` and calls to `findComponent`, `findAllComponents` and `getComponent`. Child lookups depend on the VNode tree, which a Vapor child does not supply. Root wrapper methods such as `setProps` and `emitted` remain available.
 - **Tests were rewritten before any component converts.** A test rewritten under the virtual DOM stays green, so a later red is a Vapor red. Rewriting each test as its component converts was rejected: it makes every conversion two changes and hides which one broke.
 - **No ledger, and the ban's lint output was the work list.** A read of the instance proxy is decidable by a selector, so a ledger beside it would be a second copy that drifts as the list drains. The ban was written first and held uncommitted, its violations were collected whole, and it landed with the last rewritten file, as the lint rollout rule asks.
 - **No home-made Vapor mount.** Nothing here wraps the experimental mount option or stubs the missing methods. The test utilities' mount is taken when it ships.
@@ -41,13 +41,11 @@ A read the DOM cannot reach stays, under a disable directive whose reason opens 
 
 | File                                                                                    | Role                                                                              |
 | :-------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
-| `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedWrapperInstanceSyntaxes.ts` | the ban on the wrapper's instance proxy in component tests                        |
+| `scripts/src/services/oxlint/selectorBan/syntaxes/restrictedWrapperInstanceSyntaxes.ts` | the bans on wrapper instance reads and child lookups                              |
 | `apps/web/app/components/Ui/setFieldValue.test.ts`                                      | the field move, with `chooseOption`, `chooseFile` and `submitForm` beside it      |
 | `apps/web/app/composables/shared/mountComposable.test.ts`                               | composes a composable in a mounted component and returns its result               |
 | `apps/web/app/components/PageBuilder/ContentPanel.test.ts`                              | the heaviest user of child events, driven through the form, select and file input |
 
 ## Notes
 
-- The reads that remain are the exposed findings of the email preview, the exposed refresh of the survey responses, the exposed control of the text field, the exposed chart getter, a dashboard tile's measure report that the DOM stub cannot supply, and the canvas frame's keys, which happy-dom gives no document to raise.
-- Reading a component's props, setting them and reading its emitted events through the wrapper stay as they are until the test utilities' Vapor support ships. What that support leaves unsupported is owned by the [Vapor migration](../../../changes/architecture-vapor-migration/design.md). Reads of a child's props, which a few dozen test files make to check what a parent passes down, are the ones a converted child would break, so they are rewritten only where a measured need converts that child.
-- A couple of test files define a small component with a render function and read a slot's function. Both are test doubles and not components, so they stay virtual DOM and the ban does not reach a render function.
+The world test records the export URL at the renderer module boundary. This keeps WebGPU out of the test even when Vue bypasses the global component stub. The [Vapor migration](../../../changes/architecture-vapor-migration/design.md) tracks the rendering checks.

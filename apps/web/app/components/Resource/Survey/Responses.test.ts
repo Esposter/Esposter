@@ -118,14 +118,18 @@ describe("resourceSurveyResponses", () => {
     expect(findEmptyStateTitles(component)).toHaveLength(0);
   });
 
+  const refuseSurveyRead = () => {
+    trpcMsw.survey.readResourceContent.query(() => {
+      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Survey unavailable" });
+    });
+  };
+
   // The survey is read only for the summary.
   // So a survey that cannot be read leaves the responses to the individual view.
   test("keeps the individual responses when the survey itself cannot be read", async () => {
     expect.hasAssertions();
 
-    trpcMsw.survey.readResourceContent.query(() => {
-      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Survey unavailable" });
-    });
+    refuseSurveyRead();
     const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
 
     expect(
@@ -199,16 +203,15 @@ describe("resourceSurveyResponses", () => {
       isRefreshing.resolve();
       return { columns: records.columns, isCountCapped: false, rows: [], totalRows: 0 };
     });
+    refuseSurveyRead();
     const component = await mountSuspendedInHost(ResourceSurveyResponses, { route: RoutePath.Resource(surveyId) });
+    // Retrying the summary starts a second read while the individual rows remain available to delete
+    await component.get('[role="alert"] button').trigger("click");
     await openIndividual(component);
-    // The table's own read, the one a delete's refresh supersedes, is started as the owner's screen would start it
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed refresh starts the late read
-    const lateRefresh = component.findComponent(ResourceSurveyResponses).vm.refreshResponses();
     await chooseDelete(component);
     // The delete's answer refreshes the table, so the refresh is in flight before the late read is released
     await isRefreshing.promise;
     lateRead.resolve();
-    await lateRefresh;
     await flushPromises();
 
     expect(findEmptyStateTitles(component)).toHaveLength(1);

@@ -1,4 +1,6 @@
 // @vitest-environment nuxt
+import type { WorldScreenProps } from "genshin-world";
+
 import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import GenshinDev from "#src/components/Genshin/Dev/Index.vue";
 import GenshinWorld from "#src/components/Genshin/World.vue";
@@ -6,9 +8,22 @@ import { useGenshinDevSaveCommands } from "#src/composables/genshin/useGenshinDe
 import { noop } from "@esposter/shared";
 import { flushPromises } from "@vue/test-utils";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
-import { WorldScreen } from "genshin-world";
 import { EMPTY_GENSHIN_SAVE } from "genshin-world/save";
 import { afterEach, describe, expect, test, vi } from "vitest";
+
+// The production wrapper passes the URL to the renderer. Observe that boundary without starting WebGPU.
+const receiveSceneExport = vi.hoisted(() => vi.fn<(url: string) => void>());
+vi.mock("genshin-world", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("genshin-world")>()),
+  WorldScreen: {
+    inheritAttrs: false,
+    props: ["sceneExportBaseUrl"],
+    setup: ({ sceneExportBaseUrl }: Pick<WorldScreenProps, "sceneExportBaseUrl">) => {
+      receiveSceneExport(sceneExportBaseUrl);
+      return () => null;
+    },
+  },
+}));
 
 vi.mock(import("#src/composables/genshin/useGenshinDevSaveCommands"), () => ({
   useGenshinDevSaveCommands: vi.fn<typeof useGenshinDevSaveCommands>(),
@@ -34,7 +49,6 @@ describe("genshinWorld", () => {
   // Mount the surface on its own
   const mountWorld = () =>
     mountSuspendedInHost(GenshinWorld, {
-      global: { stubs: { WorldScreen: true } },
       props: {
         gameText: ENGLISH_GAME_TEXT,
         isHeld: false,
@@ -47,19 +61,16 @@ describe("genshinWorld", () => {
 
   afterEach(() => {
     Reflect.deleteProperty(window, "__dev");
+    receiveSceneExport.mockClear();
     vi.restoreAllMocks();
   });
 
   test("a build outside Nuxt development mounts the world with no scene exports", async () => {
     expect.hasAssertions();
 
-    const component = await mountWorld();
-    await flushPromises();
+    await mountWorld();
 
-    const worldScreen = component.findComponent(WorldScreen);
-
-    expect(worldScreen.exists()).toBe(true);
-    expect(worldScreen.props("sceneExportBaseUrl")).toBe("");
+    expect(receiveSceneExport).toHaveBeenCalledExactlyOnceWith("");
   });
 
   test("production build offers neither", async () => {

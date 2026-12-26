@@ -18,12 +18,12 @@ describe(StyledApexChart, () => {
 
     const { render } = stubApexChartEngine();
     const onLoad = vi.fn<() => void>();
-    const component = await mountSuspendedInHost(StyledApexChart, { attrs: { onLoad }, props: { series: [] } });
+    const chart = shallowRef<InstanceType<typeof StyledApexChart>>();
+    await mountSuspendedInHost(() => h(StyledApexChart, { onLoad, ref: chart, series: [] }));
     await flushPromises();
 
     expect(onLoad.mock.calls).toStrictEqual([[]]);
-    // oxlint-disable-next-line selector-ban/no-restricted-syntax -- exception: the exposed chart getter is the subject
-    expect(component.findComponent(StyledApexChart).vm.getChart()).toBe(takeOne(render.mock.contexts));
+    expect(chart.value?.getChart()).toBe(takeOne(render.mock.contexts));
   });
 
   test("#129 rebuilds the chart when its options change the chart type", async () => {

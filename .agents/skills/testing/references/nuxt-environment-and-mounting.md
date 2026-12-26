@@ -49,13 +49,14 @@ A component compiled without a virtual DOM has no instance proxy, so a test that
 | a user action on a child             | clicks or types on the child's own element, since a faked child event tests only that the parent listens |
 | what the component shows             | reads the rendered DOM                                                                                   |
 | the next tick                        | awaits the `nextTick` import, or `flushPromises`                                                         |
-| state a component exposes on purpose | reads it through `vm` under a lint directive that says the component exposes it                          |
+| state a component exposes on purpose | reads the public API through a typed parent ref, as in `Ui/TextField.test.ts`                            |
 
 The moves are shared helpers, so a test reads as what a person does:
 
 - `setFieldValue`, `chooseOption`, `chooseFile` and `submitForm` in their own files beside `apps/web/app/components/Ui/` (`setFieldValue.test.ts`, `chooseOption.test.ts`, `chooseFile.test.ts`, `submitForm.test.ts`) find a field by its label, open a select and click its option by value, pick a file through the file input, and submit through the form's own submit. `UiFileField` refuses a file its `accept` rejects before it speaks, so a picked file carries a type the field takes.
 - `mountComposable` in `apps/web/app/composables/shared/mountComposable.test.ts` composes a composable inside a mounted component and hands back what it returned with its refs unwrapped, so a test reads the result and never the component's instance.
 - `mountSuspendedInHost` in `apps/web/shared/test/mountSuspendedInHost.test.ts` (a helper-only `.test.ts`, its `describe.todo` placeholder as `mountInHost.test.ts` has) takes `mountSuspended`'s options and mounts the component as the child of a virtual-DOM host, so the mount is the same whether the component compiles as virtual DOM or as Vapor.
-- A read the DOM cannot reach stays, under a directive whose reason opens with its kind: `exception` for a binding the component exposes on purpose and the test is about, `runtime` for what the test environment cannot supply, such as the canvas frame's document under happy-dom. One such read in a file is a file-level directive, the form the comments rule asks for.
 
-A child component of the app's own is not found once it compiles to Vapor, so a test reads none of its `props()` or `emitted()` either: it reads what the child renders, or listens through a callback prop. A third-party or suite-declared component is found as ever. The mounted root's own `props()`, `setProps()` and `emitted()` are not part of this rule. Whether they work on a component compiled without a virtual DOM is decided by the test utilities' own support for it, which has not shipped, so they are revisited when it does.
+A wrapper's `vm` can see bindings that a parent cannot. To test an exposed method or element, pass a typed shallow ref to the component from a parent render function. Verify that removing the exposure fails the test.
+
+Lint rejects `findComponent`, `getComponent` and `findAllComponents` because they walk a VNode tree that Vapor children need not have. Vapor can also bypass VTU's global stubs. Use the real child when possible. If an external renderer must stay out of the test, observe the input at its module boundary. The root wrapper's `props()`, `setProps()` and `emitted()` are outside the ban.

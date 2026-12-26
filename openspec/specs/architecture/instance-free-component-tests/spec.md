@@ -2,7 +2,7 @@
 
 ## Purpose
 
-A component test drives and reads a component through its DOM and never through the wrapper's instance proxy, so the same test passes against a component of either rendering mode.
+A component test drives and reads a component through its DOM, event callbacks and public refs, so the same test passes against a component of either rendering mode.
 
 ## Requirements
 
@@ -21,3 +21,19 @@ A component test SHALL NOT read a mounted component's instance through the wrapp
 - **GIVEN** a component test that clicks an element and reads its text
 - **WHEN** the test file is linted
 - **THEN** lint reports nothing
+
+### Requirement: Child lookups in Vue tests
+
+Vue tests SHALL exercise children through rendered elements, event callbacks or a parent ref to an exposed API. When a renderer cannot run in the test environment, a test MAY observe the input to its module instead.
+
+#### Scenario: Child wrapper lookups fail lint
+
+- **GIVEN** a Vue test calling `findComponent`, `getComponent` or `findAllComponents`
+- **WHEN** the test file is linted
+- **THEN** each call is reported
+
+#### Scenario: A parent reads a public ref
+
+- **GIVEN** a test mounting a parent that reads its child's exposed element through a ref
+- **WHEN** the test file is linted
+- **THEN** the public ref passes lint

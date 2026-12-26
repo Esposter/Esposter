@@ -1,5 +1,4 @@
 // @vitest-environment nuxt
-/* oxlint-disable selector-ban/no-restricted-syntax -- exception: the exposed findings are what the tests read */
 import type { EmailDocument } from "#src/models/pageBuilder/EmailDocument";
 
 import { EmailValidationLevel } from "#shared/models/pageBuilder/EmailValidationLevel";
@@ -31,6 +30,15 @@ describe("pageBuilderEmailPreview", () => {
   const warningMessage = "b";
   const emailDocument: EmailDocument = { content: [], root: { props: { lang: "", title: "" } } };
 
+  const mountPreview = async () => {
+    const preview = shallowRef<InstanceType<typeof PageBuilderEmailPreview>>();
+    const draft = shallowRef(emailDocument);
+    const wrapper = await mountSuspendedInHost(() =>
+      h(PageBuilderEmailPreview, { device: PageBuilderDevice.Desktop, emailDocument: draft.value, ref: preview }),
+    );
+    return { draft, preview, wrapper };
+  };
+
   test("preview shows the compiled email at mobile width", async () => {
     expect.hasAssertions();
 
@@ -53,9 +61,7 @@ describe("pageBuilderEmailPreview", () => {
     expect.hasAssertions();
 
     trpcMsw.email.compile.mutation(() => ({ html }));
-    const wrapper = await mountSuspendedInHost(PageBuilderEmailPreview, {
-      props: { device: PageBuilderDevice.Desktop, emailDocument },
-    });
+    const { draft, preview, wrapper } = await mountPreview();
     await waitForSynchronizedFunctions();
     await flushPromises();
 
@@ -70,15 +76,14 @@ describe("pageBuilderEmailPreview", () => {
       root: { props: { lang: "", preview: html, title: "" } },
     };
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
-    await wrapper.setProps({ emailDocument: editedEmailDocument });
+    draft.value = editedEmailDocument;
+    await nextTick();
     await vi.advanceTimersByTimeAsync(RESOURCE_AUTOSAVE_DEBOUNCE_MS);
     await isRefused;
     await flushPromises();
 
     expect(wrapper.find("iframe").attributes("srcdoc")).toBe(html);
-    expect(wrapper.findComponent(PageBuilderEmailPreview).vm.findings).toStrictEqual([
-      { message, nodeId: "", severity: EditorFindingSeverity.Error },
-    ]);
+    expect(preview.value?.findings).toStrictEqual([{ message, nodeId: "", severity: EditorFindingSeverity.Error }]);
 
     wrapper.unmount();
   });
@@ -93,13 +98,11 @@ describe("pageBuilderEmailPreview", () => {
         { level: EmailValidationLevel.Soft, message: warningMessage },
       ],
     }));
-    const wrapper = await mountSuspendedInHost(PageBuilderEmailPreview, {
-      props: { device: PageBuilderDevice.Desktop, emailDocument },
-    });
+    const { preview, wrapper } = await mountPreview();
     await waitForSynchronizedFunctions();
     await flushPromises();
 
-    expect(wrapper.findComponent(PageBuilderEmailPreview).vm.findings).toStrictEqual([
+    expect(preview.value?.findings).toStrictEqual([
       { message, nodeId: "", severity: EditorFindingSeverity.Error },
       { message: warningMessage, nodeId: "", severity: EditorFindingSeverity.Warning },
     ]);

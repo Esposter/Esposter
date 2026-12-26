@@ -42,5 +42,6 @@ flowchart LR
 
 - The dataset contract stays untouched — delete and count are survey-specific owner tooling, not dataset capabilities.
 - Deleting a response needs its `responseId`, which a dataset row doesn't carry. Rather than reading ids and rows as two lists and matching them by index — which a response submitted or deleted between the reads shifts out of alignment, pointing a delete at the wrong response — `readSurveyResponseRecords` returns each row already carrying its own `responseId`, from the one `readSurveyResponseDatasetSource` read the dataset provider also uses.
+- The summary's retry button starts a new read while the individual rows remain available. If the owner deletes a response before that read finishes, the refresh after deletion supersedes the retry. The regression test exercises both controls without exposing a refresh method on the component.
 - Bulk delete-all ("reset before launch") is not built: it would be one confirmation away from the same procedure in a loop, so deletion stays one response at a time.
 - Editing a respondent's answers is deliberately out — owners moderate, they don't rewrite answers.
