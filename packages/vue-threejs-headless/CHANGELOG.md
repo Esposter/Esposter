@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.25.0](https://github.com/Esposter/Esposter/compare/v4.24.2...v4.25.0) (2026-12-26)
+
+### Bug Fixes
+
+* **vue-threejs-headless:** ignore queued frames and resizes after canvas teardown ([03a4b9a](https://github.com/Esposter/Esposter/commit/03a4b9a6dab1640c01ae9a20cb2ce6a5d12630c7))
+* **vue-threejs-headless:** notify frame readers only after a successful draw ([b1dbd73](https://github.com/Esposter/Esposter/commit/b1dbd7393b73bbfa967ea787facb146f7fff5086))
+
 ## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
 
 **Note:** Version bump only for package vue-threejs-headless

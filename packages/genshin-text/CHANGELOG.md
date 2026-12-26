@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.25.0](https://github.com/Esposter/Esposter/compare/v4.24.2...v4.25.0) (2026-12-26)
+
+### Features
+
+* **genshin-text:** the name of the Domain of Blessing 7.3 opens ([85f3bd2](https://github.com/Esposter/Esposter/commit/85f3bd2c23e8fb4a6ecc51ca1b9e362552e9e04c))
+* **genshin:** pins on the map, jumps that land on the floor, and places off the surface on maps of their own ([c37706f](https://github.com/Esposter/Esposter/commit/c37706f7212a855fdc1877b5ec59cddd19e4ded6))
+
 ## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
 
 **Note:** Version bump only for package genshin-text

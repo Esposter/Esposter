@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.25.0](https://github.com/Esposter/Esposter/compare/v4.24.2...v4.25.0) (2026-12-26)
+
+### Bug Fixes
+
+* clear the unused files, exports and dependency the lint job reported ([3782549](https://github.com/Esposter/Esposter/commit/378254962aa08f7e892938fc6dee3ef94fb8c66e))
+* **dungeons:** the Home gate's files pass lint ([724f0f0](https://github.com/Esposter/Esposter/commit/724f0f0f832db064596bdadb350feaa07ce34d89))
+* **web:** a Genshin save journal is keyed by its session, so no page can overwrite the lease holder's ([bedd619](https://github.com/Esposter/Esposter/commit/bedd619a25b92e8cf29047e581c05312ac7660d6))
+* **web:** keep Nuxt's development island transform off Vize's read-only options ([ff179a8](https://github.com/Esposter/Esposter/commit/ff179a8132ae78564a73446285a874d3df06a397))
+* **web:** preserve pending saves on teardown and end abandoned start retries ([c629d39](https://github.com/Esposter/Esposter/commit/c629d392c9523f39dfd006934ec024323142cd90))
+* **web:** the lease holder's journal replaces a replaced session's late one ([143c552](https://github.com/Esposter/Esposter/commit/143c552ed4f333e6d36dde61dff7a0acc058aaa9))
+
+### Features
+
+* **dungeons:** open the Home passage when John reaches the pressure plate ([e42509a](https://github.com/Esposter/Esposter/commit/e42509a5ae6469b57ff19a99a54df6b0870416fd))
+* **web:** compile app components with Vapor and retain Vue interop ([6119dab](https://github.com/Esposter/Esposter/commit/6119dabe83f4b2ad505dda5d7aa0ee865489f2df))
+
+### Performance Improvements
+
+* **web:** load MJML and the resource link readers on first use, not as the Worker starts ([dd21ee2](https://github.com/Esposter/Esposter/commit/dd21ee26db1995ee1add0436e69d414077e9ff36))
+
 ## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
 
 ### Bug Fixes

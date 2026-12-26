@@ -3,6 +3,42 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.25.0](https://github.com/Esposter/Esposter/compare/v4.24.2...v4.25.0) (2026-12-26)
+
+### Bug Fixes
+
+* clear the lint errors in the pass timer and probe code ([970038d](https://github.com/Esposter/Esposter/commit/970038d468febdc7485f0ac43d0b6b2796571431))
+* clear the lint errors that keep the branch from deploying ([9f37085](https://github.com/Esposter/Esposter/commit/9f370853d3c1c29f23a4712c0716284d1a660f5d))
+* **genshin-engine:** discard pending input on focus loss ([f951fe5](https://github.com/Esposter/Esposter/commit/f951fe56713e9bdf4f13af38b173e643d8ac0c0a))
+* **genshin-engine:** god rays blend into an occluded scene ([5e0e748](https://github.com/Esposter/Esposter/commit/5e0e748760dcb1e52300a22386befe9b475284a1))
+* **genshin-engine:** reject incomplete GPU pass measurements and recover after overflow ([c4e2bc5](https://github.com/Esposter/Esposter/commit/c4e2bc589d98f715a0f03b2dc17598a21a88a014))
+* **genshin-engine:** retain fractional simulation time across slow frames ([c3def17](https://github.com/Esposter/Esposter/commit/c3def1723f3397371f214e71d1a6077c3127b07d))
+* **genshin-engine:** settle grass bends at zero and skip idle trail scans ([06a52ae](https://github.com/Esposter/Esposter/commit/06a52ae23a92edf54e05d67079bab96fb5bcb98b))
+* **genshin-world:** a jump onto a floor just under its start stands on it ([9d7a495](https://github.com/Esposter/Esposter/commit/9d7a4951c99f4e77748917b74d1d548680c40cdf))
+* **genshin:** the grass grows on its own ground again ([1f409ec](https://github.com/Esposter/Esposter/commit/1f409ec616b3f9f35f51a3a9820f385e2b799099))
+* **genshin:** the loft and water code passes the queue's lint, and both components are in their registers ([764e2f9](https://github.com/Esposter/Esposter/commit/764e2f987e9c810f057e76ef8b0eb50aad1eda77))
+
+### Features
+
+* **genshin-engine:** a place can hold its own still waters, each at its own level ([226905f](https://github.com/Esposter/Esposter/commit/226905f2eecf84f4bf6411599f580254035d7a2c))
+* **genshin-engine:** GPU pass timings read as data ([a9cf4e3](https://github.com/Esposter/Esposter/commit/a9cf4e383b88ede0bc8a4ed7424c286cc2cd6fe2))
+* **genshin-engine:** lofts, and one mesh and one collider for every copy of a part ([07048cb](https://github.com/Esposter/Esposter/commit/07048cb07fea79a7f9b14df5fc7dfb1b1930ce01))
+* **genshin:parity:** the bloom is read where the scene's light glows, and taken off what a solve reads ([e780b77](https://github.com/Esposter/Esposter/commit/e780b77359209065dcbbe009f28fcfb06caf48e7))
+* **genshin:** each region has its own sky, haze and ground, and Snezhnaya's are the game's ([43f9e78](https://github.com/Esposter/Esposter/commit/43f9e783942b3caa8e9af2409410588e3baf9087))
+* **genshin:** Snezhnograd wears its own walls and snow, and its windows light the city at night ([a517cda](https://github.com/Esposter/Esposter/commit/a517cda3462df4cb449240b67d4c540ae86a008b))
+* **genshin:** soft cloud banks stand along Snezhnaya's horizon ([8172761](https://github.com/Esposter/Esposter/commit/8172761822b880b9cd646d9410093f534d6c3a98))
+* **genshin:** waypoints, statues and domain doors are drawn as the game's own models ([f88b66a](https://github.com/Esposter/Esposter/commit/f88b66a81db90108e539cc00467b32b71014d7f3))
+* **scripts:** probe the engine's GPU pass times on its own test scene, as JSON ([898375c](https://github.com/Esposter/Esposter/commit/898375cacfe9b723f41198d3dff10f2cacb66770))
+
+### Performance Improvements
+
+* **genshin-engine:** a settled streamer frame scans each selection once, and the scatter is benched ([843b2d0](https://github.com/Esposter/Esposter/commit/843b2d00dc23b1956153853c38e0c81a515fc2bc))
+* **genshin-engine:** ambient occlusion draws at half resolution ([458b6d2](https://github.com/Esposter/Esposter/commit/458b6d299e4ce92821335955bb14f05bb96e137a))
+* **genshin-engine:** draw the outlines together after their list's fills ([a640c7e](https://github.com/Esposter/Esposter/commit/a640c7e73bea272441a6cd452311bd587f8591b7))
+* **genshin-engine:** reuse terrain contact within a movement step ([3a5b566](https://github.com/Esposter/Esposter/commit/3a5b566fca06ecf6a7c4456702f0a727a93061c7))
+* **genshin-engine:** step only active grass bends ([f31100d](https://github.com/Esposter/Esposter/commit/f31100d5c1e44e1c39aecccfd363bacbf10dcb4f))
+* **genshin-engine:** the grass trail reassigns its cells only when its square moves ([f3ff997](https://github.com/Esposter/Esposter/commit/f3ff997f46e02004f73b06e0d010dbb83ed74f0a))
+
 ## [4.24.2](https://github.com/Esposter/Esposter/compare/v4.24.1...v4.24.2) (2026-12-19)
 
 **Note:** Version bump only for package genshin-engine
