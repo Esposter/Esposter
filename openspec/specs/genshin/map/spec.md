@@ -20,17 +20,24 @@ M SHALL open the full-screen map over the held world, hiding the HUD, and M, Esc
 
 ### Requirement: Map drawing placed on the player
 
-The map SHALL draw the filled areas' outlines and the unlocked landmarks north up, with the player's pointer placed on the player, and each filled area's name at the middle of its outline.
+The map SHALL draw every area's outline and the landmarks north up, centred on the player when it opens, with the player's arrow at the player's place and each lit area's name at the middle of its outline.
 
 #### Scenario: Map shows the player's place
 
 - **WHEN** the map is open
-- **THEN** the drawing is placed north up with the player's pointer on the player
+- **THEN** the drawing is placed north up with the player's arrow on the player
 
 #### Scenario: Blank area
 
-- **WHEN** an area has no unlocked statue standing in it
-- **THEN** the area is blank on the map
+- **WHEN** an area has no unlocked landmark standing in it
+- **THEN** the area is dark on the map and has no name
+
+#### Scenario: A player out of view is pointed to from the edge
+
+- **GIVEN** a map dragged away from the player
+- **WHEN** the player's place leaves the view
+- **THEN** their arrow is held at the view's edge, pointing to them
+- **AND** pressing it brings the view back
 
 ### Requirement: Pan and zoom
 
@@ -53,17 +60,31 @@ Dragging SHALL pan the map by the metres its pixels cover, and the wheel and the
 
 ### Requirement: Choosing a landmark jumps the character
 
-Choosing a landmark on the map or in the jump list SHALL fade the screen to the loading screen's pale grey, place the character at the landmark's arrival facing its turn, and fade back in.
+Choosing a landmark on the map or in the jump list SHALL cover the screen with the loading screen, place the character at the landmark's arrival facing its turn, and uncover the world once the land there has loaded or failed to.
 
 #### Scenario: Jump to a statue
 
 - **WHEN** the player chooses a statue on the map
-- **THEN** the screen fades to pale grey, the character is placed at the statue's arrival facing its turn, and the screen fades back in
+- **THEN** the loading screen covers the view, the character is placed at the statue's arrival facing its turn, and the screen lifts
 
-#### Scenario: Cross-region fade
+#### Scenario: Cross-region jump
 
-- **WHEN** a cross-region jump fades
-- **THEN** the screen holds the pale grey between the fade out and the fade in
+- **WHEN** the region a jump lands in has not loaded
+- **THEN** the loading screen holds until it has, its marks lit as it loads
+
+### Requirement: The loading screen shows the land jumped to
+
+A jump's loading screen SHALL draw the emblem of the area it lands in and one of that area's tips in the reader's language, by the game's own tables, and SHALL be pale by day and dark by night. A jump to an area with no screen of its own SHALL show the marks alone.
+
+#### Scenario: The loading screen shows the land's emblem, its tip and how far it has loaded
+
+- **WHEN** a jump lands in an area the game gives a loading screen
+- **THEN** the screen shows that area's emblem, one of its tips and the marks lit by how much has loaded
+
+#### Scenario: A jump to land with no screen of its own shows its marks alone
+
+- **WHEN** a jump lands in an area the game gives no loading screen
+- **THEN** the screen shows the seven marks and no emblem or tip
 
 ### Requirement: Jump list for the keyboard and screen readers
 
@@ -83,15 +104,104 @@ The map SHALL offer the jump landmarks of every region, and a region whose data 
 - **WHEN** a region's data fails to load
 - **THEN** the failure is logged and that region's landmarks are left off the map
 
-### Requirement: Only statues and waypoints are jump landmarks
+### Requirement: Only statues, waypoints and domain entrances are jump landmarks
 
-Only Statues of The Seven and Teleport Waypoints SHALL be jump landmarks, and a tree SHALL never be a jump.
+Only Statues of The Seven, Statues of the New Moon, Teleport Waypoints and domain entrances SHALL be jump landmarks, and a tree SHALL never be a jump.
 
 #### Scenario: Tree in a region
 
 - **WHEN** a tree is in a region's data
 - **THEN** it is not offered as a jump
 
-## Open
+### Requirement: The map fills the screen and its marks stand upright
 
-- [ ] **Choosing a statue on the map fades to pale grey and fades back in** — no source yet: no capture of a statue choice is in `{data-root}/genshin-parity/captures/`; its statue clips are named for blessing, resonance and activation, and its teleport clips for world teleports.
+The open map SHALL reach every edge of the screen, and each mark SHALL stand upright whichever way the drawing is turned.
+
+#### Scenario: A mark stands upright on the turned map
+
+- **WHEN** the map draws a waypoint
+- **THEN** its pin points down the screen at the waypoint's place
+
+#### Scenario: The map reaches every edge of the screen
+
+- **WHEN** the map is open
+- **THEN** its drawing covers the whole screen
+
+### Requirement: The map shows what is still locked
+
+The map SHALL draw an area not yet lit in the dark with the statue that lights it, and a lit area's locked landmarks as locked.
+
+#### Scenario: A new player's map shows where the statues stand
+
+- **GIVEN** a player who has unlocked nothing
+- **WHEN** the map opens
+- **THEN** every area is drawn in the dark
+- **AND** its statues are marked as locked
+
+#### Scenario: A locked waypoint names itself and offers no Teleport
+
+- **GIVEN** a locked waypoint in a lit area
+- **WHEN** it is chosen on the map
+- **THEN** its panel names it
+- **AND** offers no Teleport
+
+### Requirement: The map draws the land
+
+The map SHALL draw the land of each lit area, from the world's own ground.
+
+#### Scenario: The land is drawn under a lit area
+
+- **GIVEN** an area a statue has lit
+- **WHEN** the map is open over it
+- **THEN** its land is drawn inside its outline
+
+### Requirement: The map narrows and moves to what is looked for
+
+The map SHALL show domains alone when asked, move to a region the player chooses, and offer each landmark where several stand under one press.
+
+#### Scenario: Domains only hides the other marks
+
+- **GIVEN** a map with a waypoint and a domain
+- **WHEN** the domains switch is turned on
+- **THEN** the domain is marked and the waypoint is not
+
+#### Scenario: Choosing a region moves the map to it
+
+- **WHEN** a region is chosen from the map's list
+- **THEN** the map is centred on that region
+
+#### Scenario: Landmarks that stand together are each offered
+
+- **GIVEN** two landmarks whose marks overlap
+- **WHEN** they are pressed
+- **THEN** both are offered by name
+
+### Requirement: The minimap is the map
+
+The minimap SHALL draw the world turned the way the map does.
+
+#### Scenario: The minimap and the map agree which way is north
+
+- **GIVEN** a waypoint above the character on the map
+- **WHEN** the minimap draws it
+- **THEN** it stands above the character there too
+
+### Requirement: A jump lands on the game's floor
+
+A jump SHALL land at the height the game lands at where something is built, and on the ground elsewhere.
+
+#### Scenario: A jump into a city lands on its street
+
+- **GIVEN** a waypoint on a street that stands above the ground
+- **WHEN** the character jumps to it
+- **THEN** the character stands on the street
+
+### Requirement: Pins are the player's own
+
+A pin a player places on the map SHALL be kept until the player removes it.
+
+#### Scenario: A pin is kept with the player's progress
+
+- **GIVEN** a pin placed on the map
+- **WHEN** the world is opened again
+- **THEN** the pin stands where it was placed

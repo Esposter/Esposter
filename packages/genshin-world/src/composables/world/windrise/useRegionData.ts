@@ -31,7 +31,7 @@ import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { toLaidGround } from "#src/services/world/toLaidGround";
 import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { computeOutlineDistance } from "genshin-engine/pure";
-import { ref, shallowReactive } from "vue";
+import { computed, ref, shallowReactive } from "vue";
 import { useSceneFrame } from "vue-threejs-headless";
 
 // Each region's data and the palettes its buildings are drawn in are fetched when the camera comes within reach of any
@@ -94,11 +94,17 @@ export const useRegionData = (
   const ownRegionIds = new Set<string>();
   // Whether the last check ran before the world was ready, so the first check once it is ready makes the held reads
   let isCheckedBeforeReady = false;
-  const isRegionDataSettled = ref(false);
+  // How much of the regions the camera stands in has arrived, from 0 to 1, by the most of their reads that were ever
+  // Under way at once since they last all had
+  const regionDataProgress = ref(0);
+  const isRegionDataSettled = computed(() => regionDataProgress.value === 1);
+  let ownReadCount = 0;
   const settle = () => {
-    isRegionDataSettled.value =
-      [...pendingRegionIds].every((id) => !ownRegionIds.has(id)) &&
-      [...pendingGroundKeys].every((key) => !ownRegionIds.has(parseGroundPieceKey(key).region));
+    const pendingCount =
+      [...pendingRegionIds].filter((id) => ownRegionIds.has(id)).length +
+      [...pendingGroundKeys].filter((key) => ownRegionIds.has(parseGroundPieceKey(key).region)).length;
+    ownReadCount = pendingCount === 0 ? 0 : Math.max(ownReadCount, pendingCount);
+    regionDataProgress.value = pendingCount === 0 ? 1 : 1 - pendingCount / ownReadCount;
   };
   // Whether a region's reads are made now: the region the camera stands in at once, and a neighbour once the world is
   // Ready
@@ -216,6 +222,7 @@ export const useRegionData = (
     isRegionDataSettled,
     regionChestMap,
     regionDataMap,
+    regionDataProgress,
     regionGroundMap,
     regionMaterialSourceMap,
     regionOculusMap,

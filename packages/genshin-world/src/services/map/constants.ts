@@ -68,12 +68,10 @@ export const MAP_DRAG_THRESHOLD_PIXELS = 4;
 // The side of the square of land one pixel of a region's relief shows, in metres: about four of the screen's pixels at
 // The map's default view, so a region of several kilometres is still one small picture
 export const RELIEF_CELL_SIZE = 4;
-// How long a jump's fade to the loading screen takes, and its fade back in, in milliseconds. Read off the cross-region
-// Teleport clip yt-UVCdkuNpmf4-world-teleport.mp4, which runs at 60000/1001 frames a second, so a frame is 1001/60 ms:
-// The fade out is the 48 frames from the last still within 5 of the map's darkness (frame 63) to the first within 5 of
-// The loading screen's plateau (frame 111), and the fade in the 12 frames from the last plateau still (frame 164) to
-// The first within 5 of the world's darkness (frame 176). A cross-region teleport loads longer than a near one
-export const TELEPORT_FADE_OUT_MS = 801;
+// How long a jump's fade to its loading screen takes, and the fade from it into the world, in milliseconds. Read off
+// Both clips the map's design cites, a frame a sixtieth of a second: the screen covers the map 8 to 13 frames after the
+// Press, and the world stands clear 17 to 20 frames after the screen's last full one, within one area as across two
+export const TELEPORT_FADE_OUT_MS = 200;
 export const TELEPORT_FADE_OUT_DURATION = `${TELEPORT_FADE_OUT_MS}ms`;
-export const TELEPORT_FADE_IN_MS = 200;
+export const TELEPORT_FADE_IN_MS = 300;
 export const TELEPORT_FADE_IN_DURATION = `${TELEPORT_FADE_IN_MS}ms`;

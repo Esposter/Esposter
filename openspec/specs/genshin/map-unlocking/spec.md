@@ -21,12 +21,13 @@ A locked Statue of The Seven in reach SHALL be offered as a prompt row, and F on
 
 ### Requirement: Nothing unlocked for a new player
 
-A new player's world SHALL start with no statue unlocked, so the map is blank and no jump is offered.
+A new player's world SHALL start with no statue unlocked, so every area of the map is dark and no jump is offered.
 
 #### Scenario: New player opens the map
 
 - **WHEN** a new player opens the map
-- **THEN** the map is blank and no jump is offered
+- **THEN** every area is dark
+- **AND** no jump is offered
 
 ### Requirement: Unlocks last with the player's progress
 

@@ -59,8 +59,9 @@ const checkIsStandingIn = (devRegistry: DevRegistry, area: string): boolean => {
 
   return state.ok && String(state.value).includes(` place=${area} `);
 };
-// Whether the teleport's fade still covers the view, which its class keeps while its pose is held
-const checkIsFadeHeld = (): boolean => document.querySelector(".teleport-fade")?.classList.contains("faded") === true;
+// Whether a jump's loading screen still covers the view, which it leaves once its pose is let go
+const checkIsLoadingScreenHeld = (): boolean =>
+  Boolean(document.querySelector(".teleport-loading:not(.teleport-leave-active)"));
 
 describe.skipIf(!webGpuAdapter)("worldSession", () => {
   // A wallet holding one Mora, which a save seeds for a case to read back
@@ -197,13 +198,13 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
   );
 
   test(
-    "holds a teleport's fade until the destination's region has arrived, then lifts it",
+    "holds a teleport's loading screen until the destination's region has arrived, then lifts it",
     async () => {
       expect.hasAssertions();
 
       // A place of Natlan, a region the world does not stand in where it starts, so its data is read only on the jump
       const DESTINATION = "Coatepec Mountain";
-      // The frames the view is stepped through held, long enough for the fade to have lifted were it not held
+      // The frames the view is stepped through held, long enough for the screen to have lifted were it not held
       const HELD_FRAMES = 30;
       const { devRegistry, sessionDriver } = createSession();
       const mounted = await sessionDriver.mount();
@@ -223,11 +224,11 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const landed = await stepFramesUntil(sessionDriver.frame, () =>
         checkIsStandingIn(devRegistry, DESTINATION) ? true : undefined,
       );
-      // Steps the held frames, then reads whether the fade still covers the view
+      // Steps the held frames, then reads whether the loading screen still covers the view
       await stepFramesUntil(sessionDriver.frame, () => true, HELD_FRAMES);
-      const isHeld = checkIsFadeHeld();
+      const isHeld = checkIsLoadingScreenHeld();
       release();
-      const lifted = await stepFramesUntil(sessionDriver.frame, () => (checkIsFadeHeld() ? undefined : true));
+      const lifted = await stepFramesUntil(sessionDriver.frame, () => (checkIsLoadingScreenHeld() ? undefined : true));
 
       expect(mounted).toStrictEqual({ ok: true });
       expect(teleported).toStrictEqual({ ok: true, value: DESTINATION });

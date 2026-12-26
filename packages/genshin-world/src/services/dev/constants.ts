@@ -2,7 +2,6 @@
 export const DEV_CLOCK_TIME_REGEX = /^(?:[01]\d|2[0-3]):[0-5]\d$/u;
 // A word a console line is read into: a double-quoted run, its quotes left out of the capture, or a run without a space
 export const DEV_WORD_REGEX = /"(?<quoted>[^"]*)"|\S+/gu;
-export const MINUTES_PER_HOUR = 60;
 // The digits a clock's hour and minute are written with, a zero padding the shorter one
 export const CLOCK_FIELD_LENGTH = 2;
 export const PERCENT = 100;

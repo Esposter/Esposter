@@ -54,7 +54,8 @@ committed.
 | `inventory-food`                       | `InventoryScreen`           |                                                                           3.00% | 0.994 |  1.96% | 0.1851 |
 | `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.38% | 0.855 |  2.06% | 0.2405 |
 | `liyue-harbor-location`                | `WorldScreen`               |                                                                          22.15% | 0.253 | 18.73% | 0.7381 |
-| `loading-startup`                      | `LoadingStartup`            |                                                                           0.07% | 0.765 |  0.04% | 0.0027 |
+| `loading-startup`                      | `LoadingStartup`            |                                                                           0.03% | 0.988 |  0.00% | 0.0013 |
+| `loading-teleport`                     | `LoadingTeleport`           |                                                                           1.98% | 0.999 |  0.21% | 0.0732 |
 | `login-dawn-title`                     | `LoginScreen`               |                                                                          10.83% | 0.460 |  7.81% | 0.4328 |
 | `login-day-title`                      | `LoginScreen`               |                                                                          12.91% | 0.336 |  9.95% | 0.4660 |
 | `login-door`                           | `LoginScreen`               |                                                                          12.14% | 0.225 | 10.06% | 0.4760 |

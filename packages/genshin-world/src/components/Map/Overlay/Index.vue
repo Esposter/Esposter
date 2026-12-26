@@ -35,9 +35,9 @@ import { computeExplorationProgress } from "#src/services/exploration/computeExp
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
 import { checkIsSameMapPlace } from "#src/services/map/checkIsSameMapPlace";
 import { computeAreaLabels } from "#src/services/map/computeAreaLabels";
-import { computeAreasBox } from "#src/services/map/computeAreasBox";
 import { computeFilledAreaIds } from "#src/services/map/computeFilledAreaIds";
 import { computeHeldPlace } from "#src/services/map/computeHeldPlace";
+import { computePointsBox } from "#src/services/map/computePointsBox";
 import {
   MAP_GROUND,
   MAP_HELD_ARROW_INSET_SHARE,
@@ -106,13 +106,12 @@ const map = useTemplateRef("map");
 const closeButton = useTemplateRef("closeButton");
 // The catalogue point the view is centred on: the player's own until the map is dragged or moved to a region
 const centre = shallowRef<GroundPoint>(startCentre ?? { x: camera.x, z: camera.z });
-// The box round everything drawn, which the view stays over: a catalogue with nothing drawn has nowhere to pan to
-const panBox = computeAreasBox(catalogue.regions.flatMap(({ areas }) => areas)) ?? {
-  maxX: centre.value.x,
-  maxZ: centre.value.z,
-  minX: centre.value.x,
-  minZ: centre.value.z,
-};
+// The box round everything drawn and where the view starts, which it stays over, so a player out past the last land is
+// Not thrown back to it by the first drag
+const panBox = computePointsBox([
+  centre.value,
+  ...catalogue.regions.flatMap(({ areas }) => areas.flatMap(({ outline }) => outline)),
+]);
 const { onMapClickCapture, onMapPointerDown, onMapPointerMove, onMapPointerUp, onMapWheel } = useMapPan(
   map,
   metres,

@@ -5,11 +5,13 @@ import type { ShallowRef } from "vue";
 
 import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
+import { shallowRef } from "vue";
 
-// The character is placed as the teleport's fade covers the view, and the fade lifts only once the regions the camera
-// Stands in have settled there, so the character is not seen over ground still being read. It is placed again as they
-// Settle, since only then is what the jump lands on built. A read that fails settles too, so a failed read lifts the
-// Fade rather than holding it
+// The character is placed once a jump's loading screen covers the view, and the screen lifts only once the regions the
+// Camera stands in have settled there, so the character is not seen over ground still being read. It is placed again as
+// They settle, since only then is what the jump lands on built. A read that fails settles too, so a failed read lifts
+// The screen rather than holding it. How far the land has loaded lights the screen's marks, counted from the placement,
+// Since what the camera left had already loaded
 export const useWorldTeleportPlacement = ({
   character,
   windrise,
@@ -19,24 +21,27 @@ export const useWorldTeleportPlacement = ({
 }) => {
   const worldMapStore = useWorldMapStore();
   const { jumpPose } = storeToRefs(worldMapStore);
+  const teleportProgress = shallowRef(0);
   let placedTeleportPose: undefined | WorldJumpPose;
   const placeTeleport = () => {
     if (!jumpPose.value || jumpPose.value === placedTeleportPose) return;
     placedTeleportPose = jumpPose.value;
+    teleportProgress.value = 0;
     character.value?.place(placedTeleportPose);
   };
   const liftTeleport = () => {
     if (!placedTeleportPose) return;
-    // A jump set over the held one is placed as well, and the fade holds for the ground it lands on
+    // A jump set over the held one is placed as well, and the screen holds for the ground it lands on
     if (jumpPose.value !== placedTeleportPose) {
       placeTeleport();
       return;
     }
-    if (!(windrise.value?.isRegionDataSettled ?? true)) return;
+    teleportProgress.value = windrise.value?.regionDataProgress ?? 1;
+    if (teleportProgress.value < 1) return;
     character.value?.place(placedTeleportPose);
     placedTeleportPose = undefined;
     jumpPose.value = undefined;
   };
 
-  return { liftTeleport, placeTeleport };
+  return { liftTeleport, placeTeleport, teleportProgress };
 };

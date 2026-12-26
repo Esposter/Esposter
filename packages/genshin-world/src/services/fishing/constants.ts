@@ -6,10 +6,6 @@ import type {
   SplashGeometryOptions,
 } from "genshin-engine";
 
-// The hours of the game's day a fishing pool's day stock is drawn in, from the day's start up to the night's.
-// The night stock is drawn otherwise, on the game's clock.
-export const FISHING_DAY_START_HOUR = 6;
-export const FISHING_NIGHT_START_HOUR = 18;
 // A caught fish comes back to its stock this long after it is caught, as the wiki gives it
 export const FISH_RESPAWN_DURATION: Temporal.Duration = Temporal.Duration.from({ hours: 72 });
 // Provisional: the tension bar's full range, in the units the fish's zone widths, offsets and speeds are read in.

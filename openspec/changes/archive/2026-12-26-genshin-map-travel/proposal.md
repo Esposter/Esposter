@@ -22,7 +22,7 @@ The cause is one shape repeated: a region is a plain string, and each feature ke
 
 ## Waiting on
 
-- The teleport's loading screen and the zoom's ends wait on the recordings the [map](../../specs/genshin/map/design.md) lists.
+- The zoom's ends wait on the recordings the [map](../../specs/genshin/map/design.md) lists.
 - The underground layers wait on terrain of their own ([world map](../../specs/genshin/world-map/design.md)).
 
 ## Impact

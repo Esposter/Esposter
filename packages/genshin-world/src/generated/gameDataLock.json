@@ -1532,11 +1532,65 @@
       "scope": "ground/natlan/toyac-springs",
       "sha256": "8f940e6b84b11134700afe152c1c99581f640718fd77c90d260ab1f438edf435"
     },
-    "ground/nod-krai": {
-      "bytes": 77668,
+    "ground/nod-krai/ashveil-peak": {
+      "bytes": 83934,
       "extension": ".json",
-      "scope": "ground/nod-krai",
-      "sha256": "d0d1cdbf36406372996f99b54750c0028ad25f45bf1cc45a303ea8347d8edae0"
+      "scope": "ground/nod-krai/ashveil-peak",
+      "sha256": "6a6de52cada3de4b10e1104215755fe5d7311f2785727e155ca1eb9ae8e26a83"
+    },
+    "ground/nod-krai/dunanna-pit": {
+      "bytes": 100065,
+      "extension": ".json",
+      "scope": "ground/nod-krai/dunanna-pit",
+      "sha256": "b32ed476d91a511942439789368a16069cc71209a984f513c3a7037b39b4fcda"
+    },
+    "ground/nod-krai/hiisi-island": {
+      "bytes": 117880,
+      "extension": ".json",
+      "scope": "ground/nod-krai/hiisi-island",
+      "sha256": "6d03e8d6144095751a78a688782f05676de7e3289deef537568b35e953ee4971"
+    },
+    "ground/nod-krai/lempo-isle": {
+      "bytes": 171578,
+      "extension": ".json",
+      "scope": "ground/nod-krai/lempo-isle",
+      "sha256": "42124e98e80e4388a029b4777da40745792915083ec0dacac258822ca02fd638"
+    },
+    "ground/nod-krai/paha-isle/0": {
+      "bytes": 89551,
+      "extension": ".json",
+      "scope": "ground/nod-krai/paha-isle/0",
+      "sha256": "f7de710371ebbe4712c96bce121c30ff97eacf2dfa5873a4aef44a2a8d6b2b30"
+    },
+    "ground/nod-krai/paha-isle/1": {
+      "bytes": 100132,
+      "extension": ".json",
+      "scope": "ground/nod-krai/paha-isle/1",
+      "sha256": "25547f120470d724e29a03322edf6b87a5a526110673234998bce82d818d33da"
+    },
+    "ground/nod-krai/paha-isle/2": {
+      "bytes": 56898,
+      "extension": ".json",
+      "scope": "ground/nod-krai/paha-isle/2",
+      "sha256": "20c0440e223d9377117c7b11da111f143b5ea24bab60d9c2a35397e30acd4451"
+    },
+    "ground/nod-krai/paha-isle/3": {
+      "bytes": 108081,
+      "extension": ".json",
+      "scope": "ground/nod-krai/paha-isle/3",
+      "sha256": "8abc8ddaf08e66675b673d03275c97872760679d916db3ec8ba1b9465078378e"
+    },
+    "ground/nod-krai/voidsea-outlook": {
+      "bytes": 96888,
+      "extension": ".json",
+      "scope": "ground/nod-krai/voidsea-outlook",
+      "sha256": "f0ad9e03f5f65f08162bf92ac4e9df06bdb1c0648d46550e83b66369499d39a9"
+    },
+    "ground/nod-krai/wavechaser-plain": {
+      "bytes": 96362,
+      "extension": ".json",
+      "scope": "ground/nod-krai/wavechaser-plain",
+      "sha256": "1abd6155003528cdb225d308f2abbce58d2a110c0096c746a9ae83bc008cbd20"
     },
     "ground/snezhnaya/everfrozen-earth/0": {
       "bytes": 122660,
@@ -1951,6 +2005,102 @@
       "extension": ".json",
       "scope": "leyLine/regions/8",
       "sha256": "2ac67202a8588c8a52b61a8ffe3ff7e34c12512a6bb66cc0865148ac9e00369a"
+    },
+    "loadingScreens": {
+      "bytes": 548361,
+      "extension": ".json",
+      "scope": "loadingScreens",
+      "sha256": "b28dbde56199712e31a86631e0ef3b58be01c82f0c4a9e64d1bcf69b29aee135"
+    },
+    "loadingTipText/ChineseSimplified": {
+      "bytes": 55922,
+      "extension": ".json",
+      "scope": "loadingTipText/ChineseSimplified",
+      "sha256": "2756619bb7c3e4ccbe2e6d361a70e68ec8b5fc1093e32be782f20860596f74c1"
+    },
+    "loadingTipText/ChineseTraditional": {
+      "bytes": 55721,
+      "extension": ".json",
+      "scope": "loadingTipText/ChineseTraditional",
+      "sha256": "4f5558daf7df61671ba91b7736bf778a06e6b752ceb8da388dcc464fc8156c90"
+    },
+    "loadingTipText/English": {
+      "bytes": 67415,
+      "extension": ".json",
+      "scope": "loadingTipText/English",
+      "sha256": "c526dde54ddbec35412b4db39e9726dc288c0c9209a3b33cbc1dbed2cc501705"
+    },
+    "loadingTipText/French": {
+      "bytes": 76100,
+      "extension": ".json",
+      "scope": "loadingTipText/French",
+      "sha256": "4edad60d4c5c3781e96d1d5b9ebf32e127e1b17303ddfbdd4e064607cd7523f3"
+    },
+    "loadingTipText/German": {
+      "bytes": 78272,
+      "extension": ".json",
+      "scope": "loadingTipText/German",
+      "sha256": "3b4ae843abaf2d3ff64399bfc795bd7001653e5b22bfecbaa4dfb79b1788f8f1"
+    },
+    "loadingTipText/Indonesian": {
+      "bytes": 71040,
+      "extension": ".json",
+      "scope": "loadingTipText/Indonesian",
+      "sha256": "c040095bb31aeaa526cad9f5b189f151c2e7ae734a61d749998455ac7371955c"
+    },
+    "loadingTipText/Italian": {
+      "bytes": 72482,
+      "extension": ".json",
+      "scope": "loadingTipText/Italian",
+      "sha256": "219f3905e92a62d64803c38340765e1ff2c0ae6ee006b5b96ffe376ed7948a54"
+    },
+    "loadingTipText/Japanese": {
+      "bytes": 72636,
+      "extension": ".json",
+      "scope": "loadingTipText/Japanese",
+      "sha256": "3b665d0fed41c9141de8f0775018e2d8857e8fea5bc35db669abe51e70f4d769"
+    },
+    "loadingTipText/Korean": {
+      "bytes": 70884,
+      "extension": ".json",
+      "scope": "loadingTipText/Korean",
+      "sha256": "b5d64af7ef3b4e4b4d81acf8ad529dbd48b32b1aa24d2fbcc35953ff045be196"
+    },
+    "loadingTipText/Portuguese": {
+      "bytes": 70306,
+      "extension": ".json",
+      "scope": "loadingTipText/Portuguese",
+      "sha256": "1f68d3fade6a3dbe80717e91c56643443fcc1683ef3e68e6bbbaa5cdff6309e8"
+    },
+    "loadingTipText/Russian": {
+      "bytes": 107206,
+      "extension": ".json",
+      "scope": "loadingTipText/Russian",
+      "sha256": "08fdb9a5a2aff2a7d66efc302109c1c1b2745200711c99de8353828c1727ff3a"
+    },
+    "loadingTipText/Spanish": {
+      "bytes": 72891,
+      "extension": ".json",
+      "scope": "loadingTipText/Spanish",
+      "sha256": "5b25569d89dcdb1acda895c08e24b242b647168f8ae1e6813c4a5f5cda14d852"
+    },
+    "loadingTipText/Thai": {
+      "bytes": 150264,
+      "extension": ".json",
+      "scope": "loadingTipText/Thai",
+      "sha256": "ec097a8632242afe702e7b595a7ffb6dccc622d09a921f56b84679a7423dd2b9"
+    },
+    "loadingTipText/Turkish": {
+      "bytes": 70310,
+      "extension": ".json",
+      "scope": "loadingTipText/Turkish",
+      "sha256": "c34d99675fd2d5abd7f3c04702b153b189ede7a18609dd1b3c3d62d063038011"
+    },
+    "loadingTipText/Vietnamese": {
+      "bytes": 83415,
+      "extension": ".json",
+      "scope": "loadingTipText/Vietnamese",
+      "sha256": "d235953668cbe9e5f0f185365ce30511ee754d18f5a52c1469659856a647629d"
     },
     "login/ageRating": {
       "bytes": 5275,
@@ -2973,10 +3123,10 @@
       "sha256": "4077c2debb0b3b21dadebbdcc84d8de4ab70daa8432910740d4e3fb57d11e288"
     },
     "reliefs/liyue.webp": {
-      "bytes": 55248,
+      "bytes": 55294,
       "extension": ".webp",
       "scope": "reliefs",
-      "sha256": "eb017be0a2e4520181bc0ef53cb98959c37f8f4e2a5270700138c61a717900f4"
+      "sha256": "00fb1d44cb1034ed6e8825d1193b722e997fba890de9c0effed9ae3e66747b6b"
     },
     "reliefs/mondstadt.webp": {
       "bytes": 33040,
@@ -2985,22 +3135,22 @@
       "sha256": "b0c836a9b58d3d976af3ce4250354045b80c2249da356f3c481850b10b489322"
     },
     "reliefs/natlan.webp": {
-      "bytes": 78532,
+      "bytes": 78454,
       "extension": ".webp",
       "scope": "reliefs",
-      "sha256": "ab838146720cfbb76ef32844bbd90dd7b779c007c7aa135c466b8bf20b39d6b6"
+      "sha256": "5eab89823865012a80425d7be1d50a8370690bbd062cd4084df46a44980f15ef"
     },
     "reliefs/nod-krai.webp": {
-      "bytes": 21698,
+      "bytes": 34530,
       "extension": ".webp",
       "scope": "reliefs",
-      "sha256": "253ed38863dda93a5a0028efe07f009e021d619bc64f0520503ae507cba20083"
+      "sha256": "9f49dfd02b7bfd0607c3c63c7167188c527eb1a296ab37ed2009c230e8c509aa"
     },
     "reliefs/snezhnaya.webp": {
-      "bytes": 58424,
+      "bytes": 58520,
       "extension": ".webp",
       "scope": "reliefs",
-      "sha256": "972154bc3d3662b485fd3e5fecc8bdf76cc41e1d315d560298d74178b12e9fe5"
+      "sha256": "e82fc2e9595e8a3c8f280d980e32e15cdd63ebfd8b89f87af6b55aac3ce65622"
     },
     "reliefs/sumeru.webp": {
       "bytes": 72074,

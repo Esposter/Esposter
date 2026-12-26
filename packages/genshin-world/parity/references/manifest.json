@@ -1,5 +1,5 @@
 {
-  "gameVersion": "7.1.0",
+  "gameVersion": "7.3.0",
   "records": [
     {
       "bytes": 183058,
@@ -895,6 +895,15 @@
     },
     {
       "attribution": {},
+      "bytes": 1720199,
+      "name": "yt-pTJFD_rGG3I-near-teleport.mp4",
+      "range": { "end": 94, "start": 88 },
+      "sha256": "77cf17df7264331702cfb712474b6cf3e3dae8e07fe3ae014454138114df7e77",
+      "source": "https://www.youtube.com/watch?v=pTJFD_rGG3I",
+      "sourceFormat": "mp4"
+    },
+    {
+      "attribution": {},
       "bytes": 21388666,
       "name": "yt-qQILsaJKlsI-crafting-table.mp4",
       "sha256": "aa56839e44d8cea5eeec1b180a2333c812744b32dafbb1236f8359b283c9b91f",
@@ -1543,6 +1552,18 @@
       "sha256": "bb1aa9d66a830c44000098d115877962f8338c202c9dee36138079cac48a60ff",
       "sourceFormat": "png",
       "width": 2560
+    },
+    {
+      "attribution": { "recording": "yt-pTJFD_rGG3I-near-teleport.mp4", "second": 3, "videoId": "pTJFD_rGG3I" },
+      "bytes": 145796,
+      "capturedAt": "2026-12-26T01:52:29.117Z",
+      "height": 1080,
+      "id": "loading-teleport",
+      "kind": "recording-frame",
+      "sha256": "9aaa47266dae71c187701045dbabcc94ab392344e87c9ad2065b919655253c66",
+      "source": "yt-pTJFD_rGG3I-near-teleport.mp4 at 3s",
+      "sourceFormat": "png",
+      "width": 1920
     },
     {
       "attribution": { "recording": "yt-sQNqMfmfkZU-splash-opening.mp4", "second": 18, "videoId": "sQNqMfmfkZU" },

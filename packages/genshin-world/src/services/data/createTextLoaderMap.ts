@@ -10,6 +10,7 @@ type TextPrefix =
   | typeof GameDataset.AchievementText
   | typeof GameDataset.ArchiveText
   | typeof GameDataset.GcgText
+  | typeof GameDataset.LoadingTipText
   | typeof GameDataset.NameText
   | typeof GameDataset.QuestText
   | typeof GameDataset.StandingTalkText

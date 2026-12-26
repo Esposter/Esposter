@@ -43,6 +43,7 @@ import { inventoryCommand } from "#src/services/genshinAssets/commands/inventory
 import { itemsCommand } from "#src/services/genshinAssets/commands/itemsCommand";
 import { kitsCommand } from "#src/services/genshinAssets/commands/kitsCommand";
 import { leyLineCommand } from "#src/services/genshinAssets/commands/leyLineCommand";
+import { loadingScreensCommand } from "#src/services/genshinAssets/commands/loadingScreensCommand";
 import { locomotionCommand } from "#src/services/genshinAssets/commands/locomotionCommand";
 import { mailCommand } from "#src/services/genshinAssets/commands/mailCommand";
 import { mapCommand } from "#src/services/genshinAssets/commands/mapCommand";
@@ -169,6 +170,7 @@ export const genshinAssetsCommand: CommandDef = defineCommand({
     "domain-levels": domainLevelsCommand,
     waypoints: waypointsCommand,
     reliefs: reliefsCommand,
+    "loading-screens": loadingScreensCommand,
     "outcrop-places": outcropPlacesCommand,
     "enemy-camps": enemyCampsCommand,
     "enemy-pages": enemyPagesCommand,

@@ -367,6 +367,7 @@ const {
   isRegionDataSettled,
   regionChestMap,
   regionDataMap,
+  regionDataProgress,
   regionGroundMap,
   regionMaterialSourceMap,
   regionOculusMap,
@@ -506,13 +507,14 @@ const settleTerrain = useSceneReady({
 });
 // The regions' data and grounds, and the spot each resident is shown at, which the world screen reads the residents
 // And the world's ground from, and the clock the Time screen sets the hour of, and the weather the area shows, which a
-// Developer's `state` reads. Whether the regions the camera stands in have arrived is read by a teleport's fade
+// Developer's `state` reads. How much of the regions the camera stands in has arrived is read by a jump's loading
+// Screen
 defineExpose({
   areaWeather,
   gameClock,
-  isRegionDataSettled,
   regionChestMap,
   regionDataMap,
+  regionDataProgress,
   regionGroundMap,
   regionMaterialSourceMap,
   regionOculusMap,

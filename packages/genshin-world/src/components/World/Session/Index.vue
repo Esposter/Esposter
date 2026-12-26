@@ -13,6 +13,7 @@ import HudNavigation from "#src/components/Hud/Navigation/Index.vue";
 import HudScreen from "#src/components/Hud/Screen/Index.vue";
 import OfferChoice from "#src/components/Interaction/OfferChoice/Index.vue";
 import InventoryScreen from "#src/components/Inventory/Screen/Index.vue";
+import LoadingTeleport from "#src/components/Loading/Teleport/Index.vue";
 import MapOverlay from "#src/components/Map/Overlay/Index.vue";
 import MenuScreen from "#src/components/Menu/Screen/Index.vue";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
@@ -82,6 +83,8 @@ import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { SceneWitnessKey } from "#src/services/scene/SceneWitnessKey";
 import { createUnlockItemMap } from "#src/services/shared/createUnlockItemMap";
 import { getTeamAntiColdRatio } from "#src/services/sheerCold/getTeamAntiColdRatio";
+import { checkIsDaylight } from "#src/services/time/checkIsDaylight";
+import { MINUTES_PER_HOUR } from "#src/services/time/constants";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldCraftingStore } from "#src/store/economy/crafting";
 import { useWorldForgeStore } from "#src/store/economy/forge";
@@ -124,6 +127,7 @@ import { useWorldShortcutWheelStore } from "#src/store/session/shortcutWheel";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldWeaponArtStore } from "#src/store/session/weaponArt";
 import { useWorldGroundStore } from "#src/store/world/ground";
+import { useWorldLoadingScreenStore } from "#src/store/world/loadingScreen";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
@@ -843,7 +847,12 @@ const getAntiColdRatio = () => getTeamAntiColdRatio(kitContext.kitEffectState.ef
 const getStatueMaxHealth = (characterId: number) => getMemberMaxHealth(characterId) ?? 0;
 // Where the quests' targets stand from the character, which the quest screen and the tracker read
 const { questDistanceMap, questMark } = useWorldQuestTargets({ inputState, mapCamera, windrise });
-const { liftTeleport, placeTeleport } = useWorldTeleportPlacement({ character, windrise });
+const { liftTeleport, placeTeleport, teleportProgress } = useWorldTeleportPlacement({ character, windrise });
+const worldLoadingScreenStore = useWorldLoadingScreenStore();
+const { loadingScreen } = storeToRefs(worldLoadingScreenStore);
+const { start: startLoadingScreen, stop: stopLoadingScreen } = worldLoadingScreenStore;
+startLoadingScreen();
+onUnmounted(stopLoadingScreen);
 defineExpose({ jumpTo, readCameraPosition });
 // The stores write their own slices of the save, which the sync collects. The slices the composables hold come through
 // Here, and so do the systems the save carries as it was read: the Companionship EXP, the realm's placements and
@@ -1202,7 +1211,15 @@ useWorldSaveSync({
     <WorldSessionCrafting :get-character-name />
     <WorldSessionForge />
     <WorldSessionWeapon />
-    <div class="teleport-fade" :class="{ faded: jumpPose }" @transitionend="placeTeleport()" />
+    <Transition name="teleport" @after-enter="placeTeleport()">
+      <LoadingTeleport
+        v-if="jumpPose"
+        :game-text
+        :is-night="!checkIsDaylight((windrise?.gameClock.minutes ?? 0) / MINUTES_PER_HOUR)"
+        :loading-screen
+        :progress="teleportProgress"
+      />
+    </Transition>
   </div>
 </template>
 
@@ -1214,19 +1231,18 @@ useWorldSaveSync({
   height: 100%;
 }
 
-/* The teleport's fade to the loading screen's background and back, its durations read off the teleport clip */
-.teleport-fade {
-  position: absolute;
-  background: #e9ece9;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
+/* A jump's loading screen fades in over the world it leaves, and out over the world it lands in */
+.teleport-enter-active {
+  transition: opacity v-bind(TELEPORT_FADE_OUT_DURATION) linear;
+}
+
+.teleport-leave-active {
   transition: opacity v-bind(TELEPORT_FADE_IN_DURATION) linear;
 }
 
-.teleport-fade.faded {
-  opacity: 1;
-  transition-duration: v-bind(TELEPORT_FADE_OUT_DURATION);
+.teleport-enter-from,
+.teleport-leave-to {
+  opacity: 0;
 }
 
 .world-screen :deep(canvas) {

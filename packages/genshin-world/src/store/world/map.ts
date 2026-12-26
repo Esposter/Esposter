@@ -28,6 +28,7 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
+import { useWorldLoadingScreenStore } from "#src/store/world/loadingScreen";
 import { getSynchronizedFunction, noop } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -42,6 +43,8 @@ export const useWorldMapStore = defineStore("world/map", () => {
   const worldTablesStore = useWorldTablesStore();
   const worldQuestsStore = useWorldQuestsStore();
   const worldAdventureRankStore = useWorldAdventureRankStore();
+  const worldLoadingScreenStore = useWorldLoadingScreenStore();
+  const { drawScreen } = worldLoadingScreenStore;
   const { events, onWorldReady, runInSession, setWallet } = worldSessionStore;
   // Every landmark a jump lands at across the whole catalogue rather than the regions in reach, since the map shows the
   // Whole continent: each region's landmarks file is read once, and a region that fails is logged and left off. The
@@ -99,8 +102,8 @@ export const useWorldMapStore = defineStore("world/map", () => {
   );
   // The pins the player placed, which the open map places and removes
   const mapPins = shallowRef<readonly MapPin[]>([]);
-  // A jump's pose while the screen is faded for it: set, the screen fades out, and once that fade ends the
-  // Character is placed and the pose let go, so the screen fades back in
+  // A jump's pose while its loading screen is up: set, the screen fades in over the world, and once it covers the world
+  // The character is placed and the pose let go, so the screen fades away
   const jumpPose = shallowRef<WorldJumpPose>();
   const start = (
     regionDataBaseUrl: string,
@@ -205,6 +208,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
   // Keeps from one opening of the map to the next
   const mapZoom = shallowRef(MAP_REFERENCE_ZOOM_METRES);
   const jumpTo = (pose: WorldJumpPose) => {
+    drawScreen(pose.point);
     jumpPose.value = pose;
     events.emit("teleport", pose);
   };

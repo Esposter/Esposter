@@ -965,6 +965,13 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
     wikiTitle: "File:Liyue Harbor.png",
   },
   "loading-startup": { screen: "LoadingStartup", wikiTitle: "File:Loading Screen Startup.png" },
+  // A teleport within Nod-Krai by night on the Indonesian PC client: its tip and its lit marks, clear of the
+  // Recording's own caption at the left and its pointer and UID at the right
+  "loading-teleport": {
+    region: { height: 700, width: 960, x: 480, y: 340 },
+    screen: "LoadingTeleport",
+    source: "yt-pTJFD_rGG3I-near-teleport.mp4 at 3s",
+  },
   // The title at dawn, day and night: frames of public recordings of older builds of the PC client idling on it with no
   // Interface, drawn at the current build's camera, each at the moment of the glide's loop its towers and walkway stand
   // At

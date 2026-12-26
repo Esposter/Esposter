@@ -83,6 +83,7 @@ export { KitPlunge } from "#src/models/kit/record/KitPlunge";
 export { kitRecordSchema } from "#src/models/kit/record/KitRecord";
 export { KitTargeting } from "#src/models/kit/record/KitTargeting";
 export { OutcropKind } from "#src/models/leyLine/OutcropKind";
+export { loadingScreensSchema } from "#src/models/loading/LoadingScreens";
 export { LoginPartFamily } from "#src/models/login/LoginPartFamily";
 export { LoginStage } from "#src/models/login/LoginStage";
 export { OculusKind } from "#src/models/oculus/OculusKind";
