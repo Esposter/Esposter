@@ -8,6 +8,7 @@ import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeRegionCentre } from "#src/services/map/computeRegionCentre";
 import { computeShownLockedLandmarks } from "#src/services/map/computeShownLockedLandmarks";
+import { MAX_MAP_PIN_COORDINATE } from "#src/services/save/constants";
 import { checkIsStatueKind } from "#src/services/statue/checkIsStatueKind";
 import { takeOne } from "@esposter/shared";
 import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
@@ -22,6 +23,14 @@ const getElements = (selector: string): SVGGraphicsElement[] => [
 const press = async (element: Element | null | undefined) => {
   assert.exists(element);
   element.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  await nextTick();
+};
+// Presses the middle of the map, which is the place the view is centred on
+const pressMapCentre = async () => {
+  const map = document.querySelector(".map");
+  assert.exists(map);
+  const { height, left, top, width } = map.getBoundingClientRect();
+  map.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: left + width / 2, clientY: top + height / 2 }));
   await nextTick();
 };
 // The view's size is read once the browser has laid it out, which it says on a frame of its own
@@ -176,17 +185,38 @@ describe("mapOverlay", () => {
     await render(MapOverlay, {
       props: { ...props, landmarks: [], "onUpdate:mapPins": onUpdateMapPins, startCentre: centre },
     });
-    const map = document.querySelector(".map");
-    assert.exists(map);
-    const { height, left, top, width } = map.getBoundingClientRect();
-    map.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: left + width / 2, clientY: top + height / 2 }));
-    await nextTick();
+    await pressMapCentre();
     // The new pin is on the map before it is placed
     const markCount = getElements(".mark").length;
     await press([...document.querySelectorAll(".panel button")].at(-1));
 
     expect(markCount).toBe(1);
     expect(onUpdateMapPins).toHaveBeenCalledExactlyOnceWith([{ kind: MapPinKind.Star, name: "", ...centre }]);
+    expect(document.querySelector(".panel")).toBeNull();
+  });
+
+  test("a pin offered while only domains are shown is drawn without the placed ones", async () => {
+    expect.hasAssertions();
+
+    const centre = { x: Math.round(waypoint.position.x), z: Math.round(waypoint.position.z) };
+    const mapPins = [{ kind: MapPinKind.Star, name: "", x: centre.x + 1, z: centre.z }];
+    await render(MapOverlay, { props: { ...props, landmarks: [], mapPins, startCentre: centre } });
+    await press(document.querySelector(".domains-only"));
+    const hiddenMarkCount = getElements(".mark").length;
+    await pressMapCentre();
+
+    expect(hiddenMarkCount).toBe(0);
+    expect(getElements(".mark")).toHaveLength(1);
+  });
+
+  test("a press past the furthest place the save holds a pin offers none", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, {
+      props: { ...props, landmarks: [], startCentre: { x: MAX_MAP_PIN_COORDINATE + 1, z: 0 } },
+    });
+    await pressMapCentre();
+
     expect(document.querySelector(".panel")).toBeNull();
   });
 

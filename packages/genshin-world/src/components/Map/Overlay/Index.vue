@@ -26,6 +26,7 @@ import MapOverlayTeleport from "#src/components/Map/Overlay/Teleport/Index.vue";
 import MapOverlayZoom from "#src/components/Map/Overlay/Zoom/Index.vue";
 import MapPointer from "#src/components/Map/Pointer/Index.vue";
 import { useMapPan } from "#src/composables/useMapPan";
+import { mapPinSchema } from "#src/models/map/MapPin";
 import { MapPinKind } from "#src/models/map/MapPinKind";
 import { MapSelectionKind } from "#src/models/map/MapSelectionKind";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
@@ -136,12 +137,14 @@ const chosenPin = computed(() => (selection.value?.kind === MapSelectionKind.Pin
 const isChosenPinPlaced = computed(() =>
   mapPins.value.some((mapPin) => chosenPin.value && checkIsSameMapPlace(mapPin, chosenPin.value)),
 );
-// A new pin is drawn at its place while its panel is open, before it is placed
+// The chosen pin is drawn at its place while its panel is open, before it is placed and while the switch hides the rest
 const shownPins = computed(() => {
-  if (isDomainsOnly.value) return [];
-  return chosenPin.value && !isChosenPinPlaced.value ? [...mapPins.value, chosenPin.value] : mapPins.value;
+  const pin = chosenPin.value;
+  const pins = isDomainsOnly.value ? [] : mapPins.value;
+  return pin && !pins.some((mapPin) => checkIsSameMapPlace(mapPin, pin)) ? [...pins, pin] : pins;
 });
-// A press on open land offers a pin there, to the metre
+// A press on open land offers a pin there, to the metre, and offers none where the save holds no pin: the view pans
+// Past the furthest place a pin may stand, and one pin the save refuses would refuse the whole save
 const chooseOpenLand = (event: MouseEvent) => {
   if (!map.value) return;
   const bounds = map.value.getBoundingClientRect();
@@ -153,7 +156,8 @@ const chooseOpenLand = (event: MouseEvent) => {
     },
     centre.value,
   );
-  choosePin({ kind: MapPinKind.Star, name: "", x: Math.round(place.x), z: Math.round(place.z) });
+  const pin: MapPin = { kind: MapPinKind.Star, name: "", x: Math.round(place.x), z: Math.round(place.z) };
+  if (mapPinSchema.safeParse(pin).success) choosePin(pin);
 };
 // The player's place in the view, and where the view's edge holds their arrow once they are out of it. The view is
 // Drawn over the screen's larger side
