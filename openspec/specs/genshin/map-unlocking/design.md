@@ -8,7 +8,7 @@ In the game the map is dark until a statue fills in its area, and a place is a j
 flowchart TD
   NEAR["A locked statue or waypoint in reach"] --> PROMPT["A prompt row naming it by its game name"]
   PROMPT -->|"F on the selected row"| UNLOCK["Unlocked for the player's progress"]
-  UNLOCK --> FILL["Its area filled in: land and name on the map and minimap"]
+  UNLOCK --> FILL["Its area filled in: land on the map and minimap, name on the map"]
   UNLOCK --> JUMP["Offered by the map's jump list, and a place to revive"]
   FILL --> MARK["Its mark drawn as unlocked on the map"]
   NEARBY["A locked jump landmark within the show distance"] --> POINT["Pointer marks it, held at the screen's edge while out of view"]

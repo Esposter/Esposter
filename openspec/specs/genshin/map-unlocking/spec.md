@@ -46,7 +46,8 @@ An area SHALL be filled on the map and the minimap while an unlocked landmark st
 #### Scenario: Statue unlocked fills its area
 
 - **WHEN** a statue is unlocked
-- **THEN** its area's land and name appear on the map and the minimap
+- **THEN** its area's land appears on the map and the minimap
+- **AND** its area's name appears on the map
 
 ### Requirement: Only unlocked places are jumps
 
