@@ -246,7 +246,7 @@ These are the game's art. Each is a missing asset the recreation draws a stand-i
 | `scripts/src/services/genshinAssets/commands/rootFindCommand.ts`                  | registers the `root-find` subcommand beside `asset-find`                                                             |
 | `scripts/src/services/genshinAssets/commands/chestsCommand.ts`                    | publishes the Mora kinds' rows per region                                                                            |
 | `scripts/src/services/genshinAssets/chests/ChestKindLabelIdMap.ts`                | gains the two Mora labels as kinds                                                                                   |
-| `scripts/src/services/genshinAssets/fit/selectFittedRegions.ts`                   | the regions of the waypoints list whose map fit passes its bar, the gate a waypoint is written past                  |
+| `scripts/src/services/genshinAssets/fit/selectFittedRegions.ts`                   | every region whose map fit passes its bar, the gate a waypoint is written past                                       |
 | `packages/genshin-world/src/services/world/createLandmarkModelGeometries.ts`      | joins a landmark model's parts into the geometry its landmarks are drawn as                                          |
 | `scripts/src/services/genshinAssets/witness/DerivedAssetLandmarkMap.ts`           | names each region's landmark meshes its camera is solved by, and gains the props entry, empty                        |
 | `packages/genshin-world/src/models/data/GameDataset.ts`                           | gains the props dataset                                                                                              |
