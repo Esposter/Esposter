@@ -25,6 +25,7 @@ import { getStreamBlobName } from "#src/services/genshinAssets/world/getStreamBl
 import { getTerrainSearchBlocks } from "#src/services/genshinAssets/world/getTerrainSearchBlocks";
 import { getTerrainTileNames } from "#src/services/genshinAssets/world/getTerrainTileNames";
 import { getWorldTileName } from "#src/services/genshinAssets/world/getWorldTileName";
+import { namePrefabMeshes } from "#src/services/genshinAssets/world/namePrefabMeshes";
 import { readAssetPathNames } from "#src/services/genshinAssets/world/readAssetPathNames";
 import { readCityAreas } from "#src/services/genshinAssets/world/readCityAreas";
 import { readDerivedPathNames } from "#src/services/genshinAssets/world/readDerivedPathNames";
@@ -138,11 +139,17 @@ export const deriveCapitalWorld = async (
   // An animator or a material named as a prefab can lie in a block of hundreds of thousands of layout files.
   // For example, Inazuma City's `00/15424869` and `00/02666572` are such blocks.
   const indexedNames = new Set(prefabNames.values());
-  const prefabMeshes = await readIndexedAssets(
-    ({ name, type }) => type === AssetType.Mesh && indexedNames.has(name),
-    GENSHIN_ANIMESTUDIO_OPTIONS,
+  const prefabMeshes = namePrefabMeshes(
+    await readIndexedAssets(({ type }) => type === AssetType.Mesh, GENSHIN_ANIMESTUDIO_OPTIONS),
+    indexedNames,
   );
-  const nameBlocksMap = await readPrefabBlocks(prefabMeshes, cabMap, ({ name }) => checkIsArchitectureName(name));
+  // A prefab that draws no mesh of its own name, as a tree draws its bark and leaves, is found as a building is
+  const meshNames = new Set(prefabMeshes.map(({ meshName }) => meshName));
+  const nameBlocksMap = await readPrefabBlocks(
+    prefabMeshes,
+    cabMap,
+    ({ name }) => checkIsArchitectureName(name) || !meshNames.has(name),
+  );
   const dumpedBlocks = [...new Set([...nameBlocksMap.values()].flat())];
   const meshBlocks = new Set(prefabMeshes.map(({ block }) => block));
   lines.push(
