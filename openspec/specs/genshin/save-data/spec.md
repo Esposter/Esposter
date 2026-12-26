@@ -134,6 +134,12 @@ A save the server has not acknowledged SHALL be kept in the browser under the ac
 - **WHEN** an older session receives an acknowledgement
 - **THEN** the older session SHALL leave the new journal intact
 
+#### Scenario: A replaced session writes a journal after the lease moved
+
+- **GIVEN** a replaced session wrote its pending save in this browser after the current session started
+- **WHEN** the current session has an unacknowledged save
+- **THEN** the current session's save SHALL replace that journal
+
 #### Scenario: The next start adopts a journal of the session it replaced
 
 - **GIVEN** a journal holds an unacknowledged save

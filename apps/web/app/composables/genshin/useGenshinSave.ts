@@ -1,3 +1,4 @@
+/* oxlint-disable no-restricted-properties -- runtime: the offline save is read and written past the page's watchers */
 import type { GenshinSave } from "genshin-world/save";
 
 import { AwaitedReason } from "#src/models/shared/AwaitedReason";
@@ -51,6 +52,8 @@ export const useGenshinSave = async () => {
   // Start Or save acknowledged it, which the next save is conditioned on
   let sessionId = "";
   let etag: string | undefined;
+  // The session this page's start replaced, whose journal gives way to this page's whichever page opened first
+  let previousSessionId: string | undefined;
   // The save the page holds, and the JSON of the save the account or the browser last stored, so an unchanged save is
   // Never sent again. This is not `useSave`'s skip: its baseline is the state it was handed, while this one is the
   // Account's save as the start read it, which the journal and the lease's ETag are kept against, sent through a single
@@ -78,6 +81,7 @@ export const useGenshinSave = async () => {
 
     setServerClockOffset(outcome.result.serverNow, sentAt, Date.now());
     sessionId = outcome.result.sessionId;
+    previousSessionId = outcome.result.previousSessionId;
     etag = outcome.result.etag;
     return outcome.result;
   };
@@ -119,16 +123,21 @@ export const useGenshinSave = async () => {
   const retryStart = () => {
     retryStartNow?.();
   };
+  // Session ids are UUIDv7s, so they sort by when their pages opened. A journal this page did not read or write is kept
+  // Only when a newer session wrote it, so a replaced page's late write never stops the lease holder journaling
+  const checkIsNewerJournal = (stored: string) => {
+    const journal = parseGenshinJournal(stored);
+    return journal !== undefined && journal.sessionId !== previousSessionId && journal.sessionId > sessionId;
+  };
   // The journal holds the save the account has not acknowledged, and is cleared once it has. A page can be closed the
   // Moment it is hidden, so the journal is written at once rather than sent, and the next start adopts it only when it
   // Replaced the session that wrote it. Each save is journaled before it is sent, so the journal is never older than a
   // Save the account may hold
   const updateJournal = (save?: GenshinSave) => {
     getResult(() => {
-      // oxlint-disable-next-line no-restricted-properties -- runtime: offline saves outlive the page's watchers
       const storage = window.localStorage;
       const stored = storage.getItem(journalKey);
-      if (stored !== null && stored !== journalJson) return;
+      if (stored !== null && stored !== journalJson && checkIsNewerJournal(stored)) return;
 
       const next = save ? JSON.stringify({ save, sessionId }) : null;
       if (stored === next) return;
@@ -213,10 +222,7 @@ export const useGenshinSave = async () => {
       async (start) => {
         if (!start) return;
         // Read at the start's answer because another window could have written during the request.
-        journalJson = getResult(
-          // oxlint-disable-next-line no-restricted-properties -- runtime: read the offline save at lease acquisition
-          () => window.localStorage.getItem(journalKey),
-        )
+        journalJson = getResult(() => window.localStorage.getItem(journalKey))
           .orTee(console.error)
           .unwrapOr(null);
         const journal = parseGenshinJournal(journalJson);
