@@ -98,6 +98,18 @@ describe(createLandmarkCollider, () => {
     expect(capsulePush?.normal.z).toBeCloseTo(1, 6);
   });
 
+  test("lets a capsule through a passable copy", () => {
+    expect.hasAssertions();
+
+    const landmarkCollider = createLandmarkCollider();
+    landmarkCollider.syncPlacedGeometries("", [
+      { geometry: createBarGeometry(), isPassable: true, matrices: [new Matrix4()] },
+    ]);
+    const insideBar = new Capsule(new Vector3(5, 0, 0), new Vector3(5, 0.25, 0), RADIUS);
+
+    expect(landmarkCollider.pushCapsule(insideBar)).toBeUndefined();
+  });
+
   test("casts a sphere onto the copies last placed and none placed before", () => {
     expect.hasAssertions();
 

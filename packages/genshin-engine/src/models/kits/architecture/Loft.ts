@@ -4,11 +4,13 @@
 // Then its foot's cap and its head's. All of them are drawn unless `faces` names the ones that are, as an open wall
 // Draws one face of its box. A loft of one ring is a sheet, its two caps its two sides. The rotation turns the loft's
 // Axis from upright, and its lengths are in metres in the frame it is turned into. Its faces that look up are drawn in
-// `upColor` where it holds one, as snow lies on a ledge, and a window or a lamp gives off its `glow`, in linear light
+// `upColor` where it holds one, as snow lies on a ledge, and a window or a lamp gives off its `glow`, in linear light.
+// A passable one, such as a tree's crown, is walked through
 export interface Loft {
   color: number;
   faces?: number[] | undefined;
   glow?: [red: number, green: number, blue: number] | undefined;
+  isPassable?: boolean | undefined;
   outline: [x: number, z: number][];
   rings: LoftRing[];
   rotation: [x: number, y: number, z: number, w: number];

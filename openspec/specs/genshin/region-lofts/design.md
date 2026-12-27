@@ -6,9 +6,11 @@ A region drawn this way has no building kit. The game places each of its buildin
 
 ```mermaid
 flowchart TD
-  WI["The region's witness: each placement, its mesh and materials"] --> FA{"A built, a solid tree's or a rock mesh?"}
+  WI["The region's witness: each placement, its mesh and materials"] --> FA{"A built, a tree's or a rock mesh?"}
   FA -->|"no"| LEFT["Left to the plants, the ground or the undrawn kinds"]
-  FA -->|"yes"| PIECE["The mesh split into the pieces its triangles join into"]
+  FA -->|"a tree's leaves"| CROWN["One crown, a slice of its height at a time"]
+  CROWN --> REC
+  FA -->|"yes, and solid"| PIECE["The mesh split into the pieces its triangles join into"]
   PIECE --> TRY["One loft tried in each frame, its faces off the mesh dropped"]
   TRY --> OK{"Lies on the piece, both ways?"}
   OK -->|"no"| HALVE["The piece halved across its longest axis"]
@@ -25,9 +27,9 @@ flowchart TD
 - **Only the faces on the game's surface are drawn.** A loft is closed where the game's piece is open, so a face is kept only where most of it lies on the piece and looks the way the piece does. That leaves an arch open, and draws a wall seen from one side with one side (`selectCoveredFaces`).
 - **Distances are exact.** The two surfaces are compared both ways by each sampled point's distance to the other surface's nearest triangle, not to its nearest sample, since a wall fifty metres long is sampled too sparsely for that (`createSurfaceDistance`).
 - **A piece one loft cannot hold is halved.** Where too many points lie off the piece, it is halved across its longest axis and each half is fitted again, and the halves are kept only where they bring its distance, or the share of its points left off, well under the whole's. Surface no half could be fitted to counts as wholly missed, so a piece is never improved by losing part of it (`fitMeshLofts`). The settings are constants beside each other, `LOFT_MIN_TOLERANCE` first, and trade the triangles drawn against the match.
-- **The colour is what the material's shader draws.** Each loft takes the mean of its piece's points, each read as the program the game compiles for its material computes it: a building's by `createMaterialPaintReader`, and a cliff's, a rock's or a tree's snow by `createStonePaintReader`. A region drawn so needs no palette. Both shaders are described in [game data formats](../game-data-formats/design.md).
+- **The colour is what the material's shader draws.** Each loft takes the mean of its piece's points, each read as the program the game compiles for its material computes it: a building's by `createMaterialPaintReader`, a cliff's, a rock's or a tree's snow by `createStonePaintReader`, and a leaf's by `createLeafPaintReader`. A region drawn so needs no palette. The shaders are described in [game data formats](../game-data-formats/design.md).
 - **Snow is a second colour.** A loft holds the colour of its faces that look up apart from the rest, so a roof is white over a bare wall. How far the snow covers a point is the shaders' own height blend (`createHeightBlend`), under the mask that lets it lie on what looks up (`createCoverMaskReader`).
-- **A tree is lofts where the game models it solid.** Snezhnaya's pines are a trunk and boughs under snow, with no leaf, and stand in the record like a building. A tree's leaves are cards cut by their texture, which a loft cannot hold, and are left to the plants.
+- **A tree is its trunk and one loft for its leaves.** The trunk is fitted like a building. The leaves are cards cut by their texture, which no loft can lie on, so `fitCrownLoft` reads the crown off points of the cards the texture leaves, a slice of its height at a time. A conifer's slices are tiers, each drawn in under the next one's skirt, and any other crown runs smoothly through them. Its colour is the mean of the outer leaves', the ones seen. A crown is passable: it is drawn, and stops neither the body nor the camera (`isPassable`).
 - **A window or a lamp is a loft that glows.** The faces the game's mask lights are fitted as pieces of their own, each with the light it gives off: a lamp's emission, or a window's room in its midnight tint and under its own light. The world draws them in a second mesh whose material adds that light as the stars come out (`LightUniforms.lampStrength`).
 - **Lamps light the city round them.** Each glowing part is one lamp at every place it stands (`toLamps`). `computeLampGrid` sums their light into a coarse grid as a region comes in reach, falling with the square of the distance to none at `LAMP_REACH`, and the lofts' material reads the grid by where each face stands, so a thousand lamps cost a frame one texture read. The share of it a wall takes, `LAMP_LIGHT_SHARE`, is provisional.
 - **One mesh, one material, one program.** `createPlacedMesh` puts every shape and every placement in one batched mesh. Each placement is culled on its own for the camera and for each of the sun's cascades, and the copies of one shape in view are one instanced draw.
@@ -41,9 +43,12 @@ flowchart TD
 | `scripts/src/services/genshinAssets/fit/createRegionLoftsFit.ts`      | A region's fit: every mesh drawn as lofts, and each place it stands |
 | `scripts/src/services/genshinAssets/fit/checkIsLoftMesh.ts`           | Which of the game's meshes are drawn as lofts                       |
 | `scripts/src/services/genshinAssets/fit/fitMeshLofts.ts`              | One mesh as its lofts, piece by piece                               |
+| `scripts/src/services/genshinAssets/fit/fitCrownLoft.ts`              | A tree's leaves as one loft                                         |
 | `scripts/src/services/genshinAssets/fit/fitLoft.ts`                   | One piece as one loft along a frame's axis                          |
 | `scripts/src/services/genshinAssets/fit/createMaterialPaintReader.ts` | What a building's material draws and gives off at a point           |
 | `scripts/src/services/genshinAssets/fit/createStonePaintReader.ts`    | What a stone's material draws at a point                            |
+| `scripts/src/services/genshinAssets/fit/createLeafPaintReader.ts`     | What a leaf's material draws at a point                             |
+| `scripts/src/services/genshinAssets/fit/readLeafPalette.ts`           | A species' colours out of the game's table of them                  |
 | `scripts/src/services/genshinAssets/fit/createHeightBlend.ts`         | How two layers meet along their heights                             |
 | `scripts/src/services/genshinAssets/fit/createCoverMaskReader.ts`     | Where a material lets its snow lie                                  |
 | `packages/genshin-engine/src/kits/architecture/computeLoftSurface.ts` | Lofts as a flat-lit surface                                         |
@@ -57,6 +62,8 @@ flowchart TD
 
 - **Fitted lofts, not the game's meshes.** The game's own meshes were rejected, since nothing taken from the game ships ([derived assets](../derived-assets/design.md)). A loft holds the measures our kit takes and no vertex of the part.
 - **Lofts over boxes for rocks too.** The other regions' rocks are hulls of one-metre boxes. One loft lies nearer a cliff than its boxes do, in about a hundred triangles, so a region with a lofts record has no rocks record.
+- **One pattern for what lofts stand for.** `LOFT_MESH_REGEX` `packages/genshin-world/src/services/constants.ts` names the game's families of meshes, and both the fit and the world's claim on the game's scene read it, so neither can draw or claim a kind the other does not.
+- **One loft a crown over a bough at a time.** A city's wood is a thousand trees, and boughs fitted singly would draw as many triangles as the city. A species drawn with its own leaves is the [trees'](../trees/design.md) work.
 - **One batched mesh over an instanced mesh for each part.** Hundreds of instanced meshes would each need a material and a program of their own under the engine's culling.
 - **A record's own page over the kits' page.** A kit is generated from options and a loft is fitted, and a region has one or the other.
 
@@ -68,5 +75,7 @@ flowchart TD
 - **Some walls stand in their material's plain colour.** A material under "ENABLE_MPB_ON" can take a colour for each building from the scene's own tables, "SceneMpbTemplateConfig" and "SceneMpbVariantConfig", which are keyed by the prefab and the object. No block of the install read so far holds the city's rows of them, so the station's red walls are drawn grey.
 - **The ice's own light is not drawn.** The stone shader lets thin ice glow faintly in its hollows, and gives snow a glitter, and neither is read.
 - **A cliff is drawn as from afar.** The stone shader fades its layers with distance, and a loft holds one colour, so it takes the colours past the fade.
-- **The lights the game places are not drawn.** The light over the palace is cast by lights of its own, which the layout does not hold, and only the windows and lamps on the parts are lit.
+- **The city's glows are not drawn.** The light over the palace and up its walls is a few hundred soft discs turned to the camera, "Eff_Stages_Lighting_GlowPro_MPB_01_Vo", with god rays beside them. The layout holds where each stands, and its colour is in the same unread tables, so only the windows and lamps on the parts are lit.
+- **A tree wears its species' own colours.** The scene's tables can give a tree another palette by its place, and none is read, so every birch is drawn in one.
+- **Some of the ground is missing.** Ledges and hollows are sculpted over the terrain's tiles as meshes of their own, "TerrainMesh", painted by a splat map, and the roots, "Stem", by a stone shader without a normal map. Neither paint is read, so neither is drawn.
 - **Every lamp is lit by the hour.** The game lights some of them by day too, or lets them breathe, by the material's "EMISSION_TYPE".

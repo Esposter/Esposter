@@ -3,7 +3,7 @@
 // Material and a pool of water, under one sun with god rays, drawn through the engine's post chain. It measures the
 // Engine alone and is not any game's content
 import { createDrawOrderCheck } from "#src/services/engineProbe/page/createDrawOrderCheck";
-import { getQuantile } from "#src/services/genshinParity/page/getQuantile";
+import { getQuantile } from "#src/services/shared/getQuantile";
 import { getOrCreate, getResultAsync, InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import {
   createFogUniforms,

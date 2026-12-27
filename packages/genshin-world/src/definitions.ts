@@ -132,6 +132,7 @@ export { ArtifactMainAffixWeightMap } from "#src/services/artifact/constants";
 export { TALENT_START_LEVEL, TALENT_START_LEVELS, TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 export { createTalentLevelMap } from "#src/services/character/createTalentLevelMap";
 export { COMMISSION_RANK_BAND_COUNT, COMMISSION_RANK_BAND_SIZE } from "#src/services/commission/constants";
+export { LOFT_MESH_REGEX } from "#src/services/constants";
 export { ORIGINAL_RESIN_ITEM_ID } from "#src/services/crafting/constants";
 export { getGameDataObjectName } from "#src/services/data/getGameDataObjectName";
 export { checkIsDomainKindOpenOnDay } from "#src/services/domains/checkIsDomainKindOpenOnDay";

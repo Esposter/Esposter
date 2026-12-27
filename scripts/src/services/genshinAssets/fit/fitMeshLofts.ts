@@ -22,7 +22,7 @@ import {
   LOFT_SEED,
   LOFT_TOLERANCE_SHARE,
 } from "#src/services/genshinAssets/shared/constants";
-import { computeMean } from "#src/services/recreation/statistics/computeMean";
+import { computeMeanVector } from "#src/services/shared/computeMeanVector";
 import { mapVector } from "#src/services/shared/mapVector";
 import { takeOne } from "@esposter/shared";
 import { createSeededRandom, LOFT_UP_NORMAL } from "genshin-engine";
@@ -35,8 +35,6 @@ const GLOW_WEIGHTS: readonly Vector[] = [
   [1 / 6, 2 / 3, 1 / 6],
   [1 / 6, 1 / 6, 2 / 3],
 ];
-const meanVector = (vectors: readonly Vector[]): Vector =>
-  mapVector((channel) => computeMean(vectors.map((vector) => vector[channel])));
 
 interface FittedPiece extends FittedLoft, LoftPieceError {
   faceIndices: number[];
@@ -87,7 +85,7 @@ export const fitMeshLofts = (
   );
   const color = new Color();
   const toHex = (paints: readonly SurfacePaint[]): number =>
-    color.setRGB(...meanVector(paints.map(({ colour }) => colour))).getHex();
+    color.setRGB(...computeMeanVector(paints.map(({ colour }) => colour))).getHex();
   return components
     .filter((faceIndices) => computeMeshArea(selectFaces(faceIndices)) >= minArea)
     .flatMap((faceIndices) => fitPieces(faceIndices, LOFT_MAX_DEPTH))
@@ -102,7 +100,7 @@ export const fitMeshLofts = (
       const ups = paints.filter(({ isUp }) => isUp);
       const sideColor = toHex(sides.length > 0 ? sides : ups);
       const upColor = toHex(ups.length > 0 ? ups : sides);
-      const meanGlow = meanVector(paints.map((paint) => paint.glow));
+      const meanGlow = computeMeanVector(paints.map((paint) => paint.glow));
       const glow = mapVector((channel) => roundFitted(meanGlow[channel]));
       return {
         color: sideColor,

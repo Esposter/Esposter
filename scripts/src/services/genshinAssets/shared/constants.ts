@@ -514,6 +514,15 @@ export const LOFT_CORNER_AREA_SHARE = 0.01;
 export const LOFT_MAX_CUTS = 24;
 export const LOFT_MIN_CUT_HEIGHT = 0.25;
 export const LOFT_OUTLINE_DECIMALS = 3;
+// A tree's crown is read off this many points of its leaf cards, in this many slices of its height. A slice's ring
+// Leaves out this share of its leaves at each side, the stray tips, and a conifer's tier is drawn in to this share of
+// The next one's width at its head. The rings are thinned to the ones the profile bends at by a share of the crown's
+// Height
+export const CROWN_SAMPLE_COUNT = 4096;
+export const CROWN_SLICE_COUNT = 9;
+export const CROWN_EDGE_SHARE = 0.04;
+export const CROWN_TIER_HEAD_SHARE = 0.5;
+export const CROWN_TOLERANCE_SHARE = 0.01;
 // How far a ratio's cross-ratio in the fitted data may stray from its reference's: a pixel off at each end of widths
 // About two hundred pixels across moves it by about a hundredth
 export const ARRANGEMENT_CROSS_RATIO_TOLERANCE = 0.01;

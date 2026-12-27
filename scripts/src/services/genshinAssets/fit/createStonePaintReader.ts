@@ -11,6 +11,7 @@ import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurf
 import { MAIN_COLOUR_PROPERTY } from "#src/services/genshinAssets/shared/constants";
 import { BYTE } from "#src/services/shared/constants";
 import { mapVector } from "#src/services/shared/mapVector";
+import { mixVectors } from "#src/services/shared/mixVectors";
 import { toLinear } from "#src/services/shared/toLinear";
 import { takeOne } from "@esposter/shared";
 import { MathUtils } from "three";
@@ -31,8 +32,6 @@ const MULTIPLY_GAIN = 4;
 const LUMINANCE_WEIGHTS: Vector = [0.0397, 0.458, 0.0061];
 const WHITE: Vector = [1, 1, 1];
 const NONE: Vector = [0, 0, 0];
-const mix = (from: Readonly<Vector>, to: Readonly<Vector>, share: number): Vector =>
-  mapVector((channel) => MathUtils.lerp(takeOne(from, channel), takeOne(to, channel), share));
 const computeLuminance = (colour: Readonly<Vector>): number =>
   colour.reduce((sum, value, channel) => sum + value * takeOne(LUMINANCE_WEIGHTS, channel), 0);
 const toCorner = ([x, y]: readonly [number, number], tiling: readonly number[] = [1, 1, 0, 0]): [number, number] => [
@@ -94,7 +93,7 @@ export const createStonePaintReader = (
       else if (blend === DARKER_BLEND) blended = computeLuminance(drawn) < computeLuminance(colour) ? drawn : colour;
       const farShare = Math.min(getFloat(`_DisFadeNear${suffix}`), Math.max(getFloat(`_DisFadeFar${suffix}`), 0));
       const painted = vertexColour[getFloat(`_StoneVertColorChannel${suffix}`)] ?? 1;
-      return mix(colour, blended, farShare * (1 + getFloat(`_StoneVertColAffectType${suffix}`) * (painted - 1)));
+      return mixVectors(colour, blended, farShare * (1 + getFloat(`_StoneVertColAffectType${suffix}`) * (painted - 1)));
     }, stone);
   const getIced = (stone: Vector, thicknessShare: number): Vector => {
     const read = (
@@ -114,10 +113,10 @@ export const createStonePaintReader = (
     const readThickness = (offset?: number) =>
       read(thicknessShare, ThicknessRange, ThicknessSoftness, ThicknessStrength, offset);
     const readHollow = (offset?: number) => read(1 - thicknessShare, AoRange, AoSoftness, AoStrength, offset);
-    const body = mix(thinIce, thickIce, readThickness(getFloat(ThicknessColorOffset)));
-    const hollow = mix(shallowIce, deepIce, readHollow(getFloat(AoColorOffset)));
-    const iced = mix(mix(stone, body, readThickness()), hollow, readHollow());
-    return mix(iced, stone, getFloat(StoneShaderProperty.IceBlend));
+    const body = mixVectors(thinIce, thickIce, readThickness(getFloat(ThicknessColorOffset)));
+    const hollow = mixVectors(shallowIce, deepIce, readHollow(getFloat(AoColorOffset)));
+    const iced = mixVectors(mixVectors(stone, body, readThickness()), hollow, readHollow());
+    return mixVectors(iced, stone, getFloat(StoneShaderProperty.IceBlend));
   };
   // The share of a point its snow covers. The shader scatters the snow's edge by dither, so what shows is the part of
   // The dither its cover passes
@@ -130,7 +129,7 @@ export const createStonePaintReader = (
       ? sampleSurfaceTexture(normal, toCorner(point.uv, colors[StoneShaderProperty.NormalTiling]))
       : { colour: mapVector(() => BYTE / 2), coverage: 1 };
     const ramp = (2 * normalTexel[2]) / BYTE;
-    const stone = getLayered(ramp < 1 ? mix(dark, base, ramp) : mix(base, light, ramp - 1), point);
+    const stone = getLayered(ramp < 1 ? mixVectors(dark, base, ramp) : mixVectors(base, light, ramp - 1), point);
     const thicknessShare = thickness ? sampleSurfaceTexture(thickness, point.uv).colour[0] / BYTE : coverage;
     const bare = isIce ? getIced(stone, thicknessShare) : stone;
     const coverShare = getCoverShare(point);

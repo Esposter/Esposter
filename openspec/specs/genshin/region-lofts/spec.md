@@ -1,6 +1,6 @@
 ## Purpose
 
-A region drawn from the game's own placements: its buildings, streets, viaducts, lamps, furnishings, rocks and cliffs, each as simple lofted shapes fitted to the game's own part and standing at every place the game stands it. Snezhnaya is the first region drawn this way.
+A region drawn from the game's own placements: its buildings, streets, viaducts, lamps, furnishings, trees, rocks and cliffs, each as simple lofted shapes fitted to the game's own part and standing at every place the game stands it. Snezhnaya is the first region drawn this way.
 
 ## Requirements
 
@@ -40,6 +40,16 @@ The body and the camera SHALL be stopped by a drawn part as they are by a landma
 - **GIVEN** a part turned a quarter about the upright
 - **WHEN** the body overlaps it
 - **THEN** the body is pushed out of the part where it stands
+
+### Requirement: A tree's leaves are walked through
+
+A tree's leaves SHALL be drawn as a crown over its trunk, and SHALL stop neither the body nor the camera.
+
+#### Scenario: Lets a capsule through a passable copy
+
+- **GIVEN** a tree's crown standing where the body is
+- **WHEN** the body moves through it
+- **THEN** the body is not pushed out
 
 ### Requirement: Parts are drawn only while their region is in reach
 

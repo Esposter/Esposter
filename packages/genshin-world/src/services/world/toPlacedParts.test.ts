@@ -1,4 +1,5 @@
 import type { LandmarkModel } from "#src/models/world/LandmarkModel";
+import type { Loft } from "genshin-engine";
 
 import { toPlacedParts } from "#src/services/world/toPlacedParts";
 import { takeOne } from "@esposter/shared";
@@ -37,5 +38,29 @@ describe(toPlacedParts, () => {
     expect(glowing).toHaveLength(0);
     expect(plain).toHaveLength(1);
     expect(takeOne(plain).matrices).toHaveLength(2);
+  });
+
+  test("keeps the lofts a body walks through apart from the solid ones", () => {
+    expect.hasAssertions();
+
+    const loft: Loft = {
+      color: 0,
+      outline: [
+        [0, 0],
+        [0, 1],
+        [1, 0],
+      ],
+      rings: [
+        [0, 0, 0, 1, 1],
+        [1, 0, 0, 1, 1],
+      ],
+      rotation: [0, 0, 0, 1],
+    };
+    const { plain } = toPlacedParts({
+      parts: { [MESH]: { lofts: [loft, { ...loft, isPassable: true }] } },
+      placements: [placement],
+    });
+
+    expect(plain.map(({ isPassable }) => Boolean(isPassable))).toStrictEqual([false, true]);
   });
 });

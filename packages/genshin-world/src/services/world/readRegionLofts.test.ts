@@ -1,7 +1,10 @@
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { createWorldGroundPaint } from "#src/services/world/createWorldGroundPaint";
 import { readCatalogue } from "#src/services/world/readCatalogue";
+import { readRegionGroundPaint } from "#src/services/world/readRegionGroundPaint";
 import { readRegionLofts } from "#src/services/world/readRegionLofts";
 import { takeOne } from "@esposter/shared";
+import { GroundLayer } from "genshin-engine";
 import { computeOutlineDistance } from "genshin-engine/pure";
 import { Color } from "three";
 import { assert, describe, expect, test } from "vitest";
@@ -11,6 +14,9 @@ describe(readRegionLofts, () => {
   const STREET_AND_PALACE_PARTS = ["_Zuojiedao_", "_Youjiedao_", "_Chengbao_"];
   // The snow pines and the bare ones, by the names the game gives them
   const PINE_REGEX = /_Tree_Common_(?:ChiSong|XueSong)_/u;
+  // The white birches, by the name the game gives them, and how far across a wood of them reaches
+  const BIRCH_REGEX = /_Tree_Common_BaiHua_/u;
+  const WOOD_METRES = 120;
 
   test("snezhnograd's main street is drawn in Everfrozen Earth", async () => {
     expect.hasAssertions();
@@ -60,6 +66,31 @@ describe(readRegionLofts, () => {
     expect(trunkColors).not.toHaveLength(0);
     // A trunk is darker than half the snow's own light
     expect(trunkColors.every(({ g }) => g < 0.18)).toBe(true);
+  });
+
+  test("a birch forest stands in snow", async () => {
+    expect.hasAssertions();
+
+    const [record, groundPaint] = await Promise.all([
+      readRegionLofts(GAME_DATA_LOCAL_BASE_URL, "snezhnaya"),
+      readRegionGroundPaint(GAME_DATA_LOCAL_BASE_URL, "snezhnaya"),
+    ]);
+    assert.exists(record);
+    assert.exists(groundPaint);
+    const birches = record.placements.filter(({ mesh }) => BIRCH_REGEX.test(mesh) && mesh.includes("_Bark_"));
+    const [firstBirch] = birches;
+    assert.exists(firstBirch);
+    const wood = birches.filter(
+      ({ position: [x, , z] }) => Math.hypot(x - firstBirch.position[0], z - firstBirch.position[2]) < WOOD_METRES,
+    );
+    const trunkColors = birches.flatMap(({ mesh }) => takeOne(record.lofts, mesh).map(({ color }) => new Color(color)));
+    const { getWeights } = createWorldGroundPaint(groundPaint, [], "#000000", 0);
+    const snowShares = wood.map(({ position: [x, y, z] }) => getWeights(y, 0, x, z)[GroundLayer.Snow]);
+
+    expect(wood.length).toBeGreaterThan(30);
+    // A birch's bark is lighter than the snow's own light in shade
+    expect(trunkColors.every(({ g }) => g > 0.35)).toBe(true);
+    expect(Math.min(...snowShares)).toBeGreaterThan(0.5);
   });
 
   test("a region with no lofts record has none", async () => {

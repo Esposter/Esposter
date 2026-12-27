@@ -15,6 +15,7 @@ export const loftSchema = z.object({
   color: z.int().nonnegative(),
   faces: z.array(z.int().nonnegative()).optional(),
   glow: transformTupleShape.position.optional(),
+  isPassable: z.boolean().optional(),
   outline: z.array(z.tuple([z.number(), z.number()])).min(3),
   rings: z.array(loftRingSchema).min(1),
   rotation: transformTupleShape.rotation,

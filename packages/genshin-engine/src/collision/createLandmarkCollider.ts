@@ -191,7 +191,8 @@ export const createLandmarkCollider = (): LandmarkCollider => {
       syncVolumes();
     },
     syncPlacedGeometries: (owner: string, placedGeometries: readonly PlacedGeometry[]) => {
-      const placedVolumes = placedGeometries.flatMap(({ geometry, matrices }) => {
+      const placedVolumes = placedGeometries.flatMap(({ geometry, isPassable, matrices }) => {
+        if (isPassable) return [];
         if (!geometry.boundingBox) geometry.computeBoundingBox();
         const { boundingBox } = geometry;
         if (!boundingBox || boundingBox.isEmpty()) return [];

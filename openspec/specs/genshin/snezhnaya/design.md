@@ -1,6 +1,6 @@
 # Snezhnaya
 
-Snezhnaya's region is specified in [its proposal](../../../changes/genshin-snezhnaya/design.md), and the parts below are the built ones. Everfrozen Earth is drawn from the game's own placements: Snezhnograd with its palace, station, theatre and walls, the villages, the railway viaducts, the snow pines and the cliffs of ice are all [region lofts](../region-lofts/design.md), standing on the region's fitted ground. Its Kresnik's Torches stand where the official map marks them.
+Snezhnaya's region is specified in [its proposal](../../../changes/genshin-snezhnaya/design.md), and the parts below are the built ones. Everfrozen Earth is drawn from the game's own placements: Snezhnograd with its palace, station, theatre and walls, the villages, the railway viaducts and their track, the snow pines and birches, and the cliffs of ice are all [region lofts](../region-lofts/design.md), standing on the region's fitted ground. Its Kresnik's Torches stand where the official map marks them.
 
 ## How it works
 

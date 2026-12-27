@@ -2,10 +2,10 @@ import type { ParityPageOptions } from "#src/models/genshinParity/shared/ParityP
 import type { SceneBench } from "genshin-world/parity/models/SceneBench";
 
 import { WORLD_DRAW_TOLERANCE } from "#src/services/genshinParity/page/constants";
-import { getQuantile } from "#src/services/genshinParity/page/getQuantile";
 import { waitForStableDrawCalls } from "#src/services/genshinParity/page/waitForStableDrawCalls";
 import { PARITY_READY_TIMEOUT_MS } from "#src/services/genshinParity/shared/constants";
 import { openParityPage } from "#src/services/genshinParity/shared/openParityPage";
+import { getQuantile } from "#src/services/shared/getQuantile";
 import { InvalidOperationError, Operation, withFinalizerAsync } from "@esposter/shared";
 
 declare global {

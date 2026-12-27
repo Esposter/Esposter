@@ -1,10 +1,13 @@
 import type { MeshPaint } from "#src/models/genshinAssets/fit/MeshPaint";
 import type { PartSource } from "#src/models/genshinAssets/fit/PartSource";
 import type { ExportedMesh } from "#src/models/genshinAssets/shared/ExportedMesh";
+import type { Vector } from "#src/models/shared/Vector";
 import type { SceneMaterial } from "genshin-engine";
 
+import { LeafShaderProperty } from "#src/models/genshinAssets/fit/LeafShaderProperty";
 import { StoneShaderProperty } from "#src/models/genshinAssets/fit/StoneShaderProperty";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
+import { createLeafPaintReader } from "#src/services/genshinAssets/fit/createLeafPaintReader";
 import {
   createMaterialPaintReader,
   getMaterialTextureNames,
@@ -20,15 +23,28 @@ import { join } from "node:path";
 
 // A vertex's colour's channels, red, green, blue and alpha
 const COLOUR_SIZE = 4;
-// What a material draws at a point, by the shader it is saved for: the stone's, which alone reads a stone's normal map,
-// Or the building's
+// A vertex's normal's axes, its height the second
+const NORMAL_SIZE = 3;
+// A value read off a face's corners at a point, by the point's weights over them
+const weigh = (values: readonly number[], weights: Readonly<Vector>): number =>
+  values.reduce((sum, value, index) => sum + value * takeOne(weights, index), 0);
+// What a material draws at a point, by the shader it is saved for: the leaf's, which alone names a leaf's light colour,
+// The stone's, which alone reads a stone's normal map, or the building's
 const readMaterialPaint = async (
   assets: string,
   material: SceneMaterial,
 ): Promise<ReturnType<typeof createMaterialPaintReader>> => {
   const readNamedTexture = (name?: string) =>
     name ? readOptionalTexture(join(assets, AssetType.Texture2D, `${name}.png`)) : Promise.resolve(undefined);
-  const { textures } = material;
+  const { colors, textures } = material;
+  if (colors[LeafShaderProperty.LightColor]) {
+    const [diffuse, masks, palettes] = await Promise.all(
+      [LeafShaderProperty.Diffuse, LeafShaderProperty.Masks, LeafShaderProperty.Palettes].map((slot) =>
+        readNamedTexture(textures[slot]?.name),
+      ),
+    );
+    return createLeafPaintReader(material, { diffuse, masks, palettes });
+  }
   const normalName = textures[StoneShaderProperty.Normal]?.name;
   if (normalName) {
     const [normal, thickness, ...layers] = await Promise.all(
@@ -54,7 +70,7 @@ export const readMeshPaint = async (assets: string, { materials, mesh }: PartSou
     readObjMesh(join(assets, AssetType.Mesh, `${mesh}.obj`)),
     readFile(join(assets, AssetType.Mesh, `${mesh}.json`), "utf8"),
   ]);
-  const { m_Colors: vertexColours } = parseMachineJson<ExportedMesh>(exportedJson);
+  const { m_Colors: vertexColours, m_Normals: normals } = parseMachineJson<ExportedMesh>(exportedJson);
   if (materials.length === 0) throw new InvalidOperationError(Operation.Read, mesh, "draws with no exported material");
   const readers = await Promise.all(materials.map((material) => readMaterialPaint(assets, material)));
   const groupMaterialMap = new Map(
@@ -64,16 +80,35 @@ export const readMeshPaint = async (assets: string, { materials, mesh }: PartSou
     faces,
     readFacePaint: (face, weights, up) => {
       const corners = takeOne(faceUvs, face).map((uv): readonly [number, number] => uvs[uv] ?? [0, 0]);
-      const weigh = (values: readonly number[]): number =>
-        values.reduce((sum, value, index) => sum + value * takeOne(weights, index), 0);
       const vertexColour = Array.from({ length: COLOUR_SIZE }, (_channel, channel) =>
-        weigh(takeOne(faces, face).map((vertex) => vertexColours?.[vertex * COLOUR_SIZE + channel] ?? 1)),
+        weigh(
+          takeOne(faces, face).map((vertex) => vertexColours?.[vertex * COLOUR_SIZE + channel] ?? 1),
+          weights,
+        ),
       );
       return takeOne(
         readers,
         groupMaterialMap.get(takeOne(faceGroups, face)) ?? 0,
-      )({ up, uv: [weigh(corners.map(([u]) => u)), weigh(corners.map(([, v]) => v))], vertexColour });
+      )({
+        up,
+        uv: [
+          weigh(
+            corners.map(([u]) => u),
+            weights,
+          ),
+          weigh(
+            corners.map(([, v]) => v),
+            weights,
+          ),
+        ],
+        vertexColour,
+      });
     },
+    readUp: (face, weights) =>
+      weigh(
+        takeOne(faces, face).map((vertex) => normals[vertex * NORMAL_SIZE + 1] ?? 0),
+        weights,
+      ),
     vertices: vertices.map((vertex) => toRightHanded(vertex)),
   };
 };
