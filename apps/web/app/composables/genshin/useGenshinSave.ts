@@ -26,6 +26,11 @@ import {
 import { v7 } from "uuid";
 import { z } from "zod";
 
+// Let the reloaded page claim the lease directly so it can adopt the last holder's journal.
+const takeBack = () => {
+  window.location.reload();
+};
+
 // The save the Genshin page plays, loaded before the world is made. Signed in, it is the account's blob under the lease
 // The start took, and the page waits on its loading screen until that start takes; signed out, it is this browser's
 // Copy. A change is saved on the clock's autosave cadence, at once after a grant, and when the page is left. The
@@ -313,10 +318,6 @@ export const useGenshinSave = async () => {
   // The world's save is its whole state, kept as the latest for the next save to send
   const onWorldSave = (save: GenshinSave) => {
     latestSave = save;
-  };
-  // Let the reloaded page claim the lease directly so it can adopt the last holder's journal.
-  const takeBack = () => {
-    window.location.reload();
   };
 
   return {

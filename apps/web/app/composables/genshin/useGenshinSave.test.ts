@@ -174,7 +174,7 @@ describe(useGenshinSave, () => {
     expect.hasAssertions();
 
     const reload = vi.spyOn(window.location, "reload").mockImplementation(noop);
-    const start = vi.fn(() => startResult());
+    const start = vi.fn<() => StartGenshinResult>(() => startResult());
     trpcMsw.genshin.startGenshin.mutation(start);
     const page = await mountGenshinSave();
     await until(page.isSaveLoaded).toBe(true);
@@ -183,7 +183,7 @@ describe(useGenshinSave, () => {
     await flushPromises();
 
     expect(reload).toHaveBeenCalledExactlyOnceWith();
-    expect(start).toHaveBeenCalledOnce();
+    expect(start).toHaveBeenCalledTimes(1);
   });
 
   test("a full browser keeps the last recovery copy while the server save is pending", async () => {
