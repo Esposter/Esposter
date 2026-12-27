@@ -38,7 +38,9 @@ flowchart TD
 - **The jump list and the pin list are for the keyboard and a screen reader.** The game shows no list, so the jumps are a visually hidden list beside the map, each landmark a button carrying its area's name and its kind in the game's own words, grouped under its region's name `packages/genshin-world/src/components/Map/JumpList/Index.vue`. Beside it every pin is a button, with one more that offers a pin at the view's centre `packages/genshin-world/src/components/Map/PinList/Index.vue`. The drawing itself is hidden from a screen reader `packages/genshin-world/src/components/Map/Overlay/Index.vue`, since the list says everything it jumps to. Focus starts on the overlay's close button `packages/genshin-world/src/components/Map/Overlay/Index.vue`.
 - **Every region, not only those in reach.** The map shows the whole continent, so `useWorldMapStore` `packages/genshin-world/src/store/world/map.ts` reads every region's landmarks file once, `packages/genshin-world/src/services/world/readRegionLandmarks.ts`, which holds the landmarks a jump lands at and no other, so the map reads no region's whole data file to list them. A region that fails is logged and left off the map.
 
-The map follows the pointer that started a primary-button press. Movement within the threshold leaves the view fixed. Crossing it applies the full displacement from the press and captures that pointer. A second pointer cannot move the map or end the gesture. Leaving the map before capture releases the press.
+The map follows the pointer that started a primary-button press. Movement within the threshold leaves the view fixed. Crossing it applies the full displacement from the press and captures that pointer. Leaving the map before capture releases the press. The zoom slider captures its pointer immediately. Each surface ignores other pointers until its own press ends.
+
+Losing capture on the map or slider ends its drag. A child can lose capture as the parent takes it, so each surface handles only its own capture loss. A completed pan still suppresses the click that follows release. An interrupted pan leaves the next click available.
 
 ## The jump
 

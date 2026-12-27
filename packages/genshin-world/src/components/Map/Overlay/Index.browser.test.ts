@@ -10,7 +10,7 @@ import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { computeRegionCentre } from "#src/services/map/computeRegionCentre";
 import { computeShownLockedLandmarks } from "#src/services/map/computeShownLockedLandmarks";
-import { MAP_DRAG_THRESHOLD_PIXELS } from "#src/services/map/constants";
+import { MAP_DRAG_THRESHOLD_PIXELS, MAP_VIEW_METRES_MAX, MAP_VIEW_METRES_MIN } from "#src/services/map/constants";
 import { MAX_MAP_PIN_COORDINATE } from "#src/services/save/constants";
 import { checkIsStatueKind } from "#src/services/statue/checkIsStatueKind";
 import { takeOne } from "@esposter/shared";
@@ -319,9 +319,58 @@ describe("mapOverlay", () => {
     expect(drawing.getAttribute("transform")).not.toBe(before);
 
     map.dispatchEvent(new PointerEvent("pointerup", { pointerId: 1 }));
+    map.dispatchEvent(new PointerEvent("lostpointercapture", { pointerId: 1 }));
     await pressMapCentre();
 
     expect(getPanelText()).toBeUndefined();
+  });
+
+  test("losing capture ends a pan and leaves the next press available", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props });
+    const map = document.querySelector(".map");
+    assert.exists(map);
+    vi.spyOn(map, "setPointerCapture").mockImplementation(() => {});
+    const drawing = map.querySelector(":scope > g");
+    assert.exists(drawing);
+    map.dispatchEvent(new PointerEvent("pointerdown", { pointerId: 1 }));
+    map.dispatchEvent(new PointerEvent("pointermove", { clientX: 50, pointerId: 1 }));
+    map.dispatchEvent(new PointerEvent("lostpointercapture", { pointerId: 1 }));
+    await nextTick();
+    const stopped = drawing.getAttribute("transform");
+    map.dispatchEvent(new PointerEvent("pointermove", { clientX: 100, pointerId: 1 }));
+    await nextTick();
+
+    expect(drawing.getAttribute("transform")).toBe(stopped);
+
+    await pressMapCentre();
+
+    expect(getPanelText()).toBeDefined();
+  });
+
+  test("the zoom slider follows only its first pointer until capture ends", async () => {
+    expect.hasAssertions();
+
+    const onUpdateMetres = vi.fn<(metres: number) => void>();
+    await render(MapOverlay, { props: { ...props, "onUpdate:metres": onUpdateMetres } });
+    const slider = document.querySelector(".zoom");
+    assert.exists(slider);
+    vi.spyOn(slider, "setPointerCapture").mockImplementation(() => {});
+    const { bottom, top } = slider.getBoundingClientRect();
+    slider.dispatchEvent(new PointerEvent("pointerdown", { clientY: top, pointerId: 1 }));
+    slider.dispatchEvent(new PointerEvent("pointerdown", { clientY: bottom, pointerId: 2 }));
+    slider.dispatchEvent(new PointerEvent("pointermove", { clientY: bottom, pointerId: 2 }));
+    slider.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 2 }));
+
+    expect(onUpdateMetres).toHaveBeenCalledExactlyOnceWith(MAP_VIEW_METRES_MIN);
+
+    slider.dispatchEvent(new PointerEvent("pointermove", { clientY: bottom, pointerId: 1 }));
+    slider.dispatchEvent(new PointerEvent("lostpointercapture", { pointerId: 1 }));
+    slider.dispatchEvent(new PointerEvent("pointermove", { clientY: top, pointerId: 1 }));
+
+    expect(onUpdateMetres).toHaveBeenCalledTimes(2);
+    expect(onUpdateMetres).toHaveBeenLastCalledWith(MAP_VIEW_METRES_MAX);
   });
 
   test("a drag never leaves the land behind", async () => {

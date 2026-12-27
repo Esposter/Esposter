@@ -46,7 +46,8 @@ export const useMapPan = (
   const onMapPointerUp = (event: PointerEvent) => {
     if (event.pointerId !== pointer?.pointerId) return;
     pointer = undefined;
-    if (event.type === "pointercancel") isDragged = false;
+    // Only a completed drag has a following click to suppress.
+    if (event.type !== "pointerup") isDragged = false;
   };
   // A drag that ends on a landmark is not a choice of it, so the click that follows it is stopped before the landmark
   const onMapClickCapture = (event: MouseEvent) => {

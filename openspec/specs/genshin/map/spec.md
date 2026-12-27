@@ -59,6 +59,18 @@ Dragging SHALL pan the map by the metres its pixels cover, and the wheel and the
 - **WHEN** another pointer presses, moves or cancels
 - **THEN** the view stays under the first pointer's control
 
+#### Scenario: A second pointer touches the zoom slider
+
+- **GIVEN** a pointer holding the zoom slider
+- **WHEN** another pointer presses, moves or cancels on the slider
+- **THEN** only the first pointer can change the zoom or finish the slide
+
+#### Scenario: A drag loses capture before release
+
+- **GIVEN** a pointer dragging the map or its zoom slider
+- **WHEN** the surface loses capture before the pointer is released
+- **THEN** further movement has no effect and the next press is available
+
 #### Scenario: Wheel zooms
 
 - **WHEN** the player turns the wheel on the map

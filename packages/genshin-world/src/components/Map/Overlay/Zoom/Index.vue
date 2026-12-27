@@ -4,6 +4,7 @@ import type { GameText } from "genshin-text";
 import { computeZoomMetresAtShare } from "#src/services/map/computeZoomMetresAtShare";
 import { computeZoomShare } from "#src/services/map/computeZoomShare";
 import { MAP_ZOOM_DRAWING_HEIGHT, MAP_ZOOM_TRACK_HEIGHT, MAP_ZOOM_TRACK_TOP } from "#src/services/map/constants";
+import { useEventListener } from "@vueuse/core";
 import { GameTextKey } from "genshin-text";
 import { useTemplateRef } from "vue";
 
@@ -14,25 +15,26 @@ interface Props {
 const metres = defineModel<number>("metres", { required: true });
 defineProps<Props>();
 const zoomTrack = useTemplateRef("zoomTrack");
-// Whether the slider is being dragged. It is not drawn, so it is a plain variable rather than state
-let isSlidingZoom = false;
+let zoomPointerId: number | undefined;
 const setZoomAtPointer = (clientY: number) => {
   if (!zoomTrack.value) return;
   const { height, top } = zoomTrack.value.getBoundingClientRect();
   const drawingY = ((clientY - top) / height) * MAP_ZOOM_DRAWING_HEIGHT;
   metres.value = computeZoomMetresAtShare((drawingY - MAP_ZOOM_TRACK_TOP) / MAP_ZOOM_TRACK_HEIGHT);
 };
-const onZoomPointerDown = (event: PointerEvent) => {
-  isSlidingZoom = true;
-  zoomTrack.value?.setPointerCapture(event.pointerId);
+useEventListener(zoomTrack, "pointerdown", (event) => {
+  if (zoomPointerId !== undefined || event.button !== 0 || !zoomTrack.value) return;
+  zoomTrack.value.setPointerCapture(event.pointerId);
+  zoomPointerId = event.pointerId;
   setZoomAtPointer(event.clientY);
-};
-const onZoomPointerMove = (event: PointerEvent) => {
-  if (isSlidingZoom) setZoomAtPointer(event.clientY);
-};
-const onZoomPointerUp = () => {
-  isSlidingZoom = false;
-};
+});
+useEventListener(zoomTrack, "pointermove", (event) => {
+  if (event.pointerId === zoomPointerId) setZoomAtPointer(event.clientY);
+});
+useEventListener(zoomTrack, ["pointerup", "pointercancel", "lostpointercapture"], (event) => {
+  if (event.type === "lostpointercapture" && event.target !== zoomTrack.value) return;
+  if (event.pointerId === zoomPointerId) zoomPointerId = undefined;
+});
 </script>
 
 <template>
@@ -42,10 +44,6 @@ const onZoomPointerUp = () => {
     :viewBox="`0 0 56 ${MAP_ZOOM_DRAWING_HEIGHT}`"
     role="group"
     :aria-label="gameText[GameTextKey.Zoom]"
-    @pointercancel="onZoomPointerUp()"
-    @pointerdown="(event) => onZoomPointerDown(event)"
-    @pointermove="(event) => onZoomPointerMove(event)"
-    @pointerup="onZoomPointerUp()"
   >
     <rect class="zoom-track" x="23" :y="MAP_ZOOM_TRACK_TOP" width="10" :height="MAP_ZOOM_TRACK_HEIGHT" rx="5" />
     <path class="zoom-stop" d="M 28 16.5 L 39.5 28 L 28 39.5 L 16.5 28 Z" />

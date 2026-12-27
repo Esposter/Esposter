@@ -269,6 +269,7 @@ watch(
       aria-hidden="true"
       @click="(event) => chooseOpenLand(event)"
       @click.capture="(event) => onMapClickCapture(event)"
+      @lostpointercapture.self="(event) => onMapPointerUp(event)"
       @pointercancel="(event) => onMapPointerUp(event)"
       @pointerdown="(event) => onMapPointerDown(event)"
       @pointerleave="(event) => onMapPointerUp(event)"
