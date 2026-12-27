@@ -5,6 +5,7 @@ import { useSky } from "#src/composables/useSky";
 import { RegionId } from "#src/models/shared/RegionId";
 import { SNEZHNAYA_SKY } from "#src/services/snezhnaya/snezhnayaSky";
 import { WINDRISE_SKY } from "#src/services/windrise/windriseSky";
+import { takeOne } from "@esposter/shared";
 import {
   createCloudShadowUniforms,
   createFogUniforms,
@@ -15,7 +16,7 @@ import {
   WEATHER_TRANSITION_SECONDS,
 } from "genshin-engine";
 import { DirectionalLight, HemisphereLight, Scene, Vector3 } from "three";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 import { effectScope, nextTick, ref } from "vue";
 
 const { useSceneFrame } = vi.hoisted(() => ({
@@ -31,6 +32,7 @@ const step = (delta: number) => {
 // The sky mounted in a region, its clock held so a frame moves no hour on
 const setUp = (startRegionId: "" | RegionId) => {
   const regionId = ref<"" | RegionId>(startRegionId);
+  const subareaId = ref("");
   const origin = new Vector3();
   const cloudShadowUniforms = createCloudShadowUniforms();
   const skyTargets: SkyTargets = {
@@ -47,6 +49,7 @@ const setUp = (startRegionId: "" | RegionId) => {
     useSky({
       checkIsHeld: () => true,
       getRegionId: () => regionId.value,
+      getSubareaId: () => subareaId.value,
       origin,
       scene: new Scene(),
       skyTargets,
@@ -55,7 +58,7 @@ const setUp = (startRegionId: "" | RegionId) => {
       windUniforms: createWindUniforms(),
     }),
   );
-  return { cloudShadowUniforms, origin, regionId, sky, skyTargets };
+  return { cloudShadowUniforms, origin, regionId, sky, skyTargets, subareaId };
 };
 
 describe(useSky, () => {
@@ -92,6 +95,31 @@ describe(useSky, () => {
       SNEZHNAYA_SKY.settings.fogStartDistance,
     ]);
     expect(baseHeight.value).toBe(SNEZHNAYA_SKY.settings.fogBaseHeight);
+  });
+
+  test("the city's own light blends in at its edge", async () => {
+    expect.hasAssertions();
+
+    const citySky = SNEZHNAYA_SKY.subareaSkyMap?.snezhnograd;
+    assert.exists(citySky);
+    const [regionColor, cityColor] = [SNEZHNAYA_SKY, citySky].map(
+      ({ keyframes }) => takeOne(keyframes).hemisphereSkyColor,
+    );
+    const { skyTargets, subareaId } = setUp(RegionId.Snezhnaya);
+    const { color } = skyTargets.hemisphere;
+    subareaId.value = "snezhnograd";
+    await nextTick();
+    step(0);
+    const enteredColor = color.clone();
+    step(WEATHER_TRANSITION_SECONDS);
+    const insideColor = color.clone();
+    subareaId.value = "";
+    await nextTick();
+    step(WEATHER_TRANSITION_SECONDS);
+
+    expect(enteredColor).toStrictEqual(regionColor);
+    expect(insideColor).toStrictEqual(cityColor);
+    expect(color).toStrictEqual(regionColor);
   });
 
   test("the clouds of a region shade its ground, and their shade holds still as the scene's origin moves", () => {

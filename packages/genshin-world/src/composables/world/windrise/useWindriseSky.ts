@@ -30,6 +30,8 @@ interface WindriseSkyOptions {
   getHeldMinutes: () => number | undefined;
   // The region the camera stands in, whose sky is drawn, empty until it is known
   getRegionId: () => "" | RegionId;
+  // The id of the subarea the camera stands in, which may have a sky of its own, and empty where it is in none
+  getSubareaId: () => string;
   hemisphere: HemisphereLight;
   lightUniforms: LightUniforms;
   // The world's place the scene's origin stands on
@@ -52,6 +54,7 @@ export const useWindriseSky = ({
   getCharacterLocomotion,
   getHeldMinutes,
   getRegionId,
+  getSubareaId,
   hemisphere,
   lightUniforms,
   origin,
@@ -64,6 +67,7 @@ export const useWindriseSky = ({
   const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useSky({
     checkIsHeld,
     getRegionId,
+    getSubareaId,
     origin,
     scene,
     skyTargets: {

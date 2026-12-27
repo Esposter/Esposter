@@ -446,6 +446,7 @@ const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useWindriseSky(
   getCharacterLocomotion: () => characterLocomotion,
   getHeldMinutes: () => heldMinutes,
   getRegionId: () => cameraArea.regionId.value,
+  getSubareaId: () => cameraArea.subareaId.value,
   hemisphere,
   lightUniforms,
   origin,

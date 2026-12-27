@@ -5,6 +5,7 @@ import { readRegionDataFile } from "#src/composables/readRegionDataFile.test";
 import { DomainKind } from "#src/models/domains/DomainKind";
 import { EnemyKindId } from "#src/models/enemy/EnemyKindId";
 import { RegionIds } from "#src/models/shared/RegionId";
+import { catalogueOutlinesSchema } from "#src/models/world/CatalogueOutlines";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { regionDataSchema } from "#src/models/world/RegionData";
 import { readGameData } from "#src/services/data/readGameData";
@@ -20,6 +21,7 @@ import {
   regionLandmarksSchema,
 } from "#src/services/world/JumpLandmark";
 import { parsePointLandmarkId } from "#src/services/world/parsePointLandmarkId";
+import { RegionIdSkyMap } from "#src/services/world/RegionIdSkyMap";
 import { jsonDateParse } from "@esposter/shared";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -110,6 +112,21 @@ describe("regionData", () => {
   const readRegions = async (): Promise<RegionData[]> =>
     Promise.all((await readRegionFilenames()).map((filename) => readRegionFile(filename)));
   const PUBLISHED_REFERENCES = [
+    {
+      name: "outlined subarea with a sky of its own",
+      published: async () => {
+        const { subareas } = await readGameData(
+          GAME_DATA_LOCAL_BASE_URL,
+          "catalogue/outlines",
+          catalogueOutlinesSchema,
+        );
+        return new Set(Object.entries(subareas).flatMap(([id, subarea]) => (subarea?.outlines.length ? [id] : [])));
+      },
+      references: () =>
+        Object.entries(RegionIdSkyMap).flatMap(([regionId, { subareaSkyMap = {} }]) =>
+          Object.keys(subareaSkyMap).map((id) => ({ id, source: regionId })),
+        ),
+    },
     {
       name: "camp member's kind",
       published: readEnemyKindIds,

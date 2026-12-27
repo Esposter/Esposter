@@ -29,6 +29,8 @@ interface SkyOptions {
   checkIsHeld?: () => boolean;
   // The region whose sky is drawn, empty until it is known
   getRegionId: () => "" | RegionId;
+  // The id of the subarea the camera stands in, which may have a sky of its own, and empty where it is in none
+  getSubareaId: () => string;
   // The world's place the scene's origin stands on, which the clouds' shade over the ground is held to
   origin: Vector3;
   // The scene the sky is the background of
@@ -40,12 +42,14 @@ interface SkyOptions {
 }
 // The region's sky as the scene's background, and the game's clock running under it: every frame the day moves on by
 // The frame's time, the region's keyframes are sampled at the new minute, and the result is written into everything the
-// Sky lights, and the clouds drift with the wind. Crossing into another region blends its sky and its haze in over the
-// Time a weather takes to change, from wherever they stood, and the first region's is set at once. The clock is handed
-// Back for the clock control to set, with the region's clouds and haze, which its weather is raised over
+// Sky lights, and the clouds drift with the wind. Crossing into another region, or into a subarea with a sky of its
+// Own, blends its sky and its haze in over the time a weather takes to change, from wherever they stood, and the first
+// Region's is set at once. The clock is handed back for the clock control to set, with the region's clouds and haze,
+// Which its weather is raised over
 export const useSky = ({
   checkIsHeld,
   getRegionId,
+  getSubareaId,
   origin,
   scene,
   skyTargets,
@@ -56,7 +60,7 @@ export const useSky = ({
   const gameClock: GameClock = { minutes: startMinutes, minutesPerSecond: GAME_MINUTES_PER_SECOND };
   const { cloudShadowUniforms, fogUniforms, postUniforms, skyUniforms } = skyTargets;
   const cloudDrift = skyUniforms.cloudDrift.value;
-  let regionSky = getRegionSky(getRegionId());
+  let regionSky = getRegionSky(getRegionId(), getSubareaId());
   const settings: RegionSkySettings = { ...regionSky.settings };
   const shape = { ...DEFAULT_SKY_SHAPE };
   const skyState = { ...createSkyState(), shape };
@@ -96,8 +100,8 @@ export const useSky = ({
   scene.backgroundNode = createSkyNode(skyUniforms, gradient);
   writeSettings(1);
   writeSky(0);
-  watch(getRegionId, (regionId, previousRegionId) => {
-    const newRegionSky = getRegionSky(regionId);
+  watch([getRegionId, getSubareaId], ([regionId, subareaId], [previousRegionId]) => {
+    const newRegionSky = getRegionSky(regionId, subareaId);
     if (newRegionSky === regionSky) return;
     regionSky = newRegionSky;
     if (previousRegionId) {

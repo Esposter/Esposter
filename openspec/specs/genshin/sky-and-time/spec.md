@@ -84,6 +84,16 @@ Each region with a sky of its own SHALL show it, and crossing into another regio
 - **WHEN** the player crosses into a region with another haze
 - **THEN** the haze passes from the first region's to the second's over the time a weather takes to change
 
+### Requirement: A city lit by a profile of its own is shown in it
+
+A city the game lights by a profile of its own SHALL be shown in that light while the camera is inside it, and the light SHALL blend in and out as the camera crosses its edge.
+
+#### Scenario: The city's own light blends in at its edge
+
+- **GIVEN** a city the game lights by a profile of its own
+- **WHEN** the camera enters the city
+- **THEN** the light and the shade pass from the region's to the city's over the time a weather takes to change
+
 ### Requirement: Outlines and rims dim with the light
 
 The outlines and the rims of the open world SHALL dim with the light that falls on open ground, and SHALL be drawn at their full colour at noon.
