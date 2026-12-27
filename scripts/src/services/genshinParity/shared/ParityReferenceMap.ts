@@ -1726,4 +1726,28 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
     screen: "WorldRealmPlacementEditor",
     variant: "atLoad",
   },
+  // The Zapolyarny Palace from the wiki's location image: the palace over the city's square, at night under the moon,
+  // Its tips read off the reference enlarged. The image is a wide shot of its own size, so its lens is solved with its
+  // Place, off the tips and the point the towers lean toward
+  "zapolyarny-palace-location": {
+    component: DerivedAssetComponent.Snezhnaya,
+    landmarks: {
+      palaceDomeTip: [1279, 215],
+      palaceSpireFar: [1528.5, 366],
+      palaceSpireLeft: [875.9, 390],
+      palaceSpireRight: [1175.3, 246],
+      palaceStarTip: [1052.8, 69.3],
+      palaceTurretLeft: [965.3, 367.4],
+      palaceTurretRight: [1485, 369.4],
+      squareTurretTip: [1198.6, 465],
+    },
+    // Provisional: midnight, the hour of the region's other night frame
+    props: {
+      cameraPose: { fov: 54.26, heading: -113.55, pitch: 26.88, position: [7696.4, 192.2, -7904] },
+      heldMinutes: 0,
+    },
+    region: { height: 945, width: 1822, x: 0, y: 0 },
+    screen: "WorldScreen",
+    wikiTitle: "File:Zapolyarny Palace.png",
+  },
 };

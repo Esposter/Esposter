@@ -1869,28 +1869,28 @@
       "sha256": "3e6a8abe2c4ac40e9107016ccdc191e625458f12b6784e0369c59d2dbb2c79f2"
     },
     "landmarkModels/DomainDoor": {
-      "bytes": 31990,
+      "bytes": 33490,
       "extension": ".json",
       "scope": "landmarkModels/DomainDoor",
-      "sha256": "5bd916fab2bff2908199c785df9cf760c4974ff539ae261f4726cd9330c8281e"
+      "sha256": "8788fba98b16e4cbec52d560443dbcfa9b7a090109412614ccafda3285085a90"
     },
     "landmarkModels/DomainDoorNorthern": {
-      "bytes": 32137,
+      "bytes": 33646,
       "extension": ".json",
       "scope": "landmarkModels/DomainDoorNorthern",
-      "sha256": "a07f12e46075df051e162fe811e58734da1780054a230654325f425516320ede"
+      "sha256": "d59f1e007bb2083ef32c4abca0730eaa6b952ec3cee082553357acfc258e07bb"
     },
     "landmarkModels/DomainDoorTemple": {
-      "bytes": 42104,
+      "bytes": 48055,
       "extension": ".json",
       "scope": "landmarkModels/DomainDoorTemple",
-      "sha256": "b55f303361766f38d7994a44fb3dc4d6145103e6654c8ee561873c3196767b57"
+      "sha256": "360d8c269fe1960fbe2967d38b4c0fd3d5310dc9709ff5bdbaef98e5d9fa2647"
     },
     "landmarkModels/KresnikTorch": {
-      "bytes": 12188,
+      "bytes": 13651,
       "extension": ".json",
       "scope": "landmarkModels/KresnikTorch",
-      "sha256": "6014cb6600be1f4e8672c3f27421c731ec81e25ab972fb4f7c2449773cd09577"
+      "sha256": "5728dec84abd7135edc1c11d0ee66ad8656a9dfd907a9f45c92fa51832465e50"
     },
     "landmarkModels/StatueFontaine": {
       "bytes": 360077,
@@ -3105,10 +3105,10 @@
       "sha256": "624e32ca1f858504138db9dc78e6e1faa88f10a138cf4bbec4eb3e41b4ae1d6e"
     },
     "regions/snezhnaya/lofts": {
-      "bytes": 26014544,
+      "bytes": 25996557,
       "extension": ".json",
       "scope": "regions/snezhnaya/lofts",
-      "sha256": "0d877c7e7d72941971783faf36a8f973ebaf2d9cb4e511dae7df5337c599fcda"
+      "sha256": "24a13c0ad91ae0a585a5cf19cd8745e51e8daf10da7d443894da1b078d047457"
     },
     "regions/snezhnaya/plants": {
       "bytes": 55679,

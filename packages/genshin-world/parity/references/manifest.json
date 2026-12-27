@@ -2180,6 +2180,20 @@
       "source": "yt-P13s7kSmVOE-world-level-dialog-2024.mkv at 5s",
       "sourceFormat": "png",
       "width": 1920
+    },
+    {
+      "attribution": {
+        "wikiTitle": "File:Zapolyarny Palace.png",
+        "wikiUrl": "https://genshin-impact.fandom.com/wiki/File%3AZapolyarny_Palace.png"
+      },
+      "bytes": 966158,
+      "capturedAt": "2026-12-27T08:03:30.666Z",
+      "height": 945,
+      "id": "zapolyarny-palace-location",
+      "kind": "wiki",
+      "sha256": "d14b001fd3cb1c6d64fac99bd9bd4fee94548bf0f08025d3abd351cbdc78daeb",
+      "sourceFormat": "webp",
+      "width": 1822
     }
   ]
 }

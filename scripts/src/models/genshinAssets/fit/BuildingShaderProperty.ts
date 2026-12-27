@@ -4,7 +4,8 @@
 // It stands in blue and where it glows in alpha. A window's room has a light of its own, of `RoomColor` at
 // `RoomIntensity` over `RoomRange`, and a picture brightened by `RoomBrightness` and tinted through the day by
 // `RoomTintTexture`, midnight at either end. A statue's stone is drawn by a shader of its own, which reads its emission
-// Under other names
+// Under other names. A building's shader has a switch of the name `StatueEmission` too, which only turns its keyword
+// On, so the misspelt strength is what tells a statue
 export const BuildingShaderProperty = {
   BlendChannel: "_VertexBlendColorSwitch",
   BlendInversion: "_InvertBlend",

@@ -98,7 +98,10 @@ export const createMaterialPaintReader = (
   // A lit window shows its room through its glass, in the room's midnight tint and under its own light, and any other
   // Lamp gives off its emission
   const isRoom = keywords.includes("ENABLE_INTERIORLIGHT_ON");
-  const isStatue = Boolean(floats[BuildingShaderProperty.StatueEmission]);
+  // A building has a switch of the statue's name too, over the emission its keyword draws, so a statue is told by its
+  // Strength, which no other shader spells so
+  const isStatue =
+    BuildingShaderProperty.StatueEmissionStrength in floats && Boolean(floats[BuildingShaderProperty.StatueEmission]);
   const isGlowing =
     isRoom ||
     isStatue ||

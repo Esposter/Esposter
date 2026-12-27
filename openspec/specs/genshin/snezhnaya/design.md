@@ -34,13 +34,14 @@ flowchart TD
 
 ## Notes
 
-- **Only the small torches stand.** The wiki names three sizes. The mapped ones are the small lanterns, and the stoves and furnaces of the towns are among the city's lofts. The great torches of the cities are not told apart from those.
+- **The larger torches stand among the lofts.** The wiki names three sizes. The mapped ones are the small lanterns. The medium one, of a wood stove's size, is the slatted stove "Area_Zd_Prop_Common_Relu_01", whose dome, round window and pipe the wiki's picture shows, with the city's own in red and gold, "Area_Zd_Prop_ZDB_Relu_01". They are drawn and glow as lofts, and are not landmarks. The great one is indoors, in Snezhnograd's hearth, and is not drawn.
 - **The clouds overhead are still flat and stepped.** The banks along the horizon are soft and painted ([sky and time](../sky-and-time/design.md)), placed by a seed whose largest stands behind the ridge right of the palace, where the game's does in the wiki's image. The few small clouds above them keep the sky's own stepped noise, where the game's are soft.
-- **A torch lights no ground.** Its panes glow and bloom at night. The light it throws round it is not drawn, since the lamps' grid lights the lofts alone.
+- **A torch lights no ground.** Its panes glow and bloom at night, brighter than any window or lamp of the villages it stands in. The light it throws round it is not drawn, since the lamps' grid lights the lofts alone, by the lofts' own lamps.
 
 ## Sources
 
 - [Snezhnaya](https://genshin-impact.fandom.com/wiki/Snezhnaya), Genshin Impact Wiki: Kresnik's Torch in every settlement, and the nation's factories and capital.
+- [Kresnik's Torch](https://genshin-impact.fandom.com/wiki/Kresnik%27s_Torch), Genshin Impact Wiki: its three sizes, and a picture of the small and the medium one.
 
 ## Open
 

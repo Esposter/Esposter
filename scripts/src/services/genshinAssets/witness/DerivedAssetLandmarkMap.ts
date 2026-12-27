@@ -154,7 +154,9 @@ export const DerivedAssetLandmarkMap: Record<DerivedAssetComponent, Record<strin
   // Palace and two of its spires, the station tower's star, the statue over the Fatui's hall, one of the theatre's two
   // Needles, two of the city's spires and a boiler works' chimney. Each is finer than a corner the solve could snap to,
   // So its pixel is read off the reference enlarged. The station's two turrets are left out, since their domes stand
-  // Over the turret's mesh and are not exported, and so is the theatre's nearer needle, whose tip the reference fades
+  // Over the turret's mesh and are not exported, and so is the theatre's nearer needle, whose tip the reference fades.
+  // The palace's great dome, its turrets either side, its far spire and the turret over the square's wall are read in
+  // The picture taken from that square (`zapolyarny-palace-location`), with the star and the two spires both hold
   [DerivedAssetComponent.Snezhnaya]: {
     boilerChimneyTop: {
       isInterior: true,
@@ -179,6 +181,13 @@ export const DerivedAssetLandmarkMap: Record<DerivedAssetComponent, Record<strin
       mesh: "Area_Zd_Build_ZDB_POI_Yurenzhong_Zhujian_02_Lod0",
       share: [0.281, 1, 0.658],
     },
+    palaceDomeTip: { isInterior: true, mesh: "Area_Zd_Build_ZDB_POI_Zhutou_01_Lod0", share: [0.5, 1, 0.5] },
+    palaceSpireFar: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Zhutou_04_Lod0",
+      near: [7803.1, 288, -7702.1],
+      share: [0.492, 1, 0.489],
+    },
     palaceSpireLeft: {
       isInterior: true,
       mesh: "Area_Zd_Build_ZDB_POI_Zhutou_04_Lod0",
@@ -192,6 +201,24 @@ export const DerivedAssetLandmarkMap: Record<DerivedAssetComponent, Record<strin
       share: [0.493, 1, 0.488],
     },
     palaceStarTip: { isInterior: true, mesh: "Area_Zd_Build_ZDB_POI_Chengbao_02_B_Lod0", share: [0.51, 1, 0.508] },
+    palaceTurretLeft: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Zhutou_05_Lod0",
+      near: [7939.5, 351, -7776.8],
+      share: [0.5, 1, 0.5],
+    },
+    palaceTurretRight: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Zhutou_05_Lod0",
+      near: [7825.2, 315, -7680.4],
+      share: [0.5, 1, 0.5],
+    },
+    squareTurretTip: {
+      isInterior: true,
+      mesh: "Area_Zd_Build_ZDB_POI_Zhutou_05_Lod0",
+      near: [7782, 235, -7824],
+      share: [0.5, 1, 0.5],
+    },
     stationStarTip: { isInterior: true, mesh: "Area_Zd_Build_ZDB_POI_Chezhan_08_C_Vo", share: [0.494, 1, 0.496] },
     theatreSpireLeft: {
       isInterior: true,
