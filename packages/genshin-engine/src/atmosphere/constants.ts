@@ -121,3 +121,27 @@ export const SPLASH_LIFETIME = 0.35;
 export const SPLASH_SIZE = 0.4;
 export const SPLASH_OPACITY = 0.5;
 export const SPLASH_LIFT = 0.03;
+// The game's glow disc, metres across at a scale of one, and its texture's light by the share of that radius it is read
+// At: `exp(-(share / HALO_FALLOFF_RADIUS) ** HALO_FALLOFF_POWER)`, fitted to it
+export const HALO_RADIUS = 2.87;
+export const HALO_FALLOFF_RADIUS = 0.445;
+export const HALO_FALLOFF_POWER = 2.6;
+// How the game's glow material fades a disc: with the metres to what stands behind it, with the camera's distance past
+// A start, and with how far it is turned edge on
+export const HALO_DEPTH_FADE = 17;
+export const HALO_NEAR_FADE = { length: 10, start: 1 };
+export const HALO_EDGE_POWER = 0.6;
+export const HALO_EDGE_SCALE = 1.2;
+// The least of a halo the frame's haze is taken to leave, so none is brightened without end to make up for it
+export const HALO_MIN_CLEARNESS = 0.05;
+// Provisional: the radius in metres past which a halo is fainter as it is wider, set by eye against Everfrozen Earth's
+// Reference, since the game holds each disc's own strength in tables the install does not
+export const HALO_STRENGTH_RADIUS = 8;
+// Provisional, and for the same reason: how strongly lit air glows
+export const HALO_MIST_STRENGTH = 0.5;
+export const HALO_COLOR_ATTRIBUTE = "haloColor";
+export const HALO_CORNER_ATTRIBUTE = "haloCorner";
+export const HALO_FACING_ATTRIBUTE = "haloFacing";
+export const HALO_MIST_ATTRIBUTE = "haloMist";
+export const HALO_RIGHT_ATTRIBUTE = "haloRight";
+export const HALO_UP_ATTRIBUTE = "haloUp";

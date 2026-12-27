@@ -7,6 +7,7 @@ import { describe } from "vitest";
 export const createLoadedRegion = (id: RegionId): LoadedRegion => ({
   enemyCamps: [],
   goToPlaces: [],
+  halos: [],
   id,
   landmarkModelMap: new Map(),
   landmarks: [],

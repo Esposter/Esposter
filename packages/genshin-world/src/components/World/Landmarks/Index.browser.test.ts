@@ -1,7 +1,7 @@
-import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 
 import WorldLandmarksScene from "#src/components/World/Landmarks/Index.vue";
+import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
 import { OfferingKind } from "#src/models/offering/OfferingKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
@@ -20,19 +20,7 @@ describe("worldLandmarksScene", () => {
     offeringKind: OfferingKind.MemoryCore,
     position: { x: 0, z: 0 },
   };
-  const offeringRegion: LoadedRegion = {
-    enemyCamps: [],
-    goToPlaces: [],
-    id: RegionId.Mondstadt,
-    landmarkModelMap: new Map(),
-    landmarks: [offering],
-    outcropPlaces: [],
-    regionPalettes: {},
-    residents: [],
-    rivers: [],
-    waterfalls: [],
-    waters: [],
-  };
+  const offeringRegion = { ...createLoadedRegion(RegionId.Mondstadt), landmarks: [offering] };
   const treeGeometryCache = {
     dispose: () => undefined,
     get: () => ({ branchGeometry: new BoxGeometry(1, 1, 1), leafGeometry: new BoxGeometry(1, 1, 1) }),

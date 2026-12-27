@@ -1,6 +1,5 @@
-import type { LoadedRegion } from "#src/models/world/LoadedRegion";
-
 import RiverScene from "#src/components/World/Rivers/Index.vue";
+import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
 import { RegionId } from "#src/models/shared/RegionId";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createLightUniforms, createSkyUniforms, createWaterUniforms } from "genshin-engine";
@@ -12,23 +11,14 @@ describe("worldRiversScene", () => {
   test("each river ribbon attaches its mesh to the canvas's scene and detaches it when it unmounts", async () => {
     expect.hasAssertions();
 
-    const region: LoadedRegion = {
-      enemyCamps: [],
-      goToPlaces: [],
-      id: RegionId.Mondstadt,
-      landmarkModelMap: new Map(),
-      landmarks: [],
-      outcropPlaces: [],
-      regionPalettes: {},
-      residents: [],
+    const region = {
+      ...createLoadedRegion(RegionId.Mondstadt),
       rivers: [
         [
           { level: 0, width: 1, x: 0, z: 0 },
           { level: 0, width: 1, x: 1, z: 0 },
         ],
       ],
-      waterfalls: [],
-      waters: [],
     };
     const { scene, screen } = await mountScene(
       h(RiverScene, {

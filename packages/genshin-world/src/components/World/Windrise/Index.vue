@@ -48,6 +48,7 @@ import WorldCritter from "#src/components/World/Critter/Index.vue";
 import WorldEnemies from "#src/components/World/Enemies/Index.vue";
 import WorldFrostbearingTree from "#src/components/World/FrostbearingTree/Index.vue";
 import WorldGrass from "#src/components/World/Grass/Index.vue";
+import WorldHalos from "#src/components/World/Halos/Index.vue";
 import WorldInteractables from "#src/components/World/Interactables/Index.vue";
 import WorldLandmarkModels from "#src/components/World/LandmarkModels/Index.vue";
 import WorldLandmarks from "#src/components/World/Landmarks/Index.vue";
@@ -342,10 +343,11 @@ own(pavingMaterial);
 const pavingMesh = new Mesh(pavingGeometry, pavingMaterial);
 pavingMesh.castShadow = true;
 pavingMesh.receiveShadow = true;
-// The families the ground, paving and grass groups mark themselves as, held once so each group is handed the same
-// Object
+// The families the ground, paving, halos, lofts and grass groups mark themselves as, held once so each group is handed
+// The same object
 const groundUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Ground };
 const pavingUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Paving };
+const halosUserData = { [SCENE_FAMILY_KEY]: SnezhnayaPartFamily.Halos };
 const loftsUserData = { [SCENE_FAMILY_KEY]: SnezhnayaPartFamily.Lofts };
 const grassUserData = { [SCENE_FAMILY_KEY]: WindrisePartFamily.Grass };
 // The two rings the grass is drawn in, held once so the grass is handed the same array each render
@@ -635,6 +637,11 @@ defineExpose({
     />
     <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Lofts)" :user-data="loftsUserData">
       <WorldLofts :landmark-collider :light-uniforms :ramp-texture :region-data-map :scene-export-map />
+    </SceneGroup>
+    <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Halos)" :user-data="halosUserData">
+      <template v-for="[regionId, { halos }] of regionDataMap" :key="regionId">
+        <WorldHalos v-if="halos.length > 0" :fog-uniforms :halos :light-uniforms />
+      </template>
     </SceneGroup>
     <!-- The plants the game places round the oak, instanced once per prefab, drawn as the grass family alone where
       the witness does not -->

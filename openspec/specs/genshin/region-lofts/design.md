@@ -75,10 +75,9 @@ flowchart TD
 ## Notes
 
 - **A part's top can be missing.** Two of the station's turrets stand without their domes, which the export holds no mesh for at those places.
-- **Some walls stand in their material's plain colour.** A material under "ENABLE_MPB_ON" can take a colour for each building from the scene's own tables, "SceneMpbTemplateConfig" and "SceneMpbVariantConfig", which are keyed by the prefab and the object. No block of the install read so far holds the city's rows of them, so the station's red walls are drawn grey.
+- **Some walls stand in their material's plain colour.** A material under "ENABLE_MPB_ON" can take a colour for each building from the scene's own tables, "SceneMpbTemplateConfig" and "SceneMpbVariantConfig", which are keyed by the prefab and the object. No block of the install holds the city's rows of them, so the station's red walls are drawn grey.
 - **The ice's own light is not drawn.** The stone shader lets thin ice glow faintly in its hollows, and gives snow a glitter, and neither is read.
 - **A cliff is drawn as from afar.** The stone shader fades its layers with distance, and a loft holds one colour, so it takes the colours past the fade.
-- **The city's glows are not drawn.** The light over the palace and up its walls is a few hundred soft discs turned to the camera, "Eff_Stages_Lighting_GlowPro_MPB_01_Vo", with god rays beside them. The layout holds where each stands, and its colour is in the same unread tables, so only the windows and lamps on the parts are lit.
 - **A tree wears its species' own colours.** The scene's tables can give a tree another palette by its place, and none is read, so every birch is drawn in one.
 - **A few roots are not drawn.** The "Stem" meshes are painted by the stone shader with settings of their own, or by an effect's, and neither is read.
 - **Every lamp is lit by the hour.** The game lights some of them by day too, or lets them breathe, by the material's "EMISSION_TYPE".

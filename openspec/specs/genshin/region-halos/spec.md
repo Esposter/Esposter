@@ -1,0 +1,41 @@
+## Purpose
+
+The soft light a region hangs in its air at night: the glow round its lamps and up its walls, and the lit mist over its streets and round its palace, each where the game places it. Snezhnaya is the first region that has any.
+
+## Requirements
+
+### Requirement: Every halo hangs where the game places it
+
+A region with a halos record SHALL draw each soft disc of light at the game's place, turn and size, once where the game's data places the same disc twice.
+
+#### Scenario: Draws a halo as one quad round its place
+
+- **GIVEN** a halo at a place
+- **WHEN** the region is drawn
+- **THEN** one disc is spread round that place
+
+#### Scenario: Turns a halo that stands as it is placed, and never one that faces the camera
+
+- **GIVEN** two halos turned alike, one of which faces the camera
+- **WHEN** they are drawn
+- **THEN** only the other keeps its turn
+
+### Requirement: A lamp's halo glows in the lamp's light
+
+A halo round lit parts SHALL take the colour of their light, and a halo wide enough to be lit air SHALL glow in the haze's own colour.
+
+#### Scenario: Gives lit air no colour of its own
+
+- **GIVEN** a disc far wider than a lamp's light
+- **WHEN** its colour is read
+- **THEN** it has none, and is drawn in the haze's
+
+### Requirement: A wide halo is no brighter than a narrow one
+
+A halo wider than a lamp's own SHALL be fainter by as much as it is wider.
+
+#### Scenario: Lights a wide halo no more than a narrow one
+
+- **GIVEN** a halo twice as wide as a lamp's
+- **WHEN** it is drawn
+- **THEN** it is half as strong

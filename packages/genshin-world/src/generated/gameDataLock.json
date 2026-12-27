@@ -3098,6 +3098,12 @@
       "scope": "regions/snezhnaya/ground-paint",
       "sha256": "fe91595e2968a98e8b8a93dcde1c44c103594931c257ee5054830383ffac513b"
     },
+    "regions/snezhnaya/halos": {
+      "bytes": 31604,
+      "extension": ".json",
+      "scope": "regions/snezhnaya/halos",
+      "sha256": "624e32ca1f858504138db9dc78e6e1faa88f10a138cf4bbec4eb3e41b4ae1d6e"
+    },
     "regions/snezhnaya/lofts": {
       "bytes": 26013538,
       "extension": ".json",

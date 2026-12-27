@@ -76,6 +76,8 @@ export const CASTER_REDRAW_ANGLE = 0.1;
 // The game's effect meshes and stage planes, which the undrawn maps of every city's region share under any region's
 // Code
 export const UNDRAWN_EFFECTS_MESH_REGEX = /^Eff_/u;
+// The soft discs of light the game hangs round its lamps, which a region with a halos record stands in for
+export const HALO_MESH_REGEX = /^Eff_Stages_Lighting_GlowPro_/u;
 export const UNDRAWN_STAGE_PLANES_MESH_REGEX = /^Stages_(?:DecalCube|Plane)_/u;
 // The game's terrain meshes, which each family of a region's parts stands in for as its ground
 export const GROUND_MESH_REGEX = /^BigWorldTerrain_/u;

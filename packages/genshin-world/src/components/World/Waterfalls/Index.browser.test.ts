@@ -1,6 +1,5 @@
-import type { LoadedRegion } from "#src/models/world/LoadedRegion";
-
 import WaterfallScene from "#src/components/World/Waterfalls/Index.vue";
+import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
 import { RegionId } from "#src/models/shared/RegionId";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createWaterUniforms } from "genshin-engine";
@@ -12,18 +11,9 @@ describe("worldWaterfallsScene", () => {
   test("each waterfall sheet attaches its mesh to the canvas's scene and detaches it when it unmounts", async () => {
     expect.hasAssertions();
 
-    const region: LoadedRegion = {
-      enemyCamps: [],
-      goToPlaces: [],
-      id: RegionId.Mondstadt,
-      landmarkModelMap: new Map(),
-      landmarks: [],
-      outcropPlaces: [],
-      regionPalettes: {},
-      residents: [],
-      rivers: [],
+    const region = {
+      ...createLoadedRegion(RegionId.Mondstadt),
       waterfalls: [{ across: new Vector3(1, 0, 0), drop: 10, lip: new Vector3(0, 20, 0), width: 5 }],
-      waters: [],
     };
     const { scene, screen } = await mountScene(
       h(WaterfallScene, {

@@ -609,6 +609,7 @@ export const GameDataKeys = {
     },
     snezhnaya: {
       "ground-paint": "regions/snezhnaya/ground-paint",
+      halos: "regions/snezhnaya/halos",
       lofts: "regions/snezhnaya/lofts",
       plants: "regions/snezhnaya/plants",
     },
