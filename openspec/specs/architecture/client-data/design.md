@@ -82,6 +82,10 @@ Four alternatives lost, each for a reason that still holds:
 
 **The background write keeps a key.** A write through `executeBackgroundMutation` is the background form: nothing on the screen waits for it, it holds no overlay row, its outcome is `onError`, and it queues on its `key`, one queue per `useMutation()` instance, because its calls to one target must apply in order. Its writers have no row to draw: a save chained on its etag (`useSave`), a push subscription and its revoke (`usePushSubscription`), the app badge, the IndexedDB rewrites and `useOnlineSubscribable`. It is the fourth write form, beside the overlay entry, the overlay's awaited write and the awaited `executeMutation`.
 
+For account saves, `apps/web/app/composables/shared/useSave.ts` keeps the value requested at enqueue time and takes the ETag at send time. While writes are pending it compares with the last queued value, so a repeated save is skipped and an undo still follows the edit. Once the queue drains it compares with the last acknowledged value. A failed write leaves the server's value uncertain and the next save retries.
+
+Each load starts a fresh record of the persisted value and ETag. A response updates the record its write captured, so an older response cannot replace the baseline for a newly loaded state.
+
 - `mutate` — the tRPC call.
 - `key` — on `executeMutation` and `executeBackgroundMutation`, the identity of the target. It scopes that instance's queue, its pending state and its exclusivity. Calls with different keys are independent. How to choose one is in [Async operations](../async-operations/design.md#targets). Never call `useMutation()` inside an action to fake isolation; key the shared store-root instance instead.
 - `awaitedBecause` — the field only `executeMutation` takes, which names one of the reasons in [Optimistic by default](#optimistic-by-default) and resolves to the outcome.

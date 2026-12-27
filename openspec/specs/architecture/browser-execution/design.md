@@ -31,6 +31,8 @@ Some reads are genuinely not state: the offline save system reads one JSON blob 
 
 `window.localStorage` is a `no-restricted-properties` error in a script, and a selector ban in a template (`vite/services/templateRestrictedSyntaxes.ts`, which oxlint does not read), so this is enforced rather than remembered. The offline save system is the standing exception and disables the rule on the line, with its reason: the key is a parameter there, so no ref can own it. Tests need no exemption either, because a test addresses the global bare (`localStorage.clear()`): the `window.` prefix the rule requires of `app/` source would be a `ReferenceError` in a Node-environment test.
 
+The offline writer `apps/web/app/composables/shared/useSaveToLocalStorage.ts` reports success only after storage accepts the validated value. A browser that blocks storage or runs out of space leaves the save due. The writer logs the failure and alerts the user, so another save can retry the same state.
+
 ## Module scope is the one position a rule can see
 
 The position this page is about is enforced too. A browser global read at the **top level of a module** is read while the module is being evaluated, which on the server happens before any phase could have decided anything — so it is the one place the environment question provably has not been answered yet, and the ban says so. Inside a function it may well have been answered: `onMounted`, an event handler, a `.client.ts` plugin's own export. The rule therefore stops at the function boundary, and telling a real phase from a leaf that merely sits inside one stays a reading pass.

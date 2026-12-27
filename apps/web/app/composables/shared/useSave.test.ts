@@ -1,9 +1,11 @@
 // @vitest-environment nuxt
 import { useSession } from "#src/services/auth/useSession.test";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
+import { useAlertStore } from "#src/store/alert";
 import { TRPCClientError } from "@trpc/client";
 import { flushPromises } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { z } from "zod";
 
 vi.mock(import("#src/services/trpc/createErrorAlert"));
 
@@ -27,6 +29,92 @@ describe(useSave, () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  test("a queued undo uses the first write's etag and keeps both snapshots stable", async () => {
+    expect.hasAssertions();
+
+    const state = ref(createCounter());
+    const save = vi.fn<AuthSave>(() => Promise.resolve({ etag: "next" }));
+    const { save: saveState } = useSave(state, { auth: { save } });
+    state.value.count = 1;
+    saveState();
+    saveState();
+    state.value.count = 0;
+    saveState();
+    state.value.count = 2;
+    await flushPromises();
+
+    expect(save.mock.calls.map(([value, etag]) => [value.count, etag])).toStrictEqual([
+      [1, undefined],
+      [0, "next"],
+    ]);
+  });
+
+  test("a late save response cannot replace the etag of a newly loaded state", async () => {
+    expect.hasAssertions();
+
+    const state = ref(createCounter());
+    const first = Promise.withResolvers<{ etag: string }>();
+    const save = vi.fn<AuthSave>().mockReturnValueOnce(first.promise).mockResolvedValue({ etag: "next" });
+    const { save: saveState, setState } = useSave(state, { auth: { save } });
+    state.value.count = 1;
+    saveState();
+    await flushPromises();
+    setState({ ...createCounter(), count: 5 }, "loaded");
+    saveState();
+    first.resolve({ etag: "old" });
+    await flushPromises();
+    state.value.count = 6;
+    saveState();
+    await flushPromises();
+
+    expect(save.mock.calls.map(([value, etag]) => [value.count, etag])).toStrictEqual([
+      [1, undefined],
+      [6, "loaded"],
+    ]);
+  });
+
+  test("an account save that failed can be retried without another edit", async () => {
+    expect.hasAssertions();
+
+    const state = ref(createCounter());
+    const save = vi.fn<AuthSave>().mockRejectedValueOnce(new Error("network")).mockResolvedValue({ etag: "next" });
+    const { save: saveState } = useSave(state, { auth: { save } });
+    state.value.count = 1;
+    saveState();
+    await flushPromises();
+    saveState();
+    await flushPromises();
+    saveState();
+    await flushPromises();
+
+    expect(save).toHaveBeenCalledTimes(2);
+  });
+
+  test("an unavailable browser store alerts the user and leaves the save due", () => {
+    expect.hasAssertions();
+
+    useSession.mockReturnValue({ value: { data: null } });
+    const alertStore = useAlertStore();
+    const alert = vi.spyOn(alertStore, "createAlert");
+    const state = ref(createCounter());
+    const key = "counter";
+    const schema = z.object({ count: z.number(), updatedAt: z.date() });
+    const { save } = useSave(state, { unauth: { key, schema } });
+    const write = vi.spyOn(localStorage, "setItem").mockImplementationOnce(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    state.value.count = 1;
+    save();
+    save();
+    save();
+
+    expect(alert).toHaveBeenCalledOnce();
+    expect(write).toHaveBeenCalledTimes(2);
+    expect(localStorage.getItem(key)).toBe(JSON.stringify(state.value));
+    localStorage.removeItem(key);
   });
 
   // Each save must carry the etag the previous one answered, or the server cannot tell it is the same writer

@@ -43,6 +43,17 @@ A one-shot browser read that is not state SHALL run only in a client-only phase 
 - **WHEN** the page is mounted in the browser
 - **THEN** the offline save is read once
 
+### Requirement: An offline save stays due until the browser accepts it
+
+The offline writer SHALL alert the user when storage refuses a write and keep the change eligible for retry.
+
+#### Scenario: Browser storage refuses a save
+
+- **GIVEN** a change is due to be saved locally
+- **WHEN** the browser refuses the write
+- **THEN** the user is alerted
+- **AND** a later save retries the same state without requiring another edit
+
 ### Requirement: Direct browser storage access is refused by the checks
 
 The repository's checks SHALL refuse direct access to browser storage from application code, except where the storage key is supplied by a caller and the exception states its reason.

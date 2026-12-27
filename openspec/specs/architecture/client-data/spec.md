@@ -58,6 +58,24 @@ A create whose row is visible when created SHALL draw its row at once, and the s
 - **WHEN** the server confirms it
 - **THEN** the placeholder becomes the real message in the same position in the list
 
+### Requirement: Account saves preserve the state requested by each write
+
+Queued account saves SHALL retain the requested values in order and use the last acknowledged ETag for the state being saved.
+
+#### Scenario: An undo follows an edit before the first write returns
+
+- **GIVEN** an edit has been queued for saving
+- **WHEN** the user saves it again, undoes it and saves the original value
+- **THEN** the queue sends the edit once and the undo once
+- **AND** later unsaved edits change neither payload
+
+#### Scenario: A reply arrives after another load
+
+- **GIVEN** the page loaded a new state while an earlier write was in flight
+- **WHEN** the earlier write returns
+- **THEN** the new state stays clean
+- **AND** its next edit uses the ETag received with the new load
+
 ### Requirement: A control that fires a write shows pending until the write settles
 
 A control that fires a write that does not change the screen first SHALL show a pending state and be disabled while the write is in flight, and no surface SHALL draw its own pending indicator.

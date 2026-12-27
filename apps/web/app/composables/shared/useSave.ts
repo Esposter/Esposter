@@ -5,6 +5,7 @@ import { getSnapshotJson } from "#src/services/shared/getSnapshotJson";
 import { saveItemMetadata } from "#src/services/shared/metadata/saveItemMetadata";
 import { checkIsTRPCConflict } from "#src/services/trpc/checkIsTRPCConflict";
 import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
+import { toRawDeep } from "@esposter/shared";
 
 // What saving stamps, which every saved state carries whether it is a content item or a row
 type SavedMetadata = Pick<ItemMetadata, "updatedAt">;
@@ -29,47 +30,51 @@ export const useSave = <TState extends SavedMetadata, T extends SavedMetadata = 
   { auth, toSave, unauth }: UseSaveOptions<TState, T>,
 ) => {
   const session = useSessionData();
-  const { executeBackgroundMutation: executeSaveMutation } = useMutation();
+  const { executeBackgroundMutation: executeSaveMutation, isPending } = useMutation();
   const saveToLocalStorage = useSaveToLocalStorage();
-  // The etag of the save the state was last read or written under, which the next remote save is sent under
-  let etag: string | undefined;
   // T defaults to TState when toSave is omitted, which TypeScript cannot follow — the single `as never` is the
   // Centralized cost
   /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: without toSave the caller's T is TState, a
      relation the function's own generics do not state */
   const getSaveValue = (): T => (toSave ? toSave(state.value) : (state.value as never));
-  // Snapshot of the last persisted state — save() skips the API call/localStorage write when nothing changed
-  let lastSavedJson = getSnapshotJson(getSaveValue());
+  // Writes from one load share its etag. A later load replaces the object, so old replies only update the old copy.
+  let persisted: { etag?: string | undefined; json: string | undefined } = { json: getSnapshotJson(getSaveValue()) };
+  let lastQueuedJson = persisted.json;
   const save = () => {
     const value = getSaveValue();
     const valueJson = getSnapshotJson(value);
-    if (valueJson === lastSavedJson) return;
+    // An undo to the persisted state still needs a write if the queue ends in a different value.
+    if (valueJson === (isPending.value ? lastQueuedJson : persisted.json)) return;
 
     saveItemMetadata(value);
-    if (session.value && auth)
-      // This composable persists a single state, so its saves queue behind one another under a stable key. The save
-      // Is read at send time, so a save queued behind another is sent under the etag that one answered
-      executeSaveMutation(() => auth.save(value, etag), {
+    if (session.value && auth) {
+      // A projection already made a detached save. Copy live state before the queue yields, but read the etag at send.
+      const snapshot = toSave ? value : structuredClone(toRawDeep(value));
+      const target = persisted;
+      lastQueuedJson = valueJson;
+      executeSaveMutation(() => auth.save(snapshot, target.etag), {
         key: "save",
         // Another session wrote the save since it was read, so the page reloads and takes the server's copy
         onError: (error) => {
+          // A lost reply leaves the server's copy unknown.
+          target.json = undefined;
           if (checkIsTRPCConflict(error)) window.location.reload();
           else createErrorAlert(error);
         },
         // The etag the save answers is the one the next save is sent under, and only a kept save counts as persisted
         reconcile: (result) => {
-          etag = result.etag;
-          lastSavedJson = valueJson;
+          target.etag = result.etag;
+          target.json = valueJson;
         },
       });
-    else if (unauth && saveToLocalStorage(unauth.key, unauth.schema, value)) lastSavedJson = valueJson;
+    } else if (unauth && saveToLocalStorage(unauth.key, unauth.schema, value)) persisted.json = valueJson;
   };
   // Loading a persisted state must go through here so the snapshot resets — load-triggered watches/autosave ticks then
   // Skip
   const setState = (newState: TState, newEtag?: string) => {
     state.value = newState;
-    etag = newEtag;
-    lastSavedJson = getSnapshotJson(getSaveValue());
+    persisted = { etag: newEtag, json: getSnapshotJson(getSaveValue()) };
+    lastQueuedJson = persisted.json;
   };
   return { save, setState };
 };
