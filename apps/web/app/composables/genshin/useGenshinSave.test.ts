@@ -115,6 +115,61 @@ describe(useGenshinSave, () => {
     expect(page.isStartRetrying.value).toBe(false);
   });
 
+  test("sign-in imports the guest save present when the start answers", async () => {
+    expect.hasAssertions();
+
+    localStorage.setItem(LocalStorageKey.GenshinSave, JSON.stringify(EMPTY_GENSHIN_SAVE));
+    trpcMsw.genshin.startGenshin.mutation(() => {
+      localStorage.setItem(LocalStorageKey.GenshinSave, JSON.stringify(journalSave));
+      return startResult();
+    });
+    trpcMsw.genshin.saveGenshin.mutation(() => saveResult());
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+    await page.onWorldGrant();
+
+    expect(page.initialSave.value).toStrictEqual(journalSave);
+    expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBeNull();
+  });
+
+  test("an upload acknowledgement leaves a newer guest save in the browser", async () => {
+    expect.hasAssertions();
+
+    const newer = JSON.stringify({ ...journalSave, adventureExp: 2 });
+    localStorage.setItem(LocalStorageKey.GenshinSave, JSON.stringify(journalSave));
+    trpcMsw.genshin.startGenshin.mutation(() => startResult());
+    trpcMsw.genshin.saveGenshin.mutation(() => {
+      localStorage.setItem(LocalStorageKey.GenshinSave, newer);
+      return saveResult();
+    });
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+    await flushPromises();
+
+    expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(newer);
+  });
+
+  test("the first successful retry retires a failed guest upload", async () => {
+    expect.hasAssertions();
+
+    const guestJson = JSON.stringify(journalSave);
+    localStorage.setItem(LocalStorageKey.GenshinSave, guestJson);
+    trpcMsw.genshin.startGenshin.mutation(() => startResult());
+    let attempts = 0;
+    trpcMsw.genshin.saveGenshin.mutation(() => {
+      if (++attempts === 1) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+      return saveResult();
+    });
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+    await flushPromises();
+
+    expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(guestJson);
+    await page.onWorldGrant();
+
+    expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBeNull();
+  });
+
   test("taking back reloads without claiming an intermediate session", async () => {
     expect.hasAssertions();
 

@@ -207,6 +207,24 @@ A guest's save SHALL merge into a signed-in account's save by fixed rules, with 
 - **WHEN** the sign-in completes
 - **THEN** the account's save is the guest's save
 
+#### Scenario: The guest save changes during sign-in
+
+- **GIVEN** the account start is waiting for a response
+- **WHEN** a guest saves again before the response arrives
+- **THEN** the page imports the guest copy present when the start answers
+
+#### Scenario: A guest edits during the upload
+
+- **GIVEN** the account is receiving a guest save
+- **WHEN** the browser holds a different guest copy at acknowledgement
+- **THEN** the page keeps that different copy
+
+#### Scenario: A guest upload needs a retry
+
+- **GIVEN** the first upload failed
+- **WHEN** a later save succeeds
+- **THEN** the page clears the original guest copy if it is still present
+
 #### Scenario: Landmarks and achievements keep the larger progress
 
 - **GIVEN** a guest and the account each hold unlocked landmarks and achievement progress

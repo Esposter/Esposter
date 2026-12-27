@@ -54,6 +54,13 @@ export const useGenshinSave = async () => {
   // So each of these sessions held the lease before this page did, and a session that takes it after is never here
   let earlierJournalKeys: string[] = [];
   let adoptedJournalKey: string | undefined;
+  // An upload can fail and be acknowledged by a later autosave.
+  let pendingGuestJson: string | undefined;
+  const acknowledgeGuestSave = () => {
+    if (!pendingGuestJson) return;
+    clearGuestSave(pendingGuestJson);
+    pendingGuestJson = undefined;
+  };
   // The save the page holds, and the JSON of the save the account or the browser last stored, so an unchanged save is
   // Never sent again. This is not `useSave`'s skip: its baseline is the state it was handed, while this one is the
   // Account's save as the start read it, which the journal and the lease's ETag are kept against, sent through a single
@@ -158,7 +165,11 @@ export const useGenshinSave = async () => {
   const sendSave = async () => {
     const save = latestSave;
     const saveJson = JSON.stringify(save);
-    if (!isSaveLoaded.value || saveJson === persistedJson || isReplaced.value) return;
+    if (!isSaveLoaded.value || isReplaced.value) return;
+    if (saveJson === persistedJson) {
+      acknowledgeGuestSave();
+      return;
+    }
     if (!sessionId) {
       if (saveToLocalStorage(genshinLocalSave.key, genshinLocalSave.schema, save)) persistedJson = saveJson;
       return;
@@ -199,6 +210,7 @@ export const useGenshinSave = async () => {
     );
     if (outcome.status === MutationStatus.Succeeded) {
       persistedJson = saveJson;
+      acknowledgeGuestSave();
       etag = outcome.result.etag;
       setServerClockOffset(outcome.result.serverNow, sentAt, Date.now());
     }
@@ -214,17 +226,18 @@ export const useGenshinSave = async () => {
   // Browser Holds is uploaded when the account has none, or merged into the account's when it has one A guest with no
   // Save of their own starts as a new player, whose Original Resin is the game's cap as its record gives it
   const readLocalSave = async () => {
-    initialSave.value = readGuestSave() ?? createStartingGenshinSave(await readResinParam(gameDataBaseUrl));
+    initialSave.value = readGuestSave()?.save ?? createStartingGenshinSave(await readResinParam(gameDataBaseUrl));
     latestSave = initialSave.value;
     persistedJson = JSON.stringify(latestSave);
     isSaveLoaded.value = true;
   };
   const loadAccountSave = () => {
-    const guestSave = readGuestSave();
     return runScope.run(
       (signal) => startUntilStarted(v7(), signal),
       async (start) => {
         if (!start) return;
+        const guest = readGuestSave();
+        pendingGuestJson = guest?.json;
         const previousJournalKey =
           start.previousSessionId && LocalStorageKey.GenshinPending(accountUserId, start.previousSessionId);
         // Read at the start's answer because another window could have written during the request.
@@ -234,7 +247,7 @@ export const useGenshinSave = async () => {
               .unwrapOr(null)
           : null;
         const baseSave = (journalJson && parseJsonWithSchema(journalJson, genshinSaveSchema)) || start.save;
-        const loadedSave = guestSave ? (start.isNew ? guestSave : mergeGenshinSave(baseSave, guestSave)) : baseSave;
+        const loadedSave = guest ? (start.isNew ? guest.save : mergeGenshinSave(baseSave, guest.save)) : baseSave;
         initialSave.value = loadedSave;
         latestSave = loadedSave;
         persistedJson = JSON.stringify(start.save);
@@ -247,7 +260,6 @@ export const useGenshinSave = async () => {
         earlierJournalKeys = [];
         await persist();
         syncJournal();
-        if (guestSave && JSON.stringify(latestSave) === persistedJson) clearGuestSave();
       },
     );
   };
