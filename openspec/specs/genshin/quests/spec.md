@@ -131,9 +131,16 @@ Q and E SHALL step between its tabs.
 - **WHEN** the player presses Q or E
 - **THEN** the screen steps to the previous or next tab
 
+#### Scenario: Navigation follows the visible quest list
+
+- **GIVEN** the selected quest is hidden by a tab change
+- **WHEN** the new list has quests
+- **THEN** its first row supplies the selection, detail and navigation target
+- **AND** an empty list has no target and ignores the navigation key
+
 ### Requirement: The navigate button sets the navigated quest with F
 
-The quest screen's navigate button SHALL navigate to the selected quest when F is pressed.
+The quest screen's navigate button SHALL navigate to the selected quest when F is pressed. Holding F SHALL NOT trigger another toggle until the key is released and pressed again.
 
 #### Scenario: Navigating to the selected quest
 

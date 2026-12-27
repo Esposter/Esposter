@@ -14,6 +14,7 @@ import QuestScreenTabs from "#src/components/Quest/Screen/Tabs/Index.vue";
 import { useListScreenTabStep } from "#src/composables/useListScreenTabStep";
 import { QuestGlyph } from "#src/models/quest/QuestGlyph";
 import { QUEST_CATEGORIES } from "#src/services/quest/constants";
+import { getQuestGroups } from "#src/services/quest/getQuestGroups";
 import { QuestCategoryGameTextKeyMap } from "#src/services/quest/QuestCategoryGameTextKeyMap";
 import { QuestGlyphMap } from "#src/services/quest/QuestGlyphMap";
 import { checkIsActionKey } from "#src/services/shared/checkIsActionKey";
@@ -46,12 +47,22 @@ const emit = defineEmits<{ close: []; navigate: [questId: string] }>();
 const list = useTemplateRef("list");
 // The tab open, none for the first, which lists every quest
 const category = ref<QuestCategory>();
-const selectedQuestId = ref(trackedQuestId || (quests[0]?.id ?? ""));
+const selectedQuestId = ref(trackedQuestId);
 // Provisional: the title over a list's own tab names the list, as the first tab's names what it lists
 const listTitle = computed(
   () => gameText[category.value ? QuestCategoryGameTextKeyMap[category.value] : GameTextKey.QuestsInProgress],
 );
-const selectedQuest = computed(() => quests.find(({ id }) => id === selectedQuestId.value));
+const questGroups = computed(() => getQuestGroups(quests, questChapters, category.value));
+// The detail and its shortcut follow the rows in display order. An empty tab has no navigation target.
+const visibleQuests = computed(() =>
+  questGroups.value.flatMap(({ chapters, rowQuests }) => [
+    ...rowQuests,
+    ...chapters.flatMap(({ chapterQuests }) => chapterQuests),
+  ]),
+);
+const selectedQuest = computed(
+  () => visibleQuests.value.find(({ id }) => id === selectedQuestId.value) ?? visibleQuests.value[0],
+);
 const navigate = (questId: string) => {
   emit("navigate", questId === trackedQuestId ? "" : questId);
 };
@@ -67,7 +78,8 @@ useListScreenTabStep(
 );
 // F navigates to the selected quest or cancels it
 useEventListener("keydown", (event) => {
-  if (selectedQuest.value && checkIsActionKey(InputAction.Interact, event.code)) navigate(selectedQuest.value.id);
+  if (!event.repeat && selectedQuest.value && checkIsActionKey(InputAction.Interact, event.code))
+    navigate(selectedQuest.value.id);
 });
 </script>
 
@@ -89,13 +101,11 @@ useEventListener("keydown", (event) => {
     <template #list>
       <QuestScreenList
         ref="list"
-        :category
         :game-text
         :list-scroll
-        :quest-chapters
         :quest-distance-map
-        :quests
-        :selected-quest-id
+        :quest-groups
+        :selected-quest-id="selectedQuest?.id ?? ''"
         :text-map
         :title="listTitle"
         @select="(questId) => (selectedQuestId = questId)"

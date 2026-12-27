@@ -1,27 +1,18 @@
 <script setup lang="ts">
-import type { Quest } from "#src/models/quest/Quest";
-import type { QuestCategory } from "#src/models/quest/QuestCategory";
-import type { QuestChapter } from "#src/models/quest/QuestChapter";
+import type { getQuestGroups } from "#src/services/quest/getQuestGroups";
 import type { GameText } from "genshin-text";
 
 import QuestScreenListSection from "#src/components/Quest/Screen/List/Section/Index.vue";
 import { LIST_SCREEN_WIDTH } from "#src/services/menu/constants";
-import { getQuestGroups } from "#src/services/quest/getQuestGroups";
-import { computed, useTemplateRef } from "vue";
+import { useTemplateRef } from "vue";
 
 interface Props {
-  // The tab open, none for the first, which lists every quest
-  category?: QuestCategory | undefined;
   gameText: GameText;
   // How far the list is scrolled down, in units, 0 with it at its top
   listScroll: number;
-  // The series the quests in progress belong to, each listing its quests under its own row, none while no series is
-  // Carried
-  questChapters: QuestChapter[];
   // How far each quest in progress's objective stands from the player, in metres, by quest id, for those with a place
   questDistanceMap: ReadonlyMap<string, number>;
-  // The quests in progress
-  quests: Quest[];
+  questGroups: ReturnType<typeof getQuestGroups>;
   // The quest the list has selected
   selectedQuestId: string;
   // The quests' own words in the reader's language, by the game's text id
@@ -30,10 +21,9 @@ interface Props {
   title: string;
 }
 
-const { category, listScroll, questChapters, quests } = defineProps<Props>();
+const { listScroll } = defineProps<Props>();
 const emit = defineEmits<{ select: [questId: string] }>();
 const listElement = useTemplateRef("listElement");
-const questGroups = computed(() => getQuestGroups(quests, questChapters, category));
 // The list is a list screen's column, LIST_SCREEN_WIDTH units wide, so its pixel width over that is a unit in pixels.
 // The screen's root calls this once it has mounted, since the unit its width is in is set by the screen's own mount,
 // Which runs after the list's

@@ -1,7 +1,7 @@
 import { props } from "#src/components/Quest/Screen/Index.fixture";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
 import { LIST_SCREEN_TAB_NEXT_CODE } from "#src/services/menu/constants";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { nextTick } from "vue";
 
@@ -12,6 +12,34 @@ const pressNext = async (count: number) => {
 };
 
 describe(QuestScreen, () => {
+  test("navigation follows the visible tab and skips empty tabs", async () => {
+    expect.hasAssertions();
+
+    const onNavigate = vi.fn<(questId: string) => void>();
+    await render(QuestScreen, { props: { ...props, onNavigate } });
+    await pressNext(1);
+    window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyF" }));
+
+    expect(document.querySelector(".navigate")).toBeNull();
+    expect(onNavigate).not.toHaveBeenCalled();
+    await pressNext(2);
+    window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyF" }));
+
+    expect(document.querySelector(".quest.selected")).not.toBeNull();
+    expect(onNavigate).toHaveBeenCalledExactlyOnceWith(props.quests[0]?.id);
+  });
+
+  test("holding the navigation key does not repeatedly toggle tracking", async () => {
+    expect.hasAssertions();
+
+    const onNavigate = vi.fn<(questId: string) => void>();
+    await render(QuestScreen, { props: { ...props, onNavigate } });
+    window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyF" }));
+    window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyF", repeat: true }));
+
+    expect(onNavigate).toHaveBeenCalledExactlyOnceWith("");
+  });
+
   // E steps along the tabs, the first being the list of every quest, and holds at the last
   test("the E key steps along the tabs and holds at the last", async () => {
     expect.hasAssertions();
