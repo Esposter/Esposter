@@ -17,24 +17,20 @@ export const useMapPan = (
   // The box a drag keeps the centre in, so the view never leaves the land behind
   panBox: TerrainBounds,
 ) => {
-  // A press's start and last place, and whether it has travelled far enough to pan. These are not drawn, so they are
-  // Plain variables rather than state
-  let pressStart = { x: 0, y: 0 };
-  let pointer = { x: 0, y: 0 };
-  let isPanning = false;
+  // Keep the original press until the drag starts, then the last point of that same pointer.
+  let pointer: PointerEvent | undefined;
   let isDragged = false;
   const onMapPointerDown = (event: PointerEvent) => {
-    isPanning = true;
+    if (pointer || event.button !== 0) return;
+    pointer = event;
     isDragged = false;
-    pressStart = { x: event.clientX, y: event.clientY };
-    pointer = pressStart;
   };
   const onMapPointerMove = (event: PointerEvent) => {
-    if (!isPanning || !map.value) return;
-    if (
-      !isDragged &&
-      Math.hypot(event.clientX - pressStart.x, event.clientY - pressStart.y) > MAP_DRAG_THRESHOLD_PIXELS
-    ) {
+    if (pointer?.pointerId !== event.pointerId || !map.value) return;
+    const dx = event.clientX - pointer.clientX;
+    const dy = event.clientY - pointer.clientY;
+    if (!isDragged) {
+      if (Math.hypot(dx, dy) <= MAP_DRAG_THRESHOLD_PIXELS) return;
       isDragged = true;
       map.value.setPointerCapture(event.pointerId);
     }
@@ -43,15 +39,14 @@ export const useMapPan = (
     const metresPerPixel = metres.value / Math.max(width, height);
     // The view moves opposite to the pointer on the screen, so the place the drag leaves at the view's middle is read
     // Back into the catalogue
-    const draggedCentre = unprojectMapPoint(
-      { x: -(event.clientX - pointer.x) * metresPerPixel, y: -(event.clientY - pointer.y) * metresPerPixel },
-      centre.value,
-    );
+    const draggedCentre = unprojectMapPoint({ x: -dx * metresPerPixel, y: -dy * metresPerPixel }, centre.value);
     centre.value = clampToBox(draggedCentre, panBox);
-    pointer = { x: event.clientX, y: event.clientY };
+    pointer = event;
   };
-  const onMapPointerUp = () => {
-    isPanning = false;
+  const onMapPointerUp = (event: PointerEvent) => {
+    if (event.pointerId !== pointer?.pointerId) return;
+    pointer = undefined;
+    if (event.type === "pointercancel") isDragged = false;
   };
   // A drag that ends on a landmark is not a choice of it, so the click that follows it is stopped before the landmark
   const onMapClickCapture = (event: MouseEvent) => {

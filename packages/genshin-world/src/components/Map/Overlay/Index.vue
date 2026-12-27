@@ -269,10 +269,11 @@ watch(
       aria-hidden="true"
       @click="(event) => chooseOpenLand(event)"
       @click.capture="(event) => onMapClickCapture(event)"
-      @pointercancel="onMapPointerUp()"
+      @pointercancel="(event) => onMapPointerUp(event)"
       @pointerdown="(event) => onMapPointerDown(event)"
+      @pointerleave="(event) => onMapPointerUp(event)"
       @pointermove="(event) => onMapPointerMove(event)"
-      @pointerup="onMapPointerUp()"
+      @pointerup="(event) => onMapPointerUp(event)"
       @wheel="(event) => onMapWheel(event)"
     >
       <MapDrawing

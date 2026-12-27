@@ -1,4 +1,5 @@
 import type { MapPin } from "#src/models/map/MapPin";
+import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import type { JumpLandmark } from "#src/services/world/JumpLandmark";
 
 import { props } from "#src/components/Map/Overlay/Index.fixture";
@@ -6,8 +7,10 @@ import MapOverlay from "#src/components/Map/Overlay/Index.vue";
 import { MapPinKind } from "#src/models/map/MapPinKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { computeJumpPose } from "#src/services/map/computeJumpPose";
 import { computeRegionCentre } from "#src/services/map/computeRegionCentre";
 import { computeShownLockedLandmarks } from "#src/services/map/computeShownLockedLandmarks";
+import { MAP_DRAG_THRESHOLD_PIXELS } from "#src/services/map/constants";
 import { MAX_MAP_PIN_COORDINATE } from "#src/services/save/constants";
 import { checkIsStatueKind } from "#src/services/statue/checkIsStatueKind";
 import { takeOne } from "@esposter/shared";
@@ -150,13 +153,19 @@ describe("mapOverlay", () => {
     expect(document.querySelector(".teleport")).toBeNull();
   });
 
-  test("an unlocked waypoint offers its Teleport", async () => {
+  test("an unlocked waypoint jumps only after confirmation", async () => {
     expect.hasAssertions();
 
-    await renderAt(waypoint, [waypoint]);
+    const onJump = vi.fn<(pose: WorldJumpPose) => void>();
+    await render(MapOverlay, {
+      props: { ...props, landmarks: [waypoint], lockedLandmarks: [], onJump, startCentre: waypoint.position },
+    });
     await press(document.querySelector(".mark"));
 
-    expect(document.querySelector(".teleport")).not.toBeNull();
+    expect(onJump).not.toHaveBeenCalled();
+    await press(document.querySelector(".teleport"));
+
+    expect(onJump).toHaveBeenCalledExactlyOnceWith(computeJumpPose(waypoint));
   });
 
   test("domains only hides the other marks", async () => {
@@ -262,6 +271,54 @@ describe("mapOverlay", () => {
     expect(heldArrows).toBe(1);
     expect(getElements(".held")).toHaveLength(0);
     expect(getElements(".pointer")).toHaveLength(1);
+  });
+
+  test("movement within the click threshold leaves the view still", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props });
+    const map = document.querySelector(".map");
+    assert.exists(map);
+    const drawing = map.querySelector(":scope > g");
+    assert.exists(drawing);
+    const before = drawing.getAttribute("transform");
+    map.dispatchEvent(new PointerEvent("pointerdown"));
+    map.dispatchEvent(new PointerEvent("pointermove", { clientX: MAP_DRAG_THRESHOLD_PIXELS }));
+    map.dispatchEvent(new PointerEvent("pointerup"));
+    await nextTick();
+
+    expect(drawing.getAttribute("transform")).toBe(before);
+  });
+
+  test("only the pointer that started the drag can move or end it", async () => {
+    expect.hasAssertions();
+
+    await render(MapOverlay, { props });
+    const map = document.querySelector(".map");
+    assert.exists(map);
+    const capture = vi.spyOn(map, "setPointerCapture").mockImplementation(() => {});
+    const drawing = map.querySelector(":scope > g");
+    assert.exists(drawing);
+    const before = drawing.getAttribute("transform");
+    const move = (pointerId: number) => {
+      map.dispatchEvent(new PointerEvent("pointermove", { clientX: 50, pointerId }));
+    };
+    map.dispatchEvent(new PointerEvent("pointerdown", { pointerId: 1 }));
+    map.dispatchEvent(new PointerEvent("pointerdown", { pointerId: 2 }));
+    move(2);
+    map.dispatchEvent(new PointerEvent("pointercancel", { pointerId: 2 }));
+    await nextTick();
+
+    expect(drawing.getAttribute("transform")).toBe(before);
+    move(1);
+    await nextTick();
+
+    expect(capture).toHaveBeenCalledExactlyOnceWith(1);
+    expect(drawing.getAttribute("transform")).not.toBe(before);
+    map.dispatchEvent(new PointerEvent("pointerup", { pointerId: 1 }));
+    await pressMapCentre();
+
+    expect(getPanelText()).toBeUndefined();
   });
 
   test("a drag never leaves the land behind", async () => {

@@ -48,6 +48,17 @@ Dragging SHALL pan the map by the metres its pixels cover, and the wheel and the
 - **WHEN** the player drags the map
 - **THEN** the view moves by the metres the drag covers at the shown zoom
 
+#### Scenario: A press stays within the drag threshold
+
+- **WHEN** the pointer moves no farther than the drag threshold during a press
+- **THEN** the view stays still
+
+#### Scenario: A second pointer touches the map
+
+- **GIVEN** a pointer is already down on the map
+- **WHEN** another pointer presses, moves or cancels
+- **THEN** the view stays under the first pointer's control
+
 #### Scenario: Wheel zooms
 
 - **WHEN** the player turns the wheel on the map
