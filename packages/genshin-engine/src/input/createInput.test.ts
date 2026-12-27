@@ -67,15 +67,51 @@ describe(createInput, () => {
     expect(readInput(0)).toStrictEqual(createIdleInputState());
   });
 
+  test("a gamepad stays idle while blurred and a held bumper does not step again on focus", () => {
+    expect.hasAssertions();
+
+    const bumper = { pressed: true };
+    const buttons = GAMEPAD_BUTTONS.map((button) =>
+      button === GamepadButton.RightBumper ? bumper : { pressed: false },
+    );
+    const target = createTarget([{ axes: [STICK_AXIS], buttons }]);
+    const { readInput } = createInput(target);
+    const state = readInput(0);
+
+    expect(state.menuTabSteps).toBe(1);
+
+    target.dispatchEvent(new Event("blur"));
+    readInput(0);
+
+    expect(state).toStrictEqual(createIdleInputState());
+
+    target.dispatchEvent(new Event("focus"));
+    readInput(0);
+
+    expect(state.menuTabSteps).toBe(0);
+    expect(state.moveRight).toBe(STICK_AXIS);
+
+    bumper.pressed = false;
+    readInput(0);
+    bumper.pressed = true;
+
+    expect(readInput(0).menuTabSteps).toBe(1);
+  });
+
   test("hears nothing once disposed", () => {
     expect.hasAssertions();
 
-    const target = createTarget();
-    const { dispose, readInput } = createInput(target);
+    const target = createTarget([{ axes: [STICK_AXIS], buttons: [] }]);
+    const { dispose, press, readInput, setTouchStick, turn } = createInput(target);
+    press(KEY_CODE_FORWARD);
+    const state = readInput(0);
     dispose();
     target.dispatchEvent(Object.assign(new Event("keydown"), { code: KEY_CODE_FORWARD }));
+    setTouchStick(STICK_AXIS, STICK_AXIS);
+    turn(POINTER_MOVE, POINTER_MOVE);
+    readInput(0);
 
-    expect(readInput(0).moveForward).toBe(0);
+    expect(state).toStrictEqual(createIdleInputState());
   });
 
   test("turns the look by the pointer's movement while it is locked, once a read", () => {

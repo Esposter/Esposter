@@ -51,6 +51,18 @@ The input reader SHALL discard held codes, pending presses, touch movement, turn
 - **WHEN** the target loses focus and the next frame receives no new input
 - **THEN** the frame reads idle input
 
+#### Scenario: A bumper stays down across a focus change
+
+- **GIVEN** a stick tilted and a bumper held
+- **WHEN** the target loses focus and later regains it
+- **THEN** input stays idle while away, movement resumes on return and the bumper steps again only after release and another press
+
+#### Scenario: A session disposes its input reader
+
+- **GIVEN** a session holding the shared frame with movement in progress
+- **WHEN** the reader is disposed
+- **THEN** the frame becomes idle and stays idle on later reads
+
 ### Requirement: Bound browser keys lose their default except the focus keys
 
 The world SHALL prevent the browser's default for each bound key, except Enter, Space and Tab, which SHALL keep their defaults so a menu can be walked from the keyboard (`FOCUS_KEY_CODES`).

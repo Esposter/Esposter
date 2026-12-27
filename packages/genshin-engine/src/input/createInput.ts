@@ -58,9 +58,40 @@ export const createInput = (target: InputTarget): Input => {
   const heldActions = new Set<InputAction>();
   const pressedActions = new Set<InputAction>();
   const inputState: InputState = { ...createIdleInputState(), heldActions, pressedActions };
+  let isActive = true;
   const press = (code: string) => {
     if (!heldCodes.has(code)) pressedCodes.add(code);
     heldCodes.add(code);
+  };
+  const readGamepad = () => {
+    let gamepad: InputGamepad | undefined;
+    for (const candidate of target.getGamepads())
+      if (candidate !== null) {
+        gamepad = candidate;
+        break;
+      }
+    let buttonIndex = 0;
+    for (const button of GAMEPAD_BUTTONS) {
+      if (gamepad?.buttons[buttonIndex]?.pressed) press(button);
+      else heldCodes.delete(button);
+      buttonIndex++;
+    }
+    return gamepad;
+  };
+  const clearInput = () => {
+    heldCodes.clear();
+    pressedCodes.clear();
+    resetPendingMotion();
+    touchStickX = 0;
+    touchStickY = 0;
+  };
+  const deactivate = () => {
+    isActive = false;
+    clearInput();
+    heldActions.clear();
+    pressedActions.clear();
+    // The session keeps the first frame's object and reads it even after focus changes.
+    Object.assign(inputState, createIdleInputState(), { heldActions, pressedActions });
   };
   // Whether the chord's last code was pressed since the last read with every other one held
   const checkIsChordTriggered = (chord: readonly string[]): boolean => {
@@ -108,14 +139,16 @@ export const createInput = (target: InputTarget): Input => {
     },
     { signal },
   );
+  target.addEventListener("blur", deactivate, { signal });
   target.addEventListener(
-    "blur",
+    "focus",
     () => {
-      heldCodes.clear();
+      if (isActive) return;
+      isActive = true;
+      clearInput();
+      // Buttons already down on return are held. Only a new press should confirm an action or change tabs.
+      readGamepad();
       pressedCodes.clear();
-      resetPendingMotion();
-      touchStickX = 0;
-      touchStickY = 0;
     },
     { signal },
   );
@@ -153,22 +186,12 @@ export const createInput = (target: InputTarget): Input => {
   return {
     dispose: () => {
       controller.abort();
+      deactivate();
     },
     press,
     readInput: (frameSeconds) => {
-      let gamepad: InputGamepad | undefined;
-      for (const candidate of target.getGamepads())
-        if (candidate !== null) {
-          gamepad = candidate;
-          break;
-        }
-      const [stickX = 0, stickY = 0, lookStickX = 0, lookStickY = 0] = gamepad?.axes ?? [];
-      let buttonIndex = 0;
-      for (const button of GAMEPAD_BUTTONS) {
-        if (gamepad?.buttons[buttonIndex]?.pressed) press(button);
-        else heldCodes.delete(button);
-        buttonIndex++;
-      }
+      if (!isActive) return inputState;
+      const [stickX = 0, stickY = 0, lookStickX = 0, lookStickY = 0] = readGamepad()?.axes ?? [];
 
       inputState.lookYaw = pendingLookYaw - toDeadzoned(lookStickX) * GAMEPAD_LOOK_RADIANS_PER_SECOND * frameSeconds;
       inputState.lookPitch =
