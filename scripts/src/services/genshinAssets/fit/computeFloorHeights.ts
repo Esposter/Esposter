@@ -27,12 +27,14 @@ export const computeFloorHeights = (
     const { index } = geometry;
     const position = geometry.getAttribute("position");
     const cornerCount = index ? index.count : position.count;
-    for (const matrix of matrices)
+    for (const matrix of matrices) {
+      // A mirrored copy turns each face's corners the other way round, so they are read backwards to face as drawn
+      const isMirrored = matrix.determinant() < 0;
       for (let first = 0; first < cornerCount; first += corners.length) {
-        for (const [offset, corner] of corners.entries())
-          corner
-            .fromBufferAttribute(position, index ? index.getX(first + offset) : first + offset)
-            .applyMatrix4(matrix);
+        for (const [offset, corner] of corners.entries()) {
+          const vertex = first + (isMirrored ? corners.length - 1 - offset : offset);
+          corner.fromBufferAttribute(position, index ? index.getX(vertex) : vertex).applyMatrix4(matrix);
+        }
         face.getNormal(normal);
         if (normal.y < FLOOR_UP_SHARE) continue;
         const [xs, zs] = [corners.map(({ x }) => x), corners.map(({ z }) => z)];
@@ -54,6 +56,7 @@ export const computeFloorHeights = (
             if (height > readLand(column, row) - tolerance) rowFloorsMap.set(row, floors.set(column, height));
           }
       }
+    }
   }
   return rowFloorsMap;
 };

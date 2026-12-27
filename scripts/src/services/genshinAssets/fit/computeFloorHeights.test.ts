@@ -21,6 +21,18 @@ describe(computeFloorHeights, () => {
     expect(floors).toStrictEqual(new Map([[0, new Map([[0, 1]])]]));
   });
 
+  test("keeps a mirrored part's floor, and not its underside", () => {
+    expect.hasAssertions();
+
+    const mirror = new Matrix4().makeScale(-1, 1, 1);
+    const parts = [createFloor([2]), createFloor([1], true)].map(({ geometry, matrices }) => ({
+      geometry,
+      matrices: matrices.map((matrix) => matrix.clone().multiply(mirror)),
+    }));
+
+    expect(computeFloorHeights(parts, () => 0, options)).toStrictEqual(new Map([[0, new Map([[0, 2]])]]));
+  });
+
   test.each([
     ["looks down", createFloor([1], true), () => 0],
     ["lies where the land has no height", createFloor([1]), () => Number.NaN],
