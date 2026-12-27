@@ -73,7 +73,12 @@ const run = async () => {
   lightUniforms.lightColor.value.set(0xffffff);
   const rampTexture = createRampTexture({ resolution: 64, shade: 0.35, softness: 0.1, terminator: 0.5 });
   const { cascadeCount, shadowMapSize } = qualityTierSettings;
-  const { cascadedShadowNode, light } = createSunLight({ cascadeCount, maxFar: 150, shadowMapSize });
+  const { cascadedShadowNode, light } = createSunLight({
+    cascadeCount,
+    cloudShadowSeed: 1,
+    maxFar: 150,
+    shadowMapSize,
+  });
   light.position.set(40, 60, 30);
   light.intensity = 2;
   scene.add(light, light.target, new HemisphereLight(0x8899bb, 0x445533, 1));
