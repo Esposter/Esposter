@@ -22,16 +22,16 @@ const setZoomAtPointer = (clientY: number) => {
   const drawingY = ((clientY - top) / height) * MAP_ZOOM_DRAWING_HEIGHT;
   metres.value = computeZoomMetresAtShare((drawingY - MAP_ZOOM_TRACK_TOP) / MAP_ZOOM_TRACK_HEIGHT);
 };
-useEventListener(zoomTrack, "pointerdown", (event) => {
+useEventListener<PointerEvent>(zoomTrack, "pointerdown", (event) => {
   if (zoomPointerId !== undefined || event.button !== 0 || !zoomTrack.value) return;
   zoomTrack.value.setPointerCapture(event.pointerId);
   zoomPointerId = event.pointerId;
   setZoomAtPointer(event.clientY);
 });
-useEventListener(zoomTrack, "pointermove", (event) => {
+useEventListener<PointerEvent>(zoomTrack, "pointermove", (event) => {
   if (event.pointerId === zoomPointerId) setZoomAtPointer(event.clientY);
 });
-useEventListener(zoomTrack, ["pointerup", "pointercancel", "lostpointercapture"], (event) => {
+useEventListener<PointerEvent>(zoomTrack, ["pointerup", "pointercancel", "lostpointercapture"], (event) => {
   if (event.type === "lostpointercapture" && event.target !== zoomTrack.value) return;
   if (event.pointerId === zoomPointerId) zoomPointerId = undefined;
 });
