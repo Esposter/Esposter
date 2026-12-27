@@ -5,11 +5,11 @@ import { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedA
 import { computeFloorHeights } from "#src/services/genshinAssets/fit/computeFloorHeights";
 import { readRunRecord } from "#src/services/genshinAssets/fit/readRunRecord";
 import { toGroundCuts } from "#src/services/genshinAssets/fit/toGroundCuts";
-import { toPlacedLoftsGeometry } from "#src/services/genshinAssets/fit/toPlacedLoftsGeometry";
 import { readWorldGroundHeight } from "#src/services/genshinAssets/shared/readWorldGroundHeight";
 import { readWorldOrigin } from "#src/services/genshinAssets/world/readWorldOrigin";
 import { readWorldTerrainHeight } from "#src/services/genshinAssets/world/readWorldTerrainHeight";
 import { GameDataset } from "genshin-world/definitions";
+import { toPlacedLofts } from "genshin-world/worldHeight";
 
 // Metres between the nodes the ground is lowered at, and how far beneath a floor it is left, which is how far the
 // Game's own terrain lies beneath its plazas
@@ -29,7 +29,10 @@ export const createRegionGroundCutsFit =
       readWorldGroundHeight(),
     ]);
     const rowFloorsMap = computeFloorHeights(
-      toPlacedLoftsGeometry(lofts),
+      // What the body walks through is no floor
+      Object.values(toPlacedLofts(lofts))
+        .flat()
+        .filter(({ isPassable }) => !isPassable),
       (x, z) => getGameHeight(originX + x, originZ - z) - originY,
       { spacing: SPACING, tolerance: CLEARANCE },
     );
