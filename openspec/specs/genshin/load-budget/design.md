@@ -42,7 +42,7 @@ On `DESKTOP-B9KPH2V`, three fresh Edge loads per screen used the same production
 | LoginScreen | 10,108.5, 10,291.9, 9,690.2  |       47 |         1,970,704 |
 | WorldScreen | 10,775.8, 10,458.5, 10,281.8 |       94 |         5,749,513 |
 
-LoginScreen exceeded its time and texture limits (45 textures) and WorldScreen exceeded its game data limit. Those limits remain in force. In a separate WorldScreen trace the terrain measure took 8,309 ms of 10,178.6 ms to ready. The largest transfers outside the character packs were `nameText/English` (1,062,182 bytes) and `stats/weapons` (598,937). The trace identifies costs without establishing which bytes can be deferred.
+LoginScreen exceeded its time and texture limits (45 textures) and WorldScreen exceeded its game data limit. Those limits remain in force. In a separate WorldScreen trace the terrain measure took 8,309 ms of 10,178.6 ms to ready. The largest transfers outside the character packs were `nameText/English` (1,062,182 bytes), "windrise/statue" (614,462) and `stats/weapons` (598,937). The trace identifies costs without establishing which bytes can be deferred.
 
 ## How it works
 
