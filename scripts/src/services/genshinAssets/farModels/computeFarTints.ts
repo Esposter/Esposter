@@ -2,7 +2,7 @@ import type { FarMatch } from "#src/models/genshinAssets/farModels/FarMatch";
 import type { FarTints } from "#src/models/genshinAssets/farModels/FarTints";
 import type { Vector } from "#src/models/shared/Vector";
 
-import { computeMedian } from "#src/services/recreation/statistics/computeMedian";
+import { computeMedianVector } from "#src/services/shared/computeMedianVector";
 import { mapVector } from "#src/services/shared/mapVector";
 
 // How many points a tile of a part must share with the far models to be read off them, and how many parts must wear a
@@ -14,8 +14,6 @@ const MAX_COLOUR_DEVIATION = 0.08;
 const MAX_TINT_DEVIATION = 0.2;
 // The darkest a channel is read as, so a black texel's tint stays a number
 const MIN_COLOUR = 0.01;
-const computeMedianVector = (vectors: readonly Vector[]): Vector =>
-  mapVector((channel) => computeMedian(vectors.map((vector) => vector[channel])));
 // Whether vectors are one value but for their noise: the middle distance from their middle is small in every channel
 const checkIsAgreed = (vectors: readonly Vector[], maxDeviation: number): boolean => {
   const middle = computeMedianVector(vectors);
@@ -49,8 +47,7 @@ export const computeFarTints = (
     ([tile]) => tile,
   );
   const tileTints = Object.fromEntries(
-    Array.from(tileTintsMap)
-      .map(([tile, entries]) => ({ tile, tints: entries.map(([, tint]) => tint) }))
+    Array.from(tileTintsMap, ([tile, entries]) => ({ tile, tints: entries.map(([, tint]) => tint) }))
       .filter(({ tints }) => tints.length >= MIN_PARTS && checkIsAgreed(tints, MAX_TINT_DEVIATION))
       .map(({ tile, tints }) => [tile, computeMedianVector(tints)]),
   );

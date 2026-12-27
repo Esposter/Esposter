@@ -3,10 +3,11 @@ import type { WorldOptions } from "#src/models/genshinAssets/world/WorldOptions"
 import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { exportIndexedAssets } from "#src/services/genshinAssets/blocks/exportIndexedAssets";
-import { FAR_MODEL_SUFFIX, STREAM_INDEX_SUFFIX } from "#src/services/genshinAssets/farModels/constants";
+import { FAR_MODEL_SUFFIX } from "#src/services/genshinAssets/farModels/constants";
 import { getFarModelDirectory } from "#src/services/genshinAssets/farModels/getFarModelDirectory";
 import { GENSHIN_ANIMESTUDIO_OPTIONS, LAYOUT_ASSET_TYPES } from "#src/services/genshinAssets/shared/constants";
 import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
+import { STREAM_INDEX_SUFFIX } from "#src/services/genshinAssets/world/constants";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";

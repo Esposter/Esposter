@@ -23,7 +23,7 @@ export const readFarTints = async (
   parts: readonly ScenePart[],
   materials: SceneLayout["materials"],
 ): Promise<FarTints> => {
-  const vertices = [...(await readFarModels(region)).values()].flat();
+  const vertices = await readFarModels(region);
   const farVertices = new Float32Array(
     new SharedArrayBuffer(vertices.length * FAR_VERTEX_SIZE * Float32Array.BYTES_PER_ELEMENT),
   );

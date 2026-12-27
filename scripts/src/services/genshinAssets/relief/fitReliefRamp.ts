@@ -1,9 +1,9 @@
 import type { ReliefRamp } from "#src/models/genshinAssets/relief/ReliefRamp";
 import type { ReliefSample } from "#src/models/genshinAssets/relief/ReliefSample";
 
-import { computeMedianColor } from "#src/services/genshinAssets/relief/computeMedianColor";
 import { CLIFF_SLOPE_END, CLIFF_SLOPE_START } from "#src/services/genshinAssets/relief/constants";
 import { computeMedian } from "#src/services/recreation/statistics/computeMedian";
+import { computeMedianVector } from "#src/services/shared/computeMedianVector";
 
 // The heights over the water the ground is cut at, in metres: the sea's depths, its shallows and the shore
 const WATER_CUTS = [-40, -12, -3, 0, 3];
@@ -36,13 +36,14 @@ export const fitReliefRamp = (samples: readonly ReliefSample[]): ReliefRamp | un
   const stops = bands
     .filter((band) => band.length >= MIN_STOP_SAMPLES)
     .map((band) => ({
-      color: computeMedianColor(band.map(({ color }) => color)),
+      color: computeMedianVector(band.map(({ color }) => color)),
       height: computeMedian(band.map(({ height }) => height)),
     }));
   const lastStop = stops.at(-1);
   if (!lastStop) return undefined;
   return {
-    cliffColor: steep.length >= MIN_STOP_SAMPLES ? computeMedianColor(steep.map(({ color }) => color)) : lastStop.color,
+    cliffColor:
+      steep.length >= MIN_STOP_SAMPLES ? computeMedianVector(steep.map(({ color }) => color)) : lastStop.color,
     stops,
   };
 };
