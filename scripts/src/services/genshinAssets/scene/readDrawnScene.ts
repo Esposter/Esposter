@@ -9,6 +9,7 @@ import { readAssetNames } from "#src/services/genshinAssets/shared/readAssetName
 import { readComponentMaterials } from "#src/services/genshinAssets/shared/readComponentMaterials";
 import { readComponentPlacements } from "#src/services/genshinAssets/shared/readComponentPlacements";
 import { selectFinestLevels } from "#src/services/genshinAssets/shared/selectFinestLevels";
+import { getOrCreate } from "@esposter/shared";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -27,7 +28,10 @@ export const readDrawnScene = async (
   ]);
   // A mesh a placement names by path ID (a skinned mesh in another file) is named through the asset index first
   await nameMeshPlacements(placements);
-  const checkHasMesh = (mesh: string): boolean => checkHasFile(AssetType.Mesh, mesh, "obj");
+  // A mesh is looked for on disk once, however many placements draw it
+  const meshHasFileMap = new Map<string, boolean>();
+  const checkHasMesh = (mesh: string): boolean =>
+    getOrCreate(meshHasFileMap, mesh, () => checkHasFile(AssetType.Mesh, mesh, "obj"));
   const streamed = placements.map((placement) =>
     checkIsStreamedMesh(placement.name, placement.mesh) && checkHasMesh(placement.name)
       ? { ...placement, mesh: placement.name }

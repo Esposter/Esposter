@@ -34,6 +34,28 @@ describe(placeWorldPrefabs, () => {
     ]);
   });
 
+  test("stands a prefab two of the world's streams place at each stream's own places", () => {
+    expect.hasAssertions();
+
+    const prefab = { block: "a.blk", name: "", pathId: "1" };
+    const objects = placeWorldPrefabs(
+      [createSceneObject("1", "0", { block: "a" })],
+      [
+        { places: [{ position: [1, 0, 0], rotation: [0, 0, 0, 1], scale: [1, 1, 1] }], prefab },
+        { places: [{ position: [0, 0, 1], rotation: [0, 0, 0, 1], scale: [1, 1, 1] }], prefab },
+      ],
+    );
+    const placements = composeAssetPlacements(
+      objects,
+      new Map([[toObjectKey("", "1"), { materials: [], mesh: "a", pointers: [] }]]),
+    );
+
+    expect(placements.filter(({ mesh }) => mesh).map(({ position }) => position)).toStrictEqual([
+      [1, 0, 0],
+      [0, 0, 1],
+    ]);
+  });
+
   test("leaves a prefab no dump holds as the objects are", () => {
     expect.hasAssertions();
 

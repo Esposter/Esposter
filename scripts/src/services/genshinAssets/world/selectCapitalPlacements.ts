@@ -12,10 +12,11 @@ export const selectCapitalPlacements = (
   placements: readonly WorldPlacement[],
   prefabNames: ReadonlyMap<number, string>,
   place: GroundPoint,
+  viewMetres: number,
 ): WorldPlacement[] =>
   placements.filter(
     (placement) =>
-      checkIsInView(placement, place) ||
+      checkIsInView(placement, place, viewMetres) ||
       (checkIsArchitectureName(prefabNames.get(placement.prefabId) || "") &&
         checkIsInArchitectureView(placement.position, place)),
   );

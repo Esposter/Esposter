@@ -16,14 +16,17 @@ export const placeWorldPrefabs = (
   worldPrefabs: readonly WorldPrefabPlacements[],
 ): SceneObject[] => {
   const collectSubtree = createSubtreeCollector(objects);
-  let placed = [...objects];
+  const placedObjects = new Set<SceneObject>();
+  const copies: SceneObject[] = [];
+  // Counted across every entry, since two of the world's streams can each place the same prefab
+  let copyIndex = 0;
   for (const { places, prefab } of worldPrefabs) {
     const root = findRootObject(objects, prefab);
     if (!root || places.length === 0) continue;
     const subtree = collectSubtree(root);
-    const subtreeSet = new Set(subtree);
-    const copies: SceneObject[] = [];
-    for (const [index, { position, rotation, scale }] of places.entries()) {
+    for (const object of subtree) placedObjects.add(object);
+    for (const { position, rotation, scale } of places) {
+      const index = copyIndex++;
       const toCopyId = (transformId: string): string => `${transformId}~${index}`;
       const anchorId = `${prefab.pathId}~${index}`;
       copies.push({
@@ -50,7 +53,6 @@ export const placeWorldPrefabs = (
           }),
         );
     }
-    placed = [...placed.filter((object) => !subtreeSet.has(object)), ...copies];
   }
-  return placed;
+  return [...objects.filter((object) => !placedObjects.has(object)), ...copies];
 };

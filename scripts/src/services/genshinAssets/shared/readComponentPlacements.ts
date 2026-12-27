@@ -29,9 +29,10 @@ export const readComponentPlacements = async (
     readWorldPlacements(component),
     readWorldOptions(component),
   ]);
-  const rootNames =
-    roots ?? [...(await readComponentRoots(component)), ...getWorldRoots(world)].map(({ name }) => name);
+  const rootNames = new Set(
+    roots ?? [...(await readComponentRoots(component)), ...getWorldRoots(world)].map(({ name }) => name),
+  );
   const spawned = isCopied ? copySpawns(objects, DerivedAssetComponentMap[component].spawns ?? []) : objects;
   const laidOut = dropUnplacedSpawns(placeWorldPrefabs(spawned, worldPlacements), gameObjectDrawingMap);
-  return composeAssetPlacements(laidOut, gameObjectDrawingMap).filter(({ root }) => rootNames.includes(root));
+  return composeAssetPlacements(laidOut, gameObjectDrawingMap).filter(({ root }) => rootNames.has(root));
 };

@@ -1,5 +1,6 @@
 import type { WorldPlacement } from "#src/models/genshinAssets/world/WorldPlacement";
 
+import { CAPITAL_VIEW_METRES } from "#src/services/genshinAssets/world/constants";
 import { selectCapitalPlacements } from "#src/services/genshinAssets/world/selectCapitalPlacements";
 import { describe, expect, test } from "vitest";
 
@@ -35,6 +36,7 @@ describe(selectCapitalPlacements, () => {
         [architectureInRadius, architecturePastRadius, decorationInRadius, architectureInView, decorationInView],
         PREFAB_NAMES,
         CAPITAL_PLACE,
+        CAPITAL_VIEW_METRES,
       ),
     ).toStrictEqual([architectureInRadius, architectureInView, decorationInView]);
   });

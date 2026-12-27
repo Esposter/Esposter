@@ -28,7 +28,7 @@ import { selectStreamedMeshNames } from "#src/services/genshinAssets/shared/sele
 import { toMaterialTextures } from "#src/services/genshinAssets/shared/toMaterialTextures";
 import { walkAssetClosure } from "#src/services/genshinAssets/shared/walkAssetClosure";
 import { getLandmarkMeshes } from "#src/services/genshinAssets/witness/getLandmarkMeshes";
-import { ASSET_PATH_INDEX_SOURCE, WORLD_JSON_NAME } from "#src/services/genshinAssets/world/constants";
+import { WORLD_JSON_NAME } from "#src/services/genshinAssets/world/constants";
 import { deriveCapitalWorld } from "#src/services/genshinAssets/world/deriveCapitalWorld";
 import { exportWorld } from "#src/services/genshinAssets/world/exportWorld";
 import { extractWorld } from "#src/services/genshinAssets/world/extractWorld";
@@ -69,7 +69,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
   // The export's three folders are built beside their live copies.
   // They are swapped in once the run has finished.
   // So a run that fails leaves the export it would have replaced in place.
-  const { report, sources } = await withStagedFolders(
+  const report = await withStagedFolders(
     { assets: directory.assets, layout: directory.layout, world: directory.world },
     async (staged) => {
       const stagedDirectory = { ...directory, ...staged };
@@ -171,7 +171,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
       if (options.world) await exportWorld(options.world, stagedDirectory.world);
       const worldLines = world ? await extractWorld(world, stagedDirectory) : [];
       const unresolved = [...closure.unresolved, ...drawn.unresolved, ...sharedNames, ...sampled.unresolved];
-      const summary = [
+      return [
         `${closure.objects.length} objects reached from ${roots.length} roots, ${drawn.assets.length} meshes and materials, ${uniqueStreamedMeshes.length} finer meshes, ${sampled.assets.length} textures`,
         ...(derived?.lines ?? []),
         ...worldLines,
@@ -179,15 +179,12 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
           ? [`${unresolved.length} unresolved:`, ...unresolved.map((line) => `  ${line}`)]
           : []),
       ].join("\n");
-      // A derived world's names come from the asset-path index, so its stamp names the index's commit and SHA-256
-      return { report: summary, sources: derived ? [ASSET_PATH_INDEX_SOURCE] : [] };
     },
   );
   // The stamp is written once the swap has succeeded, so a swap that fails leaves the previous export's stamp beside it
   await writeProvenance(directory.root, {
     command: `extract ${component}`,
     producerPaths: EXTRACT_PRODUCER_PATHS,
-    sources,
     tools: [ANIMESTUDIO_TOOL],
   });
   return report;
