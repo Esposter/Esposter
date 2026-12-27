@@ -21,7 +21,7 @@ export const GRASS_CAPTURE_SIZE = 160;
 export const GRASS_CAPTURE_RESOLUTION = 512;
 export const GRASS_RECAPTURE_DISTANCE = 20;
 export const GRASS_BLADE_SEGMENT_COUNT = 3;
-// The clouds' shade over the ground: the seed its banks lie by, and how far in metres they are slid east and south.
+// The clouds' shade over the ground: the seed its banks lie by, and how far in metres they are slid west and north.
 // Both are fitted to Everfrozen Earth's reference, whose snow shows which of the ground the moonlight reaches, so its
 // Hillside, lake and ridge stand in shade and the city in the light
 export const CLOUD_SHADOW_SEED = 74;
