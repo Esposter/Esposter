@@ -13,6 +13,7 @@ import { readWorldBaseGrounds } from "#src/services/genshinAssets/shared/readWor
 import { readWorldRecordToRewrite } from "#src/services/genshinAssets/shared/readWorldRecord";
 import { writeRegionData } from "#src/services/genshinAssets/shared/writeRegionData";
 import { writeWorldDataUnlessCurrent } from "#src/services/genshinAssets/shared/writeWorldDataUnlessCurrent";
+import { computeWaypointsPlace } from "#src/services/genshinAssets/world/computeWaypointsPlace";
 import { readCapitalWaypoints } from "#src/services/genshinAssets/world/readCapitalWaypoints";
 import { readWorldOrigin } from "#src/services/genshinAssets/world/readWorldOrigin";
 import { computeUpperMedian } from "#src/services/recreation/statistics/computeUpperMedian";
@@ -53,13 +54,14 @@ const writeCapitalGround = async (
 // `ground/<region>`, with the paths written as the notes
 export const fitRegionCapitals = async ({ isDryRun }: DryRunOptions): Promise<GameDataBuild> => {
   const { objects } = await readGameDataLock();
-  const [[originX, originY, originZ], [{ base }]] = await Promise.all([
+  const [[originX, originY, originZ], [{ base }], capitalWaypoints] = await Promise.all([
     readWorldOrigin(DerivedAssetComponent.Windrise),
     readWorldBaseGrounds(Object.keys(objects)),
+    readCapitalWaypoints(Object.values(RegionId)),
   ]);
   return mergeGameDataBuilds(
     await Promise.all(
-      Object.values(RegionId).map(async (region) => {
+      Array.from(capitalWaypoints, async ([region, waypoints]) => {
         const { landmarkId } = RegionCapitalMap[region];
         if (!landmarkId) return { notes: [], objects: {} };
         const regionFile = join(GameDataset.Regions, `${region}.json`);
@@ -68,11 +70,8 @@ export const fitRegionCapitals = async ({ isDryRun }: DryRunOptions): Promise<Ga
         );
         if (!regionData.landmarks.some(({ id }) => id === landmarkId))
           throw new InvalidOperationError(Operation.Read, regionFile, `has no landmark ${landmarkId}`);
-        const waypoints = await readCapitalWaypoints(region);
-        const position: GroundPoint = {
-          x: roundFitted(computeUpperMedian(waypoints.map((waypoint) => waypoint.position.x)) - originX),
-          z: roundFitted(originZ - computeUpperMedian(waypoints.map((waypoint) => waypoint.position.z))),
-        };
+        const place = computeWaypointsPlace(waypoints);
+        const position: GroundPoint = { x: roundFitted(place.x - originX), z: roundFitted(originZ - place.z) };
         const height = roundFitted(computeUpperMedian(waypoints.map((waypoint) => waypoint.height)) - originY - base);
         const landmarks = regionData.landmarks.map((landmark) =>
           landmark.id === landmarkId ? { ...landmark, position } : landmark,

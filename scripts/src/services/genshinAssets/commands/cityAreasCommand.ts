@@ -1,8 +1,9 @@
 import type { SubCommandsDef } from "citty";
 
 import { buildCityAreas } from "#src/services/genshinAssets/world/buildCityAreas";
+import { computeWaypointsPlace } from "#src/services/genshinAssets/world/computeWaypointsPlace";
 import { getCityStreamName } from "#src/services/genshinAssets/world/getCityStreamName";
-import { readCapitalWorldPlace } from "#src/services/genshinAssets/world/readCapitalWorldPlace";
+import { readCapitalWaypoints } from "#src/services/genshinAssets/world/readCapitalWaypoints";
 import { selectCapitalCityArea } from "#src/services/genshinAssets/world/selectCapitalCityArea";
 import { defineCommand } from "citty";
 import { RegionId } from "genshin-world/definitions";
@@ -16,14 +17,13 @@ export const cityAreasCommand: SubCommandsDef[string] = defineCommand({
   run: async () => {
     const { areas, candidateCount, gameVersion } = await buildCityAreas();
     const lines = [`${candidateCount} city area candidates, ${areas.length} with placements, game ${gameVersion}`];
-    const regionLines = await Promise.all(
-      Object.values(RegionId).map(async (region) => {
-        const place = await readCapitalWorldPlace(region);
-        const area = selectCapitalCityArea(areas, place);
-        return `${region}: ${area ? `${getCityStreamName(area.code)}, ${area.placementCount} placements` : "no city area"}`;
-      }),
-    );
-    lines.push(...regionLines);
+    const capitalWaypoints = await readCapitalWaypoints(Object.values(RegionId));
+    for (const [region, waypoints] of capitalWaypoints) {
+      const area = selectCapitalCityArea(areas, computeWaypointsPlace(waypoints));
+      lines.push(
+        `${region}: ${area ? `${getCityStreamName(area.code)}, ${area.placementCount} placements` : "no city area"}`,
+      );
+    }
     console.log(lines.join("\n"));
   },
 });

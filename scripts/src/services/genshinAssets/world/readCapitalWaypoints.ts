@@ -10,20 +10,28 @@ import { readTextMap } from "#src/services/genshinText/readTextMap";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { GameLanguage } from "genshin-text";
 
-// The waypoints the game's area table files under a region's capital's areas, a waypoint being a point of the kind
-// Windrise's statue is. A capital with no waypoint is an error, since nothing else places it
-export const readCapitalWaypoints = async (region: RegionId): Promise<SceneTransportPoint[]> => {
-  const { areaNames } = RegionCapitalMap[region];
+// The waypoints the game's area table files under each region's capital's areas, a waypoint being a point of the kind
+// Windrise's statue is, with the scene's points and the area table read once for all the regions. A capital with no
+// Waypoint is an error, since nothing else places it
+export const readCapitalWaypoints = async (
+  regions: readonly RegionId[],
+): Promise<Map<RegionId, SceneTransportPoint[]>> => {
   const textMap = readTextMap(GameLanguage.English);
-  const capitalAreaNames = new Set(areaNames);
-  const areaIds = new Set(
-    readExcelTable<WorldArea>(WORLD_AREAS_TABLE_NAME)
-      .filter(({ areaNameTextMapHash }) => capitalAreaNames.has(textMap.get(String(areaNameTextMapHash)) ?? ""))
-      .map(({ areaID2 }) => areaID2),
-  );
+  const areas = readExcelTable<WorldArea>(WORLD_AREAS_TABLE_NAME);
   const transportPoints = await readSceneTransportPoints();
-  const waypoints = transportPoints.filter(({ area }) => area !== undefined && areaIds.has(area));
-  if (waypoints.length === 0)
-    throw new InvalidOperationError(Operation.Read, region, `has no waypoint in ${areaNames.join(", ")}`);
-  return waypoints;
+  return new Map(
+    regions.map((region) => {
+      const { areaNames } = RegionCapitalMap[region];
+      const capitalAreaNames = new Set(areaNames);
+      const areaIds = new Set(
+        areas
+          .filter(({ areaNameTextMapHash }) => capitalAreaNames.has(textMap.get(String(areaNameTextMapHash)) ?? ""))
+          .map(({ areaID2 }) => areaID2),
+      );
+      const waypoints = transportPoints.filter(({ area }) => area !== undefined && areaIds.has(area));
+      if (waypoints.length === 0)
+        throw new InvalidOperationError(Operation.Read, region, `has no waypoint in ${areaNames.join(", ")}`);
+      return [region, waypoints];
+    }),
+  );
 };
