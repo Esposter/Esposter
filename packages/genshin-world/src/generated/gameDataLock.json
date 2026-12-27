@@ -3092,6 +3092,12 @@
       "scope": "regions/nod-krai/rocks",
       "sha256": "abec626b0b39761a2cf75ba2e236e2cbdd1179d9726d8cd552ce87a8ca5de6d1"
     },
+    "regions/snezhnaya/ground-cuts": {
+      "bytes": 2771262,
+      "extension": ".json",
+      "scope": "regions/snezhnaya/ground-cuts",
+      "sha256": "c5c990bc7073b8773abe00e4f4332c168d78bb3777883b3f53c996f7b8769329"
+    },
     "regions/snezhnaya/ground-paint": {
       "bytes": 286917,
       "extension": ".json",
@@ -3099,22 +3105,22 @@
       "sha256": "fe91595e2968a98e8b8a93dcde1c44c103594931c257ee5054830383ffac513b"
     },
     "regions/snezhnaya/halos": {
-      "bytes": 31604,
+      "bytes": 29135,
       "extension": ".json",
       "scope": "regions/snezhnaya/halos",
-      "sha256": "624e32ca1f858504138db9dc78e6e1faa88f10a138cf4bbec4eb3e41b4ae1d6e"
+      "sha256": "763b8952884a88ebe072d2494bbe10b412031defedc733584da7397b49dff4db"
     },
     "regions/snezhnaya/lofts": {
-      "bytes": 25996557,
+      "bytes": 25175686,
       "extension": ".json",
       "scope": "regions/snezhnaya/lofts",
-      "sha256": "24a13c0ad91ae0a585a5cf19cd8745e51e8daf10da7d443894da1b078d047457"
+      "sha256": "951652f1f2fa5c1087d4da0a3d8618b13687e8696e0478cddf417c14f2320aa6"
     },
     "regions/snezhnaya/plants": {
-      "bytes": 55679,
+      "bytes": 595512,
       "extension": ".json",
       "scope": "regions/snezhnaya/plants",
-      "sha256": "57c857007e1f673710928613b958d01ec9bf94dd95a022d8b1e30c5b98afee73"
+      "sha256": "3f958464cfb856a332ef4dff4c41a35cdba32633cd7a6d805eded7e677e6f84a"
     },
     "regions/sumeru/palette": {
       "bytes": 307,

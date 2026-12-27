@@ -3,9 +3,9 @@ import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/Der
 import type { Halo } from "genshin-engine";
 import type { LoftsRecord } from "genshin-world";
 
-import { readPublishedGameData } from "#src/services/gameData/readPublishedGameData";
 import { computeHaloColor } from "#src/services/genshinAssets/fit/computeHaloColor";
 import { createMeshFamilyCheck } from "#src/services/genshinAssets/fit/createMeshFamilyCheck";
+import { readRunRecord } from "#src/services/genshinAssets/fit/readRunRecord";
 import { readWitnessLayout } from "#src/services/genshinAssets/fit/readWitnessLayout";
 import { roundPlacement } from "#src/services/genshinAssets/fit/roundPlacement";
 import { toLitPlaces } from "#src/services/genshinAssets/fit/toLitPlaces";
@@ -23,13 +23,9 @@ const checkIsHaloMesh = createMeshFamilyCheck(HALO_MESH_REGEX);
 export const createRegionHalosFit =
   (region: DerivedAssetComponent): RunFitEntry[1] =>
   async (_options, fittedObjects) => {
-    const loftsKey = `${GameDataset.Regions}/${region}/lofts`;
-    /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: a build's records are unknown by key, and
-       the lofts fit alone returns this one */
-    const fittedLofts = fittedObjects?.[loftsKey] as LoftsRecord | undefined;
     const [{ materials, placements }, lofts] = await Promise.all([
       readWitnessLayout(region),
-      fittedLofts ?? readPublishedGameData<LoftsRecord>(loftsKey),
+      readRunRecord<LoftsRecord>(`${GameDataset.Regions}/${region}/lofts`, fittedObjects),
     ]);
     const litPlaces = toLitPlaces(lofts);
     const discs = placements.filter(({ mesh }) => checkIsHaloMesh(mesh));

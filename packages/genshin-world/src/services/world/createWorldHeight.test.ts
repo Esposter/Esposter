@@ -6,7 +6,7 @@ import { readWindriseData } from "#src/services/windrise/readWindriseData";
 import { createOutline } from "#src/services/world/createOutline.test";
 import { createWorldHeight } from "#src/services/world/createWorldHeight";
 import { createTerrainShapeHeight, TerrainFeatureKind } from "genshin-engine";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 
 const { baseGrounds } = await readWindriseData(GAME_DATA_LOCAL_BASE_URL);
 
@@ -53,6 +53,18 @@ describe(createWorldHeight, () => {
     expect(groundHeight - createWorldHeight(baseGrounds, [])(x, z)).toBeCloseTo(height);
     expect(groundHeight).toBeGreaterThanOrEqual(minHeight);
     expect(groundHeight).toBeLessThanOrEqual(maxHeight);
+  });
+
+  test("lowers a region's ground beneath its floors once, however many pieces share its cuts", () => {
+    expect.hasAssertions();
+
+    const cuts = { runs: [{ column: 0, depths: [1], row: 0 }], spacing: 1 };
+    const [firstGround, secondGround] = [0, 1].map(() => ({ cuts, ground: { base: 0, features: [], hills: [] } }));
+    assert.exists(firstGround);
+    assert.exists(secondGround);
+    const getHeight = createWorldHeight(baseGrounds, [firstGround, secondGround]);
+
+    expect(createWorldHeight(baseGrounds, [])(0, 0) - getHeight(0, 0)).toBeCloseTo(1);
   });
 
   test("a point inside one piece's outline reads that piece's surface alone, not the sum of the pieces laid over each other", () => {

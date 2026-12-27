@@ -3,9 +3,10 @@ import type { Loft } from "genshin-engine";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
+import { loftsRecordSchema } from "#src/models/world/LoftsRecord";
 import { readRegionKresnikTorchLandmarks } from "#src/services/world/readRegionKresnikTorchLandmarks";
 import { readRegionLandmarkModels } from "#src/services/world/readRegionLandmarkModels";
-import { readRegionLofts } from "#src/services/world/readRegionLofts";
+import { readRegionRecord } from "#src/services/world/readRegionRecord";
 import { takeOne } from "@esposter/shared";
 import { assert, describe, expect, test } from "vitest";
 
@@ -40,7 +41,7 @@ describe(readRegionKresnikTorchLandmarks, () => {
 
     const [torches, record] = await Promise.all([
       readRegionKresnikTorchLandmarks(GAME_DATA_LOCAL_BASE_URL, "snezhnaya"),
-      readRegionLofts(GAME_DATA_LOCAL_BASE_URL, "snezhnaya"),
+      readRegionRecord(GAME_DATA_LOCAL_BASE_URL, "snezhnaya", "lofts", loftsRecordSchema),
     ]);
     const models = await readRegionLandmarkModels(GAME_DATA_LOCAL_BASE_URL, torches);
     const model = models.get(LandmarkModelId.KresnikTorch);

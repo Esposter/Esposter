@@ -47,6 +47,12 @@ flowchart TD
   DM -->|"outside every outline"| BASE["The base: Windrise's ground, its plateaus laid over it"]
 ```
 
+## Cut beneath a region's floors
+
+A fitted ground runs smooth, and a city's own ground is only the land it stands on, so on a slope it rises through the stairs and terraces laid over it. A region whose lofts are published carries its cuts beside them, `regions/<region>/ground-cuts`: at each node of a two-metre grid a floor covers, how far the ground is lowered to lie `CLEARANCE` beneath the lowest one (`createRegionGroundCutsFit` `scripts/src/services/genshinAssets/fit/createRegionGroundCutsFit.ts`). A floor is a face of a part that looks up and stands over the game's own terrain (`computeFloorHeights` `scripts/src/services/genshinAssets/fit/computeFloorHeights.ts`), so a rock's buried foot digs no pit. The terrain says only that: each depth is our ground less our own floor. Every piece of the region shares the one record, and `createWorldHeight` takes its depth off the finished height (`createGroundCutsDepth` `packages/genshin-engine/src/terrain/createGroundCutsDepth.ts`), so the tiles that are drawn and the ground the body walks are cut alike.
+
+Only what a floor covers is cut. Spreading a cut out over the ground round it was turned down: over the capital it took the ground further from the game's at every slope tried, where the bare cuts bring it nearer.
+
 ## Not yet
 
 - **A smooth window on each hill.** A hill is cut at its reach, where its Gaussian still stands at about a hundredth of its height (the exponential of minus four and a half, 1.1%), so the ground steps by that much where a tall hill's square ends. A window falling smoothly to none at the reach would close the step, but the fit would then read a different shape, so the hills would have to be fitted again with it.
@@ -67,7 +73,9 @@ flowchart TD
 | `packages/genshin-engine/src/terrain/createTerrainFeaturesBlend.ts`          | The largest blend any feature stands at, which the residual is kept off                                           |
 | `packages/genshin-engine/src/terrain/createResidualHeight.ts`                | The residual's octaves of simplex noise, scaled by its fade's weight                                              |
 | `packages/genshin-engine/src/terrain/sampleTerrainResidualFade.ts`           | The fade's weight at a point, bilinear in its grid, none outside it                                               |
-| `packages/genshin-engine/src/terrain/blendGridNodes.ts`                      | The bilinear blend of a grid's four nodes, read by the layer field and the fade                                   |
+| `packages/genshin-engine/src/terrain/blendGridNodes.ts`                      | The bilinear blend of a grid's four nodes, read by the layer field, the fade and the cuts                         |
+| `packages/genshin-engine/src/terrain/createGroundCutsDepth.ts`               | How far the ground is lowered at a point, blended between the cuts' nodes                                         |
+| `scripts/src/services/genshinAssets/fit/createRegionGroundCutsFit.ts`        | A region's cuts, fitted from its lofts' floors and its ground                                                     |
 | `packages/genshin-engine/src/terrain/fileByCell.ts`                          | Items filed under the cells their bounds cover, read by a point                                                   |
 | `packages/genshin-engine/src/terrain/getTerrainShapeLevel.ts`                | A ground laid over another lifted onto its own base, round its hills (the base's quarters, whole-region records)  |
 | `packages/genshin-engine/src/world/computeOutlineSignedDistance.ts`          | An outline's distance from a point, positive inside, the piece domain's and the band's measure                    |

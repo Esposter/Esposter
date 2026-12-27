@@ -124,7 +124,7 @@ committed.
 | `world-level-dialog-lowered`           | `MenuWorldLevelDialog`      |                                      pending: no screenshot of this variant yet |       |        |        |
 | `world-realm-placement-editor`         | `WorldRealmPlacementEditor` |                                        pending: no screenshot of the screen yet |       |        |        |
 | `world-realm-placement-editor-at-load` | `WorldRealmPlacementEditor` |                                      pending: no screenshot of this variant yet |       |        |        |
-| `zapolyarny-palace-location`           | `WorldScreen`               |                                                                          16.44% | 0.484 | 13.09% | 0.5690 |
+| `zapolyarny-palace-location`           | `WorldScreen`               |                                                                          17.65% | 0.531 | 14.71% | 0.5872 |
 
 ## Layers
 

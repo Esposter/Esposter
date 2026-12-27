@@ -125,3 +125,14 @@ At an outline no other piece's band reaches, the piece's surface SHALL hold to t
 - **GIVEN** a point lies beyond the band of every piece's outline
 - **WHEN** the height is read there
 - **THEN** the height is the base's, with the plateaus laid over it
+
+### Requirement: The ground lies beneath the floors laid over it
+
+Where a region's floors are laid over its ground, the ground SHALL lie beneath them, and it SHALL be as it was everywhere else.
+
+#### Scenario: Lowers a region's ground beneath its floors once, however many pieces share its cuts
+
+- **GIVEN** a stair laid over a slope the ground rises through
+- **WHEN** the ground's height is read under the stair
+- **THEN** it is beneath the stair
+- **AND** it is lowered once where two pieces of the region meet

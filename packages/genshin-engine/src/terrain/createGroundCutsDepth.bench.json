@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "filepath": "src/terrain/createGroundCutsDepth.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 0.15957999999999686,
+              "name": "a tile past the cuts",
+              "p99": 0.2319389999999811,
+              "rme": 17.474206362035368,
+              "sampleCount": 10
+            },
+            {
+              "mean": 0.1641999999999996,
+              "name": "a tile inside the cuts",
+              "p99": 0.22404400000001629,
+              "rme": 15.057329355669744,
+              "sampleCount": 10
+            },
+            {
+              "mean": 0.1815899999999971,
+              "name": "filing the nodes",
+              "p99": 0.7615429999999865,
+              "rme": 88.9049864752773,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "createGroundCutsDepth > 32 nodes a side"
+        },
+        {
+          "benchmarks": [
+            {
+              "mean": 0.12894000000000289,
+              "name": "a tile past the cuts",
+              "p99": 0.18268500000002263,
+              "rme": 15.712847704117586,
+              "sampleCount": 10
+            },
+            {
+              "mean": 0.13037000000000204,
+              "name": "a tile inside the cuts",
+              "p99": 0.23381899999999206,
+              "rme": 22.764184671712655,
+              "sampleCount": 10
+            },
+            {
+              "mean": 6.91997,
+              "name": "filing the nodes",
+              "p99": 9.340560999999983,
+              "rme": 11.071276658736243,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "createGroundCutsDepth > 256 nodes a side"
+        }
+      ]
+    }
+  ]
+}

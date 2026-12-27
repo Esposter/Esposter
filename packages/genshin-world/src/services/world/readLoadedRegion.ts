@@ -1,14 +1,15 @@
 import type { RegionId } from "#src/models/shared/RegionId";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 
+import { halosRecordSchema } from "#src/models/world/HalosRecord";
+import { loftsRecordSchema } from "#src/models/world/LoftsRecord";
 import { readRegionOfferingLandmarks } from "#src/services/offering/readRegionOfferingLandmarks";
 import { readRegionCloudBank } from "#src/services/world/readRegionCloudBank";
 import { readRegionData } from "#src/services/world/readRegionData";
-import { readRegionHalos } from "#src/services/world/readRegionHalos";
 import { readRegionKresnikTorchLandmarks } from "#src/services/world/readRegionKresnikTorchLandmarks";
 import { readRegionLandmarkModels } from "#src/services/world/readRegionLandmarkModels";
-import { readRegionLofts } from "#src/services/world/readRegionLofts";
 import { readRegionPalettes } from "#src/services/world/readRegionPalettes";
+import { readRegionRecord } from "#src/services/world/readRegionRecord";
 import { readRegionRockLandmarks } from "#src/services/world/readRegionRockLandmarks";
 
 // A region as it loads in reach: its data as the host serves it with its Kresnik's Torches, then the models its
@@ -25,21 +26,21 @@ export const readLoadedRegion = async (
     readRegionData(regionDataBaseUrl, id),
     readRegionKresnikTorchLandmarks(gameDataBaseUrl, id),
   ]);
-  const [landmarkModelMap, regionPalettes, rockLandmarks, offeringLandmarks, lofts, halos, cloudBank] =
+  const [landmarkModelMap, regionPalettes, rockLandmarks, offeringLandmarks, lofts, halosRecord, cloudBank] =
     await Promise.all([
       readRegionLandmarkModels(gameDataBaseUrl, [...regionData.landmarks, ...torchLandmarks]),
       readRegionPalettes(gameDataBaseUrl, regionData.landmarks),
       readRegionRockLandmarks(gameDataBaseUrl, id),
       readRegionOfferingLandmarks(gameDataBaseUrl, id),
-      readRegionLofts(gameDataBaseUrl, id),
-      readRegionHalos(gameDataBaseUrl, id),
+      readRegionRecord(gameDataBaseUrl, id, "lofts", loftsRecordSchema),
+      readRegionRecord(gameDataBaseUrl, id, "halos", halosRecordSchema),
       readRegionCloudBank(gameDataBaseUrl, id),
     ]);
   return {
     ...regionData,
     ...(cloudBank && { cloudBank }),
     ...(lofts && { lofts }),
-    halos,
+    halos: halosRecord?.halos ?? [],
     landmarkModelMap,
     landmarks: [...regionData.landmarks, ...torchLandmarks, ...rockLandmarks, ...offeringLandmarks],
     regionPalettes,
