@@ -1746,7 +1746,6 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
       cameraPose: { fov: 54.26, heading: -113.55, pitch: 26.88, position: [7696.4, 192.2, -7904] },
       heldMinutes: 0,
     },
-    region: { height: 945, width: 1822, x: 0, y: 0 },
     screen: "WorldScreen",
     wikiTitle: "File:Zapolyarny Palace.png",
   },
