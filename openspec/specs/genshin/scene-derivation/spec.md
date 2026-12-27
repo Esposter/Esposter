@@ -115,6 +115,16 @@ An open-world region SHALL be laid out with every object at its exact place, and
 - **WHEN** the frame is calibrated
 - **THEN** the light, haze and sky are not yet calibrated (see the open list)
 
+### Requirement: A region stands in the state a player first finds it in
+
+A region SHALL be laid out in the one state its world is in by default. What an event or a quest's later step stands there SHALL be left out, and so SHALL what such a state takes away be kept.
+
+#### Scenario: A chunk set aside for a scene tag's other state places nothing
+
+- **GIVEN** a place the game changes for a festival
+- **WHEN** its region is laid out
+- **THEN** what always stands there and what stands outside the festival are placed, and the festival's own props are not
+
 ### Requirement: Nothing of the game's files is bundled into the product
 
 The product SHALL NOT commit, build, upload or deploy any file, format or data of the game, except the game text slices ([game data formats](../game-data-formats/spec.md)), the hosted game data the world reads by key, the official character packs, which the browser downloads from a public container, and the reference screenshots committed to git ([parity references](../parity/references/spec.md)). Its bundle SHALL hold only its own shaders, geometry, fitted data and game text slices.

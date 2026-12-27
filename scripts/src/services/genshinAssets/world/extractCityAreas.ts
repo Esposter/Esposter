@@ -9,12 +9,10 @@ import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { GENSHIN_ANIMESTUDIO_OPTIONS } from "#src/services/genshinAssets/shared/constants";
 import { getNamedRawArgs } from "#src/services/genshinAssets/shared/getNamedRawArgs";
 import { CITY_AREA_EXPORTS_DIRECTORY } from "#src/services/genshinAssets/world/constants";
-import { parseStreamingIndex } from "#src/services/genshinAssets/world/parseStreamingIndex";
-import { parseStreamingPlacements } from "#src/services/genshinAssets/world/parseStreamingPlacements";
+import { readStreamPlacements } from "#src/services/genshinAssets/world/readStreamPlacements";
 import { toCityArea } from "#src/services/genshinAssets/world/toCityArea";
 import { runAnimeStudioAsync } from "#src/services/recreation/animeStudio/runAnimeStudioAsync";
-import { readFile, rm } from "node:fs/promises";
-import { join } from "node:path";
+import { rm } from "node:fs/promises";
 
 // Every candidate's blob and index exported raw, one AnimeStudio run per block and type so each block is read once,
 // Then each blob's placements read and its extent taken. Only the StreamGen blobs and their indexes are exported
@@ -40,11 +38,7 @@ export const extractCityAreas = async (candidates: readonly CityAreaCandidate[])
     );
   const areas: CityArea[] = [];
   for (const { blob, code, index } of candidates) {
-    const [blobBytes, indexBytes] = await Promise.all([
-      readFile(join(CITY_AREA_EXPORTS_DIRECTORY, AssetType.MiHoYoBinData, `${blob.name}.dat`)),
-      readFile(join(CITY_AREA_EXPORTS_DIRECTORY, AssetType.MonoBehaviour, `${index.name}.dat`)),
-    ]);
-    const area = toCityArea(code, parseStreamingPlacements(blobBytes, parseStreamingIndex(indexBytes)));
+    const area = toCityArea(code, await readStreamPlacements(CITY_AREA_EXPORTS_DIRECTORY, { blob, index }));
     if (area) areas.push(area);
   }
   await rm(CITY_AREA_EXPORTS_DIRECTORY, { force: true, recursive: true });
