@@ -20,7 +20,7 @@ const createCounter = () => ({ count: 0, updatedAt: new Date() });
 
 // A conflict is the server refusing a save sent under an etag the save no longer carries
 const createConflictError = () =>
-  TRPCClientError.from<never>({ error: { code: -32_009, data: { code: "CONFLICT" }, message: "conflict" } });
+  TRPCClientError.from<never>({ error: { code: -32_009, data: { code: "CONFLICT" }, message: " " } });
 
 describe(useSave, () => {
   beforeEach(() => {
@@ -80,7 +80,7 @@ describe(useSave, () => {
     expect.hasAssertions();
 
     const state = ref(createCounter());
-    const save = vi.fn<AuthSave>().mockRejectedValueOnce(new Error("network")).mockResolvedValue({ etag: "next" });
+    const save = vi.fn<AuthSave>().mockRejectedValueOnce(new Error(" ")).mockResolvedValue({ etag: "next" });
     const { save: saveState } = useSave(state, { auth: { save } });
     state.value.count = 1;
     saveState();
@@ -104,16 +104,17 @@ describe(useSave, () => {
     const schema = z.object({ count: z.number(), updatedAt: z.date() });
     const { save } = useSave(state, { unauth: { key, schema } });
     const write = vi.spyOn(localStorage, "setItem").mockImplementationOnce(() => {
-      throw new DOMException("full", "QuotaExceededError");
+      throw new DOMException(" ", "QuotaExceededError");
     });
     state.value.count = 1;
     save();
     save();
     save();
 
-    expect(alert).toHaveBeenCalledOnce();
+    expect(alert).toHaveBeenCalledTimes(1);
     expect(write).toHaveBeenCalledTimes(2);
     expect(localStorage.getItem(key)).toBe(JSON.stringify(state.value));
+
     localStorage.removeItem(key);
   });
 
@@ -175,7 +176,7 @@ describe(useSave, () => {
     const reload = vi.fn<() => void>();
     vi.stubGlobal("location", { reload });
     const state = ref(createCounter());
-    const error = new Error("network");
+    const error = new Error(" ");
     const save = vi.fn<AuthSave>(() => Promise.reject(error));
     const { save: saveState } = useSave(state, { auth: { save } });
     state.value.count = 1;
