@@ -5,10 +5,7 @@ import { writeStreamingIndex } from "#src/services/genshinAssets/world/writeStre
 import { describe, expect, test } from "vitest";
 
 describe(toStreamPlacements, () => {
-  test.each([
-    ["holds", [1], [1, 0]],
-    ["does not hold", [], [2, 0]],
-  ])("a chunk set aside for a scene tag's other state places nothing while the tag %s", (_state, heldIds, places) => {
+  test("a chunk set aside for a scene tag's other state places nothing", () => {
     expect.hasAssertions();
 
     // The chunk that stands with the tag, the one that stands without it, one that always stands, then the cells
@@ -22,6 +19,7 @@ describe(toStreamPlacements, () => {
       { end: length * 3 + cells.length, hash: 4n },
     ]);
 
-    expect(toStreamPlacements(blob, index, new Set(heldIds)).map(({ position: [x] }) => x)).toStrictEqual(places);
+    expect(toStreamPlacements(blob, index, new Set([1])).map(({ position: [x] }) => x)).toStrictEqual([1, 0]);
+    expect(toStreamPlacements(blob, index, new Set()).map(({ position: [x] }) => x)).toStrictEqual([2, 0]);
   });
 });
