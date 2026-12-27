@@ -83,13 +83,16 @@ describe(readRegionLofts, () => {
     const wood = birches.filter(
       ({ position: [x, , z] }) => Math.hypot(x - firstBirch.position[0], z - firstBirch.position[2]) < WOOD_METRES,
     );
-    const trunkColors = birches.flatMap(({ mesh }) => takeOne(record.lofts, mesh).map(({ color }) => new Color(color)));
+    const trunkLights = birches.map(({ mesh }) => {
+      const lights = takeOne(record.lofts, mesh).map(({ color }) => new Color(color).g);
+      return lights.reduce((sum, light) => sum + light, 0) / lights.length;
+    });
     const { getWeights } = createWorldGroundPaint(groundPaint, [], "#000000", 0);
     const snowShares = wood.map(({ position: [x, y, z] }) => getWeights(y, 0, x, z)[GroundLayer.Snow]);
 
     expect(wood.length).toBeGreaterThan(30);
-    // A birch's bark is lighter than the snow's own light in shade
-    expect(trunkColors.every(({ g }) => g > 0.35)).toBe(true);
+    // A birch's bark is lighter than the snow's own light in shade, its few dark scars aside
+    expect(Math.min(...trunkLights)).toBeGreaterThan(0.35);
     expect(Math.min(...snowShares)).toBeGreaterThan(0.5);
   });
 

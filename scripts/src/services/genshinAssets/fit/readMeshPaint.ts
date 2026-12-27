@@ -6,6 +6,7 @@ import type { SceneMaterial } from "genshin-engine";
 
 import { LeafShaderProperty } from "#src/models/genshinAssets/fit/LeafShaderProperty";
 import { StoneShaderProperty } from "#src/models/genshinAssets/fit/StoneShaderProperty";
+import { TerrainShaderProperty } from "#src/models/genshinAssets/fit/TerrainShaderProperty";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { createLeafPaintReader } from "#src/services/genshinAssets/fit/createLeafPaintReader";
 import {
@@ -13,6 +14,7 @@ import {
   getMaterialTextureNames,
 } from "#src/services/genshinAssets/fit/createMaterialPaintReader";
 import { createStonePaintReader, STONE_LAYERS } from "#src/services/genshinAssets/fit/createStonePaintReader";
+import { createTerrainPaintReader, TERRAIN_LAYERS } from "#src/services/genshinAssets/fit/createTerrainPaintReader";
 import { readOptionalTexture } from "#src/services/genshinAssets/fit/readOptionalTexture";
 import { readObjMesh } from "#src/services/genshinAssets/shared/readObjMesh";
 import { toRightHanded } from "#src/services/genshinAssets/shared/toRightHanded";
@@ -29,7 +31,7 @@ const NORMAL_SIZE = 3;
 const weigh = (values: readonly number[], weights: Readonly<Vector>): number =>
   values.reduce((sum, value, index) => sum + value * takeOne(weights, index), 0);
 // What a material draws at a point, by the shader it is saved for: the leaf's, which alone names a leaf's light colour,
-// The stone's, which alone reads a stone's normal map, or the building's
+// The terrain's, which alone reads a splat map, the stone's, which alone reads a stone's normal map, or the building's
 const readMaterialPaint = async (
   assets: string,
   material: SceneMaterial,
@@ -44,6 +46,14 @@ const readMaterialPaint = async (
       ),
     );
     return createLeafPaintReader(material, { diffuse, masks, palettes });
+  }
+  if (textures[TerrainShaderProperty.Splat]) {
+    const [splat, tint, ...layers] = await Promise.all(
+      [TerrainShaderProperty.Splat, TerrainShaderProperty.Tint, ...TERRAIN_LAYERS.map(({ texture }) => texture)].map(
+        (slot) => readNamedTexture(textures[slot]?.name),
+      ),
+    );
+    return createTerrainPaintReader(material, { layers, splat, tint });
   }
   const normalName = textures[StoneShaderProperty.Normal]?.name;
   if (normalName) {

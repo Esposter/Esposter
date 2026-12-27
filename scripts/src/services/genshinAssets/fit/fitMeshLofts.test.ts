@@ -58,6 +58,20 @@ describe(fitMeshLofts, () => {
     expect(getDistance([0, 14, 2]).distance).toBeLessThan(0.5);
   });
 
+  test("leaves no hole in a rolling sheet, which one loft lies on only here and there", () => {
+    expect.hasAssertions();
+
+    const sheet = new PlaneGeometry(40, 40, 16, 16).rotateX(-Math.PI / 2);
+    const position = sheet.getAttribute("position");
+    for (let index = 0; index < position.count; index++)
+      position.setY(index, 4 * Math.sin(position.getX(index) / 4) * Math.cos(position.getZ(index) / 4));
+    const { faces, vertices } = toMesh(sheet);
+    const getDistance = createSurfaceDistance(toLoftMesh(fitMeshLofts(vertices, faces, readWhite)));
+    const bareVertices = vertices.filter((vertex) => getDistance(vertex).distance > 2);
+
+    expect(bareVertices).toStrictEqual([]);
+  });
+
   test("draws what looks up in its own colour, and a face that glows as a loft of its own", () => {
     expect.hasAssertions();
 

@@ -6,13 +6,16 @@ import type { Loft } from "genshin-engine";
 
 import { checkIsHalvingCloser } from "#src/services/genshinAssets/fit/checkIsHalvingCloser";
 import { computeMeshArea } from "#src/services/genshinAssets/fit/computeMeshArea";
+import { createSurfaceDistance } from "#src/services/genshinAssets/fit/createSurfaceDistance";
 import { fitLoftPiece } from "#src/services/genshinAssets/fit/fitLoftPiece";
 import { halveMesh } from "#src/services/genshinAssets/fit/halveMesh";
 import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 import { sampleMeshSurface } from "#src/services/genshinAssets/fit/sampleMeshSurface";
 import { selectMeshFaces } from "#src/services/genshinAssets/fit/selectMeshFaces";
 import { splitMeshComponents } from "#src/services/genshinAssets/fit/splitMeshComponents";
+import { toLoftMesh } from "#src/services/genshinAssets/fit/toLoftMesh";
 import {
+  LOFT_COVER_ROUNDS,
   LOFT_MAX_DEPTH,
   LOFT_MAX_MISS_SHARE,
   LOFT_MIN_AREA,
@@ -39,6 +42,8 @@ const GLOW_WEIGHTS: readonly Vector[] = [
 interface FittedPiece extends FittedLoft, LoftPieceError {
   faceIndices: number[];
 }
+// How far a loft may lie from a surface this large
+const getTolerance = (area: number): number => Math.max(LOFT_MIN_TOLERANCE, LOFT_TOLERANCE_SHARE * Math.sqrt(area));
 // A mesh, such as a building's or a cliff's, as lofts, a piece at a time: the pieces its triangles join into
 // (`splitMeshComponents`), each fitted as one loft, and halved and fitted again where one cannot hold it, as a bent
 // Pipe or a wall round an arch. `readFacePaint` gives what is drawn at a point on a face of the mesh, the face by its
@@ -56,10 +61,10 @@ export const fitMeshLofts = (
       vertices,
       faceIndices.map((face) => takeOne(faces, face)),
     );
-  const fitPieces = (faceIndices: number[], depth: number): FittedPiece[] => {
+  const fitPieces = (faceIndices: number[], depth: number, minTolerance = 0): FittedPiece[] => {
     const mesh = selectFaces(faceIndices);
     const area = computeMeshArea(mesh);
-    const tolerance = Math.max(LOFT_MIN_TOLERANCE, LOFT_TOLERANCE_SHARE * Math.sqrt(area));
+    const tolerance = Math.max(minTolerance, getTolerance(area));
     const fitted = fitLoftPiece(mesh, tolerance);
     const whole = fitted ? [{ ...fitted, area, faceIndices }] : [];
     if (depth === 0 || (fitted && fitted.missShare <= LOFT_MAX_MISS_SHARE && fitted.distance <= tolerance / 2))
@@ -70,25 +75,48 @@ export const fitMeshLofts = (
       fitPieces(
         half.map((face) => takeOne(faceIndices, face)),
         depth - 1,
+        minTolerance,
       ),
     );
     return !fitted || checkIsHalvingCloser({ ...fitted, area }, pieces) ? pieces : whole;
+  };
+  const minArea = Math.min(
+    LOFT_MIN_AREA,
+    LOFT_MIN_AREA_SHARE * computeMeshArea({ faces: [...faces], vertices: [...vertices] }),
+  );
+  // A component's pieces, then those of the faces no loft of it lies on, each held to the component's own tolerance: a
+  // Sheet its one loft serves no better in halves would otherwise keep the holes that loft leaves
+  const fitComponent = (faceIndices: number[]): FittedPiece[] => {
+    const area = computeMeshArea(selectFaces(faceIndices));
+    const tolerance = getTolerance(area);
+    const pieces = fitPieces(faceIndices, LOFT_MAX_DEPTH);
+    for (let round = 0; round < LOFT_COVER_ROUNDS && pieces.length > 0; round++) {
+      const getDistance = createSurfaceDistance(toLoftMesh(pieces.map(({ loft }) => loft)));
+      const bare = faceIndices.filter((face) => {
+        const corners = takeOne(faces, face).map((vertex) => takeOne(vertices, vertex));
+        return getDistance(computeMeanVector(corners)).distance > tolerance / 2;
+      });
+      if (computeMeshArea(selectFaces(bare)) <= LOFT_MAX_MISS_SHARE * area) break;
+      const bareFaces = bare.map((face) => takeOne(faces, face));
+      for (const component of splitMeshComponents(vertices, bareFaces)) {
+        const componentFaces = component.map((face) => takeOne(bare, face));
+        if (computeMeshArea(selectFaces(componentFaces)) < minArea) continue;
+        pieces.push(...fitPieces(componentFaces, LOFT_MAX_DEPTH, tolerance));
+      }
+    }
+    return pieces;
   };
   const components = splitMeshComponents(vertices, faces).flatMap((faceIndices) => [
     ...Map.groupBy(faceIndices, (face) =>
       GLOW_WEIGHTS.some((weights) => readFacePaint(face, weights, 0).glow.some((channel) => channel > 0)),
     ).values(),
   ]);
-  const minArea = Math.min(
-    LOFT_MIN_AREA,
-    LOFT_MIN_AREA_SHARE * computeMeshArea({ faces: [...faces], vertices: [...vertices] }),
-  );
   const color = new Color();
   const toHex = (paints: readonly SurfacePaint[]): number =>
     color.setRGB(...computeMeanVector(paints.map(({ colour }) => colour))).getHex();
   return components
     .filter((faceIndices) => computeMeshArea(selectFaces(faceIndices)) >= minArea)
-    .flatMap((faceIndices) => fitPieces(faceIndices, LOFT_MAX_DEPTH))
+    .flatMap((faceIndices) => fitComponent(faceIndices))
     .map(({ faceIndices, loft }) => {
       const mesh = selectFaces(faceIndices);
       const samples = sampleMeshSurface(mesh.vertices, mesh.faces, LOFT_SAMPLE_COUNT, createSeededRandom(LOFT_SEED));

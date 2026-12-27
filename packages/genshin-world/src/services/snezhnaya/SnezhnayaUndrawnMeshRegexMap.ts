@@ -11,6 +11,4 @@ export const SnezhnayaUndrawnMeshRegexMap: Record<string, RegExp> = {
   stagePlanes: UNDRAWN_STAGE_PLANES_MESH_REGEX,
   // The planes and boxes the game lights a room by, which draw nothing themselves
   stageVolumes: /^Stages_(?:BigWorld|Lighting)_/u,
-  // The ledges and hollows sculpted over the terrain's tiles, painted by a splat map of their own
-  terrainMeshes: /^BigWorld_\d+_\d+_TerrainMesh_/u,
 };

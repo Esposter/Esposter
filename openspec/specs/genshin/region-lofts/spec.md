@@ -41,6 +41,16 @@ The body and the camera SHALL be stopped by a drawn part as they are by a landma
 - **WHEN** the body overlaps it
 - **THEN** the body is pushed out of the part where it stands
 
+### Requirement: A fitted sheet has no holes
+
+A mesh drawn as lofts SHALL be covered by them, so nothing falls or shows through a ledge or a cliff.
+
+#### Scenario: Leaves no hole in a rolling sheet, which one loft lies on only here and there
+
+- **GIVEN** a sheet of ground that rises and falls
+- **WHEN** it is fitted as lofts
+- **THEN** no point of it stands clear of every loft
+
 ### Requirement: A tree's leaves are walked through
 
 A tree's leaves SHALL be drawn as a crown over its trunk, and SHALL stop neither the body nor the camera.
