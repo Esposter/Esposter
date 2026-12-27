@@ -41,6 +41,12 @@ An action SHALL be held while every code of one of its chords is held, and SHALL
 - **WHEN** the frame reads input
 - **THEN** the action is pressed once
 
+#### Scenario: A held key repeats after focus changes
+
+- **GIVEN** a key first pressed in a field or held when the window lost focus
+- **WHEN** the browser sends a repeat to the world
+- **THEN** the key stays inactive until a fresh press
+
 ### Requirement: Losing focus clears pending input
 
 The input reader SHALL discard held codes, pending presses, touch movement, turns and wheel steps when the target loses focus.

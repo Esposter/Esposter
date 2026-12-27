@@ -65,6 +65,11 @@ describe(createInput, () => {
     target.dispatchEvent(new Event("blur"));
 
     expect(readInput(0)).toStrictEqual(createIdleInputState());
+
+    target.dispatchEvent(new Event("focus"));
+    target.dispatchEvent(Object.assign(new Event("keydown"), { code: KEY_CODE_FORWARD, repeat: true }));
+
+    expect(readInput(0)).toStrictEqual(createIdleInputState());
   });
 
   test("a gamepad stays idle while blurred and a held bumper does not step again on focus", () => {
@@ -222,18 +227,24 @@ describe(createInput, () => {
     expect({ next: readInput(0).zoomSteps, zoomSteps }).toStrictEqual({ next: 0, zoomSteps: 2 });
   });
 
-  test("leaves a key typed into a field to the field", () => {
+  test("leaves a key typed into a field to the field even if it repeats outside it", () => {
     expect.hasAssertions();
 
     const target = createTarget();
     const { readInput } = createInput(target);
     const event = createKeyEventFrom(FIELD_ELEMENT, "KeyM");
     target.dispatchEvent(event);
+    target.dispatchEvent(Object.assign(new Event("keydown"), { code: "KeyM", repeat: true }));
 
     expect({ isDefaultPrevented: event.defaultPrevented, pressedActions: readInput(0).pressedActions }).toStrictEqual({
       isDefaultPrevented: false,
       pressedActions: new Set(),
     });
+
+    target.dispatchEvent(Object.assign(new Event("keyup"), { code: "KeyM" }));
+    target.dispatchEvent(Object.assign(new Event("keydown"), { code: "KeyM" }));
+
+    expect(readInput(0).pressedActions.has(InputAction.OpenMap)).toBe(true);
   });
 
   test("moves by the first gamepad's left stick past its deadzone", () => {

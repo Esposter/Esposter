@@ -12,9 +12,12 @@ Keys, mouse buttons and gamepad buttons share one namespace of codes. A key is i
 
 ```mermaid
 flowchart TD
-  K["keydown, keyup"] --> FIELD{"Typed into a field?"}
+  K["keydown"] --> FIELD{"Typed into a field?"}
   FIELD -->|"yes"| SKIP["The field's alone"]
-  FIELD -->|"no"| HELD[Held and pressed codes]
+  FIELD -->|"no"| REPEAT{"Browser repeat?"}
+  REPEAT -->|"yes"| KEEP["Leave the codes unchanged"]
+  REPEAT -->|"no"| HELD[Held and pressed codes]
+  UP["keyup"] -->|"release"| HELD
   MB["mousedown, mouseup"] --> HELD
   PAD["The first gamepad's buttons, polled at the read"] --> HELD
   HELD --> READ["readInput, once a frame"]

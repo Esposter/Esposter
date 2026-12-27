@@ -112,7 +112,8 @@ export const createInput = (target: InputTarget): Input => {
     (event) => {
       if (target.checkIsFieldTarget(event.target)) return;
       if (boundCodes.has(event.code) && !FOCUS_KEY_CODES.includes(event.code)) event.preventDefault();
-      press(event.code);
+      // A repeat can arrive here after the original press went to a field or was cleared on blur.
+      if (!event.repeat) press(event.code);
     },
     { signal },
   );
