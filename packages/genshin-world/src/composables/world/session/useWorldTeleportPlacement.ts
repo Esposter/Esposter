@@ -1,6 +1,5 @@
 import type WorldCharacter from "#src/components/World/Character/Index.vue";
 import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
-import type { WorldJumpPose } from "#src/models/world/WorldJumpPose";
 import type { ShallowRef } from "vue";
 
 import { useWorldMapStore } from "#src/store/world/map";
@@ -22,34 +21,40 @@ export const useWorldTeleportPlacement = ({
   const worldMapStore = useWorldMapStore();
   const { jumpPose } = storeToRefs(worldMapStore);
   const teleportProgress = shallowRef(0);
+  // Vue can keep the screen mounted across two trips in the same tick. Only the actual leave ends its cover.
+  let isCovered = false;
+  let isPlaced = false;
   // The completed screen fades out at full progress. Reset as the next one appears, before placement.
   // The same pose can be requested again in the tick that cleared it.
   watch(
     jumpPose,
     (pose) => {
+      isPlaced = false;
       if (pose) teleportProgress.value = 0;
     },
     { flush: "sync" },
   );
-  let placedTeleportPose: undefined | WorldJumpPose;
   const placeTeleport = () => {
-    if (!jumpPose.value || jumpPose.value === placedTeleportPose) return;
-    placedTeleportPose = jumpPose.value;
-    character.value?.place(placedTeleportPose);
+    if (!jumpPose.value || isPlaced) return;
+    isCovered = true;
+    isPlaced = true;
+    character.value?.place(jumpPose.value);
+  };
+  const leaveTeleport = () => {
+    isCovered = false;
   };
   const liftTeleport = () => {
-    if (!placedTeleportPose) return;
+    if (!isCovered || !jumpPose.value) return;
     // A jump set over the held one is placed as well, and the screen holds for the ground it lands on
-    if (jumpPose.value !== placedTeleportPose) {
+    if (!isPlaced) {
       placeTeleport();
       return;
     }
     teleportProgress.value = windrise.value?.regionDataProgress ?? 1;
     if (teleportProgress.value < 1) return;
-    character.value?.place(placedTeleportPose);
-    placedTeleportPose = undefined;
+    character.value?.place(jumpPose.value);
     jumpPose.value = undefined;
   };
 
-  return { liftTeleport, placeTeleport, teleportProgress };
+  return { leaveTeleport, liftTeleport, placeTeleport, teleportProgress };
 };

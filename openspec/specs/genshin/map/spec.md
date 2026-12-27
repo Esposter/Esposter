@@ -89,6 +89,18 @@ Choosing a landmark on the map or in the jump list SHALL cover the screen with t
 - **WHEN** another trip starts, even to the same destination
 - **THEN** the new loading screen reports zero progress as it appears
 
+#### Scenario: Another trip starts before the screen leaves
+
+- **GIVEN** the previous destination settled and the loading screen still covers the view
+- **WHEN** another trip starts in the same update, even to the same destination
+- **THEN** the next frame places the character without waiting for another entrance
+- **AND** progress follows the new destination from the following frame
+
+#### Scenario: A trip starts after the loading screen has begun to leave
+
+- **WHEN** a trip starts after the previous screen begins to fade out
+- **THEN** the character waits for the screen to cover the view again before moving
+
 ### Requirement: The loading screen shows the land jumped to
 
 A jump's loading screen SHALL draw the emblem of the area it lands in and one of that area's tips in the reader's language, by the game's own tables, and SHALL be pale by day and dark by night. A jump to an area with no screen of its own SHALL show the marks alone.

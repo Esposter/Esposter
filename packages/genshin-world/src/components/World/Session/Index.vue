@@ -847,7 +847,10 @@ const getAntiColdRatio = () => getTeamAntiColdRatio(kitContext.kitEffectState.ef
 const getStatueMaxHealth = (characterId: number) => getMemberMaxHealth(characterId) ?? 0;
 // Where the quests' targets stand from the character, which the quest screen and the tracker read
 const { questDistanceMap, questMark } = useWorldQuestTargets({ inputState, mapCamera, windrise });
-const { liftTeleport, placeTeleport, teleportProgress } = useWorldTeleportPlacement({ character, windrise });
+const { leaveTeleport, liftTeleport, placeTeleport, teleportProgress } = useWorldTeleportPlacement({
+  character,
+  windrise,
+});
 const worldLoadingScreenStore = useWorldLoadingScreenStore();
 const { loadingScreen } = storeToRefs(worldLoadingScreenStore);
 const { start: startLoadingScreen, stop: stopLoadingScreen } = worldLoadingScreenStore;
@@ -1211,7 +1214,7 @@ useWorldSaveSync({
     <WorldSessionCrafting :get-character-name />
     <WorldSessionForge />
     <WorldSessionWeapon />
-    <Transition name="teleport" @after-enter="placeTeleport()">
+    <Transition name="teleport" @after-enter="placeTeleport()" @before-leave="leaveTeleport()">
       <LoadingTeleport
         v-if="jumpPose"
         :game-text

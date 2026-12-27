@@ -25,10 +25,12 @@ import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
+import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
+import { watch } from "vue";
 import { z } from "zod";
 
 // The three readings a session holds across a save: a quest's step, the defeats the Archive counts and Mora in the
@@ -64,6 +66,8 @@ const checkIsLoadingScreenHeld = (): boolean =>
   Boolean(document.querySelector(".teleport-loading:not(.teleport-leave-active)"));
 
 describe.skipIf(!webGpuAdapter)("worldSession", () => {
+  const CLIMATE_AREA = "Dragonspine";
+  const DESTINATION = "Coatepec Mountain";
   // A wallet holding one Mora, which a save seeds for a case to read back
   const MORA_WALLET = { ...EMPTY_GENSHIN_SAVE.wallet, currencies: { ...EMPTY_CURRENCIES, [Currency.Mora]: 1 } };
   // A save whose bag holds one Dull Blade as a player is given it
@@ -177,8 +181,6 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
     async () => {
       expect.hasAssertions();
 
-      // The one area the subzero climate covers, which a teleport names and the character's state line reads back
-      const CLIMATE_AREA = "Dragonspine";
       // The gauge fills a point a second in the climate, so a second's frames after the landing leave the bar a value
       const SECOND_FRAMES = Math.round(MILLISECONDS_PER_SECOND / SCRIPTED_FRAME_MS);
       const { devRegistry, sessionDriver } = createSession();
@@ -202,8 +204,6 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
     async () => {
       expect.hasAssertions();
 
-      // A place of Natlan, a region the world does not stand in where it starts, so its data is read only on the jump
-      const DESTINATION = "Coatepec Mountain";
       // The frames the view is stepped through held, long enough for the screen to have lifted were it not held
       const HELD_FRAMES = 30;
       const { devRegistry, sessionDriver } = createSession();
@@ -235,6 +235,37 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(landed).toBe(true);
       expect(isHeld).toBe(true);
       expect(lifted).toBe(true);
+    },
+    SESSION_TEST_TIMEOUT_MS,
+  );
+
+  test(
+    "a trip requested as the previous one finishes reaches its own destination under the same cover",
+    async () => {
+      expect.hasAssertions();
+
+      const { devRegistry, sessionDriver } = createSession();
+      const mounted = await sessionDriver.mount();
+      const worldMapStore = useWorldMapStore(sessionDriver.pinia);
+      const first = devRegistry.run(`teleport ${CLIMATE_AREA}`);
+      // Request the next trip before Vue renders the end of the first one.
+      const stop = watch(
+        () => worldMapStore.jumpPose,
+        (pose) => {
+          if (pose) return;
+          stop();
+          devRegistry.run(`teleport "${DESTINATION}"`);
+        },
+        { flush: "sync" },
+      );
+      onTestFinished(stop);
+      const arrived = await stepFramesUntil(sessionDriver.frame, () =>
+        !checkIsLoadingScreenHeld() && checkIsStandingIn(devRegistry, DESTINATION) ? true : undefined,
+      );
+
+      expect(mounted).toStrictEqual({ ok: true });
+      expect(first).toStrictEqual({ ok: true, value: CLIMATE_AREA });
+      expect(arrived).toBe(true);
     },
     SESSION_TEST_TIMEOUT_MS,
   );
