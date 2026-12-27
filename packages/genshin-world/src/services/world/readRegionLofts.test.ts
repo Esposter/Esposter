@@ -57,6 +57,7 @@ describe(readRegionLofts, () => {
     );
 
     expect(Math.max(...heights)).toBeGreaterThan(cityHeight);
+    expect(trunkColors).not.toHaveLength(0);
     // A trunk is darker than half the snow's own light
     expect(trunkColors.every(({ g }) => g < 0.18)).toBe(true);
   });
