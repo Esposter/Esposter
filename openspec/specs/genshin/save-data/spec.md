@@ -126,6 +126,7 @@ A save the server has not acknowledged SHALL be kept in the browser under the ac
 - **GIVEN** the player made another change while the first save was in flight
 - **WHEN** the page unmounts
 - **THEN** the journal SHALL contain the newest change before the first save answers
+- **AND** this includes undoing the change back to the last acknowledged save
 - **AND** the journal SHALL clear when the server acknowledges the newest change
 
 #### Scenario: Another session writes a journal before an acknowledgement
@@ -145,6 +146,20 @@ A save the server has not acknowledged SHALL be kept in the browser under the ac
 - **GIVEN** a journal holds an unacknowledged save
 - **WHEN** a start replaces the session that wrote the journal
 - **THEN** the journaled save is adopted
+
+#### Scenario: The browser has no room for a second copy
+
+- **GIVEN** the page adopted a journal and the browser refused to store the new session's copy
+- **WHEN** the page sends that save to the account
+- **THEN** the adopted journal remains while the save is pending
+- **AND** the page clears it once the account acknowledges the save
+
+#### Scenario: The browser blocks a journal read
+
+- **GIVEN** the previous session left a journal
+- **WHEN** the browser refuses to read that key during the next start
+- **THEN** the page loads the account save
+- **AND** that start leaves the unread key alone
 
 #### Scenario: A journal of another session is discarded
 
@@ -243,6 +258,13 @@ A player whose session is replaced SHALL be told at once while the page is subsc
 - **WHEN** its next save is refused as a replacement
 - **THEN** the page stops saving
 - **AND** it offers the player the chance to take the game back
+
+#### Scenario: Taking the game back preserves the last session's journal
+
+- **GIVEN** the session holding the lease has an unacknowledged save in this browser
+- **WHEN** the replaced player takes the game back
+- **THEN** the page reloads and its start replaces the holder directly
+- **AND** the page adopts the holder's journal
 
 ### Requirement: A save over its bounds is refused
 

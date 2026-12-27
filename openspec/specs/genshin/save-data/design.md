@@ -112,6 +112,7 @@ flowchart TD
   C -->|"signed out"| LS["localStorage under the same schema"]
   SV -->|"CONFLICT"| R["replaced: the page stops saving and offers to take the game back"]
   RP["replaceSession UserEvent, the replacing session's id"] -->|"not this session"| R
+  R -->|"Take back reloads the page"| ST
 ```
 
 Saves go one at a time `apps/web/app/services/shared/createSingleFlight.ts`. A save requested while one is in flight runs once after it settles, carrying the newest save and the ETag the last acknowledgement returned, so no save is sent over one the page has not heard back about. Before a save is sent, the same schema the server parses is run on it: a save the schema refuses is logged and shown, is not sent and is never marked saved. A save equal to the last one stored is not sent at all.
@@ -126,7 +127,11 @@ The save a page has not had acknowledged is kept in a journal under the account 
 
 The page writes the latest pending save directly to browser storage on teardown because Vue has already stopped its storage watcher by then. Saving touches only the page's own key, so a delayed acknowledgement or a replaced page's late write cannot reach the journal of the page holding the lease. One key per account was rejected: a page then has to tell whether the journal it finds is from a session before or after its own, and session ids cannot say, since a page whose failed start was retried takes the lease from a page that opened after it.
 
-A start discards the adopted journal and every other journal the browser held as the start was sent. A session journals only once its own start has answered, so each of those sessions held the lease before this one. A journal written since is left, as its session may have taken the lease after, and the next start discards it.
+Sending a save invalidates the page's comparison with the last acknowledged value. The write may land even if its reply is lost, so an undo to that earlier value must also be journaled and sent. The next acknowledgement supplies the new baseline.
+
+A start keeps the adopted journal until the page writes its own copy or the account acknowledges the save. If the browser is full, the previous copy survives while the request is pending. If reading that key throws, the page loads the account save and leaves the unread key alone. Browser storage and the account write cannot commit together. Only the immediate predecessor is eligible for automatic recovery, so closing the new page before either write succeeds can still strand the older copy.
+
+The page discards other journals the browser held when it sent the start. Those sessions held the lease earlier, since a session only journals after its start answers. A journal that appeared during the request may belong to a later session and is left alone. Taking the game back reloads the page directly so the normal start replaces the last holder and can adopt its journal. Claiming a lease before reloading would put an empty session between them.
 
 The server's clock answers every start and save, and the page keeps its offset from the call's midpoint, re-taken on each acknowledgement `apps/web/app/composables/genshin/useGenshinSave.ts`. A replaced session is told over its user socket when that socket is open, and otherwise by its next refused save.
 

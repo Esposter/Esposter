@@ -7,6 +7,7 @@ import { useGenshinSave } from "#src/composables/genshin/useGenshinSave";
 import { useSession } from "#src/services/auth/useSession.test";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
+import { noop } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
@@ -60,6 +61,7 @@ describe(useGenshinSave, () => {
   afterEach(() => {
     wrapper?.unmount();
     wrapper = undefined;
+    vi.restoreAllMocks();
     localStorage.clear();
   });
 
@@ -113,6 +115,53 @@ describe(useGenshinSave, () => {
     expect(page.isStartRetrying.value).toBe(false);
   });
 
+  test("taking back reloads without claiming an intermediate session", async () => {
+    expect.hasAssertions();
+
+    const reload = vi.spyOn(window.location, "reload").mockImplementation(noop);
+    const start = vi.fn(() => startResult());
+    trpcMsw.genshin.startGenshin.mutation(start);
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+    page.isReplaced.value = true;
+    page.takeBack();
+    await flushPromises();
+
+    expect(reload).toHaveBeenCalledExactlyOnceWith();
+    expect(start).toHaveBeenCalledOnce();
+  });
+
+  test("a full browser keeps the last recovery copy while the server save is pending", async () => {
+    expect.hasAssertions();
+
+    const previousSessionId = v7();
+    const previousKey = LocalStorageKey.GenshinPending(userId, previousSessionId);
+    const journalJson = JSON.stringify(journalSave);
+    localStorage.setItem(previousKey, journalJson);
+    const sent = Promise.withResolvers<void>();
+    const reply = Promise.withResolvers<void>();
+    trpcMsw.genshin.startGenshin.mutation(() => {
+      vi.spyOn(localStorage, "setItem").mockImplementationOnce(() => {
+        throw new DOMException("full", "QuotaExceededError");
+      });
+      return startResult({ isNew: false, previousSessionId });
+    });
+    trpcMsw.genshin.saveGenshin.mutation(async () => {
+      sent.resolve();
+      await reply.promise;
+      return saveResult();
+    });
+    const page = await mountGenshinSave();
+    await sent.promise;
+    const pendingCopy = localStorage.getItem(previousKey);
+    reply.resolve();
+    await flushPromises();
+
+    expect(page.initialSave.value).toStrictEqual(journalSave);
+    expect(pendingCopy).toBe(journalJson);
+    expect(localStorage.getItem(previousKey)).toBeNull();
+  });
+
   // Another window of the browser can write the journal while this page's start is in flight, and the journal it wrote
   // Is the one the start adopts
   test("adopts the journal as the browser holds it when the start answers, not as the page first read it", async () => {
@@ -140,21 +189,27 @@ describe(useGenshinSave, () => {
     expect.hasAssertions();
 
     const previousSessionId = v7();
+    const previousKey = LocalStorageKey.GenshinPending(userId, previousSessionId);
+    const journalJson = JSON.stringify(journalSave);
+    localStorage.setItem(previousKey, journalJson);
     const getItem = localStorage.getItem.bind(localStorage);
     const getItemSpy = vi.spyOn(localStorage, "getItem").mockImplementation((key) => {
-      if (key === LocalStorageKey.GenshinPending(userId, previousSessionId)) throw new DOMException("blocked");
+      if (key === previousKey) throw new DOMException("blocked");
       return getItem(key);
     });
     trpcMsw.genshin.startGenshin.mutation(() => startResult({ isNew: false, previousSessionId }));
     const genshinSave = await mountGenshinSave();
     await until(genshinSave.isSaveLoaded).toBe(true);
+    getItemSpy.mockReset();
 
     expect(genshinSave.initialSave.value).toStrictEqual(EMPTY_GENSHIN_SAVE);
-
-    getItemSpy.mockRestore();
+    expect(getItem(previousKey)).toBe(journalJson);
   });
 
-  test("leaving during a save journals the newest change before the first save answers", async () => {
+  test.each([
+    ["another change", { ...journalSave, adventureExp: 2 }],
+    ["an undo to the last acknowledged save", EMPTY_GENSHIN_SAVE],
+  ] as const)("leaving during a save journals %s before the first save answers", async (_change, latest) => {
     expect.hasAssertions();
 
     const sent = Promise.withResolvers<void>();
@@ -171,7 +226,6 @@ describe(useGenshinSave, () => {
     page.onWorldSave(journalSave);
     const saving = page.onWorldGrant();
     await sent.promise;
-    const latest = { ...journalSave, adventureExp: 2 };
     page.onWorldSave(latest);
     wrapper?.unmount();
     wrapper = undefined;

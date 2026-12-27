@@ -53,12 +53,13 @@ export const useGenshinSave = async () => {
   // The journals the browser held as the last start was sent. A session journals only once its own start has answered,
   // So each of these sessions held the lease before this page did, and a session that takes it after is never here
   let earlierJournalKeys: string[] = [];
+  let adoptedJournalKey: string | undefined;
   // The save the page holds, and the JSON of the save the account or the browser last stored, so an unchanged save is
   // Never sent again. This is not `useSave`'s skip: its baseline is the state it was handed, while this one is the
   // Account's save as the start read it, which the journal and the lease's ETag are kept against, sent through a single
   // Flight
   let latestSave: GenshinSave = EMPTY_GENSHIN_SAVE;
-  let persistedJson = "";
+  let persistedJson: string | undefined;
   // Resolves the wait between two start attempts early, when the page's retry asks for it
   let retryStartNow: (() => void) | undefined;
   // The server's now is read between the call's send and its answer, so the offset is taken from their midpoint
@@ -133,6 +134,11 @@ export const useGenshinSave = async () => {
       const journalKey = LocalStorageKey.GenshinPending(accountUserId, sessionId);
       if (save) storage.setItem(journalKey, JSON.stringify(save));
       else storage.removeItem(journalKey);
+      // A failed write leaves the adopted copy in place until a later write or the account's acknowledgement.
+      if (adoptedJournalKey) {
+        storage.removeItem(adoptedJournalKey);
+        adoptedJournalKey = undefined;
+      }
     }).orTee(console.error);
   };
   const readJournalKeys = () =>
@@ -178,6 +184,8 @@ export const useGenshinSave = async () => {
     const currentEtag = etag;
     const currentSessionId = sessionId;
     const sentAt = Date.now();
+    // The write may land even if the reply is lost. An undo to the previous value must also be journaled and sent.
+    persistedJson = undefined;
     updateJournal(save);
     const outcome = await executeMutation(
       () =>
@@ -231,14 +239,12 @@ export const useGenshinSave = async () => {
         latestSave = loadedSave;
         persistedJson = JSON.stringify(start.save);
         isSaveLoaded.value = true;
-        // The replaced sessions' journals are spent: the one adopted is this page's save, journaled anew by the persist
-        // Below, and any other is discarded
+        if (journalJson !== null) adoptedJournalKey = previousJournalKey;
+        // Free space from older sessions before trying to copy the previous session's journal.
         getResult(() => {
-          const spentJournalKeys = previousJournalKey
-            ? [...earlierJournalKeys, previousJournalKey]
-            : earlierJournalKeys;
-          for (const spentJournalKey of spentJournalKeys) window.localStorage.removeItem(spentJournalKey);
+          for (const key of earlierJournalKeys) if (key !== previousJournalKey) window.localStorage.removeItem(key);
         }).orTee(console.error);
+        earlierJournalKeys = [];
         await persist();
         syncJournal();
         if (guestSave && JSON.stringify(latestSave) === persistedJson) clearGuestSave();
@@ -296,15 +302,9 @@ export const useGenshinSave = async () => {
   const onWorldSave = (save: GenshinSave) => {
     latestSave = save;
   };
-  // The game is taken back by a new start, and the page reloads to resume the save that start holds
-  const takeBack = async () => {
-    const outcome = await executeMutation(() => $trpc.genshin.startGenshin.mutate({ sessionId: v7() }), {
-      // The reload resumes the save the new start holds, and a reload cannot be taken back once it is sent
-      awaitedBecause: AwaitedReason.IrreversibleStep,
-      key: START_GENSHIN_MUTATION_KEY,
-    });
-    if (outcome.status === MutationStatus.Succeeded) window.location.reload();
-    else if (outcome.status === MutationStatus.Failed) console.error(outcome.error);
+  // Let the reloaded page claim the lease directly so it can adopt the last holder's journal.
+  const takeBack = () => {
+    window.location.reload();
   };
 
   return {
