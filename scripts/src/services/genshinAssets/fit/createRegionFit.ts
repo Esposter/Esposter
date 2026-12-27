@@ -1,7 +1,6 @@
 import type { DerivedAssetFit } from "#src/models/genshinAssets/fit/DerivedAssetFit";
+import type { RunFitEntry } from "#src/models/genshinAssets/fit/RunFitEntry";
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
-import type { DryRunOptions } from "#src/models/shared/DryRunOptions";
-import type { GameDataBuild } from "#src/models/shared/GameDataBuild";
 
 import { readGameDataLock } from "#src/services/gameData/readGameDataLock";
 import { readGroundPieceAreas } from "#src/services/genshinAssets/fit/readGroundPieceAreas";
@@ -13,15 +12,9 @@ import { selectRetiredGroundKeys } from "#src/services/genshinAssets/fit/selectR
 // Region's pieces retires what they replace in the same step: an area's older pieces, and the region's plateau once the
 // Lock holds a piece of every outlined area
 export const createRegionFit =
-  (
-    region: DerivedAssetComponent,
-    extraFits: Record<string, (options: DryRunOptions) => Promise<GameDataBuild>> = {},
-  ): DerivedAssetFit =>
+  (region: DerivedAssetComponent, extraFits: Record<string, RunFitEntry[1]> = {}): DerivedAssetFit =>
   async (only, options) => {
-    const fits: Record<string, (options: DryRunOptions) => Promise<GameDataBuild>> = {
-      ...(await readRegionGroundFits(region)),
-      ...extraFits,
-    };
+    const fits: Record<string, RunFitEntry[1]> = { ...(await readRegionGroundFits(region)), ...extraFits };
     const { notes, objects } = await runFits(Object.entries(fits), only, options);
     const retired = selectRetiredGroundKeys({
       areaIds: (await readGroundPieceAreas(region)).map(({ id }) => id),

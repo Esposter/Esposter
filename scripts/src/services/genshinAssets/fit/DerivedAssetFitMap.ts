@@ -75,8 +75,9 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
   [DerivedAssetComponent.Props]: fitProps,
   [DerivedAssetComponent.Snezhnaya]: createRegionFit(DerivedAssetComponent.Snezhnaya, {
     "ground-paint": createRegionGroundPaintFit(DerivedAssetComponent.Snezhnaya),
-    halos: createRegionHalosFit(DerivedAssetComponent.Snezhnaya),
     lofts: createRegionLoftsFit(DerivedAssetComponent.Snezhnaya),
+    // After the lofts, whose glow colours them
+    halos: createRegionHalosFit(DerivedAssetComponent.Snezhnaya),
     plants: createRegionPlantsFit(DerivedAssetComponent.Snezhnaya),
     waters: (fitOptions) => fitRegionWaters(DerivedAssetComponent.Snezhnaya, fitOptions),
   }),

@@ -1,3 +1,4 @@
+import type { RunFitEntry } from "#src/models/genshinAssets/fit/RunFitEntry";
 import type { DryRunOptions } from "#src/models/shared/DryRunOptions";
 import type { GameDataBuild } from "#src/models/shared/GameDataBuild";
 
@@ -77,6 +78,29 @@ describe(runFits, () => {
     );
 
     expect(events).toStrictEqual(["sky start", "sky end", "clouds start", "clouds end"]);
+  });
+
+  // No record is published until the run ends, so a fit that reads another's takes it from the run
+  test("hands each fit the records fitted before it", async () => {
+    expect.hasAssertions();
+
+    const handed: Parameters<RunFitEntry[1]>[1][] = [];
+    const createFit =
+      (name: string): RunFitEntry[1] =>
+      (_options, fittedObjects) => {
+        handed.push(fittedObjects);
+        return Promise.resolve({ notes: [], objects: { [name]: 0 } });
+      };
+    await runFits(
+      [
+        ["lofts", createFit("lofts")],
+        ["halos", createFit("halos")],
+      ],
+      [],
+      { isDryRun: false },
+    );
+
+    expect(handed).toStrictEqual([{}, { lofts: 0 }]);
   });
 
   // An opt-in fit reads an export the install must make first, so a run of the component's fits leaves it out, and it

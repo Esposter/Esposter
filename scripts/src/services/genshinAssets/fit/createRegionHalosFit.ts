@@ -1,5 +1,5 @@
+import type { RunFitEntry } from "#src/models/genshinAssets/fit/RunFitEntry";
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
-import type { GameDataBuild } from "#src/models/shared/GameDataBuild";
 import type { Halo } from "genshin-engine";
 import type { LoftsRecord } from "genshin-world";
 
@@ -18,13 +18,18 @@ const FAR_FADE_PROPERTY = "_AlphaFadeDistanceTwoWayToggle";
 const checkIsHaloMesh = createMeshFamilyCheck(HALO_MESH_REGEX);
 // A region's halos fit, published as the region's own record, `regions/<region>/halos`: every glow disc its witness
 // Places, once where two streams place the same. The game holds each disc's colour in tables the install does not, so
-// It takes that of the lit parts it hangs round, read from the region's published lofts, which are fitted first
+// It takes that of the lit parts it hangs round, read from the region's lofts: those fitted before it in the same run,
+// Or the published ones where the run fits none
 export const createRegionHalosFit =
-  (region: DerivedAssetComponent): (() => Promise<GameDataBuild>) =>
-  async () => {
+  (region: DerivedAssetComponent): RunFitEntry[1] =>
+  async (_options, fittedObjects) => {
+    const loftsKey = `${GameDataset.Regions}/${region}/lofts`;
+    /* oxlint-disable-next-line typescript/no-unsafe-type-assertion -- limit: a build's records are unknown by key, and
+       the lofts fit alone returns this one */
+    const fittedLofts = fittedObjects?.[loftsKey] as LoftsRecord | undefined;
     const [{ materials, placements }, lofts] = await Promise.all([
       readWitnessLayout(region),
-      readPublishedGameData<LoftsRecord>(`${GameDataset.Regions}/${region}/lofts`),
+      fittedLofts ?? readPublishedGameData<LoftsRecord>(loftsKey),
     ]);
     const litPlaces = toLitPlaces(lofts);
     const discs = placements.filter(({ mesh }) => checkIsHaloMesh(mesh));

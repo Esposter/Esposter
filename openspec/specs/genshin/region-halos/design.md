@@ -11,7 +11,7 @@ flowchart TD
   FAR -->|"no"| WIDE{"Is it wider than a lamp's light?"}
   WIDE -->|"yes"| MIST["Lit air, with no colour of its own"]
   WIDE -->|"no"| LAMP["The colour of the lit parts it reaches"]
-  L["The region's published lofts"] --> LAMP
+  L["The region's lofts, from the same run or as published"] --> LAMP
   MIST --> REC["The region's halos record"]
   LAMP --> REC
   REC --> MESH["One quad a disc, spread in the shader"]
@@ -36,6 +36,7 @@ flowchart TD
 ## Decisions
 
 - **The colour of the lit parts round it over a guess for each disc.** The game holds each disc's colour in "SceneMpbVariantConfig" tables keyed by its placement. No block of the install holds the city's rows, under that name or as binary data naming the placements, so the colours are read from what the game lights there instead: the windows and lamps already fitted.
+- **The lofts of the same run over the published ones.** A run publishes only once every fit has run, so the halos fit runs after the lofts fit and takes the lofts it is handed (`runFits`). A run of the halos alone reads the published lofts.
 - **One mesh of quads over an instanced one.** A region has a few hundred discs, and a corner's own attributes let the shader turn one to the camera and leave the next as it is placed, in one draw.
 
 ## Open

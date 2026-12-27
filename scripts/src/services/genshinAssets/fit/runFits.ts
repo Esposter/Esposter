@@ -11,7 +11,8 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // Record refitted, one after The other. A name no fit has is an error. Each fit is handed the run's options, so a dry
 // Run reaches every fit that Writes a world data file. An opt-in fit is left out of a run that names none, since it
 // Reads an export the install must Make first: it runs only when it is named, and a named run that finds no export
-// Fails with its own message
+// Fails with its own message. Each fit is handed the records fitted before it in the run, since none is published until
+// The run ends
 export const runFits = async (
   fits: readonly RunFitEntry[],
   only: readonly string[],
@@ -28,7 +29,7 @@ export const runFits = async (
     if (!isSelected) continue;
     /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- One device: a fit's compute holds the thread, so
        one fit runs at a time, and a record another fit fetched meanwhile would not outwait its timeout */
-    builds.push(await fit(options));
+    builds.push(await fit(options, mergeGameDataBuilds(builds).objects));
   }
   return mergeGameDataBuilds(builds);
 };
