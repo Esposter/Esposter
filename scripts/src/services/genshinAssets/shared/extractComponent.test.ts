@@ -34,6 +34,9 @@ vi.mock(import("#src/services/genshinAssets/shared/readAssetBlocks"), () => ({ r
 vi.mock(import("#src/services/genshinAssets/shared/readGameVersion"), () => ({ readGameVersion }));
 vi.mock(import("#src/services/genshinAssets/shared/readSceneLayout"), () => ({ readSceneLayout }));
 vi.mock(import("#src/services/recreation/animeStudio/parseCabMap"), () => ({ parseCabMap }));
+vi.mock(import("#src/services/recreation/animeStudio/readIndexedAssets"), () => ({
+  readIndexedAssets: () => Promise.resolve([]),
+}));
 
 vi.mock(import("#src/services/genshinAssets/shared/constants"), async (importOriginal) => {
   const { join: joinPath } = await import("node:path");

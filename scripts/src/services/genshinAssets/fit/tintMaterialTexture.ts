@@ -5,7 +5,7 @@ import { tintTexture } from "#src/services/genshinAssets/fit/tintTexture";
 import { MAIN_COLOUR_PROPERTY } from "#src/services/genshinAssets/shared/constants";
 
 // A material's main colour as the tint its textures are drawn under, untinted where it has none
-export const readMaterialTint = (material: MaterialValues | undefined): [number, number, number] => {
+const readMaterialTint = (material: MaterialValues | undefined): [number, number, number] => {
   const [red = 1, green = 1, blue = 1] = material?.colors[MAIN_COLOUR_PROPERTY] ?? [];
   return [red, green, blue];
 };
