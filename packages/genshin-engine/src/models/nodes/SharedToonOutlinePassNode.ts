@@ -5,6 +5,7 @@ import type { Material, Node, NodeFrame, NodeMaterial, Renderer } from "three/we
 
 import { createOutlineScaleNode } from "#src/character/shading/createOutlineScaleNode";
 import { ToonNodeMaterial } from "#src/models/nodes/ToonNodeMaterial";
+import { checkIsOutlined } from "#src/nodes/checkIsOutlined";
 import { createGameOutlineMaterial, createOutlineMaterial } from "#src/services/nodes/createOutlineMaterial";
 import { float, vec4, vertexColor } from "three/tsl";
 import { PassNode, ToonOutlinePassNode } from "three/webgpu";
@@ -87,8 +88,7 @@ export class SharedToonOutlinePassNode extends ToonOutlinePassNode {
     const renderObjectFunction = renderer.getRenderObjectFunction();
     renderer.setRenderObjectFunction(
       (object, scene, camera, geometry, material, group, lightsNode, clippingContext) => {
-        const isToon = "isMeshToonMaterial" in material || "isMeshToonNodeMaterial" in material;
-        if (isToon && !("wireframe" in material && material.wireframe)) {
+        if (checkIsOutlined(material)) {
           const outlineMaterial = this._getOutlineMaterial(material);
           const context = listRenderer?._currentRenderContext;
           // A render nested inside this one, in a context of its own, draws its outlines at once

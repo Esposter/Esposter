@@ -30,7 +30,7 @@ The design, from each module's job to the order a frame runs in, is `openspec/sp
 - **One outline material serves every toon material, and the view compiles before it shows** — `references/post-pipeline.md`.
 - **An instanced mesh is `createInstancedMesh`, never three's `InstancedMesh` constructed by hand** — `references/materials.md`.
 - **A material is made once per kind, not per landmark** — `references/materials.md`.
-- **Ground is not outlined** — `references/post-pipeline.md`.
+- **Ground, buildings, leaves and flowers are not outlined** — `references/post-pipeline.md`.
 - **The sun casts through cascades; the god rays read their own sun** — `references/lighting.md`.
 - **The ground streams; nothing places a heightfield by hand** — `references/terrain-streaming.md`.
 - **There is one wind** — `references/wind.md`.
