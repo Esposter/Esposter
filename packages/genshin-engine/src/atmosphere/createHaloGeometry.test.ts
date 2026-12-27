@@ -2,6 +2,7 @@ import type { Halo } from "#src/models/atmosphere/Halo";
 
 import {
   HALO_COLOR_ATTRIBUTE,
+  HALO_MIST_STRENGTH,
   HALO_RADIUS,
   HALO_RIGHT_ATTRIBUTE,
   HALO_STRENGTH_RADIUS,
@@ -43,5 +44,18 @@ describe(createHaloGeometry, () => {
     const colors = createHaloGeometry([{ ...halo, scale: [scale, 1, 1] }]).getAttribute(HALO_COLOR_ATTRIBUTE);
 
     expect(colors.getW(0)).toBeCloseTo(0.5);
+  });
+
+  test("lights lit air alike at any width", () => {
+    expect.hasAssertions();
+
+    const { color: _color, ...mist } = halo;
+    const scale = (2 * HALO_STRENGTH_RADIUS) / HALO_RADIUS;
+    const colors = createHaloGeometry([
+      { ...mist, scale: [scale, 1, 1] },
+      { ...mist, scale: [2 * scale, 1, 1] },
+    ]).getAttribute(HALO_COLOR_ATTRIBUTE);
+
+    expect([colors.getW(0), colors.getW(4)]).toStrictEqual([HALO_MIST_STRENGTH, HALO_MIST_STRENGTH]);
   });
 });

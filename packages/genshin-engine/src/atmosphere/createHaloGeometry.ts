@@ -22,8 +22,8 @@ const CORNERS = [
 ] as const;
 // Halos as one geometry of a quad each. A corner is held at its halo's centre with the way to the disc's right and top
 // Edges beside it, so the material spreads the quad: in the disc's own plane, or, for one that faces the camera, in the
-// Screen's by their lengths. A wide halo is as much fainter as it is wide past `HALO_STRENGTH_RADIUS`, so one hung over
-// A whole street lights it no more than a lamp's does its post
+// Screen's by their lengths. A coloured halo is as much fainter as it is wide past `HALO_STRENGTH_RADIUS`. Lit air,
+// Which has no colour of its own, is as strong at any width
 export const createHaloGeometry = (halos: readonly Halo[]): BufferGeometry => {
   const centres: number[] = [];
   const colors: number[] = [];
