@@ -5,6 +5,7 @@ import { getComponentDirectory } from "#src/services/genshinAssets/shared/getCom
 import { checkIsPlantName } from "#src/services/genshinAssets/world/checkIsPlantName";
 import { getPrefabNames } from "#src/services/genshinAssets/world/getPrefabNames";
 import { readAssetPathNames } from "#src/services/genshinAssets/world/readAssetPathNames";
+import { readHeldSceneTagIds } from "#src/services/genshinAssets/world/readHeldSceneTagIds";
 import { readStreamPlacements } from "#src/services/genshinAssets/world/readStreamPlacements";
 import { readWorldOptions } from "#src/services/genshinAssets/world/readWorldOptions";
 import { readWorldOrigin } from "#src/services/genshinAssets/world/readWorldOrigin";
@@ -19,10 +20,15 @@ export const readPlantPlacements = async (
 ): Promise<{ origin: [number, number, number]; plants: { name: string; places: WorldPlacement[] }[] }> => {
   const world = await readWorldOptions(component);
   if (!world) throw new InvalidOperationError(Operation.Read, component, "has no open world");
+  const heldSceneTagIds = readHeldSceneTagIds();
   const [origin, pathNames, streamPlacements] = await Promise.all([
     readWorldOrigin(component),
     readAssetPathNames(),
-    Promise.all(world.streams.map((stream) => readStreamPlacements(getComponentDirectory(component).world, stream))),
+    Promise.all(
+      world.streams.map((stream) =>
+        readStreamPlacements(getComponentDirectory(component).world, stream, heldSceneTagIds),
+      ),
+    ),
   ]);
   const placements = streamPlacements.flat();
   // A derived world names each prefab it lists, while a placement's path hash names only some prefabs, so the listed

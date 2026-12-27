@@ -3,6 +3,7 @@ import type { DumpedVector } from "#src/models/genshinAssets/world/DumpedVector"
 import type { WorldPrefabPlacements } from "#src/models/genshinAssets/world/WorldPrefabPlacements";
 
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
+import { readHeldSceneTagIds } from "#src/services/genshinAssets/world/readHeldSceneTagIds";
 import { readStreamPlacements } from "#src/services/genshinAssets/world/readStreamPlacements";
 import { readWorldOptions } from "#src/services/genshinAssets/world/readWorldOptions";
 import { toVector } from "#src/services/genshinAssets/world/toVector";
@@ -38,9 +39,10 @@ export const readWorldPlacements = async (component: DerivedAssetComponent): Pro
       } satisfies WorldPrefabPlacements;
     }),
   );
+  const heldSceneTagIds = readHeldSceneTagIds();
   const streamPlacements = await Promise.all(
     world.streams.map(async (stream) => {
-      const placements = await readStreamPlacements(getComponentDirectory(component).world, stream);
+      const placements = await readStreamPlacements(getComponentDirectory(component).world, stream, heldSceneTagIds);
       return stream.prefabs.map(({ prefab, prefabId }) => ({
         places: placements
           .filter((placement) => placement.prefabId === prefabId)

@@ -9,6 +9,7 @@ import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { GENSHIN_ANIMESTUDIO_OPTIONS } from "#src/services/genshinAssets/shared/constants";
 import { getNamedRawArgs } from "#src/services/genshinAssets/shared/getNamedRawArgs";
 import { CITY_AREA_EXPORTS_DIRECTORY } from "#src/services/genshinAssets/world/constants";
+import { readHeldSceneTagIds } from "#src/services/genshinAssets/world/readHeldSceneTagIds";
 import { readStreamPlacements } from "#src/services/genshinAssets/world/readStreamPlacements";
 import { toCityArea } from "#src/services/genshinAssets/world/toCityArea";
 import { runAnimeStudioAsync } from "#src/services/recreation/animeStudio/runAnimeStudioAsync";
@@ -36,9 +37,11 @@ export const extractCityAreas = async (candidates: readonly CityAreaCandidate[])
       GENSHIN_ANIMESTUDIO_OPTIONS,
       { belowNormal: true },
     );
+  const heldSceneTagIds = readHeldSceneTagIds();
   const areas: CityArea[] = [];
   for (const { blob, code, index } of candidates) {
-    const area = toCityArea(code, await readStreamPlacements(CITY_AREA_EXPORTS_DIRECTORY, { blob, index }));
+    const placements = await readStreamPlacements(CITY_AREA_EXPORTS_DIRECTORY, { blob, index }, heldSceneTagIds);
+    const area = toCityArea(code, placements);
     if (area) areas.push(area);
   }
   await rm(CITY_AREA_EXPORTS_DIRECTORY, { force: true, recursive: true });

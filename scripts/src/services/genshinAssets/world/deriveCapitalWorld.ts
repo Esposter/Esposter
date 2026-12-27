@@ -29,6 +29,7 @@ import { getWorldTileName } from "#src/services/genshinAssets/world/getWorldTile
 import { readCityAreas } from "#src/services/genshinAssets/world/readCityAreas";
 import { readDerivedWorldPlace } from "#src/services/genshinAssets/world/readDerivedWorldPlace";
 import { readFileRoots } from "#src/services/genshinAssets/world/readFileRoots";
+import { readHeldSceneTagIds } from "#src/services/genshinAssets/world/readHeldSceneTagIds";
 import { readLodPathHashes } from "#src/services/genshinAssets/world/readLodPathHashes";
 import { readPathFiles } from "#src/services/genshinAssets/world/readPathFiles";
 import { readStreamPlacements } from "#src/services/genshinAssets/world/readStreamPlacements";
@@ -90,7 +91,10 @@ export const deriveCapitalWorld = async (
   }
   exportWorldStreams(streams, directory.world);
   // Each stream's placements that may be kept, read from the blobs the export just wrote.
-  const streamPlacements = await Promise.all(streams.map((stream) => readStreamPlacements(directory.world, stream)));
+  const heldSceneTagIds = readHeldSceneTagIds();
+  const streamPlacements = await Promise.all(
+    streams.map((stream) => readStreamPlacements(directory.world, stream, heldSceneTagIds)),
+  );
   const nearPlacements = streamPlacements.map((placements) =>
     placements.filter(
       (placement) =>
