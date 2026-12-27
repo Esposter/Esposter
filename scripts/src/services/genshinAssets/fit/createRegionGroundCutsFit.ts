@@ -26,7 +26,7 @@ export const createRegionGroundCutsFit =
       readRunRecord<LoftsRecord>(`${GameDataset.Regions}/${region}/lofts`, fittedObjects),
       readWorldOrigin(DerivedAssetComponent.Windrise),
       readWorldTerrainHeight(region),
-      readWorldGroundHeight(),
+      readWorldGroundHeight({ isUncut: true }),
     ]);
     const rowFloorsMap = computeFloorHeights(
       // What the body walks through is no floor

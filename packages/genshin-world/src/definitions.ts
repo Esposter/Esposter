@@ -120,6 +120,7 @@ export { AreaTerrainType } from "#src/models/world/AreaTerrainType";
 export { authoredCatalogueSchema } from "#src/models/world/AuthoredCatalogue";
 export { BuildingKit } from "#src/models/world/BuildingKit";
 export { catalogueOutlinesSchema } from "#src/models/world/CatalogueOutlines";
+export { groundCutsSchema } from "#src/models/world/groundCutsSchema";
 export { LandmarkKind } from "#src/models/world/LandmarkKind";
 export { type LandmarkModel, landmarkModelSchema, type LandmarkPart } from "#src/models/world/LandmarkModel";
 export { LandmarkModelId } from "#src/models/world/LandmarkModelId";
@@ -167,6 +168,7 @@ export { getJoinedGroundSquare } from "#src/services/world/getJoinedGroundSquare
 export { getRegionGroundPieceKey } from "#src/services/world/getRegionGroundPieceKey";
 export { joinCatalogueOutlines } from "#src/services/world/joinCatalogueOutlines";
 export { checkIsJumpKind, REGION_LANDMARKS_SUFFIX } from "#src/services/world/JumpLandmark";
+export { parseGroundPieceKey } from "#src/services/world/parseGroundPieceKey";
 export { parsePointLandmarkId } from "#src/services/world/parsePointLandmarkId";
 export { PointLandmarkKindIdWordMap } from "#src/services/world/PointLandmarkKindIdWordMap";
 export { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
