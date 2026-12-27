@@ -103,6 +103,20 @@ describe(createInput, () => {
     expect(readInput(0).menuTabSteps).toBe(1);
   });
 
+  test("a key sent on the window while blurred is read, and stays held on focus", () => {
+    expect.hasAssertions();
+
+    const target = createTarget();
+    const { readInput } = createInput(target);
+    target.dispatchEvent(new Event("blur"));
+    target.dispatchEvent(Object.assign(new Event("keydown"), { code: KEY_CODE_FORWARD }));
+    const blurredMoveForward = readInput(0).moveForward;
+    target.dispatchEvent(new Event("focus"));
+    const focusedMoveForward = readInput(0).moveForward;
+
+    expect({ blurredMoveForward, focusedMoveForward }).toStrictEqual({ blurredMoveForward: 1, focusedMoveForward: 1 });
+  });
+
   test("hears nothing once disposed", () => {
     expect.hasAssertions();
 

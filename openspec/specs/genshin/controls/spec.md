@@ -49,7 +49,7 @@ An action SHALL be held while every code of one of its chords is held, and SHALL
 
 ### Requirement: Losing focus clears pending input
 
-The input reader SHALL discard held codes, pending presses, touch movement, turns and wheel steps when the target loses focus.
+The input reader SHALL discard held codes, pending presses, touch movement, turns and wheel steps when the target loses focus. It SHALL leave the gamepad unread until the focus returns, and SHALL still read an event sent on the target meanwhile.
 
 #### Scenario: A frame resumes after focus loss
 
@@ -61,7 +61,13 @@ The input reader SHALL discard held codes, pending presses, touch movement, turn
 
 - **GIVEN** a stick tilted and a bumper held
 - **WHEN** the target loses focus and later regains it
-- **THEN** input stays idle while away, movement resumes on return and the bumper steps again only after release and another press
+- **THEN** the gamepad gives no input while away, movement resumes on return and the bumper steps again only after release and another press
+
+#### Scenario: A key is sent on the window while it is blurred
+
+- **GIVEN** a target that has lost focus
+- **WHEN** a move key's press is dispatched on it and the focus later returns
+- **THEN** the move is read while away and stays held on return until the key's release
 
 #### Scenario: A session disposes its input reader
 
