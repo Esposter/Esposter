@@ -29,7 +29,9 @@ const pressMenuButton = async () => {
     vi.useRealTimers();
   });
   const inputState = { ...createIdleInputState(), pressedActions: new Set([InputAction.Confirm]) };
-  scope.run(() => useMenuNavigation({ inputState, root: shallowRef(root) }));
+  scope.run(() => {
+    useMenuNavigation({ inputState, root: shallowRef(root) });
+  });
   await nextTick();
   button.focus();
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -56,11 +58,23 @@ describe(useMenuNavigation, () => {
   });
 
   test.each([
-    ["the focus moves", ({ other }) => other.focus()],
-    ["the window loses focus", () => window.dispatchEvent(new Event("blur"))],
+    [
+      "the focus moves",
+      ({ other }) => {
+        other.focus();
+      },
+    ],
+    [
+      "the window loses focus",
+      () => {
+        window.dispatchEvent(new Event("blur"));
+      },
+    ],
     [
       "the pointer takes over",
-      ({ button }) => button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })),
+      ({ button }) => {
+        button.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+      },
     ],
     [
       "the menu changes",
@@ -68,10 +82,15 @@ describe(useMenuNavigation, () => {
         worldScreenStore.screenKind = ScreenKind.Quests;
       },
     ],
-    ["the session ends", ({ scope }) => scope.stop()],
+    [
+      "the session ends",
+      ({ scope }) => {
+        scope.stop();
+      },
+    ],
   ] satisfies [string, (menu: Awaited<ReturnType<typeof pressMenuButton>>) => void][])(
     "discards a pending press when %s",
-    async (_, interrupt) => {
+    async (_description, interrupt) => {
       expect.hasAssertions();
 
       const menu = await pressMenuButton();
