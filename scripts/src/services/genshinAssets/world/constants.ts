@@ -30,8 +30,8 @@ export const FILE_INDEX_NAME = "0000006f";
 // The community's asset index (the one published per version up to 2.6, radioegor146/gi-asset-indexes, its mapped file
 // For 2.6.0), which names every asset by its path and so turns a placement's 64-bit path hash back into the
 // Prefab's name. Fetched into its folder when missing (`ensureAssetPathIndex`). It is
-// Fetched at the one commit that last changed the file, never at the branch, and the SHA-256 of the file at that commit
-// Is the one the derived names are recorded with
+// Fetched at the one commit that last changed the file, never at the branch, and a fetched or held copy whose SHA-256
+// Is not that file's is refused
 export const ASSET_PATH_INDEX_COMMIT = "3192b1759a6d1f6879cc348ad92e078092c1fb9f";
 export const ASSET_PATH_INDEX_SHA256 = "108ea704b12389a76f547e459dfdfb1c938c111d99ad62524a80f3e02eb198c4";
 export const ASSET_PATH_INDEX_URL: string = `https://raw.githubusercontent.com/radioegor146/gi-asset-indexes/${ASSET_PATH_INDEX_COMMIT}/mapped/GenshinImpact_2.6.0.zip_31049740.blk.asset_index.json`;
