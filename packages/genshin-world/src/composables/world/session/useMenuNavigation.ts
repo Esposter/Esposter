@@ -14,7 +14,7 @@ import { findMenuFocusTarget } from "#src/services/menu/findMenuFocusTarget";
 import { ScreenKindBehaviourMap } from "#src/services/screen/ScreenKindBehaviourMap";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldScreenStore } from "#src/store/session/screen";
-import { useEventListener } from "@vueuse/core";
+import { useEventListener, useTimeoutFn } from "@vueuse/core";
 import { InputAction } from "genshin-engine";
 import { INTERACTION_PRESS_MS } from "genshin-interface/constants";
 import { storeToRefs } from "pinia";
@@ -70,34 +70,36 @@ export const useMenuNavigation = ({
     }
   };
   // Only the control that started the press can finish it. Release its pressed look as soon as it loses focus.
-  let pendingPress: { element: HTMLElement; timeout: number } | undefined;
+  let pressedElement: HTMLElement | undefined;
+  const { start: startPress, stop: stopPress } = useTimeoutFn(
+    () => {
+      const element = pressedElement;
+      cancelPress();
+      if (element && window.document.activeElement === element && root.value?.contains(element) && checkIsMenuOpen())
+        element.click();
+    },
+    INTERACTION_PRESS_MS,
+    { immediate: false },
+  );
   const cancelPress = () => {
-    if (!pendingPress) return;
-    window.clearTimeout(pendingPress.timeout);
-    pendingPress.element.removeAttribute(MENU_PRESSED_ATTRIBUTE);
-    pendingPress = undefined;
+    stopPress();
+    pressedElement?.removeAttribute(MENU_PRESSED_ATTRIBUTE);
+    pressedElement = undefined;
   };
   const pressFocused = () => {
     const focusedElement = window.document.activeElement;
     if (
-      !pendingPress &&
+      !pressedElement &&
       focusedElement instanceof HTMLElement &&
       root.value?.contains(focusedElement) &&
       !focusedElement.hasAttribute(MENU_PRESSED_ATTRIBUTE)
     ) {
       focusedElement.setAttribute(MENU_PRESSED_ATTRIBUTE, "");
-      const timeout = window.setTimeout(() => {
-        cancelPress();
-        if (
-          window.document.activeElement === focusedElement &&
-          root.value?.contains(focusedElement) &&
-          checkIsMenuOpen()
-        )
-          focusedElement.click();
-      }, INTERACTION_PRESS_MS);
-      pendingPress = { element: focusedElement, timeout };
+      pressedElement = focusedElement;
+      startPress();
     }
   };
+  // The timer stops with the scope by itself, and the pressed look is let go here
   onScopeDispose(cancelPress);
   // Capture both the focused control's blur and the window's own blur.
   useEventListener("blur", cancelPress, true);
