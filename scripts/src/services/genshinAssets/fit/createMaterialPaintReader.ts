@@ -112,12 +112,14 @@ export const createMaterialPaintReader = (
   const glow = isRoom
     ? multiply(roomColour, [red, green, blue])
     : mapVector((channel) => (colors[BuildingShaderProperty.EmissionColor]?.[channel] ?? 0) * emissionStrength);
+  // At this mode the game's own far model of the palace is untinted wherever the sheet is opaque
+  const isTintMaskInverted = Boolean(floats[BuildingShaderProperty.LayeredTintMaskMode]);
   const getSheetTint = (quadrant: string, coverage: number): Vector => {
     const [tintRed, tintGreen, tintBlue, tintAlpha] = colors[
       `${BuildingShaderProperty.LayeredTintPrefix}${quadrant}`
     ] ?? [1, 1, 1, 1];
     const isMasked = colors[BuildingShaderProperty.LayeredTintMasks]?.[Number.parseInt(quadrant, 2)] === 1;
-    const share = isMasked ? tintAlpha * coverage : 1;
+    const share = isMasked ? tintAlpha * (isTintMaskInverted ? 1 - coverage : coverage) : 1;
     return [1 + share * (tintRed - 1), 1 + share * (tintGreen - 1), 1 + share * (tintBlue - 1)];
   };
   const getBlendValue = (value: number): number => (isInverted ? 1 - value : value);

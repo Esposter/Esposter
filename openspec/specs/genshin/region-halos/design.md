@@ -41,7 +41,7 @@ flowchart TD
 
 ## Open
 
-- **Provisional: three values are set by eye against Everfrozen Earth's reference.** They are how wide a lamp's halo may be, the radius past which one is fainter (`HALO_STRENGTH_RADIUS`), and how strongly lit air glows (`HALO_MIST_STRENGTH`). The game's own are in the unread tables.
+- **Provisional: three values are set by eye against Everfrozen Earth's reference.** They are how wide a lamp's halo may be, the radius past which one is fainter (`HALO_STRENGTH_RADIUS`, where a stronger one warms the theatre's walls and moves the score by nothing), and how strongly lit air glows (`HALO_MIST_STRENGTH`). The game's own are in the unread tables.
 - **The great disc over the palace is not drawn.** Its material shows it only from the city's streets, between two distances, in a colour that changes through the day.
 - **The god rays are not drawn.** The city's sixteen are placed beside the discs, by a shader of their own.
 - **The mist is lit by night alone.** Whether the game keeps it by day is unchecked against a daytime reference.

@@ -136,7 +136,7 @@ export const HALO_EDGE_SCALE = 1.2;
 export const HALO_MIN_CLEARNESS = 0.05;
 // Provisional: the radius in metres past which a halo is fainter as it is wider, set by eye against Everfrozen Earth's
 // Reference, since the game holds each disc's own strength in tables the install does not
-export const HALO_STRENGTH_RADIUS = 8;
+export const HALO_STRENGTH_RADIUS = 20;
 // Provisional, and for the same reason: how strongly lit air glows
 export const HALO_MIST_STRENGTH = 0.5;
 export const HALO_COLOR_ATTRIBUTE = "haloColor";

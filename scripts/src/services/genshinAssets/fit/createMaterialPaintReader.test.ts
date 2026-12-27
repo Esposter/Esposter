@@ -64,6 +64,25 @@ describe(createMaterialPaintReader, () => {
     expect(read({ ...point, uv }).colour).toStrictEqual(colour);
   });
 
+  test.each([
+    { colour: [1, 0, 0], mode: 0 },
+    { colour: [1, 1, 1], mode: 1 },
+  ] as const)("a sheet's opaque texel is tinted at alpha mode $mode as its mask says", ({ colour, mode }) => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(
+      createMaterial({
+        colors: { _SbpDiffuseColor01: [1, 0, 0, 1], _SbpUseAlphaSplit: [0, 1, 1, 1] },
+        floats: { _SbpUseAlphaMode: mode },
+        keywords: ["ENABLE_UVXYPATTERN_ON"],
+        textures: { _SbpDiffuseTex: slot },
+      }),
+      { base: createTexture(1, 1, [255, 255, 255, 255]) },
+    );
+
+    expect(read({ ...point, uv: [-0.5, -0.5] }).colour).toStrictEqual(colour);
+  });
+
   test("snow lies on Snezhnograd's roofs", () => {
     expect.hasAssertions();
 

@@ -74,8 +74,9 @@ flowchart TD
 
 ## Notes
 
-- **A part's top can be missing.** Two of the station's turrets stand without their domes, which the export holds no mesh for at those places.
-- **Some walls stand in their material's plain colour.** A material under "ENABLE_MPB_ON" can take a colour for each building from the scene's own tables, "SceneMpbTemplateConfig" and "SceneMpbVariantConfig", which are keyed by the prefab and the object. No block of the install holds the city's rows of them, so the station's red walls are drawn grey.
+- **Window glass is drawn too pale by day.** A pane is drawn in its material's main colour, and the game's far model of the city holds it far darker and bluer. No value read from the material gives that colour yet.
+- **Metal is drawn as bright as its texture.** The game takes a surface's metalness out of the colour it scatters, so its far model holds iron nearly black, and the mask that says so is not read.
+- **The city stands darker than the reference by night.** Its walls and roofs lack light rather than colour. No lamp prefab of the capital is in its streams, and the reference's hour and light profile are not known.
 - **The ice's own light is not drawn.** The stone shader lets thin ice glow faintly in its hollows, and gives snow a glitter, and neither is read.
 - **A cliff is drawn as from afar.** The stone shader fades its layers with distance, and a loft holds one colour, so it takes the colours past the fade.
 - **A tree wears its species' own colours.** The scene's tables can give a tree another palette by its place, and none is read, so every birch is drawn in one.

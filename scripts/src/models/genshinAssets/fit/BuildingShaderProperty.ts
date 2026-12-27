@@ -22,6 +22,7 @@ export const BuildingShaderProperty = {
   HeightSpread: "_HeightSpread",
   LayeredDetailMask: "_SbpDetailMask",
   LayeredDiffuseTexture: "_SbpDiffuseTex",
+  LayeredTintMaskMode: "_SbpUseAlphaMode",
   LayeredTintMasks: "_SbpUseAlphaSplit",
   LayeredTintPrefix: "_SbpDiffuseColor",
   RoomBrightness: "_InteriorColorMultiplier",
