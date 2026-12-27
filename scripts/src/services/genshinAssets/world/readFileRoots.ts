@@ -20,8 +20,8 @@ export const readFileRoots = async (
   files: readonly AssetFile[],
   cabMap: ReadonlyMap<string, CabEntry>,
 ): Promise<Map<string, AssetRoot>> => {
-  const wantedFiles = new Map(files.map((file) => [toFileKey(file), file]));
-  const cabs = [...cabMap].filter(([, entry]) => wantedFiles.has(toFileKey(entry)));
+  const wantedFileKeys = new Set(files.map((file) => toFileKey(file)));
+  const cabs = [...cabMap].filter(([, entry]) => wantedFileKeys.has(toFileKey(entry)));
   const roots = await settleAll(
     cabs.map(([cab, entry]) => async () => {
       const transforms = await readAll<DumpedTransform>(

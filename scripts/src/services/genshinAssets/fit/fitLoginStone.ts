@@ -4,14 +4,15 @@ import type { Vector } from "#src/models/shared/Vector";
 
 import { LoginStoneFamily } from "#src/models/genshinAssets/fit/LoginStoneFamily";
 import { computeMeanValue } from "#src/services/genshinAssets/fit/computeMeanValue";
-import { computeVectorMean } from "#src/services/genshinAssets/fit/computeVectorMean";
 import { fitAlbedo } from "#src/services/genshinAssets/fit/fitAlbedo";
 import { LoginStoneFamilyMaterialRegexMap } from "#src/services/genshinAssets/fit/LoginStoneFamilyMaterialRegexMap";
 import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 import { MAIN_TEXTURE_SLOT } from "#src/services/genshinAssets/shared/constants";
 import { readAssetNames } from "#src/services/genshinAssets/shared/readAssetNames";
 import { computeUpperMedian } from "#src/services/recreation/statistics/computeUpperMedian";
+import { computeMeanVector } from "#src/services/shared/computeMeanVector";
 import { BYTE } from "#src/services/shared/constants";
+import { mapVector } from "#src/services/shared/mapVector";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -71,11 +72,15 @@ export const fitLoginStone = async (
             );
           }),
         );
-        const getColors = (key: string): Vector[] =>
-          familyMaterials.flatMap(({ colors }) => {
-            const color = colors[key];
-            return color ? [[color[0], color[1], color[2]] satisfies Vector] : [];
-          });
+        const computeMeanColor = (key: string): Vector => {
+          const meanColor = computeMeanVector(
+            familyMaterials.flatMap(({ colors }) => {
+              const color = colors[key];
+              return color ? [[color[0], color[1], color[2]] satisfies Vector] : [];
+            }),
+          );
+          return mapVector((channel) => roundFitted(meanColor[channel]));
+        };
         const computeMeanFloat = (key: string): number =>
           computeMeanValue(familyMaterials.flatMap(({ floats }) => (floats[key] === undefined ? [] : [floats[key]])));
         // A material whose variant compiles no rim glow draws none, whatever its strength holds
@@ -87,11 +92,11 @@ export const fitLoginStone = async (
           {
             albedo: await fitAlbedo(diffusePaths),
             glowRange: computeMeanFloat("_EmissionRange"),
-            rimColor: computeVectorMean(getColors("_RGColor")),
+            rimColor: computeMeanColor("_RGColor"),
             rimPower: computeMeanFloat("_RGPower"),
             rimStrength: roundFitted(computeMeanValue(rimStrengths) * (GLOW_SCALES[family] ?? 1)),
             smoothness: roundFitted(computeUpperMedian(smoothnesses.flat())),
-            specularColor: computeVectorMean(getColors("_SpecColor")),
+            specularColor: computeMeanColor("_SpecColor"),
           },
         ];
       },
