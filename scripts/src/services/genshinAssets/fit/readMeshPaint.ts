@@ -32,6 +32,7 @@ const NORMAL_SIZE = 3;
 const readMaterialPaint = async (
   assets: string,
   material: SceneMaterial,
+  farTints: PartSource["farTints"],
 ): Promise<ReturnType<typeof createMaterialPaintReader>> => {
   const readNamedTexture = (name?: string) =>
     name ? readOptionalTexture(join(assets, AssetType.Texture2D, `${name}.png`)) : Promise.resolve(undefined);
@@ -67,19 +68,19 @@ const readMaterialPaint = async (
   const [base, cover, coverMask, mask, roomTint] = await Promise.all(
     [names.base, names.cover, names.coverMask, names.mask, names.roomTint].map((name) => readNamedTexture(name)),
   );
-  return createMaterialPaintReader(material, { base, cover, coverMask, mask, roomTint });
+  return createMaterialPaintReader(material, { base, cover, coverMask, mask, roomTint }, farTints);
 };
 // A part's mesh and what its materials paint it with. The export's groups are the mesh's submeshes in order, one
 // Material each, and a mesh with more submeshes than materials draws the rest in its last. The JSON export beside it
 // Holds what the OBJ drops, its vertices' colours, in the OBJ's own order
-export const readMeshPaint = async (assets: string, { materials, mesh }: PartSource): Promise<MeshPaint> => {
+export const readMeshPaint = async (assets: string, { farTints, materials, mesh }: PartSource): Promise<MeshPaint> => {
   const [{ faceGroups, faces, faceUvs, uvs, vertices }, exportedJson] = await Promise.all([
     readObjMesh(join(assets, AssetType.Mesh, `${mesh}.obj`)),
     readFile(join(assets, AssetType.Mesh, `${mesh}.json`), "utf8"),
   ]);
   const { m_Colors: vertexColours, m_Normals: normals } = parseMachineJson<ExportedMesh>(exportedJson);
   if (materials.length === 0) throw new InvalidOperationError(Operation.Read, mesh, "draws with no exported material");
-  const readers = await Promise.all(materials.map((material) => readMaterialPaint(assets, material)));
+  const readers = await Promise.all(materials.map((material) => readMaterialPaint(assets, material, farTints)));
   const groupMaterialMap = new Map(
     Array.from(new Set(faceGroups), (group, index) => [group, Math.min(index, materials.length - 1)] as const),
   );

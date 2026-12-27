@@ -1,4 +1,5 @@
 import type { MaterialTextures } from "#src/models/genshinAssets/fit/MaterialTextures";
+import type { PartSource } from "#src/models/genshinAssets/fit/PartSource";
 import type { SurfacePaint } from "#src/models/genshinAssets/fit/SurfacePaint";
 import type { SurfacePoint } from "#src/models/genshinAssets/fit/SurfacePoint";
 import type { Texture } from "#src/models/genshinAssets/fit/Texture";
@@ -27,6 +28,8 @@ const MULTIPLY_BLEND = 1;
 const ROOM_LIGHT_SHARE = 0.4;
 // Midnight on the ramp a room is tinted by through the day, the hour its windows are read at
 const MIDNIGHT_UV: readonly [number, number] = [0, 0.5];
+// The most of a point its cover may hide for the paint under it to be what shows
+const MAX_BARE_COVER_SHARE = 0.1;
 const WHITE: Vector = [1, 1, 1];
 const NONE: Vector = [0, 0, 0];
 const multiply = (first: Readonly<Vector>, second: Readonly<Vector>): Vector =>
@@ -67,13 +70,17 @@ export const getMaterialTextureNames = ({
 // Material's texture is a sheet of four, the point's in the quadrant its coordinates' signs name, right of the sheet
 // Where the first is positive and the upper half where the second is, tiled within it and under that quadrant's own
 // Tint. The layer over it, Snezhnaya's snow, covers the share the shader blends it at. A lamp or a window glows where
-// Its mask's alpha says, none through the snow over it
+// Its mask's alpha says, none through the snow over it. Its own paint takes the tint the game's far models give that
+// Tile on this part, where they do
 export const createMaterialPaintReader = (
   material: SceneMaterial,
   { base, cover, coverMask, mask, roomTint }: MaterialTextures,
+  farTints: PartSource["farTints"] = {},
 ): ((point: SurfacePoint) => SurfacePaint) => {
-  const { colors, floats, keywords, textures } = material;
+  const { colors, floats, keywords, name, textures } = material;
   const [red = 1, green = 1, blue = 1] = colors[MAIN_COLOUR_PROPERTY] ?? [];
+  // A pane lets the rest of the light through, into a room dark by day
+  const opacity = 1 - (floats[BuildingShaderProperty.Transparency] ?? 0);
   const getDiffuseTint = createDiffuseTint(material);
   const isLayered = Boolean(textures[BuildingShaderProperty.LayeredDiffuseTexture]);
   const isSheet = isLayered && keywords.includes("ENABLE_UVXYPATTERN_ON");
@@ -136,15 +143,18 @@ export const createMaterialPaintReader = (
   };
   return (point) => {
     const { quadrant, sheetUv } = isSheet ? toSheet(point.uv) : { quadrant: "", sheetUv: point.uv };
-    let colour: Vector = [red, green, blue];
+    let colour: Vector = [red * opacity, green * opacity, blue * opacity];
     if (base) {
       const baseSample = sample(base, sheetUv);
-      let tint: Vector = colour;
+      let tint: Vector = [red, green, blue];
       if (isSheet) tint = getSheetTint(quadrant, baseSample.coverage);
       else if (isLayered) tint = WHITE;
       else if (isDiffuse) tint = getDiffuseTint(baseSample.coverage);
       colour = multiply(baseSample.colour, tint);
     }
+    const tile = `${name}/${quadrant}`;
+    const farTint = farTints[tile];
+    if (farTint) colour = multiply(colour, farTint);
     const coverShare = cover ? getCoverShare(point, sheetUv) : 0;
     if (cover && coverShare > 0) {
       const coverSample = sample(cover, point.uv);
@@ -155,8 +165,13 @@ export const createMaterialPaintReader = (
         MathUtils.lerp(takeOne(colour, channel), takeOne(coverColour, channel), coverShare),
       );
     }
-    if (!isGlowing) return { colour, glow: NONE };
+    const shownTile = coverShare < MAX_BARE_COVER_SHARE ? tile : undefined;
+    if (!isGlowing) return { colour, glow: NONE, tile: shownTile };
     const maskShare = mask ? sampleSurfaceTexture(mask, sheetUv).coverage : 1;
-    return { colour, glow: mapVector((channel) => takeOne(glow, channel) * maskShare * (1 - coverShare)) };
+    return {
+      colour,
+      glow: mapVector((channel) => takeOne(glow, channel) * maskShare * (1 - coverShare)),
+      tile: shownTile,
+    };
   };
 };

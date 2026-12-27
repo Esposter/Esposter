@@ -6,6 +6,7 @@ import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { EXTRACT_PRODUCER_PATHS, GROUP_BY_TYPE } from "#src/services/genshinAssets/blocks/constants";
 import { exportIndexedAssets } from "#src/services/genshinAssets/blocks/exportIndexedAssets";
 import { exportResolvedAssets } from "#src/services/genshinAssets/blocks/exportResolvedAssets";
+import { exportFarModels } from "#src/services/genshinAssets/farModels/exportFarModels";
 import {
   ANIMESTUDIO_TOOL,
   CAB_MAP_PATH,
@@ -52,7 +53,7 @@ import { join } from "node:path";
 // Its meshes are OBJ, with every field beside each as JSON (the skin and bind poses an OBJ drops among them).
 // Its textures are PNG and its materials JSON, grouped by type.
 // Assets no pointer reaches are exported by the component's name pattern.
-// A part of the open world's streams and terrain is exported beside them.
+// A part of the open world's streams, terrain and far models is exported beside them.
 // What was reached is returned as counts, with every pointer that could not be resolved.
 export const extractComponent = async (component: DerivedAssetComponent): Promise<string> => {
   const options = DerivedAssetComponentMap[component];
@@ -169,6 +170,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
       // A set-by-hand world is exported here.
       // A derived one was exported by its derivation, which read the placements from it.
       if (options.world) await exportWorld(options.world, stagedDirectory.world);
+      if (world) await exportFarModels(world, stagedDirectory.world);
       const worldLines = world ? await extractWorld(world, stagedDirectory) : [];
       const unresolved = [...closure.unresolved, ...drawn.unresolved, ...sharedNames, ...sampled.unresolved];
       return [

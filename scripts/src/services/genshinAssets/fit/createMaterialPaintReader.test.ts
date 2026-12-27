@@ -83,6 +83,34 @@ describe(createMaterialPaintReader, () => {
     expect(read({ ...point, uv: [-0.5, -0.5] }).colour).toStrictEqual(colour);
   });
 
+  test("a window's pane keeps the share of its colour it does not let through", () => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(createMaterial({ colors, floats: { _Transparency: 0.75 } }), {});
+
+    expect(read(point).colour).toStrictEqual([0, 0.25, 0]);
+  });
+
+  test("a tile of a part's paint takes the tint the game's far models give it, and the snow over it none", () => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(
+      createMaterial({
+        floats: { _BlendValueFrom: 2, _HeightOffset: 1, _HeightSpread: 9, _InvertBlend: 1, _VertexBlendColorSwitch: 3 },
+        textures: { _DiffuseTex: slot, _SbpDiffuseTex: slot },
+      }),
+      { base: white, cover: white },
+      { "a/": [0.5, 0.25, 0] },
+    );
+
+    expect(read(point)).toStrictEqual({ colour: [0.5, 0.25, 0], glow: [0, 0, 0], tile: "a/" });
+    expect(read({ ...point, vertexColour: [1, 1, 1, 0] })).toStrictEqual({
+      colour: [1, 1, 1],
+      glow: [0, 0, 0],
+      tile: undefined,
+    });
+  });
+
   test("snow lies on Snezhnograd's roofs", () => {
     expect.hasAssertions();
 

@@ -33,5 +33,6 @@ export const BuildingShaderProperty = {
   StatueEmission: "_EnableEmission",
   StatueEmissionMask: "_MainMaskMapRSmoothnessGMetallicBBlendAEmission",
   StatueEmissionStrength: "_EmissionStrenght",
+  Transparency: "_Transparency",
 } as const;
 export type BuildingShaderProperty = (typeof BuildingShaderProperty)[keyof typeof BuildingShaderProperty];
