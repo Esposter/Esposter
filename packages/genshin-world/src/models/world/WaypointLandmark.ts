@@ -1,3 +1,4 @@
+import type { BaseLandmark } from "#src/models/world/BaseLandmark";
 import type { LandmarkArrival } from "#src/models/world/LandmarkArrival";
 import type { ModelledLandmark } from "#src/models/world/ModelledLandmark";
 
@@ -7,7 +8,7 @@ import { modelledLandmarkSchema } from "#src/models/world/ModelledLandmark";
 import { z } from "zod";
 
 // A Teleport Waypoint, which exploring jumps to as the game teleports to it, named by the area it stands in
-export interface WaypointLandmark extends ModelledLandmark {
+export interface WaypointLandmark extends BaseLandmark, ModelledLandmark {
   arrival: LandmarkArrival;
   kind: typeof LandmarkKind.TeleportWaypoint;
 }

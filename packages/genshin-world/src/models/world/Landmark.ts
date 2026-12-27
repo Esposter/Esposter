@@ -1,4 +1,5 @@
 import type { BuildingLandmark } from "#src/models/world/BuildingLandmark";
+import type { KresnikTorchLandmark } from "#src/models/world/KresnikTorchLandmark";
 import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 import type { RockLandmark } from "#src/models/world/RockLandmark";
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
@@ -20,6 +21,7 @@ import { z } from "zod";
 export type Landmark =
   | BuildingLandmark
   | DomainEntranceLandmark
+  | KresnikTorchLandmark
   | OfferingLandmark
   | RockLandmark
   | StatueLandmark

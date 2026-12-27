@@ -491,15 +491,15 @@ export const HULL_MESH_READ_CONCURRENCY = 4;
 // Past the piece's tolerance, `LOFT_TOLERANCE_SHARE` of its size and no less than `LOFT_MIN_TOLERANCE` metres. A loft's
 // Face is drawn where `LOFT_FACE_COVER_SHARE` of it lies on the mesh. A piece is halved, to `LOFT_MAX_DEPTH` halvings,
 // While more than `LOFT_MAX_MISS_SHARE` of its points are off or its distance is past half its tolerance, and the
-// Halves are kept where they bring the distance under `LOFT_HALVING_GAIN` of the whole's. A loft's triangles are
-// Charged against its fit, `LOFT_TRIANGLE_COST` of them as much as one tolerance, and a piece of less than
-// `LOFT_MIN_AREA_SHARE` of its mesh's surface, or `LOFT_MIN_AREA` square metres, is left out as trim
+// Halves are kept where they bring the distance or the points off under `LOFT_HALVING_GAIN` of the whole's. A loft's
+// Triangles are charged against its fit, `LOFT_TRIANGLE_COST` of them as much as one tolerance, and a piece of less
+// Than `LOFT_MIN_AREA_SHARE` of its mesh's surface, or `LOFT_MIN_AREA` square metres, is left out as trim
 export const LOFT_SAMPLE_COUNT = 120;
 export const LOFT_SEED = 1;
 export const LOFT_MIN_TOLERANCE = 0.15;
 export const LOFT_TOLERANCE_SHARE = 0.03;
 export const LOFT_FACE_COVER_SHARE = 0.6;
-export const LOFT_MAX_DEPTH = 5;
+export const LOFT_MAX_DEPTH = 6;
 export const LOFT_MAX_MISS_SHARE = 0.05;
 export const LOFT_HALVING_GAIN = 0.5;
 export const LOFT_TRIANGLE_COST = 25;

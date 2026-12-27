@@ -1,7 +1,7 @@
 import type { AchievementEvent } from "#src/models/achievement/AchievementEvent";
 import type { DroppedItem } from "#src/models/enemy/DroppedItem";
-import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { OfferingProgressSave } from "#src/models/offering/OfferingProgressSave";
+import type { MapPlace } from "#src/models/world/MapPlace";
 import type { OfferingLandmark } from "#src/models/world/OfferingLandmark";
 
 import { englishNameText } from "#parity/englishNameText";
@@ -30,7 +30,7 @@ const materialDataMap = await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL);
 const levels = await readFrostbearingTreeLevels(GAME_DATA_LOCAL_BASE_URL);
 
 describe(useWorldOfferings, () => {
-  const frostbearingTreePlace: FrostbearingTreePlace = { id: "id", position: { x: 1, z: 2 } };
+  const frostbearingTreePlace: MapPlace = { id: "id", position: { x: 1, z: 2 } };
   const offeringLevel = levels.find(({ items }) => items.length > 0);
   assert.exists(offeringLevel);
   const offeringItem = takeOne(offeringLevel.items, 0);
@@ -49,7 +49,7 @@ describe(useWorldOfferings, () => {
       new Map([[OfferingKind.FrostbearingTree, { heldCounts: {}, level: 1 }]]),
     );
     const gainedAdventureExps: number[] = [];
-    const placedDrops: [FrostbearingTreePlace, DroppedItem[]][] = [];
+    const placedDrops: [MapPlace, DroppedItem[]][] = [];
     const achievementEvents: AchievementEvent[][] = [];
     events.on("achievementEvents", (emitted) => {
       achievementEvents.push(emitted);

@@ -1862,23 +1862,35 @@
       "scope": "items/reliquarySets",
       "sha256": "3d71b5201ade32dbbdca8523e024478e8568c592e2052dec1e27e4141c9525d4"
     },
+    "kresnikTorchPlaces/snezhnaya": {
+      "bytes": 22980,
+      "extension": ".json",
+      "scope": "kresnikTorchPlaces/snezhnaya",
+      "sha256": "3e6a8abe2c4ac40e9107016ccdc191e625458f12b6784e0369c59d2dbb2c79f2"
+    },
     "landmarkModels/DomainDoor": {
-      "bytes": 29535,
+      "bytes": 31990,
       "extension": ".json",
       "scope": "landmarkModels/DomainDoor",
-      "sha256": "83fc689144fc3aa310d9a4bcf685b104b9515f0b8949844ad35cf53acdcaed19"
+      "sha256": "5bd916fab2bff2908199c785df9cf760c4974ff539ae261f4726cd9330c8281e"
     },
     "landmarkModels/DomainDoorNorthern": {
-      "bytes": 29670,
+      "bytes": 32137,
       "extension": ".json",
       "scope": "landmarkModels/DomainDoorNorthern",
-      "sha256": "758a349b6c7c45676044052f0aca8b0450394facb631d8cab468b4c8afc1b3b4"
+      "sha256": "a07f12e46075df051e162fe811e58734da1780054a230654325f425516320ede"
     },
     "landmarkModels/DomainDoorTemple": {
-      "bytes": 40530,
+      "bytes": 42104,
       "extension": ".json",
       "scope": "landmarkModels/DomainDoorTemple",
-      "sha256": "dc97592baf002c5e6319179670b3286f74daf25fc6974bef55822927ba679261"
+      "sha256": "b55f303361766f38d7994a44fb3dc4d6145103e6654c8ee561873c3196767b57"
+    },
+    "landmarkModels/KresnikTorch": {
+      "bytes": 12188,
+      "extension": ".json",
+      "scope": "landmarkModels/KresnikTorch",
+      "sha256": "6014cb6600be1f4e8672c3f27421c731ec81e25ab972fb4f7c2449773cd09577"
     },
     "landmarkModels/StatueFontaine": {
       "bytes": 360077,
@@ -1905,10 +1917,10 @@
       "sha256": "dd3b7f78b4ff7dc4a07bf739c1281f7617b0396605fc9207807695089c7bb5d6"
     },
     "landmarkModels/StatueNatlan": {
-      "bytes": 433677,
+      "bytes": 433621,
       "extension": ".json",
       "scope": "landmarkModels/StatueNatlan",
-      "sha256": "1640573cbd1fe436d5a58339162913de2ed135bfd906fbe25d68caab21e0a3ba"
+      "sha256": "1abc70c5459695d0ed2a77627289b1ee3038358148bb97178560253c0a9f3c40"
     },
     "landmarkModels/StatueNewMoonFirst": {
       "bytes": 552145,
@@ -1929,10 +1941,10 @@
       "sha256": "67c050ace82e92742baf21429dfd9bea4d2519704fc0d041100ced786156b870"
     },
     "landmarkModels/StatueSnezhnaya": {
-      "bytes": 448146,
+      "bytes": 448002,
       "extension": ".json",
       "scope": "landmarkModels/StatueSnezhnaya",
-      "sha256": "cc41a5dc663fcc387c45a02443da2811d5a0104250759ed5ee0b7a3f947646b2"
+      "sha256": "571f70098a7ecd25156b27f8bbcc15518994fcc80cc956bf7c1195f344256303"
     },
     "landmarkModels/StatueSumeru": {
       "bytes": 496746,
@@ -1947,16 +1959,16 @@
       "sha256": "4409ece7029089b0c3089390467db1f8cc2b485108c70f29958833dd20bba3ff"
     },
     "landmarkModels/Waypoint": {
-      "bytes": 92261,
+      "bytes": 92257,
       "extension": ".json",
       "scope": "landmarkModels/Waypoint",
-      "sha256": "820c4bbf5f410414a00e5eee95c6d4415c3cd17dea6ed2257920dd2f9acafdf7"
+      "sha256": "a50fb8f892f3804b03908e3fe4b874b043b5ba3d27e524e07d0b92f818421993"
     },
     "landmarkModels/WaypointDesert": {
-      "bytes": 92663,
+      "bytes": 92659,
       "extension": ".json",
       "scope": "landmarkModels/WaypointDesert",
-      "sha256": "ad94c44c6be6ba5766460ce9755d25a0dc96bf66b14d48c7b114a84bf82300f5"
+      "sha256": "8f213c4683bf3ae7360771f78b93c2894db1381aefae0b5fb292d6a08b71eaed"
     },
     "landmarkModels/WaypointUnderwater": {
       "bytes": 92257,
@@ -3087,10 +3099,10 @@
       "sha256": "fe91595e2968a98e8b8a93dcde1c44c103594931c257ee5054830383ffac513b"
     },
     "regions/snezhnaya/lofts": {
-      "bytes": 9315823,
+      "bytes": 11623286,
       "extension": ".json",
       "scope": "regions/snezhnaya/lofts",
-      "sha256": "b4a8ce71fbd3557b2ce101d294ca434ac95cc63aad259fb5fbf28a96d5991727"
+      "sha256": "ef6d18efe8208b99b3cdcea13dabdb27b206d6843bde689ee206836a9f903afd"
     },
     "regions/snezhnaya/plants": {
       "bytes": 55679,

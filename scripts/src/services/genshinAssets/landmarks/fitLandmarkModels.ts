@@ -9,8 +9,10 @@ import { toPartPlacements } from "#src/services/genshinAssets/fit/toPartPlacemen
 import { toSceneParts } from "#src/services/genshinAssets/fit/toSceneParts";
 import { LandmarkModelRootMap } from "#src/services/genshinAssets/landmarks/LandmarkModelRootMap";
 import { readDrawnScene } from "#src/services/genshinAssets/scene/readDrawnScene";
+import { readComponentPlacements } from "#src/services/genshinAssets/shared/readComponentPlacements";
 import { toRightHanded } from "#src/services/genshinAssets/shared/toRightHanded";
 import { toRightHandedRotation } from "#src/services/genshinAssets/shared/toRightHandedRotation";
+import { mapVector } from "#src/services/shared/mapVector";
 import { InvalidOperationError, Operation, takeOne } from "@esposter/shared";
 import { GameDataset, LandmarkModelId } from "genshin-world/definitions";
 
@@ -21,17 +23,24 @@ const LANDMARK_MESH_REGEX = /^(?:Property|Stages)_(?!.*_Glow)/u;
 // Parts its prefab draws, each in its mesh's own frame and fitted once however many models draw it, and the places they
 // Stand in its prefab's frame
 export const fitLandmarkModels = async (): Promise<GameDataBuild> => {
-  const { materials, placements } = await readDrawnScene(DerivedAssetComponent.Landmarks);
+  const [{ materials, placements }, objectPlacements] = await Promise.all([
+    readDrawnScene(DerivedAssetComponent.Landmarks),
+    readComponentPlacements(DerivedAssetComponent.Landmarks),
+  ]);
+  // A prefab keeps the place it was made at, which the game drops as it sets the prefab down
+  const rootPositionMap = new Map(
+    objectPlacements.filter(({ name, root }) => name === root).map(({ position, root }) => [root, position] as const),
+  );
   // An effect draws a mesh again in materials with no surface of their own, over the part it plays on
   const drawnPlacements = placements.filter(
     ({ materials: names, mesh }) =>
       LANDMARK_MESH_REGEX.test(mesh) && names.some((name) => getMaterialTextureNames(takeOne(materials, name)).base),
   );
   const parts = toSceneParts(
-    drawnPlacements.map(({ materials: names, mesh, position, rotation, scale }) => ({
+    drawnPlacements.map(({ materials: names, mesh, position, root, rotation, scale }) => ({
       materials: names,
       mesh,
-      position: toRightHanded(position),
+      position: toRightHanded(mapVector((axis) => position[axis] - (rootPositionMap.get(root)?.[axis] ?? 0))),
       rotation: toRightHandedRotation(rotation),
       scale,
     })),

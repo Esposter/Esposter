@@ -1,8 +1,8 @@
 import type { FishingPointPlace } from "#src/models/fishing/FishingPointPlace";
 import type { HomeRealmVisit } from "#src/models/home/HomeRealmVisit";
 import type { Interactable } from "#src/models/interaction/Interactable";
-import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
+import type { MapPlace } from "#src/models/world/MapPlace";
 import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
 import type { Input, InputState } from "genshin-engine";
 import type { Object3D } from "three";
@@ -15,7 +15,7 @@ export interface WorldInteractablesOptions {
   characterBody: Object3D;
   domainArena: Readonly<Ref<{ center: { x: number; z: number } } | undefined>>;
   fishingPointPlaces: Readonly<Ref<FishingPointPlace[]>>;
-  frostbearingTreePlaces: readonly FrostbearingTreePlace[];
+  frostbearingTreePlaces: readonly MapPlace[];
   getMemberMaxHealth: (characterId: number) => number | undefined;
   homePotPoint: Readonly<Ref<{ x: number; z: number } | undefined>>;
   homeRealmVisit: Readonly<Ref<HomeRealmVisit | undefined>>;

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
+import type { MapPlace } from "#src/models/world/MapPlace";
 import type { LightUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
 
@@ -18,7 +18,7 @@ interface Props {
   getGroundHeight: (x: number, z: number) => number;
   lightUniforms: LightUniforms;
   // The Frostbearing Trees' places in the world, each stood in at its place
-  places: readonly FrostbearingTreePlace[];
+  places: readonly MapPlace[];
   rampTexture: DataTexture;
 }
 

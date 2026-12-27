@@ -19,6 +19,11 @@ export const LandmarkModelRootMap: Record<LandmarkModelId, AssetRoot> = {
     name: "SceneObj_Area_Common_Property_Ani_Build_DungeonEntery_01",
     pathId: "2388272084426518121",
   },
+  [LandmarkModelId.KresnikTorch]: {
+    block: "00/05532206.blk",
+    name: "SceneObj_Area_Zd_Property_Ani_Prop_Campingstove_01",
+    pathId: "7801606614037620746",
+  },
   [LandmarkModelId.StatueFontaine]: {
     block: "00/16702276.blk",
     name: "SceneObj_Area_Fd_Property_Ani_Build_FDGoddess_01",

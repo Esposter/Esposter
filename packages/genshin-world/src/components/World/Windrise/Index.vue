@@ -16,7 +16,6 @@ import type { Interactable } from "#src/models/interaction/Interactable";
 import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { KitTaunt } from "#src/models/kit/KitTaunt";
 import type { OculusPlace } from "#src/models/oculus/OculusPlace";
-import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { Seelie } from "#src/models/puzzle/Seelie";
 import type { RegionId } from "#src/models/shared/RegionId";
 import type { ElementalSight } from "#src/models/sight/ElementalSight";
@@ -25,6 +24,7 @@ import type { Wildlife } from "#src/models/wildlife/Wildlife";
 import type { WindriseData } from "#src/models/windrise/WindriseData";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidGround } from "#src/models/world/LaidGround";
+import type { MapPlace } from "#src/models/world/MapPlace";
 import type { TerrainWorkerGround } from "#src/models/world/TerrainWorkerGround";
 import type {
   GrassTrail,
@@ -176,7 +176,7 @@ interface Props {
   // The reel's pieces as the cast stands: the fish at the lure, the lure, and a strike's splash
   fishingScene: FishingScene;
   // The Frostbearing Trees the official map marks, each stood in at its place
-  frostbearingTreePlaces: FrostbearingTreePlace[];
+  frostbearingTreePlaces: MapPlace[];
   // Where the hosted game data is read from, which each region's palettes are read from as it comes within reach
   gameDataBaseUrl: string;
   getAntiColdRatio: () => number;

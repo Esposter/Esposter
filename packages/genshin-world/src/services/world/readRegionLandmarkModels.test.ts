@@ -1,3 +1,5 @@
+import type { BufferAttribute } from "three";
+
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import mondstadtRegionJson from "#src/data/regions/mondstadt.json";
 import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
@@ -5,6 +7,7 @@ import { regionDataSchema } from "#src/models/world/RegionData";
 import { createStatue } from "#src/services/shared/createStatue.test";
 import { createLandmarkModelGeometries } from "#src/services/world/createLandmarkModelGeometries";
 import { readRegionLandmarkModels } from "#src/services/world/readRegionLandmarkModels";
+import { Box3, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
 
 describe(readRegionLandmarkModels, () => {
@@ -24,19 +27,20 @@ describe(readRegionLandmarkModels, () => {
     );
   });
 
-  test("every published model holds each part it places", async () => {
+  test("every published model holds each part it places, and stands on its own point", async () => {
     expect.hasAssertions();
 
     const landmarkModelMap = await readRegionLandmarkModels(
       GAME_DATA_LOCAL_BASE_URL,
       Object.values(LandmarkModelId).map((modelId) => ({ ...createStatue(modelId, 0), modelId })),
     );
-    const vertexCounts = Array.from(
-      landmarkModelMap.values(),
-      (landmarkModel) => createLandmarkModelGeometries(landmarkModel).plain.getAttribute("position").count,
+    const boxes = Array.from(landmarkModelMap.values(), (landmarkModel) =>
+      new Box3().setFromBufferAttribute(
+        createLandmarkModelGeometries(landmarkModel).plain.getAttribute("position") as BufferAttribute,
+      ),
     );
 
-    expect(vertexCounts).toHaveLength(Object.values(LandmarkModelId).length);
-    expect(Math.min(...vertexCounts)).toBeGreaterThan(0);
+    expect(boxes).toHaveLength(Object.values(LandmarkModelId).length);
+    expect(boxes.every((box) => box.distanceToPoint(new Vector3(0, box.min.y, 0)) === 0)).toBe(true);
   });
 });

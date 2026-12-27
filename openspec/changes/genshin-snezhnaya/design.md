@@ -53,7 +53,7 @@ Snezhnograd's main street, the Zapolyarny Palace, The Korolevskiy Theater, Centr
 
 **Still to build, in order:**
 
-1. **The city's torches,** then its trees, the tint of each building's walls and the lights over its palace. The city itself stands ([region lofts](../../specs/genshin/region-lofts/design.md)).
+1. **The city's surroundings,** then the tint of each building's walls and the lights over its palace. The city itself stands, with its lanterns and its pines ([region lofts](../../specs/genshin/region-lofts/design.md)).
 
 ## Sources
 

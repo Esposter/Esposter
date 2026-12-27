@@ -3,6 +3,7 @@
 export const LandmarkKind = {
   Building: "Building",
   DomainEntrance: "DomainEntrance",
+  KresnikTorch: "KresnikTorch",
   Offering: "Offering",
   Rock: "Rock",
   StatueOfTheNewMoon: "StatueOfTheNewMoon",

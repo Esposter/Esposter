@@ -70,13 +70,21 @@ describe(createMaterialPaintReader, () => {
     const black = createTexture(1, 1, [0, 0, 0]);
     const textures = { _DiffuseTex: slot, _SbpDiffuseTex: slot };
     const readPainted = createMaterialPaintReader(
-      createMaterial({ floats: { _BlendValueFrom: 2, _VertexBlendColorSwitch: 3 }, textures }),
+      createMaterial({
+        floats: { _BlendValueFrom: 2, _HeightOffset: 1, _HeightSpread: 9, _InvertBlend: 1, _VertexBlendColorSwitch: 3 },
+        textures,
+      }),
       { base: black, cover: white },
     );
     const readLaid = createMaterialPaintReader(
       createMaterial({
-        floats: { _BlendValueFrom: 1, _CoverProjOffset: -0.5, _CoverSoft: 0.5 },
-        keywords: ["ENABLE_GRASS_COVER_MASK_ON"],
+        floats: {
+          _BlendValueFrom: 1,
+          _CoverProjOffset: -1,
+          _CoverSoft: 0.5,
+          _EnableGrassCoverMask: 1,
+          _IsProjection: 1,
+        },
         textures,
       }),
       { base: black, cover: white },
@@ -84,23 +92,37 @@ describe(createMaterialPaintReader, () => {
 
     // Painted by the vertices' alpha, which holds the share of the wall left showing
     expect(readPainted(point).colour).toStrictEqual([0, 0, 0]);
-    expect(readPainted({ ...point, vertexColour: [1, 1, 1, 0.5] }).colour).toStrictEqual([1, 1, 1]);
+    expect(readPainted({ ...point, vertexColour: [1, 1, 1, 0] }).colour).toStrictEqual([1, 1, 1]);
     // Laid on what looks up
     expect(readLaid(point).colour).toStrictEqual([0, 0, 0]);
     expect(readLaid({ ...point, up: 1 }).colour).toStrictEqual([1, 1, 1]);
   });
 
+  test("lays a cover by its own height, multiplied by what it lies on, at its material's share", () => {
+    expect.hasAssertions();
+
+    const readCovered = createMaterialPaintReader(
+      createMaterial({
+        floats: { _BlendValueFrom: 0, _DiffuseBlendIntensity: 0.5, _DiffuseBlendMethod: 1 },
+        textures: { _DetailMask: slot, _DiffuseTex: slot, _SbpDiffuseTex: slot },
+      }),
+      { base: white, cover: createTexture(1, 1, [255, 0, 0]), coverMask: createTexture(1, 1, [0, 0, 255]) },
+    );
+
+    expect(readCovered(point).colour).toStrictEqual([1, 0.5, 0.5]);
+  });
+
   test("gives off its emission, or its room's midnight tint and light, where its mask says", () => {
     expect.hasAssertions();
 
-    const glowMask = createTexture(2, 1, [0, 0, 0, 255, 0, 0, 0, 0]);
+    const mask = createTexture(2, 1, [0, 0, 0, 255, 0, 0, 0, 0]);
     const readLamp = createMaterialPaintReader(
       createMaterial({
         colors: { _EmissionColor: [1, 0.5, 0, 1] },
         floats: { _EmissionStrength: 2 },
         keywords: ["ENABLE_SCENE_EMISSION"],
       }),
-      { glowMask },
+      { mask },
     );
     const readWindow = createMaterialPaintReader(
       createMaterial({
@@ -108,7 +130,7 @@ describe(createMaterialPaintReader, () => {
         floats: { _InteriorColorMultiplier: 2, _InteriorLightIntensity0: 20, _InteriorLightRange0: 0.5 },
         keywords: ["ENABLE_INTERIORLIGHT_ON"],
       }),
-      { glowMask, roomTint: createTexture(2, 1, [255, 0, 0, 0, 0, 0]) },
+      { mask, roomTint: createTexture(2, 1, [255, 0, 0, 0, 0, 0]) },
     );
 
     expect(readLamp(point).glow).toStrictEqual([2, 1, 0]);

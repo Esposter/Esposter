@@ -10,7 +10,6 @@ import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoom
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Kit } from "#src/models/kit/Kit";
 import type { RegionCityIds } from "#src/models/leyLine/RegionCityIds";
-import type { FrostbearingTreePlace } from "#src/models/offering/FrostbearingTreePlace";
 import type { OfferingLevel } from "#src/models/offering/OfferingLevel";
 import type { ResinParam } from "#src/models/originalResin/ResinParam";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
@@ -22,6 +21,7 @@ import type { Tip } from "#src/models/tip/Tip";
 import type { WildlifePlace } from "#src/models/wildlife/WildlifePlace";
 import type { WindriseData } from "#src/models/windrise/WindriseData";
 import type { Catalogue } from "#src/models/world/Catalogue";
+import type { MapPlace } from "#src/models/world/MapPlace";
 
 // The game's names and tables and the world's own records, read from the hosted game data before the world's screen
 // Opens its session
@@ -51,7 +51,7 @@ export interface WorldTables {
   // The Frostbearing Tree's offering levels the game's table holds, the last of which opens Mondstadt's Souvenir Shop
   frostbearingTreeLevels: OfferingLevel[];
   // The Frostbearing Trees' places in Mondstadt, each stood in the world
-  frostbearingTreePlaces: FrostbearingTreePlace[];
+  frostbearingTreePlaces: MapPlace[];
   // The HUD's pieces' rects as the game's tree places them
   hudInterfaceRects: HudInterfaceRects;
   // The tabs the bag counts on their own and their rooms in the game, which an item's add is checked against

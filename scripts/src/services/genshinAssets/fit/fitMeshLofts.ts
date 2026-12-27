@@ -1,8 +1,10 @@
 import type { FittedLoft } from "#src/models/genshinAssets/fit/FittedLoft";
+import type { LoftPieceError } from "#src/models/genshinAssets/fit/LoftPieceError";
 import type { SurfacePaint } from "#src/models/genshinAssets/fit/SurfacePaint";
 import type { Vector } from "#src/models/shared/Vector";
 import type { Loft } from "genshin-engine";
 
+import { checkIsHalvingCloser } from "#src/services/genshinAssets/fit/checkIsHalvingCloser";
 import { computeMeshArea } from "#src/services/genshinAssets/fit/computeMeshArea";
 import { fitLoftPiece } from "#src/services/genshinAssets/fit/fitLoftPiece";
 import { halveMesh } from "#src/services/genshinAssets/fit/halveMesh";
@@ -11,7 +13,6 @@ import { sampleMeshSurface } from "#src/services/genshinAssets/fit/sampleMeshSur
 import { selectMeshFaces } from "#src/services/genshinAssets/fit/selectMeshFaces";
 import { splitMeshComponents } from "#src/services/genshinAssets/fit/splitMeshComponents";
 import {
-  LOFT_HALVING_GAIN,
   LOFT_MAX_DEPTH,
   LOFT_MAX_MISS_SHARE,
   LOFT_MIN_AREA,
@@ -37,8 +38,7 @@ const GLOW_WEIGHTS: readonly Vector[] = [
 const meanVector = (vectors: readonly Vector[]): Vector =>
   mapVector((channel) => computeMean(vectors.map((vector) => vector[channel])));
 
-interface FittedPiece extends FittedLoft {
-  area: number;
+interface FittedPiece extends FittedLoft, LoftPieceError {
   faceIndices: number[];
 }
 // A mesh, such as a building's or a cliff's, as lofts, a piece at a time: the pieces its triangles join into
@@ -74,8 +74,7 @@ export const fitMeshLofts = (
         depth - 1,
       ),
     );
-    const halvesDistance = pieces.reduce((sum, piece) => sum + piece.distance * piece.area, 0) / area;
-    return !fitted || halvesDistance < fitted.distance * LOFT_HALVING_GAIN ? pieces : whole;
+    return !fitted || checkIsHalvingCloser({ ...fitted, area }, pieces) ? pieces : whole;
   };
   const components = splitMeshComponents(vertices, faces).flatMap((faceIndices) => [
     ...Map.groupBy(faceIndices, (face) =>

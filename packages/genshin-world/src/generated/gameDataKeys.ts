@@ -353,10 +353,12 @@ export const GameDataKeys = {
     stages: "imaginarium/stages",
   },
   items: { materials: "items/materials", reliquarySets: "items/reliquarySets" },
+  kresnikTorchPlaces: { snezhnaya: "kresnikTorchPlaces/snezhnaya" },
   landmarkModels: {
     DomainDoor: "landmarkModels/DomainDoor",
     DomainDoorNorthern: "landmarkModels/DomainDoorNorthern",
     DomainDoorTemple: "landmarkModels/DomainDoorTemple",
+    KresnikTorch: "landmarkModels/KresnikTorch",
     StatueFontaine: "landmarkModels/StatueFontaine",
     StatueInazuma: "landmarkModels/StatueInazuma",
     StatueLiyue: "landmarkModels/StatueLiyue",

@@ -85,6 +85,7 @@ import { statsCommand } from "#src/services/genshinAssets/commands/statsCommand"
 import { statuesCommand } from "#src/services/genshinAssets/commands/statuesCommand";
 import { timingsCommand } from "#src/services/genshinAssets/commands/timingsCommand";
 import { tipsCommand } from "#src/services/genshinAssets/commands/tipsCommand";
+import { torchesCommand } from "#src/services/genshinAssets/commands/torchesCommand";
 import { transPointsCommand } from "#src/services/genshinAssets/commands/transPointsCommand";
 import { treeCommand } from "#src/services/genshinAssets/commands/treeCommand";
 import { uiFindCommand } from "#src/services/genshinAssets/commands/uiFindCommand";
@@ -143,6 +144,7 @@ export const genshinAssetsCommand: CommandDef = defineCommand({
     statues: statuesCommand,
     "trans-points": transPointsCommand,
     offerings: offeringsCommand,
+    torches: torchesCommand,
     palette: paletteCommand,
     friendship: friendshipCommand,
     mail: mailCommand,
