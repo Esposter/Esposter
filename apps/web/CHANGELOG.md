@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.26.0](https://github.com/Esposter/Esposter/compare/v4.25.0...v4.26.0) (2026-12-27)
+
+### Bug Fixes
+
+* resolve the save, map and quest lint findings ([72e8d6a](https://github.com/Esposter/Esposter/commit/72e8d6a0b3682baf630fcaf4902bb3e7c91209c3))
+* **web:** preserve newer guest saves and finish cleanup on upload retry ([186a9ed](https://github.com/Esposter/Esposter/commit/186a9edacad55062f71e7c1219d4851e7adc88d3))
+* **web:** preserve pending saves during session handover and in-flight undo ([dff4f52](https://github.com/Esposter/Esposter/commit/dff4f52c20e5c25dd782853bca9506ddb1631260))
+* **web:** preserve queued snapshots and retry failed offline saves ([b9b83c7](https://github.com/Esposter/Esposter/commit/b9b83c71bba2cdb807290e8ed5b04731beddeb87))
+* **web:** type save spies and keep the stateless reload handler at module scope ([671d467](https://github.com/Esposter/Esposter/commit/671d467dee9ea94ff38ec840a76d6298144d2a3c))
+
 # [4.25.0](https://github.com/Esposter/Esposter/compare/v4.24.2...v4.25.0) (2026-12-26)
 
 ### Bug Fixes

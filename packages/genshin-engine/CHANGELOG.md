@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.26.0](https://github.com/Esposter/Esposter/compare/v4.25.0...v4.26.0) (2026-12-27)
+
+### Bug Fixes
+
+* **genshin-assets:** the palace's walls lose a green tint the game masks out ([18359aa](https://github.com/Esposter/Esposter/commit/18359aab692f14897613a3616b084b7bf08b16c3))
+* **genshin-engine:** ignore keyboard repeats after focus changes ([8c0bc44](https://github.com/Esposter/Esposter/commit/8c0bc4412377aaf93b96e1c802d0f579372069c2))
+* **genshin-engine:** keep shared input idle across focus loss and disposal ([a46e531](https://github.com/Esposter/Esposter/commit/a46e531bfeb9a11ab39e17312724d0087dbe9a99))
+* **genshin-engine:** outline only what a material asks an outline for ([0777f0e](https://github.com/Esposter/Esposter/commit/0777f0ed49db356674b8f5c24cdde8a3baab6a71))
+* **genshin-engine:** read events sent on the window while it is blurred ([fff6ea0](https://github.com/Esposter/Esposter/commit/fff6ea0c5ab38c61e83dc496f7de49aa4f06656d))
+
+### Features
+
+* **genshin:** Snezhnaya's clouds shade its ground, so its city stands in the moonlight ([8a08cf6](https://github.com/Esposter/Esposter/commit/8a08cf689aec0301e8191a8b8ad947b9d70bd1d1))
+* **genshin:** Snezhnaya's trees stand with their crowns, and its railway with its track ([6456a53](https://github.com/Esposter/Esposter/commit/6456a537524a8b65caf3be89c76ac532777e1076))
+* **genshin:** Snezhnograd's air is lit by the game's own glow discs ([efddc6c](https://github.com/Esposter/Esposter/commit/efddc6c6ce41a38dd281482e04794fe841ba13b0))
+* **genshin:** the ground lies beneath the floors a region's lofts lay over it ([001fe6a](https://github.com/Esposter/Esposter/commit/001fe6a6bc679987e7d94ce1e1d6eb70f5138fed))
+
 # [4.25.0](https://github.com/Esposter/Esposter/compare/v4.24.2...v4.25.0) (2026-12-26)
 
 ### Bug Fixes

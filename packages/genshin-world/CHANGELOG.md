@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.26.0](https://github.com/Esposter/Esposter/compare/v4.25.0...v4.26.0) (2026-12-27)
+
+### Bug Fixes
+
+* **genshin-assets:** a landmark's height is fitted over the ground as the world cuts it ([22ea2a3](https://github.com/Esposter/Esposter/commit/22ea2a38438776fd1408d8ff5c03c71b92cdc76f))
+* **genshin-assets:** every lamp is lit at its own strength, and a village's torch is its brightest light ([f1a11a7](https://github.com/Esposter/Esposter/commit/f1a11a72ebf89196c346fa1e0e95f9ebdee18b43))
+* **genshin-assets:** the palace's walls lose a green tint the game masks out ([18359aa](https://github.com/Esposter/Esposter/commit/18359aab692f14897613a3616b084b7bf08b16c3))
+* **genshin-world:** cancel interrupted menu confirmations ([3f0f05d](https://github.com/Esposter/Esposter/commit/3f0f05d87756bd93ad980a7cf2b5cc46d3c36c51))
+* **map:** complete consecutive trips when the loading screen stays mounted ([a8ef788](https://github.com/Esposter/Esposter/commit/a8ef788cbfa0101415a3c67b7e3b35e1a30c92a3))
+* **map:** keep pan and zoom bound to the pointer that started each drag ([3b2af45](https://github.com/Esposter/Esposter/commit/3b2af4570718a300ecbc707fcdf3a5fcba71775a))
+* **map:** respect the drag threshold and keep the initiating pointer in control ([65feb30](https://github.com/Esposter/Esposter/commit/65feb30a9125f09b8f3397772ba34f0fcfb0825c))
+* **map:** type the zoom's pointer events ([4f69399](https://github.com/Esposter/Esposter/commit/4f69399adc6b4bb4c81670f7f6a1bfc3282ae39c))
+* **quests:** keep navigation on visible rows and ignore key repeats ([a3ef076](https://github.com/Esposter/Esposter/commit/a3ef076660183696ebfc5b298013a1c57aad8910))
+* resolve the save, map and quest lint findings ([72e8d6a](https://github.com/Esposter/Esposter/commit/72e8d6a0b3682baf630fcaf4902bb3e7c91209c3))
+
+### Features
+
+* **genshin-assets:** a city's parts are painted as the game's far models bake them ([a1e79b1](https://github.com/Esposter/Esposter/commit/a1e79b11c2c4888f05a05830a67e3ef0b808c0f1))
+* **genshin:** Snezhnaya's clouds shade its ground, so its city stands in the moonlight ([8a08cf6](https://github.com/Esposter/Esposter/commit/8a08cf689aec0301e8191a8b8ad947b9d70bd1d1))
+* **genshin:** Snezhnaya's lanterns, pines and cliffs are drawn as the game's own ([891a475](https://github.com/Esposter/Esposter/commit/891a475300d7959178e6cf1dcea2fc4cc17b44f3))
+* **genshin:** Snezhnaya's trees stand with their crowns, and its railway with its track ([6456a53](https://github.com/Esposter/Esposter/commit/6456a537524a8b65caf3be89c76ac532777e1076))
+* **genshin:** Snezhnograd is lit by its own profile while the camera is inside it ([3633055](https://github.com/Esposter/Esposter/commit/3633055c4ec4e56cfd40cc9e317a3a513551dfb2))
+* **genshin:** Snezhnograd's air is lit by the game's own glow discs ([efddc6c](https://github.com/Esposter/Esposter/commit/efddc6c6ce41a38dd281482e04794fe841ba13b0))
+* **genshin:** the ground lies beneath the floors a region's lofts lay over it ([001fe6a](https://github.com/Esposter/Esposter/commit/001fe6a6bc679987e7d94ce1e1d6eb70f5138fed))
+* **genshin:** the ledges sculpted over Snezhnaya's ground are drawn, and no fitted sheet has a hole in it ([041a3f9](https://github.com/Esposter/Esposter/commit/041a3f956f164b181b2c0550bbcd9e7846cc7238))
+
 # [4.25.0](https://github.com/Esposter/Esposter/compare/v4.24.2...v4.25.0) (2026-12-26)
 
 ### Bug Fixes
