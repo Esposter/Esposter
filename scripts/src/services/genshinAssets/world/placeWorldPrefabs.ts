@@ -1,16 +1,20 @@
 import type { SceneObject } from "#src/models/genshinAssets/shared/SceneObject";
 import type { WorldPrefabPlacements } from "#src/models/genshinAssets/world/WorldPrefabPlacements";
+import type { Vector } from "#src/models/shared/Vector";
 
 import { ROOT_PARENT_ID } from "#src/services/genshinAssets/shared/constants";
 import { createSubtreeCollector } from "#src/services/genshinAssets/shared/createSubtreeCollector";
 import { findRootObject } from "#src/services/genshinAssets/shared/findRootObject";
 
+const ORIGIN: Vector = [0, 0, 0];
 // The file every world anchor is held in, which no dump names
 const WORLD_FILE = "world";
 // A scene's objects with each prefab the world places hung from an anchor at each of its places, as the world's
 // Streaming parents it: the anchor a root of its own named as the prefab's root, so every placement under it composes
-// Through the world's transform and is kept as the prefab's arrangement. A prefab placed more than once is its whole
-// Subtree again an anchor, under transform IDs of its own; a prefab no dump holds, or placed nowhere, is left as it is
+// Through the world's transform and is kept as the prefab's arrangement. A place stands in for the position the root
+// Itself was saved at, which a prefab cut from a tile, a ledge or its water, repeats. A prefab placed more than once is
+// Its whole subtree again an anchor, under transform IDs of its own; a prefab no dump holds, or placed nowhere, is left
+// As it is
 export const placeWorldPrefabs = (
   objects: readonly SceneObject[],
   worldPrefabs: readonly WorldPrefabPlacements[],
@@ -50,6 +54,7 @@ export const placeWorldPrefabs = (
             parentFile: object === root ? WORLD_FILE : object.parentFile,
             parentId: object === root ? anchorId : toCopyId(object.parentId),
             transformId: toCopyId(object.transformId),
+            ...(object === root && { position: ORIGIN }),
           }),
         );
     }
