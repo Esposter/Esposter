@@ -1,13 +1,14 @@
 import { useWorldTeleportPlacement } from "#src/composables/world/session/useWorldTeleportPlacement";
 import { useWorldMapStore } from "#src/store/world/map";
 import { createPinia, setActivePinia } from "pinia";
-import { describe, expect, onTestFinished, test } from "vitest";
+import { assert, describe, expect, onTestFinished, test } from "vitest";
 import { effectScope, nextTick, shallowRef } from "vue";
 
 describe(useWorldTeleportPlacement, () => {
-  test("a second trip starts at zero before the loading screen covers the view", async () => {
-    expect.hasAssertions();
+  const pose = { heightOffset: 0, point: { x: 1, z: 2 }, yaw: 0 };
 
+  // A trip already covered, placed and settled, its screen still mounted at full progress
+  const createSettledTrip = async () => {
     setActivePinia(createPinia());
     const worldMapStore = useWorldMapStore();
     const scope = effectScope();
@@ -17,43 +18,58 @@ describe(useWorldTeleportPlacement, () => {
     const placement = scope.run(() =>
       useWorldTeleportPlacement({ character: shallowRef<null>(null), windrise: shallowRef<null>(null) }),
     );
-    const pose = { heightOffset: 0, point: { x: 1, z: 2 }, yaw: 0 };
+    assert.exists(placement);
     worldMapStore.jumpPose = pose;
     await nextTick();
-    placement?.placeTeleport();
-    placement?.liftTeleport();
+    placement.placeTeleport();
+    placement.liftTeleport();
+    return { placement, worldMapStore };
+  };
+
+  test("a second trip starts at zero before the loading screen covers the view", async () => {
+    expect.hasAssertions();
+
+    const { placement, worldMapStore } = await createSettledTrip();
 
     expect(worldMapStore.jumpPose).toBeUndefined();
-    expect(placement?.teleportProgress.value).toBe(1);
+    expect(placement.teleportProgress.value).toBe(1);
 
     worldMapStore.jumpPose = pose;
-    await nextTick();
 
-    expect(placement?.teleportProgress.value).toBe(0);
+    expect(placement.teleportProgress.value).toBe(0);
+  });
 
-    // Vue batched the two changes. The loading screen is still mounted and will not enter a second time.
-    placement?.liftTeleport();
+  test("another trip starts before the screen leaves", async () => {
+    expect.hasAssertions();
+
+    const { placement, worldMapStore } = await createSettledTrip();
+    worldMapStore.jumpPose = pose;
+    // The screen is still mounted and will not enter a second time, so the next frame places the character
+    placement.liftTeleport();
 
     expect(worldMapStore.jumpPose).toStrictEqual(pose);
-    expect(placement?.teleportProgress.value).toBe(0);
+    expect(placement.teleportProgress.value).toBe(0);
 
-    placement?.liftTeleport();
+    placement.liftTeleport();
 
     expect(worldMapStore.jumpPose).toBeUndefined();
-    expect(placement?.teleportProgress.value).toBe(1);
+    expect(placement.teleportProgress.value).toBe(1);
+  });
 
-    // Once a leave has started, a later trip must wait for the next cover before consuming a frame's progress.
-    placement?.leaveTeleport();
+  test("a trip starts after the loading screen has begun to leave", async () => {
+    expect.hasAssertions();
+
+    const { placement, worldMapStore } = await createSettledTrip();
+    placement.leaveTeleport();
     worldMapStore.jumpPose = pose;
-    await nextTick();
-    placement?.liftTeleport();
-    placement?.liftTeleport();
+    placement.liftTeleport();
+    placement.liftTeleport();
 
     expect(worldMapStore.jumpPose).toStrictEqual(pose);
-    expect(placement?.teleportProgress.value).toBe(0);
+    expect(placement.teleportProgress.value).toBe(0);
 
-    placement?.placeTeleport();
-    placement?.liftTeleport();
+    placement.placeTeleport();
+    placement.liftTeleport();
 
     expect(worldMapStore.jumpPose).toBeUndefined();
   });
