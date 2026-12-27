@@ -22,6 +22,7 @@ describe(QuestScreen, () => {
 
     expect(document.querySelector(".navigate")).toBeNull();
     expect(onNavigate).not.toHaveBeenCalled();
+
     await pressNext(2);
     window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyF" }));
 

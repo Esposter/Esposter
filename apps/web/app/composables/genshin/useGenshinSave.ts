@@ -30,7 +30,6 @@ import { z } from "zod";
 const takeBack = () => {
   window.location.reload();
 };
-
 // The save the Genshin page plays, loaded before the world is made. Signed in, it is the account's blob under the lease
 // The start took, and the page waits on its loading screen until that start takes; signed out, it is this browser's
 // Copy. A change is saved on the clock's autosave cadence, at once after a grant, and when the page is left. The
@@ -236,8 +235,8 @@ export const useGenshinSave = async () => {
     persistedJson = JSON.stringify(latestSave);
     isSaveLoaded.value = true;
   };
-  const loadAccountSave = () => {
-    return runScope.run(
+  const loadAccountSave = () =>
+    runScope.run(
       (signal) => startUntilStarted(v7(), signal),
       async (start) => {
         if (!start) return;
@@ -267,7 +266,6 @@ export const useGenshinSave = async () => {
         syncJournal();
       },
     );
-  };
   // The account's save loads in the background, so the page is not held in setup while a start is retried. Its loading
   // Screen waits on isSaveLoaded, and a failed start on isStartRetrying. The account is the one useReadData's session
   // Names, since the client's own session is still pending on a direct load

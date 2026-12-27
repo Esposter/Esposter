@@ -163,6 +163,7 @@ describe("mapOverlay", () => {
     await press(document.querySelector(".mark"));
 
     expect(onJump).not.toHaveBeenCalled();
+
     await press(document.querySelector(".teleport"));
 
     expect(onJump).toHaveBeenCalledExactlyOnceWith(computeJumpPose(waypoint));
@@ -310,11 +311,13 @@ describe("mapOverlay", () => {
     await nextTick();
 
     expect(drawing.getAttribute("transform")).toBe(before);
+
     move(1);
     await nextTick();
 
     expect(capture).toHaveBeenCalledExactlyOnceWith(1);
     expect(drawing.getAttribute("transform")).not.toBe(before);
+
     map.dispatchEvent(new PointerEvent("pointerup", { pointerId: 1 }));
     await pressMapCentre();
 

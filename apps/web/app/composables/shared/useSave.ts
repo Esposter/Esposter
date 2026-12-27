@@ -38,7 +38,7 @@ export const useSave = <TState extends SavedMetadata, T extends SavedMetadata = 
      relation the function's own generics do not state */
   const getSaveValue = (): T => (toSave ? toSave(state.value) : (state.value as never));
   // Writes from one load share its etag. A later load replaces the object, so old replies only update the old copy.
-  let persisted: { etag?: string | undefined; json: string | undefined } = { json: getSnapshotJson(getSaveValue()) };
+  let persisted: { etag?: string | undefined; json?: string | undefined } = { json: getSnapshotJson(getSaveValue()) };
   let lastQueuedJson = persisted.json;
   const save = () => {
     const value = getSaveValue();

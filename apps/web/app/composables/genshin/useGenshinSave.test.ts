@@ -165,6 +165,7 @@ describe(useGenshinSave, () => {
     await flushPromises();
 
     expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(guestJson);
+
     await page.onWorldGrant();
 
     expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBeNull();
