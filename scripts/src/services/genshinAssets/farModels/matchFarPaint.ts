@@ -6,7 +6,7 @@ import type { Vector } from "#src/models/shared/Vector";
 import { computeFaceNormal } from "#src/services/genshinAssets/fit/computeFaceNormal";
 import { computeMeanVector } from "#src/services/shared/computeMeanVector";
 import { takeOne } from "@esposter/shared";
-import { Matrix4, Quaternion, Vector3 } from "three";
+import { Matrix3, Matrix4, Quaternion, Vector3 } from "three";
 
 const CENTRE: Vector = [1 / 3, 1 / 3, 1 / 3];
 // The digits two faces' corners must share to be one point: a centimetre, as a pane's corner lies on its frame's
@@ -35,7 +35,7 @@ export const matchFarPaint = (
     if (length === 0) continue;
     const { colour, tile } = readFacePaint(index, CENTRE, normal[1] / length);
     for (const position of [first, second, third]) {
-      const key = position.map((value) => value.toFixed(POSITION_DIGITS)).join();
+      const key = position.map((value) => value.toFixed(POSITION_DIGITS)).join(",");
       const point = placePointMap.get(key);
       if (point) {
         point.colours.push(colour);
@@ -49,6 +49,8 @@ export const matchFarPaint = (
   const worldNormal = new Vector3();
   for (const { position, rotation, scale } of places) {
     const matrix = new Matrix4().compose(new Vector3(...position), new Quaternion(...rotation), new Vector3(...scale));
+    // A surface scaled unevenly turns away from its scaled normal, so a normal takes the inverse transpose
+    const normalMatrix = new Matrix3().getNormalMatrix(matrix);
     for (const { colours, normal, position: point, tile } of paintedPoints) {
       if (!tile) continue;
       const farColour = findFarColour(
@@ -58,7 +60,7 @@ export const matchFarPaint = (
           .toArray(),
         worldNormal
           .set(...normal)
-          .transformDirection(matrix)
+          .applyNormalMatrix(normalMatrix)
           .toArray(),
       );
       if (farColour) (matches[tile] ??= []).push({ colour: computeMeanVector(colours), farColour });

@@ -2,6 +2,7 @@ import type { SurfacePaint } from "#src/models/genshinAssets/fit/SurfacePaint";
 import type { Vector } from "#src/models/shared/Vector";
 
 import { matchFarPaint } from "#src/services/genshinAssets/farModels/matchFarPaint";
+import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
 
 describe(matchFarPaint, () => {
@@ -40,6 +41,33 @@ describe(matchFarPaint, () => {
       [1, 0, 0],
       [2, 0, 1],
     ]);
+  });
+
+  test("looks for a sloped face the way it faces once its copy is scaled unevenly", () => {
+    expect.hasAssertions();
+
+    const readNormals: Vector[] = [];
+    matchFarPaint(
+      {
+        faces: [[0, 1, 2]],
+        readFacePaint: () => ({ ...white, tile: "a" }),
+        vertices: [
+          [0, 0, 0],
+          [0, 0, 1],
+          [2, -3, 0],
+        ],
+      },
+      [{ position: [0, 0, 0], rotation: [0, 0, 0, 1], scale: [2, 1, 1] }],
+      (_point, normal) => {
+        readNormals.push([normal[0], normal[1], normal[2]]);
+        return farColour;
+      },
+    );
+    const [x, y, z] = takeOne(readNormals);
+
+    expect(x).toBeCloseTo(0.6);
+    expect(y).toBeCloseTo(0.8);
+    expect(z).toBeCloseTo(0);
   });
 
   test("compares nothing under snow, nor where no far model stands", () => {
