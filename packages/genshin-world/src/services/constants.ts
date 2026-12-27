@@ -21,6 +21,11 @@ export const GRASS_CAPTURE_SIZE = 160;
 export const GRASS_CAPTURE_RESOLUTION = 512;
 export const GRASS_RECAPTURE_DISTANCE = 20;
 export const GRASS_BLADE_SEGMENT_COUNT = 3;
+// The clouds' shade over the ground: the seed its banks lie by, and how far in metres they are slid east and south.
+// Both are fitted to Everfrozen Earth's reference, whose snow shows which of the ground the moonlight reaches, so its
+// Hillside, lake and ridge stand in shade and the city in the light
+export const CLOUD_SHADOW_SEED = 74;
+export const CLOUD_SHADOW_OFFSET = { x: 1792, z: 512 } as const;
 // How far the clouds drift for a unit of wind, in cloud-layer units a second
 export const CLOUD_DRIFT_PER_WIND = 0.012;
 // The clouds banked along the horizon, in metres from the eye and above it. They are drawn behind all land, so their

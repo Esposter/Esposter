@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "filepath": "src/atmosphere/computeCloudShadowField.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 1.4445400000000006,
+              "name": "32 texels a side",
+              "p99": 1.5239109999999858,
+              "rme": 1.8218955408059925,
+              "sampleCount": 10
+            },
+            {
+              "mean": 27.841070000000002,
+              "name": "128 texels a side",
+              "p99": 33.06229900000001,
+              "rme": 5.677655516691357,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "computeCloudShadowField > a field of each side"
+        }
+      ]
+    }
+  ]
+}

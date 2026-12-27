@@ -12,6 +12,13 @@ import { MathUtils } from "three";
 // A sun shadow map is drawn again once the sun has turned this far, a little over the angle it turns in two real
 // Seconds, so a moving sun costs its shadow passes every other second rather than one a frame
 export const SUN_REDRAW_COSINE: number = Math.cos((0.6 * Math.PI) / 180);
+// The clouds' shade over the ground: how wide in metres its tile is, over which it repeats, and its texels a side; how
+// Fast its spectrum falls with frequency, the faster the softer its banks; and the share of the ground its edge fades
+// Across
+export const CLOUD_SHADOW_TILE_SIZE = 4096;
+export const CLOUD_SHADOW_RESOLUTION = 128;
+export const CLOUD_SHADOW_SPECTRUM_FALLOFF = 2;
+export const CLOUD_SHADOW_SOFTNESS = 0.08;
 // The sky's shape where a state sets none of its own
 export const DEFAULT_SKY_SHAPE: Readonly<SkyShape> = Object.freeze({
   frontBackBlend: 1,

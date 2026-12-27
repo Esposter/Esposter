@@ -1,9 +1,9 @@
 import type { RegionId } from "#src/models/shared/RegionId";
 import type { RegionSkySettings } from "#src/models/world/RegionSkySettings";
 import type { GameClock, SkyTargets, WindUniforms } from "genshin-engine";
-import type { Scene } from "three";
+import type { Scene, Vector3 } from "three";
 
-import { CLOUD_DRIFT_PER_WIND } from "#src/services/constants";
+import { CLOUD_DRIFT_PER_WIND, CLOUD_SHADOW_OFFSET } from "#src/services/constants";
 import { blendRegionSkySettings } from "#src/services/world/blendRegionSkySettings";
 import { getRegionSky } from "#src/services/world/getRegionSky";
 import {
@@ -29,6 +29,8 @@ interface SkyOptions {
   checkIsHeld?: () => boolean;
   // The region whose sky is drawn, empty until it is known
   getRegionId: () => "" | RegionId;
+  // The world's place the scene's origin stands on, which the clouds' shade over the ground is held to
+  origin: Vector3;
   // The scene the sky is the background of
   scene: Scene;
   skyTargets: SkyTargets;
@@ -44,6 +46,7 @@ interface SkyOptions {
 export const useSky = ({
   checkIsHeld,
   getRegionId,
+  origin,
   scene,
   skyTargets,
   startMinutes,
@@ -51,7 +54,7 @@ export const useSky = ({
   windUniforms,
 }: SkyOptions) => {
   const gameClock: GameClock = { minutes: startMinutes, minutesPerSecond: GAME_MINUTES_PER_SECOND };
-  const { fogUniforms, postUniforms, skyUniforms } = skyTargets;
+  const { cloudShadowUniforms, fogUniforms, postUniforms, skyUniforms } = skyTargets;
   const cloudDrift = skyUniforms.cloudDrift.value;
   let regionSky = getRegionSky(getRegionId());
   const settings: RegionSkySettings = { ...regionSky.settings };
@@ -68,6 +71,7 @@ export const useSky = ({
     cloudBankCover.value = settings.cloudBankCover;
     cloudCoverage.value = settings.cloudCoverage;
     fogDensity.value = settings.fogDensity;
+    if (cloudShadowUniforms) cloudShadowUniforms.cover.value = settings.cloudShadowCover;
     fogUniforms.baseHeight.value = settings.fogBaseHeight;
     fogUniforms.heightFalloff.value = settings.fogHeightFalloff;
     fogUniforms.startDistance.value = settings.fogStartDistance;
@@ -83,6 +87,7 @@ export const useSky = ({
       blendSkyState(fromSkyState, skyState, amount, skyState);
       writeSettings(amount);
     }
+    cloudShadowUniforms?.origin.value.set(origin.x + CLOUD_SHADOW_OFFSET.x, origin.z + CLOUD_SHADOW_OFFSET.z);
     applySkyState(skyState, skyTargets);
     applyFallingLight(skyState, skyTargets);
   };

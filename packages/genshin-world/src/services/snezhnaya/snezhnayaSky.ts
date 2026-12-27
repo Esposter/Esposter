@@ -11,16 +11,17 @@ const night = {
   hemisphereSkyColor: new Color(0x0052ae),
   horizonColor: new Color(0x39abd3),
   lightColor: new Color(0xa5e0ff),
-  lightIntensity: 0.04,
+  lightIntensity: 1,
   zenithColor: new Color(0x184b9b),
 } as const satisfies Partial<RegionSky["keyframes"][number]>;
 // Snezhnaya's sky. The night is fitted to Everfrozen Earth's reference (ParityReferenceMap's everfrozen-earth-location)
-// At its solved camera: its zenith, horizon and clouds, and how high the horizon reaches, to the open sky, and its
-// Light to the snow, whose colour is the night light of the region's environment profile. Its haze is solved from how
-// Much of each surface seen in both images it hides, by the surface's distance and height. It is never solved from the
-// Frame's mean colours, which the city's lit windows and snowy roofs brighten. Provisional: the other hours' colours
-// Are that profile's at its key hours (ESP_Zd70_General, block 00/10418262.blk), each field's role told by how it moves
-// Over the day, and the strengths are Windrise's at the same hours
+// At its solved camera: its zenith, horizon and clouds, and how high the horizon reaches, to the open sky; its ambient
+// To the snow that stands in the clouds' shade, where no moonlight falls; and its moonlight, whose colour is the night
+// Light of the region's environment profile, to the city and the snow that stand clear of it. Its haze is solved from
+// How much of each surface seen in both images it hides, by the surface's distance and height. It is never solved from
+// The frame's mean colours, which the city's lit windows and snowy roofs brighten. Provisional: the other hours'
+// Colours are that profile's at its key hours (ESP_Zd70_General, block 00/10418262.blk), each field's role told by how
+// It moves over the day, and the strengths are Windrise's at the same hours
 export const SNEZHNAYA_SKY: RegionSky = {
   keyframes: [
     { ...night, minutes: 0, starIntensity: 1 },
@@ -122,6 +123,7 @@ export const SNEZHNAYA_SKY: RegionSky = {
     cloudBankCover: 1,
     cloudCoverage: 0.24,
     cloudOpacity: 0.5,
+    cloudShadowCover: 0.6,
     fogBaseHeight: 0,
     fogDensity: 0.0015,
     fogHeightFalloff: 0.015,

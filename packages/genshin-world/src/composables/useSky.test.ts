@@ -6,6 +6,7 @@ import { RegionId } from "#src/models/shared/RegionId";
 import { SNEZHNAYA_SKY } from "#src/services/snezhnaya/snezhnayaSky";
 import { WINDRISE_SKY } from "#src/services/windrise/windriseSky";
 import {
+  createCloudShadowUniforms,
   createFogUniforms,
   createLightUniforms,
   createPostUniforms,
@@ -13,7 +14,7 @@ import {
   createWindUniforms,
   WEATHER_TRANSITION_SECONDS,
 } from "genshin-engine";
-import { DirectionalLight, HemisphereLight, Scene } from "three";
+import { DirectionalLight, HemisphereLight, Scene, Vector3 } from "three";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { effectScope, nextTick, ref } from "vue";
 
@@ -30,7 +31,10 @@ const step = (delta: number) => {
 // The sky mounted in a region, its clock held so a frame moves no hour on
 const setUp = (startRegionId: "" | RegionId) => {
   const regionId = ref<"" | RegionId>(startRegionId);
+  const origin = new Vector3();
+  const cloudShadowUniforms = createCloudShadowUniforms();
   const skyTargets: SkyTargets = {
+    cloudShadowUniforms,
     fogUniforms: createFogUniforms(),
     hemisphere: new HemisphereLight(),
     light: new DirectionalLight(),
@@ -43,6 +47,7 @@ const setUp = (startRegionId: "" | RegionId) => {
     useSky({
       checkIsHeld: () => true,
       getRegionId: () => regionId.value,
+      origin,
       scene: new Scene(),
       skyTargets,
       startMinutes: 0,
@@ -50,7 +55,7 @@ const setUp = (startRegionId: "" | RegionId) => {
       windUniforms: createWindUniforms(),
     }),
   );
-  return { regionId, sky, skyTargets };
+  return { cloudShadowUniforms, origin, regionId, sky, skyTargets };
 };
 
 describe(useSky, () => {
@@ -87,5 +92,18 @@ describe(useSky, () => {
       SNEZHNAYA_SKY.settings.fogStartDistance,
     ]);
     expect(baseHeight.value).toBe(SNEZHNAYA_SKY.settings.fogBaseHeight);
+  });
+
+  test("the clouds of a region shade its ground, and their shade holds still as the scene's origin moves", () => {
+    expect.hasAssertions();
+
+    const { cloudShadowUniforms, origin, skyTargets } = setUp(RegionId.Snezhnaya);
+    const { x, y } = cloudShadowUniforms.origin.value;
+    origin.set(1, 0, 2);
+    step(0);
+
+    expect(cloudShadowUniforms.cover.value).toBe(SNEZHNAYA_SKY.settings.cloudShadowCover);
+    expect(cloudShadowUniforms.lightDirection.value).toStrictEqual(skyTargets.lightUniforms.sunDirection.value);
+    expect(cloudShadowUniforms.origin.value.toArray()).toStrictEqual([x + 1, y + 2]);
   });
 });

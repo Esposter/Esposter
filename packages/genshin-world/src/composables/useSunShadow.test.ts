@@ -29,7 +29,12 @@ describe(useSunShadow, () => {
   // The node's lights are made when it is first built for a frame, which no test here does
   const setUp = () => {
     onBeforeRender.mockClear();
-    const sunLight = createSunLight({ cascadeCount: CASCADE_COUNT, maxFar: 100, shadowMapSize: 256 });
+    const sunLight = createSunLight({
+      cascadeCount: CASCADE_COUNT,
+      cloudShadowSeed: 0,
+      maxFar: 100,
+      shadowMapSize: 256,
+    });
     for (let index = 0; index < CASCADE_COUNT; index++) sunLight.cascadedShadowNode.lights.push(new DirectionalLight());
     const body = new Object3D();
     useSunShadow({

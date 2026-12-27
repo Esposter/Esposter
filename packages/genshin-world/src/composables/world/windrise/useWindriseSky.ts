@@ -9,7 +9,7 @@ import type {
   SunLight,
   WindUniforms,
 } from "genshin-engine";
-import type { HemisphereLight, Object3D, Scene } from "three";
+import type { HemisphereLight, Object3D, Scene, Vector3 } from "three";
 
 import { useSky } from "#src/composables/useSky";
 import { useSunShadow } from "#src/composables/useSunShadow";
@@ -32,6 +32,8 @@ interface WindriseSkyOptions {
   getRegionId: () => "" | RegionId;
   hemisphere: HemisphereLight;
   lightUniforms: LightUniforms;
+  // The world's place the scene's origin stands on
+  origin: Vector3;
   postUniforms: PostUniforms;
   // The scene the sky is the background of
   scene: Scene;
@@ -52,6 +54,7 @@ export const useWindriseSky = ({
   getRegionId,
   hemisphere,
   lightUniforms,
+  origin,
   postUniforms,
   scene,
   skyUniforms,
@@ -61,8 +64,10 @@ export const useWindriseSky = ({
   const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useSky({
     checkIsHeld,
     getRegionId,
+    origin,
     scene,
     skyTargets: {
+      cloudShadowUniforms: sunLight.cloudShadowUniforms,
       fogUniforms,
       hemisphere,
       light: sunLight.light,

@@ -30,7 +30,7 @@ committed.
 | `dialogue-choices-speaker`             | `DialogueTalk`              |                                                                           6.37% | 0.798 |  4.63% | 0.2878 |
 | `dialogue-line`                        | `DialogueTalk`              |                                                                           8.52% | 0.987 |  1.64% | 0.2789 |
 | `dialogue-paimon-line`                 | `DialogueTalk`              |                                                                           8.56% | 0.962 |  1.36% | 0.2339 |
-| `everfrozen-earth-location`            | `WorldScreen`               |                                                                           4.79% | 0.625 |  3.72% | 0.2558 |
+| `everfrozen-earth-location`            | `WorldScreen`               |                                                                           4.81% | 0.651 |  3.59% | 0.2551 |
 | `exit-prompt`                          | `MenuExit`                  |                                                                           1.59% | 0.999 |  1.24% | 0.1205 |
 | `expedition-screen`                    | `ExpeditionScreen`          |                                                                           1.56% | 0.934 |  0.44% | 0.0674 |
 | `fishing-screen`                       | `FishingScreen`             |                                                                           0.05% | 0.998 |  0.03% | 0.0035 |
@@ -118,7 +118,7 @@ committed.
 | `weapon-screen-rank-five`              | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
 | `weapon-screen-refine`                 | `WeaponScreen`              |                                                                           2.88% | 0.886 |  0.96% | 0.1008 |
 | `weapon-screen-two-star`               | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
-| `windrise-statue-day`                  | `WorldScreen`               |                                                                          25.53% | 0.407 | 25.75% | 0.7512 |
+| `windrise-statue-day`                  | `WorldScreen`               |                                                                          26.31% | 0.345 | 26.46% | 0.7678 |
 | `wish-screen`                          | `WishScreen`                |                                                                           9.02% | 0.627 |  6.18% | 0.2759 |
 | `world-level-dialog`                   | `MenuWorldLevelDialog`      |                                                                           5.74% | 0.864 |  1.72% | 0.1914 |
 | `world-level-dialog-lowered`           | `MenuWorldLevelDialog`      |                                      pending: no screenshot of this variant yet |       |        |        |
@@ -187,9 +187,9 @@ drawn away from the reference shows on its own row.
 | `people-of-the-springs-location/sky`   |   100.0% |  16.47 | 17.64% | 0.7110 |
 | `sumeru-city-location/frame`           |   100.0% |  14.45 | 21.33% | 0.6945 |
 | `sumeru-city-location/sky`             |   100.0% |  14.45 | 21.33% | 0.6945 |
-| `windrise-statue-day/frame`            |   100.0% |  25.75 | 25.75% | 0.7512 |
-| `windrise-statue-day/Statue`           |     0.8% |  35.86 | 13.27% | 0.6801 |
-| `windrise-statue-day/Oak`              |    32.5% |  28.65 | 27.34% | 0.7266 |
-| `windrise-statue-day/Paving`           |     0.5% |  40.90 | 12.99% | 0.7441 |
-| `windrise-statue-day/Ground`           |    58.8% |  28.26 | 23.27% | 0.7518 |
-| `windrise-statue-day/sky`              |     7.4% |  40.53 | 40.71% | 0.8624 |
+| `windrise-statue-day/frame`            |   100.0% |  26.86 | 26.46% | 0.7678 |
+| `windrise-statue-day/Statue`           |     0.8% |  32.23 | 14.76% | 0.7273 |
+| `windrise-statue-day/Oak`              |    32.5% |  24.76 | 25.13% | 0.7261 |
+| `windrise-statue-day/Paving`           |     0.5% |  47.41 | 17.41% | 0.7893 |
+| `windrise-statue-day/Ground`           |    58.8% |  31.65 | 25.45% | 0.7786 |
+| `windrise-statue-day/sky`              |     7.4% |  42.66 | 42.19% | 0.8680 |

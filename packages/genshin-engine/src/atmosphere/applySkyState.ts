@@ -23,13 +23,24 @@ const writeTermColor = (displayColor: Color | undefined, sceneColor: Color): Col
 // Existing value, so an hour passing rebuilds nothing and allocates nothing
 export const applySkyState = (
   skyState: SkyState,
-  { fogUniforms, godraysLight, hemisphere, light, lightDistance, lightUniforms, postUniforms, skyUniforms }: SkyTargets,
+  {
+    cloudShadowUniforms,
+    fogUniforms,
+    godraysLight,
+    hemisphere,
+    light,
+    lightDistance,
+    lightUniforms,
+    postUniforms,
+    skyUniforms,
+  }: SkyTargets,
 ): void => {
   const { horizonColor, lightColor, lightDirection, whiteBalance } = skyState;
   if (whiteBalance) computeWhiteBalance(whiteBalance, postUniforms.whiteBalance.value);
   else postUniforms.whiteBalance.value.identity();
   inverseWhiteBalance.copy(postUniforms.whiteBalance.value).invert();
   light.position.copy(light.target.position).addScaledVector(lightDirection, lightDistance);
+  cloudShadowUniforms?.lightDirection.value.copy(lightDirection);
   light.color.copy(lightColor);
   light.intensity = skyState.lightIntensity;
   hemisphere.color.copy(skyState.hemisphereSkyColor);

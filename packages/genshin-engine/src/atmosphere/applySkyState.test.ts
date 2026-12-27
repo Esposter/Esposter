@@ -2,6 +2,7 @@ import type { SkyTargets } from "#src/models/atmosphere/SkyTargets";
 
 import { applySkyState } from "#src/atmosphere/applySkyState";
 import { DEFAULT_SKY_SHAPE } from "#src/atmosphere/constants";
+import { createCloudShadowUniforms } from "#src/atmosphere/createCloudShadowUniforms";
 import { createSkyState } from "#src/atmosphere/createSkyState";
 import { createSkyUniforms } from "#src/atmosphere/createSkyUniforms";
 import { createLightUniforms } from "#src/nodes/createLightUniforms";
@@ -12,6 +13,7 @@ import { Color, DirectionalLight, HemisphereLight } from "three";
 import { describe, expect, test } from "vitest";
 
 const createSkyTargets = (): Required<SkyTargets> => ({
+  cloudShadowUniforms: createCloudShadowUniforms(),
   fogUniforms: createFogUniforms(),
   godraysLight: new DirectionalLight(),
   hemisphere: new HemisphereLight(),

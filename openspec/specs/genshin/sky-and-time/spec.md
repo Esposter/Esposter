@@ -110,6 +110,23 @@ A region whose sky has cloud banks SHALL show them as soft painted clouds along 
 - **WHEN** its horizon is seen
 - **THEN** no painted cloud stands along it
 
+### Requirement: A region's clouds shade its ground
+
+A region whose clouds shade its ground SHALL keep the sun's and the moon's light off that share of it, in banks with soft edges that stay where they lie however the player moves. A region whose clouds shade none SHALL leave all its open ground in the light.
+
+#### Scenario: Ground under a bank takes no moonlight
+
+- **GIVEN** a region whose clouds shade its ground
+- **WHEN** the moon is up
+- **THEN** the ground under a bank is lit by the sky alone
+- **AND** the ground between the banks is lit by the moon
+
+#### Scenario: The banks stay where they lie
+
+- **GIVEN** a region whose clouds shade its ground
+- **WHEN** the player travels across it
+- **THEN** the same ground stands in shade as before
+
 ### Requirement: The sky shows a gradient, sun, moon, stars and stepped clouds
 
 The sky SHALL show a gradient, a sun and a moon, stars and stepped clouds in the region's colours, and the clouds SHALL have hard edges and stepped shading.

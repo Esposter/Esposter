@@ -78,7 +78,7 @@ flowchart TD
 ## Notes
 
 - **A part no far model shows keeps its material's paint.** A tile of a sheet passes its tint on only where at least three parts wear it and agree, so a lone part the game recolours, and no far model holds, is still drawn as its texture.
-- **The city stands darker than the reference by night.** Its walls and roofs lack light rather than colour. No lamp prefab of the capital is in its streams, and the reference's hour and light profile are not known.
+- **No lamp prefab of the capital is in its streams.** Its walls are lit at night by its windows and the lamps the lofts hold, and stand short of the reference's red.
 - **The ice's own light is not drawn.** The stone shader lets thin ice glow faintly in its hollows, and gives snow a glitter, and neither is read.
 - **A cliff is drawn as from afar.** The stone shader fades its layers with distance, and a loft holds one colour, so it takes the colours past the fade.
 - **A tree wears its species' own colours.** The scene's tables can give a tree another palette by its place, and none is read, so every birch is drawn in one.

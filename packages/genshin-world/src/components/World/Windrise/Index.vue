@@ -80,7 +80,12 @@ import { WindrisePartFamily } from "#src/models/windrise/WindrisePartFamily";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { updateAvatarFaces } from "#src/services/character/avatar/updateAvatarFaces";
 import { getCharacterPackReader } from "#src/services/character/getCharacterPackReader";
-import { GRASS_CAPTURE_RESOLUTION, GRASS_CAPTURE_SIZE, TILE_SELECTION_CAPACITY } from "#src/services/constants";
+import {
+  CLOUD_SHADOW_SEED,
+  GRASS_CAPTURE_RESOLUTION,
+  GRASS_CAPTURE_SIZE,
+  TILE_SELECTION_CAPACITY,
+} from "#src/services/constants";
 import { getSightRadius } from "#src/services/elementalSight/getSightRadius";
 import { createMondstadtWindUniforms } from "#src/services/mondstadt/createMondstadtWindUniforms";
 import { findQuestTargetPosition } from "#src/services/quest/findQuestTargetPosition";
@@ -358,9 +363,15 @@ const characterModelRotation = [0, Math.PI, 0] as const;
 const windUniforms = createMondstadtWindUniforms();
 // The tier is read once: its cascades are built with the sun, and the scene is remounted to change it
 const { cascadeCount, shadowMapSize } = QualityTierSettingsMap[qualityTier];
-const { cascadedShadowNode, light: sun } = createSunLight({ cascadeCount, maxFar: SHADOW_MAX_FAR, shadowMapSize });
-own(cascadedShadowNode);
-own(sun);
+const sunLight = createSunLight({
+  cascadeCount,
+  cloudShadowSeed: CLOUD_SHADOW_SEED,
+  maxFar: SHADOW_MAX_FAR,
+  shadowMapSize,
+});
+const sun = own(sunLight.light);
+own(sunLight.cascadedShadowNode);
+own(sunLight.cloudShadowTexture);
 // Shade is lit only by this, so the sky's colour above and the grass's below are the shade's colours
 const hemisphere = own(new HemisphereLight());
 const worldGroup = useFloatingOrigin(origin);
@@ -437,10 +448,11 @@ const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useWindriseSky(
   getRegionId: () => cameraArea.regionId.value,
   hemisphere,
   lightUniforms,
+  origin,
   postUniforms,
   scene,
   skyUniforms,
-  sunLight: { cascadedShadowNode, light: sun },
+  sunLight,
   windUniforms,
 });
 // Where the residents stand at the clock's minute, which the quest's target and the world's prompts read

@@ -491,7 +491,8 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
       stationStarTip: [983.7, 462],
       theatreSpireLeft: [1231.5, 482],
     },
-    // Provisional: midnight, the night frame's held minute, as it has no sun whose shadows could solve it
+    // Provisional: midnight, as the lit sides of its round towers put the moon high and to the right, where it stands
+    // Then
     props: {
       cameraPose: { fov: 45, heading: -137.6, pitch: 7.365, position: [6662.722, 18.868, -9048.637] },
       heldMinutes: 0,
