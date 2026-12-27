@@ -18,7 +18,7 @@ import { useEventListener } from "@vueuse/core";
 import { InputAction } from "genshin-engine";
 import { INTERACTION_PRESS_MS } from "genshin-interface/constants";
 import { storeToRefs } from "pinia";
-import { watch } from "vue";
+import { onScopeDispose, watch } from "vue";
 
 // The direction the directional pad or the stick holds, the axis held further winning, or undefined when both rest
 const getMenuDirection = ({ menuDown, menuRight }: InputState): MenuDirection | undefined => {
@@ -69,32 +69,49 @@ export const useMenuNavigation = ({
       if (targetIndex !== undefined) focusables[targetIndex]?.focus({ focusVisible: true });
     }
   };
-  // A click presses the focused control, as the keyboard's Enter does, so the pad's press and a pointer's share a path.
-  // The press first shows the control's pressed look for its duration, and is dropped if its menu closes in that time
-  // Or the control is pressed already
+  // Only the control that started the press can finish it. Release its pressed look as soon as it loses focus.
+  let pendingPress: { element: HTMLElement; timeout: number } | undefined;
+  const cancelPress = () => {
+    if (!pendingPress) return;
+    window.clearTimeout(pendingPress.timeout);
+    pendingPress.element.removeAttribute(MENU_PRESSED_ATTRIBUTE);
+    pendingPress = undefined;
+  };
   const pressFocused = () => {
     const focusedElement = window.document.activeElement;
     if (
+      !pendingPress &&
       focusedElement instanceof HTMLElement &&
       root.value?.contains(focusedElement) &&
       !focusedElement.hasAttribute(MENU_PRESSED_ATTRIBUTE)
     ) {
       focusedElement.setAttribute(MENU_PRESSED_ATTRIBUTE, "");
-      window.setTimeout(() => {
-        focusedElement.removeAttribute(MENU_PRESSED_ATTRIBUTE);
-        if (focusedElement.isConnected && checkIsMenuOpen()) focusedElement.click();
+      const timeout = window.setTimeout(() => {
+        cancelPress();
+        if (
+          window.document.activeElement === focusedElement &&
+          root.value?.contains(focusedElement) &&
+          checkIsMenuOpen()
+        )
+          focusedElement.click();
       }, INTERACTION_PRESS_MS);
+      pendingPress = { element: focusedElement, timeout };
     }
   };
+  onScopeDispose(cancelPress);
+  // Capture both the focused control's blur and the window's own blur.
+  useEventListener("blur", cancelPress, true);
   watch(
     screenKind,
     () => {
+      cancelPress();
       if (!checkIsMenuOpen() || root.value?.contains(window.document.activeElement)) return;
       getFocusables()[0]?.focus({ focusVisible: !isPointerInput });
     },
     { flush: "post" },
   );
   useEventListener("pointerdown", () => {
+    cancelPress();
     isPointerInput = true;
   });
   useEventListener("keydown", () => {

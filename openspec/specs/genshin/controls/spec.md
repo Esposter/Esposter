@@ -166,6 +166,12 @@ A menu over the world SHALL take the pad's directional pad and left stick as foc
 - **WHEN** the east face button is pressed
 - **THEN** the focused control shows its pressed look, then is clicked
 
+#### Scenario: A pending confirmation is interrupted
+
+- **GIVEN** a focused control showing its pressed look before the click
+- **WHEN** focus moves, the window blurs, a pointer goes down, the screen changes or the session ends
+- **THEN** the pressed look clears immediately and the pending click never runs
+
 #### Scenario: The south face button closes the menu to the world
 
 - **GIVEN** a menu open
