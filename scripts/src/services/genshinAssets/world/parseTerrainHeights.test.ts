@@ -1,12 +1,7 @@
 import { parseTerrainHeights } from "#src/services/genshinAssets/world/parseTerrainHeights";
+import { writeFloats } from "#src/services/genshinAssets/world/writeFloats.test";
 import { writeUint32s } from "#src/services/genshinAssets/world/writeUint32s.test";
 import { assert, describe, expect, test } from "vitest";
-
-const writeFloats = (...values: number[]): Buffer => {
-  const bytes = Buffer.alloc(values.length * 4);
-  for (const [index, value] of values.entries()) bytes.writeFloatLE(value, index * 4);
-  return bytes;
-};
 
 describe(parseTerrainHeights, () => {
   test("finds the heights by their shape past a square count that is not a side, in metres, in rows along z", () => {
