@@ -13,9 +13,13 @@ const inverseWhiteBalance = new Matrix3();
 // A colour the screen shows as it is, as the scene colour the white balance and the tone curve show as it
 const writeShownColor = (displayColor: Color, sceneColor: Color): Color =>
   toSceneColor(displayColor, sceneColor).applyMatrix3(inverseWhiteBalance);
-// A term a sky has none of (a halo, a glow) adds nothing, rather than the curve's black taken back to its floor
-const writeTermColor = (displayColor: Color | undefined, sceneColor: Color): Color =>
-  displayColor ? writeShownColor(displayColor, sceneColor) : sceneColor.setRGB(0, 0, 0);
+// A term a sky has none of (a halo, a glow), unset or blended down to black, adds nothing, rather than the curve's
+// Black taken back to its floor, which is under none and would darken the sky it is added to
+const writeTermColor = (displayColor: Color | undefined, sceneColor: Color): Color => {
+  if (!displayColor) return sceneColor.setRGB(0, 0, 0);
+  const { b, g, r } = toSceneColor(displayColor, sceneColor);
+  return sceneColor.setRGB(Math.max(r, 0), Math.max(g, 0), Math.max(b, 0)).applyMatrix3(inverseWhiteBalance);
+};
 // The sky state written into everything it lights: the light and the materials take the light's direction and
 // Colour, the rim and the fog the horizon's, and the hemisphere its sky and ground. The colours the screen shows as
 // They are, the sky's, its clouds' and the fog's, are measured off the references, so each is written as the scene

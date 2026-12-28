@@ -22,13 +22,13 @@ The world's clock SHALL run at one in-game minute per real second, so that a ful
 
 ### Requirement: The sun rises in the east at dawn and sets in the west at dusk
 
-The sun SHALL rise near due east at about six in the morning, stand highest at noon and set near due west at about six in the evening, on one path over every region, with the moon opposite it.
+The sun SHALL rise in the east, well north of due east, at about six in the morning, stand highest at noon and set in the west, a little south of due west, at about six in the evening, on one path over every region, with the moon opposite it.
 
-#### Scenario: The sun is due east at dawn
+#### Scenario: The sun is north of due east at dawn
 
 - **GIVEN** the clock reads six in the morning
 - **WHEN** the sun is shown
-- **THEN** the sun is near due east
+- **THEN** the sun is at the eastern horizon, well north of due east
 
 #### Scenario: The sun is highest at noon
 
@@ -42,9 +42,9 @@ The sun SHALL rise near due east at about six in the morning, stand highest at n
 - **WHEN** the sun is shown
 - **THEN** it stands in the north, a little west of it
 
-#### Scenario: The moon lights the world when the sun is below the horizon
+#### Scenario: The moon lights the world from six in the evening to six in the morning
 
-- **GIVEN** the sun is below the horizon
+- **GIVEN** the clock reads between six in the evening and six in the morning
 - **WHEN** the world is lit
 - **THEN** the light comes from the moon
 

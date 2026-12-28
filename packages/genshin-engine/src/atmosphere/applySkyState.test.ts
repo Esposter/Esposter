@@ -85,6 +85,15 @@ describe(applySkyState, () => {
     expect(skyTargets.skyUniforms.haloColor.value.toArray()).toStrictEqual([0, 0, 0]);
   });
 
+  test("adds no glow for a sky whose glow is blended down to none", () => {
+    expect.hasAssertions();
+
+    const skyTargets = createSkyTargets();
+    applySkyState({ ...createSkyState(), moonGlowColor: new Color(0, 0, 0) }, skyTargets);
+
+    expect(skyTargets.skyUniforms.moonGlowColor.value.toArray()).toStrictEqual([0, 0, 0]);
+  });
+
   test("writes a state's own sky shape, and the default's back for a state with none", () => {
     expect.hasAssertions();
 
