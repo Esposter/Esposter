@@ -94,7 +94,7 @@ The world SHALL prevent the browser's default for each bound key, except Enter, 
 
 ### Requirement: A key typed into an editable field reaches no binding
 
-A key typed into an editable field SHALL reach no binding and SHALL keep its default (`FIELD_SELECTOR`).
+A key typed into an editable field SHALL reach no binding and SHALL keep its default. An editable field is a form control that takes typed input, or any element the browser reports as editable, whether it inherits that or accepts plain text only.
 
 #### Scenario: A letter typed into the chat field opens no screen
 
