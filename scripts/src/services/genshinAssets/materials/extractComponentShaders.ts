@@ -1,6 +1,7 @@
 /* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one shader's export, up to hundreds of
    megabytes, is read at a time */
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
+import type { ProvenanceOptions } from "#src/models/provenance/ProvenanceOptions";
 
 import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
@@ -33,7 +34,8 @@ import { basename, join } from "node:path";
 // Property names, and the one line per shader returned says what it is and how many of its programs Windows'
 // Disassembler read. A raw export is written unparsed, since AnimeStudio's parser refuses some of the game's shaders,
 // The login stone's among them, and drops whatever it refuses even from a raw export. Told a material, it reads that
-// One's own shader alone and leaves the others' folders as they are
+// One's own shader alone, stamps that shader's folder and leaves the others' folders, and the stamp over them, as they
+// Are
 export const extractComponentShaders = async (
   component: DerivedAssetComponent,
   materialName?: string,
@@ -53,6 +55,11 @@ export const extractComponentShaders = async (
   const shaderBlocks = shaders.map(({ block }) => block);
   const blocks = [...new Set(material ? shaderBlocks : [...shaderBlocks, DEFERRED_SHADING_BLOCK])].toSorted();
   if (!material) await rm(directory, { force: true, recursive: true });
+  const provenanceOptions: ProvenanceOptions = {
+    command: ["shaders", component, ...(materialName ? ["--material", materialName] : [])].join(" "),
+    producerPaths: GENSHIN_ASSETS_PRODUCER_PATHS,
+    tools: [ANIMESTUDIO_TOOL],
+  };
   const summary: string[] = [];
   for (const block of blocks) {
     const blockName = basename(block, ".blk");
@@ -75,13 +82,11 @@ export const extractComponentShaders = async (
     }
     for (const file of readdirSync(shaderDirectory)) {
       if (material && !checkIsMaterialShader(await readFile(join(shaderDirectory, file)), material)) continue;
-      summary.push(await extractShader(directory, blockName, shaderDirectory, file));
+      const programDirectory = join(directory, blockName, basename(file, ".dat"));
+      summary.push(await extractShader(programDirectory, blockName, shaderDirectory, file));
+      if (material) await writeProvenance(programDirectory, provenanceOptions);
     }
   }
-  await writeProvenance(directory, {
-    command: ["shaders", component, ...(materialName ? ["--material", materialName] : [])].join(" "),
-    producerPaths: GENSHIN_ASSETS_PRODUCER_PATHS,
-    tools: [ANIMESTUDIO_TOOL],
-  });
+  if (!material) await writeProvenance(directory, provenanceOptions);
   return summary;
 };

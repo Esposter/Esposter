@@ -13,15 +13,15 @@ import { basename, join } from "node:path";
 // How many of a shader's property names its summary line prints, enough to tell it apart
 const SUMMARY_PROPERTY_COUNT = 4;
 // One shader's export, its programs carved into a folder of their own, disassembled and decompiled there, and the one
-// Summary line that says what it holds
+// Summary line that says what it holds. The folder is emptied first, so none of an earlier export's programs stay in it
 export const extractShader = async (
-  directory: string,
+  programDirectory: string,
   blockName: string,
   shaderDirectory: string,
   file: string,
 ): Promise<string> => {
   const data = await readFile(join(shaderDirectory, file));
-  const programDirectory = join(directory, blockName, basename(file, ".dat"));
+  await rm(programDirectory, { force: true, recursive: true });
   await mkdir(programDirectory, { recursive: true });
   const propertyNames = parseShaderProperties(data).map(({ name }) => name);
   const { named, programs } = readShaderPrograms(data);
