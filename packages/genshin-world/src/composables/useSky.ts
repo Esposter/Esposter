@@ -3,7 +3,7 @@ import type { RegionSkySettings } from "#src/models/world/RegionSkySettings";
 import type { GameClock, SkyTargets, WindUniforms } from "genshin-engine";
 import type { Scene, Vector3 } from "three";
 
-import { CLOUD_DRIFT_PER_WIND, CLOUD_SHADOW_OFFSET } from "#src/services/constants";
+import { CLOUD_DRIFT_PER_WIND, CLOUD_SHADOW_OFFSET, SUN_PATH } from "#src/services/constants";
 import { blendRegionSkySettings } from "#src/services/world/blendRegionSkySettings";
 import { getRegionSky } from "#src/services/world/getRegionSky";
 import {
@@ -37,7 +37,6 @@ interface SkyOptions {
   scene: Scene;
   skyTargets: SkyTargets;
   startMinutes: number;
-  tilt: number;
   windUniforms: WindUniforms;
 }
 // The region's sky as the scene's background, and the game's clock running under it: every frame the day moves on by
@@ -54,7 +53,6 @@ export const useSky = ({
   scene,
   skyTargets,
   startMinutes,
-  tilt,
   windUniforms,
 }: SkyOptions) => {
   const gameClock: GameClock = { minutes: startMinutes, minutesPerSecond: GAME_MINUTES_PER_SECOND };
@@ -63,10 +61,10 @@ export const useSky = ({
   let regionSky = getRegionSky(getRegionId(), getSubareaId());
   const settings: RegionSkySettings = { ...regionSky.settings };
   const shape = { ...DEFAULT_SKY_SHAPE };
-  // A haze colour of their own, so one subarea's haze blends into the next's
-  const skyState = { ...createSkyState(), fogColor: new Color(), shape };
+  // A haze colour and a moon's glow of their own, so one sky's blend into the next's
+  const skyState = { ...createSkyState(), fogColor: new Color(), moonGlowColor: new Color(), shape };
   const fromSettings: RegionSkySettings = { ...settings };
-  const fromSkyState = { ...createSkyState(), fogColor: new Color() };
+  const fromSkyState = { ...createSkyState(), fogColor: new Color(), moonGlowColor: new Color() };
   const cloudBankCover = shallowRef(settings.cloudBankCover);
   const cloudCoverage = shallowRef(settings.cloudCoverage);
   const fogDensity = shallowRef(settings.fogDensity);
@@ -82,10 +80,11 @@ export const useSky = ({
     fogUniforms.startDistance.value = settings.fogStartDistance;
     postUniforms.gradeIntensity.value = settings.gradeStrength;
     shape.horizonBand = settings.horizonBand;
+    shape.moonSize = settings.moonSize;
     skyUniforms.cloudOpacity.value = settings.cloudOpacity;
   };
   const writeSky = (delta: number) => {
-    sampleSkyState(regionSky.keyframes, gameClock.minutes, tilt, skyState);
+    sampleSkyState(regionSky.keyframes, gameClock.minutes, SUN_PATH, skyState);
     if (transitionSeconds < WEATHER_TRANSITION_SECONDS) {
       transitionSeconds = Math.min(transitionSeconds + delta, WEATHER_TRANSITION_SECONDS);
       const amount = MathUtils.smoothstep(transitionSeconds, 0, WEATHER_TRANSITION_SECONDS);

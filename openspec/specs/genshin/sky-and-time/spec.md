@@ -22,13 +22,13 @@ The world's clock SHALL run at one in-game minute per real second, so that a ful
 
 ### Requirement: The sun rises in the east at dawn and sets in the west at dusk
 
-The sun SHALL rise due east at six in the morning, stand highest at noon and set due west at six in the evening, with the moon opposite it.
+The sun SHALL rise near due east at about six in the morning, stand highest at noon and set near due west at about six in the evening, on one path over every region, with the moon opposite it.
 
 #### Scenario: The sun is due east at dawn
 
 - **GIVEN** the clock reads six in the morning
 - **WHEN** the sun is shown
-- **THEN** the sun is due east
+- **THEN** the sun is near due east
 
 #### Scenario: The sun is highest at noon
 
@@ -36,11 +36,38 @@ The sun SHALL rise due east at six in the morning, stand highest at noon and set
 - **WHEN** the sun is shown
 - **THEN** the sun stands at its highest point in the sky
 
+#### Scenario: The noon sun stands at its path's heading
+
+- **GIVEN** the clock reads noon
+- **WHEN** the sun is shown
+- **THEN** it stands in the north, a little west of it
+
 #### Scenario: The moon lights the world when the sun is below the horizon
 
 - **GIVEN** the sun is below the horizon
 - **WHEN** the world is lit
 - **THEN** the light comes from the moon
+
+### Requirement: The light stands no lower than the game's
+
+The world's light SHALL stop sinking a dozen degrees above the horizon, while the sun or the moon it comes from goes on down.
+
+#### Scenario: The light stands no lower than its least height while its body sets
+
+- **GIVEN** the sun is about to set
+- **WHEN** the world is lit
+- **THEN** the light stands at its least height
+- **AND** the sun stands lower
+
+### Requirement: A sky lights the air round its moon
+
+A region whose night has a glow round its moon SHALL show it as wide and as bright as the region's sky sets it, and one that has none SHALL show none.
+
+#### Scenario: A sky with no glow round its moon blends into one that has it
+
+- **GIVEN** an hour whose sky has no glow, before one whose sky has it
+- **WHEN** the clock stands halfway between them
+- **THEN** half the glow is shown
 
 ### Requirement: The light passes from the sun to the moon without a visible swap
 
@@ -179,6 +206,5 @@ Every colour the world is lit by SHALL be read from the sky at the current minut
 ## Open
 
 - [ ] **A region opens at its reference hour** — no source yet: the in-game hours of the reference screenshots were not read here, and no file under `packages/genshin-world/src` or `packages/genshin-engine/src` names a reference hour.
-- [ ] **The sun rises due east at dawn and sets due west at dusk** — no source yet: the cached Time page gives no bearing (`{cache-root}/genshin-wiki/Page_Time.json`), and no frame's sun bearing was read; a 06:00 and an 18:00 frame with the camera's heading would settle it.
 - [ ] **The light passes from the sun to the moon at dawn and dusk without a visible jump** — no source yet: no dawn or dusk handover frame was compared; the time clip's stills under `{data-root}/genshin-parity/frames/yt-a4_J84iMqR0-time/` have not been read for it.
 - [ ] **The sky shows a gradient, sun, moon, stars and stepped clouds in the region's colours** — no source yet: no in-world frame was compared for these elements; a still of the sky at midnight and at noon would settle them.

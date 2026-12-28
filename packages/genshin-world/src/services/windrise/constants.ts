@@ -44,8 +44,6 @@ export const WINDRISE_GRADE_OPTIONS: GradeOptions = {
 };
 // The reference screenshots' hour, three in the afternoon, which a load starts at
 export const WINDRISE_START_MINUTES = 900;
-// How far the sun's path leans south of overhead, in radians: its noon stands about sixty-four degrees high
-export const SUN_TILT = 0.45;
 // Windrise's grass: knee-high blades in a dense ring under the eye, and taller, sparser blades out to where the
 // Ground's own green carries the field
 export const GRASS_BLADE_HEIGHT = 0.5;

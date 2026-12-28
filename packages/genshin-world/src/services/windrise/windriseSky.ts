@@ -138,5 +138,6 @@ export const WINDRISE_SKY: RegionSky = {
     fogStartDistance: 60,
     gradeStrength: 1,
     horizonBand: DEFAULT_SKY_SHAPE.horizonBand,
+    moonSize: DEFAULT_SKY_SHAPE.moonSize,
   },
 };

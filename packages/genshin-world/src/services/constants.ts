@@ -1,4 +1,4 @@
-import type { CloudBandOptions } from "genshin-engine";
+import type { CloudBandOptions, SunPath } from "genshin-engine";
 
 // Room for a frame's wanted, drawn or surrounding tiles: the tiles all round the eye are a few hundred
 export const TILE_SELECTION_CAPACITY = 512;
@@ -96,3 +96,6 @@ export const LOFT_MESH_REGEX =
 // Floats or textures, well past what the exports hold
 export const MAX_MATERIAL_COUNT = 1024;
 export const MAX_MATERIAL_PROPERTY_COUNT = 1024;
+// The path the sun and the moon turn on over every region, solved from the moon as a day's recording at Windrise shows
+// It setting and as Zapolyarny Palace's picture shows it risen (`openspec/specs/genshin/sky-and-time/design.md`)
+export const SUN_PATH: SunPath = { declination: 0.094, heading: -0.433, lean: 0.548 };

@@ -13,7 +13,7 @@ import type { HemisphereLight, Object3D, Scene, Vector3 } from "three";
 
 import { useSky } from "#src/composables/useSky";
 import { useSunShadow } from "#src/composables/useSunShadow";
-import { SUN_DISTANCE, SUN_TILT, WINDRISE_START_MINUTES } from "#src/services/windrise/constants";
+import { SUN_DISTANCE, WINDRISE_START_MINUTES } from "#src/services/windrise/constants";
 import { watch } from "vue";
 
 interface WindriseSkyOptions {
@@ -81,7 +81,6 @@ export const useWindriseSky = ({
       skyUniforms,
     },
     startMinutes: getHeldMinutes() ?? WINDRISE_START_MINUTES,
-    tilt: SUN_TILT,
     windUniforms,
   });
   // The sun's shadows are drawn again only when the sun, the view or a caster has moved, after the sky has turned the

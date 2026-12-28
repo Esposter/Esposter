@@ -14,6 +14,8 @@ export interface BaseSkyState {
   // The sun's by day and the moon's by night, near zero where one hands over to the other at the horizon
   lightColor: Color;
   lightIntensity: number;
+  // The glow round the moon at its strength, where a sky has one
+  moonGlowColor?: Color;
   starIntensity: number;
   zenithColor: Color;
 }

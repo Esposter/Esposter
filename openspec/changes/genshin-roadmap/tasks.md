@@ -359,7 +359,7 @@ The References sought are the items below that name a clip or still file (a `.mk
 
 ### Light and weather
 
-- [ ] **The sun's direction cannot be read from four references.** [genshin-assets-world](../genshin-assets-world/design.md) G6 holds the gap: the `shadows` solve found no shadow's edge on a flat receiver in four frames. The Light solve that reads the sun is in the [recreation passes](../genshin-recreation-passes/design.md). Done when each region's held minute has a source and those items run or leave the queue.
+- [ ] **The daylight references' hours are unread.** The sun's path is solved ([sky and time](../../specs/genshin/sky-and-time/design.md)), so a reference's hour is all its light still wants, and [genshin-assets-world](../genshin-assets-world/design.md) G6 holds the gap: the `shadows` solve found no shadow's edge on a flat receiver in four frames, and each stands at a provisional noon. The Light solve that reads the sun is in the [recreation passes](../genshin-recreation-passes/design.md). Done when each region's held minute has a source and those items run or leave the queue.
 - [ ] **Five regions' recreation passes stop at the camera, because their landmarks have no meshes named.** [genshin-assets-world](../genshin-assets-world/design.md) G20 plans the mesh names as a manual edit to `DerivedAssetLandmarkMap.ts`, which holds nothing for Liyue, Natlan and Nod-Krai. The naming and camera passes are in that change. Done when each region's landmarks are named from its extraction, its camera pass measures, and its Display, Light and score items return to the Queue.
 - [ ] **Snow** — `world-snow.mkv`, which [weather](../genshin-weather/design.md) names as partly found and still sought.
 

@@ -13,6 +13,7 @@ const night = {
   horizonColor: new Color(0x39abd3),
   lightColor: new Color(0xa5e0ff),
   lightIntensity: 1,
+  moonGlowColor: new Color(0x1899db),
   zenithColor: new Color(0x184b9b),
 } as const satisfies Partial<RegionSky["keyframes"][number]>;
 const keyframes = [
@@ -123,6 +124,7 @@ const settings: RegionSky["settings"] = {
   // The colours above are the game's as it shows them, and its own grade changes none
   gradeStrength: 0,
   horizonBand: 0.25,
+  moonSize: 6,
 };
 // The haze, the ambient and the light inside Snezhnograd's walls through the night. The haze and the ambient are solved
 // From the palace's reference (ParityReferenceMap's zapolyarny-palace-location), the ambient over its walls and great

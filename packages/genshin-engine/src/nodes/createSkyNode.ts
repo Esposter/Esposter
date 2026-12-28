@@ -22,7 +22,7 @@ import {
 
 // The sun's and the moon's discs, as the cosine of their angular radius: the game draws each as a body of its own
 const SUN_DISC_COSINE = Math.cos(0.035);
-const MOON_DISC_COSINE = Math.cos(0.05);
+const MOON_DISC_COSINE = Math.cos(0.033);
 // The sun's disc is brighter than white, so bloom lifts it
 const SUN_DISC_BRIGHTNESS = 6;
 // The cloud layer's scale on the sky, its lowest height before it fades into the horizon, and the width of the

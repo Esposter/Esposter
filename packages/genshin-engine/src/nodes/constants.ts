@@ -47,7 +47,8 @@ export const OBJECT_FADE_KEY = "fade";
 // Which keeps two thirds of the width's share
 export const LEAF_SHAPE_WIDTH = 0.8;
 export const LEAF_SHAPE_KEPT_SHARE: number = (LEAF_SHAPE_WIDTH * 2) / 3;
-// The lowest a light is read as standing where the clouds' shade is carried down it, the height of its direction
-export const LEAST_LIGHT_HEIGHT = 0.2;
 // The attribute a vertex's own light is held in, for a material whose parts glow
 export const GLOW_ATTRIBUTE = "glow";
+// The attributes a crystal's own light is held in, and its rim's with the rim's power (`createShineNode`)
+export const SHINE_ATTRIBUTE = "shine";
+export const SHINE_RIM_ATTRIBUTE = "shineRim";

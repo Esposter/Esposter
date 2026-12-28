@@ -20,4 +20,5 @@ export const blendRegionSkySettings = (
   settings.fogStartDistance = MathUtils.lerp(from.fogStartDistance, to.fogStartDistance, amount);
   settings.gradeStrength = MathUtils.lerp(from.gradeStrength, to.gradeStrength, amount);
   settings.horizonBand = MathUtils.lerp(from.horizonBand, to.horizonBand, amount);
+  settings.moonSize = MathUtils.lerp(from.moonSize, to.moonSize, amount);
 };

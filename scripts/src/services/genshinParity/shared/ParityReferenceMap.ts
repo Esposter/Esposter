@@ -1728,8 +1728,8 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
   },
   // The Zapolyarny Palace from the wiki's location image: the palace over the city's square, at night under the moon,
   // Its tips read off the reference enlarged. The image is a wide shot of its own size, so its lens is solved with its
-  // Place, off the tips and the point the towers lean toward, the eye held over the square's floor, which the tips alone
-  // Would sink it under
+  // Place, off the tips and the point the towers lean toward, the eye held over the square's floor, which the tips
+  // Alone would sink it under
   "zapolyarny-palace-location": {
     component: DerivedAssetComponent.Snezhnaya,
     landmarks: {
@@ -1742,10 +1742,10 @@ export const ParityReferenceMap: Record<string, ParityReference> = {
       palaceTurretRight: [1485, 369.4],
       squareTurretTip: [1198.6, 465],
     },
-    // Provisional: midnight, the hour of the region's other night frame
+    // The minute the moon stands where the picture shows it, on the path every region's moon turns on (`SUN_PATH`)
     props: {
       cameraPose: { fov: 54.77, heading: -113.43, pitch: 26.83, position: [7698, 193.4, -7902.6] },
-      heldMinutes: 0,
+      heldMinutes: 1216,
     },
     screen: "WorldScreen",
     wikiTitle: "File:Zapolyarny Palace.png",

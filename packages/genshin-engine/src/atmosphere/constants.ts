@@ -12,6 +12,9 @@ import { MathUtils } from "three";
 // A sun shadow map is drawn again once the sun has turned this far, a little over the angle it turns in two real
 // Seconds, so a moving sun costs its shadow passes every other second rather than one a frame
 export const SUN_REDRAW_COSINE: number = Math.cos((0.6 * Math.PI) / 180);
+// The lowest the world's light stands, as the height of its direction: the game's shadows stop lengthening once the sun
+// Is this low, while its disc goes on down
+export const LEAST_LIGHT_HEIGHT = 0.2;
 // The clouds' shade over the ground: how wide in metres its tile is, over which it repeats, and its texels a side; how
 // Fast its spectrum falls with frequency, the faster the softer its banks; and the share of the ground its edge fades
 // Across

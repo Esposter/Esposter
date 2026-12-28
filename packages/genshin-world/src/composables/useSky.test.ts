@@ -54,7 +54,6 @@ const setUp = (startRegionId: "" | RegionId) => {
       scene: new Scene(),
       skyTargets,
       startMinutes: 0,
-      tilt: 0,
       windUniforms: createWindUniforms(),
     }),
   );
