@@ -3,60 +3,29 @@
 import type { ShaderColorNames } from "#src/models/genshinAssets/shared/ShaderColorNames";
 
 import { ShaderPropertyType } from "#src/models/genshinAssets/materials/ShaderPropertyType";
-import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
-import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { parseShaderProperties } from "#src/services/genshinAssets/materials/parseShaderProperties";
-import { CAB_MAP_PATH, GENSHIN_ANIMESTUDIO_OPTIONS } from "#src/services/genshinAssets/shared/constants";
-import { createBlockOffsetFileFinder } from "#src/services/genshinAssets/shared/createBlockOffsetFileFinder";
-import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
-import { parseCabMap } from "#src/services/recreation/animeStudio/parseCabMap";
-import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
+import { exportShaderFiles } from "#src/services/genshinAssets/shared/exportShaderFiles";
 import { InvalidOperationError, Operation, withFinalizerAsync } from "@esposter/shared";
 import { createTempDirectory } from "@esposter/shared-node/cache";
-import { readdir, readFile, rm } from "node:fs/promises";
-import { basename, join } from "node:path";
+import { readFile, rm } from "node:fs/promises";
 
 // Unity's ShaderPropertyFlags.Gamma: a colour the shader reads as saved
 const GAMMA_FLAG = 32;
-// Each shader's colour and vector names by its path ID, read from the property table of every copy of it: a shader is
-// Found by its path ID in the asset index, its file by the offset the index gives it, and its block exported raw a
-// Folder per file into a folder removed once read. A file holds one shader or two, read together, and a name two copies
-// Declare differently is held as both, which a material holding it cannot be read by
+// Each shader's colour and vector names by its path ID, read from the property table of every copy of it, exported into
+// A folder removed once read. A file holds one shader or two, read together, and a name two copies declare differently
+// Is held as both, which a material holding it cannot be read by
 export const readShaderColorNames = async (
   shaderPathIds: ReadonlySet<string>,
 ): Promise<Map<string, ShaderColorNames>> => {
   const pathIdNamesMap = new Map<string, { [Key in keyof ShaderColorNames]: Set<string> }>();
   if (shaderPathIds.size === 0) return pathIdNamesMap;
-  const [cabMapBytes, shaders] = await Promise.all([
-    readFile(CAB_MAP_PATH),
-    readIndexedAssets(
-      ({ pathId, type }) => type === AssetType.Shader && shaderPathIds.has(pathId),
-      GENSHIN_ANIMESTUDIO_OPTIONS,
-    ),
-  ]);
-  const findFile = createBlockOffsetFileFinder(parseCabMap(cabMapBytes));
   const directory = await createTempDirectory("shader-properties-");
   return withFinalizerAsync(
     async () => {
-      await exportBlocksBySource(
-        shaders.map(({ block }) => block),
-        [AssetType.Shader],
-        AnimeStudioExportType.Raw,
-        directory,
-        { isUnparsed: true },
-      );
-      for (const { block, offset, pathId } of shaders) {
-        const file = findFile(block, offset);
-        if (file === undefined)
-          throw new InvalidOperationError(
-            Operation.Read,
-            pathId,
-            `lies at an offset the CAB map does not know in ${block}`,
-          );
-        const fileDirectory = join(directory, basename(block, ".blk"), AssetType.Shader, file);
+      for (const { pathId, paths } of await exportShaderFiles(shaderPathIds, directory)) {
         const names = pathIdNamesMap.get(pathId) ?? { colorNames: new Set<string>(), vectorNames: new Set<string>() };
-        for (const shaderFile of await readdir(fileDirectory))
-          for (const { flags, name, type } of parseShaderProperties(await readFile(join(fileDirectory, shaderFile))))
+        for (const path of paths)
+          for (const { flags, name, type } of parseShaderProperties(await readFile(path)))
             if (type === ShaderPropertyType.Color && (flags & GAMMA_FLAG) === 0) names.colorNames.add(name);
             else if (type === ShaderPropertyType.Color || type === ShaderPropertyType.Vector)
               names.vectorNames.add(name);
