@@ -9,11 +9,11 @@ export const KEY_CODE_RIGHT = "KeyD";
 // The keys a page's focus moves and presses with, whose default stays the browser's even where a binding takes them,
 // So a screen's controls work from the keyboard
 export const FOCUS_KEY_CODES: readonly string[] = ["Enter", "Space", "Tab"];
-// What a key is typed into, whose keys are its own and reach no binding: an input that takes text, not one a click
-// Sets, such as a colour swatch a page's controls leaves focused, which types nothing and so leaves the Traveler's
-// Keys alone
+// The form controls a key is typed into, whose keys are their own and reach no binding: an input that takes text, not
+// One a click sets, such as a colour swatch a page's controls leaves focused, which types nothing and so leaves the
+// Traveler's keys alone. An editable element is no form control, and the browser's own flag answers for it
 export const FIELD_SELECTOR =
-  'input:not([type="button"], [type="checkbox"], [type="color"], [type="file"], [type="image"], [type="radio"], [type="range"], [type="reset"], [type="submit"]), select, textarea, [contenteditable="true"]';
+  'input:not([type="button"], [type="checkbox"], [type="color"], [type="file"], [type="image"], [type="radio"], [type="range"], [type="reset"], [type="submit"]), select, textarea';
 // A gamepad's buttons in the order the standard layout's `buttons` holds them
 export const GAMEPAD_BUTTONS: readonly GamepadButton[] = [
   GamepadButton.FaceBottom,
