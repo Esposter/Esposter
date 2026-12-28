@@ -1,7 +1,10 @@
+/* oxlint-disable sequential-loops/no-await-in-loop -- Bounded concurrency: one shader's export, up to hundreds of
+   megabytes, is read at a time */
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 
 import { AnimeStudioExportType } from "#src/models/genshinAssets/shared/AnimeStudioExportType";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
+import { checkIsMaterialShader } from "#src/services/genshinAssets/materials/checkIsMaterialShader";
 import { extractShader } from "#src/services/genshinAssets/materials/extractShader";
 import {
   ANIMESTUDIO_TOOL,
@@ -18,8 +21,9 @@ import { readVouchedProvenance } from "#src/services/provenance/readVouchedProve
 import { writeProvenance } from "#src/services/provenance/writeProvenance";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
 import { runAnimeStudio } from "#src/services/recreation/animeStudio/runAnimeStudio";
+import { NotFoundError } from "@esposter/shared";
 import { existsSync, readdirSync } from "node:fs";
-import { rm } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import { basename, join } from "node:path";
 
 // The shaders a component's materials draw with, as references to read: every shader in the blocks holding them,
@@ -28,19 +32,27 @@ import { basename, join } from "node:path";
 // Exported raw, its compiled programs carved out, disassembled and decompiled to HLSL into a folder of its own with its
 // Property names, and the one line per shader returned says what it is and how many of its programs Windows'
 // Disassembler read. A raw export is written unparsed, since AnimeStudio's parser refuses some of the game's shaders,
-// The login stone's among them, and drops whatever it refuses even from a raw export
-export const extractComponentShaders = async (component: DerivedAssetComponent): Promise<string[]> => {
+// The login stone's among them, and drops whatever it refuses even from a raw export. Told a material, it reads that
+// One's own shader alone and leaves the others' folders as they are
+export const extractComponentShaders = async (
+  component: DerivedAssetComponent,
+  materialName?: string,
+): Promise<string[]> => {
   const { root, shaders: directory } = getComponentDirectory(component);
   // An export of another game version is refused before anything is written, since the stamp names the install's
   await readVouchedProvenance(root, await readGameVersion());
-  const materials = await readComponentMaterials(component);
+  const componentMaterials = await readComponentMaterials(component);
+  const material = componentMaterials.find(({ name }) => name === materialName);
+  if (materialName && !material) throw new NotFoundError(extractComponentShaders.name, materialName);
+  const materials = material ? [material] : componentMaterials;
   const shaderPathIds = new Set(materials.map(({ shaderPathId }) => shaderPathId));
   const shaders = await readIndexedAssets(
     ({ pathId, type }) => type === "Shader" && shaderPathIds.has(pathId),
     GENSHIN_ANIMESTUDIO_OPTIONS,
   );
-  const blocks = [...new Set([...shaders.map(({ block }) => block), DEFERRED_SHADING_BLOCK])].toSorted();
-  await rm(directory, { force: true, recursive: true });
+  const shaderBlocks = shaders.map(({ block }) => block);
+  const blocks = [...new Set(material ? shaderBlocks : [...shaderBlocks, DEFERRED_SHADING_BLOCK])].toSorted();
+  if (!material) await rm(directory, { force: true, recursive: true });
   const summary: string[] = [];
   for (const block of blocks) {
     const blockName = basename(block, ".blk");
@@ -61,13 +73,13 @@ export const extractComponentShaders = async (component: DerivedAssetComponent):
       summary.push(`${blockName}: no shader AnimeStudio could read`);
       continue;
     }
-    for (const file of readdirSync(shaderDirectory))
-      /* oxlint-disable-next-line sequential-loops/no-await-in-loop -- Bounded concurrency: one shader's export, up to
-         hundreds of megabytes, is read at a time */
+    for (const file of readdirSync(shaderDirectory)) {
+      if (material && !checkIsMaterialShader(await readFile(join(shaderDirectory, file)), material)) continue;
       summary.push(await extractShader(directory, blockName, shaderDirectory, file));
+    }
   }
   await writeProvenance(directory, {
-    command: `shaders ${component}`,
+    command: ["shaders", component, ...(materialName ? ["--material", materialName] : [])].join(" "),
     producerPaths: GENSHIN_ASSETS_PRODUCER_PATHS,
     tools: [ANIMESTUDIO_TOOL],
   });

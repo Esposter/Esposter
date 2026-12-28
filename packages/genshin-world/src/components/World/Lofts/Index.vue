@@ -6,18 +6,14 @@ import type { LoftsRecord } from "#src/models/world/LoftsRecord";
 import type { Lamp, LandmarkCollider, LightUniforms, PlacedGeometry } from "genshin-engine";
 import type { BatchedMesh, DataTexture } from "three";
 
+import { PartLight } from "#src/models/world/PartLight";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
+import { createPartMaterials } from "#src/services/world/createPartMaterials";
+import { createPartMeshes } from "#src/services/world/createPartMeshes";
 import { toLamps } from "#src/services/world/toLamps";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { watchImmediate } from "@vueuse/core";
-import {
-  computeLampGrid,
-  createLampGridTexture,
-  createLampLightNode,
-  createLampLightUniforms,
-  createPlacedMesh,
-  createToonMaterial,
-} from "genshin-engine";
+import { computeLampGrid, createLampGridTexture, createLampLightNode, createLampLightUniforms } from "genshin-engine";
 import { onUnmounted, shallowRef } from "vue";
 import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
@@ -42,19 +38,10 @@ interface RegionLofts {
 
 const { landmarkCollider, lightUniforms, rampTexture, regionDataMap } = defineProps<Props>();
 const { own } = useSceneOwned();
-// Each part is drawn in the colours its lofts carry. The game outlines its characters and not its buildings, and a city
-// Seen from afar would be all outline
 const lampLightUniforms = createLampLightUniforms();
-const loftOptions = {
-  isOutlined: false,
-  isVertexColors: true,
-  lampLightNode: createLampLightNode(lampLightUniforms),
-  lightUniforms,
-  rampTexture,
-};
-const loftMaterial = own(createToonMaterial(loftOptions));
-// The windows and the lamps, which give off light of their own at night
-const glowingLoftMaterial = own(createToonMaterial({ ...loftOptions, isGlowing: true }));
+const lampLightNode = createLampLightNode(lampLightUniforms);
+const loftMaterials = createPartMaterials({ lampLightNode, lightUniforms, rampTexture });
+for (const loftMaterial of Object.values(loftMaterials)) own(loftMaterial);
 // Each region's lofts, kept by its record while it is in reach, so a region already in reach is not built again as
 // Another arrives. A build is timed as the load step `lofts`
 const recordRegionLoftsMap = new Map<LoftsRecord, RegionLofts>();
@@ -62,12 +49,13 @@ const getRegionLofts = (regionId: RegionId, record: LoftsRecord): RegionLofts =>
   let regionLofts = recordRegionLoftsMap.get(record);
   if (!regionLofts) {
     const start = performance.now();
-    const { glowingLofts, placedLofts } = toPlacedLofts(record);
-    const mesh = createPlacedMesh(placedLofts, loftMaterial);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    const meshes = glowingLofts.length > 0 ? [mesh, createPlacedMesh(glowingLofts, glowingLoftMaterial)] : [mesh];
-    regionLofts = { lamps: toLamps(glowingLofts), meshes, placedLofts: [...placedLofts, ...glowingLofts], regionId };
+    const placedLofts = toPlacedLofts(record);
+    regionLofts = {
+      lamps: toLamps(placedLofts[PartLight.Glowing]),
+      meshes: createPartMeshes(placedLofts, loftMaterials),
+      placedLofts: Object.values(placedLofts).flat(),
+      regionId,
+    };
     recordRegionLoftsMap.set(record, regionLofts);
     performance.measure(`${LOAD_STEP_MEASURE_PREFIX}lofts`, { start });
   }

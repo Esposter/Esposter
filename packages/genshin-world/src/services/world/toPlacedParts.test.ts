@@ -1,6 +1,7 @@
 import type { LandmarkModel } from "#src/models/world/LandmarkModel";
 import type { Loft } from "genshin-engine";
 
+import { PartLight } from "#src/models/world/PartLight";
 import { toPlacedParts } from "#src/services/world/toPlacedParts";
 import { takeOne } from "@esposter/shared";
 import { describe, expect, test } from "vitest";
@@ -17,7 +18,7 @@ describe(toPlacedParts, () => {
   test("stands every place of a sculpted part on the one geometry", () => {
     expect.hasAssertions();
 
-    const { glowing, plain } = toPlacedParts({
+    const placedParts = toPlacedParts({
       parts: {
         [MESH]: {
           stacks: [
@@ -35,9 +36,9 @@ describe(toPlacedParts, () => {
       placements: [placement, { ...placement, position: [1, 0, 0] }],
     });
 
-    expect(glowing).toHaveLength(0);
-    expect(plain).toHaveLength(1);
-    expect(takeOne(plain).matrices).toHaveLength(2);
+    expect(placedParts[PartLight.Glowing]).toHaveLength(0);
+    expect(placedParts[PartLight.Plain]).toHaveLength(1);
+    expect(takeOne(placedParts[PartLight.Plain]).matrices).toHaveLength(2);
   });
 
   test("keeps the lofts a body walks through apart from the solid ones", () => {
@@ -56,7 +57,7 @@ describe(toPlacedParts, () => {
       ],
       rotation: [0, 0, 0, 1],
     };
-    const { plain } = toPlacedParts({
+    const { [PartLight.Plain]: plain } = toPlacedParts({
       parts: { [MESH]: { lofts: [loft, { ...loft, isPassable: true }] } },
       placements: [placement],
     });

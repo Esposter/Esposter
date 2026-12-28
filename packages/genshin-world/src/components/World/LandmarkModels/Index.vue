@@ -8,14 +8,16 @@ import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { LandmarkCollider, LightUniforms, PlacedGeometry } from "genshin-engine";
 import type { BatchedMesh, DataTexture } from "three";
 
+import { PartLight } from "#src/models/world/PartLight";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { checkIsModelledLandmark } from "#src/services/world/checkIsModelledLandmark";
 import { createLandmarkModelGeometries } from "#src/services/world/createLandmarkModelGeometries";
+import { createPartMaterials } from "#src/services/world/createPartMaterials";
+import { createPartMeshes } from "#src/services/world/createPartMeshes";
 import { getExportedLandmarkIds } from "#src/services/world/getExportedLandmarkIds";
 import { takeOne } from "@esposter/shared";
 import { watchImmediate } from "@vueuse/core";
-import { createPlacedMesh, createToonMaterial } from "genshin-engine";
 import { Matrix4 } from "three";
 import { computed, onUnmounted, shallowRef } from "vue";
 import { SceneGroup, SceneObject, useSceneOwned } from "vue-threejs-headless";
@@ -53,18 +55,15 @@ const {
   sceneExportMap,
 } = defineProps<Props>();
 const { own } = useSceneOwned();
-// The models are drawn in the colours their parts carry, and the game outlines its characters and not what they visit
-const modelOptions = { isOutlined: false, isVertexColors: true, lightUniforms, rampTexture };
-const modelMaterial = own(createToonMaterial(modelOptions));
-const glowingModelMaterial = own(createToonMaterial({ ...modelOptions, isGlowing: true }));
+const modelMaterials = createPartMaterials({ lightUniforms, rampTexture });
+for (const modelMaterial of Object.values(modelMaterials)) own(modelMaterial);
 // Each model's geometries, built once as the first landmark drawn as it comes in reach
 const modelGeometriesMap = new Map<LandmarkModelId, ReturnType<typeof createLandmarkModelGeometries>>();
 const getModelGeometries = (modelId: LandmarkModelId, model: LandmarkModel) => {
   let geometries = modelGeometriesMap.get(modelId);
   if (!geometries) {
     geometries = createLandmarkModelGeometries(model);
-    own(geometries.plain);
-    if (geometries.glowing) own(geometries.glowing);
+    for (const geometry of geometries.values()) own(geometry);
     modelGeometriesMap.set(modelId, geometries);
   }
   return geometries;
@@ -95,17 +94,18 @@ const stoodLandmarks = computed(() => {
     rotation,
   }));
 });
-const toPlacedModels = (
-  landmarks: typeof stoodLandmarks.value,
-): Record<keyof ReturnType<typeof createLandmarkModelGeometries>, PlacedGeometry[]> => {
-  const placedModels: Record<"glowing" | "plain", PlacedGeometry[]> = { glowing: [], plain: [] };
+const toPlacedModels = (landmarks: typeof stoodLandmarks.value): Record<PartLight, PlacedGeometry[]> => {
+  const placedModels: Record<PartLight, PlacedGeometry[]> = {
+    [PartLight.Glowing]: [],
+    [PartLight.Plain]: [],
+    [PartLight.Shining]: [],
+  };
   for (const [modelId, modelLandmarks] of Map.groupBy(landmarks, (landmark) => landmark.modelId)) {
-    const { glowing, plain } = getModelGeometries(modelId, takeOne(modelLandmarks).model);
+    const lightGeometryMap = getModelGeometries(modelId, takeOne(modelLandmarks).model);
     const matrices = modelLandmarks.map(({ height, position: { x, z }, rotation }) =>
       new Matrix4().makeRotationY(rotation).setPosition(x, height, z),
     );
-    if (glowing) placedModels.glowing.push({ geometry: glowing, matrices });
-    placedModels.plain.push({ geometry: plain, matrices });
+    for (const [light, geometry] of lightGeometryMap) placedModels[light].push({ geometry, matrices });
   }
   return placedModels;
 };
@@ -117,13 +117,10 @@ const drawKindModels = (landmarks: typeof stoodLandmarks.value) => {
     landmarks.filter(({ isDrawn }) => isDrawn),
     ({ kind }) => kind,
   );
-  kindModelsList.value = Array.from(kindLandmarksMap, ([kind, kindLandmarks]) => {
-    const { glowing, plain } = toPlacedModels(kindLandmarks);
-    const mesh = createPlacedMesh(plain, modelMaterial);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    return { kind, meshes: glowing.length > 0 ? [mesh, createPlacedMesh(glowing, glowingModelMaterial)] : [mesh] };
-  });
+  kindModelsList.value = Array.from(kindLandmarksMap, ([kind, kindLandmarks]) => ({
+    kind,
+    meshes: createPartMeshes(toPlacedModels(kindLandmarks), modelMaterials),
+  }));
 };
 // The meshes are built again only as a landmark comes, goes or is stood anew, by a key of what places each, and never
 // In a computed. A build is timed as the load step `landmark-models`
@@ -132,7 +129,10 @@ watchImmediate(
   () => {
     const start = performance.now();
     drawKindModels(stoodLandmarks.value);
-    landmarkCollider.syncPlacedGeometries("landmark-models", toPlacedModels(stoodLandmarks.value).plain);
+    landmarkCollider.syncPlacedGeometries(
+      "landmark-models",
+      Object.values(toPlacedModels(stoodLandmarks.value)).flat(),
+    );
     performance.measure(`${LOAD_STEP_MEASURE_PREFIX}landmark-models`, { start });
   },
 );

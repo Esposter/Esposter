@@ -12,12 +12,13 @@ export const shadersCommand: SubCommandsDef[string] = defineCommand({
       required: true,
       type: "positional",
     },
+    material: { description: "One material by its name, whose own shader alone to export", type: "string" },
   },
   meta: {
     description: "Export the shaders a component's materials draw with, and disassemble their programs",
     name: "shaders",
   },
   run: async ({ args }) => {
-    console.log((await extractComponentShaders(parseDerivedAssetComponent(args.component))).join("\n"));
+    console.log((await extractComponentShaders(parseDerivedAssetComponent(args.component), args.material)).join("\n"));
   },
 });

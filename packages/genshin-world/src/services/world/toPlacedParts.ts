@@ -1,15 +1,20 @@
 import type { LandmarkModel } from "#src/models/world/LandmarkModel";
-import type { PlacedGeometry } from "genshin-engine";
+import type { Loft, PlacedGeometry } from "genshin-engine";
 
+import { PartLight } from "#src/models/world/PartLight";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { createLoftsGeometry, createStacksGeometry } from "genshin-engine";
 import { Matrix4, Quaternion, Vector3 } from "three";
 
+const getLoftLight = ({ glow, shine }: Loft): PartLight => {
+  if (shine) return PartLight.Shining;
+  return glow ? PartLight.Glowing : PartLight.Plain;
+};
 // The geometry of each part a record holds and the places it stands, built once however many those are, a part no place
-// Stands left out. The lofts that glow, a part's windows and lamps, are a geometry of their own beside the rest of it,
-// Since they alone hold the light they give off, and so are the lofts the body walks through. A place whose part the
-// Record does not hold is a broken record, so it is an error rather than a part left out
-export const toPlacedParts = ({ parts, placements }: LandmarkModel): Record<"glowing" | "plain", PlacedGeometry[]> => {
+// Stands left out. The lofts of each light are a geometry of their own, since only those that give any off hold it, and
+// So are the lofts the body walks through. A place whose part the record does not hold is a broken record, so it is an
+// Error rather than a part left out
+export const toPlacedParts = ({ parts, placements }: LandmarkModel): Record<PartLight, PlacedGeometry[]> => {
   const meshMatricesMap = new Map<string, Matrix4[]>();
   for (const { mesh, position, rotation, scale } of placements) {
     if (!parts[mesh])
@@ -23,22 +28,21 @@ export const toPlacedParts = ({ parts, placements }: LandmarkModel): Record<"glo
     matrices.push(matrix);
     meshMatricesMap.set(mesh, matrices);
   }
-  const glowing: PlacedGeometry[] = [];
-  const plain: PlacedGeometry[] = [];
+  const placedParts: Record<PartLight, PlacedGeometry[]> = {
+    [PartLight.Glowing]: [],
+    [PartLight.Plain]: [],
+    [PartLight.Shining]: [],
+  };
   for (const [mesh, matrices] of meshMatricesMap) {
     const part = parts[mesh];
     if (!part) continue;
     if ("stacks" in part) {
-      plain.push({ geometry: createStacksGeometry(part.stacks), matrices });
+      placedParts[PartLight.Plain].push({ geometry: createStacksGeometry(part.stacks), matrices });
       continue;
     }
-    const glowingLofts = part.lofts.filter(({ glow }) => glow);
-    const solidLofts = part.lofts.filter(({ glow, isPassable }) => !glow && !isPassable);
-    const passableLofts = part.lofts.filter(({ glow, isPassable }) => !glow && isPassable);
-    if (glowingLofts.length > 0) glowing.push({ geometry: createLoftsGeometry(glowingLofts), matrices });
-    if (solidLofts.length > 0) plain.push({ geometry: createLoftsGeometry(solidLofts), matrices });
-    if (passableLofts.length > 0)
-      plain.push({ geometry: createLoftsGeometry(passableLofts), isPassable: true, matrices });
+    for (const [light, lightLofts] of Map.groupBy(part.lofts, getLoftLight))
+      for (const [isPassable, lofts] of Map.groupBy(lightLofts, (loft) => Boolean(loft.isPassable)))
+        placedParts[light].push({ geometry: createLoftsGeometry(lofts), ...(isPassable && { isPassable }), matrices });
   }
-  return { glowing, plain };
+  return placedParts;
 };

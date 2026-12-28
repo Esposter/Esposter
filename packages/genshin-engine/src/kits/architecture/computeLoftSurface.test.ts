@@ -92,4 +92,20 @@ describe(computeLoftSurface, () => {
       [1, 2, 3],
     ]);
   });
+
+  test("holds a crystal's shine at each of its corners, and none where no loft shines", () => {
+    expect.hasAssertions();
+
+    const shine: Loft["shine"] = { color: [1, 2, 3], rimColor: [4, 5, 6], rimPower: 7 };
+    const { shineRims, shines } = computeLoftSurface([box, { ...box, shine }]);
+    const vertex = 24;
+
+    expect([...(shines?.slice(0, 3) ?? [])]).toStrictEqual([0, 0, 0]);
+    expect([...(shines?.slice(vertex * 3, vertex * 3 + 3) ?? [])]).toStrictEqual(shine.color);
+    expect([...(shineRims?.slice(vertex * 4, vertex * 4 + 4) ?? [])]).toStrictEqual([
+      ...shine.rimColor,
+      shine.rimPower,
+    ]);
+    expect(computeLoftSurface([box])).not.toHaveProperty("shines");
+  });
 });

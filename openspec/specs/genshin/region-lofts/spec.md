@@ -106,6 +106,23 @@ A part's windows and lamps SHALL give off light at night and none by day, and SH
 - **THEN** it is brightest at the lamp and falls with the distance
 - **AND** there is none at the end of its reach
 
+### Requirement: A crystal shines at every hour
+
+A crystal the game draws with a light of its own SHALL give off that light by day and by night, passing into its rim's glow toward the edges it is seen at, and no other surface of its part SHALL shine.
+
+#### Scenario: Holds a crystal's shine on the lofts of its own faces alone
+
+- **GIVEN** a part of which some faces are a crystal's
+- **WHEN** it is fitted as lofts
+- **THEN** the lofts of those faces hold its shine
+- **AND** the others hold none
+
+#### Scenario: Gives a crystal's edges its rim's glow, over the colour painted there
+
+- **GIVEN** a crystal with a rim's glow
+- **WHEN** the light it gives off is read
+- **THEN** its edges glow in the rim's colour over the colour painted there
+
 ### Requirement: A window shows the room behind it
 
 A window SHALL show its room as bright as the room's own picture allows, and SHALL be lit by no light that does not come on with the night.

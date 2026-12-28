@@ -1,4 +1,4 @@
-import type { Loft, LoftRing } from "genshin-engine";
+import type { Loft, LoftRing, LoftShine } from "genshin-engine";
 
 import { transformTupleShape } from "#src/models/scene/transformTupleShape";
 import { z } from "zod";
@@ -11,6 +11,12 @@ const loftRingSchema = z.tuple([
   z.number(),
 ]) satisfies z.ZodType<LoftRing>;
 
+const loftShineSchema = z.object({
+  color: transformTupleShape.position,
+  rimColor: transformTupleShape.position,
+  rimPower: z.number().positive(),
+}) satisfies z.ZodType<LoftShine>;
+
 export const loftSchema = z.object({
   color: z.int().nonnegative(),
   faces: z.array(z.int().nonnegative()).optional(),
@@ -19,6 +25,7 @@ export const loftSchema = z.object({
   outline: z.array(z.tuple([z.number(), z.number()])).min(3),
   rings: z.array(loftRingSchema).min(1),
   rotation: transformTupleShape.rotation,
+  shine: loftShineSchema.optional(),
   upColor: z.int().nonnegative().optional(),
 }) satisfies z.ZodType<Loft>;
 // A region's lofts record as the publish writes it: each part as the lofts it is drawn from, keyed by the

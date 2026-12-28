@@ -23,6 +23,9 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
   });
   const colors = new Float32Array(vertexCount * 3);
   const glows = lofts.some(({ glow }) => glow) ? new Float32Array(vertexCount * 3) : undefined;
+  const isShining = lofts.some(({ shine }) => shine);
+  const shines = isShining ? new Float32Array(vertexCount * 3) : undefined;
+  const shineRims = isShining ? new Float32Array(vertexCount * 4) : undefined;
   const faceIndices = new Uint32Array(triangleCount);
   const indices = new Uint32Array(triangleCount * 3);
   const normals = new Float32Array(vertexCount * 3);
@@ -44,7 +47,7 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
     vertex++;
   };
   for (const [index, loft] of lofts.entries()) {
-    const { glow, outline, rings } = loft;
+    const { glow, outline, rings, shine } = loft;
     const cornerCount = outline.length;
     const sideCount = getLoftFaceCount(loft) - 2;
     rotation.fromArray(loft.rotation).normalize();
@@ -84,6 +87,11 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
         normal.toArray(normals, (start + offset) * 3);
         color.toArray(colors, (start + offset) * 3);
         if (glow) glows?.set(glow, (start + offset) * 3);
+        if (shine) {
+          shines?.set(shine.color, (start + offset) * 3);
+          shineRims?.set(shine.rimColor, (start + offset) * 4);
+          shineRims?.fill(shine.rimPower, (start + offset) * 4 + 3, (start + offset) * 4 + 4);
+        }
       }
       for (let offset = 1; offset + 1 < count; offset++) {
         indices[triangle * 3] = start;
@@ -94,5 +102,13 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
       }
     }
   }
-  return { colors, faceIndices, ...(glows && { glows }), indices, normals, positions };
+  return {
+    colors,
+    faceIndices,
+    ...(glows && { glows }),
+    indices,
+    normals,
+    positions,
+    ...(shines && shineRims && { shineRims, shines }),
+  };
 };

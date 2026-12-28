@@ -45,6 +45,10 @@ const GLOW_WEIGHTS: readonly Vector[] = [
 interface FittedPiece extends FittedLoft, LoftPieceError {
   faceIndices: number[];
 }
+const toMeanLight = (lights: readonly Vector[]): Vector => {
+  const meanLight = computeMeanVector(lights);
+  return mapVector((channel) => roundFitted(meanLight[channel]));
+};
 // How far a loft may lie from a surface this large
 const getTolerance = (area: number): number => Math.max(LOFT_MIN_TOLERANCE, LOFT_TOLERANCE_SHARE * Math.sqrt(area));
 // A mesh, such as a building's or a cliff's, as lofts, a piece at a time: the pieces its triangles join into
@@ -52,8 +56,8 @@ const getTolerance = (area: number): number => Math.max(LOFT_MIN_TOLERANCE, LOFT
 // Pipe or a wall round an arch. `readFacePaint` gives what is drawn at a point on a face of the mesh, the face by its
 // Index, the point by its weights over the face's corners and its height by the face's normal's. Each loft is drawn in
 // The mean colour of its piece, the faces that look up in the mean of their own, where snow lies, and gives off its
-// Piece's mean light. Faces that glow are pieces of their own, so a window is not spread over its wall. A piece too
-// Small to be seen on its mesh is left out. No vertex of the mesh is kept
+// Piece's mean light. Faces that glow or shine are pieces of their own, so a window is not spread over its wall. A
+// Piece too small to be seen on its mesh is left out. No vertex of the mesh is kept
 export const fitMeshLofts = (
   vertices: readonly Vector[],
   faces: readonly Vector[],
@@ -113,10 +117,13 @@ export const fitMeshLofts = (
     }
     return pieces;
   };
+  const getFaceLight = (face: number): string => {
+    const paints = GLOW_WEIGHTS.map((weights) => readFacePaint(face, weights, 0));
+    const isGlowing = paints.some(({ glow }) => glow.some((channel) => channel > 0));
+    return `${isGlowing}/${paints.some(({ shine }) => shine)}`;
+  };
   const components = splitMeshComponents(vertices, faces).flatMap((faceIndices) => [
-    ...Map.groupBy(faceIndices, (face) =>
-      GLOW_WEIGHTS.some((weights) => readFacePaint(face, weights, 0).glow.some((channel) => channel > 0)),
-    ).values(),
+    ...Map.groupBy(faceIndices, getFaceLight).values(),
   ]);
   const color = new Color();
   const toHex = (paints: readonly SurfacePaint[]): number =>
@@ -135,12 +142,20 @@ export const fitMeshLofts = (
       const ups = paints.filter(({ isUp }) => isUp);
       const sideColor = toHex(sides.length > 0 ? sides : ups);
       const upColor = toHex(ups.length > 0 ? ups : sides);
-      const meanGlow = computeMeanVector(paints.map((paint) => paint.glow));
-      const glow = mapVector((channel) => roundFitted(meanGlow[channel]));
+      const glow = toMeanLight(paints.map((paint) => paint.glow));
+      const shines = paints.flatMap((paint) => (paint.shine ? [paint.shine] : []));
+      const [firstShine] = shines;
       return {
         color: sideColor,
         ...(upColor !== sideColor && { upColor }),
         ...(glow.some((channel) => channel > 0) && { glow }),
+        ...(firstShine && {
+          shine: {
+            color: toMeanLight(shines.map((shine) => shine.color)),
+            rimColor: toMeanLight(shines.map(({ rimColor }) => rimColor)),
+            rimPower: firstShine.rimPower,
+          },
+        }),
         ...loft,
       };
     });

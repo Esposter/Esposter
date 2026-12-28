@@ -1,5 +1,6 @@
 import type { SurfacePaint } from "#src/models/genshinAssets/fit/SurfacePaint";
 import type { Vector } from "#src/models/shared/Vector";
+import type { Loft } from "genshin-engine";
 
 import { createSurfaceDistance } from "#src/services/genshinAssets/fit/createSurfaceDistance";
 import { fitMeshLofts } from "#src/services/genshinAssets/fit/fitMeshLofts";
@@ -88,5 +89,19 @@ describe(fitMeshLofts, () => {
     expect(lofts.filter(({ glow }) => !glow).map(({ color, upColor }) => ({ color, upColor }))).toStrictEqual([
       { color: 0xff0000, upColor: 0xffffff },
     ]);
+  });
+
+  test("holds a crystal's shine on the lofts of its own faces alone", () => {
+    expect.hasAssertions();
+
+    const { faces, vertices } = toMesh(new BoxGeometry(4, 10, 6));
+    const shine: Loft["shine"] = { color: [0, 1, 2], rimColor: [1, 2, 3], rimPower: 2 };
+    const lofts = fitMeshLofts(vertices, faces, (face) => ({
+      ...readWhite(),
+      ...(face >= faces.length / 2 && { shine }),
+    }));
+    const shines = lofts.map((loft) => loft.shine);
+
+    expect(new Set(shines)).toStrictEqual(new Set([shine, undefined]));
   });
 });

@@ -8,6 +8,7 @@ import { GLOW_ATTRIBUTE } from "#src/nodes/constants";
 import { createMaterialDetail } from "#src/nodes/createMaterialDetail";
 import { createObjectSurfaceNode } from "#src/nodes/createObjectSurfaceNode";
 import { createRimNode } from "#src/nodes/createRimNode";
+import { createShineNode } from "#src/nodes/createShineNode";
 import { createWetDarkeningNode } from "#src/nodes/createWetDarkeningNode";
 import { createWetSheenNode } from "#src/nodes/createWetSheenNode";
 import { Color } from "three";
@@ -43,6 +44,7 @@ export const createToonMaterial = ({
   isGlowing = false,
   isObjectSurface = false,
   isOutlined = true,
+  isShining = false,
   isVertexColors = false,
   lampLightNode,
   lightUniforms,
@@ -55,11 +57,12 @@ export const createToonMaterial = ({
   );
   const surfaceNode = isObjectSurface ? createObjectSurfaceNode() : createMaterialSurfaceNode(color, detail);
   toonMaterial.colorNode = surfaceNode.mul(createWetDarkeningNode(lightUniforms));
-  // The rim and the wet sheen, and what the lamps add while they are lit: the light a part gives off, and theirs on its
-  // Own colour
+  // The rim and the wet sheen, a crystal's own light, and what the lamps add while they are lit: the light a part gives
+  // Off, and theirs on its own colour
   let emissiveNode: Node<"vec3"> = createRimNode(lightUniforms).add(createWetSheenNode(lightUniforms));
   if (isGlowing)
     emissiveNode = emissiveNode.add(attribute<"vec3">(GLOW_ATTRIBUTE, "vec3").mul(lightUniforms.lampStrength));
+  if (isShining) emissiveNode = emissiveNode.add(createShineNode());
   if (lampLightNode) {
     const partLightNode = lampLightNode.mul(surfaceNode.rgb).mul(lightUniforms.lampStrength);
     emissiveNode = emissiveNode.add(
