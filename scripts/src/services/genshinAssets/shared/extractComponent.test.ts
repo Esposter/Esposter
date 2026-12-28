@@ -45,6 +45,7 @@ vi.mock(import("#src/services/genshinAssets/shared/constants"), async (importOri
     ANIMESTUDIO_TOOL: { name: "AnimeStudio", path: joinPath(EXTRACTION_ROOT, "AnimeStudio.CLI") },
     CAB_MAP_PATH: joinPath(EXTRACTION_ROOT, "gi_map.bin"),
     EXTRACTED_DIRECTORY: joinPath(EXTRACTION_ROOT, "extracted"),
+    LAYOUT_STORES_DIRECTORY: joinPath(EXTRACTION_ROOT, "layouts"),
   };
 });
 

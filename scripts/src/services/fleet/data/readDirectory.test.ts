@@ -29,6 +29,19 @@ describe(readDirectory, () => {
     expect(files).toStrictEqual([{ name: TEST_FILENAME, sha256, size: 0 }]);
   });
 
+  test("a link to a folder is listed as the folder", async () => {
+    expect.hasAssertions();
+
+    const directory = join(getDirectory(), "a");
+    const target = join(getDirectory(), "b");
+    await mkdir(directory);
+    await mkdir(target);
+    await symlink(target, join(directory, "link"), "junction");
+    const { directories } = await readDirectory(directory);
+
+    expect(directories).toStrictEqual(["link"]);
+  });
+
   test("a file changed within the racy window is hashed again on the next listing", async () => {
     expect.hasAssertions();
 

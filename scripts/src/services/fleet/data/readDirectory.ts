@@ -18,6 +18,8 @@ const digestCacheSchema = z.record(z.string(), z.hash("sha256"));
 // A coarse timestamp can cover two seconds. Only trust changes older than that at the start of the listing.
 const CHANGE_WINDOW_SECONDS = 2;
 // List regular files by content and size, and collect child directory names. Digest one bounded batch at a time.
+// A link to a folder is listed as the folder, since a component's layout holds each block as a link; one to a file is
+// Omitted
 // A missing directory lists as empty
 export const readDirectory = async (absoluteDirectory: string): Promise<DirectoryContents> => {
   const contents: DirectoryContents = { directories: [], files: [] };
@@ -51,7 +53,8 @@ export const readDirectory = async (absoluteDirectory: string): Promise<Director
     batch = [];
   };
   for await (const entry of directory)
-    if (entry.isDirectory()) contents.directories.push(entry.name);
+    if (entry.isDirectory() || (entry.isSymbolicLink() && checkIsDirectory(join(absoluteDirectory, entry.name))))
+      contents.directories.push(entry.name);
     else if (entry.isFile()) {
       batch.push(entry);
       if (batch.length === STAT_CONCURRENCY) await flush();

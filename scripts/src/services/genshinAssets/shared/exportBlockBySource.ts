@@ -4,16 +4,15 @@ import type { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { AnimeStudioGroupType } from "#src/models/genshinAssets/shared/AnimeStudioGroupType";
 import {
   ANIMESTUDIO_UNPARSED_SUFFIX,
-  EXPORT_MOVE_LOCK_ATTEMPTS,
-  EXPORT_MOVE_LOCK_RETRY_MS,
   GENSHIN_ANIMESTUDIO_OPTIONS,
   INSTALLED_BLOCKS_DIRECTORY,
   SOURCE_EXPORT_SUFFIX,
 } from "#src/services/genshinAssets/shared/constants";
+import { moveUnlessLocked } from "#src/services/genshinAssets/shared/moveUnlessLocked";
 import { runAnimeStudioAsync } from "#src/services/recreation/animeStudio/runAnimeStudioAsync";
-import { getResultAsync, noop, settleAll, sleep } from "@esposter/shared";
+import { settleAll } from "@esposter/shared";
 import { existsSync } from "node:fs";
-import { readdir, rename, rm } from "node:fs/promises";
+import { readdir, rm } from "node:fs/promises";
 import { basename, join } from "node:path";
 
 // One block's objects of a type exported into `<directory>/<block>/<type>/<file>/`, a folder per file (its CAB,
@@ -54,15 +53,4 @@ export const exportBlockBySource = async (
     1,
   );
   await rm(sourceDirectory, { recursive: true });
-};
-// Moves a file, retried over the lock Windows holds on it for a moment, since its refusal of a rename is the one thing
-// A retry can change. Any other failure, and a lock still held after the last attempt, is thrown as it was
-const moveUnlessLocked = async (from: string, to: string, attempt = 1): Promise<void> => {
-  const result = await getResultAsync(() => rename(from, to));
-  await result.match(noop, async (error) => {
-    const isLocked = "code" in error && (error.code === "EPERM" || error.code === "EBUSY");
-    if (!isLocked || attempt >= EXPORT_MOVE_LOCK_ATTEMPTS) throw error;
-    await sleep(EXPORT_MOVE_LOCK_RETRY_MS);
-    await moveUnlessLocked(from, to, attempt + 1);
-  });
 };

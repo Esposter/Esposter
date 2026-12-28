@@ -35,6 +35,9 @@ import { dirname, join } from "node:path";
 // What the game's own files are exported into: scratch like every other, kept outside the repository and never
 // Shipped. Only the parameters `fit` writes from them, which are ours, enter a package
 export const EXTRACTED_DIRECTORY: string = join(PARITY_DIRECTORY, "extracted");
+// The layout dump of each of the game's blocks, which every component's layout folder links into. It stands beside the
+// Extracted folder, so a copy to another machine takes each component's blocks once, through its links
+export const LAYOUT_STORES_DIRECTORY: string = join(PARITY_DIRECTORY, "layouts");
 export const ASSET_MAP_NAME = "gi_map";
 // The asset map AnimeStudio writes, about a gigabyte of JSON, and the name, type and block of each entry pulled out of
 // It as tab separated lines, which a component's search reads in seconds

@@ -13,16 +13,16 @@ import {
   EXPORTED_ASSET_TYPES,
   GENSHIN_ANIMESTUDIO_OPTIONS,
   INSTALLED_BLOCKS_DIRECTORY,
-  LAYOUT_ASSET_TYPES,
 } from "#src/services/genshinAssets/shared/constants";
 import { DerivedAssetComponentMap } from "#src/services/genshinAssets/shared/DerivedAssetComponentMap";
-import { exportBlocksBySource } from "#src/services/genshinAssets/shared/exportBlocksBySource";
+import { dumpBlockLayouts } from "#src/services/genshinAssets/shared/dumpBlockLayouts";
 import { getClosureRoots } from "#src/services/genshinAssets/shared/getClosureRoots";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readAssetBlocks } from "#src/services/genshinAssets/shared/readAssetBlocks";
 import { readComponentRoots } from "#src/services/genshinAssets/shared/readComponentRoots";
 import { readRootFiles } from "#src/services/genshinAssets/shared/readRootFiles";
 import { readSceneLayout } from "#src/services/genshinAssets/shared/readSceneLayout";
+import { removeUnlinkedLayoutStores } from "#src/services/genshinAssets/shared/removeUnlinkedLayoutStores";
 import { resolveObjectPointer } from "#src/services/genshinAssets/shared/resolveObjectPointer";
 import { reviveSourcePathId } from "#src/services/genshinAssets/shared/reviveSourcePathId";
 import { selectStreamedMeshNames } from "#src/services/genshinAssets/shared/selectStreamedMeshNames";
@@ -74,18 +74,8 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
     { assets: directory.assets, layout: directory.layout, world: directory.world },
     async (staged) => {
       const stagedDirectory = { ...directory, ...staged };
-      // A block's layout is dumped once, however many roots and derived prefabs name it
-      const dumpedBlocks = new Set<string>();
-      const dumpLayouts = async (blocks: readonly string[]): Promise<void> => {
-        const undumpedBlocks = [...new Set(blocks)].filter((block) => !dumpedBlocks.has(block));
-        for (const block of undumpedBlocks) dumpedBlocks.add(block);
-        await exportBlocksBySource(
-          undumpedBlocks,
-          LAYOUT_ASSET_TYPES,
-          AnimeStudioExportType.Json,
-          stagedDirectory.layout,
-        );
-      };
+      const dumpLayouts = (blocks: readonly string[]): Promise<void> =>
+        dumpBlockLayouts(blocks, stagedDirectory.layout);
       await dumpLayouts(getClosureRoots(component, componentRoots, options.world).map(({ block }) => block));
       // A capital's or a sub-area's open world is derived before the closure.
       // The prefabs it places are roots the closure starts from.
@@ -189,5 +179,6 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
     producerPaths: EXTRACT_PRODUCER_PATHS,
     tools: [ANIMESTUDIO_TOOL],
   });
+  await removeUnlinkedLayoutStores();
   return report;
 };
