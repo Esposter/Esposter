@@ -89,7 +89,7 @@ catalog:
   "@tiptap/vue-3": ^3.35.3
   "@trpc/client": ^11.37.2
   "@trpc/server": ^11.37.2
-  "@tsdown/css": ^0.23.12
+  "@tsdown/css": ^0.23.13
   "@tsrs/win32-x64": ^7.1.0
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
@@ -180,7 +180,7 @@ catalog:
   three: ^0.188.0
   three-mesh-bvh: ^0.10.1
   tinybench: ^6.2.6
-  tsdown: ^0.23.12
+  tsdown: ^0.23.13
   tsrs: ^7.1.0
   type-fest: ^6.0.3
   unicode-emoji-json: ^0.9.0
