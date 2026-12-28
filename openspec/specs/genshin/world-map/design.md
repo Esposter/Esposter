@@ -13,7 +13,12 @@ flowchart TD
   Z -->|no| ERR[Region left undrawn]
   Z -->|yes, still wanted| USE[Landmarks built by their kits]
   R -->|out of reach| DROP[Region released]
+  R --> G["Ground pieces in reach"]
+  G -->|"in a region containing the camera"| WAIT["Count pending reads toward readiness"]
+  G -->|"left behind during travel"| CACHE["Finish and keep the result for a return trip"]
 ```
+
+The loader keeps all pending ground requests until they finish. At each reach check it rebuilds the set of keys the current view needs, including keys already being fetched. Only pending keys in that set hold the loading screen. Two distant areas in one region can therefore load independently, and a return trip can wait on the original request.
 
 - **The catalogue follows the game's hierarchy.** It runs region, then area, then subarea, with the names the game and its wiki use, and an area's subregion where it has one, such as Liyue's Chenyu Vale or Sumeru's Dharma Forest. Windrise is a subarea of Galesong Hill in Mondstadt (its wiki infobox gives "area = Galesong Hill", `{cache-root}/genshin-wiki/Page_Windrise.json`, wikitext line 8; `packages/genshin-world/src/data/catalogue.json`). The catalogue is the file people edit, its outlines and its subareas' kinds of ground aside, published by `genshin:data authored` as the `catalogue/catalogue` record of the [hosted game data](../hosted-game-data/design.md) (`scripts/src/services/gameData/readAuthoredGameData.ts`). The world's screen reads it before it opens, since every view needs it, parsed against its schema as it arrives (`readCatalogue`, `packages/genshin-world/src/services/world/readCatalogue.ts`), and hands it to each view that reads it: the region data's reach, the weather, the map, the minimap and the jumps.
 - **Layers for places on their own map.** The surface is one layer. The places the game keeps on scenes of their own are layers beside it (`WorldLayer`, `packages/genshin-world/src/models/world/WorldLayer.ts`): Enkanomiya, the Chasm's underground mines, the Sea of Bygone Eras, the Ancient Sacred Mountain, and the Frost Moon that holds its Dark Side, the Lunar Highlands and the Moontide Sea. Each will carry its own terrain, sky and water, entered at its gates. An area is on the surface exactly when the game's open world draws its outline, which `readCatalogue.test.ts` holds, so an area filed on the wrong layer cannot hold its region's ground back.

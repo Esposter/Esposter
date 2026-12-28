@@ -102,6 +102,8 @@ export const useRegionData = (
   const wantedRegionIds = new Set<string>();
   // The regions the camera stands in as of the last check, the only ones the world waits on
   const ownRegionIds = new Set<string>();
+  // A trip can leave a ground piece behind without leaving its region. Only pieces still in reach hold the view.
+  const ownGroundKeys = new Set<string>();
   // Whether the last check ran before the world was ready, so the first check once it is ready makes the held reads
   let isCheckedBeforeReady = false;
   // How much of the regions the camera stands in has arrived, from 0 to 1, by the most of their reads that were ever
@@ -110,9 +112,9 @@ export const useRegionData = (
   const isRegionDataSettled = computed(() => regionDataProgress.value === 1);
   let ownReadCount = 0;
   const settle = () => {
-    const pendingCount =
-      [...pendingRegionIds].filter((id) => ownRegionIds.has(id)).length +
-      [...pendingGroundKeys].filter((key) => ownRegionIds.has(parseGroundPieceKey(key).region)).length;
+    let pendingCount = 0;
+    for (const id of pendingRegionIds) if (ownRegionIds.has(id)) pendingCount++;
+    for (const key of pendingGroundKeys) if (ownGroundKeys.has(key)) pendingCount++;
     ownReadCount = pendingCount === 0 ? 0 : Math.max(ownReadCount, pendingCount);
     regionDataProgress.value = pendingCount === 0 ? 1 : 1 - pendingCount / ownReadCount;
   };
@@ -173,16 +175,19 @@ export const useRegionData = (
     ownRegionIds.clear();
     for (const { areas, id } of catalogue.regions)
       if (areas.some(({ outline }) => computeOutlineDistance(outline, x, z) === 0)) ownRegionIds.add(id);
+    ownGroundKeys.clear();
     for (const key of selectGroundKeysInReach(catalogue.regions, groundKeys, x, z)) {
-      if (regionGroundMap.has(key) || pendingGroundKeys.has(key) || !checkIsReadNow(parseGroundPieceKey(key).region))
-        continue;
+      if (regionGroundMap.has(key)) continue;
+      const { region } = parseGroundPieceKey(key);
+      if (ownRegionIds.has(region)) ownGroundKeys.add(key);
+      if (pendingGroundKeys.has(key) || !checkIsReadNow(region)) continue;
       requestLoad(
         pendingGroundKeys,
         key,
         async () => {
           const [ground, sharedGround] = await Promise.all([
             readGameData(gameDataBaseUrl, key, regionGroundSchema),
-            requestSharedGround(parseGroundPieceKey(key).region),
+            requestSharedGround(region),
           ]);
           return { ...toLaidGround(key, ground, catalogue.regions), ...sharedGround };
         },

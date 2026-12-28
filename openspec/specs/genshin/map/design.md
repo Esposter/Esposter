@@ -16,7 +16,7 @@ flowchart TD
   POSE --> CLOSE["The map closes to the world"]
   CLOSE --> FADE["Loading screen fades in<br/>the land's emblem, a tip, its marks pale"]
   FADE -->|"it covers the view"| PLACE["Character placed on the ground<br/>the camera behind it"]
-  PLACE --> HOLD["Loading screen holds<br/>its marks lit as the camera's regions arrive"]
+  PLACE --> HOLD["Wait for the camera's regions<br/>and their ground pieces in reach"]
   HOLD -->|"settled, a failed read counting"| IN["It fades out over the world"]
 ```
 

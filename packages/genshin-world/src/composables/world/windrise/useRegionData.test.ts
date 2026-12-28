@@ -1,5 +1,6 @@
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
+import type { RegionGround } from "#src/models/world/RegionGround";
 import type { GroundPoint } from "genshin-engine";
 import type { PerspectiveCamera } from "three";
 import type { SceneClock } from "vue-threejs-headless";
@@ -12,11 +13,13 @@ import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
+import { readGameData } from "#src/services/data/readGameData";
 import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
+import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { Vector3 } from "three";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 import { ref } from "vue";
@@ -34,10 +37,10 @@ vi.mock(import("vue-threejs-headless"), async (importOriginal) => ({
 }));
 
 vi.mock(import("#src/services/chest/readRegionChestPlaces"));
+vi.mock(import("#src/services/data/readGameData"));
 vi.mock(import("#src/services/data/readRegionPlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
-// No ground piece is laid over either region, so the only reads the camera makes are the regions' own
-vi.mock(import("#src/services/world/selectLaidGroundKeys"), () => ({ selectLaidGroundKeys: () => [] }));
+vi.mock(import("#src/services/world/selectLaidGroundKeys"), () => ({ selectLaidGroundKeys: vi.fn(() => []) }));
 
 // A square of a hundred metres centred on the point
 const createSquare = (x: number, z: number): GroundPoint[] => [
@@ -161,6 +164,60 @@ describe(useRegionData, () => {
       keys: [NEAR_REGION_ID, FAR_REGION_ID],
       nearPlaces: [MATERIAL_SOURCE],
     });
+  });
+
+  test("travel waits for the destination ground and reuses the pending read on return", async () => {
+    expect.hasAssertions();
+
+    const region = RegionId.Fontaine;
+    const departure = "belleau-region";
+    const destination = "beryl-region";
+    const departureKey = GameDataKeys.ground[region][departure];
+    const destinationKey = GameDataKeys.ground[region][destination];
+    const areas = [
+      createArea(departure, createSquare(0, 0)),
+      createArea(destination, createSquare(FAR_POSITION.x, FAR_POSITION.z)),
+    ];
+    const departureRead = Promise.withResolvers<RegionGround>();
+    const destinationRead = Promise.withResolvers<RegionGround>();
+    vi.mocked(selectLaidGroundKeys).mockReturnValueOnce([departureKey, destinationKey]);
+    vi.mocked(readGameData).mockImplementation((_url, key) => {
+      if (key === departureKey) return departureRead.promise;
+      if (key === destinationKey) return destinationRead.promise;
+      return Promise.resolve(undefined);
+    });
+    const { isRegionDataSettled, regionGroundMap } = useRegionData(
+      new Vector3(),
+      "",
+      "game-data",
+      { regions: [{ areas, id: region, name: region }] },
+      ref(true),
+    );
+    renderFrame(onBeforeRender);
+    await flushReads();
+    camera.value = { position: FAR_POSITION };
+    renderFrame(onBeforeRender);
+    await flushReads();
+
+    expect(isRegionDataSettled.value).toBe(false);
+
+    const ground = { base: 0, features: [], hills: [] };
+    destinationRead.resolve(ground);
+    await flushReads();
+
+    expect(isRegionDataSettled.value).toBe(true);
+    expect(regionGroundMap.has(destinationKey)).toBe(true);
+
+    camera.value = { position: { x: 0, z: 0 } };
+    renderFrame(onBeforeRender);
+
+    expect(isRegionDataSettled.value).toBe(false);
+
+    departureRead.resolve(ground);
+    await flushReads();
+
+    expect(isRegionDataSettled.value).toBe(true);
+    expect(vi.mocked(readGameData).mock.calls.filter(([_url, key]) => key === departureKey)).toHaveLength(1);
   });
 
   test("the world is ready without a region in reach that the camera does not stand in", async () => {

@@ -75,6 +75,13 @@ A region's ground SHALL be fetched when the camera comes within reach of one of 
 - **WHEN** the area is checked
 - **THEN** none of its ground pieces is fetched
 
+#### Scenario: Travel leaves a ground request behind in the same region
+
+- **GIVEN** the departure area's ground is still loading
+- **WHEN** the camera moves beyond its reach to another area in the same region
+- **THEN** the destination can settle while the departure request continues
+- **AND** returning before it finishes waits for that same request
+
 ### Requirement: Region failing validation or stalling hides only itself
 
 A region whose data fails validation, or whose data does not answer in time, SHALL be left undrawn while the rest of the continent loads.
