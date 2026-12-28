@@ -3,6 +3,10 @@ import type { FarMatch } from "#src/models/genshinAssets/farModels/FarMatch";
 import { computeFarTints } from "#src/services/genshinAssets/farModels/computeFarTints";
 import { describe, expect, test } from "vitest";
 
+const createMatches = (value: number) => ({
+  b: Array.from({ length: 8 }, (): FarMatch => ({ colour: [1, 1, 1], farColour: [value, value, value] })),
+});
+
 describe(computeFarTints, () => {
   const match: FarMatch = { colour: [1, 0.5, 0.5], farColour: [0.5, 0.5, 0.25] };
   const outlier: FarMatch = { colour: [1, 1, 1], farColour: [1, 0, 0] };
@@ -47,10 +51,6 @@ describe(computeFarTints, () => {
 
   test("a tile its parts are tinted apart is read for none but them", () => {
     expect.hasAssertions();
-
-    const createMatches = (value: number) => ({
-      b: Array.from({ length: 8 }, (): FarMatch => ({ colour: [1, 1, 1], farColour: [value, value, value] })),
-    });
 
     expect(
       computeFarTints([

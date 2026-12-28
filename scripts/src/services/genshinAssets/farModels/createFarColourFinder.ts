@@ -21,7 +21,10 @@ export const createFarColourFinder = (
     mapVector((channel) => farVertices[vertex * FAR_VERTEX_SIZE + offset + channel] ?? 0);
   const cellVerticesMap = Map.groupBy(
     Array.from({ length: farVertices.length / FAR_VERTEX_SIZE }, (_vertex, vertex) => vertex),
-    (vertex) => readVector(vertex, 0).map(toCell).join(),
+    (vertex) =>
+      readVector(vertex, 0)
+        .map((value) => toCell(value))
+        .join(","),
   );
   return (point, normal) => {
     const [x, y, z] = [toCell(point[0]), toCell(point[1]), toCell(point[2])];
