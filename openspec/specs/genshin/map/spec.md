@@ -186,6 +186,13 @@ The map SHALL draw an area not yet lit in the dark with the statue that lights i
 - **THEN** its panel names it
 - **AND** offers no Teleport
 
+#### Scenario: Landmark data changes while the panel is open
+
+- **GIVEN** a selected destination
+- **WHEN** the map receives updated landmark records
+- **THEN** its panel uses the current lock state and confirmation uses the current arrival
+- **AND** if the destination disappears the panel closes and stays closed until another selection
+
 ### Requirement: The map draws the land
 
 The map SHALL draw the land of each lit area, from the world's own ground.
@@ -246,3 +253,9 @@ A pin a player places on the map SHALL be kept until the player removes it.
 - **GIVEN** a pin placed on the map
 - **WHEN** the world is opened again
 - **THEN** the pin stands where it was placed
+
+#### Scenario: A hidden pin is opened by its location
+
+- **GIVEN** a saved pin whose mark is hidden by the domain filter
+- **WHEN** the player selects the same location to the metre and confirms without editing
+- **THEN** the saved pin keeps its name and icon

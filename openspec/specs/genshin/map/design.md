@@ -10,8 +10,9 @@ flowchart TD
   SCR --> OV["Overlay<br/>the map on the player, its names, pointer and controls"]
   REG["Every region's landmarks file, read once"] --> LM["The landmarks a jump lands at"]
   LM --> OV
-  OV -->|"a landmark chosen, on the map or in the jump list"| PANEL["Teleport panel<br/>the area's name, its kind and Teleport"]
-  PANEL -->|"Teleport"| POSE["The jump's pose<br/>the landmark's arrival, facing its turn"]
+  OV -->|"choose a landmark by id"| PANEL["Landmark panel<br/>current name, kind and lock state"]
+  PANEL -->|"unlocked and confirmed"| POSE["The jump's pose<br/>the current arrival, facing its turn"]
+  PANEL -->|"destination removed"| OV
   POSE --> CLOSE["The map closes to the world"]
   CLOSE --> FADE["Loading screen fades in<br/>the land's emblem, a tip, its marks pale"]
   FADE -->|"it covers the view"| PLACE["Character placed on the ground<br/>the camera behind it"]
@@ -41,6 +42,10 @@ flowchart TD
 The map follows the pointer that started a primary-button press. Movement within the threshold leaves the view fixed. Crossing it applies the full displacement from the press and captures that pointer. Leaving the map before capture releases the press. The zoom slider captures its pointer immediately. Each surface ignores other pointers until its own press ends.
 
 Losing capture on the map or slider ends its drag. A child can lose capture as the parent takes it, so each surface handles only its own capture loss. A completed pan still suppresses the click that follows release. An interrupted pan leaves the next click available.
+
+The panel keeps the selected landmark ids in order. When the list changes it reads the current destinations by id. Only the unlocked list supplies a travel action. Losing the last selected destination closes the panel and clears the selection, so a later refresh cannot reopen it.
+
+The pin editor checks the saved pins at the rounded coordinates even when the map hides their marks. A match supplies the saved name and icon. The default star and empty name apply only at an unused location.
 
 ## The jump
 

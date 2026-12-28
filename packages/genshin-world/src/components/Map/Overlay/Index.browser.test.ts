@@ -146,27 +146,52 @@ describe("mapOverlay", () => {
   test("a locked waypoint names itself and offers no Teleport", async () => {
     expect.hasAssertions();
 
-    await renderAt(waypoint, [], [waypoint]);
+    const { rerender } = await renderAt(waypoint, [], [waypoint]);
     await press(document.querySelector(".mark"));
 
     expect(getPanelText()).toContain(ENGLISH_GAME_TEXT[GameTextKey.TeleportWaypoint]);
     expect(document.querySelector(".teleport")).toBeNull();
+
+    await rerender({ lockedLandmarks: [{ ...waypoint }] });
+
+    expect(getPanelText()).toContain(ENGLISH_GAME_TEXT[GameTextKey.TeleportWaypoint]);
+    expect(document.querySelector(".teleport")).toBeNull();
+  });
+
+  test("removing a selected destination closes its panel until it is chosen again", async () => {
+    expect.hasAssertions();
+
+    const { rerender } = await renderAt(waypoint, [waypoint]);
+    await press(document.querySelector(".mark"));
+
+    expect(document.querySelector(".teleport")).not.toBeNull();
+
+    await rerender({ landmarks: [] });
+
+    expect(document.querySelector(".panel")).toBeNull();
+    expect(document.activeElement).toBe(document.querySelector(".map-overlay > .close"));
+
+    await rerender({ landmarks: [waypoint] });
+
+    expect(document.querySelector(".panel")).toBeNull();
   });
 
   test("an unlocked waypoint jumps only after confirmation", async () => {
     expect.hasAssertions();
 
     const onJump = vi.fn<(pose: WorldJumpPose) => void>();
-    await render(MapOverlay, {
+    const { rerender } = await render(MapOverlay, {
       props: { ...props, landmarks: [waypoint], lockedLandmarks: [], onJump, startCentre: waypoint.position },
     });
     await press(document.querySelector(".mark"));
+    const updated = { ...waypoint, arrival: { heightOffset: 2, position: { x: 30, z: -40 }, rotation: Math.PI / 2 } };
+    await rerender({ landmarks: [updated] });
 
     expect(onJump).not.toHaveBeenCalled();
 
     await press(document.querySelector(".teleport"));
 
-    expect(onJump).toHaveBeenCalledExactlyOnceWith(computeJumpPose(waypoint));
+    expect(onJump).toHaveBeenCalledExactlyOnceWith(computeJumpPose(updated));
   });
 
   test("domains only hides the other marks", async () => {
@@ -235,6 +260,26 @@ describe("mapOverlay", () => {
     expect(getElements(".mark")).toHaveLength(1);
   });
 
+  test("confirming a hidden pin at the same metre preserves its name and icon", async () => {
+    expect.hasAssertions();
+
+    const onUpdateMapPins = vi.fn<(mapPins: readonly MapPin[]) => void>();
+    const pin = {
+      kind: MapPinKind.Quest,
+      name: "Camp",
+      x: Math.round(waypoint.position.x),
+      z: Math.round(waypoint.position.z),
+    };
+    await render(MapOverlay, {
+      props: { ...props, landmarks: [], mapPins: [pin], "onUpdate:mapPins": onUpdateMapPins, startCentre: pin },
+    });
+    await press(document.querySelector(".domains-only"));
+    await pressMapCentre();
+    await press([...document.querySelectorAll(".panel button")].at(-1));
+
+    expect(onUpdateMapPins).toHaveBeenCalledExactlyOnceWith([pin]);
+  });
+
   test("a press past the furthest place the save holds a pin offers none", async () => {
     expect.hasAssertions();
 
@@ -250,7 +295,7 @@ describe("mapOverlay", () => {
     expect.hasAssertions();
 
     const neighbour: JumpLandmark = { ...domain, position: waypoint.position };
-    await renderAt(waypoint, [neighbour, waypoint]);
+    const { rerender } = await renderAt(waypoint, [neighbour, waypoint]);
     await press(document.querySelector(".mark"));
 
     expect(document.querySelectorAll(".panel .body > *")).toHaveLength(2);
@@ -258,6 +303,11 @@ describe("mapOverlay", () => {
     expect(getPanelText()).toContain(
       ENGLISH_GAME_TEXT[domain.kind === LandmarkKind.DomainEntrance ? domain.titleTextKey : GameTextKey.Map],
     );
+
+    await rerender({ landmarks: [], lockedLandmarks: [{ ...waypoint }] });
+
+    expect(getPanelText()).toContain(ENGLISH_GAME_TEXT[GameTextKey.TeleportWaypoint]);
+    expect(document.querySelector(".teleport")).toBeNull();
   });
 
   test("a player out of view is pointed to from the edge", async () => {

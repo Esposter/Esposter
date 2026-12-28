@@ -132,7 +132,7 @@ const closePanel = () => {
   selection.value = undefined;
 };
 const chooseLandmarks = (chosenLandmarks: JumpLandmark[]) => {
-  selection.value = { kind: MapSelectionKind.Landmarks, landmarks: chosenLandmarks };
+  selection.value = { kind: MapSelectionKind.Landmarks, landmarkIds: chosenLandmarks.map(({ id }) => id) };
 };
 const choosePin = (pin: MapPin) => {
   selection.value = { kind: MapSelectionKind.Pin, pin };
@@ -141,19 +141,27 @@ const showPlace = ({ x, z }: GroundPoint) => {
   centre.value = { x, z };
   closePanel();
 };
-const chosenLandmarks = computed(() =>
-  selection.value?.kind === MapSelectionKind.Landmarks ? selection.value.landmarks : [],
-);
+// A region read can replace the records while the panel is open. Keep the order of the choices and read their
+// Current lock and arrival from the same records as the map.
+const chosenLandmarks = computed(() => {
+  if (selection.value?.kind !== MapSelectionKind.Landmarks) return [];
+  return selection.value.landmarkIds.flatMap(
+    (id) =>
+      landmarks.find((landmark) => landmark.id === id) ?? lockedLandmarks.find((landmark) => landmark.id === id) ?? [],
+  );
+});
 const chosenLandmark = computed(() => (chosenLandmarks.value.length === 1 ? chosenLandmarks.value[0] : undefined));
-const chosenPin = computed(() => (selection.value?.kind === MapSelectionKind.Pin ? selection.value.pin : undefined));
-const isChosenPinPlaced = computed(() =>
-  mapPins.value.some((mapPin) => chosenPin.value && checkIsSameMapPlace(mapPin, chosenPin.value)),
-);
+const selectedPin = computed(() => (selection.value?.kind === MapSelectionKind.Pin ? selection.value.pin : undefined));
+const placedPin = computed(() => {
+  const pin = selectedPin.value;
+  return pin && mapPins.value.find((mapPin) => checkIsSameMapPlace(mapPin, pin));
+});
+const chosenPin = computed(() => placedPin.value ?? selectedPin.value);
 // The chosen pin is drawn at its place while its panel is open, before it is placed and while the switch hides the rest
 const shownPins = computed(() => {
   const pin = chosenPin.value;
   const pins = isDomainsOnly.value ? [] : mapPins.value;
-  return pin && !pins.some((mapPin) => checkIsSameMapPlace(mapPin, pin)) ? [...pins, pin] : pins;
+  return pin && (isDomainsOnly.value || !placedPin.value) ? [...pins, pin] : pins;
 });
 // A new pin at a place, to the metre, offered in its panel before it is placed, and none where the save holds no pin,
 // Since one pin the save refuses would refuse the whole save
@@ -246,9 +254,10 @@ const areaProgresses = computed(() => areaLabels.value.filter(({ progressSegment
 // A panel gives the focus back to what opened it. Where that is gone with the panel, as a removed pin's row is, the
 // Focus would fall to the page behind the map, so the close button takes it
 watch(
-  selection,
-  (newSelection) => {
-    if (!newSelection && window.document.activeElement === window.document.body) closeButton.value?.focus();
+  [selection, chosenLandmarks],
+  ([newSelection, currentLandmarks]) => {
+    if (newSelection?.kind === MapSelectionKind.Landmarks && currentLandmarks.length === 0) closePanel();
+    else if (!newSelection && window.document.activeElement === window.document.body) closeButton.value?.focus();
   },
   { flush: "post" },
 );
@@ -344,7 +353,7 @@ watch(
       v-else-if="chosenLandmark"
       :catalogue
       :game-text
-      :is-locked="lockedLandmarks.includes(chosenLandmark)"
+      :is-locked="!landmarks.includes(chosenLandmark)"
       :landmark="chosenLandmark"
       @close="closePanel()"
       @jump="(pose) => emit('jump', pose)"
@@ -353,7 +362,7 @@ watch(
       v-else-if="chosenPin"
       :key="`${chosenPin.x},${chosenPin.z}`"
       :game-text
-      :is-placed="isChosenPinPlaced"
+      :is-placed="placedPin !== undefined"
       :map-pin="chosenPin"
       :placed-count="mapPins.length"
       @close="closePanel()"
