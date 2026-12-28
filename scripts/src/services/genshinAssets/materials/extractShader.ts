@@ -45,8 +45,7 @@ export const extractShader = async (
       return 0;
     },
   );
-  // Each program's assembly and HLSL are headed by what its constant buffer's registers hold, from its shader's
-  // Layouts
+  // Each program's assembly and HLSL are headed by what its constant buffers' registers hold, from its shader's layouts
   const layouts = computeShaderConstantLayouts(parseShaderConstantLayouts(data));
   const assemblyNames = (await readdir(programDirectory)).filter(
     (name) => name.endsWith(".asm") || name.endsWith(".hlsl"),

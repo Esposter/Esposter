@@ -49,6 +49,27 @@ describe(annotateProgramConstants, () => {
     ).toBe("// cb0[0].xyz: _Tint");
   });
 
+  test("names each buffer a program declares from the layout that fits it, in the buffers' order", () => {
+    expect.hasAssertions();
+
+    const layouts = computeShaderConstantLayouts([
+      [{ ...vector, byteOffset: 0, name: "_Tint" }],
+      [
+        { ...vector, byteOffset: 0, name: "_First" },
+        { ...vector, byteOffset: 16, name: "_Second" },
+      ],
+    ]);
+
+    expect(
+      annotateProgramConstants(
+        "float4 cb1[2];\nfloat4 cb0[1];\nfloat4 cb2[1];\no0.xyz = cb0[0].xyz * cb1[1].xyz * cb2[r0.x+0].xyz;",
+        layouts,
+      )
+        .split("\n")
+        .slice(0, 4),
+    ).toStrictEqual(["// cb0[0].xyz: _Tint", "// cb1[0].xyz: _First", "// cb1[1].xyz: _Second", "float4 cb1[2];"]);
+  });
+
   test("leaves a program no layout covers as it is", () => {
     expect.hasAssertions();
 
