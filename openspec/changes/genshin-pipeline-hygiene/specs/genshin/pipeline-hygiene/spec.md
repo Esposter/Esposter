@@ -106,7 +106,7 @@ A writer SHALL leave no file an earlier run wrote in a folder it owns, either by
 
 ### Requirement: The fleet copy decides each file by its content
 
-The fleet copy SHALL select regular files by content digest, omit symbolic links, and preserve files found only on the target.
+The fleet copy SHALL select regular files by content digest, omit symbolic links to files, list a symbolic link to a folder as that folder, and preserve files found only on the target.
 
 #### Scenario: A file of equal size and time but other content is copied
 
@@ -116,9 +116,15 @@ The fleet copy SHALL select regular files by content digest, omit symbolic links
 
 #### Scenario: A fleet listing includes regular files and omits symbolic links
 
-- **GIVEN** a source directory with a regular file and a symbolic link
+- **GIVEN** a source directory with a regular file and a symbolic link to a file
 - **WHEN** the fleet lists its files
 - **THEN** the regular file is listed with its digest and the symbolic link is omitted
+
+#### Scenario: A link to a folder is listed as the folder
+
+- **GIVEN** a source directory with a symbolic link to a folder
+- **WHEN** the fleet lists its folders
+- **THEN** the link is listed as a folder, and the files under it are listed as any other folder's
 
 #### Scenario: A repeat listing hashes only changed files even with the modification time restored
 
