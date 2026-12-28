@@ -2,7 +2,7 @@ import type { ExcelClientSceneTagRow } from "#src/models/genshinAssets/world/Exc
 import type { ExcelSceneTagRow } from "#src/models/genshinAssets/world/ExcelSceneTagRow";
 
 import { OPEN_WORLD_SCENE_ID } from "#src/services/genshinAssets/shared/constants";
-import { getSceneTagId } from "#src/services/genshinAssets/world/getSceneTagId";
+import { getNameHash } from "#src/services/genshinAssets/shared/getNameHash";
 import { normalizeString } from "@esposter/shared";
 
 const TRUE_TERM = "true";
@@ -33,5 +33,5 @@ export const toHeldSceneTagIds = (
     if (checkIsMet(sceneTagExpression)) names.add(sceneTagName);
     else names.delete(sceneTagName);
   }
-  return new Set(Array.from(names, (name) => getSceneTagId(name)));
+  return new Set(Array.from(names, (name) => getNameHash(name)));
 };

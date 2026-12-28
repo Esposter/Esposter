@@ -8,6 +8,7 @@ import { describe, expect, test } from "vitest";
 describe(toPrefabPlaces, () => {
   // A placement turned a quarter round the vertical, twice its size, and one of another prefab
   const placement: WorldPlacement = {
+    instanceId: 0,
     pathHash: "",
     position: [10, 0, 0],
     prefabId: 1,

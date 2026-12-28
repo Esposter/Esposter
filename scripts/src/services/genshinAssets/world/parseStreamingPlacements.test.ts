@@ -15,13 +15,21 @@ describe(parseStreamingPlacements, () => {
       writeFloats(1, 2, 3),
       Buffer.from([0x02]),
       writeFloats(90),
-      Buffer.from([0x00, 0x00, 0x00]),
+      Buffer.from([0x00, 0x03, 0x00]),
     ]);
     // A record of a prefab id alone, with no position
     const unplaced = Buffer.from([0x04, 0x01]);
 
     expect(parseStreamingPlacements(Buffer.concat([Buffer.from([0x03, 0x00, 0x02]), placed, unplaced]))).toStrictEqual([
-      { pathHash: "128", position: [1, 2, 3], prefabId: 2, radius: 1, rotation: [0, 90, 0], scale: [1, 1, 1] },
+      {
+        instanceId: 3,
+        pathHash: "128",
+        position: [1, 2, 3],
+        prefabId: 2,
+        radius: 1,
+        rotation: [0, 90, 0],
+        scale: [1, 1, 1],
+      },
     ]);
   });
 

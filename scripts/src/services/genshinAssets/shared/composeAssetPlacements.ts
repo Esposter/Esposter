@@ -42,6 +42,7 @@ export const composeAssetPlacements = (
         root: root.name,
         rotation: rotation.toArray(),
         scale: scale.toArray(),
+        ...(object.values && { values: object.values }),
       },
     ];
   });

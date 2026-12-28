@@ -2,6 +2,7 @@ import type { DrawnScene } from "#src/models/genshinAssets/scene/DrawnScene";
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
+import { applyPlacementValues } from "#src/services/genshinAssets/scene/applyPlacementValues";
 import { checkIsStreamedMesh } from "#src/services/genshinAssets/shared/checkIsStreamedMesh";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { nameMeshPlacements } from "#src/services/genshinAssets/shared/nameMeshPlacements";
@@ -14,7 +15,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 // What a render draws of a component's exports, under the component's roots or the ones given, every spawn's copies
-// Laid out too
+// Laid out too, and each placement in the values the world sets it in
 export const readDrawnScene = async (
   component: DerivedAssetComponent,
   roots?: readonly string[],
@@ -47,7 +48,7 @@ export const readDrawnScene = async (
       ]),
     ]),
   );
-  return {
+  return applyPlacementValues({
     materials: Object.fromEntries(
       materials.map(({ colors, floats, keywords, name, shaderPathId, textures }) => [
         name,
@@ -72,5 +73,5 @@ export const readDrawnScene = async (
       ...placement,
       materials: placement.materials.map((pathId) => pathIdNameMap.get(pathId) ?? pathId),
     })),
-  };
+  });
 };

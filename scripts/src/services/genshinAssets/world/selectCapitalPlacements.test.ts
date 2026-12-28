@@ -5,6 +5,7 @@ import { selectCapitalPlacements } from "#src/services/genshinAssets/world/selec
 import { describe, expect, test } from "vitest";
 
 const createPlacement = (prefabId: number, x: number, z: number): WorldPlacement => ({
+  instanceId: 0,
   pathHash: "",
   position: [x, 0, z],
   prefabId,

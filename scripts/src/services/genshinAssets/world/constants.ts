@@ -6,6 +6,17 @@ import { join } from "node:path";
 // Each blob's index beside it under the same name with this suffix (`getStreamBlobName`)
 export const STREAM_PATH_PREFIX = "Build/LevelStreaming/Level/OpenWorld/BigWorld/StreamGen/";
 export const STREAM_INDEX_SUFFIX = "_Index";
+// What each stream's two tables of the values its placements set are kept under beside its index, past its name: which
+// Variant of its prefab each placement is drawn in, and every prefab's variants. The game names both by the hash of the
+// Stream's name (`getNameHash`), so only the script each is of tells them apart, held here as its path ID
+export const STREAM_TEMPLATES_SUFFIX = "_Templates";
+export const STREAM_VARIANTS_SUFFIX = "_Variants";
+export const STREAM_TABLE_SUFFIXES: ReadonlyMap<bigint, string> = new Map([
+  [1_886_866_134_431_269_408n, STREAM_VARIANTS_SUFFIX],
+  [7_359_684_257_263_671_956n, STREAM_TEMPLATES_SUFFIX],
+]);
+// The number the game gives a prefab's finest level of detail
+export const FINEST_LEVEL = 0;
 // A tile's name, its column and row, and its terrain's TerrainData, which the tile's name names with the `.bin` suffix
 export const TILE_NAME_PREFIX = "BigWorld";
 export const TERRAIN_NAME_PREFIX = "BigWorldTerrain";

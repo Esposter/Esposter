@@ -4,6 +4,7 @@ import { getPrefabNames } from "#src/services/genshinAssets/world/getPrefabNames
 import { describe, expect, test } from "vitest";
 
 const createPlacement = (prefabId: number, pathHash: string): WorldPlacement => ({
+  instanceId: 0,
   pathHash,
   position: [0, 0, 0],
   prefabId,

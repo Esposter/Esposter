@@ -136,20 +136,19 @@ export const SPLASH_LIFT = 0.03;
 export const HALO_RADIUS = 2.87;
 export const HALO_FALLOFF_RADIUS = 0.445;
 export const HALO_FALLOFF_POWER = 2.6;
-// How the game's glow material fades a disc with how far it is turned edge on
+// The power the game's glow material raises how far a disc is turned edge on to, before the disc's own measure of it
 export const HALO_EDGE_POWER = 0.6;
-export const HALO_EDGE_SCALE = 1.2;
+// The metres a halo's fade is taken to be at the least, so one no metres long steps in place of dividing by nothing
+export const HALO_MIN_FADE = 1e-4;
+// How bright one of the game's own light is in our scene, for a halo's. Provisional: measured over both of
+// Snezhnograd's references, the palace's and the city's, since our night is lit to the screen's colours and not by the
+// Game's numbers
+export const HALO_LIGHT_SCALE = 0.15;
 // The least of a halo the frame's haze is taken to leave, so none is brightened without end to make up for it
 export const HALO_MIN_CLEARNESS = 0.05;
-// Provisional: the radius in metres past which a halo is fainter as it is wider, set by eye against Everfrozen Earth's
-// Reference, since the game holds each disc's own strength in tables the install does not
-export const HALO_STRENGTH_RADIUS = 20;
-// Provisional, and for the same reason: how strongly lit air glows, and the metres past its edge over which it comes
-// Into sight, since the palace's picture shows none of the air its camera stands in
-export const HALO_MIST_STRENGTH = 0.5;
-export const HALO_MIST_FADE = 40;
 export const HALO_COLOR_ATTRIBUTE = "haloColor";
 export const HALO_CORNER_ATTRIBUTE = "haloCorner";
-export const HALO_MIST_ATTRIBUTE = "haloMist";
+export const HALO_FADE_ATTRIBUTE = "haloFade";
 export const HALO_RIGHT_ATTRIBUTE = "haloRight";
+export const HALO_SOFTNESS_ATTRIBUTE = "haloSoftness";
 export const HALO_UP_ATTRIBUTE = "haloUp";

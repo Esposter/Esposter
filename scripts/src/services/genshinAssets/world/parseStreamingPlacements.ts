@@ -44,9 +44,10 @@ export const parseStreamingPlacements = (bytes: Buffer): WorldPlacement[] => {
     const rotation: undefined | Vector = mask & RecordBit.Rotation ? readVector(0) : [0, 0, 0];
     const scale: undefined | Vector = mask & RecordBit.Scale ? readVector(1) : [1, 1, 1];
     if (Number.isNaN(radius) || !position || !rotation || !scale) break;
-    if (mask & RecordBit.Instance) readVarint();
+    const instanceId = mask & RecordBit.Instance ? readNumber() : 0;
     if (mask & RecordBit.Parent) readVarint();
-    if (mask & RecordBit.Position) placements.push({ pathHash, position, prefabId, radius, rotation, scale });
+    if (mask & RecordBit.Position)
+      placements.push({ instanceId, pathHash, position, prefabId, radius, rotation, scale });
   }
   return placements;
 };

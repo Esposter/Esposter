@@ -1,42 +1,44 @@
 import type { RunFitEntry } from "#src/models/genshinAssets/fit/RunFitEntry";
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { Halo, HaloGroup } from "genshin-engine";
-import type { LoftsRecord } from "genshin-world";
 
-import { computeHaloColor } from "#src/services/genshinAssets/fit/computeHaloColor";
+import { GlowShaderProperty } from "#src/models/genshinAssets/fit/GlowShaderProperty";
+import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { createMeshFamilyCheck } from "#src/services/genshinAssets/fit/createMeshFamilyCheck";
-import { readRunRecord } from "#src/services/genshinAssets/fit/readRunRecord";
+import { readOptionalTexture } from "#src/services/genshinAssets/fit/readOptionalTexture";
 import { readWitnessLayout } from "#src/services/genshinAssets/fit/readWitnessLayout";
 import { roundPlacement } from "#src/services/genshinAssets/fit/roundPlacement";
+import { toHaloLight } from "#src/services/genshinAssets/fit/toHaloLight";
 import { toHaloMaterial } from "#src/services/genshinAssets/fit/toHaloMaterial";
-import { toLitPlaces } from "#src/services/genshinAssets/fit/toLitPlaces";
+import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { takeOne } from "@esposter/shared";
 import { GameDataset, HALO_MESH_REGEX } from "genshin-world/definitions";
+import { join } from "node:path";
 
 const checkIsHaloMesh = createMeshFamilyCheck(HALO_MESH_REGEX);
 // A region's halos fit, published as the region's own record, `regions/<region>/halos`: every glow disc its witness
-// Places, by the material that draws it, once where two streams place the same. The game holds each disc's colour in
-// Tables the install does not, so it takes that of the lit parts it hangs round, read from the region's lofts: those
-// Fitted before it in the same run, or the published ones where the run fits none
+// Places, each with the light the game sets for it, by the kind it is drawn as, once where two streams place the same
 export const createRegionHalosFit =
   (region: DerivedAssetComponent): RunFitEntry[1] =>
-  async (_options, fittedObjects) => {
-    const [{ materials, placements }, lofts] = await Promise.all([
-      readWitnessLayout(region),
-      readRunRecord<LoftsRecord>(`${GameDataset.Regions}/${region}/lofts`, fittedObjects),
-    ]);
-    const litPlaces = toLitPlaces(lofts);
-    const discs = placements.filter(({ mesh }) => checkIsHaloMesh(mesh));
+  async () => {
+    const { materials, placements } = await readWitnessLayout(region);
+    const textureDirectory = join(getComponentDirectory(region).assets, AssetType.Texture2D);
+    const discs = await Promise.all(
+      placements
+        .filter(({ mesh }) => checkIsHaloMesh(mesh))
+        .map(async (placement) => {
+          const material = takeOne(materials, takeOne(placement.materials));
+          const ramp = material.textures[GlowShaderProperty.DayRamp];
+          const dayRamp = ramp && (await readOptionalTexture(join(textureDirectory, `${ramp.name}.png`)));
+          const halo: Halo = { ...toHaloLight(material, dayRamp), ...roundPlacement(placement) };
+          return { halo, material: toHaloMaterial(material) };
+        }),
+    );
     const haloGroups = Array.from(
-      Map.groupBy(discs, ({ materials: [name = ""] }) => name),
-      ([name, places]): HaloGroup => {
-        const halos = places.map((placement): Halo => {
-          const place = roundPlacement(placement);
-          const color = computeHaloColor(place, litPlaces);
-          return { ...(color !== undefined && { color }), ...place };
-        });
-        const placeHaloMap = new Map(halos.map((halo) => [JSON.stringify(halo), halo]));
-        return { halos: [...placeHaloMap.values()], material: toHaloMaterial(takeOne(materials, name)) };
+      Map.groupBy(discs, ({ material }) => JSON.stringify(material)).values(),
+      (kindDiscs): HaloGroup => {
+        const placeHaloMap = new Map(kindDiscs.map(({ halo }) => [JSON.stringify(halo), halo]));
+        return { halos: [...placeHaloMap.values()], material: takeOne(kindDiscs).material };
       },
     );
     const haloCount = haloGroups.reduce((count, { halos }) => count + halos.length, 0);

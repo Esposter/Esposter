@@ -8,6 +8,7 @@ import type { SceneMaterial } from "genshin-engine";
 
 import { BuildingShaderProperty } from "#src/models/genshinAssets/fit/BuildingShaderProperty";
 import { computeMeanTexel } from "#src/services/genshinAssets/fit/computeMeanTexel";
+import { MIDNIGHT_UV, WHITE } from "#src/services/genshinAssets/fit/constants";
 import { createCoverMaskReader } from "#src/services/genshinAssets/fit/createCoverMaskReader";
 import { createHeightBlend } from "#src/services/genshinAssets/fit/createHeightBlend";
 import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
@@ -27,11 +28,8 @@ const MULTIPLY_BLEND = 1;
 // The share of a room's light its window shows. Provisional: set so the Central Station's windows read as bright as the
 // Reference's at night
 const ROOM_LIGHT_SHARE = 0.4;
-// Midnight on the ramp a room is tinted by through the day, the hour its windows are read at
-const MIDNIGHT_UV: readonly [number, number] = [0, 0.5];
 // The most of a point its cover may hide for the paint under it to be what shows
 const MAX_BARE_COVER_SHARE = 0.1;
-const WHITE: Vector = [1, 1, 1];
 const NONE: Vector = [0, 0, 0];
 const multiply = (first: Readonly<Vector>, second: Readonly<Vector>): Vector =>
   mapVector((channel) => takeOne(first, channel) * takeOne(second, channel));

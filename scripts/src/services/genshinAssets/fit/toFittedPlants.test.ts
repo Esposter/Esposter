@@ -4,6 +4,7 @@ import { toFittedPlants } from "#src/services/genshinAssets/fit/toFittedPlants";
 import { describe, expect, test } from "vitest";
 
 const grass = (position: [number, number, number]): WorldPlacement => ({
+  instanceId: 0,
   pathHash: "",
   position,
   prefabId: 1,

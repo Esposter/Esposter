@@ -13,7 +13,7 @@ export const toPrefabPlaces = (
 ): WorldPlace[] =>
   placements
     .filter((placement) => placement.prefabId === prefabId)
-    .map(({ position, rotation, scale }) => {
-      const place: WorldPlace = { position, rotation: toWorldQuaternion(rotation), scale };
+    .map(({ position, rotation, scale, values }) => {
+      const place: WorldPlace = { position, rotation: toWorldQuaternion(rotation), scale, ...(values && { values }) };
       return part ? composePlace(place, part) : place;
     });

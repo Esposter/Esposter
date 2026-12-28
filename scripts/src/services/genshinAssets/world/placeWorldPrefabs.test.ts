@@ -1,3 +1,5 @@
+import type { WorldPlace } from "#src/models/genshinAssets/world/WorldPlace";
+
 import { composeAssetPlacements } from "#src/services/genshinAssets/shared/composeAssetPlacements";
 import { createSceneObject } from "#src/services/genshinAssets/shared/createSceneObject.test";
 import { toObjectKey } from "#src/services/genshinAssets/shared/toObjectKey";
@@ -89,5 +91,25 @@ describe(placeWorldPrefabs, () => {
         },
       ]),
     ).toStrictEqual(objects);
+  });
+
+  test("carries what a place sets over its materials to every part of its prefab, and to no other place's", () => {
+    expect.hasAssertions();
+
+    const values = [{ colors: {}, floats: { 1: 1 }, materialIndex: -1 }];
+    const place: WorldPlace = { position: [0, 0, 0], rotation: [0, 0, 0, 1], scale: [1, 1, 1] };
+    const objects = placeWorldPrefabs(
+      [createSceneObject("1", "0", { block: "a", childIds: ["2"] }), createSceneObject("2", "1", { block: "a" })],
+      [{ places: [{ ...place, values }, place], prefab: { block: "a.blk", name: "", pathId: "1" } }],
+    );
+    const placements = composeAssetPlacements(
+      objects,
+      new Map([[toObjectKey("", "2"), { materials: [], mesh: "a", pointers: [] }]]),
+    );
+
+    expect(placements.filter(({ mesh }) => mesh).map((placement) => placement.values)).toStrictEqual([
+      values,
+      undefined,
+    ]);
   });
 });

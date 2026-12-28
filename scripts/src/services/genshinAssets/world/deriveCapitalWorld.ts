@@ -89,7 +89,7 @@ export const deriveCapitalWorld = async (
     if (blob && index) streams.push({ blob, index, prefabs: [] });
     else lines.push(`${streamName}: no stream in the asset index`);
   }
-  exportWorldStreams(streams, directory.world);
+  await exportWorldStreams(streams, directory.world);
   // Each stream's placements that may be kept, read from the blobs the export just wrote.
   const heldSceneTagIds = readHeldSceneTagIds();
   const streamPlacements = await Promise.all(

@@ -5,6 +5,7 @@ import type { Vector } from "#src/models/shared/Vector";
 import type { SceneMaterial } from "genshin-engine";
 
 import { StoneShaderProperty } from "#src/models/genshinAssets/fit/StoneShaderProperty";
+import { WHITE } from "#src/services/genshinAssets/fit/constants";
 import { createCoverMaskReader } from "#src/services/genshinAssets/fit/createCoverMaskReader";
 import { createHeightBlend } from "#src/services/genshinAssets/fit/createHeightBlend";
 import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
@@ -30,7 +31,6 @@ const MULTIPLY_BLEND = 2;
 const MULTIPLY_GAIN = 4;
 // The weights the shader reads a colour's luminance by, in the order of its channels
 const LUMINANCE_WEIGHTS: Vector = [0.0397, 0.458, 0.0061];
-const WHITE: Vector = [1, 1, 1];
 const NONE: Vector = [0, 0, 0];
 const computeLuminance = (colour: Readonly<Vector>): number =>
   colour.reduce((sum, value, channel) => sum + value * takeOne(LUMINANCE_WEIGHTS, channel), 0);

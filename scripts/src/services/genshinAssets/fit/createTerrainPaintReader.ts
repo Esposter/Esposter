@@ -7,6 +7,7 @@ import type { SceneMaterial } from "genshin-engine";
 
 import { TerrainShaderProperty } from "#src/models/genshinAssets/fit/TerrainShaderProperty";
 import { computeMeanTexel } from "#src/services/genshinAssets/fit/computeMeanTexel";
+import { WHITE } from "#src/services/genshinAssets/fit/constants";
 import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
 import { BYTE } from "#src/services/shared/constants";
 import { mapVector } from "#src/services/shared/mapVector";
@@ -25,7 +26,6 @@ const MIN_SPLAT = 0.001;
 const SPLAT_LIFT = 1.2;
 const BLEND_DEPTH = 0.2;
 const NONE: Vector = [0, 0, 0];
-const WHITE: Vector = [1, 1, 1];
 // A texture saved in linear light, as the splat and tint maps are, at a point
 const readLinear = (texture: Texture, uv: SurfacePoint["uv"]): Vector => {
   const { colour } = sampleSurfaceTexture(texture, uv);

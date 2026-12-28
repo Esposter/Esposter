@@ -29,7 +29,7 @@ export const placeWorldPrefabs = (
     if (!root || places.length === 0) continue;
     const subtree = collectSubtree(root);
     for (const object of subtree) placedObjects.add(object);
-    for (const { position, rotation, scale } of places) {
+    for (const { position, rotation, scale, values } of places) {
       const index = copyIndex++;
       const toCopyId = (transformId: string): string => `${transformId}~${index}`;
       const anchorId = `${prefab.pathId}~${index}`;
@@ -55,6 +55,7 @@ export const placeWorldPrefabs = (
             parentId: object === root ? anchorId : toCopyId(object.parentId),
             transformId: toCopyId(object.transformId),
             ...(object === root && { position: ORIGIN }),
+            ...(values && { values }),
           }),
         );
     }

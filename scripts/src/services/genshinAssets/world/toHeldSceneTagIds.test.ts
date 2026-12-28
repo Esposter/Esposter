@@ -1,7 +1,7 @@
 import type { ExcelSceneTagRow } from "#src/models/genshinAssets/world/ExcelSceneTagRow";
 
 import { OPEN_WORLD_SCENE_ID } from "#src/services/genshinAssets/shared/constants";
-import { getSceneTagId } from "#src/services/genshinAssets/world/getSceneTagId";
+import { getNameHash } from "#src/services/genshinAssets/shared/getNameHash";
 import { toHeldSceneTagIds } from "#src/services/genshinAssets/world/toHeldSceneTagIds";
 import { describe, expect, test } from "vitest";
 
@@ -22,7 +22,7 @@ describe(toHeldSceneTagIds, () => {
       createRow("elsewhere", { isDefaultValid: true, sceneId: 0 }),
     ];
 
-    expect(toHeldSceneTagIds(rows, [])).toStrictEqual(new Set([getSceneTagId("before")]));
+    expect(toHeldSceneTagIds(rows, [])).toStrictEqual(new Set([getNameHash("before")]));
   });
 
   test.each([
@@ -40,6 +40,6 @@ describe(toHeldSceneTagIds, () => {
       { sceneId: OPEN_WORLD_SCENE_ID, sceneTagExpression, sceneTagName: "combined" },
     ]);
 
-    expect(heldIds.has(getSceneTagId("combined"))).toBe(isHeld);
+    expect(heldIds.has(getNameHash("combined"))).toBe(isHeld);
   });
 });

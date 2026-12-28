@@ -1,13 +1,7 @@
-import type { Texture } from "#src/models/genshinAssets/fit/Texture";
-
 import { CrystalShaderProperty } from "#src/models/genshinAssets/fit/CrystalShaderProperty";
 import { createCrystalShineReader } from "#src/services/genshinAssets/fit/createCrystalShineReader";
+import { createTexel } from "#src/services/genshinAssets/fit/createTexel.test";
 import { describe, expect, test } from "vitest";
-
-const createTexel = (texel: number[]): Texture => ({
-  data: Buffer.from(texel),
-  info: { channels: texel.length, height: 1, width: 1 },
-});
 
 describe(createCrystalShineReader, () => {
   const { SecondLayer } = CrystalShaderProperty;
@@ -23,8 +17,8 @@ describe(createCrystalShineReader, () => {
     [CrystalShaderProperty.RimPower]: 2,
     [CrystalShaderProperty.RimStrength]: 4,
   };
-  const dark = createTexel([0, 0, 0, 0]);
-  const light = createTexel([255, 255, 255, 255]);
+  const dark = createTexel(0, 0, 0, 0);
+  const light = createTexel(255, 255, 255, 255);
   const point = { uv: [0, 0] as const, vertexColour: [1, 1, 1, 1] };
   const textures = { firstLayer: light, layerMask: light, mask: dark, secondLayer: light };
 
@@ -33,11 +27,11 @@ describe(createCrystalShineReader, () => {
 
     const readFirst = createCrystalShineReader(
       { colors, floats },
-      { ...textures, layerMask: createTexel([0, 255, 0, 0]) },
+      { ...textures, layerMask: createTexel(0, 255, 0, 0) },
     );
     const readSecond = createCrystalShineReader(
       { colors, floats },
-      { ...textures, layerMask: createTexel([0, 0, 255, 0]) },
+      { ...textures, layerMask: createTexel(0, 0, 255, 0) },
     );
 
     expect(readFirst(point, [1, 1, 1]).color).toStrictEqual([1, 0, 0]);

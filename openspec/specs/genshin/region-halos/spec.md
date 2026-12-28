@@ -20,19 +20,31 @@ A region with a halos record SHALL draw each soft disc of light at the game's pl
 - **WHEN** they are drawn
 - **THEN** only the other keeps its turn
 
-### Requirement: A lamp's halo glows in the lamp's light
+### Requirement: A halo shines in the light the game sets for it
 
-A halo round lit parts SHALL take the colour of their light, and a halo wide enough to be lit air SHALL glow in the haze's own colour.
+Each halo SHALL take the colour, the strength, the share of the fog and the fades the game sets for that disc alone, and never those of the lamps or walls round it. A disc whose colour runs through the day SHALL take its midnight's.
 
-#### Scenario: Gives lit air no colour of its own
+#### Scenario: A disc's light and its fades are its material's own
 
-- **GIVEN** a disc far wider than a lamp's light
-- **WHEN** its colour is read
-- **THEN** it has none, and is drawn in the haze's
+- **GIVEN** a disc drawn in a material holding what the game sets for it
+- **WHEN** its light is read
+- **THEN** its colour, its strength and each fade are those values
+
+#### Scenario: Lights and fades each halo of a kind by its own measure
+
+- **GIVEN** two halos of one kind with different lights and fades
+- **WHEN** they are drawn together
+- **THEN** each keeps its own
+
+#### Scenario: A disc whose colour runs through the day is lit in its midnight's
+
+- **GIVEN** a disc whose material names a ramp of colours through the day
+- **WHEN** its light is read
+- **THEN** its colour is multiplied by the ramp's midnight
 
 ### Requirement: Each kind of halo is drawn by its own material
 
-A region's halos SHALL be drawn by the material the game draws each in: whether it adds its light or covers what is behind it, whether it turns to the camera, and the distances and depth it fades over. A halo whose material states its strength SHALL shine at that strength.
+A region's halos SHALL be drawn by the kind the game draws each in: whether it adds its light or covers what is behind it, whether it turns to the camera, and whether it goes out past a distance.
 
 #### Scenario: A disc blended over what is behind it covers it
 
@@ -46,34 +58,12 @@ A region's halos SHALL be drawn by the material the game draws each in: whether 
 - **WHEN** its halos' material is read
 - **THEN** it fades out past its far distance and faces the camera
 
-#### Scenario: Lights a halo as strongly as its material states
+### Requirement: A halo fades only as its material says
 
-- **GIVEN** a halo whose material states a strength
-- **WHEN** it is drawn
-- **THEN** it shines at that strength
+A halo SHALL fade as it is seen edge on only where its material has a soft edge.
 
-### Requirement: Lit air is seen from outside it
+#### Scenario: A disc whose material has no soft edge never fades edge on
 
-A disc of lit air SHALL not be seen by a camera that stands within its radius, and SHALL come into sight as the camera leaves it.
-
-#### Scenario: Holds how wide lit air is
-
-- **GIVEN** a disc of lit air
-- **WHEN** it is drawn
-- **THEN** its material is given its radius to fade it by
-
-### Requirement: A wide halo is no brighter than a narrow one
-
-Of the halos whose material states no strength, one in the colour of lit parts that is wider than a lamp's own SHALL be fainter by as much as it is wider, and lit air SHALL glow at one strength whatever its width.
-
-#### Scenario: Lights a wide halo no more than a narrow one
-
-- **GIVEN** a halo twice as wide as a lamp's, whose material states no strength
-- **WHEN** it is drawn
-- **THEN** it is half as strong
-
-#### Scenario: Lights lit air alike at any width
-
-- **GIVEN** two discs of lit air whose materials state no strength, one twice as wide as the other
-- **WHEN** they are drawn
-- **THEN** they are equally strong
+- **GIVEN** a disc whose material holds the measure of a soft edge and has none
+- **WHEN** its light is read
+- **THEN** it does not fade edge on

@@ -1,14 +1,9 @@
 import type { SurfacePoint } from "#src/models/genshinAssets/fit/SurfacePoint";
-import type { Texture } from "#src/models/genshinAssets/fit/Texture";
 import type { SceneMaterial } from "genshin-engine";
 
 import { createTerrainPaintReader } from "#src/services/genshinAssets/fit/createTerrainPaintReader";
+import { createTexel } from "#src/services/genshinAssets/fit/createTexel.test";
 import { describe, expect, test } from "vitest";
-
-const createTexel = (red: number, green: number, blue: number, alpha: number): Texture => ({
-  data: Buffer.from([red, green, blue, alpha]),
-  info: { channels: 4, height: 1, width: 1 },
-});
 
 describe(createTerrainPaintReader, () => {
   const material: SceneMaterial = { colors: {}, floats: {}, keywords: [], name: "a", textures: {} };

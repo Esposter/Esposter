@@ -1,3 +1,5 @@
+import type { PlacementValues } from "#src/models/genshinAssets/world/PlacementValues";
+
 // Where one of a scene's objects stands in the world, in the game's own left-handed axes (y up, z forward): its
 // Position, its rotation as a quaternion, and its scale, composed through every parent above it
 export interface AssetPlacement {
@@ -14,4 +16,6 @@ export interface AssetPlacement {
   root: string;
   rotation: [number, number, number, number];
   scale: [number, number, number];
+  // What the place the world set it down at sets over its materials
+  values?: PlacementValues[] | undefined;
 }
