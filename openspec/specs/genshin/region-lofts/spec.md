@@ -105,3 +105,19 @@ A part's windows and lamps SHALL give off light at night and none by day, and SH
 - **WHEN** its light on what stands round it is read
 - **THEN** it is brightest at the lamp and falls with the distance
 - **AND** there is none at the end of its reach
+
+### Requirement: A window shows the room behind it
+
+A window SHALL show its room as bright as the room's own picture allows, and SHALL be lit by no light that does not come on with the night.
+
+#### Scenario: Shows a window's room no brighter than its picture
+
+- **GIVEN** a window whose material names a picture of its room
+- **WHEN** the light it gives off is read
+- **THEN** it is the room's tint and light over that picture's mean colour
+
+#### Scenario: Gives a room no light that does not come on with the night
+
+- **GIVEN** a room whose light does not follow the time of day
+- **WHEN** the light its window gives off is read
+- **THEN** only the room's tint shows

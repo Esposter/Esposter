@@ -65,10 +65,12 @@ const readMaterialPaint = async (
     return createStonePaintReader(material, { layers, normal, thickness });
   }
   const names = getMaterialTextureNames(material);
-  const [base, cover, coverMask, mask, roomTint] = await Promise.all(
-    [names.base, names.cover, names.coverMask, names.mask, names.roomTint].map((name) => readNamedTexture(name)),
+  const [base, cover, coverMask, mask, room, roomTint] = await Promise.all(
+    [names.base, names.cover, names.coverMask, names.mask, names.room, names.roomTint].map((name) =>
+      readNamedTexture(name),
+    ),
   );
-  return createMaterialPaintReader(material, { base, cover, coverMask, mask, roomTint }, farTints);
+  return createMaterialPaintReader(material, { base, cover, coverMask, mask, room, roomTint }, farTints);
 };
 // A part's mesh and what its materials paint it with. The export's groups are the mesh's submeshes in order, one
 // Material each, and a mesh with more submeshes than materials draws the rest in its last. The JSON export beside it

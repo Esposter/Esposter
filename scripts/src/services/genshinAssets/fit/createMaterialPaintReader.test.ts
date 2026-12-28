@@ -23,6 +23,11 @@ describe(createMaterialPaintReader, () => {
   const white = createTexture(1, 1, [255, 255, 255]);
   const point: SurfacePoint = { up: 0, uv: [0, 0], vertexColour: [1, 1, 1, 1] };
   const colors = { _Color: [0, 1, 0, 1], _DiffuseColor: [1, 0, 0, 1] };
+  const window = {
+    colors: { _InteriorLightColor0: [1, 1, 1, 1] },
+    floats: { _InteriorLightIntensity0: 2.5, _InteriorLightRange0: 1 },
+    keywords: ["ENABLE_INTERIORLIGHT_ON"],
+  };
 
   test("draws a building shader's texture under its diffuse tint and not its main colour", () => {
     expect.hasAssertions();
@@ -183,6 +188,28 @@ describe(createMaterialPaintReader, () => {
     expect(readLamp(point).glow).toStrictEqual([2, 1, 0]);
     expect(readLamp({ ...point, uv: [0.5, 0] }).glow).toStrictEqual([0, 0, 0]);
     expect(readWindow(point).glow).toStrictEqual([2, 2, 2]);
+  });
+
+  test("shows a window's room no brighter than its picture", () => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(createMaterial(window), {
+      room: createTexture(1, 1, [0, 255, 0]),
+      roomTint: white,
+    });
+
+    expect(read(point).glow).toStrictEqual([0, 2, 0]);
+  });
+
+  test("gives a room no light that does not come on with the night", () => {
+    expect.hasAssertions();
+
+    const floats = { ...window.floats, _InteriorLightAttenTOD: 0 };
+    const read = createMaterialPaintReader(createMaterial({ ...window, floats }), {
+      roomTint: createTexture(1, 1, [255, 0, 0]),
+    });
+
+    expect(read(point).glow).toStrictEqual([1, 0, 0]);
   });
 
   test.each([

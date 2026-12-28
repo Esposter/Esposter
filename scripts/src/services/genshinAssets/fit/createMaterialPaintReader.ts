@@ -7,6 +7,7 @@ import type { Vector } from "#src/models/shared/Vector";
 import type { SceneMaterial } from "genshin-engine";
 
 import { BuildingShaderProperty } from "#src/models/genshinAssets/fit/BuildingShaderProperty";
+import { computeMeanTexel } from "#src/services/genshinAssets/fit/computeMeanTexel";
 import { createCoverMaskReader } from "#src/services/genshinAssets/fit/createCoverMaskReader";
 import { createHeightBlend } from "#src/services/genshinAssets/fit/createHeightBlend";
 import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
@@ -62,6 +63,7 @@ export const getMaterialTextureNames = ({
     mask: layered
       ? textures[BuildingShaderProperty.LayeredDetailMask]?.name
       : (textures[BuildingShaderProperty.DetailMask] ?? textures[BuildingShaderProperty.StatueEmissionMask])?.name,
+    room: textures[BuildingShaderProperty.RoomTexture]?.name,
     roomTint: textures[BuildingShaderProperty.RoomTintTexture]?.name,
   };
 };
@@ -74,7 +76,7 @@ export const getMaterialTextureNames = ({
 // Tile on this part, where they do
 export const createMaterialPaintReader = (
   material: SceneMaterial,
-  { base, cover, coverMask, mask, roomTint }: MaterialTextures,
+  { base, cover, coverMask, mask, room, roomTint }: MaterialTextures,
   farTints: PartSource["farTints"] = {},
 ): ((point: SurfacePoint) => SurfacePaint) => {
   const { colors, floats, keywords, name, textures } = material;
@@ -95,8 +97,8 @@ export const createMaterialPaintReader = (
     offset: floats[BuildingShaderProperty.HeightOffset] ?? 0,
     spread: floats[BuildingShaderProperty.HeightSpread] ?? 0,
   });
-  // A lit window shows its room through its glass, in the room's midnight tint and under its own light, and any other
-  // Lamp gives off its emission
+  // A lit window shows its room through its glass, the room's picture in its midnight tint and under its own light, and
+  // Any other lamp gives off its emission. A room whose picture its material does not name is taken for white
   const isRoom = keywords.includes("ENABLE_INTERIORLIGHT_ON");
   // A building has a switch of the statue's name too, over the emission its keyword draws, so a statue is told by its
   // Strength, which no other shader spells so
@@ -110,10 +112,13 @@ export const createMaterialPaintReader = (
   const roomLight =
     (floats[BuildingShaderProperty.RoomIntensity] ?? 0) *
     (floats[BuildingShaderProperty.RoomRange] ?? 0) ** 2 *
+    (floats[BuildingShaderProperty.RoomNightShare] ?? 1) *
     ROOM_LIGHT_SHARE;
+  const roomPictureColour = room ? computeMeanTexel(room).colour : WHITE;
   const roomTintColour = roomTint ? sample(roomTint, MIDNIGHT_UV).colour : NONE;
   const roomColour = mapVector(
     (channel) =>
+      takeOne(roomPictureColour, channel) *
       (takeOne(roomTintColour, channel) + (colors[BuildingShaderProperty.RoomColor]?.[channel] ?? 0) * roomLight) *
       (floats[BuildingShaderProperty.RoomBrightness] ?? 1),
   );
