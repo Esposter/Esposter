@@ -4,9 +4,10 @@ import type { MeshPaint } from "#src/models/genshinAssets/fit/MeshPaint";
 import type { Vector } from "#src/models/shared/Vector";
 
 import { computeFaceNormal } from "#src/services/genshinAssets/fit/computeFaceNormal";
+import { toPlaceMatrix } from "#src/services/genshinAssets/shared/toPlaceMatrix";
 import { computeMeanVector } from "#src/services/shared/computeMeanVector";
 import { takeOne } from "@esposter/shared";
-import { Matrix3, Matrix4, Quaternion, Vector3 } from "three";
+import { Matrix3, Vector3 } from "three";
 
 const CENTRE: Vector = [1 / 3, 1 / 3, 1 / 3];
 // The digits two faces' corners must share to be one point: a centimetre, as a pane's corner lies on its frame's
@@ -47,8 +48,8 @@ export const matchFarPaint = (
   const paintedPoints = [...placePointMap.values()];
   const worldPoint = new Vector3();
   const worldNormal = new Vector3();
-  for (const { position, rotation, scale } of places) {
-    const matrix = new Matrix4().compose(new Vector3(...position), new Quaternion(...rotation), new Vector3(...scale));
+  for (const place of places) {
+    const matrix = toPlaceMatrix(place);
     // A surface scaled unevenly turns away from its scaled normal, so a normal takes the inverse transpose
     const normalMatrix = new Matrix3().getNormalMatrix(matrix);
     for (const { colours, normal, position: point, tile } of paintedPoints) {

@@ -103,6 +103,12 @@ Each layer of a reference SHALL be scored on its own, so that a change is judged
 
 An open-world region SHALL be laid out with every object at its exact place, and then each object SHALL be rebuilt one at a time against its own export until its gap is within the reference's noise (see the open list).
 
+#### Scenario: A building the game assembles as it runs stands as its parts
+
+- **GIVEN** a placement's prefab holds no mesh and names a group of parts instead
+- **WHEN** the region is laid out
+- **THEN** each part stands where the group places it, turned and scaled with the group's own placement
+
 #### Scenario: Objects are rebuilt one at a time
 
 - **GIVEN** a region is laid out with every object as a stand-in

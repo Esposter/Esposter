@@ -1,6 +1,6 @@
-import type { AssetRoot } from "#src/models/genshinAssets/shared/AssetRoot";
 import type { ComponentDirectory } from "#src/models/genshinAssets/shared/ComponentDirectory";
 import type { WorldOptions } from "#src/models/genshinAssets/world/WorldOptions";
+import type { WorldStreamPrefab } from "#src/models/genshinAssets/world/WorldStreamPrefab";
 import type { CabEntry } from "#src/models/recreation/animeStudio/CabEntry";
 
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
@@ -28,16 +28,15 @@ import { getTerrainTileNames } from "#src/services/genshinAssets/world/getTerrai
 import { getWorldTileName } from "#src/services/genshinAssets/world/getWorldTileName";
 import { readCityAreas } from "#src/services/genshinAssets/world/readCityAreas";
 import { readDerivedWorldPlace } from "#src/services/genshinAssets/world/readDerivedWorldPlace";
-import { readFileRoots } from "#src/services/genshinAssets/world/readFileRoots";
 import { readHeldSceneTagIds } from "#src/services/genshinAssets/world/readHeldSceneTagIds";
-import { readLodPathHashes } from "#src/services/genshinAssets/world/readLodPathHashes";
-import { readPathFiles } from "#src/services/genshinAssets/world/readPathFiles";
+import { readModuleGroups } from "#src/services/genshinAssets/world/readModuleGroups";
+import { readPrefabFiles } from "#src/services/genshinAssets/world/readPrefabFiles";
+import { readPrefabPathHashes } from "#src/services/genshinAssets/world/readPrefabPathHashes";
 import { readStreamPlacements } from "#src/services/genshinAssets/world/readStreamPlacements";
 import { readSubareaArea } from "#src/services/genshinAssets/world/readSubareaArea";
 import { readWorldOrigin } from "#src/services/genshinAssets/world/readWorldOrigin";
 import { selectCapitalPlacements } from "#src/services/genshinAssets/world/selectCapitalPlacements";
 import { selectCityAreasInView } from "#src/services/genshinAssets/world/selectCityAreasInView";
-import { toFileKey } from "#src/services/genshinAssets/world/toFileKey";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
@@ -50,7 +49,7 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 // File's one object with no parent.
 // The 2x2 of terrain tiles its place stands in is read as well.
 // A sub-area's place is its outline's centre, and its terrain is the tiles its outline reaches instead of the region's.
-// Each step reads the game's own data: its file index, the CAB map, the blobs and the game's LOD table.
+// Each step reads the game's own data: its file index, the CAB map, the blobs and the game's tables of its prefabs.
 // So a region or a sub-area gives only its own place.
 // It returns the block with the lines that report what did not resolve.
 export const deriveCapitalWorld = async (
@@ -101,42 +100,42 @@ export const deriveCapitalWorld = async (
         checkIsInView(placement, place, viewMetres) || checkIsInArchitectureView(placement.position, place),
     ),
   );
-  // The game's LOD table names a prefab grouped by level of detail, by its finest level.
-  // A placement of one holds flags where another holds its path hash, or nothing, so the table's is taken first.
-  const prefabIdLodPathHashMap = await readLodPathHashes(directory.world);
+  // The game's tables name a prefab by its world id, taken before what its placement carries.
+  // A placement of one grouped by level of detail holds flags where another holds its path hash, or nothing.
+  const pathHashMap = await readPrefabPathHashes(directory.world);
   const prefabIdPathHashMap = new Map(
-    nearPlacements
-      .flat()
-      .map(({ pathHash, prefabId }) => [prefabId, prefabIdLodPathHashMap.get(prefabId) ?? pathHash] as const),
+    nearPlacements.flat().map(({ pathHash, prefabId }) => [prefabId, pathHashMap.get(prefabId) ?? pathHash] as const),
   );
-  const pathFiles = await readPathFiles(new Set(prefabIdPathHashMap.values().filter(Boolean)));
-  const prefabFiles = [...pathFiles.values()];
-  const prefabBlocks = [...new Set(prefabFiles.map(({ block }) => block))];
-  lines.push(`${prefabBlocks.length} blocks dumped for the ${prefabFiles.length} files of the prefabs near the place`);
-  await dumpLayouts(prefabBlocks);
-  const fileRoots = await readFileRoots(directory.layout, prefabFiles, cabMap);
-  const prefabIdRootMap = new Map<number, AssetRoot>();
-  const unrootedIds = new Set<number>();
-  for (const [prefabId, pathHash] of prefabIdPathHashMap) {
-    const file = pathFiles.get(pathHash);
-    const root = file ? fileRoots.get(toFileKey(file)) : undefined;
-    if (root) prefabIdRootMap.set(prefabId, root);
-    else unrootedIds.add(prefabId);
-  }
+  const prefabFiles = await readPrefabFiles(prefabIdPathHashMap, directory.layout, dumpLayouts, cabMap);
+  // A prefab the game assembles as it runs is laid out as its parts, each a prefab of its own
+  const moduleGroups = await readModuleGroups(prefabFiles, cabMap);
+  const partIds = new Set([...moduleGroups.values()].flat().map(({ prefabId }) => prefabId));
+  const partPathHashMap = new Map(Array.from(partIds, (partId) => [partId, pathHashMap.get(partId) ?? ""]));
+  const partFiles = await readPrefabFiles(partPathHashMap, directory.layout, dumpLayouts, cabMap);
+  const unnamedPartIds = [...partIds].filter((partId) => !partFiles.has(partId));
   // A prefab with no root is left out of the world, so it is counted here, with the placements it draws
+  const unrootedIds = new Set([...prefabIdPathHashMap.keys()].filter((prefabId) => !prefabFiles.has(prefabId)));
   const unrootedCount = nearPlacements.flat().filter(({ prefabId }) => unrootedIds.has(prefabId)).length;
   // The placements the capital keeps, by the names their roots carry
-  const prefabNames = new Map(Array.from(prefabIdRootMap, ([prefabId, { name }]) => [prefabId, name]));
+  const prefabNames = new Map(Array.from(prefabFiles, ([prefabId, { root }]) => [prefabId, root.name]));
   const viewPlacements = nearPlacements.map((placements) =>
     selectCapitalPlacements(placements, prefabNames, place, viewMetres),
   );
   const streamsWithPrefabs = streams.map(({ blob, index }, streamIndex) => ({
     blob,
     index,
-    prefabs: [...new Set(viewPlacements[streamIndex]?.map(({ prefabId }) => prefabId))].flatMap((prefabId) => {
-      const prefab = prefabIdRootMap.get(prefabId);
-      return prefab ? [{ prefab, prefabId }] : [];
-    }),
+    prefabs: [...new Set(viewPlacements[streamIndex]?.map(({ prefabId }) => prefabId))].flatMap(
+      (prefabId): WorldStreamPrefab[] => {
+        const parts = moduleGroups.get(prefabId);
+        if (parts)
+          return parts.flatMap(({ place: part, prefabId: partId }) => {
+            const prefab = partFiles.get(partId)?.root;
+            return prefab ? [{ part, prefab, prefabId }] : [];
+          });
+        const prefab = prefabFiles.get(prefabId)?.root;
+        return prefab ? [{ prefab, prefabId }] : [];
+      },
+    ),
   }));
   // The terrain tiles the place's 2x2 and every area outline reach, each TerrainData found in the blocks naming a tile
   const capitalTile = { column: Math.floor(place.x / TERRAIN_TILE_SIZE), row: Math.floor(place.z / TERRAIN_TILE_SIZE) };
@@ -172,7 +171,8 @@ export const deriveCapitalWorld = async (
   const placementCount = viewPlacements.reduce((count, placements) => count + placements.length, 0);
   lines.unshift(
     `${streamsWithPrefabs.length} streams, ${placementCount} placements selected`,
-    `${prefabIdRootMap.size} of ${prefabIdPathHashMap.size} prefabs rooted${unrootedIds.size > 0 ? `, unrooted (${unrootedCount} placements): ${[...unrootedIds].join(", ")}` : ""}`,
+    `${prefabFiles.size} of ${prefabIdPathHashMap.size} prefabs rooted${unrootedIds.size > 0 ? `, unrooted (${unrootedCount} placements): ${[...unrootedIds].join(", ")}` : ""}`,
+    `${moduleGroups.size} module groups of ${partIds.size} parts${unnamedPartIds.length > 0 ? `, parts with no prefab, a shadow's mesh among them: ${unnamedPartIds.join(", ")}` : ""}`,
   );
   return {
     lines,

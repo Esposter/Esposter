@@ -7,6 +7,7 @@ export const AssetType = {
   Camera: "Camera",
   GameObject: "GameObject",
   Light: "Light",
+  LightWeightInstanceModularGroupAsset: "LightWeightInstanceModularGroupAsset",
   Material: "Material",
   Mesh: "Mesh",
   MeshFilter: "MeshFilter",

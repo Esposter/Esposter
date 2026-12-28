@@ -6,6 +6,7 @@ import { getComponentDirectory } from "#src/services/genshinAssets/shared/getCom
 import { readHeldSceneTagIds } from "#src/services/genshinAssets/world/readHeldSceneTagIds";
 import { readStreamPlacements } from "#src/services/genshinAssets/world/readStreamPlacements";
 import { readWorldOptions } from "#src/services/genshinAssets/world/readWorldOptions";
+import { toPrefabPlaces } from "#src/services/genshinAssets/world/toPrefabPlaces";
 import { toVector } from "#src/services/genshinAssets/world/toVector";
 import { toWorldQuaternion } from "#src/services/genshinAssets/world/toWorldQuaternion";
 import { GAME_TEXT_DIRECTORY } from "#src/services/genshinText/constants";
@@ -43,11 +44,9 @@ export const readWorldPlacements = async (component: DerivedAssetComponent): Pro
   const streamPlacements = await Promise.all(
     world.streams.map(async (stream) => {
       const placements = await readStreamPlacements(getComponentDirectory(component).world, stream, heldSceneTagIds);
-      return stream.prefabs.map(({ prefab, prefabId }) => ({
-        places: placements
-          .filter((placement) => placement.prefabId === prefabId)
-          .map(({ position, rotation, scale }) => ({ position, rotation: toWorldQuaternion(rotation), scale })),
-        prefab,
+      return stream.prefabs.map((streamPrefab) => ({
+        places: toPrefabPlaces(placements, streamPrefab),
+        prefab: streamPrefab.prefab,
       }));
     }),
   );

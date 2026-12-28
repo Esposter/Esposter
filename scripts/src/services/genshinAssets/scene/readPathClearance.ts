@@ -5,13 +5,14 @@ import type { SceneLayout } from "genshin-engine";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
 import { readObjMesh } from "#src/services/genshinAssets/shared/readObjMesh";
+import { toPlaceMatrix } from "#src/services/genshinAssets/shared/toPlaceMatrix";
 import { toRightHanded } from "#src/services/genshinAssets/shared/toRightHanded";
 import { jsonDateParse, settleAll } from "@esposter/shared";
 import { WITNESS_LAYOUT_FILE_NAME } from "genshin-world/sceneExport";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { Matrix4, Quaternion, Ray, Vector3 } from "three";
+import { Ray, Vector3 } from "three";
 
 // Far enough back that the path starts behind every part
 const PATH_START = 100_000;
@@ -29,15 +30,12 @@ export const readPathClearance = async (
   const ray = new Ray(new Vector3(x, y, -PATH_START), new Vector3(0, 0, 1));
   const hit = new Vector3();
   const piercedByMesh = await settleAll(
-    layout.placements.map(({ mesh, position, rotation, scale }) => async (): Promise<PiercedPart[]> => {
+    layout.placements.map((placement) => async (): Promise<PiercedPart[]> => {
+      const { mesh, position } = placement;
       const path = join(directory.assets, AssetType.Mesh, `${mesh}.obj`);
       if (!existsSync(path)) return [];
       const { faces, vertices } = await readObjMesh(path);
-      const matrix = new Matrix4().compose(
-        new Vector3(...position),
-        new Quaternion(...rotation),
-        new Vector3(...scale),
-      );
+      const matrix = toPlaceMatrix(placement);
       const world = vertices.map((vertex) => new Vector3(...toRightHanded(vertex)).applyMatrix4(matrix));
       const depths = faces.flatMap(([first, second, third]) => {
         const [a, b, c] = [world[first], world[second], world[third]];

@@ -23,6 +23,12 @@ export const WORLD_JSON_NAME = "world.json";
 // The game's table of every LOD-grouped prefab, a MonoBehaviour keyed by the prefab's world id, whose placements carry
 // No path hash of their own (`parseLodInfoMap`)
 export const LOD_INFO_MAP_NAME = "LODFinInfoMap";
+// The game's table of every prefab drawn at one level of detail alone, a MonoBehaviour keyed as the LOD table is
+// (`parseVoInfoMap`)
+export const VO_INFO_MAP_NAME = "VOFinInfoMap";
+// What the name of a prefab the game assembles as it runs ends in: it holds no mesh, only the group asset its parts are
+// Listed in (`parseModuleGroup`)
+export const MODULE_GROUP_NAME_SUFFIX = "_Mlod";
 // The game's own index of its files, which names the file every path hash stands in (`parseFileIndex`): a binary asset
 // Named, as each is, by its path's hash, in the block every client keeps it in
 export const FILE_INDEX_BLOCK = "00/31049740.blk";
