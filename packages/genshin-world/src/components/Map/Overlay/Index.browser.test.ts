@@ -184,14 +184,17 @@ describe("mapOverlay", () => {
       props: { ...props, landmarks: [waypoint], lockedLandmarks: [], onJump, startCentre: waypoint.position },
     });
     await press(document.querySelector(".mark"));
-    const updated = { ...waypoint, arrival: { heightOffset: 2, position: { x: 30, z: -40 }, rotation: Math.PI / 2 } };
-    await rerender({ landmarks: [updated] });
+    const updatedWaypoint = {
+      ...waypoint,
+      arrival: { heightOffset: 2, position: { x: 30, z: -40 }, rotation: Math.PI / 2 },
+    };
+    await rerender({ landmarks: [updatedWaypoint] });
 
     expect(onJump).not.toHaveBeenCalled();
 
     await press(document.querySelector(".teleport"));
 
-    expect(onJump).toHaveBeenCalledExactlyOnceWith(computeJumpPose(updated));
+    expect(onJump).toHaveBeenCalledExactlyOnceWith(computeJumpPose(updatedWaypoint));
   });
 
   test("domains only hides the other marks", async () => {
