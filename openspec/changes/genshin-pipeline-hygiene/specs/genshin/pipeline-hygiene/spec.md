@@ -106,7 +106,7 @@ A writer SHALL leave no file an earlier run wrote in a folder it owns, either by
 
 ### Requirement: The fleet copy decides each file by its content
 
-The fleet copy SHALL select regular files by content digest, omit symbolic links to files, list a symbolic link to a folder as that folder, and preserve files found only on the target.
+The fleet copy SHALL select regular files by content digest, omit symbolic links to files, list a symbolic link to a folder as that folder, replace each linked folder it writes into on the target with a copy of that folder, and preserve files found only on the target.
 
 #### Scenario: A file of equal size and time but other content is copied
 
@@ -125,6 +125,20 @@ The fleet copy SHALL select regular files by content digest, omit symbolic links
 - **GIVEN** a source directory with a symbolic link to a folder
 - **WHEN** the fleet lists its folders
 - **THEN** the link is listed as a folder, and the files under it are listed as any other folder's
+
+#### Scenario: A pull into a linked folder leaves the store it leads to as it was
+
+- **GIVEN** a target whose folder is a link into a shared store, and a peer whose file in that folder has other content
+- **WHEN** the target pulls from the peer
+- **THEN** the target's folder holds the peer's file and every other file the store held
+- **AND** the store's own files are unchanged
+
+#### Scenario: A push into a linked folder leaves the store it leads to as it was
+
+- **GIVEN** a peer whose folder is a link into a shared store, and a source whose file in that folder has other content
+- **WHEN** the source pushes to the peer
+- **THEN** the peer's folder holds the source's file and every other file the store held
+- **AND** the store's own files are unchanged
 
 #### Scenario: A repeat listing hashes only changed files even with the modification time restored
 

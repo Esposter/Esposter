@@ -79,7 +79,7 @@ No export or recording is ever committed, published or sent to a hosted service.
 | `scripts/src/fleet/release/index.ts`                  | Deletes an entry's claim, or with a miss keeps it as the holder's final word                                                 |
 | `scripts/src/fleet/next/index.ts`                     | Claims the first entry this worker may take and prints its id and worker                                                     |
 | `scripts/src/fleet/status/index.ts`                   | Fetches every claim and heartbeat and prints the machines and the claims                                                     |
-| `scripts/src/fleet/data/index.ts`                     | The `ai:fleet:data` command: manifest, files, stamps, pull and push over ssh                                                 |
+| `scripts/src/fleet/data/index.ts`                     | The `ai:fleet:data` command: manifest, files, stamps, replace-links, pull and push over ssh                                  |
 | `scripts/src/services/fleet/parseProposalTasks.ts`    | Reads each task's phase and every waits marker it carries, and the pick phase over the open tasks that carry no waits marker |
 | `scripts/src/services/fleet/getProposalWaiting.ts`    | Gives a change's blocker: its whole-change `x-waiting`, or the markers' blockers when every open task waits                  |
 | `scripts/src/services/fleet/selectTakeableEntries.ts` | Selects the entries a machine may take from its profile and the live claims, lowest phase first                              |

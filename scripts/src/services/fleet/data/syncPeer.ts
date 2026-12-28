@@ -15,6 +15,8 @@ import { readLocalStamps } from "#src/services/fleet/data/readLocalStamps";
 import { readRemoteListings } from "#src/services/fleet/data/readRemoteListings";
 import { readRemoteManifest } from "#src/services/fleet/data/readRemoteManifest";
 import { readRemoteStamps } from "#src/services/fleet/data/readRemoteStamps";
+import { replaceLinkedFolders } from "#src/services/fleet/data/replaceLinkedFolders";
+import { replaceRemoteLinkedFolders } from "#src/services/fleet/data/replaceRemoteLinkedFolders";
 import { selectChangedFiles } from "#src/services/fleet/data/selectChangedFiles";
 import { selectVouchedPaths } from "#src/services/fleet/data/selectVouchedPaths";
 import { waitForExit } from "#src/services/fleet/data/waitForExit";
@@ -87,6 +89,10 @@ export const syncPeer = async (
   }
   // Tar unpacks only into a directory that exists, and a pull may be the first to fill this one
   if (isPull) await mkdir(localDirectory, { recursive: true });
+  // Tar refuses to unpack through a link, so the receiver's linked folders become folders of its own first
+  const receivingDirectories = new Set(vouched.map((path) => posix.dirname(path)));
+  if (isPull) await replaceLinkedFolders(localDirectory, receivingDirectories);
+  else await replaceRemoteLinkedFolders(peer, remoteDirectory, receivingDirectories);
   const [sourceCommand, targetCommand] = getTransferCommands(direction, peer, localDirectory, remoteDirectory);
   const sourceProcess = spawn(sourceCommand.file, sourceCommand.args, { stdio: ["pipe", "pipe", "inherit"] });
   const targetProcess = spawn(targetCommand.file, targetCommand.args, { stdio: ["pipe", "inherit", "inherit"] });

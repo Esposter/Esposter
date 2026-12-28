@@ -4,18 +4,25 @@ import type { Peer } from "#src/models/fleet/data/Peer";
 import type { Provenance } from "#src/models/provenance/Provenance";
 import type { MockInstance } from "vitest";
 
+import { TarOperation } from "#src/models/fleet/data/TarOperation";
 import { TransferDirection } from "#src/models/fleet/data/TransferDirection";
+import { getTarArguments } from "#src/services/fleet/data/getTarArguments";
+import { getTransferCommands } from "#src/services/fleet/data/getTransferCommands";
+import { readDirectory } from "#src/services/fleet/data/readDirectory";
 import { readRemoteListings } from "#src/services/fleet/data/readRemoteListings";
 import { readRemoteManifest } from "#src/services/fleet/data/readRemoteManifest";
 import { readRemoteStamps } from "#src/services/fleet/data/readRemoteStamps";
+import { replaceLinkedFolders } from "#src/services/fleet/data/replaceLinkedFolders";
+import { replaceRemoteLinkedFolders } from "#src/services/fleet/data/replaceRemoteLinkedFolders";
 import { syncPeer } from "#src/services/fleet/data/syncPeer";
 import { checkHasGameInstall } from "#src/services/genshinAssets/shared/checkHasGameInstall";
 import { readGameVersion } from "#src/services/genshinAssets/shared/readGameVersion";
 import { PROVENANCE_NAME, PROVENANCE_SIDECAR_SUFFIX } from "#src/services/provenance/constants";
 import { getFileSha256 } from "#src/services/provenance/getFileSha256";
+import { getSystemTarPath } from "#src/services/shared/getSystemTarPath";
 import { writeJsonFile } from "#src/services/shared/writeJsonFile";
 import { createTempDirectorySync } from "@esposter/shared-node/cache";
-import { mkdirSync, rmSync, utimesSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -33,6 +40,12 @@ vi.mock(import("#src/services/fleet/data/readRemoteListings"), () => ({
 }));
 vi.mock(import("#src/services/fleet/data/readRemoteStamps"), () => ({
   readRemoteStamps: vi.fn<typeof readRemoteStamps>(),
+}));
+vi.mock(import("#src/services/fleet/data/replaceRemoteLinkedFolders"), () => ({
+  replaceRemoteLinkedFolders: vi.fn<typeof replaceRemoteLinkedFolders>(),
+}));
+vi.mock(import("#src/services/fleet/data/getTransferCommands"), () => ({
+  getTransferCommands: vi.fn<typeof getTransferCommands>(),
 }));
 
 // A stamp as a machine's own command wrote it, naming the game version it was read from
@@ -63,6 +76,47 @@ describe(syncPeer, () => {
 
   // The lines the copy printed, which is how a dry run shows what it would move
   const printed = (): string[] => info.mock.calls.map(([line]) => String(line));
+
+  // Copies a changed file into a folder the receiver holds as a link, and reads that file and the one beside it in the
+  // Receiver's folder, and the changed one in the store the link led to. The peer is a folder beside this machine's, so
+  // Both tars run here and its links are replaced as it would replace them
+  const copyIntoLinkedFolder = async (
+    direction: TransferDirection,
+  ): Promise<{ changed: string; kept: string; stored: string }> => {
+    const isPull = direction === TransferDirection.Pull;
+    const block = `${FOLDER}/layout/1`;
+    const changedName = "a.json";
+    const keptName = "b.json";
+    const sourceDirectory = join(localDirectory, "source");
+    const targetDirectory = join(localDirectory, "target");
+    const store = join(localDirectory, "store");
+    for (const directory of [join(sourceDirectory, block), join(targetDirectory, FOLDER, "layout"), store])
+      mkdirSync(directory, { recursive: true });
+    writeFileSync(join(sourceDirectory, block, changedName), "1");
+    writeFileSync(join(store, changedName), "2");
+    writeFileSync(join(store, keptName), "");
+    symlinkSync(store, join(targetDirectory, block), "junction");
+    const [ownDirectory, peerDirectory] = isPull
+      ? [targetDirectory, sourceDirectory]
+      : [sourceDirectory, targetDirectory];
+    const { files } = await readDirectory(join(peerDirectory, block));
+    vi.mocked(readRemoteManifest).mockResolvedValue({ [block]: "remote" });
+    vi.mocked(readRemoteListings).mockReturnValue(streamListings([{ directory: block, files }]));
+    vi.mocked(readRemoteStamps).mockResolvedValue([]);
+    vi.mocked(replaceRemoteLinkedFolders).mockImplementation((_peer, directory, directories) =>
+      replaceLinkedFolders(directory, directories),
+    );
+    vi.mocked(getTransferCommands).mockReturnValue([
+      { args: getTarArguments(TarOperation.Create, sourceDirectory), file: getSystemTarPath() },
+      { args: getTarArguments(TarOperation.Extract, targetDirectory), file: getSystemTarPath() },
+    ]);
+    await syncPeer(direction, PEER, ["extracted"], ownDirectory, peerDirectory, { isDryRun: false });
+    return {
+      changed: readFileSync(join(targetDirectory, block, changedName), "utf8"),
+      kept: readFileSync(join(targetDirectory, block, keptName), "utf8"),
+      stored: readFileSync(join(store, changedName), "utf8"),
+    };
+  };
 
   beforeEach(() => {
     localDirectory = createTempDirectorySync("sync-peer-");
@@ -278,5 +332,21 @@ describe(syncPeer, () => {
       "push 192.0.2.1: refused 2 files stamped with another game version than this install's a",
       "push 192.0.2.1 (dry run): 0 files, 0 bytes would move",
     ]);
+  });
+
+  test("a pull into a linked folder leaves the store it leads to as it was", async () => {
+    expect.hasAssertions();
+
+    const contents = await copyIntoLinkedFolder(TransferDirection.Pull);
+
+    expect(contents).toStrictEqual({ changed: "1", kept: "", stored: "2" });
+  });
+
+  test("a push into a linked folder leaves the store it leads to as it was", async () => {
+    expect.hasAssertions();
+
+    const contents = await copyIntoLinkedFolder(TransferDirection.Push);
+
+    expect(contents).toStrictEqual({ changed: "1", kept: "", stored: "2" });
   });
 });
