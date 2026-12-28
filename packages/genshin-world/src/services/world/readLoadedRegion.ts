@@ -40,7 +40,7 @@ export const readLoadedRegion = async (
     ...regionData,
     ...(cloudBank && { cloudBank }),
     ...(lofts && { lofts }),
-    halos: halosRecord?.halos ?? [],
+    haloGroups: halosRecord?.haloGroups ?? [],
     landmarkModelMap,
     landmarks: [...regionData.landmarks, ...torchLandmarks, ...rockLandmarks, ...offeringLandmarks],
     regionPalettes,

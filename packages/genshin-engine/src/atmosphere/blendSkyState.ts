@@ -3,7 +3,8 @@ import type { BaseSkyState } from "#src/models/atmosphere/BaseSkyState";
 import { MathUtils } from "three";
 
 // The part of the sky a keyframe sets, part way from one to another by an amount from none to all, written into the
-// State it is given, which may be either of the two, so a frame allocates nothing
+// State it is given, which may be either of the two, so a frame allocates nothing. A sky that sets no haze of its own
+// Has its horizon's
 export const blendSkyState = (
   from: Readonly<BaseSkyState>,
   to: Readonly<BaseSkyState>,
@@ -12,6 +13,7 @@ export const blendSkyState = (
 ): void => {
   skyState.cloudLitColor.lerpColors(from.cloudLitColor, to.cloudLitColor, amount);
   skyState.cloudShadeColor.lerpColors(from.cloudShadeColor, to.cloudShadeColor, amount);
+  skyState.fogColor?.lerpColors(from.fogColor ?? from.horizonColor, to.fogColor ?? to.horizonColor, amount);
   skyState.hemisphereGroundColor.lerpColors(from.hemisphereGroundColor, to.hemisphereGroundColor, amount);
   skyState.hemisphereIntensity = MathUtils.lerp(from.hemisphereIntensity, to.hemisphereIntensity, amount);
   skyState.hemisphereSkyColor.lerpColors(from.hemisphereSkyColor, to.hemisphereSkyColor, amount);

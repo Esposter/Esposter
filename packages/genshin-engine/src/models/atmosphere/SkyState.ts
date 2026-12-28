@@ -11,8 +11,6 @@ export interface SkyState extends BaseSkyState {
   cloudLitBackColor?: Color;
   // A cloud's shaded colour away from the sun, where a sky tells it from the colour toward it
   cloudShadeBackColor?: Color;
-  // The haze's own colour where a scene sets one apart from its horizon's, as a sea of cloud lit under it does
-  fogColor?: Color;
   // The haze's own density at its base where a scene sets one per hour, as a sea of cloud thickens through the day
   fogDensity?: number;
   // How fast the haze thins with height where a scene sets it per hour, as a sea of cloud's haze lies thick or rises

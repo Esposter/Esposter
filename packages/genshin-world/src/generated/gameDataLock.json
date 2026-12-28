@@ -3105,10 +3105,10 @@
       "sha256": "fe91595e2968a98e8b8a93dcde1c44c103594931c257ee5054830383ffac513b"
     },
     "regions/snezhnaya/halos": {
-      "bytes": 29137,
+      "bytes": 29440,
       "extension": ".json",
       "scope": "regions/snezhnaya/halos",
-      "sha256": "04103a3a4229dc278f8342c1a7411f630f80caa4f0b979b39dae8a3cac6bb7e5"
+      "sha256": "918ddaecd73d83ff61a2ce9559820c60deeb8b20f09e1895828947171f387583"
     },
     "regions/snezhnaya/lofts": {
       "bytes": 31548117,

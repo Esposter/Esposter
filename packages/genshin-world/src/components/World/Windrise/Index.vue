@@ -652,8 +652,8 @@ defineExpose({
       <WorldLofts :landmark-collider :light-uniforms :ramp-texture :region-data-map :scene-export-map />
     </SceneGroup>
     <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Halos)" :user-data="halosUserData">
-      <template v-for="[regionId, { halos }] of regionDataMap" :key="regionId">
-        <WorldHalos v-if="halos.length > 0" :fog-uniforms :halos :light-uniforms />
+      <template v-for="[regionId, { haloGroups }] of regionDataMap" :key="regionId">
+        <WorldHalos v-if="haloGroups.length > 0" :fog-uniforms :halo-groups :light-uniforms />
       </template>
     </SceneGroup>
     <!-- The plants the game places round the oak, instanced once per prefab, drawn as the grass family alone where

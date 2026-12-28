@@ -30,6 +30,38 @@ A halo round lit parts SHALL take the colour of their light, and a halo wide eno
 - **WHEN** its colour is read
 - **THEN** it has none, and is drawn in the haze's
 
+### Requirement: Each kind of halo is drawn by its own material
+
+A region's halos SHALL be drawn by the material the game draws each in: whether it adds its light or covers what is behind it, whether it turns to the camera, and the distances and depth it fades over. A halo whose material states its strength SHALL shine at that strength.
+
+#### Scenario: A disc blended over what is behind it covers it
+
+- **GIVEN** a glow material that blends over what is behind it
+- **WHEN** its halos' material is read
+- **THEN** they cover what is behind them
+
+#### Scenario: A disc seen between two distances turns to the camera
+
+- **GIVEN** the material of the great disc over a palace
+- **WHEN** its halos' material is read
+- **THEN** it fades out past its far distance and faces the camera
+
+#### Scenario: Lights a halo as strongly as its material states
+
+- **GIVEN** a halo whose material states a strength
+- **WHEN** it is drawn
+- **THEN** it shines at that strength
+
+### Requirement: Lit air is seen from outside it
+
+A disc of lit air SHALL not be seen by a camera that stands within its radius, and SHALL come into sight as the camera leaves it.
+
+#### Scenario: Holds how wide lit air is
+
+- **GIVEN** a disc of lit air
+- **WHEN** it is drawn
+- **THEN** its material is given its radius to fade it by
+
 ### Requirement: A wide halo is no brighter than a narrow one
 
 A halo in the colour of lit parts that is wider than a lamp's own SHALL be fainter by as much as it is wider. Lit air SHALL glow at one strength whatever its width.

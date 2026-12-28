@@ -20,7 +20,7 @@ import {
   sampleSkyState,
   WEATHER_TRANSITION_SECONDS,
 } from "genshin-engine";
-import { MathUtils } from "three";
+import { Color, MathUtils } from "three";
 import { onUnmounted, shallowRef, watch } from "vue";
 import { useSceneFrame } from "vue-threejs-headless";
 
@@ -63,9 +63,10 @@ export const useSky = ({
   let regionSky = getRegionSky(getRegionId(), getSubareaId());
   const settings: RegionSkySettings = { ...regionSky.settings };
   const shape = { ...DEFAULT_SKY_SHAPE };
-  const skyState = { ...createSkyState(), shape };
+  // A haze colour of their own, so one subarea's haze blends into the next's
+  const skyState = { ...createSkyState(), fogColor: new Color(), shape };
   const fromSettings: RegionSkySettings = { ...settings };
-  const fromSkyState = createSkyState();
+  const fromSkyState = { ...createSkyState(), fogColor: new Color() };
   const cloudBankCover = shallowRef(settings.cloudBankCover);
   const cloudCoverage = shallowRef(settings.cloudCoverage);
   const fogDensity = shallowRef(settings.fogDensity);

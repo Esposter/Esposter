@@ -94,6 +94,12 @@ A city the game lights by a profile of its own SHALL be shown in that light whil
 - **WHEN** the camera enters the city
 - **THEN** the light and the shade pass from the region's to the city's over the time a weather takes to change
 
+#### Scenario: Blends a haze of its own out of the horizon's colour
+
+- **GIVEN** an hour hazed in a colour of its own after one hazed in its horizon's
+- **WHEN** the clock stands halfway between them
+- **THEN** the haze is halfway between the two colours
+
 ### Requirement: Outlines and rims dim with the light
 
 The outlines and the rims of the open world SHALL dim with the light that falls on open ground, and SHALL be drawn at their full colour at noon.

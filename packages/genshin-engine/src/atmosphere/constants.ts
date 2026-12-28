@@ -133,10 +133,7 @@ export const SPLASH_LIFT = 0.03;
 export const HALO_RADIUS = 2.87;
 export const HALO_FALLOFF_RADIUS = 0.445;
 export const HALO_FALLOFF_POWER = 2.6;
-// How the game's glow material fades a disc: with the metres to what stands behind it, with the camera's distance past
-// A start, and with how far it is turned edge on
-export const HALO_DEPTH_FADE = 17;
-export const HALO_NEAR_FADE = { length: 10, start: 1 };
+// How the game's glow material fades a disc with how far it is turned edge on
 export const HALO_EDGE_POWER = 0.6;
 export const HALO_EDGE_SCALE = 1.2;
 // The least of a halo the frame's haze is taken to leave, so none is brightened without end to make up for it
@@ -144,11 +141,12 @@ export const HALO_MIN_CLEARNESS = 0.05;
 // Provisional: the radius in metres past which a halo is fainter as it is wider, set by eye against Everfrozen Earth's
 // Reference, since the game holds each disc's own strength in tables the install does not
 export const HALO_STRENGTH_RADIUS = 20;
-// Provisional, and for the same reason: how strongly lit air glows
+// Provisional, and for the same reason: how strongly lit air glows, and the metres past its edge over which it comes
+// Into sight, since the palace's picture shows none of the air its camera stands in
 export const HALO_MIST_STRENGTH = 0.5;
+export const HALO_MIST_FADE = 40;
 export const HALO_COLOR_ATTRIBUTE = "haloColor";
 export const HALO_CORNER_ATTRIBUTE = "haloCorner";
-export const HALO_FACING_ATTRIBUTE = "haloFacing";
 export const HALO_MIST_ATTRIBUTE = "haloMist";
 export const HALO_RIGHT_ATTRIBUTE = "haloRight";
 export const HALO_UP_ATTRIBUTE = "haloUp";

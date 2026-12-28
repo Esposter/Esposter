@@ -5,7 +5,7 @@ import type { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 import type { LoftsRecord } from "#src/models/world/LoftsRecord";
 import type { RegionData } from "#src/models/world/RegionData";
 import type { RegionPaletteMap } from "#src/models/world/RegionPaletteMap";
-import type { Halo } from "genshin-engine";
+import type { HaloGroup } from "genshin-engine";
 
 // A region as it loads in reach: its authored data, with the hosted rocks and offerings appended to its landmarks, the
 // Models its waypoints, statues and domains' doors are drawn as, the hosted palettes of the kits its buildings are
@@ -14,7 +14,7 @@ import type { Halo } from "genshin-engine";
 // Banks along its horizon, where its sky draws any
 export interface LoadedRegion extends RegionData {
   cloudBank?: LoginCloudsData[typeof LoginCloudBand.Middle];
-  halos: readonly Halo[];
+  haloGroups: readonly HaloGroup[];
   landmarkModelMap: ReadonlyMap<LandmarkModelId, LandmarkModel>;
   lofts?: LoftsRecord;
   regionPalettes: Partial<RegionPaletteMap>;

@@ -5,6 +5,8 @@ import type { Color } from "three";
 export interface BaseSkyState {
   cloudLitColor: Color;
   cloudShadeColor: Color;
+  // The haze's own colour where a sky sets one apart from its horizon's, as a sea of cloud lit under it or a city does
+  fogColor?: Color;
   hemisphereGroundColor: Color;
   hemisphereIntensity: number;
   hemisphereSkyColor: Color;

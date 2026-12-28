@@ -33,6 +33,15 @@ describe(sampleSkyState, () => {
     });
   });
 
+  test("blends a haze of its own out of the horizon's colour", () => {
+    expect.hasAssertions();
+
+    const [from, to] = [createSkyKeyframe(0, 0), { ...createSkyKeyframe(720, 1), fogColor: new Color(1, 0, 0) }];
+    const { fogColor } = sampleSkyState([from, to], 360, 0, { ...createSkyState(), fogColor: new Color() });
+
+    expect(fogColor).toStrictEqual(new Color(0.5, 0, 0));
+  });
+
   test("wraps through midnight from the last keyframe to the first", () => {
     expect.hasAssertions();
 

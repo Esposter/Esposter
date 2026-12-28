@@ -124,16 +124,18 @@ const settings: RegionSky["settings"] = {
   gradeStrength: 0,
   horizonBand: 0.25,
 };
-// The ambient and the light inside Snezhnograd's walls through the night. The ambient's strength is the one the
-// Region's own profile needs to light the snow as its fitted night does
+// The haze, the ambient and the light inside Snezhnograd's walls through the night. The haze and the ambient are solved
+// From the palace's reference (ParityReferenceMap's zapolyarny-palace-location), the ambient over its walls and great
+// Stair with each of the lights drawn alone. By day the haze is the region's own horizon
 const cityNight = {
-  hemisphereGroundColor: new Color(0x586d9d),
+  fogColor: new Color(0x6fc7fa),
+  hemisphereGroundColor: new Color(0x0a33a5),
   hemisphereIntensity: 1,
-  hemisphereSkyColor: new Color(0x7086d2),
+  hemisphereSkyColor: new Color(0x1041dd),
   lightColor: new Color(0x82c2ff),
 } as const satisfies Partial<SkyKeyframe>;
-// The same at each of the region's key hours, as the city's own profile states them (ESP_Zd70_ZDB_Inside). It leaves
-// Its sky unset, so what is seen over the streets is the region's
+// The same at each of the region's key hours, by day as the city's own profile states them (ESP_Zd70_ZDB_Inside). It
+// Leaves its zenith unset, so the sky over the streets is the region's
 const minutesCityLightMap: Readonly<Record<(typeof keyframes)[number]["minutes"], Partial<SkyKeyframe>>> = {
   0: cityNight,
   300: cityNight,
@@ -174,10 +176,11 @@ const minutesCityLightMap: Readonly<Record<(typeof keyframes)[number]["minutes"]
   },
   1150: cityNight,
 };
-// The sky over Snezhnograd: the region's, with the city's own light and ambient under it
+// The sky over Snezhnograd: the region's, with the city's own haze, light and ambient under it. How far off its haze
+// Begins and how thick it is are solved from the palace's reference, over the depth of what stands in it
 const SNEZHNOGRAD_SKY: RegionSky = {
   keyframes: keyframes.map((keyframe) => ({ ...keyframe, ...minutesCityLightMap[keyframe.minutes] })),
-  settings,
+  settings: { ...settings, fogDensity: 0.004, fogHeightFalloff: 0, fogStartDistance: 160 },
 };
 // Snezhnaya's sky. The night is fitted to Everfrozen Earth's reference (ParityReferenceMap's everfrozen-earth-location)
 // At its solved camera: its zenith, horizon and clouds, and how high the horizon reaches, to the open sky; its ambient
