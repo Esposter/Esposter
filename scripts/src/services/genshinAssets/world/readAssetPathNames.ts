@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 // The path of every asset the community index names, by the 64-bit path hash a placement carries in decimal: its
 // PathHashPre in the low byte and its PathHashLast in the four bytes above. It names no asset past 2.6, whose file the
-// Game's own index still finds (`readPathFiles`)
+// Game's own index still finds (`readFileIndex`)
 export const readAssetPathNames = async (): Promise<Map<string, string>> => {
   const { SubAssets } = parseMachineJson<{
     SubAssets: Record<string, { Name: string; PathHashLast: number; PathHashPre: number }[]>;

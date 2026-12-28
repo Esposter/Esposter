@@ -28,6 +28,7 @@ import { getTerrainTileNames } from "#src/services/genshinAssets/world/getTerrai
 import { getWorldTileName } from "#src/services/genshinAssets/world/getWorldTileName";
 import { readCityAreas } from "#src/services/genshinAssets/world/readCityAreas";
 import { readDerivedWorldPlace } from "#src/services/genshinAssets/world/readDerivedWorldPlace";
+import { readFileIndex } from "#src/services/genshinAssets/world/readFileIndex";
 import { readHeldSceneTagIds } from "#src/services/genshinAssets/world/readHeldSceneTagIds";
 import { readModuleGroups } from "#src/services/genshinAssets/world/readModuleGroups";
 import { readPrefabFiles } from "#src/services/genshinAssets/world/readPrefabFiles";
@@ -106,12 +107,13 @@ export const deriveCapitalWorld = async (
   const prefabIdPathHashMap = new Map(
     nearPlacements.flat().map(({ pathHash, prefabId }) => [prefabId, pathHashMap.get(prefabId) ?? pathHash] as const),
   );
-  const prefabFiles = await readPrefabFiles(prefabIdPathHashMap, directory.layout, dumpLayouts, cabMap);
+  const fileIndex = await readFileIndex();
+  const prefabFiles = await readPrefabFiles(fileIndex, prefabIdPathHashMap, directory.layout, dumpLayouts, cabMap);
   // A prefab the game assembles as it runs is laid out as its parts, each a prefab of its own
   const moduleGroups = await readModuleGroups(prefabFiles, cabMap);
   const partIds = new Set([...moduleGroups.values()].flat().map(({ prefabId }) => prefabId));
   const partPathHashMap = new Map(Array.from(partIds, (partId) => [partId, pathHashMap.get(partId) ?? ""]));
-  const partFiles = await readPrefabFiles(partPathHashMap, directory.layout, dumpLayouts, cabMap);
+  const partFiles = await readPrefabFiles(fileIndex, partPathHashMap, directory.layout, dumpLayouts, cabMap);
   const unnamedPartIds = [...partIds].filter((partId) => !partFiles.has(partId));
   // A prefab with no root is left out of the world, so it is counted here, with the placements it draws
   const unrootedIds = new Set([...prefabIdPathHashMap.keys()].filter((prefabId) => !prefabFiles.has(prefabId)));
