@@ -64,16 +64,16 @@ A disc of lit air SHALL not be seen by a camera that stands within its radius, a
 
 ### Requirement: A wide halo is no brighter than a narrow one
 
-A halo in the colour of lit parts that is wider than a lamp's own SHALL be fainter by as much as it is wider. Lit air SHALL glow at one strength whatever its width.
+Of the halos whose material states no strength, one in the colour of lit parts that is wider than a lamp's own SHALL be fainter by as much as it is wider, and lit air SHALL glow at one strength whatever its width.
 
 #### Scenario: Lights a wide halo no more than a narrow one
 
-- **GIVEN** a halo twice as wide as a lamp's
+- **GIVEN** a halo twice as wide as a lamp's, whose material states no strength
 - **WHEN** it is drawn
 - **THEN** it is half as strong
 
 #### Scenario: Lights lit air alike at any width
 
-- **GIVEN** two discs of lit air, one twice as wide as the other
+- **GIVEN** two discs of lit air whose materials state no strength, one twice as wide as the other
 - **WHEN** they are drawn
 - **THEN** they are equally strong
