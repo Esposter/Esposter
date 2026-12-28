@@ -1,3 +1,4 @@
+import { ROOT_LAYOUTS_FOLDER, STAGED_LAYOUTS_INFIX } from "#src/services/genshinAssets/shared/constants";
 import { removeUnlinkedLayoutStores } from "#src/services/genshinAssets/shared/removeUnlinkedLayoutStores";
 import { mkdirSync, readdirSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
@@ -29,16 +30,27 @@ describe(removeUnlinkedLayoutStores, () => {
     rmSync(ROOT, { force: true, recursive: true });
   });
 
-  test("a store goes once no component links into it, and a running extraction's staged blocks stay", async () => {
+  test.each(["layout", ROOT_LAYOUTS_FOLDER])("a store goes once no %s folder links into it", async (folder) => {
     expect.hasAssertions();
 
     const linkedBlock = join(LAYOUTS, "b", "1");
-    const layout = join(ROOT, "extracted", "component", "layout");
-    for (const directory of [linkedBlock, join(LAYOUTS, "a", "1"), join(LAYOUTS, "b-staged"), layout])
-      mkdirSync(directory, { recursive: true });
+    const layout = join(ROOT, "extracted", "component", folder);
+    for (const directory of [linkedBlock, join(LAYOUTS, "a", "1"), layout]) mkdirSync(directory, { recursive: true });
     symlinkSync(linkedBlock, join(layout, "1"), "junction");
     await removeUnlinkedLayoutStores();
 
-    expect(readdirSync(LAYOUTS).toSorted()).toStrictEqual(["b", "b-staged"]);
+    expect(readdirSync(LAYOUTS).toSorted()).toStrictEqual(["b"]);
+  });
+
+  test("a running extraction's store and staged blocks stay before it links any, and a killed one's go", async () => {
+    expect.hasAssertions();
+
+    const runningStaged = `a${STAGED_LAYOUTS_INFIX}${process.pid}-a`;
+    // The largest id 32 bits hold, which no system gives a process
+    const killedStaged = `b${STAGED_LAYOUTS_INFIX}${2 ** 31 - 1}-a`;
+    for (const store of ["a", runningStaged, "b", killedStaged]) mkdirSync(join(LAYOUTS, store), { recursive: true });
+    await removeUnlinkedLayoutStores();
+
+    expect(readdirSync(LAYOUTS).toSorted()).toStrictEqual(["a", runningStaged]);
   });
 });

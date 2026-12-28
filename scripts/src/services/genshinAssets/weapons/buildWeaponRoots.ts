@@ -6,6 +6,7 @@ import {
   CAB_MAP_PATH,
   GENSHIN_ANIMESTUDIO_OPTIONS,
   INSTALLED_BLOCKS_DIRECTORY,
+  ROOT_LAYOUTS_FOLDER,
 } from "#src/services/genshinAssets/shared/constants";
 import { dumpBlockLayouts } from "#src/services/genshinAssets/shared/dumpBlockLayouts";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
@@ -21,7 +22,6 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 
-const ROOT_LAYOUTS_FOLDER = "root-layouts";
 // The smallest prefab that draws each held weapon's mesh, derived from the layouts of the blocks the index puts the
 // Meshes and the weapons' animators in and of the blocks of the prefab files depending on the meshes' (the files the
 // Index lists nothing in, which `readPrefabBlocks` follows), and published as the record the weapons' component reads.
