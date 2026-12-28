@@ -5,6 +5,7 @@ import { Vector3 } from "three";
 
 export const ORIGIN: Vector = [0, 0, 0];
 export const WHITE: Vector = [1, 1, 1];
+export const NONE: Vector = [0, 0, 0];
 // The direction a held weapon's icon is posed toward the viewer along, the z of the picture the icon is cut from
 export const TOWARD_VIEWER = new Vector3(0, 0, 1);
 // A whole turn in radians, the angle the radial sectors of a statue kit and a weapon's cut divide
@@ -19,3 +20,5 @@ export const RESIDUAL_SEED = 1;
 export const NUMBER_REGEX: RegExp = /-?\d+(?:\.\d+)?/gu;
 // Where a texture that runs through the day holds midnight, which stands at either end of it
 export const MIDNIGHT_UV: readonly [number, number] = [0, 0.5];
+// What a crystal whose ice lies under its surface at a depth is drawn under
+export const DEEP_ICE_KEYWORD = "ENABLE_MAGIC_PARALLAX_ON";

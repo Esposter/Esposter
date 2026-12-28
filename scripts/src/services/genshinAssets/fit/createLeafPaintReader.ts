@@ -6,6 +6,7 @@ import type { Vector } from "#src/models/shared/Vector";
 import type { SceneMaterial } from "genshin-engine";
 
 import { LeafShaderProperty } from "#src/models/genshinAssets/fit/LeafShaderProperty";
+import { NONE } from "#src/services/genshinAssets/fit/constants";
 import { readLeafPalette } from "#src/services/genshinAssets/fit/readLeafPalette";
 import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
 import { BYTE } from "#src/services/shared/constants";
@@ -14,7 +15,6 @@ import { mixVectors } from "#src/services/shared/mixVectors";
 import { toLinear } from "#src/services/shared/toLinear";
 import { MathUtils } from "three";
 
-const NONE: Vector = [0, 0, 0];
 // What a leaf shader's material draws at a point of a card, as the program the game compiles for it computes it. The
 // Leaf lies between its palette's dark and light, or is the twig, under the crown's top colour where its mask holds
 // Snow, and is shaded in the crown's hollows, which the vertices' alpha holds. It is brighter the more it looks up, and

@@ -21,6 +21,7 @@ const createMaterial = (material: object): SceneMaterial => ({
 describe(createMaterialPaintReader, () => {
   const slot = { name: "a", offset: [0, 0], scale: [1, 1] } as const;
   const white = createTexture(1, 1, [255, 255, 255]);
+  const snow = { colors: { _DiffuseColor: [1, 1, 1, 1] }, keywords: ["ENABLE_SECOND_TEX_ON"] };
   const point: SurfacePoint = { up: 0, uv: [0, 0], vertexColour: [1, 1, 1, 1] };
   const colors = { _Color: [0, 1, 0, 1], _DiffuseColor: [1, 0, 0, 1] };
   const window = {
@@ -29,23 +30,60 @@ describe(createMaterialPaintReader, () => {
     keywords: ["ENABLE_INTERIORLIGHT_ON"],
   };
 
-  test("draws a building shader's texture under its diffuse tint and not its main colour", () => {
+  test("draws a building shader's texture under its diffuse tint and its main colour", () => {
     expect.hasAssertions();
 
-    const read = createMaterialPaintReader(createMaterial({ colors, textures: { _DiffuseTex: slot } }), {
-      base: white,
+    const material = {
+      colors: { _Color: [0.5, 1, 1, 1], _DiffuseColor: [1, 0.5, 0, 1] },
+      textures: { _DiffuseTex: slot },
+    };
+
+    expect(createMaterialPaintReader(createMaterial(material), { base: white })(point).colour).toStrictEqual([
+      0.5, 0.5, 0,
+    ]);
+  });
+
+  test("draws a building shader's main texture under its main colour once", () => {
+    expect.hasAssertions();
+
+    const material = createMaterial({
+      colors: { _Color: [0.5, 1, 1, 1], _DiffuseColor: [1, 1, 1, 1] },
+      textures: { _MainTex: slot },
     });
 
-    expect(read(point).colour).toStrictEqual([1, 0, 0]);
+    expect(createMaterialPaintReader(material, { base: white })(point).colour).toStrictEqual([0.5, 1, 1]);
+  });
+
+  test("draws a grass's texture as painted, whatever main colour its shader never reads", () => {
+    expect.hasAssertions();
+
+    const material = createMaterial({ colors: { _Color: [0, 0, 0, 1] }, textures: { _DiffuseTex: slot } });
+
+    expect(createMaterialPaintReader(material, { base: white })(point).colour).toStrictEqual([1, 1, 1]);
+  });
+
+  test("tiles a texture as its material says", () => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(
+      createMaterial({ colors: { _DiffuseTexST: [2, 1, 0.5, 0] }, textures: { _DiffuseTex: slot } }),
+      { base: createTexture(2, 1, [255, 0, 0, 0, 0, 255]) },
+    );
+
+    expect(read(point).colour).toStrictEqual([0, 0, 1]);
+    expect(read({ ...point, uv: [0.25, 0] }).colour).toStrictEqual([1, 0, 0]);
   });
 
   test("draws any other shader's texture, and a material with none, in its main colour", () => {
     expect.hasAssertions();
 
-    const material = createMaterial({ colors, textures: { _MainTex: slot } });
+    const material = { colors: { _Color: [0.5, 1, 0, 1] } };
+    const readTextured = createMaterialPaintReader(createMaterial({ ...material, textures: { _MainTex: slot } }), {
+      base: white,
+    });
 
-    expect(createMaterialPaintReader(material, { base: white })(point).colour).toStrictEqual([0, 1, 0]);
-    expect(createMaterialPaintReader(createMaterial({ colors }), {})(point).colour).toStrictEqual([0, 1, 0]);
+    expect(readTextured(point).colour).toStrictEqual([0.5, 1, 0]);
+    expect(createMaterialPaintReader(createMaterial(material), {})(point).colour).toStrictEqual([0.5, 1, 0]);
   });
 
   // A sheet of four texels, its rows from the top: red and green over blue and white
@@ -101,10 +139,11 @@ describe(createMaterialPaintReader, () => {
 
     const read = createMaterialPaintReader(
       createMaterial({
+        ...snow,
         floats: { _BlendValueFrom: 2, _HeightOffset: 1, _HeightSpread: 9, _InvertBlend: 1, _VertexBlendColorSwitch: 3 },
         textures: { _DiffuseTex: slot, _SbpDiffuseTex: slot },
       }),
-      { base: white, cover: white },
+      { base: white, covers: [{ texture: white }] },
       { "a/": [0.5, 0.25, 0] },
     );
 
@@ -123,13 +162,15 @@ describe(createMaterialPaintReader, () => {
     const textures = { _DiffuseTex: slot, _SbpDiffuseTex: slot };
     const readPainted = createMaterialPaintReader(
       createMaterial({
+        ...snow,
         floats: { _BlendValueFrom: 2, _HeightOffset: 1, _HeightSpread: 9, _InvertBlend: 1, _VertexBlendColorSwitch: 3 },
         textures,
       }),
-      { base: black, cover: white },
+      { base: black, covers: [{ texture: white }] },
     );
     const readLaid = createMaterialPaintReader(
       createMaterial({
+        ...snow,
         floats: {
           _BlendValueFrom: 1,
           _CoverProjOffset: -1,
@@ -139,7 +180,7 @@ describe(createMaterialPaintReader, () => {
         },
         textures,
       }),
-      { base: black, cover: white },
+      { base: black, covers: [{ texture: white }] },
     );
 
     // Painted by the vertices' alpha, which holds the share of the wall left showing
@@ -155,13 +196,86 @@ describe(createMaterialPaintReader, () => {
 
     const readCovered = createMaterialPaintReader(
       createMaterial({
+        ...snow,
         floats: { _BlendValueFrom: 0, _DiffuseBlendIntensity: 0.5, _DiffuseBlendMethod: 1 },
         textures: { _DetailMask: slot, _DiffuseTex: slot, _SbpDiffuseTex: slot },
       }),
-      { base: white, cover: createTexture(1, 1, [255, 0, 0]), coverMask: createTexture(1, 1, [0, 0, 255]) },
+      { base: white, covers: [{ mask: createTexture(1, 1, [0, 0, 255]), texture: createTexture(1, 1, [255, 0, 0]) }] },
     );
 
     expect(readCovered(point).colour).toStrictEqual([1, 0.5, 0.5]);
+  });
+
+  test("lays the snow of a prop's third layer by the third layer's own names", () => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(
+      createMaterial({
+        colors: { _DiffuseColor: [1, 1, 1, 1], _DiffuseColor_CopyID_2: [1, 0.5, 1, 1] },
+        floats: { _BlendValueFrom_CopyID_1: 1, _InvertBlend: 1, _VertexBlendColorSwitch_CopyID_1: 2 },
+        keywords: ["ENABLE_SECOND_TEX_ON_COPYID_1"],
+        textures: { _DiffuseTex: slot, _DiffuseTex_CopyID_2: slot },
+      }),
+      { base: createTexture(1, 1, [0, 0, 0]), covers: [{ texture: white }] },
+    );
+
+    expect(read(point).colour).toStrictEqual([1, 0.5, 1]);
+    expect(read({ ...point, vertexColour: [1, 1, 0, 1] }).colour).toStrictEqual([0, 0, 0]);
+  });
+
+  test("a lamp's light is tinted by its own paint and shows only as its vertices are painted for it", () => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(
+      createMaterial({
+        colors: { _DiffuseColor: [1, 0.5, 0, 1], _EmissionColor: [1, 1, 1, 1] },
+        floats: { _EmissionStrength: 4, _EmissionVColorChannel: 4, _MulAlbedo: 0.5 },
+        keywords: ["ENABLE_SCENE_EMISSION"],
+        textures: { _DiffuseTex: slot },
+      }),
+      { base: white },
+    );
+
+    expect(read(point).glow).toStrictEqual([4, 3, 2]);
+    expect(read({ ...point, vertexColour: [1, 1, 1, 0.5] }).glow).toStrictEqual([2, 1.5, 1]);
+  });
+
+  test("snow over a lamp takes none of its light, and what lies over a window hides its room", () => {
+    expect.hasAssertions();
+
+    const covered = {
+      colors: {
+        _DiffuseColor: [1, 1, 1, 1],
+        _DiffuseColor_CopyID_1: [1, 1, 1, 1],
+        _EmissionColor: [1, 1, 1, 1],
+        _InteriorLightColor0: [1, 1, 1, 1],
+      },
+      floats: { _BlendValueFrom: 1, _DiffuseBlendIntensity: 0.75, ...window.floats },
+      textures: { _DiffuseTex: slot },
+    };
+    const textures = { base: white, covers: [{ texture: white }], roomTint: createTexture(1, 1, [0, 0, 0]) };
+    const [readLamp, readWindow] = ["ENABLE_SCENE_EMISSION", "ENABLE_INTERIORLIGHT_ON"].map((keyword) =>
+      createMaterialPaintReader(createMaterial({ ...covered, keywords: ["ENABLE_SECOND_TEX_ON", keyword] }), textures),
+    );
+
+    expect(readLamp?.(point).glow).toStrictEqual([1, 1, 1]);
+    expect(readWindow?.(point).glow).toStrictEqual([0.25, 0.25, 0.25]);
+  });
+
+  test("a lamp whose flame stands inside it shows the flame's colour through its paint", () => {
+    expect.hasAssertions();
+
+    const read = createMaterialPaintReader(
+      createMaterial({
+        colors: { _DiffuseColor: [0.5, 0.5, 0.5, 1], _EmissionColor: [1, 0, 0, 1], _LampColor: [0, 3, 0, 1] },
+        floats: { _EmissionStrength: 2 },
+        keywords: ["ENABLE_LAMP_EMISSION", "ENABLE_SCENE_EMISSION"],
+        textures: { _DiffuseTex: slot },
+      }),
+      { base: white },
+    );
+
+    expect(read(point).glow).toStrictEqual([1, 2, 0]);
   });
 
   test("gives off its emission, or its room's midnight tint and light, where its mask says", () => {

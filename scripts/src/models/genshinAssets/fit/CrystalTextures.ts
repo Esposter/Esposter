@@ -1,10 +1,12 @@
 import type { Texture } from "#src/models/genshinAssets/fit/Texture";
 
-// The textures a crystal's own light is read from: its two layers of ice, the mask of how much of each shows, and the
-// Mask of its surface, whose alpha is where it emits
+// The textures a crystal's own light is read from, each undefined where its material names none: its two layers of ice,
+// Or the one both are read off, the mask of how much of each shows, and the mask of its surface, whose alpha is where
+// It emits
 export interface CrystalTextures {
-  firstLayer: Texture;
-  layerMask: Texture;
-  mask: Texture;
-  secondLayer: Texture;
+  firstLayer?: Texture | undefined;
+  ice?: Texture | undefined;
+  layerMask?: Texture | undefined;
+  mask?: Texture | undefined;
+  secondLayer?: Texture | undefined;
 }

@@ -51,7 +51,7 @@ const getRegionLofts = (regionId: RegionId, record: LoftsRecord): RegionLofts =>
     const start = performance.now();
     const placedLofts = toPlacedLofts(record);
     regionLofts = {
-      lamps: toLamps(placedLofts[PartLight.Glowing]),
+      lamps: toLamps([...placedLofts[PartLight.Glowing], ...placedLofts[PartLight.Shining]]),
       meshes: createPartMeshes(placedLofts, loftMaterials),
       placedLofts: Object.values(placedLofts).flat(),
       regionId,

@@ -9,12 +9,12 @@ import { StoneShaderProperty } from "#src/models/genshinAssets/fit/StoneShaderPr
 import { TerrainShaderProperty } from "#src/models/genshinAssets/fit/TerrainShaderProperty";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { computeDotProduct } from "#src/services/genshinAssets/fit/computeDotProduct";
-import { createCrystalShineReader } from "#src/services/genshinAssets/fit/createCrystalShineReader";
 import { createLeafPaintReader } from "#src/services/genshinAssets/fit/createLeafPaintReader";
 import {
   createMaterialPaintReader,
   getMaterialTextureNames,
 } from "#src/services/genshinAssets/fit/createMaterialPaintReader";
+import { createShineReader } from "#src/services/genshinAssets/fit/createShineReader";
 import { createStonePaintReader, STONE_LAYERS } from "#src/services/genshinAssets/fit/createStonePaintReader";
 import { createTerrainPaintReader, TERRAIN_LAYERS } from "#src/services/genshinAssets/fit/createTerrainPaintReader";
 import { readOptionalTexture } from "#src/services/genshinAssets/fit/readOptionalTexture";
@@ -31,7 +31,7 @@ const COLOUR_SIZE = 4;
 const NORMAL_SIZE = 3;
 // What a material draws at a point, by the shader it is saved for: the leaf's, which alone names a leaf's light colour,
 // The terrain's, which alone reads a splat map, the stone's, which alone reads a stone's normal map, or the building's,
-// With the crystal's own light over it where it names a crystal's two layers of ice
+// With a crystal's or a lamp's glass's own light over it where its keywords draw one (`createShineReader`)
 const readMaterialPaint = async (
   assets: string,
   material: SceneMaterial,
@@ -67,25 +67,37 @@ const readMaterialPaint = async (
     );
     return createStonePaintReader(material, { layers, normal, thickness });
   }
-  const names = getMaterialTextureNames(material);
-  const [base, cover, coverMask, mask, room, roomTint] = await Promise.all(
-    [names.base, names.cover, names.coverMask, names.mask, names.room, names.roomTint].map((name) =>
-      readNamedTexture(name),
-    ),
-  );
-  const readPaint = createMaterialPaintReader(material, { base, cover, coverMask, mask, room, roomTint }, farTints);
-  const [firstLayer, secondLayer, layerMask] = await Promise.all(
+  const { covers, ...names } = getMaterialTextureNames(material);
+  const [base, mask, room, roomTint, firstLayer, secondLayer, layerMask, ice] = await Promise.all(
     [
-      CrystalShaderProperty.LayerTexture,
-      `${CrystalShaderProperty.LayerTexture}${CrystalShaderProperty.SecondLayer}`,
-      CrystalShaderProperty.LayerMask,
-    ].map((slot) => readNamedTexture(textures[slot]?.name)),
+      names.base,
+      names.mask,
+      names.room,
+      names.roomTint,
+      ...[
+        CrystalShaderProperty.LayerTexture,
+        `${CrystalShaderProperty.LayerTexture}${CrystalShaderProperty.SecondLayer}`,
+        CrystalShaderProperty.LayerMask,
+        CrystalShaderProperty.IceTexture,
+      ].map((slot) => textures[slot]?.name),
+    ].map((name) => readNamedTexture(name)),
   );
-  if (!(firstLayer && secondLayer && layerMask && mask)) return readPaint;
-  const readShine = createCrystalShineReader(material, { firstLayer, layerMask, mask, secondLayer });
+  const coverTextures = await Promise.all(
+    covers.map(async (cover) => ({
+      mask: await readNamedTexture(cover.mask),
+      texture: await readNamedTexture(cover.texture),
+    })),
+  );
+  const readPaint = createMaterialPaintReader(
+    material,
+    { base, covers: coverTextures, mask, room, roomTint },
+    farTints,
+  );
+  const readShine = createShineReader(material, { firstLayer, ice, layerMask, mask, secondLayer });
+  if (!readShine) return readPaint;
   return (point) => {
     const paint = readPaint(point);
-    return { ...paint, shine: readShine(point, paint.colour) };
+    return { ...paint, ...readShine(point, paint.colour) };
   };
 };
 // A part's mesh and what its materials paint it with. The export's groups are the mesh's submeshes in order, one

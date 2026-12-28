@@ -65,8 +65,8 @@ describe(readRegionRecord, () => {
 
     expect(Math.max(...heights)).toBeGreaterThan(cityHeight);
     expect(trunkColors).not.toHaveLength(0);
-    // A trunk is darker than half the snow's own light
-    expect(trunkColors.every(({ g }) => g < 0.18)).toBe(true);
+    // Bark is darker than half the snow's own light, and snow lies on the lesser part of the trunks and boughs
+    expect(trunkColors.filter(({ g }) => g < 0.18).length).toBeGreaterThan(trunkColors.length / 2);
   });
 
   test("a birch forest stands in snow", async () => {

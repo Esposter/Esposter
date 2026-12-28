@@ -12,6 +12,6 @@ export const createPartMaterials = (
   return {
     [PartLight.Glowing]: createToonMaterial({ ...partOptions, isGlowing: true }),
     [PartLight.Plain]: createToonMaterial(partOptions),
-    [PartLight.Shining]: createToonMaterial({ ...partOptions, isShining: true }),
+    [PartLight.Shining]: createToonMaterial({ ...partOptions, isGlowing: true, isShining: true }),
   };
 };

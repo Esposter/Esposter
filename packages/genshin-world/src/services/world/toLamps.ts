@@ -30,7 +30,8 @@ export const toLamps = (glowingLofts: readonly PlacedGeometry[]): Lamp[] => {
       middle.addScaledVector(triangle.getMidpoint(corner), triangleArea);
       flux.addScaledVector(corner.fromBufferAttribute(glow, first), triangleArea);
     }
-    if (area === 0) return [];
+    // A part that only shines, as a crystal does, is no lamp
+    if (flux.lengthSq() === 0) return [];
     middle.divideScalar(area);
     return matrices.map((matrix): Lamp => {
       // A copy's surface grows with the square of its scale

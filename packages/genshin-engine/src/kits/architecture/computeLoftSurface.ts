@@ -22,8 +22,10 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
     return faces;
   });
   const colors = new Float32Array(vertexCount * 3);
-  const glows = lofts.some(({ glow }) => glow) ? new Float32Array(vertexCount * 3) : undefined;
   const isShining = lofts.some(({ shine }) => shine);
+  // Lofts that shine are drawn by one material that adds what they glow with too, as a lamp's glass does both
+  const isGlowing = isShining || lofts.some(({ glow }) => glow);
+  const glows = isGlowing ? new Float32Array(vertexCount * 3) : undefined;
   const shines = isShining ? new Float32Array(vertexCount * 3) : undefined;
   const shineRims = isShining ? new Float32Array(vertexCount * 4) : undefined;
   const faceIndices = new Uint32Array(triangleCount);

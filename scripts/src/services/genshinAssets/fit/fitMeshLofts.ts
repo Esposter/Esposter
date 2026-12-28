@@ -8,6 +8,7 @@ import { checkIsHalvingCloser } from "#src/services/genshinAssets/fit/checkIsHal
 import { computeCoverPoints } from "#src/services/genshinAssets/fit/computeCoverPoints";
 import { computeFaceNormal } from "#src/services/genshinAssets/fit/computeFaceNormal";
 import { computeMeshArea } from "#src/services/genshinAssets/fit/computeMeshArea";
+import { NONE } from "#src/services/genshinAssets/fit/constants";
 import { createSurfaceCover } from "#src/services/genshinAssets/fit/createSurfaceCover";
 import { fitLoftPiece } from "#src/services/genshinAssets/fit/fitLoftPiece";
 import { halveMesh } from "#src/services/genshinAssets/fit/halveMesh";
@@ -143,17 +144,16 @@ export const fitMeshLofts = (
       const sideColor = toHex(sides.length > 0 ? sides : ups);
       const upColor = toHex(ups.length > 0 ? ups : sides);
       const glow = toMeanLight(paints.map((paint) => paint.glow));
-      const shines = paints.flatMap((paint) => (paint.shine ? [paint.shine] : []));
-      const [firstShine] = shines;
+      const shine = paints.find((paint) => paint.shine)?.shine;
       return {
         color: sideColor,
         ...(upColor !== sideColor && { upColor }),
         ...(glow.some((channel) => channel > 0) && { glow }),
-        ...(firstShine && {
+        ...(shine && {
           shine: {
-            color: toMeanLight(shines.map((shine) => shine.color)),
-            rimColor: toMeanLight(shines.map(({ rimColor }) => rimColor)),
-            rimPower: firstShine.rimPower,
+            color: toMeanLight(paints.map((paint) => paint.shine?.color ?? NONE)),
+            rimColor: toMeanLight(paints.map((paint) => paint.shine?.rimColor ?? NONE)),
+            rimPower: shine.rimPower,
           },
         }),
         ...loft,

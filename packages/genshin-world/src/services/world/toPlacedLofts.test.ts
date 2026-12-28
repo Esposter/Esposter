@@ -66,7 +66,7 @@ describe(toPlacedLofts, () => {
     expect([glowing, plain, shining].map(({ geometry }) => geometry.hasAttribute(GLOW_ATTRIBUTE))).toStrictEqual([
       true,
       false,
-      false,
+      true,
     ]);
     expect([glowing, plain, shining].map(({ geometry }) => geometry.hasAttribute(SHINE_ATTRIBUTE))).toStrictEqual([
       false,

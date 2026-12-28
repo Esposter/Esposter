@@ -95,9 +95,16 @@ A part SHALL be drawn in the colours the game's material paints it, with the sno
 - **THEN** it is the wall's own colour
 - **AND** a face painted for snow is the snow's
 
+#### Scenario: lays the snow of a prop's third layer by the third layer's own names
+
+- **GIVEN** a prop whose material lays snow as the third of its layers
+- **WHEN** its colour is read where its vertices are painted for that snow
+- **THEN** it is the snow's under the third layer's tint
+- **AND** it is the prop's own colour elsewhere
+
 ### Requirement: Windows and lamps are lit at night
 
-A part's windows and lamps SHALL give off light at night and none by day, and SHALL light the parts that stand round them, in their own colour and less the farther off.
+A part's windows and lamps SHALL give off light at night and none of it by day, a lamp's tinted by its own paint, and SHALL light the parts that stand round them, in their own colour and less the farther off.
 
 #### Scenario: A lamp is brightest where it stands and dark at its reach
 
@@ -105,6 +112,12 @@ A part's windows and lamps SHALL give off light at night and none by day, and SH
 - **WHEN** its light on what stands round it is read
 - **THEN** it is brightest at the lamp and falls with the distance
 - **AND** there is none at the end of its reach
+
+#### Scenario: a lamp's light is tinted by its own paint and shows only as its vertices are painted for it
+
+- **GIVEN** a lamp whose material takes half its paint into its light
+- **WHEN** its light is read where its vertices are painted for half of it
+- **THEN** it is half the light, tinted half the way to the paint
 
 ### Requirement: A crystal shines at every hour
 
@@ -122,6 +135,19 @@ A crystal the game draws with a light of its own SHALL give off that light by da
 - **GIVEN** a crystal with a rim's glow
 - **WHEN** the light it gives off is read
 - **THEN** its edges glow in the rim's colour over the colour painted there
+
+#### Scenario: a block's ice glows from under its surface between its dark and its light, in no colour of its paint
+
+- **GIVEN** a block of ice whose two layers lie under its surface
+- **WHEN** the light it gives off is read
+- **THEN** each layer glows between its dark and its light colour as its texture says
+
+#### Scenario: a lamp's glass has a rim alone, untinted by its paint, where its vertices are painted for it
+
+- **GIVEN** a lamp's glass whose rim is masked by its vertices
+- **WHEN** the light it gives off is read
+- **THEN** it has a rim's glow alone where they are painted for it
+- **AND** it gives off nothing where they are not
 
 ### Requirement: A window shows the room behind it
 
