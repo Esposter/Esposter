@@ -5,8 +5,10 @@ import type { Vector } from "#src/models/shared/Vector";
 import type { Loft } from "genshin-engine";
 
 import { checkIsHalvingCloser } from "#src/services/genshinAssets/fit/checkIsHalvingCloser";
+import { computeCoverPoints } from "#src/services/genshinAssets/fit/computeCoverPoints";
+import { computeFaceNormal } from "#src/services/genshinAssets/fit/computeFaceNormal";
 import { computeMeshArea } from "#src/services/genshinAssets/fit/computeMeshArea";
-import { createSurfaceDistance } from "#src/services/genshinAssets/fit/createSurfaceDistance";
+import { createSurfaceCover } from "#src/services/genshinAssets/fit/createSurfaceCover";
 import { fitLoftPiece } from "#src/services/genshinAssets/fit/fitLoftPiece";
 import { halveMesh } from "#src/services/genshinAssets/fit/halveMesh";
 import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
@@ -16,6 +18,7 @@ import { splitMeshComponents } from "#src/services/genshinAssets/fit/splitMeshCo
 import { toLoftMesh } from "#src/services/genshinAssets/fit/toLoftMesh";
 import {
   LOFT_COVER_ROUNDS,
+  LOFT_FACE_COVER_SHARE,
   LOFT_MAX_DEPTH,
   LOFT_MAX_MISS_SHARE,
   LOFT_MIN_AREA,
@@ -84,17 +87,21 @@ export const fitMeshLofts = (
     LOFT_MIN_AREA,
     LOFT_MIN_AREA_SHARE * computeMeshArea({ faces: [...faces], vertices: [...vertices] }),
   );
-  // A component's pieces, then those of the faces no loft of it lies on, each held to the component's own tolerance: a
+  // A component's pieces, then those of the faces no loft of it shows, each held to the component's own tolerance: a
   // Sheet its one loft serves no better in halves would otherwise keep the holes that loft leaves
   const fitComponent = (faceIndices: number[]): FittedPiece[] => {
     const area = computeMeshArea(selectFaces(faceIndices));
     const tolerance = getTolerance(area);
     const pieces = fitPieces(faceIndices, LOFT_MAX_DEPTH);
     for (let round = 0; round < LOFT_COVER_ROUNDS && pieces.length > 0; round++) {
-      const getDistance = createSurfaceDistance(toLoftMesh(pieces.map(({ loft }) => loft)));
+      const checkIsShown = createSurfaceCover(toLoftMesh(pieces.map(({ loft }) => loft)));
       const bare = faceIndices.filter((face) => {
-        const corners = takeOne(faces, face).map((vertex) => takeOne(vertices, vertex));
-        return getDistance(computeMeanVector(corners)).distance > tolerance / 2;
+        const [first, second, third] = takeOne(faces, face);
+        const corners = [takeOne(vertices, first), takeOne(vertices, second), takeOne(vertices, third)] as const;
+        const normal = computeFaceNormal(...corners);
+        const points = computeCoverPoints(...corners);
+        const shownCount = points.filter((point) => checkIsShown(point, normal, tolerance)).length;
+        return shownCount < points.length * LOFT_FACE_COVER_SHARE;
       });
       if (computeMeshArea(selectFaces(bare)) <= LOFT_MAX_MISS_SHARE * area) break;
       const bareFaces = bare.map((face) => takeOne(faces, face));

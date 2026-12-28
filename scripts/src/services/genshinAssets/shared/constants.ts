@@ -496,8 +496,9 @@ export const HULL_MESH_READ_CONCURRENCY = 4;
 // While more than `LOFT_MAX_MISS_SHARE` of its points are off or its distance is past half its tolerance, and the
 // Halves are kept where they bring the distance or the points off under `LOFT_HALVING_GAIN` of the whole's. A loft's
 // Triangles are charged against its fit, `LOFT_TRIANGLE_COST` of them as much as one tolerance, and a piece of less
-// Than `LOFT_MIN_AREA_SHARE` of its mesh's surface, or `LOFT_MIN_AREA` square metres, is left out as trim. What no loft
-// Lies on is fitted again, `LOFT_COVER_ROUNDS` times over, while it is more than `LOFT_MAX_MISS_SHARE` of the surface
+// Than `LOFT_MIN_AREA_SHARE` of its mesh's surface, or `LOFT_MIN_AREA` square metres, is left out as trim. A face no
+// Loft shows from outside is fitted again, `LOFT_COVER_ROUNDS` times over, while such faces are more than
+// `LOFT_MAX_MISS_SHARE` of the surface
 export const LOFT_SAMPLE_COUNT = 120;
 export const LOFT_SEED = 1;
 export const LOFT_MIN_TOLERANCE = 0.15;

@@ -45,6 +45,18 @@ The body and the camera SHALL be stopped by a drawn part as they are by a landma
 
 A mesh drawn as lofts SHALL be covered by them, so nothing falls or shows through a ledge or a cliff.
 
+#### Scenario: A triangle beside a point leaves a hole there, however near it is
+
+- **GIVEN** a roof whose ribs stand a hand's breadth from its panels
+- **WHEN** the panels no loft shows are looked for
+- **THEN** a panel only its ribs are near counts as a hole, and is fitted again
+
+#### Scenario: A triangle that faces away leaves a hole
+
+- **GIVEN** a sheet whose back is drawn and whose front is not
+- **WHEN** the faces no loft shows are looked for
+- **THEN** the front counts as a hole, and is fitted again
+
 #### Scenario: Leaves no hole in a rolling sheet, which one loft lies on only here and there
 
 - **GIVEN** a sheet of ground that rises and falls
