@@ -1,7 +1,7 @@
 import { props } from "#src/components/Quest/Screen/Index.fixture";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
 import { LIST_SCREEN_TAB_NEXT_CODE } from "#src/services/menu/constants";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, onTestFinished, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { nextTick } from "vue";
 
@@ -30,6 +30,27 @@ describe(QuestScreen, () => {
     expect(onNavigate).toHaveBeenCalledExactlyOnceWith(props.quests[0]?.id);
   });
 
+  test.each(["input", "div"])("typing in an editable %s leaves the quest and its tab alone", async (tag) => {
+    expect.hasAssertions();
+
+    const onNavigate = vi.fn<(questId: string) => void>();
+    await render(QuestScreen, { props: { ...props, onNavigate } });
+    const field = document.createElement(tag);
+    if (tag === "div") field.contentEditable = "plaintext-only";
+    document.body.append(field);
+    onTestFinished(() => {
+      field.remove();
+    });
+    field.focus();
+    const firstTab = document.querySelector('[role="tab"]');
+    field.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, code: "KeyF" }));
+    field.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, code: LIST_SCREEN_TAB_NEXT_CODE }));
+    await nextTick();
+
+    expect(onNavigate).not.toHaveBeenCalled();
+    expect(firstTab?.getAttribute("aria-selected")).toBe("true");
+  });
+
   test("holding the navigation key does not repeatedly toggle tracking", async () => {
     expect.hasAssertions();
 
@@ -52,6 +73,8 @@ describe(QuestScreen, () => {
     expect(getSelectedTabIndex()).toBe(0);
 
     await pressNext(1);
+    window.dispatchEvent(new KeyboardEvent("keydown", { code: LIST_SCREEN_TAB_NEXT_CODE, repeat: true }));
+    await nextTick();
 
     expect(getSelectedTabIndex()).toBe(1);
 

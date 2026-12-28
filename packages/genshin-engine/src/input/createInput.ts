@@ -111,7 +111,7 @@ export const createInput = (target: InputTarget): Input => {
   target.addEventListener(
     "keydown",
     (event) => {
-      if (target.checkIsFieldTarget(event.target)) return;
+      if (event.isComposing || target.checkIsFieldTarget(event.target)) return;
       if (boundCodes.has(event.code) && !FOCUS_KEY_CODES.includes(event.code)) event.preventDefault();
       // A repeat can arrive here after the original press went to a field or was cleared on blur.
       if (!event.repeat) press(event.code);

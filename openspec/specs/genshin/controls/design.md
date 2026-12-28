@@ -12,8 +12,8 @@ Keys, mouse buttons and gamepad buttons share one namespace of codes. A key is i
 
 ```mermaid
 flowchart TD
-  K["keydown"] --> FIELD{"Typed into a field?"}
-  FIELD -->|"yes"| SKIP["The field's alone"]
+  K["keydown"] --> FIELD{"Editing a field or composing text?"}
+  FIELD -->|"yes"| SKIP["Leave text entry to the browser"]
   FIELD -->|"no"| REPEAT{"Browser repeat?"}
   REPEAT -->|"yes"| KEEP["Leave the codes unchanged"]
   REPEAT -->|"no"| HELD[Held and pressed codes]
@@ -38,7 +38,9 @@ flowchart TD
 
 A bound key's default is prevented (`packages/genshin-engine/src/input/createInput.ts`), so `F5` opens the events screen rather than reloading the page, `F1` the handbook rather than the browser's help and `F3` the wish rather than its find bar (`packages/genshin-engine/src/input/InputActionBindingMap.ts`). `Enter`, `Space` and `Tab` keep their defaults (`packages/genshin-engine/src/input/constants.ts`): they are how a screen's buttons are pressed and walked through from the keyboard, so preventing them would leave a menu unreachable without a pointer.
 
-A key typed into a field (an input, a text area, a select or anything editable) reaches no binding at all and keeps its default, so a letter typed into a chat or a console never opens a screen (`packages/genshin-engine/src/input/createInput.ts`, with the field check the world hands in in `packages/genshin-world/src/services/input/createWindowInputTarget.ts`, which reads `FIELD_SELECTOR` in `packages/genshin-engine/src/input/constants.ts`).
+The frame reader and screen shortcuts leave keys used for text composition or editing to the browser. Both use `checkIsFieldTarget`, which checks the control type and the browser's `isContentEditable` flag. That flag also covers inherited and plain-text editing. Key releases still clear held codes when focus has moved into a field.
+
+List tabs, quest tracking and dialogue use `useScreenKeyPress` for shortcuts that run before the next frame. Each physical press reaches the screen once. Browser repeats cannot step another tab, advance a line or choose a reply.
 
 ## A pad walks a menu
 
@@ -76,6 +78,8 @@ The bindings of places and modes the world does not have are left out (`packages
 | `packages/genshin-engine/src/models/input/MouseButton.ts`                   | a mouse's buttons, spelt apart from every key                                                                             |
 | `packages/genshin-engine/src/input/createInput.ts`                          | the listeners, the target's gamepad poll and the once-a-frame read into held and pressed actions, and a menu's directions |
 | `packages/genshin-world/src/services/input/createWindowInputTarget.ts`      | the window as the input reads it: its listeners, its pointer lock, its gamepads and the fields a key is typed into        |
+| `packages/genshin-world/src/services/input/checkIsFieldTarget.ts`           | the shared field check for the frame reader and screen shortcuts                                                          |
+| `packages/genshin-world/src/composables/useScreenKeyPress.ts`               | the keyboard listener for a single press outside text entry                                                               |
 | `packages/genshin-engine/src/input/constants.ts`                            | the focus keys, the field selector and the standard layout's button order                                                 |
 | `packages/genshin-world/src/composables/world/session/useMenuNavigation.ts` | the pad's walk of a menu: its focus, its press, its tab steps and the focus a menu opens on                               |
 | `packages/genshin-world/src/services/menu/findMenuFocusTarget.ts`           | the nearest control lying in a direction from another                                                                     |

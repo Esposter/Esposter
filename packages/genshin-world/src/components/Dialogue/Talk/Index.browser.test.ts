@@ -48,7 +48,7 @@ describe("dialogueTalk", () => {
 
   // A resident's one-line standing talk offering a quest talk on its whole opening line, which a click on the reply
   // Leaves for the quest's talk
-  test("should begin the quest talk its opening line offers", async () => {
+  test.each(["click", "keyboard"])("begins the offered quest once by %s", async (input) => {
     expect.hasAssertions();
 
     const onBegin = vi.fn<(talkId: string) => void>();
@@ -62,7 +62,14 @@ describe("dialogueTalk", () => {
         textMap: { line: "Hello.", sara: "Sara", title: "A Quest" },
       },
     });
-    await page.getByText("A Quest", { exact: true }).click();
+    window.dispatchEvent(new KeyboardEvent("keydown", { code: "ArrowDown" }));
+    window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyF", repeat: true }));
+    window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyF", isComposing: true }));
+
+    expect(onBegin).not.toHaveBeenCalled();
+
+    if (input === "click") await page.getByText("A Quest", { exact: true }).click();
+    else window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyF" }));
 
     expect(onBegin).toHaveBeenCalledExactlyOnceWith("quest");
   });

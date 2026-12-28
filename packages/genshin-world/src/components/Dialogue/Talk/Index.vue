@@ -4,6 +4,7 @@ import type { TalkOffer } from "#src/models/dialogue/TalkOffer";
 import type { TalkProgress } from "#src/models/dialogue/TalkProgress";
 import type { GameText } from "genshin-text";
 
+import { useScreenKeyPress } from "#src/composables/useScreenKeyPress";
 import { TalkLineKind } from "#src/models/dialogue/TalkLineKind";
 import { advanceTalk } from "#src/services/dialogue/advanceTalk";
 import { chooseTalkLine } from "#src/services/dialogue/chooseTalkLine";
@@ -17,7 +18,7 @@ import { getTalkLine } from "#src/services/dialogue/getTalkLine";
 import { getTalkRevealedLength } from "#src/services/dialogue/getTalkRevealedLength";
 import { LOGIN_TRAVELER_GENDER } from "#src/services/login/constants";
 import { checkIsActionKey } from "#src/services/shared/checkIsActionKey";
-import { useEventListener, useRafFn } from "@vueuse/core";
+import { useRafFn } from "@vueuse/core";
 import { InputAction } from "genshin-engine";
 import { DialogueChoiceIcon, DialogueScreen, GameButton, GameButtonKind, GameScreen } from "genshin-interface";
 import { GAME_CREAM, GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
@@ -117,13 +118,13 @@ useRafFn(({ delta }) => {
 });
 // A key goes on as a click does when the game binds it to interact or jump, its F and Space, F chooses the lit reply
 // When replies are on offer, and the arrows move the light between them
-useEventListener("keydown", (event) => {
+useScreenKeyPress((code) => {
   const choice = choices.value[selectedChoiceIndex.value];
-  if (["ArrowDown", "ArrowUp"].includes(event.code)) {
-    const step = event.code === "ArrowDown" ? 1 : -1;
+  if (["ArrowDown", "ArrowUp"].includes(code)) {
+    const step = code === "ArrowDown" ? 1 : -1;
     selectedChoiceIndex.value = Math.max(Math.min(selectedChoiceIndex.value + step, choices.value.length - 1), 0);
-  } else if (choice && checkIsActionKey(InputAction.Interact, event.code)) choose(choice.id);
-  else if (checkIsActionKey(InputAction.Interact, event.code) || checkIsActionKey(InputAction.Jump, event.code)) goOn();
+  } else if (choice && checkIsActionKey(InputAction.Interact, code)) choose(choice.id);
+  else if (checkIsActionKey(InputAction.Interact, code) || checkIsActionKey(InputAction.Jump, code)) goOn();
 });
 </script>
 

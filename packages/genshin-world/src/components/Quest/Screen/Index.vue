@@ -12,13 +12,13 @@ import QuestScreenFooter from "#src/components/Quest/Screen/Footer/Index.vue";
 import QuestScreenList from "#src/components/Quest/Screen/List/Index.vue";
 import QuestScreenTabs from "#src/components/Quest/Screen/Tabs/Index.vue";
 import { useListScreenTabStep } from "#src/composables/useListScreenTabStep";
+import { useScreenKeyPress } from "#src/composables/useScreenKeyPress";
 import { QuestGlyph } from "#src/models/quest/QuestGlyph";
 import { QUEST_CATEGORIES } from "#src/services/quest/constants";
 import { getQuestGroups } from "#src/services/quest/getQuestGroups";
 import { QuestCategoryGameTextKeyMap } from "#src/services/quest/QuestCategoryGameTextKeyMap";
 import { QuestGlyphMap } from "#src/services/quest/QuestGlyphMap";
 import { checkIsActionKey } from "#src/services/shared/checkIsActionKey";
-import { useEventListener } from "@vueuse/core";
 import { InputAction } from "genshin-engine";
 import { CloseButtonMark } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
@@ -77,9 +77,8 @@ useListScreenTabStep(
   },
 );
 // F navigates to the selected quest or cancels it
-useEventListener("keydown", (event) => {
-  if (!event.repeat && selectedQuest.value && checkIsActionKey(InputAction.Interact, event.code))
-    navigate(selectedQuest.value.id);
+useScreenKeyPress((code) => {
+  if (selectedQuest.value && checkIsActionKey(InputAction.Interact, code)) navigate(selectedQuest.value.id);
 });
 </script>
 

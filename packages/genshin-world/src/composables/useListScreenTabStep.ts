@@ -1,3 +1,4 @@
+import { useScreenKeyPress } from "#src/composables/useScreenKeyPress";
 import {
   LIST_SCREEN_TAB_NEXT_CODE,
   LIST_SCREEN_TAB_PREVIOUS_CODE,
@@ -18,9 +19,9 @@ export const useListScreenTabStep = (
   const stepTab = (step: number) => {
     selectTab(getSteppedTabIndex(step));
   };
-  useEventListener("keydown", (event) => {
-    if (event.code === LIST_SCREEN_TAB_NEXT_CODE) stepTab(1);
-    else if (event.code === LIST_SCREEN_TAB_PREVIOUS_CODE) stepTab(-1);
+  useScreenKeyPress((code) => {
+    if (code === LIST_SCREEN_TAB_NEXT_CODE) stepTab(1);
+    else if (code === LIST_SCREEN_TAB_PREVIOUS_CODE) stepTab(-1);
   });
   useEventListener(window, LIST_SCREEN_TAB_STEP_EVENT, (event) => {
     if (event instanceof CustomEvent && typeof event.detail === "number") stepTab(event.detail);

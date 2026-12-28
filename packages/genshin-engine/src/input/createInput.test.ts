@@ -261,6 +261,18 @@ describe(createInput, () => {
     expect(readInput(0).pressedActions.has(InputAction.OpenMap)).toBe(true);
   });
 
+  test("a key composing text keeps its default and reaches no action", () => {
+    expect.hasAssertions();
+
+    const target = createTarget();
+    const { readInput } = createInput(target);
+    const event = Object.assign(new Event("keydown", { cancelable: true }), { code: "KeyM", isComposing: true });
+    target.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBe(false);
+    expect(readInput(0)).toStrictEqual(createIdleInputState());
+  });
+
   test("moves by the first gamepad's left stick past its deadzone", () => {
     expect.hasAssertions();
 

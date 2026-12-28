@@ -4,6 +4,8 @@ In the game, a conversation is a run of lines on a band at the foot of the scree
 
 ## How it works
 
+The arrow keys, F and Space follow the [screen shortcut rules](../controls/design.md). Holding the key that opens a conversation cannot advance a line or choose a reply through keyboard repeat.
+
 ```mermaid
 flowchart TD
   START["A talk starts at its first line, unwritten"] --> WRITE{"Line written out whole?"}
