@@ -65,6 +65,8 @@ The screen reads the quests in progress, their progress, their text map and the 
 
 ### Navigation
 
+The world checks for arrivals when the player moves and when a region finishes loading. The first real position can start a visit, even at the origin. A newly loaded region can also start a visit if the player is already inside its trigger. For a region present in both readings, only crossing from outside to inside starts a visit. The region set is cached between changes to the loaded map.
+
 When a quest finishes, the store clears its navigation selection before notifying reward listeners. The tracker can then show another quest in progress. Its destination stays unselected until the player chooses it.
 
 `findQuestTargetPosition` finds where an objective's target stands among the regions in reach: the resident or landmark it names, or the resident whose talk it names. A talk-to objective names the first character its talk is begun on, so its beam rises over that resident whatever talk F begins with them. `QuestBeam` raises a column of light over that spot once the camera is 50 metres or more away, the distance at which the wiki says the game's beam appears (the beam is `packages/genshin-world/src/components/Quest/Beam/Index.vue`). The beam reaches from under the lowest ground to over the highest peak, so it rises out of the ground wherever it stands with no height read for it. The world raises it over the first unfinished objective of the navigated quest's current step, in the floating origin's group, and V or a press on the [HUD](../hud/design.md)'s tracker navigates to the quest the tracker shows. The tracker's line under its title reads the same spot: its distance, and whether its ground stands higher or lower than the character's.

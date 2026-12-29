@@ -244,6 +244,19 @@ The world SHALL carry only the quests its inventory lists, read by their ids fro
 
 A go-to step SHALL stay where it is until the region data places its trigger.
 
+#### Scenario: Arriving before the region loads
+
+- **GIVEN** the player has arrived inside a destination whose region is still loading
+- **WHEN** the region places the trigger around the player
+- **THEN** the visit counts once without further movement
+- **AND** loading a neighbouring region does not repeat the visit
+
+#### Scenario: A destination at the world origin
+
+- **GIVEN** the trigger loads before the first player position
+- **WHEN** the first player position arrives
+- **THEN** only that position can start a visit, even if it matches the initial camera coordinates
+
 #### Scenario: Prologue's first step
 
 - **GIVEN** the prologue starts at Wanderer's Trail's first step, which asks to reach a place

@@ -28,11 +28,14 @@ export const useWorldQuestTargets = ({ inputState, mapCamera, windrise }: WorldQ
     storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
   const { events } = worldSessionStore;
-  // A quest's go-to step is reached once the character steps into its place's radius, so each place it steps into is a
-  // `go-to`
-  watch(mapCamera, (newCamera, oldCamera) => {
-    if (!windrise.value) return;
-    for (const questEvent of getEnteredGoToEvents(windrise.value.regionDataMap.values(), oldCamera, newCamera))
+  // The region map changes in place. Keep its previous membership so a late load can report an arrival
+  // without repeating visits in neighbouring regions. The HUD's initial camera has no player position yet.
+  const initialCamera = mapCamera.value;
+  const regions = computed(() => new Set(windrise.value?.regionDataMap.values()));
+  watch([mapCamera, regions], ([camera, loaded], [previousCamera, previousRegions]) => {
+    if (camera === initialCamera) return;
+    const from = previousCamera === initialCamera ? undefined : previousCamera;
+    for (const questEvent of getEnteredGoToEvents(loaded, from, camera, previousRegions))
       events.emit("questEvent", questEvent);
   });
   // How far each quest in progress's objective stands from the character's ground point, in metres, which the quest

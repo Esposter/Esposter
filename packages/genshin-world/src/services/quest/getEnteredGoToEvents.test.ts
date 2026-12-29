@@ -13,12 +13,12 @@ describe(getEnteredGoToEvents, () => {
       { id: "0", objectives: [{ count: 1, kind: QuestObjectiveKind.GoTo, targetIds: ["place"] }], textId: "textId" },
     ],
   });
-  const regionData = createRegionData();
+  const regions = new Set([createRegionData()]);
 
   test("reaching a go-to place completes the step", () => {
     expect.hasAssertions();
 
-    const questEvents = getEnteredGoToEvents([regionData], { x: 30, z: 40 }, { x: 3, z: 4 });
+    const questEvents = getEnteredGoToEvents(regions, { x: 30, z: 40 }, { x: 3, z: 4 }, regions);
 
     expect(questEvents).toStrictEqual([{ kind: QuestObjectiveKind.GoTo, targetId: "place" }]);
     expect(
@@ -32,6 +32,6 @@ describe(getEnteredGoToEvents, () => {
   test("standing outside the radius leaves the step open", () => {
     expect.hasAssertions();
 
-    expect(getEnteredGoToEvents([regionData], { x: 30, z: 40 }, { x: 30, z: 41 })).toStrictEqual([]);
+    expect(getEnteredGoToEvents(regions, { x: 30, z: 40 }, { x: 30, z: 41 }, regions)).toStrictEqual([]);
   });
 });

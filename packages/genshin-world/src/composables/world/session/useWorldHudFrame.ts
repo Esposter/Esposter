@@ -25,8 +25,9 @@ export const useWorldHudFrame = ({
   const worldSessionStore = useWorldSessionStore();
   const { getWorldNow } = worldSessionStore;
   // The character's ground point in world metres, the yaw the view faces and the yaw the character faces, for the map
-  // And the minimap, read each frame and handed on only when one moved, so a still player re-renders nothing
-  const mapCamera = shallowRef<MapCamera>({ facing: 0, x: 0, yaw: 0, z: 0 });
+  // And the minimap. Publish the first real position even at the origin, then only changes.
+  const initialCamera: MapCamera = { facing: 0, x: 0, yaw: 0, z: 0 };
+  const mapCamera = shallowRef(initialCamera);
   // What the HUD's pieces read each frame. The stamina meter's pivot is projected only while the pool is spent or
   // Refilling, and once it is full the meter fades out where it stood
   const hudFrame = reactive<HudFrame>({
@@ -52,7 +53,8 @@ export const useWorldHudFrame = ({
     const { y: facing } = characterBody.rotation;
     const { y: yaw } = cameraEuler.setFromQuaternion(activeCamera.quaternion, "YXZ");
     const { facing: lastFacing, x: lastX, yaw: lastYaw, z: lastZ } = mapCamera.value;
-    if (x !== lastX || yaw !== lastYaw || z !== lastZ || facing !== lastFacing) mapCamera.value = { facing, x, yaw, z };
+    if (mapCamera.value === initialCamera || x !== lastX || yaw !== lastYaw || z !== lastZ || facing !== lastFacing)
+      mapCamera.value = { facing, x, yaw, z };
     const stamina = getStamina();
     if (stamina >= staminaMaximum.value && hudFrame.stamina >= staminaMaximum.value) return;
     hudFrame.stamina = stamina;
