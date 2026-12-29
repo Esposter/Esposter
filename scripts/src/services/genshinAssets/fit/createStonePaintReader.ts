@@ -8,12 +8,12 @@ import { StoneShaderProperty } from "#src/models/genshinAssets/fit/StoneShaderPr
 import { NONE, WHITE } from "#src/services/genshinAssets/fit/constants";
 import { createCoverMaskReader } from "#src/services/genshinAssets/fit/createCoverMaskReader";
 import { createHeightBlend } from "#src/services/genshinAssets/fit/createHeightBlend";
+import { sampleLinearTexture } from "#src/services/genshinAssets/fit/sampleLinearTexture";
 import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
 import { MAIN_COLOUR_PROPERTY } from "#src/services/genshinAssets/shared/constants";
 import { BYTE } from "#src/services/shared/constants";
 import { mapVector } from "#src/services/shared/mapVector";
 import { mixVectors } from "#src/services/shared/mixVectors";
-import { toLinear } from "#src/services/shared/toLinear";
 import { takeOne } from "@esposter/shared";
 import { MathUtils } from "three";
 
@@ -88,8 +88,7 @@ export const createStonePaintReader = (
     STONE_LAYERS.reduce<Vector>((colour, { suffix, tiling }, index) => {
       const layer = layers[index];
       if (!layer || !getFloat(`_EnableDistanceFadeRamp${suffix}`)) return colour;
-      const { colour: texel } = sampleSurfaceTexture(layer, toCorner(uv, colors[tiling]));
-      const drawn = mapVector((channel) => toLinear(texel[channel] / BYTE));
+      const { colour: drawn } = sampleLinearTexture(layer, toCorner(uv, colors[tiling]));
       const blend = getFloat(`_StoneAlbedoBlendType${suffix}`);
       let blended: Vector = drawn;
       if (blend === MULTIPLY_BLEND) blended = mapVector((channel) => drawn[channel] * colour[channel] * MULTIPLY_GAIN);
@@ -124,10 +123,7 @@ export const createStonePaintReader = (
   // The stone alone at a place of its texture: what its normal map's blue names between the three colours, or its own
   // Texture, white where its material names none
   const getStone = (corner: [number, number], blue: number): Vector => {
-    if (!isRamp) {
-      const texel = diffuse && sampleSurfaceTexture(diffuse, corner).colour;
-      return texel ? mapVector((channel) => toLinear(texel[channel] / BYTE)) : WHITE;
-    }
+    if (!isRamp) return diffuse ? sampleLinearTexture(diffuse, corner).colour : WHITE;
     const ramp = (2 * blue) / BYTE;
     return ramp < 1 ? mixVectors(dark, base, ramp) : mixVectors(base, light, ramp - 1);
   };
