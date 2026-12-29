@@ -1,4 +1,5 @@
 import type { RunFitEntry } from "#src/models/genshinAssets/fit/RunFitEntry";
+import type { Texture } from "#src/models/genshinAssets/fit/Texture";
 import type { DerivedAssetComponent } from "#src/models/genshinAssets/shared/DerivedAssetComponent";
 import type { Halo, HaloGroup } from "genshin-engine";
 
@@ -11,7 +12,7 @@ import { roundPlacement } from "#src/services/genshinAssets/fit/roundPlacement";
 import { toHaloLight } from "#src/services/genshinAssets/fit/toHaloLight";
 import { toHaloMaterial } from "#src/services/genshinAssets/fit/toHaloMaterial";
 import { getComponentDirectory } from "#src/services/genshinAssets/shared/getComponentDirectory";
-import { takeOne } from "@esposter/shared";
+import { getOrCreate, takeOne } from "@esposter/shared";
 import { GameDataset, HALO_MESH_REGEX } from "genshin-world/definitions";
 import { join } from "node:path";
 
@@ -23,13 +24,19 @@ export const createRegionHalosFit =
   async () => {
     const { materials, placements } = await readWitnessLayout(region);
     const textureDirectory = join(getComponentDirectory(region).assets, AssetType.Texture2D);
+    // Many discs run through one ramp, so each is read once
+    const nameRampMap = new Map<string, Promise<Texture | undefined>>();
     const discs = await Promise.all(
       placements
         .filter(({ mesh }) => checkIsHaloMesh(mesh))
         .map(async (placement) => {
           const material = takeOne(materials, takeOne(placement.materials));
           const ramp = material.textures[GlowShaderProperty.DayRamp];
-          const dayRamp = ramp && (await readOptionalTexture(join(textureDirectory, `${ramp.name}.png`)));
+          const dayRamp =
+            ramp &&
+            (await getOrCreate(nameRampMap, ramp.name, () =>
+              readOptionalTexture(join(textureDirectory, `${ramp.name}.png`)),
+            ));
           const halo: Halo = { ...toHaloLight(material, dayRamp), ...roundPlacement(placement) };
           return { halo, material: toHaloMaterial(material) };
         }),

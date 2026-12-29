@@ -5,10 +5,8 @@ import type { Except } from "type-fest";
 import { GlowShaderProperty } from "#src/models/genshinAssets/fit/GlowShaderProperty";
 import { MIDNIGHT_UV, WHITE } from "#src/services/genshinAssets/fit/constants";
 import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
-import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
-import { BYTE } from "#src/services/shared/constants";
+import { sampleLinearTexture } from "#src/services/genshinAssets/fit/sampleLinearTexture";
 import { mapVector } from "#src/services/shared/mapVector";
-import { toLinear } from "#src/services/shared/toLinear";
 import { takeOne } from "@esposter/shared";
 
 const COLOR_DECIMALS = 4;
@@ -22,9 +20,7 @@ export const toHaloLight = (
 ): Except<Halo, "position" | "rotation" | "scale"> => {
   const getFloat = (property: GlowShaderProperty): number => roundFitted(floats[property] ?? 0);
   const [red, green, blue] = colors[GlowShaderProperty.Color] ?? [1, 1, 1, 1];
-  const tint = dayRamp
-    ? mapVector((channel) => toLinear(takeOne(sampleSurfaceTexture(dayRamp, MIDNIGHT_UV).colour, channel) / BYTE))
-    : WHITE;
+  const tint = dayRamp ? sampleLinearTexture(dayRamp, MIDNIGHT_UV).colour : WHITE;
   return {
     color: mapVector((channel) =>
       roundFitted(takeOne([red, green, blue], channel) * takeOne(tint, channel), COLOR_DECIMALS),
