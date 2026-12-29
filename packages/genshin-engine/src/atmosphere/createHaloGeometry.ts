@@ -20,7 +20,8 @@ const CORNERS = [
 ] as const;
 // The halos of one kind as one geometry of a quad each. A corner is held at its halo's centre with the way to the
 // Disc's right and top edges beside it, so the material spreads the quad: in the disc's own plane, or, for one that
-// Faces the camera, in the screen's by their lengths. Every corner carries its halo's own light and fades
+// Faces the camera, in the screen's by their lengths. Every corner carries its halo's own light and fades, but for one
+// That faces the camera, which is never seen edge on and so never fades as it would be
 export const createHaloGeometry = ({ halos, material }: HaloGroup): BufferGeometry => {
   const centres: number[] = [];
   const colors: number[] = [];
@@ -47,7 +48,7 @@ export const createHaloGeometry = ({ halos, material }: HaloGroup): BufferGeomet
       corners.push(...corner);
       fades.push(nearFade.start, nearFade.length, sizeFade.start, sizeFade.length);
       rights.push(right.x, right.y, right.z);
-      softnesses.push(depthFade, edgeFade, hazeShare);
+      softnesses.push(depthFade, material.isFacing ? 0 : edgeFade, hazeShare);
       ups.push(up.x, up.y, up.z);
     }
     const first = index * CORNERS.length;

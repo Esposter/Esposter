@@ -50,6 +50,17 @@ describe(createHaloGeometry, () => {
     expect(new Vector3().fromBufferAttribute(facing, 0).x).toBeCloseTo(HALO_RADIUS);
   });
 
+  test("fades a halo seen edge on, and never one that faces the camera", () => {
+    expect.hasAssertions();
+
+    const halos = [{ ...halo, edgeFade: 1 }];
+    const edgeFades = [{}, { isFacing: true }].map((material) =>
+      createHaloGeometry({ halos, material }).getAttribute(HALO_SOFTNESS_ATTRIBUTE).getY(0),
+    );
+
+    expect(edgeFades).toStrictEqual([1, 0]);
+  });
+
   test("lights and fades each halo of a kind by its own measure", () => {
     expect.hasAssertions();
 
