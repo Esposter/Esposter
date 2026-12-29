@@ -16,7 +16,7 @@ import { toPlacedGeometries } from "#src/services/world/toPlacedGeometries";
 import { watchImmediate } from "@vueuse/core";
 import { fillPlacedMesh } from "genshin-engine";
 import { onUnmounted, shallowReactive, shallowRef } from "vue";
-import { SceneObject, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
+import { SceneObject, useSceneFrame, useSceneFrameDrawn, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
   // Whether the world is shown. Until it is, a region's lofts are drawn whole at once, since nothing moves to be held
@@ -80,6 +80,8 @@ const getRegionLofts = (regionId: RegionId, placedLofts: readonly PlacedLofts[])
   }
   return regionLofts;
 };
+// The meshes to be drawn for the first time, each unculled until that draw
+const unsentMeshes = new Set<BatchedMesh>();
 // The collider follows the regions in reach, and a region gone out of it frees what its lofts hold on the GPU
 const syncRegionLofts = (drawnRegionLofts: readonly RegionLofts[]) => {
   landmarkCollider.syncPlacedGeometries(
@@ -90,6 +92,7 @@ const syncRegionLofts = (drawnRegionLofts: readonly RegionLofts[]) => {
     if (!drawnRegionLofts.includes(regionLofts)) {
       for (const filler of regionLofts.fillers) {
         openFillerRegionMap.delete(filler);
+        unsentMeshes.delete(filler.mesh);
         filler.mesh.dispose();
       }
       placedRegionLoftsMap.delete(placedLofts);
@@ -104,8 +107,6 @@ watchImmediate(
     syncRegionLofts(regionLoftsList.value);
   },
 );
-// The mesh the last frame drew for the first time
-let sentMesh: BatchedMesh | undefined;
 const setCulled = (mesh: BatchedMesh, isCulled: boolean) => {
   mesh.frustumCulled = isCulled;
   mesh.perObjectFrustumCulled = isCulled;
@@ -114,18 +115,25 @@ const setCulled = (mesh: BatchedMesh, isCulled: boolean) => {
 // Sent a mesh whole on the frame that first draws it. That frame draws all of it, in view or not, or every mesh behind
 // The camera would be sent at once as it turned
 useSceneFrame(() => {
-  if (sentMesh) setCulled(sentMesh, true);
-  sentMesh = undefined;
   const [openFiller] = openFillerRegionMap;
   if (!openFiller) return;
   const [filler, { drawnMeshes }] = openFiller;
   if (fillPlacedMesh(filler, performance.now() + LOFT_FILL_FRAME_MS)) return;
   openFillerRegionMap.delete(filler);
-  sentMesh = filler.mesh;
-  setCulled(sentMesh, false);
-  drawnMeshes.push(sentMesh);
+  setCulled(filler.mesh, false);
+  unsentMeshes.add(filler.mesh);
+  drawnMeshes.push(filler.mesh);
   emit("draw");
   if (openFillerRegionMap.size === 0) measureFill();
+});
+// A mesh joins the scene as Vue mounts its piece, after the draw of the frame that filled it, so it is culled again
+// Only once a frame has drawn with it in the scene
+useSceneFrameDrawn(() => {
+  for (const mesh of unsentMeshes)
+    if (mesh.parent) {
+      setCulled(mesh, true);
+      unsentMeshes.delete(mesh);
+    }
 });
 onUnmounted(() => {
   syncRegionLofts([]);

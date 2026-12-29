@@ -11,6 +11,7 @@ import { createLandmarkCollider, createLightUniforms } from "genshin-engine";
 import { BatchedMesh, DataTexture, Vector3 } from "three";
 import { assert, describe, expect, test } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
+import { ScenePerspectiveCamera } from "vue-threejs-headless";
 
 // A region's meshes join the scene after the stand-ins that build their programs
 const getLastMesh = (scene: Scene) =>
@@ -111,6 +112,63 @@ describe("worldLoftsScene", () => {
     assert.exists(mesh);
 
     expect(mesh.instanceCount).toBe(2);
+
+    await screen.unmount();
+  });
+
+  test("a mesh out of view is drawn once as it arrives, and culled from then on", async () => {
+    expect.hasAssertions();
+
+    const { promise, resolve } = Promise.withResolvers<void>();
+    const regionDataMap = shallowRef<ReadonlyMap<RegionId, LoadedRegion>>(new Map());
+    const landmarkCollider = createLandmarkCollider();
+    const lightUniforms = createLightUniforms();
+    const rampTexture = new DataTexture();
+    // The slab stands behind the camera
+    const { scene, screen } = await mountScene(
+      h(ScenePerspectiveCamera, { lookAt: [-100, 5, 0], position: [0, 5, 0] }),
+      h(
+        defineComponent({
+          setup: () => () =>
+            h(WorldLofts, {
+              isWorldReady: true,
+              landmarkCollider,
+              lightUniforms,
+              onDraw: resolve,
+              rampTexture,
+              regionDataMap: regionDataMap.value,
+              sceneExportMap: new Map(),
+            }),
+        }),
+      ),
+    );
+    const waitForDraws = async (count: number, onDrawn?: () => void) => {
+      const { promise: drawn, resolve: resolveDrawn } = Promise.withResolvers<void>();
+      let sceneDrawCount = 0;
+      scene.onAfterRender = () => {
+        onDrawn?.();
+        sceneDrawCount++;
+        if (sceneDrawCount === count) resolveDrawn();
+      };
+      await drawn;
+    };
+    // The canvas's first resize draws once more outside the frames, so the region arrives after it
+    await waitForDraws(2);
+    regionDataMap.value = new Map([[REGION_ID, { ...createLoadedRegion(REGION_ID), lofts }]]);
+    await promise;
+    await nextTick();
+    const mesh = getLastMesh(scene);
+    assert.exists(mesh);
+    let meshDrawCount = 0;
+    mesh.onAfterRender = () => {
+      meshDrawCount++;
+    };
+    const meshDrawCounts: number[] = [];
+    await waitForDraws(2, () => {
+      meshDrawCounts.push(meshDrawCount);
+    });
+
+    expect(meshDrawCounts).toStrictEqual([1, 1]);
 
     await screen.unmount();
   });
