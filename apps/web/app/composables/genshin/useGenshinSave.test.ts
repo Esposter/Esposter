@@ -11,7 +11,7 @@ import { noop } from "@esposter/shared";
 import { mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
-import { EMPTY_GENSHIN_SAVE } from "genshin-world/save";
+import { EMPTY_GENSHIN_SAVE, MAX_UNLOCKED_LANDMARK_COUNT } from "genshin-world/save";
 import { v7 } from "uuid";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -135,8 +135,8 @@ describe(useGenshinSave, () => {
   test("an oversized merge leaves the account playable and the guest copy recoverable after another save", async () => {
     expect.hasAssertions();
 
-    // Each set fits on its own. The two sets together exceed the landmark limit.
-    const landmarks = Array.from({ length: 600 }, (_value, index) => String(index));
+    // Each set fills the landmark limit on its own, so the two sets together exceed it
+    const landmarks = Array.from({ length: MAX_UNLOCKED_LANDMARK_COUNT }, (_value, index) => String(index));
     const account = { ...EMPTY_GENSHIN_SAVE, unlockedLandmarks: landmarks };
     const guestJson = JSON.stringify({ ...journalSave, unlockedLandmarks: landmarks.map((id) => `guest-${id}`) });
     localStorage.setItem(LocalStorageKey.GenshinSave, guestJson);
@@ -149,12 +149,12 @@ describe(useGenshinSave, () => {
     const page = await mountGenshinSave();
     await until(page.isSaveLoaded).toBe(true);
     await flushPromises();
-    const updated = { ...account, adventureExp: 2 };
-    page.onWorldSave(updated);
+    const newAccount = { ...account, adventureExp: 2 };
+    page.onWorldSave(newAccount);
     await page.onWorldGrant();
 
     expect(page.initialSave.value).toStrictEqual(account);
-    expect(uploads).toStrictEqual([updated]);
+    expect(uploads).toStrictEqual([newAccount]);
     expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(guestJson);
   });
 
