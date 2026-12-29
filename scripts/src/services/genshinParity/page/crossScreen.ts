@@ -37,11 +37,7 @@ export const crossScreen = async (page: Page, { settleStep, toProps }: ScreenCro
   );
   const settledMs = (await settled.jsonValue()) ?? 0;
   // A long frame is handed over only once the screen has shown it, which the frame that draws what arrived is late to
-  await page.evaluate(async (delay) => {
-    const { promise, resolve } = Promise.withResolvers<void>();
-    setTimeout(resolve, delay);
-    await promise;
-  }, LONG_FRAME_HANDOVER_MS);
+  await page.waitForTimeout(LONG_FRAME_HANDOVER_MS);
   const bench = await page.evaluate((start) => window.benchLoad(start), since);
   return { bench, settledMs };
 };
