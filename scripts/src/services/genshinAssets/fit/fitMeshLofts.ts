@@ -43,6 +43,7 @@ const GLOW_WEIGHTS: readonly Vector[] = [
 interface FittedPiece extends FittedLoft, LoftPieceError {
   faceIndices: number[];
 }
+const checkIsShining = (paints: readonly SurfacePaint[]): boolean => paints.some(({ shine }) => shine);
 // How far a loft may lie from a surface this large
 const getTolerance = (area: number): number => Math.max(LOFT_MIN_TOLERANCE, LOFT_TOLERANCE_SHARE * Math.sqrt(area));
 // A mesh, such as a building's or a cliff's, as lofts, a piece at a time: the pieces its triangles join into
@@ -113,17 +114,17 @@ export const fitMeshLofts = (
   };
   const readFacePaints = (face: number): SurfacePaint[] =>
     GLOW_WEIGHTS.map((weights) => readFacePaint(face, weights, 0));
-  const checkIsShining = (face: number): boolean => readFacePaints(face).some(({ shine }) => shine);
   const getFaceLight = (face: number): string => {
-    const isGlowing = readFacePaints(face).some(({ glow }) => glow.some((channel) => channel > 0));
-    return `${isGlowing}/${checkIsShining(face)}`;
+    const paints = readFacePaints(face);
+    const isGlowing = paints.some(({ glow }) => glow.some((channel) => channel > 0));
+    return `${isGlowing}/${checkIsShining(paints)}`;
   };
   const components = splitMeshComponents(vertices, faces).flatMap((faceIndices) => [
     ...Map.groupBy(faceIndices, getFaceLight).values(),
   ]);
   return components
     .filter((faceIndices) => computeMeshArea(selectFaces(faceIndices)) >= minArea)
-    .flatMap((faceIndices) => fitComponent(faceIndices, checkIsShining(takeOne(faceIndices))))
+    .flatMap((faceIndices) => fitComponent(faceIndices, checkIsShining(readFacePaints(takeOne(faceIndices)))))
     .map(({ faceIndices, loft }) => {
       const mesh = selectFaces(faceIndices);
       const samples = sampleMeshSurface(mesh.vertices, mesh.faces, LOFT_SAMPLE_COUNT, createSeededRandom(LOFT_SEED));
