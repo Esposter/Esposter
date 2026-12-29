@@ -10,6 +10,7 @@ import { IceShaderProperty } from "#src/models/genshinAssets/fit/IceShaderProper
 import { computeMeanTexel } from "#src/services/genshinAssets/fit/computeMeanTexel";
 import { NONE } from "#src/services/genshinAssets/fit/constants";
 import { createSnowCover } from "#src/services/genshinAssets/fit/createSnowCover";
+import { mapTextureGrid } from "#src/services/genshinAssets/fit/mapTextureGrid";
 import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
 import { computeMeanVector } from "#src/services/shared/computeMeanVector";
 import { BYTE } from "#src/services/shared/constants";
@@ -17,8 +18,6 @@ import { mapVector } from "#src/services/shared/mapVector";
 import { mixVectors } from "#src/services/shared/mixVectors";
 import { MathUtils } from "three";
 
-// Points the top's detail is read at across it, each way
-const TOP_SAMPLES = 32;
 // How light a detail map is at a point, and its alpha: neither is a colour, so neither is decoded. None is dark and
 // Flat
 const readDetail = (texture: Texture | undefined, uv: readonly [number, number]): { height: number; light: number } => {
@@ -57,9 +56,8 @@ export const createIcePaintReader = (
       getColour(IceShaderProperty.UnderlayerTint),
     ];
     const surface = computeMeanVector(
-      Array.from({ length: TOP_SAMPLES ** 2 }, (_sample, index): Vector => {
-        const uv = [(index % TOP_SAMPLES) + 1 / 2, Math.floor(index / TOP_SAMPLES) + 1 / 2] as const;
-        const { light: share } = readDetail(top, [uv[0] / TOP_SAMPLES, uv[1] / TOP_SAMPLES]);
+      mapTextureGrid((uv): Vector => {
+        const { light: share } = readDetail(top, uv);
         const lit = mixVectors(dark, light, share);
         return mapVector((channel) => lit[channel] * share);
       }),
