@@ -60,8 +60,8 @@ const createArea = (id: string, outline: GroundPoint[]) => ({
 });
 
 describe(useRegionData, () => {
-  // No region's lofts are read, since the region's read is mocked
-  const createLoftsWorker = vi.fn<() => Worker>();
+  // No region's records are read, since the region's read is mocked
+  const createRegionRecordWorker = vi.fn<() => Worker>();
 
   beforeEach(() => {
     camera.value = { position: { x: 0, z: 0 } };
@@ -93,7 +93,14 @@ describe(useRegionData, () => {
     expect.hasAssertions();
 
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const { regionChestMap } = useRegionData(new Vector3(), "", "game-data", catalogue, ref(true), createLoftsWorker);
+    const { regionChestMap } = useRegionData(
+      new Vector3(),
+      "",
+      "game-data",
+      catalogue,
+      ref(true),
+      createRegionRecordWorker,
+    );
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -131,7 +138,7 @@ describe(useRegionData, () => {
       "game-data",
       catalogue,
       ref(true),
-      createLoftsWorker,
+      createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);
     await flushReads();
@@ -158,7 +165,7 @@ describe(useRegionData, () => {
       "game-data",
       catalogue,
       ref(true),
-      createLoftsWorker,
+      createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);
     await flushReads();
@@ -210,7 +217,7 @@ describe(useRegionData, () => {
       "game-data",
       { regions: [{ areas, id: region, name: region }] },
       ref(true),
-      createLoftsWorker,
+      createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);
     await flushReads();
@@ -258,7 +265,7 @@ describe(useRegionData, () => {
       "game-data",
       neighbourCatalogue,
       ref(false),
-      createLoftsWorker,
+      createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);
     await flushReads();

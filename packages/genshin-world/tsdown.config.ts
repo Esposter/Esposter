@@ -7,7 +7,7 @@ import { getTsdownConfigurationVue } from "@esposter/configuration";
 import { generateBarrels } from "@esposter/configuration/generate-barrels";
 import { mergeConfig } from "tsdown";
 
-// `regionLoftsWorker` and `terrainTileWorker` are the workers' own entries, which the app bundles as workers, and
+// `regionRecordWorker` and `terrainTileWorker` are the workers' own entries, which the app bundles as workers, and
 // `save` and `sceneExport` are the app server's, which reach none of the world's components. The parity page's shapes
 // Are what the tooling in `scripts` reads back off the page, so the workspace resolves them from source under
 // `./parity/<name>`, and the published map, which ships no page, never carries the arms.
@@ -67,7 +67,7 @@ const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue({ 
   entry: {
     definitions: "src/definitions.ts",
     index: "src/index.ts",
-    regionLoftsWorker: "src/workers/regionLofts.worker.ts",
+    regionRecordWorker: "src/workers/regionRecord.worker.ts",
     save: "src/save.ts",
     sceneExport: "src/sceneExport.ts",
     terrainTileWorker: "src/workers/terrainTile.worker.ts",

@@ -1,4 +1,4 @@
-import type { GroundCuts } from "genshin-engine";
+import type { GroundCutsGrid } from "genshin-engine";
 
 import { readGameDataLock } from "#src/services/gameData/readGameDataLock";
 import { readPublishedGameData } from "#src/services/gameData/readPublishedGameData";
@@ -6,6 +6,7 @@ import { readCatalogueRegions } from "#src/services/genshinAssets/shared/readCat
 import { readPublishedRegionGround } from "#src/services/genshinAssets/shared/readPublishedRegionGround";
 import { readWorldBaseGrounds } from "#src/services/genshinAssets/shared/readWorldBaseGrounds";
 import { getOrCreate } from "@esposter/shared";
+import { createGroundCutsGrid } from "genshin-engine";
 import {
   GameDataset,
   groundCutsSchema,
@@ -26,11 +27,13 @@ export const readWorldGroundHeight = async ({ isUncut = false }: { isUncut?: boo
   const lockKeys = Object.keys(objects);
   const [baseGrounds, regions] = await Promise.all([readWorldBaseGrounds(lockKeys), readCatalogueRegions()]);
   // Read once for all of a region's pieces, since `createWorldHeight` lowers the ground once for each record given
-  const regionCutsMap = new Map<string, Promise<GroundCuts>>();
-  const readCuts = async (region: string): Promise<GroundCuts | undefined> => {
+  const regionCutsMap = new Map<string, Promise<GroundCutsGrid>>();
+  const readCuts = async (region: string): Promise<GroundCutsGrid | undefined> => {
     const cutsKey = `${GameDataset.Regions}/${region}/ground-cuts`;
     if (isUncut || !Object.hasOwn(objects, cutsKey)) return undefined;
-    return getOrCreate(regionCutsMap, region, async () => groundCutsSchema.parse(await readPublishedGameData(cutsKey)));
+    return getOrCreate(regionCutsMap, region, async () =>
+      createGroundCutsGrid(groundCutsSchema.parse(await readPublishedGameData(cutsKey))),
+    );
   };
   const laidGrounds = await Promise.all(
     selectLaidGroundKeys(lockKeys).map(async (key) => {

@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
 import { RegionId } from "#src/models/shared/RegionId";
+import { BuiltRegionRecordName } from "#src/models/world/BuiltRegionRecordName";
 import { getGameDataRecord } from "#src/services/data/getGameDataRecord";
-import { readRegionLofts } from "#src/services/world/readRegionLofts";
+import { readBuiltRegionRecord } from "#src/services/world/readBuiltRegionRecord";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { getHostedAssetUrl } from "hosted-assets";
 import { describe, expect, test, vi } from "vitest";
@@ -30,7 +31,7 @@ class AnsweringWorker extends EventTarget implements Worker {
   }
 }
 
-describe(readRegionLofts, () => {
+describe(readBuiltRegionRecord, () => {
   const GAME_DATA_BASE_URL = "https://a.b";
   const url = getHostedAssetUrl(GAME_DATA_BASE_URL, getGameDataRecord("regions/snezhnaya/lofts"));
 
@@ -38,10 +39,15 @@ describe(readRegionLofts, () => {
     expect.hasAssertions();
 
     const worker = new AnsweringWorker(new MessageEvent("message", { data: [] }));
-    const placedLofts = await readRegionLofts(() => worker, GAME_DATA_BASE_URL, RegionId.Snezhnaya);
+    const placedLofts = await readBuiltRegionRecord(
+      () => worker,
+      GAME_DATA_BASE_URL,
+      RegionId.Snezhnaya,
+      BuiltRegionRecordName.Lofts,
+    );
 
     expect(placedLofts).toStrictEqual([]);
-    expect(worker.messages).toStrictEqual([url]);
+    expect(worker.messages).toStrictEqual([{ name: BuiltRegionRecordName.Lofts, url }]);
     expect(worker.isTerminated).toBe(true);
   });
 
@@ -51,20 +57,25 @@ describe(readRegionLofts, () => {
     const worker = new AnsweringWorker(new ErrorEvent("error", { message: "a" }));
 
     await expect(
-      readRegionLofts(() => worker, GAME_DATA_BASE_URL, RegionId.Snezhnaya),
+      readBuiltRegionRecord(() => worker, GAME_DATA_BASE_URL, RegionId.Snezhnaya, BuiltRegionRecordName.Lofts),
     ).rejects.toThrowErrorMatchingInlineSnapshot(
       `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, url, "a").message}]`,
     );
     expect(worker.isTerminated).toBe(true);
   });
 
-  test("starts no worker for a region with no lofts of its own", async () => {
+  test("starts no worker for a region with no such record of its own", async () => {
     expect.hasAssertions();
 
-    const createLoftsWorker = vi.fn<() => Worker>();
-    const placedLofts = await readRegionLofts(createLoftsWorker, GAME_DATA_BASE_URL, "");
+    const createRegionRecordWorker = vi.fn<() => Worker>();
+    const placedLofts = await readBuiltRegionRecord(
+      createRegionRecordWorker,
+      GAME_DATA_BASE_URL,
+      "",
+      BuiltRegionRecordName.Lofts,
+    );
 
     expect(placedLofts).toBeUndefined();
-    expect(createLoftsWorker).not.toHaveBeenCalled();
+    expect(createRegionRecordWorker).not.toHaveBeenCalled();
   });
 });

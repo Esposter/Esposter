@@ -44,9 +44,9 @@
       "source": "./src/definitions.ts",
       "default": "./dist/definitions.js"
     },
-    "./regionLoftsWorker": {
-      "source": "./src/workers/regionLofts.worker.ts",
-      "default": "./dist/regionLoftsWorker.js"
+    "./regionRecordWorker": {
+      "source": "./src/workers/regionRecord.worker.ts",
+      "default": "./dist/regionRecordWorker.js"
     },
     "./save": {
       "source": "./src/save.ts",
@@ -98,7 +98,7 @@
     "exports": {
       ".": "./dist/index.js",
       "./definitions": "./dist/definitions.js",
-      "./regionLoftsWorker": "./dist/regionLoftsWorker.js",
+      "./regionRecordWorker": "./dist/regionRecordWorker.js",
       "./save": "./dist/save.js",
       "./sceneExport": "./dist/sceneExport.js",
       "./terrainTileWorker": "./dist/terrainTileWorker.js",

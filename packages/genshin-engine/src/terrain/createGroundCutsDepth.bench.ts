@@ -1,4 +1,5 @@
 import { createGroundCutsDepth } from "#src/terrain/createGroundCutsDepth";
+import { createGroundCutsGrid } from "#src/terrain/createGroundCutsGrid";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { describe, test } from "vitest";
 
@@ -9,8 +10,7 @@ const SPACING = 2;
 // Nodes along a side of the ground that is cut: a hamlet's and a city's
 const BENCH_NODES_PER_SIDE = [32, 256];
 
-// A tile's reads inside the cuts, and past them, where every node is missed. Filing the nodes is timed beside them,
-// Since each region's arrival files its own again
+// A tile's reads inside the cuts, and past them, where every node is missed, and laying the nodes out in their grid
 describe(createGroundCutsDepth, () => {
   test.for(BENCH_NODES_PER_SIDE)("%i nodes a side", async (nodesPerSide, { bench }) => {
     const cuts = {
@@ -21,7 +21,7 @@ describe(createGroundCutsDepth, () => {
       })),
       spacing: SPACING,
     };
-    const getDepth = createGroundCutsDepth(cuts);
+    const getDepth = createGroundCutsDepth(createGroundCutsGrid(cuts));
     const readTile = (offset: number) => {
       for (let row = 0; row < SIDE; row++)
         for (let column = 0; column < SIDE; column++) getDepth(offset + column * STEP, row * STEP);
@@ -33,8 +33,8 @@ describe(createGroundCutsDepth, () => {
       bench("a tile inside the cuts", () => {
         readTile(0);
       }),
-      bench("filing the nodes", () => {
-        createGroundCutsDepth(cuts);
+      bench("laying out the grid", () => {
+        createGroundCutsGrid(cuts);
       }),
       BENCHMARK_RUN_OPTIONS,
     );

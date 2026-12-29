@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 372636f7b6
+- Commit: 013d3ff8db
 - Node: v26.15.1
 - OS: win32 10.0.19045 (x64)
 - CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
@@ -19,14 +19,14 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task                   | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ---------------------- | ------- | --------- | ------- | -------- | ------- |
-| a tile past the cuts   | 1.00×   | 0.1596    | ±17.47% | 0.2319   | 10      |
-| a tile inside the cuts | 0.97×   | 0.1642    | ±15.06% | 0.2240   | 10      |
-| filing the nodes       | 0.88×   | 0.1816    | ±88.90% | 0.7615   | 10      |
+| laying out the grid    | 1.00×   | 0.0107    | ±20.44% | 0.0182   | 10      |
+| a tile inside the cuts | 0.23×   | 0.0468    | ±5.88%  | 0.0539   | 10      |
+| a tile past the cuts   | 0.16×   | 0.0650    | ±6.28%  | 0.0748   | 10      |
 
 ## createGroundCutsDepth > 256 nodes a side
 
 | task                   | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ---------------------- | ------- | --------- | ------- | -------- | ------- |
-| a tile past the cuts   | 1.00×   | 0.1289    | ±15.71% | 0.1827   | 10      |
-| a tile inside the cuts | 0.99×   | 0.1304    | ±22.76% | 0.2338   | 10      |
-| filing the nodes       | 0.019×  | 6.9200    | ±11.07% | 9.3406   | 10      |
+| a tile past the cuts   | 1.00×   | 0.0510    | ±0.54%  | 0.0519   | 10      |
+| a tile inside the cuts | 0.88×   | 0.0579    | ±2.59%  | 0.0632   | 10      |
+| laying out the grid    | 0.33×   | 0.1558    | ±14.62% | 0.2341   | 10      |

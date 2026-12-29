@@ -35,7 +35,7 @@ interface Props
     Pick<
       WorldScreenProps,
       | "cameraPose"
-      | "createLoftsWorker"
+      | "createRegionRecordWorker"
       | "createTerrainWorker"
       | "devRegistry"
       | "gameDataBaseUrl"
@@ -195,7 +195,7 @@ const cameraRotation = computed(() => cameraPose && computeCameraRotation(camera
       :get-anti-cold-ratio
       :get-current-ground-height
       :character-id-pack-reader-map
-      :create-lofts-worker
+      :create-region-record-worker
       :create-terrain-worker
       :dev-registry
       :kit-effect-state="kitContext.kitEffectState"

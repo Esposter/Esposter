@@ -14,7 +14,7 @@ import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { oculusPlaceSchema } from "#src/models/oculus/OculusPlace";
 import { puzzlePlaceSchema } from "#src/models/puzzle/PuzzlePlace";
 import { materialSourcePlaceSchema } from "#src/models/wildlife/MaterialSourcePlace";
-import { groundCutsSchema } from "#src/models/world/groundCutsSchema";
+import { BuiltRegionRecordName } from "#src/models/world/BuiltRegionRecordName";
 import { regionGroundSchema } from "#src/models/world/RegionGround";
 import { regionGroundPaintSchema } from "#src/models/world/RegionGroundPaint";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
@@ -25,6 +25,7 @@ import { measureLoadStep } from "#src/services/loading/measureLoadStep";
 import { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
 import { parseGroundPieceKey } from "#src/services/world/parseGroundPieceKey";
+import { readBuiltRegionRecord } from "#src/services/world/readBuiltRegionRecord";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { readRegionRecord } from "#src/services/world/readRegionRecord";
 import { selectGroundKeysInReach } from "#src/services/world/selectGroundKeysInReach";
@@ -53,7 +54,7 @@ export const useRegionData = (
   gameDataBaseUrl: string,
   catalogue: Catalogue,
   isWorldReady: Ref<boolean>,
-  createLoftsWorker: () => Worker,
+  createRegionRecordWorker: () => Worker,
 ) => {
   const regionDataMap = shallowReactive(new Map<RegionId, LoadedRegion>());
   // Each ground laid over Windrise's, by its lock key, with the domain its key names, set once as it arrives and kept
@@ -63,7 +64,7 @@ export const useRegionData = (
   const regionSharedGroundMap = new Map<string, Promise<SharedGround>>();
   const readSharedGround = async (regionId: string): Promise<SharedGround> => {
     const [cuts, paint] = await Promise.all([
-      readRegionRecord(gameDataBaseUrl, regionId, "ground-cuts", groundCutsSchema),
+      readBuiltRegionRecord(createRegionRecordWorker, gameDataBaseUrl, regionId, BuiltRegionRecordName.GroundCuts),
       readRegionRecord(gameDataBaseUrl, regionId, "ground-paint", regionGroundPaintSchema),
     ]);
     return { cuts, paint };
@@ -223,7 +224,7 @@ export const useRegionData = (
       requestLoad(
         pendingRegionIds,
         id,
-        () => readLoadedRegion(regionDataBaseUrl, gameDataBaseUrl, id, createLoftsWorker),
+        () => readLoadedRegion(regionDataBaseUrl, gameDataBaseUrl, id, createRegionRecordWorker),
         (regionData) => {
           // A region that left reach while it was fetching is not kept
           if (wantedRegionIds.has(id)) regionDataMap.set(id, regionData);

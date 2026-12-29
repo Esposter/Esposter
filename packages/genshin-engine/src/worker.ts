@@ -10,6 +10,7 @@ export * from "#src/services/shared/takeOne";
 export * from "#src/terrain/checkIsGroundPainted";
 export * from "#src/terrain/computeTerrainTile";
 export * from "#src/terrain/createGroundCutsDepth";
+export * from "#src/terrain/createGroundCutsGrid";
 export * from "#src/terrain/createGroundLayerWeights";
 export * from "#src/terrain/createGroundPaintColor";
 export * from "#src/terrain/createTerrainShapeHeight";

@@ -21,9 +21,9 @@ import { takeOne } from "@esposter/shared";
 import { QualityTier } from "genshin-engine";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
 
-const RegionLoftsWorker = takeOne(
+const RegionRecordWorker = takeOne(
   Object.values(
-    import.meta.glob<new () => Worker>("#src/workers/regionLofts.worker", {
+    import.meta.glob<new () => Worker>("#src/workers/regionRecord.worker", {
       eager: true,
       import: "default",
       query: "?worker",
@@ -46,7 +46,7 @@ export const isMotionOnly = true;
 export const props = {
   accountAvatarUrl: "",
   accountName: "",
-  createLoftsWorker: () => new RegionLoftsWorker(),
+  createRegionRecordWorker: () => new RegionRecordWorker(),
   createTerrainWorker: () => new TerrainTileWorker(),
   gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
   gameText: ENGLISH_GAME_TEXT,

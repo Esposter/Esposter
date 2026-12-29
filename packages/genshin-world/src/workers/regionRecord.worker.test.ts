@@ -1,6 +1,8 @@
+import type { BuiltRegionRecords } from "#src/models/world/BuiltRegionRecords";
 import type { LoftsRecord } from "#src/models/world/LoftsRecord";
-import type { PlacedLofts } from "#src/models/world/PlacedLofts";
+import type { RegionRecordRequest } from "#src/models/world/RegionRecordRequest";
 
+import { BuiltRegionRecordName } from "#src/models/world/BuiltRegionRecordName";
 import { readGameDataObject } from "#src/services/data/readGameDataObject";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { isAbsolute, resolve } from "node:path";
@@ -9,24 +11,25 @@ import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vites
 
 vi.mock(import("#src/services/data/readGameDataObject"));
 
-describe("regionLoftsWorker", () => {
+describe("regionRecordWorker", () => {
   const URL = "a";
-  const postMessage = vi.fn<(message: PlacedLofts[], options: StructuredSerializeOptions) => void>();
+  const postMessage =
+    vi.fn<(message: BuiltRegionRecords[BuiltRegionRecordName], options: StructuredSerializeOptions) => void>();
   const reportError = vi.fn<(error: Error) => void>();
   // The worker sets its message handler as `self.onmessage`, read off the stubbed global the test gives it
   const worker: {
-    onmessage?: (event: MessageEvent<string>) => Promise<void>;
+    onmessage?: (event: MessageEvent<RegionRecordRequest>) => Promise<void>;
     postMessage: typeof postMessage;
     reportError: typeof reportError;
   } = { postMessage, reportError };
-  const receive = async (): Promise<void> => {
+  const receive = async (name: BuiltRegionRecordName): Promise<void> => {
     assert.exists(worker.onmessage);
-    await worker.onmessage(new MessageEvent("message", { data: URL }));
+    await worker.onmessage(new MessageEvent("message", { data: { name, url: URL } }));
   };
 
   beforeEach(async () => {
     vi.stubGlobal("self", worker);
-    await import("#src/workers/regionLofts.worker");
+    await import("#src/workers/regionRecord.worker");
   });
 
   afterEach(() => {
@@ -58,8 +61,9 @@ describe("regionLoftsWorker", () => {
       placements: [placement, placement],
     };
     vi.mocked(readGameDataObject).mockResolvedValueOnce(record);
-    await receive();
-    const [placedLofts = [], { transfer = [] } = {}] = postMessage.mock.lastCall ?? [];
+    await receive(BuiltRegionRecordName.Lofts);
+    const [placedLofts, { transfer = [] } = {}] = postMessage.mock.lastCall ?? [];
+    assert(Array.isArray(placedLofts));
     const buffers = placedLofts.flatMap(
       ({ matrices, surface: { colors, faceIndices, glows, indices, normals, positions } }) =>
         [matrices, colors, faceIndices, indices, normals, positions, ...(glows ? [glows] : [])].map(
@@ -73,11 +77,24 @@ describe("regionLoftsWorker", () => {
     expect(transfer).toHaveLength(buffers.length);
   });
 
+  test("hands over a ground's cuts as one grid", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(readGameDataObject).mockResolvedValueOnce({ runs: [{ column: 1, depths: [2], row: 3 }], spacing: 4 });
+    await receive(BuiltRegionRecordName.GroundCuts);
+    const depths = new Float32Array([2]);
+
+    expect(postMessage).toHaveBeenCalledExactlyOnceWith(
+      { column: 1, columnCount: 1, depths, row: 3, spacing: 4 },
+      { transfer: [depths.buffer] },
+    );
+  });
+
   test("raises a record that fails its check as its own error", async () => {
     expect.hasAssertions();
 
     vi.mocked(readGameDataObject).mockResolvedValueOnce({});
-    await receive();
+    await receive(BuiltRegionRecordName.Lofts);
 
     expect(postMessage).not.toHaveBeenCalled();
     expect(reportError).toHaveBeenCalledTimes(1);
@@ -91,7 +108,7 @@ describe("regionLoftsWorker", () => {
       // Every bare specifier but the engine's is left as its name, so the names in the graph are the packages it loads
       external: (id, _importer, isResolved) =>
         !isResolved && !isAbsolute(id) && /^[\w@]/u.test(id) && !id.startsWith("genshin-engine"),
-      input: resolve(import.meta.dirname, "regionLofts.worker.ts"),
+      input: resolve(import.meta.dirname, "regionRecord.worker.ts"),
       plugins: [
         {
           buildEnd() {

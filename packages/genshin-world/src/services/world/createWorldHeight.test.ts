@@ -5,7 +5,7 @@ import { createWindriseTerrainOptions } from "#src/services/windrise/createWindr
 import { readWindriseData } from "#src/services/windrise/readWindriseData";
 import { createOutline } from "#src/services/world/createOutline.test";
 import { createWorldHeight } from "#src/services/world/createWorldHeight";
-import { createTerrainShapeHeight, TerrainFeatureKind } from "genshin-engine";
+import { createGroundCutsGrid, createTerrainShapeHeight, TerrainFeatureKind } from "genshin-engine";
 import { assert, describe, expect, test } from "vitest";
 
 const { baseGrounds } = await readWindriseData(GAME_DATA_LOCAL_BASE_URL);
@@ -58,7 +58,7 @@ describe(createWorldHeight, () => {
   test("lowers a region's ground beneath its floors once, however many pieces share its cuts", () => {
     expect.hasAssertions();
 
-    const cuts = { runs: [{ column: 0, depths: [1], row: 0 }], spacing: 1 };
+    const cuts = createGroundCutsGrid({ runs: [{ column: 0, depths: [1], row: 0 }], spacing: 1 });
     const [firstGround, secondGround] = [0, 1].map(() => ({ cuts, ground: { base: 0, features: [], hills: [] } }));
     assert.exists(firstGround);
     assert.exists(secondGround);

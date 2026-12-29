@@ -165,7 +165,7 @@ interface Props {
   characterIdPackReaderMap: ReadonlyMap<number, CharacterPackReader>;
   // How the character on the field moves, by the capsule and speeds of its body type
   characterLocomotion?: Locomotion | undefined;
-  createLoftsWorker: () => Worker;
+  createRegionRecordWorker: () => Worker;
   createTerrainWorker: () => Worker;
   // The development registry the look registers its variables with, given in development alone
   devRegistry?: DevRegistry | undefined;
@@ -262,7 +262,7 @@ const {
   characterBody,
   characterIdPackReaderMap,
   characterLocomotion,
-  createLoftsWorker,
+  createRegionRecordWorker,
   elementalSight,
   enemyMap,
   fishingProps,
@@ -390,7 +390,7 @@ const {
   regionMaterialSourceMap,
   regionOculusMap,
   regionPuzzlePlaceMap,
-} = useRegionData(origin, regionDataBaseUrl, gameDataBaseUrl, catalogue, isWorldReady, createLoftsWorker);
+} = useRegionData(origin, regionDataBaseUrl, gameDataBaseUrl, catalogue, isWorldReady, createRegionRecordWorker);
 // The game's own exports of Windrise and of each region in reach, where the host serves them, lit as our stand-ins are
 // And drawn in their place: the leaf cards in the wind as our crowns are, and every other part in the toon material
 const sceneExportMap = useSceneExports(
