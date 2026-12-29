@@ -2,9 +2,7 @@
 // Wrote under it
 export interface UnderwaterFogState {
   aboveDensity: number;
-  aboveHeightFalloff: number;
   aboveMaxOpacity: number;
-  aboveStartDistance: number;
   isUnderwater: boolean;
   underwaterDensity: number;
 }

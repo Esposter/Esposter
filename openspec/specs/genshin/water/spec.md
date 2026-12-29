@@ -118,4 +118,10 @@ When the eye goes under the water's level, the fog SHALL turn thick and take the
 
 - **GIVEN** the eye has been under the surface
 - **WHEN** the eye rises above the surface
-- **THEN** the fog the sky had above is given back
+- **THEN** the current sky and weather determine the fog
+
+#### Scenario: A region transition ends during a dive
+
+- **GIVEN** the eye stays underwater while the sky changes to a region with zero fog falloff or start distance
+- **WHEN** the eye surfaces after the transition
+- **THEN** the new region's zero values take effect immediately

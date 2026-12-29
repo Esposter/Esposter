@@ -76,8 +76,6 @@ export const useSky = ({
     fogDensity.value = settings.fogDensity;
     if (cloudShadowUniforms) cloudShadowUniforms.cover.value = settings.cloudShadowCover;
     fogUniforms.baseHeight.value = settings.fogBaseHeight;
-    fogUniforms.heightFalloff.value = settings.fogHeightFalloff;
-    fogUniforms.startDistance.value = settings.fogStartDistance;
     postUniforms.gradeIntensity.value = settings.gradeStrength;
     shape.horizonBand = settings.horizonBand;
     shape.moonSize = settings.moonSize;
@@ -91,6 +89,9 @@ export const useSky = ({
       blendSkyState(fromSkyState, skyState, amount, skyState);
       writeSettings(amount);
     }
+    // Water flattens the fog for a submerged frame. Supply the current profile even after a blend has settled.
+    fogUniforms.heightFalloff.value = settings.fogHeightFalloff;
+    fogUniforms.startDistance.value = settings.fogStartDistance;
     cloudShadowUniforms?.origin.value.set(origin.x + CLOUD_SHADOW_OFFSET.x, origin.z + CLOUD_SHADOW_OFFSET.z);
     applySkyState(skyState, skyTargets);
     applyFallingLight(skyState, skyTargets);

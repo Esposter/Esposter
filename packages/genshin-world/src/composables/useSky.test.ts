@@ -12,7 +12,10 @@ import {
   createLightUniforms,
   createPostUniforms,
   createSkyUniforms,
+  createUnderwaterFogState,
+  createWaterUniforms,
   createWindUniforms,
+  updateUnderwaterFog,
   WEATHER_TRANSITION_SECONDS,
 } from "genshin-engine";
 import { DirectionalLight, HemisphereLight, Scene, Vector3 } from "three";
@@ -94,6 +97,26 @@ describe(useSky, () => {
       SNEZHNAYA_SKY.settings.fogStartDistance,
     ]);
     expect(baseHeight.value).toBe(SNEZHNAYA_SKY.settings.fogBaseHeight);
+  });
+
+  test("surfacing restores a zero falloff reached during a dive", async () => {
+    expect.hasAssertions();
+
+    const { skyTargets, subareaId } = setUp(RegionId.Snezhnaya);
+    const fog = skyTargets.fogUniforms;
+    const water = createWaterUniforms();
+    const state = createUnderwaterFogState();
+    water.level.value = 0;
+    updateUnderwaterFog(-1, water, fog, state);
+    subareaId.value = "snezhnograd";
+    await nextTick();
+    step(WEATHER_TRANSITION_SECONDS);
+    updateUnderwaterFog(-1, water, fog, state);
+    step(0);
+    updateUnderwaterFog(1, water, fog, state);
+
+    expect(fog.heightFalloff.value).toBe(0);
+    expect(fog.startDistance.value).toBe(SNEZHNAYA_SKY.subareaSkyMap?.snezhnograd?.settings.fogStartDistance);
   });
 
   test("the city's own light blends in at its edge", async () => {
