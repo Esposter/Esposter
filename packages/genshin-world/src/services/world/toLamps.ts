@@ -20,16 +20,19 @@ export const toLamps = (glowingLofts: readonly PlacedGeometry[]): Lamp[] => {
     const flux = new Vector3();
     let area = 0;
     for (let index = 0; index < (indices?.count ?? 0); index += 3) {
-      const corners = [0, 1, 2].map((corner) => indices?.getX(index + corner) ?? 0);
-      const [first = 0, second = 0, third = 0] = corners;
-      triangleGlow.set(0, 0, 0);
-      for (const corner of corners) triangleGlow.add(cornerGlow.fromBufferAttribute(glow, corner));
+      const first = indices?.getX(index) ?? 0;
+      const second = indices?.getX(index + 1) ?? 0;
+      const third = indices?.getX(index + 2) ?? 0;
+      triangleGlow
+        .fromBufferAttribute(glow, first)
+        .add(cornerGlow.fromBufferAttribute(glow, second))
+        .add(cornerGlow.fromBufferAttribute(glow, third));
       if (triangleGlow.lengthSq() === 0) continue;
       triangle.setFromAttributeAndIndices(position, first, second, third);
       const triangleArea = triangle.getArea();
       area += triangleArea;
       middle.addScaledVector(triangle.getMidpoint(midpoint), triangleArea);
-      flux.addScaledVector(triangleGlow, triangleArea / corners.length);
+      flux.addScaledVector(triangleGlow, triangleArea / 3);
     }
     // A part that only shines, as a crystal does, is no lamp
     if (area === 0) return [];
