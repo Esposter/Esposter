@@ -40,5 +40,6 @@ export const readSheetGrid = (
         paints[row * (columnCount + 1) + column] = readFacePaint(face, weights.toArray(), 1);
       }
   }
+
   return { cell: [width, depth], columnCount, origin: min.toArray(), paints, rowCount };
 };

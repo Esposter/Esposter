@@ -1,5 +1,6 @@
 import type { SceneMaterial } from "genshin-engine";
 
+import { ICE_TINT_SCALE, SNOW_TINT_SCALE } from "#src/services/genshinAssets/fit/constants";
 import { createSheetPaintReader } from "#src/services/genshinAssets/fit/createSheetPaintReader";
 import { createTexel } from "#src/services/genshinAssets/fit/createTexel.test";
 import { describe, expect, test } from "vitest";
@@ -19,7 +20,7 @@ describe(createSheetPaintReader, () => {
       createSheetPaintReader(material, { sheet: createTexel(255, 255, 255, alpha), top })({ uv }),
     );
 
-    expect(bare?.colour).toStrictEqual([0, 0, 17 / 6]);
-    expect(snowy?.colour).toStrictEqual([0.9884, 0.9884, 0.9884]);
+    expect(bare?.colour).toStrictEqual([0, 0, ICE_TINT_SCALE]);
+    expect(snowy?.colour).toStrictEqual([SNOW_TINT_SCALE, SNOW_TINT_SCALE, SNOW_TINT_SCALE]);
   });
 });

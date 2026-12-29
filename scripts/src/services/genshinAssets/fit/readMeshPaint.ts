@@ -36,8 +36,9 @@ const COLOUR_SIZE = 4;
 const NORMAL_SIZE = 3;
 // What a material draws at a point, by the shader it is saved for: the leaf's, which alone names a leaf's light colour,
 // The terrain's, which alone reads a splat map, the stone's, which alone reads a stone's normal map, the ice's, which
-// Alone reads its sides' detail, the effect's, which alone drifts a third texture, or the building's, with a crystal's
-// Or a lamp's glass's own light over it where its keywords draw one (`createShineReader`)
+// Alone reads its sides' detail, the ice sheet's, which reads the ice's top detail with no sides' and a map of its own
+// Laid over it whole, the effect's, which alone drifts a third texture, or the building's, with a crystal's or a lamp's
+// Glass's own light over it where its keywords draw one (`createShineReader`)
 const readMaterialPaint = async (
   assets: string,
   material: SceneMaterial,

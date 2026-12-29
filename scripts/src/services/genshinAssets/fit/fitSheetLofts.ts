@@ -3,6 +3,7 @@ import type { PlanPoint } from "#src/models/genshinAssets/fit/PlanPoint";
 import type { SurfacePaint } from "#src/models/genshinAssets/fit/SurfacePaint";
 import type { Loft } from "genshin-engine";
 
+import { computePaintLightness } from "#src/services/genshinAssets/fit/computePaintLightness";
 import { cutLabelledCell } from "#src/services/genshinAssets/fit/cutLabelledCell";
 import { fitLoftPaint } from "#src/services/genshinAssets/fit/fitLoftPaint";
 import { mergeLabelledCells } from "#src/services/genshinAssets/fit/mergeLabelledCells";
@@ -12,7 +13,6 @@ import { LOFT_MIN_TREND, LOFT_OUTLINE_DECIMALS, LOFT_SHEET_CELL } from "#src/ser
 
 // The one face a loft of a single ring draws, its head
 const HEAD_FACE = 1;
-const getLightness = ({ colour: [red, green, blue] }: SurfacePaint): number => (red + green + blue) / 3;
 // A flat sheet, such as sea ice, as lofts one face thick. A sheet is painted by a map of its own that turns from one
 // Colour to another in streaks no piece of its shape follows, so it is read at the corners of a grid over it, and each
 // Is given to the lighter or the darker of its two paints. Cells whose corners are all alike are merged, and any other
@@ -26,10 +26,10 @@ export const fitSheetLofts = (sheet: Pick<MeshPaint, "faces" | "readFacePaint" |
     rowCount,
   } = readSheetGrid(sheet, LOFT_SHEET_CELL);
   const drawnPaints = paints.filter((paint) => paint !== undefined);
-  const lightnesses = drawnPaints.map((paint) => getLightness(paint));
+  const lightnesses = drawnPaints.map((paint) => computePaintLightness(paint));
   const [darkest, lightest] = [Math.min(...lightnesses), Math.max(...lightnesses)];
   const middle = lightest - darkest > LOFT_MIN_TREND ? (darkest + lightest) / 2 : darkest - 1;
-  const checkIsLight = (paint: SurfacePaint): boolean => getLightness(paint) > middle;
+  const checkIsLight = (paint: SurfacePaint): boolean => computePaintLightness(paint) > middle;
   const fitLabelPaint = (isLight: boolean) =>
     fitLoftPaint(
       drawnPaints

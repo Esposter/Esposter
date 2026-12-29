@@ -21,5 +21,6 @@ export const mergeLabelledCells = <T>(labels: readonly (T | undefined)[], column
       freeLabels.fill(undefined, cell + row * columnCount, cell + row * columnCount + width);
     rectangles.push({ column, depth, label, row: Math.floor(cell / columnCount), width });
   }
+
   return rectangles;
 };

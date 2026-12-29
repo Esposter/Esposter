@@ -22,3 +22,6 @@ export const NUMBER_REGEX: RegExp = /-?\d+(?:\.\d+)?/gu;
 export const MIDNIGHT_UV: readonly [number, number] = [0, 0.5];
 // What a crystal whose ice lies under its surface at a depth is drawn under
 export const DEEP_ICE_KEYWORD = "ENABLE_MAGIC_PARALLAX_ON";
+// How the shader scales a sheet's own map where it tints the ice, and where it colours the snow
+export const ICE_TINT_SCALE = 17 / 6;
+export const SNOW_TINT_SCALE = 0.9884;
