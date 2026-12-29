@@ -93,7 +93,7 @@ describe(useWorldPickupsStore, () => {
     let now = Temporal.Instant.fromEpochMilliseconds(0);
     const { worldPickupsStore, worldSessionStore } = setUpPickups(undefined, {
       getWorldNow: () => now,
-      nameText: { "1": "Mint" },
+      nameText: { "1": "" },
     });
     const onQuestEvent = vi.fn<(event: QuestEvent) => void>();
     worldSessionStore.events.on("questEvent", onQuestEvent);
@@ -111,6 +111,7 @@ describe(useWorldPickupsStore, () => {
 
     now = now.add({ hours: 24 });
     worldPickupsStore.pickUpGatheringPlace(SOURCE.id);
+
     expect(worldSessionStore.inventory.items[0]?.quantity).toBe(2);
   });
 
@@ -141,7 +142,7 @@ describe(useWorldPickupsStore, () => {
   test("a material source picked up goes into the bag and leaves the world, in whichever region it lies", () => {
     expect.hasAssertions();
 
-    const CRAB = { id: "crab", kind: { hasStandIn: true, itemId: material.id }, position: { x: 1, z: 2 } };
+    const CRAB = { id: "", kind: { hasStandIn: true, itemId: material.id }, position: { x: 1, z: 2 } };
     const materialDataMap = new Map([[material.id, material]]);
     // The source lies in the second region, so a pick up that reads only the first region would miss it
     const { worldPickupsStore, worldSessionStore } = setUpPickups(
