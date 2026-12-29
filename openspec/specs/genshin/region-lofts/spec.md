@@ -115,6 +115,25 @@ A part SHALL be drawn in the colours the game's material paints it, with the sno
 - **WHEN** its colour is read there
 - **THEN** it has passed part of the way to the ground's colour
 
+#### Scenario: draws the sides in their tint as far as their detail is light, over the tint that lies under them
+
+- **GIVEN** a cracked ice whose sides hold a tint of their own and one under it
+- **WHEN** its colour is read on a side
+- **THEN** it is the tint under it with as much of the side's own as its detail is light
+
+#### Scenario: draws the top where the vertices are painted for it, and nowhere on ice that is sides alone
+
+- **GIVEN** a cracked ice whose vertices are painted for its top
+- **WHEN** its colour is read there
+- **THEN** it is the top's colour
+- **AND** it is the side's on ice whose material draws sides alone
+
+#### Scenario: lets light through where the ice's shape is thin
+
+- **GIVEN** a cracked ice whose shape is thin at a place
+- **WHEN** its colour is read there
+- **THEN** the light the ice lets through is added to its side's colour
+
 ### Requirement: Windows and lamps are lit at night
 
 A part's windows and lamps SHALL give off light at night and none of it by day, a lamp's tinted by its own paint.

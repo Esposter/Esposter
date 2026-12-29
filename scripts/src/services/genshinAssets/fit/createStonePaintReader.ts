@@ -6,11 +6,9 @@ import type { SceneMaterial } from "genshin-engine";
 
 import { StoneShaderProperty } from "#src/models/genshinAssets/fit/StoneShaderProperty";
 import { NONE, WHITE } from "#src/services/genshinAssets/fit/constants";
-import { createCoverMaskReader } from "#src/services/genshinAssets/fit/createCoverMaskReader";
-import { createHeightBlend } from "#src/services/genshinAssets/fit/createHeightBlend";
+import { createSnowCover } from "#src/services/genshinAssets/fit/createSnowCover";
 import { sampleLinearTexture } from "#src/services/genshinAssets/fit/sampleLinearTexture";
 import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
-import { MAIN_COLOUR_PROPERTY } from "#src/services/genshinAssets/shared/constants";
 import { BYTE } from "#src/services/shared/constants";
 import { mapVector } from "#src/services/shared/mapVector";
 import { mixVectors } from "#src/services/shared/mixVectors";
@@ -23,11 +21,6 @@ export const STONE_LAYERS = [
   { suffix: "", texture: "_StoneDiffuse_CopyID_1", tiling: "_TexST_CopyID_1" },
   { suffix: "_CopyID_1", texture: "_StoneDiffuse_CopyID_2", tiling: "_TexST_CopyID_2" },
 ] as const;
-// The shader's own snow, in linear light
-const SNOW_ALBEDO = 0.353;
-// The ground's colour, which the game lays under the edge of a stone's snow from a map of the ground round the camera.
-// Provisional: that map is drawn as the game runs, so the ground is taken to lie under snow
-const GROUND_TINT: Vector = [SNOW_ALBEDO, SNOW_ALBEDO, SNOW_ALBEDO];
 // How a layer's texture meets the stone under it: the darker of the two, or their product at this gain
 const DARKER_BLEND = 1;
 const MULTIPLY_BLEND = 2;
@@ -40,9 +33,6 @@ const toCorner = ([x, y]: readonly [number, number], tiling: readonly number[] =
   x * takeOne(tiling, 0) + takeOne(tiling, 2),
   y * takeOne(tiling, 1) + takeOne(tiling, 3),
 ];
-// The share of a point its snow hides. The shader scatters the snow's edge by dither, so what shows is the part of the
-// Dither its cover passes
-const getSnowShare = (cover: number): number => (cover < 1 ? MathUtils.clamp((cover - 1 / 2) / (1 - cover), 0, 1) : 1);
 // What a stone shader's material draws at a point of its surface, as the program the game compiles for it computes it,
 // Seen from past the distance its layers fade over. The stone is one of three colours by its normal map, or its own
 // Texture's where its material leaves that ramp off, under the layers its material draws over it. Where it is thin, or
@@ -71,19 +61,9 @@ export const createStonePaintReader = (
     getColour(`${StoneShaderProperty.IceColorPrefix}D`),
   ];
   const isRamp = keywords.includes("ENABLE_RAMP_DIFFUSE_AND_SMOOTHNESS_ON");
-  const isGroundTinted = keywords.includes("ENABLE_TERRAIN_TINT_ON");
   const isIce = keywords.includes("ENABLE_STONE_TRANSMISSION_ON");
   const iceShare = 1 - MathUtils.clamp(getFloat(StoneShaderProperty.IceHeightBlend), 0, 1);
-  const tint = getColour(MAIN_COLOUR_PROPERTY);
-  const uncoveredTint = getColour(StoneShaderProperty.UncoveredTint);
-  const coverTint = getColour(StoneShaderProperty.CoverTint);
-  const readCoverMask = createCoverMaskReader(material);
-  const blendHeights = createHeightBlend({
-    contrast: getFloat(StoneShaderProperty.HeightContrast),
-    inversion: getFloat(StoneShaderProperty.HeightInversion),
-    offset: getFloat(StoneShaderProperty.HeightOffset),
-    spread: getFloat(StoneShaderProperty.HeightSpread),
-  });
+  const coverSnow = createSnowCover(material);
   const getLayered = (stone: Vector, { uv, vertexColour }: SurfacePoint): Vector =>
     STONE_LAYERS.reduce<Vector>((colour, { suffix, tiling }, index) => {
       const layer = layers[index];
@@ -127,8 +107,6 @@ export const createStonePaintReader = (
     const ramp = (2 * blue) / BYTE;
     return ramp < 1 ? mixVectors(dark, base, ramp) : mixVectors(base, light, ramp - 1);
   };
-  // How far a point lies in its cover
-  const getCover = (point: SurfacePoint): number => (readCoverMask ? blendHeights(readCoverMask(point)) : 0);
   return (point) => {
     const corner = toCorner(point.uv, colors[StoneShaderProperty.NormalTiling]);
     const { colour: normalTexel, coverage } = normal
@@ -136,16 +114,6 @@ export const createStonePaintReader = (
       : { colour: mapVector(() => BYTE / 2), coverage: 1 };
     const stone = getLayered(getStone(corner, normalTexel[2]), point);
     const thicknessShare = thickness ? sampleSurfaceTexture(thickness, point.uv).colour[0] / BYTE : coverage;
-    const iced = isIce ? getIced(stone, thicknessShare) : stone;
-    const cover = getCover(point);
-    const uncovered = mapVector((channel) => iced[channel] * uncoveredTint[channel]);
-    const bare = isGroundTinted ? mixVectors(uncovered, GROUND_TINT, cover) : uncovered;
-    const snowShare = getSnowShare(cover);
-    return {
-      colour: mapVector(
-        (channel) => MathUtils.lerp(bare[channel], SNOW_ALBEDO * coverTint[channel], snowShare) * tint[channel],
-      ),
-      glow: NONE,
-    };
+    return { colour: coverSnow(isIce ? getIced(stone, thicknessShare) : stone, point), glow: NONE };
   };
 };

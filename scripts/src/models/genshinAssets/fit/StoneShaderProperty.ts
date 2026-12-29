@@ -9,13 +9,8 @@ export const StoneShaderProperty = {
   AoSoftness: "_AoSoft",
   AoStrength: "_AoStrength",
   BaseColor: "_LerpColorBase",
-  CoverTint: "_CoverTint",
   DarkColor: "_LerpColorB",
   Diffuse: "_StoneDiffuse",
-  HeightContrast: "_HeightBlendContrast",
-  HeightInversion: "_InverseHeightBlend",
-  HeightOffset: "_HeightBlendOffset",
-  HeightSpread: "_HeightBlendSpread",
   IceBlend: "_TransmissionBlendIntensity",
   IceColorPrefix: "_TransmissionColor_",
   IceHeightBlend: "_HeightmapTransmissionBlendStrength",
@@ -27,6 +22,5 @@ export const StoneShaderProperty = {
   ThicknessRange: "_ThicknessRange",
   ThicknessSoftness: "_ThicknessSoft",
   ThicknessStrength: "_ThicknessStrength",
-  UncoveredTint: "_NoneCoverAreaTint",
 } as const;
 export type StoneShaderProperty = (typeof StoneShaderProperty)[keyof typeof StoneShaderProperty];
