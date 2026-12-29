@@ -31,7 +31,7 @@ interface Props {
 const { quest, questChapters, questProgressMap } = defineProps<Props>();
 const emit = defineEmits<{ navigate: [questId: string] }>();
 const selectedChapter = computed(() => questChapters.find(({ questIds }) => questIds.includes(quest.id)));
-// The selected quest's step, and how far its first counted objective has come
+// The selected quest's step, and how far its first unfinished counted objective has come
 const questStep = computed(() => {
   const { objectiveCounts, stepIndex } = questProgressMap.get(quest.id) ?? { objectiveCounts: [], stepIndex: 0 };
   const step = quest.steps[stepIndex];
