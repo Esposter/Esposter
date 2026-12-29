@@ -5,7 +5,7 @@ import { BuiltRegionRecordName } from "#src/models/world/BuiltRegionRecordName";
 import { groundCutsSchema } from "#src/models/world/groundCutsSchema";
 import { loftsRecordSchema } from "#src/models/world/LoftsRecord";
 import { readGameDataObject } from "#src/services/data/readGameDataObject";
-import { collectBuffers } from "#src/services/shared/collectBuffers";
+import { collectBuffers } from "#src/services/world/collectBuffers";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { getResultAsync } from "@esposter/shared";
 import { createGroundCutsGrid } from "genshin-engine/worker";
