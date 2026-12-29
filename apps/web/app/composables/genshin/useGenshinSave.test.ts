@@ -333,7 +333,7 @@ describe(useGenshinSave, () => {
     });
     const { afterReply, onLeave } = await leaveDuringSave({ ...journalSave, adventureExp: -1 }, failUpload);
 
-    expect(failUpload).toHaveBeenCalledOnce();
+    expect(failUpload).toHaveBeenCalledExactlyOnceWith();
     expect(onLeave).toBe(JSON.stringify(journalSave));
     expect(afterReply).toBe(JSON.stringify(journalSave));
   });

@@ -10,6 +10,7 @@ import { useWorldWishStore } from "#src/store/economy/wish";
 import { startTestWorldCombat } from "#src/store/encounters/combat.fixture";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldSessionStore } from "#src/store/session/session";
+import { BannerKind } from "genshin-interface/save";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, test, vi } from "vitest";
 import { effectScope, nextTick, shallowRef } from "vue";
@@ -71,17 +72,22 @@ describe(useWorldSaveSync, () => {
     expect(readGenshinSave(emittedSave, {}, new Map(), new Map(), new Map())).toStrictEqual(savedState);
   });
 
-  test("emits one grant for every change made in one tick", async () => {
+  test("one grant sees all the changes made in the same tick", async () => {
     expect.hasAssertions();
 
     startTestWorldCombat();
     const worldSessionStore = useWorldSessionStore();
-    const emitGrant = vi.fn<() => void>();
+    let latestSave = EMPTY_GENSHIN_SAVE;
+    const grants: GenshinSave[] = [];
     const scope = effectScope();
     scope.run(() => {
       useWorldSaveSync({
-        emitGrant,
-        emitSave: vi.fn<(save: GenshinSave) => void>(),
+        emitGrant: () => {
+          grants.push(latestSave);
+        },
+        emitSave: (save) => {
+          latestSave = save;
+        },
         getSaveState: () => EMPTY_SAVED_STATE,
       });
     });
@@ -89,13 +95,21 @@ describe(useWorldSaveSync, () => {
     const { wishPityMap } = storeToRefs(worldWishStore);
 
     worldSessionStore.setWallet({ ...worldSessionStore.wallet, [Currency.Primogem]: PRIMOGEMS });
-    worldSessionStore.setInventory({ ...worldSessionStore.inventory });
-    wishPityMap.value = { ...wishPityMap.value };
+    const nextId = worldSessionStore.inventory.nextId + 1;
+    worldSessionStore.setInventory({ ...worldSessionStore.inventory, nextId });
+    wishPityMap.value = {
+      ...wishPityMap.value,
+      [BannerKind.Standard]: { ...wishPityMap.value[BannerKind.Standard], wishCount: 1 },
+    };
     await nextTick();
-
-    expect(emitGrant).toHaveBeenCalledExactlyOnceWith();
-
     scope.stop();
+
+    expect(grants).toHaveLength(1);
+    const [grant] = grants;
+    assert.exists(grant);
+    expect(grant.wallet.currencies[Currency.Primogem]).toBe(PRIMOGEMS);
+    expect(grant.inventory.nextId).toBe(nextId);
+    expect(grant.wishPity[BannerKind.Standard].wishCount).toBe(1);
   });
 
   test("emits a grant for an achievement's progress, which carries no bag or wallet change", async () => {

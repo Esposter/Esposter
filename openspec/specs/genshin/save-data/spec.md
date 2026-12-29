@@ -184,6 +184,11 @@ The browser SHALL keep the newest valid unacknowledged save under the account. T
 
 Saves SHALL be sent one at a time, each carrying the whole game state, on the autosave interval, after each grant and when the page is left.
 
+#### Scenario: Several changes belong to one grant
+
+- **WHEN** the wallet, inventory and a wish counter change in the same tick
+- **THEN** the page receives one grant with all three changes already in its latest save
+
 #### Scenario: A save requested during another save runs once after it
 
 - **GIVEN** a save is in flight
