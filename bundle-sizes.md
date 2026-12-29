@@ -4,20 +4,20 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 5046567 | 4928.3 |
-| genshin-world              | **/*.d.ts                     | 3026357 | 2955.4 |
+| genshin-world              | **/*.js                       | 5047457 | 4929.2 |
+| genshin-world              | **/*.d.ts                     | 3027366 | 2956.4 |
 | @esposter/db               | **/*.js                       |  898375 |  877.3 |
 | genshin-interface          | **/*.d.ts                     |  715436 |  698.7 |
 | genshin-interface          | **/*.js                       |  699641 |  683.2 |
 | genshin-text               | **/*.js                       |  646541 |  631.4 |
-| genshin-engine             | **/*.js                       |  424063 |  414.1 |
-| genshin-world              | index.d.ts                    |  311878 |  304.6 |
-| genshin-world              | index.js                      |  257298 |  251.3 |
+| genshin-engine             | **/*.js                       |  424952 |  415.0 |
+| genshin-world              | index.d.ts                    |  312279 |  305.0 |
+| genshin-world              | index.js                      |  257506 |  251.5 |
 | @esposter/db-schema        | **/*.js                       |  251938 |  246.0 |
 | genshin-world              | style.css                     |  243479 |  237.8 |
 | vue-phaserjs               | **/*.d.ts                     |  223004 |  217.8 |
 | genshin-interface          | style.css                     |  157188 |  153.5 |
-| genshin-engine             | **/*.d.ts                     |  153158 |  149.6 |
+| genshin-engine             | **/*.d.ts                     |  153580 |  150.0 |
 | vue-threejs-headless       | **/*.d.ts                     |  139017 |  135.8 |
 | @esposter/shared           | **/*.js                       |  136836 |  133.6 |
 | math-expression-compiler   | **/*.js                       |  111031 |  108.4 |
@@ -30,9 +30,9 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | survey-expression          | **/*.js                       |   71124 |   69.5 |
 | @esposter/infra            | index.js                      |   70334 |   68.7 |
 | vue-threejs-headless       | **/*.js                       |   66629 |   65.1 |
-| genshin-engine             | index.d.ts                    |   63797 |   62.3 |
+| genshin-engine             | index.d.ts                    |   63978 |   62.5 |
 | vue-block-editor-headless  | **/*.d.ts                     |   48859 |   47.7 |
-| genshin-engine             | index.js                      |   46628 |   45.5 |
+| genshin-engine             | index.js                      |   46724 |   45.6 |
 | @esposter/db-schema        | index.js                      |   45717 |   44.6 |
 | math-expression-compiler   | **/*.d.ts                     |   44171 |   43.1 |
 | genshin-text               | **/*.d.ts                     |   40626 |   39.7 |
@@ -113,15 +113,16 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | image-diffusion            | index.js                      |    1866 |    1.8 |
 | genshin-text               | index.d.ts                    |    1699 |    1.7 |
 | unplugin-pwa-nuxt          | **/*.d.ts                     |    1678 |    1.6 |
+| genshin-engine             | worker.js                     |    1627 |    1.6 |
+| genshin-engine             | worker.d.ts                   |    1626 |    1.6 |
 | vue-grid-layout-headless   | index.d.ts                    |    1564 |    1.5 |
 | genshin-text               | index.js                      |    1561 |    1.5 |
-| genshin-engine             | worker.js                     |    1531 |    1.5 |
-| genshin-engine             | worker.d.ts                   |    1530 |    1.5 |
 | genshin-world              | save.d.ts                     |    1220 |    1.2 |
 | pitch-transcription        | notes.d.ts                    |    1211 |    1.2 |
 | @esposter/shared-node      | bench-smoke-provider.js       |    1184 |    1.2 |
 | pitch-transcription        | constants.js                  |    1119 |    1.1 |
 | genshin-world              | sceneExport.d.ts              |    1100 |    1.1 |
+| genshin-world              | regionRecordWorker.js         |    1097 |    1.1 |
 | genshin-world              | save.js                       |    1097 |    1.1 |
 | keyframe-store             | **/*.d.ts                     |    1031 |    1.0 |
 | @esposter/shared-node      | cache.js                      |    1007 |    1.0 |
@@ -135,7 +136,6 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | @esposter/db-schema        | sqliteTable.js                |     846 |    0.8 |
 | image-diffusion            | constants.js                  |     802 |    0.8 |
 | vue-canvas-frame-headless  | **/*.d.ts                     |     800 |    0.8 |
-| genshin-world              | regionLoftsWorker.js          |     759 |    0.7 |
 | image-diffusion            | constants.d.ts                |     656 |    0.6 |
 | genshin-world              | sceneExport.js                |     606 |    0.6 |
 | @esposter/db-schema        | createMetadataSchema.js       |     587 |    0.6 |
@@ -188,7 +188,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | @esposter/shared-node      | check-is-not-found.d.ts       |      66 |    0.1 |
 | genshin-engine             | constants.js                  |      63 |    0.1 |
 | genshin-engine             | constants.d.ts                |      36 |    0.0 |
-| genshin-world              | regionLoftsWorker.d.ts        |       9 |    0.0 |
+| genshin-world              | regionRecordWorker.d.ts       |       9 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 186 files, 15392315 bytes, 15031.6 KiB, 14.68 MiB
+**Total:** 186 files, 15396941 bytes, 15036.1 KiB, 14.68 MiB
