@@ -1,6 +1,7 @@
 import type { ToonEdge } from "#src/models/nodes/ToonEdge";
-import type { MeshToonNodeMaterialParameters, Node, Texture } from "three/webgpu";
+import type { MeshToonNodeMaterialParameters, Node, NodeBuilder, Texture } from "three/webgpu";
 
+import { readVec3Node } from "#src/nodes/readVec3Node";
 import { MeshToonNodeMaterial } from "three/webgpu";
 
 // Three's toon material, whose emissive node the rim is written into so it lights on top of the ramp. Three's outline
@@ -13,6 +14,8 @@ export class ToonNodeMaterial extends MeshToonNodeMaterial {
   instanceMatrix?: Node<"mat4">;
   readonly isMeshToonMaterial: boolean;
   override readonly isMeshToonNodeMaterial: boolean;
+  // What the lamps throw off the surface where it stands, beside the sun's light and the sky's
+  lampLightNode?: Node<"vec3">;
   sphereMap?: Texture;
 
   constructor(parameters: MeshToonNodeMaterialParameters, isOutlined: boolean, edge?: ToonEdge) {
@@ -20,5 +23,11 @@ export class ToonNodeMaterial extends MeshToonNodeMaterial {
     this.edge = edge;
     this.isMeshToonMaterial = isOutlined;
     this.isMeshToonNodeMaterial = isOutlined;
+  }
+
+  override setupLighting(builder: NodeBuilder): Node {
+    const outgoingLight = super.setupLighting(builder);
+    if (!this.lampLightNode) return outgoingLight;
+    return readVec3Node(outgoingLight, builder).add(this.lampLightNode);
   }
 }

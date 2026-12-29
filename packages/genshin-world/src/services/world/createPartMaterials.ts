@@ -6,7 +6,7 @@ import { createToonMaterial } from "genshin-engine";
 // The material the parts of each light are drawn in, alike but for the light. Each part is drawn in the colours its
 // Lofts carry, and the game outlines its characters and not what stands in its world
 export const createPartMaterials = (
-  options: Pick<ToonMaterialOptions, "lampLightNode" | "lightUniforms" | "rampTexture">,
+  options: Pick<ToonMaterialOptions, "lightUniforms" | "rampTexture">,
 ): Record<PartLight, ToonNodeMaterial> => {
   const partOptions = { ...options, isOutlined: false, isVertexColors: true };
   return {

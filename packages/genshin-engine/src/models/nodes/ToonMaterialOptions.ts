@@ -19,8 +19,6 @@ export interface ToonMaterialOptions {
   // Whether each vertex gives off a crystal's light (`createShineNode`), at every hour
   isShining?: boolean;
   isVertexColors?: boolean;
-  // The lamps' light round what the material draws, which lights its colour while the lamps are lit
-  lampLightNode?: Node<"vec3">;
   lightUniforms: LightUniforms;
   rampTexture: DataTexture;
 }

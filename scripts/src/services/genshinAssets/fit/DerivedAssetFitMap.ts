@@ -8,6 +8,7 @@ import { createRegionFit } from "#src/services/genshinAssets/fit/createRegionFit
 import { createRegionGroundCutsFit } from "#src/services/genshinAssets/fit/createRegionGroundCutsFit";
 import { createRegionGroundPaintFit } from "#src/services/genshinAssets/fit/createRegionGroundPaintFit";
 import { createRegionHalosFit } from "#src/services/genshinAssets/fit/createRegionHalosFit";
+import { createRegionLampsFit } from "#src/services/genshinAssets/fit/createRegionLampsFit";
 import { createRegionLoftsFit } from "#src/services/genshinAssets/fit/createRegionLoftsFit";
 import { createRegionPlantsFit } from "#src/services/genshinAssets/fit/createRegionPlantsFit";
 import { createRegionRocksFit } from "#src/services/genshinAssets/fit/createRegionRocksFit";
@@ -80,6 +81,7 @@ export const DerivedAssetFitMap: Partial<Record<DerivedAssetComponent, DerivedAs
     // After the lofts, whose glow colours the one and whose floors the other lowers the ground beneath
     halos: createRegionHalosFit(DerivedAssetComponent.Snezhnaya),
     "ground-cuts": createRegionGroundCutsFit(DerivedAssetComponent.Snezhnaya),
+    lamps: createRegionLampsFit(DerivedAssetComponent.Snezhnaya),
     plants: createRegionPlantsFit(DerivedAssetComponent.Snezhnaya),
     waters: (fitOptions) => fitRegionWaters(DerivedAssetComponent.Snezhnaya, fitOptions),
   }),

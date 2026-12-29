@@ -78,6 +78,9 @@ export const ENEMY_POSE_LENGTH = 3;
 // An enemy stepping less than that is a moving edge the eye does not follow
 export const CASTER_REDRAW_DISTANCE = 0.25;
 export const CASTER_REDRAW_ANGLE = 0.1;
+// How far the eye moves, in metres, before the lamps that shine by its distance are lit anew: the nearest such fade
+// Runs over tens of metres, so a lamp changes by no more than the eye can tell
+export const LAMP_REDRAW_DISTANCE = 1;
 // The game's effect meshes and stage planes, which the undrawn maps of every city's region share under any region's
 // Code
 export const UNDRAWN_EFFECTS_MESH_REGEX = /^Eff_/u;

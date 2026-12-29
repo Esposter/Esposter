@@ -63,6 +63,7 @@ import WorldWaterfalls from "#src/components/World/Waterfalls/Index.vue";
 import WorldWeather from "#src/components/World/Weather/Index.vue";
 import WorldWildlife from "#src/components/World/Wildlife/Index.vue";
 import PlaceStandIns from "#src/components/World/Windrise/PlaceStandIns/Index.vue";
+import { useLamps } from "#src/composables/useLamps";
 import { useSceneExports } from "#src/composables/useSceneExports";
 import { useAreaWeather } from "#src/composables/world/windrise/useAreaWeather";
 import { useCameraArea } from "#src/composables/world/windrise/useCameraArea";
@@ -460,6 +461,8 @@ const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useWindriseSky(
   sunLight,
   windUniforms,
 });
+const lamps = computed(() => [...regionDataMap.values()].flatMap((region) => region.lamps));
+useLamps({ gameClock, getLamps: () => lamps.value, lampUniforms: lightUniforms.lamps, origin });
 // Where the residents stand at the clock's minute, which the quest's target and the world's prompts read
 const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, () => getCurrentGroundHeight);
 const questTargetPosition = computed(() =>

@@ -8,18 +8,10 @@ import {
   STONE_SHADOW_EXPONENT,
 } from "#src/nodes/constants";
 import { createSunVisibilityNode } from "#src/nodes/createSunVisibilityNode";
+import { readVec3Node } from "#src/nodes/readVec3Node";
 import { diffuseColor, exp, normalView, normalWorld, positionWorld, texture, vec2 } from "three/tsl";
 import { LightingModel } from "three/webgpu";
 
-// A node of no type, checked to be a vec3 before it is read as one, so a node of any other type fails the build here
-// Rather than in the shader. The type is the builder's to resolve, since a light's direction is an operator whose type
-// Three infers from its inputs, so its `nodeType` is still null until the builder reads them
-const checkIsVec3Node = (node: Node, builder: NodeBuilder): node is Node<"vec3"> =>
-  node.getNodeType(builder) === "vec3";
-const readVec3Node = (node: Node, builder: NodeBuilder): Node<"vec3"> => {
-  if (!checkIsVec3Node(node, builder)) throw new TypeError(`Expected a vec3 node, got ${node.getNodeType(builder)}`);
-  return node;
-};
 // The game's deferred pass as it lights the stone's G-buffer, with no highlight yet: the sun through the toon ramp,
 // Read at a half plus half the face's facing to it scaled by the sun's visibility there raised to a fifth
 // (`computeStoneRampCoordinate`), the sky's light as second order spherical harmonics over the world normal

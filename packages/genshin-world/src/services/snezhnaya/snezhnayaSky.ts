@@ -132,7 +132,7 @@ const settings: RegionSky["settings"] = {
 const cityNight = {
   cloudLitColor: new Color(0x8abde2),
   cloudShadeColor: new Color(0x294ea4),
-  fogColor: new Color(0x7dc4ef),
+  fogColor: new Color(0x6fb2e0),
   hemisphereGroundColor: new Color(0x3e70ff),
   hemisphereIntensity: 1,
   hemisphereSkyColor: new Color(0x3556dc),
@@ -220,9 +220,9 @@ const SNEZHNOGRAD_SKY: RegionSky = {
   settings: {
     ...settings,
     cloudCoverage: 0,
-    fogDensity: 0.004,
+    fogDensity: 0.005,
     fogHeightFalloff: 0,
-    fogStartDistance: 160,
+    fogStartDistance: 145,
     horizonBand: 0.37,
     moonSize: 3,
   },

@@ -4,12 +4,17 @@ import type { Matrix4 } from "three";
 import { toObjectKey } from "#src/services/genshinAssets/shared/toObjectKey";
 import { toPlaceMatrix } from "#src/services/genshinAssets/shared/toPlaceMatrix";
 
+// What of an object its place in the world is composed from
+type PlacedObject = Pick<
+  SceneObject,
+  "file" | "parentFile" | "parentId" | "position" | "rotation" | "scale" | "transformId"
+>;
 // Every object's world matrix by its file and transform's path ID: its local transform composed with each parent's up
 // To the highest one the dump holds, its parent's file included, as Unity composes a Transform
-export const composeWorldMatrices = (objects: readonly SceneObject[]): Map<string, Matrix4> => {
+export const composeWorldMatrices = (objects: readonly PlacedObject[]): Map<string, Matrix4> => {
   const keyObjectMap = new Map(objects.map((object) => [toObjectKey(object.file, object.transformId), object]));
   const keyWorldMatrixMap = new Map<string, Matrix4>();
-  const getWorldMatrix = (object: SceneObject, visitedKeys: ReadonlySet<string>): Matrix4 => {
+  const getWorldMatrix = (object: PlacedObject, visitedKeys: ReadonlySet<string>): Matrix4 => {
     const { file, parentFile, parentId, transformId } = object;
     const key = toObjectKey(file, transformId);
     const cached = keyWorldMatrixMap.get(key);

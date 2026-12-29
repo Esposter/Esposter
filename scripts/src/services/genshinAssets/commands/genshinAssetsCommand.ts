@@ -44,6 +44,7 @@ import { interfaceCommand } from "#src/services/genshinAssets/commands/interface
 import { inventoryCommand } from "#src/services/genshinAssets/commands/inventoryCommand";
 import { itemsCommand } from "#src/services/genshinAssets/commands/itemsCommand";
 import { kitsCommand } from "#src/services/genshinAssets/commands/kitsCommand";
+import { lampsCommand } from "#src/services/genshinAssets/commands/lampsCommand";
 import { leyLineCommand } from "#src/services/genshinAssets/commands/leyLineCommand";
 import { loadingScreensCommand } from "#src/services/genshinAssets/commands/loadingScreensCommand";
 import { locomotionCommand } from "#src/services/genshinAssets/commands/locomotionCommand";
@@ -111,6 +112,7 @@ export const genshinAssetsCommand: CommandDef = defineCommand({
     bounds: boundsCommand,
     clearance: clearanceCommand,
     "cube-maps": cubeMapsCommand,
+    lamps: lampsCommand,
     shaders: shadersCommand,
     "effect-shaders": effectShadersCommand,
     inventory: inventoryCommand,

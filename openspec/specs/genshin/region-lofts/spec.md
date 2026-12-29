@@ -104,14 +104,7 @@ A part SHALL be drawn in the colours the game's material paints it, with the sno
 
 ### Requirement: Windows and lamps are lit at night
 
-A part's windows and lamps SHALL give off light at night and none of it by day, a lamp's tinted by its own paint, and SHALL light the parts that stand round them, in their own colour and less the farther off.
-
-#### Scenario: A lamp is brightest where it stands and dark at its reach
-
-- **GIVEN** one lamp
-- **WHEN** its light on what stands round it is read
-- **THEN** it is brightest at the lamp and falls with the distance
-- **AND** there is none at the end of its reach
+A part's windows and lamps SHALL give off light at night and none of it by day, a lamp's tinted by its own paint.
 
 #### Scenario: a lamp's light is tinted by its own paint and shows only as its vertices are painted for it
 

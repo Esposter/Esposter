@@ -18,8 +18,7 @@ flowchart TD
   OK -->|"yes"| COL["Painted by the piece's own texels: its colour, its colour looking up, its light"]
   COL --> REC["regions/&lt;region&gt;/lofts: each mesh's lofts and every place it stands"]
   REC -->|"read as the region comes within reach"| MESH["One batched mesh of the parts, one of those that glow and one of those that shine"]
-  MESH -->|"each glowing part is a lamp"| GRID["The lamps' light, in cells round them"]
-  GRID -->|"lights, at night,"| MESH
+  LAMPS["The region's lamps"] -->|"light, by the hour,"| MESH
   REC --> COLL["The collider's placed copies"]
 ```
 
@@ -34,10 +33,9 @@ flowchart TD
 - **A building's paint is held to the game's far models.** A placement can set colours of its own over its prefab's materials, which the witness reads (`readPlacementValues`), yet few parts carry any. The game bakes many more in colours no material of theirs holds, into the one mesh it draws each district as from afar. `readFarTints` `scripts/src/services/genshinAssets/farModels/readFarTints.ts` compares each part, where it stands, with that mesh: for each tile of paint, a material and a quadrant of its sheet, the middle baked colour over the middle colour the material paints is the tile's tint on that part. A tile whose points are baked in different colours is two surfaces and is not read, and neither is a point under snow. The tint lies under the snow, and the glow takes none. This is what draws the station's fan blades and the palace's trim as dark as the game does.
 - **Snow is a second colour.** A loft holds the colour of its faces that look up apart from the rest, so a roof is white over a bare wall. How far the snow covers a point is the shaders' own height blend (`createHeightBlend`), under the mask that lets it lie on what looks up (`createCoverMaskReader`). A material can lay two such layers over its surface, each under properties named one ending apart, and each is drawn where the material's keyword for it stands (`getCoverLayers`, `createCoverReader`).
 - **A tree is its trunk and one loft for its leaves.** The trunk is fitted like a building. The leaves are cards cut by their texture, which no loft can lie on, so `fitCrownLoft` reads the crown off points of the cards the texture leaves, a slice of its height at a time. A conifer's slices are tiers, each drawn in under the next one's skirt, and any other crown runs smoothly through them. Its colour is the mean of the outer leaves', the ones seen. A crown is passable: it is drawn, and stops neither the body nor the camera (`isPassable`).
-- **A window or a lamp is a loft that glows.** The faces the game's mask lights are fitted as pieces of their own, each with the light it gives off: a lamp's emission, tinted by its own paint and showing only as its vertices are painted for it, or a window's room, the mean colour of its picture in its midnight tint and under its own light. A room whose picture its material does not name is taken for white. The game also fades a room's light as the camera leaves it, over a hundred metres or so, and ours does not. The world draws them in a second mesh whose material adds that light as the stars come out (`LightUniforms.lampStrength`).
+- **A window or a lamp is a loft that glows.** What it throws on the walls round it is not its own: the game stands lights apart from its lanterns, and they are the region's [lamps](../region-lamps/design.md). The faces the game's mask lights are fitted as pieces of their own, each with the light it gives off: a lamp's emission, tinted by its own paint and showing only as its vertices are painted for it, or a window's room, the mean colour of its picture in its midnight tint and under its own light. A room whose picture its material does not name is taken for white. The game also fades a room's light as the camera leaves it, over a hundred metres or so, and ours does not. The world draws them in a second mesh whose material adds that light as the stars come out (`LightUniforms.lampStrength`).
 - **A crystal shines by its own shader.** The game draws its crystals, its blocks of ice and its lamps' glass with a light of their own at every hour, by a family of programs that share their terms. A material draws a term only under that term's keyword: the ice under its surface (`createIceReader`), the glow its rim passes into as it is seen from the side, and an emission where its surface's mask says ([the equations](#the-crystals-light)). `createShineReader` reads whichever a material names, so the great star over Snezhnograd's square, a block of ice and a lamp's glass are one reader. Each loft holds its faces' light (`LoftShine`), and the world draws those lofts in a third mesh whose material turns the light toward the rim as the eye moves (`createShineNode`), and adds a lamp's own light at night over it, since a lamp's glass has both. A crystal is brightest along the thin faces between its facets, so every face of one is covered by a loft, however small, where a wall leaves its least trim out.
 - **A mesh that is light alone is no shape.** Some meshes are drawn only by materials that add to what stands behind them, such as the shimmer round the great star and a candle's flame (`checkIsLightMaterial`). Drawn as lofts they would stand as solid stone over what they light, so they are left out.
-- **Lamps light the city round them.** Each glowing part is one lamp at every place it stands (`toLamps`). `computeLampGrid` sums their light into a coarse grid as a region comes in reach, falling with the square of the distance to none at `LAMP_REACH`, and the lofts' material reads the grid by where each face stands, so a thousand lamps cost a frame one texture read. The share of it a wall takes, `LAMP_LIGHT_SHARE`, is provisional.
 - **One mesh, one material, one program.** `createPlacedMesh` puts every shape and every placement in one batched mesh. Each placement is culled on its own for the camera and for each of the sun's cascades, and the copies of one shape in view are one instanced draw.
 - **A copy's collision is its shape's.** The collider keeps one hierarchy for each shape, built when a query first reaches a copy of it, and tests the shape's triangles where the copy places them, so a turned, scaled or mirrored copy is met where it is drawn (`syncPlacedGeometries` in `packages/genshin-engine/src/collision/createLandmarkCollider.ts`).
 - **Lofts carry no outline.** The game outlines its characters and not its buildings.
@@ -89,7 +87,6 @@ Evaluated at each of the star's points in Zapolyarny Palace's picture, it follow
 | `scripts/src/services/genshinAssets/fit/createHeightBlend.ts`         | How two layers meet along their heights                             |
 | `scripts/src/services/genshinAssets/fit/createCoverMaskReader.ts`     | Where a material lets its snow lie                                  |
 | `packages/genshin-engine/src/kits/architecture/computeLoftSurface.ts` | Lofts as a flat-lit surface                                         |
-| `packages/genshin-engine/src/lamps/computeLampGrid.ts`                | The lamps' light in cells round them                                |
 | `packages/genshin-engine/src/renderer/createPlacedMesh.ts`            | Every placement in one batched mesh                                 |
 | `packages/genshin-world/src/services/world/toPlacedLofts.ts`          | A record as its shapes and their places                             |
 | `scripts/src/services/genshinAssets/fit/createShineReader.ts`         | The light a crystal or a lamp's glass gives off at a point of it    |
@@ -100,7 +97,6 @@ Evaluated at each of the star's points in Zapolyarny Palace's picture, it follow
 | `scripts/src/services/genshinAssets/fit/createCoverReader.ts`         | One such layer laid over what is under it                           |
 | `packages/genshin-engine/src/nodes/createShineNode.ts`                | A shining loft's light, turning to its rim's                        |
 | `packages/genshin-world/src/services/world/createPartMaterials.ts`    | A region's materials, one for each light a part gives off           |
-| `packages/genshin-world/src/services/world/toLamps.ts`                | The glowing parts as lamps                                          |
 | `packages/genshin-world/src/components/World/Lofts/Index.vue`         | The regions in reach, drawn, lit and collided with                  |
 
 ## Decisions
@@ -112,12 +108,9 @@ Evaluated at each of the star's points in Zapolyarny Palace's picture, it follow
 - **One batched mesh over an instanced mesh for each part.** Hundreds of instanced meshes would each need a material and a program of their own under the engine's culling.
 - **A record's own page over the kits' page.** A kit is generated from options and a loft is fitted, and a region has one or the other.
 
-- **A grid of light over a light for each lamp.** A city has more lamps than a forward renderer can draw lights for, and none of them moves. The grid holds no shadow, so a lamp's light passes a thin wall.
-
 ## Notes
 
 - **A part no far model shows keeps its material's paint.** A tile of a sheet passes its tint on only where at least three parts wear it and agree, so a lone part the game recolours, and no far model holds, is still drawn as its texture.
-- **No lamp prefab of the capital is in its streams.** Its walls are lit at night by its windows and the lamps the lofts hold, and stand short of the reference's red.
 - **A crystal's cube is seen alike from every side.** The game's three cubes are near white but for a few soft lamps, and its ice passes no more than a set light, so the share of a cube a ray meets hardly moves with the eye, and one share stands for them all. A crystal's layers also fade with a distance of hundreds of metres, and ours do not.
 - **The ice's own light is not drawn.** The stone shader lets thin ice glow faintly in its hollows, and gives snow a glitter, and neither is read.
 - **A cliff is drawn as from afar.** The stone shader fades its layers with distance, and a loft holds one colour, so it takes the colours past the fade.

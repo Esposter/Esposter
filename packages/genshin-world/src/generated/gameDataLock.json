@@ -3116,6 +3116,12 @@
       "scope": "regions/snezhnaya/halos",
       "sha256": "05fe1969b74c1d98f435c293cde35bae2229b563fcf38e2dc5f18bd58891eccb"
     },
+    "regions/snezhnaya/lamps": {
+      "bytes": 1114195,
+      "extension": ".json",
+      "scope": "regions/snezhnaya/lamps",
+      "sha256": "a43182fcbbbbddbe1f6aa07440a2c0d2c77edcba8f9ca99808b1d886adecbee4"
+    },
     "regions/snezhnaya/lofts": {
       "bytes": 33699126,
       "extension": ".json",

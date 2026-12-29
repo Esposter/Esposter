@@ -122,6 +122,7 @@ export { BuildingKit } from "#src/models/world/BuildingKit";
 export { catalogueOutlinesSchema } from "#src/models/world/CatalogueOutlines";
 export { GradeId } from "#src/models/world/GradeId";
 export { groundCutsSchema } from "#src/models/world/groundCutsSchema";
+export { lampsRecordSchema } from "#src/models/world/LampsRecord";
 export { LandmarkKind } from "#src/models/world/LandmarkKind";
 export { type LandmarkModel, landmarkModelSchema, type LandmarkPart } from "#src/models/world/LandmarkModel";
 export { LandmarkModelId } from "#src/models/world/LandmarkModelId";

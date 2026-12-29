@@ -10,6 +10,7 @@ export const createLoadedRegion = (id: RegionId): LoadedRegion => ({
   gradeLutMap: new Map(),
   haloGroups: [],
   id,
+  lamps: [],
   landmarkModelMap: new Map(),
   landmarks: [],
   outcropPlaces: [],

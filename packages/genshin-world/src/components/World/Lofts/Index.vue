@@ -3,17 +3,14 @@ import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { RegionId } from "#src/models/shared/RegionId";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { LoftsRecord } from "#src/models/world/LoftsRecord";
-import type { Lamp, LandmarkCollider, LightUniforms, PlacedGeometry } from "genshin-engine";
+import type { LandmarkCollider, LightUniforms, PlacedGeometry } from "genshin-engine";
 import type { BatchedMesh, DataTexture } from "three";
 
-import { PartLight } from "#src/models/world/PartLight";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import { createPartMaterials } from "#src/services/world/createPartMaterials";
 import { createPartMeshes } from "#src/services/world/createPartMeshes";
-import { toLamps } from "#src/services/world/toLamps";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { watchImmediate } from "@vueuse/core";
-import { computeLampGrid, createLampGridTexture, createLampLightNode, createLampLightUniforms } from "genshin-engine";
 import { onUnmounted, shallowRef } from "vue";
 import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
@@ -30,7 +27,6 @@ interface Props {
 }
 
 interface RegionLofts {
-  lamps: Lamp[];
   meshes: BatchedMesh[];
   placedLofts: PlacedGeometry[];
   regionId: RegionId;
@@ -38,9 +34,7 @@ interface RegionLofts {
 
 const { landmarkCollider, lightUniforms, rampTexture, regionDataMap } = defineProps<Props>();
 const { own } = useSceneOwned();
-const lampLightUniforms = createLampLightUniforms();
-const lampLightNode = createLampLightNode(lampLightUniforms);
-const loftMaterials = createPartMaterials({ lampLightNode, lightUniforms, rampTexture });
+const loftMaterials = createPartMaterials({ lightUniforms, rampTexture });
 for (const loftMaterial of Object.values(loftMaterials)) own(loftMaterial);
 // Each region's lofts, kept by its record while it is in reach, so a region already in reach is not built again as
 // Another arrives. A build is timed as the load step `lofts`
@@ -51,7 +45,6 @@ const getRegionLofts = (regionId: RegionId, record: LoftsRecord): RegionLofts =>
     const start = performance.now();
     const placedLofts = toPlacedLofts(record);
     regionLofts = {
-      lamps: toLamps([...placedLofts[PartLight.Glowing], ...placedLofts[PartLight.Shining]]),
       meshes: createPartMeshes(placedLofts, loftMaterials),
       placedLofts: Object.values(placedLofts).flat(),
       regionId,
@@ -60,14 +53,6 @@ const getRegionLofts = (regionId: RegionId, record: LoftsRecord): RegionLofts =>
     performance.measure(`${LOAD_STEP_MEASURE_PREFIX}lofts`, { start });
   }
   return regionLofts;
-};
-// The light the regions' lamps throw on the city round them, held anew only as a region comes in reach or leaves it
-const syncLampLight = (lamps: readonly Lamp[]) => {
-  const lampGrid = computeLampGrid(lamps);
-  lampLightUniforms.light.value.dispose();
-  lampLightUniforms.light.value = createLampGridTexture(lampGrid);
-  lampLightUniforms.origin.value.fromArray(lampGrid.origin);
-  lampLightUniforms.size.value.fromArray(lampGrid.size);
 };
 // The collider follows the regions in reach, and a region gone out of it frees what its lofts hold on the GPU
 const syncRegionLofts = (drawnRegionLofts: readonly RegionLofts[]) => {
@@ -88,12 +73,10 @@ watchImmediate(
   (loftsEntries) => {
     regionLoftsList.value = loftsEntries.map(({ lofts, regionId }) => getRegionLofts(regionId, lofts));
     syncRegionLofts(regionLoftsList.value);
-    syncLampLight(regionLoftsList.value.flatMap(({ lamps }) => lamps));
   },
 );
 onUnmounted(() => {
   syncRegionLofts([]);
-  lampLightUniforms.light.value.dispose();
 });
 </script>
 

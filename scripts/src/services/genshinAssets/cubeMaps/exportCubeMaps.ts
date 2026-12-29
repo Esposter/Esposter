@@ -1,8 +1,7 @@
 import type { ResolvedObject } from "#src/models/genshinAssets/shared/ResolvedObject";
 
 import { CUBE_FACE_COUNT, CUBE_PIXEL_BYTES } from "#src/services/genshinAssets/cubeMaps/constants";
-import { createCubeMapScript } from "#src/services/genshinAssets/cubeMaps/createCubeMapScript";
-import { execFileSync } from "@esposter/shared-node/child-process";
+import { decodeCubeMaps } from "#src/services/genshinAssets/cubeMaps/decodeCubeMaps";
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -13,7 +12,7 @@ export const exportCubeMaps = async (cubes: readonly ResolvedObject[], directory
   await rm(directory, { force: true, recursive: true });
   if (cubes.length === 0) return;
   await mkdir(directory, { recursive: true });
-  execFileSync("pwsh", ["-NoProfile", "-Command", createCubeMapScript(cubes, directory)], { encoding: "utf8" });
+  await decodeCubeMaps(cubes, directory);
   await Promise.all(
     cubes.map(async ({ pathId }) => {
       const path = join(directory, `${pathId}.bgra`);

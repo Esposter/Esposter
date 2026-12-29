@@ -2,6 +2,7 @@ import type { RegionId } from "#src/models/shared/RegionId";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 
 import { halosRecordSchema } from "#src/models/world/HalosRecord";
+import { lampsRecordSchema } from "#src/models/world/LampsRecord";
 import { loftsRecordSchema } from "#src/models/world/LoftsRecord";
 import { readRegionOfferingLandmarks } from "#src/services/offering/readRegionOfferingLandmarks";
 import { readRegionCloudBank } from "#src/services/world/readRegionCloudBank";
@@ -15,9 +16,9 @@ import { readRegionRockLandmarks } from "#src/services/world/readRegionRockLandm
 
 // A region as it loads in reach: its data as the host serves it with its Kresnik's Torches, then the models its
 // Landmarks are drawn as, the palettes of the kits its buildings are built by, the hosted rocks and offerings its
-// Landmarks take, its lofts and halos, and its skies' cloud banks and grades, so each hosted record a region draws with
-// Is read only once the region comes within reach. Its ground pieces are read by their own areas' reach, not here.
-// Rejected when any of its reads fails
+// Landmarks take, its lofts, halos and lamps, and its skies' cloud banks and grades, so each hosted record a region
+// Draws with is read only once the region comes within reach. Its ground pieces are read by their own areas' reach, not
+// Here. Rejected when any of its reads fails
 export const readLoadedRegion = async (
   regionDataBaseUrl: string,
   gameDataBaseUrl: string,
@@ -34,6 +35,7 @@ export const readLoadedRegion = async (
     offeringLandmarks,
     lofts,
     halosRecord,
+    lampsRecord,
     cloudBank,
     gradeLutMap,
   ] = await Promise.all([
@@ -43,6 +45,7 @@ export const readLoadedRegion = async (
     readRegionOfferingLandmarks(gameDataBaseUrl, id),
     readRegionRecord(gameDataBaseUrl, id, "lofts", loftsRecordSchema),
     readRegionRecord(gameDataBaseUrl, id, "halos", halosRecordSchema),
+    readRegionRecord(gameDataBaseUrl, id, "lamps", lampsRecordSchema),
     readRegionCloudBank(gameDataBaseUrl, id),
     readRegionGrades(gameDataBaseUrl, id),
   ]);
@@ -52,6 +55,7 @@ export const readLoadedRegion = async (
     ...(lofts && { lofts }),
     gradeLutMap,
     haloGroups: halosRecord?.haloGroups ?? [],
+    lamps: lampsRecord?.lamps ?? [],
     landmarkModelMap,
     landmarks: [...regionData.landmarks, ...torchLandmarks, ...rockLandmarks, ...offeringLandmarks],
     regionPalettes,

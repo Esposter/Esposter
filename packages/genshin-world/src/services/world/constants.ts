@@ -10,6 +10,3 @@ export const GROUND_BLEND_WIDTH = 6;
 // The quarter indices a joined group names on its level
 export const GROUND_KEY_SEPARATOR = "/";
 export const GROUND_GROUP_SEPARATOR = "-";
-// The share of a lamp's light that what stands round it takes, as the palace's reference shows it over its walls and
-// Great stair (ParityReferenceMap's zapolyarny-palace-location). Provisional: the windows' own light is not measured
-export const LAMP_LIGHT_SHARE = 0.05;
