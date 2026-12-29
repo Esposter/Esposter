@@ -51,6 +51,7 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
   // How far up its loft's axis each corner stands, from its foot to its head
   const axisShares = new Float32Array(vertexCount);
   const color = new Color();
+  const footColor = new Color();
   const headColor = new Color();
   const corner = new Vector3();
   const normal = new Vector3();
@@ -107,14 +108,12 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
       }
       normal.normalize();
       const isUp = normal.y > LOFT_UP_NORMAL;
+      footColor.set(getFaceColor(loft, isUp));
       headColor.set(getFaceColor(headPaint, isUp));
       for (let cornerIndex = start; cornerIndex < vertex; cornerIndex++) {
         const share = takeOne(axisShares, cornerIndex);
         normal.toArray(normals, cornerIndex * 3);
-        color
-          .set(getFaceColor(loft, isUp))
-          .lerp(headColor, share)
-          .toArray(colors, cornerIndex * 3);
+        color.lerpColors(footColor, headColor, share).toArray(colors, cornerIndex * 3);
         writeLight(glows, cornerIndex * 3, share, loft.glow, headPaint.glow);
         writeLight(shines, cornerIndex * 3, share, shine?.color, headPaint.shine?.color);
         writeLight(shineRims, cornerIndex * 4, share, shine?.rimColor, headPaint.shine?.rimColor);
