@@ -23,9 +23,9 @@ interface WindriseSkyOptions {
   // The enemies in the world, whose moves redraw the sun's shadow
   enemyMap: Map<string, Enemy>;
   fogUniforms: FogUniforms;
-  // The character's body, whose moves redraw the shadow it casts where a character stands on the field
   // What has arrived in the world to cast a shadow, whose change draws the shadows again
   getArrivals: () => readonly unknown[];
+  // The character's body, whose moves redraw the shadow it casts where a character stands on the field
   getCharacterBody: () => Object3D | undefined;
   // How the character on the field moves, whose body's height lifts the cascades' anchor to the camera's pivot
   getCharacterLocomotion: () => Locomotion | undefined;
