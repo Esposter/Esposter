@@ -37,7 +37,7 @@ flowchart TD
 
 - **The larger torches stand among the lofts.** The wiki names three sizes. The mapped ones are the small lanterns. The medium one, of a wood stove's size, is the slatted stove "Area_Zd_Prop_Common_Relu_01", whose dome, round window and pipe the wiki's picture shows, with the city's own in red and gold, "Area_Zd_Prop_ZDB_Relu_01". They are drawn and glow as lofts, and are not landmarks. The great one is indoors, in Snezhnograd's hearth, and is not drawn.
 - **The clouds overhead are still flat and stepped.** The banks along the horizon are soft and painted ([sky and time](../sky-and-time/design.md)), placed by a seed whose largest stands behind the ridge right of the palace, where the game's does in the wiki's image. The few small clouds above them keep the sky's own stepped noise, where the game's are soft.
-- **A torch lights no ground.** Its panes glow and bloom at night, brighter than any window or lamp of the villages it stands in. The light it throws round it is not drawn, since the lamps' grid lights the lofts alone, by the lofts' own lamps.
+- **A torch lights no ground.** Its panes glow and bloom at night, brighter than any window or lamp of the villages it stands in. The light it throws round it is not drawn: every surface is lit by the region's lamps record, which holds the lights standing in the game's own layers ([region lamps](../region-lamps/design.md)), and a torch is drawn as a landmark, which adds no lamp to it.
 
 ## Sources
 
