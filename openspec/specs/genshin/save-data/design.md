@@ -104,7 +104,10 @@ flowchart TD
   M -->|"no, the account has one"| MG["merge by the rules in Decisions"]
   M -->|"no guest save"| A["the account's save"]
   U --> W["the world starts from the save"]
-  MG --> W
+  MG --> V{"combined save passes validation?"}
+  V -->|"yes"| W
+  V -->|"no"| K["warn and keep the guest copy"]
+  K --> A
   A --> W
   W --> C{"a change, a grant, the autosave interval or the page left"}
   C -->|"hidden or left: the journal written at once, then the save"| J["genshin-pending:{userId}:{sessionId}, the save"]
@@ -121,7 +124,9 @@ The page saves on three occasions. On the autosave interval (`AUTOSAVE_INTERVAL_
 
 Signed out, the page plays the browser's copy under the `genshin-save` key `apps/web/app/services/shared/LocalStorageKey.ts`, in the same schema. It is read as plain JSON, so its instants reach the schema as the ISO strings they are stored as. Sign-in reads the guest copy when the start answers, uploads it for a new account and merges it for an existing one.
 
-The page retains the guest's original JSON until the account holds the merged save, including across a failed upload and a later retry. Cleanup checks the stored text against that original before removing it, since another tab may have saved again. The comparison uses the text the browser held before schema defaults were applied. A different copy is left alone. A write between the check and removal remains possible because localStorage offers no transaction across them.
+The page checks a merge before the world starts. Two valid saves can contain more distinct landmarks together than the account can store. If validation fails, the page warns the player and opens the account's save with any recovered journal. The browser keeps the guest copy for a future import. A later account save cannot acknowledge that rejected import.
+
+For an accepted import, the page retains the guest's original JSON until the account holds the merged save, including across a failed upload and a later retry. Cleanup checks the stored text against that original before removing it, since another tab may have saved again. The comparison uses the text the browser held before schema defaults were applied. A different copy is left alone. A write between the check and removal remains possible because localStorage offers no transaction across them.
 
 A signed-in start that fails does not fall back to the browser's copy. The page holds its loading screen and retries the start with backoff, doubling from a base to a cap, both named in `apps/web/app/services/genshin/constants.ts`, and the page's Retry cuts a wait short. Every attempt sends the page's one session id, so a retry of an attempt whose write landed is answered that attempt's start. The save loads in the background. The timer, a manual retry and cancellation each release the timer and abort listener for that wait. A failure received after cancellation starts no further wait.
 

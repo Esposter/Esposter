@@ -199,7 +199,14 @@ Saves SHALL be sent one at a time, each carrying the whole game state, on the au
 
 ### Requirement: A guest's save merges into the account's by fixed rules
 
-A guest's save SHALL merge into a signed-in account's save by fixed rules, with landmarks and achievements only growing, and a new account SHALL take the guest's save whole.
+A guest's save SHALL merge into a signed-in account's save by fixed rules when the result passes validation. Landmarks and achievements SHALL only grow. A new account SHALL take the guest's save whole.
+
+#### Scenario: Two valid saves exceed a limit when combined
+
+- **GIVEN** the account and guest saves each fit the storage limits
+- **WHEN** merging them would exceed a limit
+- **THEN** the page warns the player and opens the account save, including any recovered progress
+- **AND** saving account progress leaves the guest copy in the browser
 
 #### Scenario: A new account takes the guest's save whole
 

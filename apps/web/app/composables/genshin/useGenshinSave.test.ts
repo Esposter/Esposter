@@ -132,6 +132,32 @@ describe(useGenshinSave, () => {
     expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBeNull();
   });
 
+  test("an oversized merge leaves the account playable and the guest copy recoverable after another save", async () => {
+    expect.hasAssertions();
+
+    // Each set fits on its own. The two sets together exceed the landmark limit.
+    const landmarks = Array.from({ length: 600 }, (_value, index) => String(index));
+    const account = { ...EMPTY_GENSHIN_SAVE, unlockedLandmarks: landmarks };
+    const guestJson = JSON.stringify({ ...journalSave, unlockedLandmarks: landmarks.map((id) => `guest-${id}`) });
+    localStorage.setItem(LocalStorageKey.GenshinSave, guestJson);
+    trpcMsw.genshin.startGenshin.mutation(() => startResult({ isNew: false, save: account }));
+    const uploads: GenshinSave[] = [];
+    trpcMsw.genshin.saveGenshin.mutation(({ input }) => {
+      uploads.push(input.save);
+      return saveResult();
+    });
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+    await flushPromises();
+    const updated = { ...account, adventureExp: 2 };
+    page.onWorldSave(updated);
+    await page.onWorldGrant();
+
+    expect(page.initialSave.value).toStrictEqual(account);
+    expect(uploads).toStrictEqual([updated]);
+    expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(guestJson);
+  });
+
   test("an upload acknowledgement leaves a newer guest save in the browser", async () => {
     expect.hasAssertions();
 

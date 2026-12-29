@@ -241,7 +241,6 @@ export const useGenshinSave = async () => {
       async (start) => {
         if (!start) return;
         const guest = readGuestSave();
-        pendingGuestJson = guest?.json;
         const previousJournalKey =
           start.previousSessionId && LocalStorageKey.GenshinPending(accountUserId, start.previousSessionId);
         // Read at the start's answer because another window could have written during the request.
@@ -251,7 +250,21 @@ export const useGenshinSave = async () => {
               .unwrapOr(null)
           : null;
         const baseSave = (journalJson && parseJsonWithSchema(journalJson, genshinSaveSchema)) || start.save;
-        const loadedSave = guest ? (start.isNew ? guest.save : mergeGenshinSave(baseSave, guest.save)) : baseSave;
+        // Two valid saves can exceed a collection limit together. Only an accepted import can be acknowledged.
+        let loadedSave = baseSave;
+        if (guest) {
+          const merged = start.isNew ? undefined : genshinSaveSchema.safeParse(mergeGenshinSave(baseSave, guest.save));
+          if (merged && !merged.success) {
+            console.error(merged.error);
+            createAlert(
+              "Could not combine your saves. Your account save is open and your guest save is still in this browser.",
+              "error",
+            );
+          } else {
+            loadedSave = merged?.data ?? guest.save;
+            pendingGuestJson = guest.json;
+          }
+        }
         initialSave.value = loadedSave;
         latestSave = loadedSave;
         persistedJson = JSON.stringify(start.save);
