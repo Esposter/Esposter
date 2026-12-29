@@ -3,7 +3,7 @@ import type { RegionGround } from "#src/models/world/RegionGround";
 
 import { GROUND_BLEND_WIDTH } from "#src/services/world/constants";
 import { createTerrainPiecesHeight } from "#src/services/world/createTerrainPiecesHeight";
-import { createGroundCutsDepth, createTerrainShapeHeight } from "genshin-engine/terrainWorker";
+import { createGroundCutsDepth, createTerrainShapeHeight } from "genshin-engine/worker";
 
 // The world's one ground: Windrise's, fitted to the game's terrain tiles round the oak's foot at the origin
 // (`genshin:assets fit windrise`), as one record or as its quarters. Every plateau laid over it stands over the base as

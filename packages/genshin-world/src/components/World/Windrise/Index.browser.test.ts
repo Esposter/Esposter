@@ -37,6 +37,7 @@ describe("windriseScene", () => {
         characterBody: body,
         characterIdPackReaderMap: await readCharacterPackReaders(GAME_DATA_LOCAL_BASE_URL),
         characterLocomotion: BodyTypeLocomotionMap[BodyType.MediumFemale],
+        createLoftsWorker: () => new Worker(workerUrl),
         createTerrainWorker: () => new Worker(workerUrl),
         enemyMap: new Map(),
         enemyRespawnMap: new Map(),

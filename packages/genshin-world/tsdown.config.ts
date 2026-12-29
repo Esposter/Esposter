@@ -7,15 +7,15 @@ import { getTsdownConfigurationVue } from "@esposter/configuration";
 import { generateBarrels } from "@esposter/configuration/generate-barrels";
 import { mergeConfig } from "tsdown";
 
-// `terrainTileWorker` is the terrain worker's own entry, which the app bundles as a worker, and `save`
-// And `sceneExport` are the app server's, which reach none of the world's components. The parity page's shapes are what
-// The tooling in `scripts` reads back off the page, so the workspace resolves them from source under `./parity/<name>`,
-// And the published map, which ships no page, never carries the arms
+// `regionLoftsWorker` and `terrainTileWorker` are the workers' own entries, which the app bundles as workers, and
+// `save` and `sceneExport` are the app server's, which reach none of the world's components. The parity page's shapes
+// Are what the tooling in `scripts` reads back off the page, so the workspace resolves them from source under
+// `./parity/<name>`, and the published map, which ships no page, never carries the arms.
 // The `build:prepare` hook replaces the base's rather than joining it, so it hands `generateBarrels` its own folders,
 // Which adds the subpath exclusions its manifest's arms name. It writes the kit map first, so the barrel lists the map
 // On a fresh clone too.
-// The barrel leaves the kit modules out, since
-// The kit map loads each through an `import()` of its own as its character joins the party
+// The barrel leaves the kit modules out, since the kit map loads each through an `import()` of its own as its character
+// Joins the party.
 // The Traveler's game model is loaded on demand in development, so the barrel leaves its modules out and they stay a
 // Chunk
 const AVATAR_MODULE_DIRECTORY = "services/character/avatar";
@@ -67,6 +67,7 @@ const tsdownConfiguration: UserConfig = mergeConfig(getTsdownConfigurationVue({ 
   entry: {
     definitions: "src/definitions.ts",
     index: "src/index.ts",
+    regionLoftsWorker: "src/workers/regionLofts.worker.ts",
     save: "src/save.ts",
     sceneExport: "src/sceneExport.ts",
     terrainTileWorker: "src/workers/terrainTile.worker.ts",

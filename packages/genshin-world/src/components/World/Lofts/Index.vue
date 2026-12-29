@@ -2,19 +2,26 @@
 import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { RegionId } from "#src/models/shared/RegionId";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
-import type { LoftsRecord } from "#src/models/world/LoftsRecord";
-import type { LandmarkCollider, LightUniforms, PlacedGeometry } from "genshin-engine";
+import type { PlacedLofts } from "#src/models/world/PlacedLofts";
+import type { LandmarkCollider, LightUniforms, PlacedGeometry, PlacedMeshFiller } from "genshin-engine";
 import type { BatchedMesh, DataTexture } from "three";
+import type { ShallowReactive } from "vue";
 
+import { LOFT_FILL_FRAME_MS } from "#src/services/constants";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import { createPartMaterials } from "#src/services/world/createPartMaterials";
-import { createPartMeshes } from "#src/services/world/createPartMeshes";
-import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
+import { createPartMeshFillers } from "#src/services/world/createPartMeshFillers";
+import { createPartStandInMeshes } from "#src/services/world/createPartStandInMeshes";
+import { toPlacedGeometries } from "#src/services/world/toPlacedGeometries";
 import { watchImmediate } from "@vueuse/core";
-import { onUnmounted, shallowRef } from "vue";
-import { SceneObject, useSceneOwned } from "vue-threejs-headless";
+import { fillPlacedMesh } from "genshin-engine";
+import { onUnmounted, shallowReactive, shallowRef } from "vue";
+import { SceneObject, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
+  // Whether the world is shown. Until it is, a region's lofts are drawn whole at once, since nothing moves to be held
+  // Up
+  isWorldReady: boolean;
   // What the body and the camera collide with, given every loft of the regions in reach
   landmarkCollider: LandmarkCollider;
   lightUniforms: LightUniforms;
@@ -27,30 +34,49 @@ interface Props {
 }
 
 interface RegionLofts {
-  meshes: BatchedMesh[];
-  placedLofts: PlacedGeometry[];
+  // The meshes the scene draws, each added once it is whole
+  drawnMeshes: ShallowReactive<BatchedMesh[]>;
+  fillers: PlacedMeshFiller[];
+  placedGeometries: PlacedGeometry[];
   regionId: RegionId;
 }
 
-const { landmarkCollider, lightUniforms, rampTexture, regionDataMap } = defineProps<Props>();
+const { isWorldReady, landmarkCollider, lightUniforms, rampTexture, regionDataMap } = defineProps<Props>();
+const emit = defineEmits<{ draw: [] }>();
 const { own } = useSceneOwned();
 const loftMaterials = createPartMaterials({ lightUniforms, rampTexture });
 for (const loftMaterial of Object.values(loftMaterials)) own(loftMaterial);
-// Each region's lofts, kept by its record while it is in reach, so a region already in reach is not built again as
-// Another arrives. A build is timed as the load step `lofts`
-const recordRegionLoftsMap = new Map<LoftsRecord, RegionLofts>();
-const getRegionLofts = (regionId: RegionId, record: LoftsRecord): RegionLofts => {
-  let regionLofts = recordRegionLoftsMap.get(record);
+const standInMeshes = createPartStandInMeshes(loftMaterials);
+for (const standInMesh of standInMeshes) own(standInMesh);
+// The meshes still to be filled, each with the region it joins once it is
+const openFillerRegionMap = new Map<PlacedMeshFiller, RegionLofts>();
+let fillStart = 0;
+const measureFill = () => {
+  performance.measure(`${LOAD_STEP_MEASURE_PREFIX}lofts`, { start: fillStart });
+};
+// Each region's lofts, kept by what its worker handed over while it is in reach, so a region already in reach is not
+// Built again as another arrives. A build is timed as the load step `lofts`, until every part of it is drawn
+const placedRegionLoftsMap = new Map<readonly PlacedLofts[], RegionLofts>();
+const getRegionLofts = (regionId: RegionId, placedLofts: readonly PlacedLofts[]): RegionLofts => {
+  let regionLofts = placedRegionLoftsMap.get(placedLofts);
   if (!regionLofts) {
-    const start = performance.now();
-    const placedLofts = toPlacedLofts(record);
+    if (openFillerRegionMap.size === 0) fillStart = performance.now();
+    const placedGeometries = toPlacedGeometries(placedLofts);
+    const fillers = createPartMeshFillers(placedGeometries, loftMaterials);
     regionLofts = {
-      meshes: createPartMeshes(placedLofts, loftMaterials),
-      placedLofts: Object.values(placedLofts).flat(),
+      drawnMeshes: shallowReactive([]),
+      fillers,
+      placedGeometries: Object.values(placedGeometries).flat(),
       regionId,
     };
-    recordRegionLoftsMap.set(record, regionLofts);
-    performance.measure(`${LOAD_STEP_MEASURE_PREFIX}lofts`, { start });
+    for (const filler of fillers)
+      if (isWorldReady) openFillerRegionMap.set(filler, regionLofts);
+      else {
+        fillPlacedMesh(filler);
+        regionLofts.drawnMeshes.push(filler.mesh);
+      }
+    placedRegionLoftsMap.set(placedLofts, regionLofts);
+    if (openFillerRegionMap.size === 0) measureFill();
   }
   return regionLofts;
 };
@@ -58,12 +84,15 @@ const getRegionLofts = (regionId: RegionId, record: LoftsRecord): RegionLofts =>
 const syncRegionLofts = (drawnRegionLofts: readonly RegionLofts[]) => {
   landmarkCollider.syncPlacedGeometries(
     "lofts",
-    drawnRegionLofts.flatMap(({ placedLofts }) => placedLofts),
+    drawnRegionLofts.flatMap(({ placedGeometries }) => placedGeometries),
   );
-  for (const [record, regionLofts] of recordRegionLoftsMap)
+  for (const [placedLofts, regionLofts] of placedRegionLoftsMap)
     if (!drawnRegionLofts.includes(regionLofts)) {
-      for (const mesh of regionLofts.meshes) mesh.dispose();
-      recordRegionLoftsMap.delete(record);
+      for (const filler of regionLofts.fillers) {
+        openFillerRegionMap.delete(filler);
+        filler.mesh.dispose();
+      }
+      placedRegionLoftsMap.delete(placedLofts);
     }
 };
 // The lofts are built in the watch, never in a computed, which only derives which regions in reach hold lofts
@@ -75,13 +104,42 @@ watchImmediate(
     syncRegionLofts(regionLoftsList.value);
   },
 );
+// The mesh the last frame drew for the first time
+let sentMesh: BatchedMesh | undefined;
+const setCulled = (mesh: BatchedMesh, isCulled: boolean) => {
+  mesh.frustumCulled = isCulled;
+  mesh.perObjectFrustumCulled = isCulled;
+};
+// A share of each frame fills the meshes of the parts that have arrived, one drawn a frame at most, since the GPU is
+// Sent a mesh whole on the frame that first draws it. That frame draws all of it, in view or not, or every mesh behind
+// The camera would be sent at once as it turned
+useSceneFrame(() => {
+  if (sentMesh) setCulled(sentMesh, true);
+  sentMesh = undefined;
+  const [openFiller] = openFillerRegionMap;
+  if (!openFiller) return;
+  const [filler, { drawnMeshes }] = openFiller;
+  if (fillPlacedMesh(filler, performance.now() + LOFT_FILL_FRAME_MS)) return;
+  openFillerRegionMap.delete(filler);
+  sentMesh = filler.mesh;
+  setCulled(sentMesh, false);
+  drawnMeshes.push(sentMesh);
+  emit("draw");
+  if (openFillerRegionMap.size === 0) measureFill();
+});
 onUnmounted(() => {
   syncRegionLofts([]);
 });
 </script>
 
 <template>
-  <template v-for="{ meshes, regionId } of regionLoftsList" :key="regionId">
-    <SceneObject v-for="mesh of meshes" :key="mesh.uuid" :is-visible="!sceneExportMap.has(regionId)" :object="mesh" />
+  <SceneObject v-for="mesh of standInMeshes" :key="mesh.uuid" :is-visible="!isWorldReady" :object="mesh" />
+  <template v-for="{ drawnMeshes, regionId } of regionLoftsList" :key="regionId">
+    <SceneObject
+      v-for="mesh of drawnMeshes"
+      :key="mesh.uuid"
+      :is-visible="!sceneExportMap.has(regionId)"
+      :object="mesh"
+    />
   </template>
 </template>

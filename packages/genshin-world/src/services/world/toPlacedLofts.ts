@@ -1,12 +1,9 @@
 import type { LoftsRecord } from "#src/models/world/LoftsRecord";
-import type { PartLight } from "#src/models/world/PartLight";
-import type { PlacedGeometry } from "genshin-engine";
+import type { PlacedLofts } from "#src/models/world/PlacedLofts";
 
-import { toPlacedParts } from "#src/services/world/toPlacedParts";
+import { computePartMatrices } from "#src/services/world/computePartMatrices";
+import { computePlacedLofts } from "#src/services/world/computePlacedLofts";
 
-// A lofts record as the geometry of each part and the places it stands, by the light its lofts give off
-// (`toPlacedParts`)
-export const toPlacedLofts = ({ lofts, placements }: LoftsRecord): Record<PartLight, PlacedGeometry[]> => {
-  const parts = Object.fromEntries(Object.entries(lofts).map(([mesh, partLofts]) => [mesh, { lofts: partLofts }]));
-  return toPlacedParts({ parts, placements });
-};
+// A lofts record as the surface of each part and the places it stands
+export const toPlacedLofts = ({ lofts, placements }: LoftsRecord): PlacedLofts[] =>
+  computePlacedLofts(lofts, computePartMatrices(lofts, placements));

@@ -30,6 +30,7 @@ pnpm i genshin-world genshin-engine genshin-interface genshin-text hosted-assets
 ```vue
 <script setup lang="ts">
 import { WorldScreen } from "genshin-world";
+import RegionLoftsWorker from "genshin-world/regionLoftsWorker?worker";
 import TerrainTileWorker from "genshin-world/terrainTileWorker?worker";
 import { QualityTier } from "genshin-engine";
 import { ENGLISH_GAME_TEXT, GameLanguage } from "genshin-text";
@@ -43,6 +44,7 @@ const qualityTier = QualityTier.High;
   <WorldScreen
     account-avatar-url="https://your-host.example/avatar.png"
     account-name="Traveler"
+    :create-lofts-worker="() => new RegionLoftsWorker()"
     :create-terrain-worker="() => new TerrainTileWorker()"
     :game-text="ENGLISH_GAME_TEXT"
     :is-paused="false"

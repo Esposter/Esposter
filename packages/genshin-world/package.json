@@ -44,6 +44,10 @@
       "source": "./src/definitions.ts",
       "default": "./dist/definitions.js"
     },
+    "./regionLoftsWorker": {
+      "source": "./src/workers/regionLofts.worker.ts",
+      "default": "./dist/regionLoftsWorker.js"
+    },
     "./save": {
       "source": "./src/save.ts",
       "default": "./dist/save.js"
@@ -94,6 +98,7 @@
     "exports": {
       ".": "./dist/index.js",
       "./definitions": "./dist/definitions.js",
+      "./regionLoftsWorker": "./dist/regionLoftsWorker.js",
       "./save": "./dist/save.js",
       "./sceneExport": "./dist/sceneExport.js",
       "./terrainTileWorker": "./dist/terrainTileWorker.js",

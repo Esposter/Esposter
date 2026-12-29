@@ -8,6 +8,7 @@ import { IS_NUXT_DEVELOPMENT } from "#shared/util/environment/constants";
 import { GENSHIN_QUALITY_TIER } from "#src/services/genshin/constants";
 import { RoutePath } from "@esposter/shared";
 import { WorldScreen } from "genshin-world";
+import RegionLoftsWorker from "genshin-world/regionLoftsWorker?worker";
 import TerrainTileWorker from "genshin-world/terrainTileWorker?worker";
 
 interface Props {
@@ -51,6 +52,7 @@ onMounted(() => {
     v-if="isWorldReady"
     :account-avatar-url="session?.user.image || ''"
     :account-name="session?.user.name || ''"
+    :create-lofts-worker="() => new RegionLoftsWorker()"
     :create-terrain-worker="() => new TerrainTileWorker()"
     :dev-registry
     :game-data-base-url

@@ -14,10 +14,11 @@ import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { checkIsModelledLandmark } from "#src/services/world/checkIsModelledLandmark";
 import { createLandmarkModelGeometries } from "#src/services/world/createLandmarkModelGeometries";
 import { createPartMaterials } from "#src/services/world/createPartMaterials";
-import { createPartMeshes } from "#src/services/world/createPartMeshes";
+import { createPartMeshFillers } from "#src/services/world/createPartMeshFillers";
 import { getExportedLandmarkIds } from "#src/services/world/getExportedLandmarkIds";
 import { takeOne } from "@esposter/shared";
 import { watchImmediate } from "@vueuse/core";
+import { fillPlacedMesh } from "genshin-engine";
 import { Matrix4 } from "three";
 import { computed, onUnmounted, shallowRef } from "vue";
 import { SceneGroup, SceneObject, useSceneOwned } from "vue-threejs-headless";
@@ -119,7 +120,10 @@ const drawKindModels = (landmarks: typeof stoodLandmarks.value) => {
   );
   kindModelsList.value = Array.from(kindLandmarksMap, ([kind, kindLandmarks]) => ({
     kind,
-    meshes: createPartMeshes(toPlacedModels(kindLandmarks), modelMaterials),
+    meshes: createPartMeshFillers(toPlacedModels(kindLandmarks), modelMaterials).map((filler) => {
+      fillPlacedMesh(filler);
+      return filler.mesh;
+    }),
   }));
 };
 // The meshes are built again only as a landmark comes, goes or is stood anew, by a key of what places each, and never

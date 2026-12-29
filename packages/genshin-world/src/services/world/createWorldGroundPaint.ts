@@ -3,7 +3,7 @@ import type { RegionGroundPaint } from "#src/models/world/RegionGroundPaint";
 import type { TerrainTileOptions } from "genshin-engine";
 
 import { createFieldGroundPaint } from "#src/services/world/createFieldGroundPaint";
-import { checkIsGroundPainted, createGroundLayerWeights, createGroundPaintColor } from "genshin-engine/terrainWorker";
+import { checkIsGroundPainted, createGroundLayerWeights, createGroundPaintColor } from "genshin-engine/worker";
 
 // The world's ground painted: each region's own paint where its tiles lie, and Windrise's everywhere else, each layer
 // Of a region no texel shows taking the ground's own colour

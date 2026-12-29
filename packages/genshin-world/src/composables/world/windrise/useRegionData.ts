@@ -53,6 +53,7 @@ export const useRegionData = (
   gameDataBaseUrl: string,
   catalogue: Catalogue,
   isWorldReady: Ref<boolean>,
+  createLoftsWorker: () => Worker,
 ) => {
   const regionDataMap = shallowReactive(new Map<RegionId, LoadedRegion>());
   // Each ground laid over Windrise's, by its lock key, with the domain its key names, set once as it arrives and kept
@@ -222,7 +223,7 @@ export const useRegionData = (
       requestLoad(
         pendingRegionIds,
         id,
-        () => readLoadedRegion(regionDataBaseUrl, gameDataBaseUrl, id),
+        () => readLoadedRegion(regionDataBaseUrl, gameDataBaseUrl, id, createLoftsWorker),
         (regionData) => {
           // A region that left reach while it was fetching is not kept
           if (wantedRegionIds.has(id)) regionDataMap.set(id, regionData);

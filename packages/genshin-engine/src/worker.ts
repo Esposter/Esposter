@@ -1,8 +1,9 @@
-/* oxlint-disable oxc/no-barrel-file -- runtime: subpath is a barrel by design: the one entry a terrain worker imports
-   through */
-// The `terrainWorker` subpath: the generators a terrain worker runs over its ground, pure functions over typed arrays
-// And Three's math, so a worker loads none of the renderer, its nodes or its passes that the package's own entry
-// Reaches
+/* oxlint-disable oxc/no-barrel-file -- runtime: subpath is a barrel by design: the one entry a worker imports the
+   engine through */
+// The `worker` subpath: the generators a worker runs, over the ground's tiles or a region's lofts, pure functions over
+// Typed arrays and Three's math, so a worker loads none of the renderer, its nodes or its passes that the package's
+// Own entry reaches
+export * from "#src/kits/architecture/computeLoftSurface";
 export * from "#src/models/terrain/GroundLayer";
 export * from "#src/random/createSeededRandom";
 export * from "#src/services/shared/takeOne";

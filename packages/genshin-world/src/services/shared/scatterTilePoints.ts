@@ -1,5 +1,5 @@
 import { getTileOrigin } from "#src/services/shared/getTileOrigin";
-import { computeScatterPoints } from "genshin-engine/terrainWorker";
+import { computeScatterPoints } from "genshin-engine/worker";
 
 // The points of the plants on one finest tile: candidates scattered over its square, kept where the ground takes
 // Plants above the water. Each point is an x and z pair relative to the tile's corner, and the tile's key seeds them

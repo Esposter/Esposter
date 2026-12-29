@@ -62,6 +62,6 @@ describe(toPlacedParts, () => {
       placements: [placement],
     });
 
-    expect(plain.map(({ isPassable }) => Boolean(isPassable))).toStrictEqual([false, true]);
+    expect(plain.map(({ isPassable }) => isPassable)).toStrictEqual([false, true]);
   });
 });

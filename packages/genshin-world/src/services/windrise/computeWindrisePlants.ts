@@ -12,7 +12,7 @@ import {
   FLOWER_SPACING,
 } from "#src/services/windrise/constants";
 import { getSlope } from "#src/services/windrise/getSlope";
-import { GroundLayer } from "genshin-engine/terrainWorker";
+import { GroundLayer } from "genshin-engine/worker";
 import { Color, MathUtils } from "three";
 
 // Converted to the linear working space once

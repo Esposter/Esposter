@@ -49,6 +49,14 @@ export const AREA_WEATHER_CHANGE_SECONDS = 300;
 export const DATA_FETCH_TIMEOUT_MS = 10_000;
 // A failed read the world repeats on its own, since nothing the player does repeats it, is read again this long after
 export const DATA_FETCH_RETRY_MS = 5000;
+// The numbers a matrix holds, by its columns
+export const MATRIX_SIZE = 16;
+// How long each frame may spend copying an arriving region's lofts into the meshes that draw them, in milliseconds, so
+// A city comes in over some frames and holds none of them up
+export const LOFT_FILL_FRAME_MS = 4;
+// The most corners one mesh of placed parts holds, some megabytes of them, since the GPU is sent a mesh whole on the
+// Frame that first draws it. A part larger than this is a mesh of its own
+export const PART_MESH_VERTEX_LIMIT = 131_072;
 // The game clock's speed in game minutes a real second, from standing still to the fastest it runs: the look's clock
 // And the timescale command both hold to this range
 export const GAME_MINUTES_PER_SECOND_RANGE = { max: 60, min: 0 };

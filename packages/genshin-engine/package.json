@@ -41,9 +41,9 @@
       "source": "./src/pure.ts",
       "default": "./dist/pure.js"
     },
-    "./terrainWorker": {
-      "source": "./src/terrainWorker.ts",
-      "default": "./dist/terrainWorker.js"
+    "./worker": {
+      "source": "./src/worker.ts",
+      "default": "./dist/worker.js"
     },
     "./package.json": "./package.json"
   },
@@ -51,7 +51,7 @@
     "exports": {
       ".": "./dist/index.js",
       "./pure": "./dist/pure.js",
-      "./terrainWorker": "./dist/terrainWorker.js",
+      "./worker": "./dist/worker.js",
       "./package.json": "./package.json"
     },
     "access": "public"

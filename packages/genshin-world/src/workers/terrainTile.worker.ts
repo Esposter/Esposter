@@ -11,7 +11,7 @@ import { computeWindrisePlants } from "#src/services/windrise/computeWindrisePla
 import { WINDRISE_SEED } from "#src/services/windrise/constants";
 import { createWorldGroundPaint } from "#src/services/world/createWorldGroundPaint";
 import { createWorldHeight } from "#src/services/world/createWorldHeight";
-import { computeTerrainTile, getTerrainTileLevel } from "genshin-engine/terrainWorker";
+import { computeTerrainTile, getTerrainTileLevel } from "genshin-engine/worker";
 
 // What the tiles are computed with, built from the ground the world's first message to the worker loads.
 // It also takes the regions' grounds laid over it so far, and is built again as each region's ground arrives

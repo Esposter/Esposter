@@ -898,6 +898,7 @@ useWorldSaveSync({
       :catalogue
       :character-body
       :character-id-pack-reader-map
+      :create-lofts-worker
       :create-terrain-worker
       :dev-registry
       :elemental-sight

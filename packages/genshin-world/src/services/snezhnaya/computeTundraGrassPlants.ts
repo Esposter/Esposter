@@ -11,7 +11,7 @@ import {
   TUNDRA_GRASS_MIN_SNOW,
   TUNDRA_GRASS_SPACING,
 } from "#src/services/snezhnaya/constants";
-import { GroundLayer } from "genshin-engine/terrainWorker";
+import { GroundLayer } from "genshin-engine/worker";
 import { MathUtils } from "three";
 
 // The tundra grass on one finest tile, scattered over its square where snow lies over grass: the snow covers the

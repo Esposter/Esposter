@@ -17,9 +17,10 @@ flowchart TD
   HALVE --> TRY
   OK -->|"yes"| COL["Painted by the piece's own texels: its colour, its colour looking up, its light"]
   COL --> REC["regions/&lt;region&gt;/lofts: each mesh's lofts and every place it stands"]
-  REC -->|"read as the region comes within reach"| MESH["One batched mesh of the parts, one of those that glow and one of those that shine"]
+  REC -->|"read as the region comes within reach"| WORK["A worker of its own: the record checked, each part's surface built"]
+  WORK -->|"arrays handed over, a share of each frame"| MESH["Batched meshes of the parts, those that glow and those that shine apart"]
   LAMPS["The region's lamps"] -->|"light, by the hour,"| MESH
-  REC --> COLL["The collider's placed copies"]
+  WORK --> COLL["The collider's placed copies"]
 ```
 
 - **A loft is one outline over a few rectangles.** A loft holds a convex outline in the unit square, and rings that each stretch it over a rectangle at a height along the loft's axis, so a box, a prism, a tapering shaft, a dome and a sheet are all the one shape (`packages/genshin-engine/src/models/kits/architecture/Loft.ts`). It is drawn flat-lit, each face with its own normal (`computeLoftSurface`).
@@ -36,7 +37,8 @@ flowchart TD
 - **A window or a lamp is a loft that glows.** What it throws on the walls round it is not its own: the game stands lights apart from its lanterns, and they are the region's [lamps](../region-lamps/design.md). The faces the game's mask lights are fitted as pieces of their own, each with the light it gives off: a lamp's emission, tinted by its own paint and showing only as its vertices are painted for it, or a window's room, the mean colour of its picture in its midnight tint and under its own light. A room whose picture its material does not name is taken for white. The game also fades a room's light as the camera leaves it, over a hundred metres or so, and ours does not. The world draws them in a second mesh whose material adds that light as the stars come out (`LightUniforms.lampStrength`).
 - **A crystal shines by its own shader.** The game draws its crystals, its blocks of ice and its lamps' glass with a light of their own at every hour, by a family of programs that share their terms. A material draws a term only under that term's keyword: the ice under its surface (`createIceReader`), the glow its rim passes into as it is seen from the side, and an emission where its surface's mask says ([the equations](#the-crystals-light)). `createShineReader` reads whichever a material names, so the great star over Snezhnograd's square, a block of ice and a lamp's glass are one reader. Each loft holds its faces' light (`LoftShine`), and the world draws those lofts in a third mesh whose material turns the light toward the rim as the eye moves (`createShineNode`), and adds a lamp's own light at night over it, since a lamp's glass has both. A crystal is brightest along the thin faces between its facets, so every face of one is covered by a loft, however small, where a wall leaves its least trim out.
 - **A mesh that is light alone is no shape.** Some meshes are drawn only by materials that add to what stands behind them, such as the shimmer round the great star and a candle's flame (`checkIsLightMaterial`). Drawn as lofts they would stand as solid stone over what they light, so they are left out.
-- **One mesh, one material, one program.** `createPlacedMesh` puts every shape and every placement in one batched mesh. Each placement is culled on its own for the camera and for each of the sun's cascades, and the copies of one shape in view are one instanced draw.
+- **A region comes in without holding a frame up.** Its record is tens of megabytes of small lists, and checking it and building its surfaces would hold the page for seconds. A worker of the region's own does both, `regionLofts.worker.ts` `packages/genshin-world/src/workers/regionLofts.worker.ts`, and hands over each part's arrays without a copy, with the box round them, so neither the draw nor the collider reads every corner again to find it (`readRegionLofts`). The worker is then ended, which frees what it read. In a world already shown, the parts are copied into the meshes that draw them for `LOFT_FILL_FRAME_MS` of each frame (`fillPlacedMesh`), and a mesh is drawn once it is whole, one a frame at most. The GPU is sent a mesh whole on the frame that first draws it, so none holds more than `PART_MESH_VERTEX_LIMIT` corners, and that frame draws all of it, in view or not, or every mesh behind the camera would be sent at once as it turned. Before the world is shown they are all copied and drawn at once, beside a speck of a part for each light (`createPartStandInMeshes`), whose drawing builds the programs every later region's parts share.
+- **A few meshes, one program.** `createPlacedMeshFiller` puts hundreds of shapes and every place they stand in one batched mesh, and the meshes of one light share its material and its program. Each placement is culled on its own for the camera and for each of the sun's cascades, and the copies of one shape in view are one instanced draw.
 - **A copy's collision is its shape's.** The collider keeps one hierarchy for each shape, built when a query first reaches a copy of it, and tests the shape's triangles where the copy places them, so a turned, scaled or mirrored copy is met where it is drawn (`syncPlacedGeometries` in `packages/genshin-engine/src/collision/createLandmarkCollider.ts`).
 - **Lofts carry no outline.** The game outlines its characters and not its buildings.
 
@@ -89,7 +91,8 @@ Evaluated at each of the star's points in Zapolyarny Palace's picture, it follow
 | `scripts/src/services/genshinAssets/fit/createHeightBlend.ts`         | How two layers meet along their heights                             |
 | `scripts/src/services/genshinAssets/fit/createCoverMaskReader.ts`     | Where a material lets its snow lie                                  |
 | `packages/genshin-engine/src/kits/architecture/computeLoftSurface.ts` | Lofts as a flat-lit surface                                         |
-| `packages/genshin-engine/src/renderer/createPlacedMesh.ts`            | Every placement in one batched mesh                                 |
+| `packages/genshin-engine/src/renderer/createPlacedMeshFiller.ts`      | Every placement in one batched mesh, filled a shape at a time       |
+| `packages/genshin-world/src/workers/regionLofts.worker.ts`            | A region's record read, checked and built off the main thread       |
 | `packages/genshin-world/src/services/world/toPlacedLofts.ts`          | A record as its shapes and their places                             |
 | `scripts/src/services/genshinAssets/fit/createShineReader.ts`         | The light a crystal or a lamp's glass gives off at a point of it    |
 | `scripts/src/services/genshinAssets/fit/createIceReader.ts`           | The ice under a crystal's surface                                   |
@@ -108,6 +111,7 @@ Evaluated at each of the star's points in Zapolyarny Palace's picture, it follow
 - **One pattern for what lofts stand for.** `LOFT_MESH_REGEX` `packages/genshin-world/src/services/constants.ts` names the game's families of meshes, and both the fit and the world's claim on the game's scene read it, so neither can draw or claim a kind the other does not.
 - **One loft a crown over a bough at a time.** A city's wood is a thousand trees, and boughs fitted singly would draw as many triangles as the city. A species drawn with its own leaves is the [trees'](../trees/design.md) work.
 - **One batched mesh over an instanced mesh for each part.** Hundreds of instanced meshes would each need a material and a program of their own under the engine's culling.
+- **A worker over a flatter record.** A record of plain numbers would be read faster, but its surfaces would still be built on the main thread, which is the larger part of the cost. A worker takes both, and the record stays as every other is written.
 - **A record's own page over the kits' page.** A kit is generated from options and a loft is fitted, and a region has one or the other.
 
 ## Notes

@@ -3,13 +3,13 @@ import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 
 import { halosRecordSchema } from "#src/models/world/HalosRecord";
 import { lampsRecordSchema } from "#src/models/world/LampsRecord";
-import { loftsRecordSchema } from "#src/models/world/LoftsRecord";
 import { readRegionOfferingLandmarks } from "#src/services/offering/readRegionOfferingLandmarks";
 import { readRegionCloudBank } from "#src/services/world/readRegionCloudBank";
 import { readRegionData } from "#src/services/world/readRegionData";
 import { readRegionGrades } from "#src/services/world/readRegionGrades";
 import { readRegionKresnikTorchLandmarks } from "#src/services/world/readRegionKresnikTorchLandmarks";
 import { readRegionLandmarkModels } from "#src/services/world/readRegionLandmarkModels";
+import { readRegionLofts } from "#src/services/world/readRegionLofts";
 import { readRegionPalettes } from "#src/services/world/readRegionPalettes";
 import { readRegionRecord } from "#src/services/world/readRegionRecord";
 import { readRegionRockLandmarks } from "#src/services/world/readRegionRockLandmarks";
@@ -23,6 +23,7 @@ export const readLoadedRegion = async (
   regionDataBaseUrl: string,
   gameDataBaseUrl: string,
   id: RegionId,
+  createLoftsWorker: () => Worker,
 ): Promise<LoadedRegion> => {
   const [regionData, torchLandmarks] = await Promise.all([
     readRegionData(regionDataBaseUrl, id),
@@ -43,7 +44,7 @@ export const readLoadedRegion = async (
     readRegionPalettes(gameDataBaseUrl, regionData.landmarks),
     readRegionRockLandmarks(gameDataBaseUrl, id),
     readRegionOfferingLandmarks(gameDataBaseUrl, id),
-    readRegionRecord(gameDataBaseUrl, id, "lofts", loftsRecordSchema),
+    readRegionLofts(createLoftsWorker, gameDataBaseUrl, id),
     readRegionRecord(gameDataBaseUrl, id, "halos", halosRecordSchema),
     readRegionRecord(gameDataBaseUrl, id, "lamps", lampsRecordSchema),
     readRegionCloudBank(gameDataBaseUrl, id),

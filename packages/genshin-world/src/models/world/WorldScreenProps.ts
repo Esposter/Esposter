@@ -12,6 +12,9 @@ export interface WorldScreenProps {
   accountName: string;
   // A camera held still, as a reference of the game's sees the world, in place of the one circling the oak
   cameraPose?: undefined | WorldCameraPose;
+  // The workers the host bundles for the world: the one that builds a region's lofts and the one that generates the
+  // Ground's tiles
+  createLoftsWorker: () => Worker;
   createTerrainWorker: () => Worker;
   // The development registry the host makes in development alone, which the world's commands and variables register
   // With

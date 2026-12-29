@@ -1,5 +1,5 @@
 import { getTileOrigin } from "#src/services/shared/getTileOrigin";
-import { createSeededRandom, takeOne } from "genshin-engine/terrainWorker";
+import { createSeededRandom, takeOne } from "genshin-engine/worker";
 import { Matrix4, Quaternion, Vector3 } from "three";
 
 const UP = new Vector3(0, 1, 0);

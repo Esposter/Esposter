@@ -5,7 +5,7 @@ import type { LoftSurface } from "#src/models/kits/architecture/LoftSurface";
 import { LOFT_UP_NORMAL } from "#src/kits/architecture/constants";
 import { getLoftFaceCount } from "#src/kits/architecture/getLoftFaceCount";
 import { takeOne } from "#src/services/shared/takeOne";
-import { Color, MathUtils, Quaternion, Vector3 } from "three";
+import { Box3, Color, MathUtils, Quaternion, Vector3 } from "three";
 
 const SIDE_CORNER_COUNT = 4;
 const NONE = [0, 0, 0] as const;
@@ -128,7 +128,9 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
       }
     }
   }
+  const { max, min } = new Box3().setFromArray(positions);
   return {
+    bounds: { max: max.toArray(), min: min.toArray() },
     colors,
     faceIndices,
     ...(glows && { glows }),

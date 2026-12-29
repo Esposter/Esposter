@@ -165,6 +165,7 @@ interface Props {
   characterIdPackReaderMap: ReadonlyMap<number, CharacterPackReader>;
   // How the character on the field moves, by the capsule and speeds of its body type
   characterLocomotion?: Locomotion | undefined;
+  createLoftsWorker: () => Worker;
   createTerrainWorker: () => Worker;
   // The development registry the look registers its variables with, given in development alone
   devRegistry?: DevRegistry | undefined;
@@ -261,6 +262,7 @@ const {
   characterBody,
   characterIdPackReaderMap,
   characterLocomotion,
+  createLoftsWorker,
   elementalSight,
   enemyMap,
   fishingProps,
@@ -377,6 +379,8 @@ const hemisphere = own(new HemisphereLight());
 const worldGroup = useFloatingOrigin(origin);
 // Set once the world is ready, from which the regions in reach that the camera does not stand in are read
 const isWorldReady = ref(false);
+// How many of the meshes of arriving regions' lofts have been drawn, each an arrival whose shadows are cast
+const loftMeshCount = ref(0);
 const {
   isRegionDataSettled,
   regionChestMap,
@@ -386,7 +390,7 @@ const {
   regionMaterialSourceMap,
   regionOculusMap,
   regionPuzzlePlaceMap,
-} = useRegionData(origin, regionDataBaseUrl, gameDataBaseUrl, catalogue, isWorldReady);
+} = useRegionData(origin, regionDataBaseUrl, gameDataBaseUrl, catalogue, isWorldReady, createLoftsWorker);
 // The game's own exports of Windrise and of each region in reach, where the host serves them, lit as our stand-ins are
 // And drawn in their place: the leaf cards in the wind as our crowns are, and every other part in the toon material
 const sceneExportMap = useSceneExports(
@@ -443,7 +447,7 @@ const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useWindriseSky(
   checkIsHeld: () => Boolean(isHeld) || heldMinutes !== undefined || (witness?.isClockHeld.value ?? false),
   enemyMap,
   fogUniforms,
-  getArrivals: () => [isWorldReady.value, ...regionDataMap.keys(), ...sceneExportMap.keys()],
+  getArrivals: () => [isWorldReady.value, loftMeshCount.value, ...regionDataMap.keys(), ...sceneExportMap.keys()],
   getCharacterBody: () => characterBody,
   getCharacterLocomotion: () => characterLocomotion,
   getGradeLutMap: () =>
@@ -655,7 +659,15 @@ defineExpose({
       :scene-export-map
     />
     <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Lofts)" :user-data="loftsUserData">
-      <WorldLofts :landmark-collider :light-uniforms :ramp-texture :region-data-map :scene-export-map />
+      <WorldLofts
+        :is-world-ready
+        :landmark-collider
+        :light-uniforms
+        :ramp-texture
+        :region-data-map
+        :scene-export-map
+        @draw="loftMeshCount++"
+      />
     </SceneGroup>
     <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Halos)" :user-data="halosUserData">
       <template v-for="[regionId, { haloGroups }] of regionDataMap" :key="regionId">

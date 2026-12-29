@@ -1,7 +1,7 @@
 import type { RegionGroundPaint } from "#src/models/world/RegionGroundPaint";
 import type { GroundPaint } from "genshin-engine";
 
-import { GroundLayer } from "genshin-engine/terrainWorker";
+import { GroundLayer } from "genshin-engine/worker";
 import { Color } from "three";
 
 // A ground painted as its terrain paints it: each layer lies where the tiles' cells are painted in it, the roads its

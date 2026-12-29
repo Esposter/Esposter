@@ -84,6 +84,30 @@ A region's parts SHALL be drawn and collided with while the region is in reach, 
 - **THEN** its parts are gone from the scene
 - **AND** nothing of them stops the body or the camera
 
+### Requirement: A region arrives without a pause
+
+A region's parts SHALL be read and built while the world goes on being drawn, and SHALL appear over the frames that follow.
+
+#### Scenario: hands over what its worker built of the region's record, and ends the worker
+
+- **GIVEN** a region that comes within reach
+- **WHEN** its worker answers with its parts
+- **THEN** the parts are the region's
+- **AND** the worker holds nothing more
+
+#### Scenario: fails with its worker's own error, and ends the worker
+
+- **GIVEN** a region whose record cannot be read or fails its check
+- **WHEN** its worker raises that
+- **THEN** the region's read fails with the worker's reason
+
+#### Scenario: a region that arrives in a world already shown is drawn a mesh at a time over the frames that follow
+
+- **GIVEN** a world already shown
+- **WHEN** a region's parts are handed over
+- **THEN** the frames that follow each draw more of them until every one is drawn
+- **AND** each part casts its shadow from the frame it is drawn
+
 ### Requirement: A part wears the game's own surface
 
 A part SHALL be drawn in the colours the game's material paints it, with the snow the game lays over it on the faces that look up.

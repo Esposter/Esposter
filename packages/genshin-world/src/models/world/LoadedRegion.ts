@@ -3,7 +3,7 @@ import type { LoginCloudsData } from "#src/models/login/LoginCloudsData";
 import type { GradeId } from "#src/models/world/GradeId";
 import type { LandmarkModel } from "#src/models/world/LandmarkModel";
 import type { LandmarkModelId } from "#src/models/world/LandmarkModelId";
-import type { LoftsRecord } from "#src/models/world/LoftsRecord";
+import type { PlacedLofts } from "#src/models/world/PlacedLofts";
 import type { RegionData } from "#src/models/world/RegionData";
 import type { RegionPaletteMap } from "#src/models/world/RegionPaletteMap";
 import type { HaloGroup, Lamp } from "genshin-engine";
@@ -19,6 +19,6 @@ export interface LoadedRegion extends RegionData {
   haloGroups: readonly HaloGroup[];
   lamps: readonly Lamp[];
   landmarkModelMap: ReadonlyMap<LandmarkModelId, LandmarkModel>;
-  lofts?: LoftsRecord;
+  lofts?: readonly PlacedLofts[];
   regionPalettes: Partial<RegionPaletteMap>;
 }

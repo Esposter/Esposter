@@ -2,9 +2,9 @@ import type { LoftsRecord } from "#src/models/world/LoftsRecord";
 import type { Loft } from "genshin-engine";
 
 import { PartLight } from "#src/models/world/PartLight";
+import { toMatrices } from "#src/services/world/toMatrices";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { takeOne } from "@esposter/shared";
-import { GLOW_ATTRIBUTE, SHINE_ATTRIBUTE } from "genshin-engine";
 import { Vector3 } from "three";
 import { assert, describe, expect, test } from "vitest";
 
@@ -34,13 +34,15 @@ describe(toPlacedLofts, () => {
   test("stands every place of a part on the one geometry, and draws no part that stands nowhere", () => {
     expect.hasAssertions();
 
-    const { [PartLight.Plain]: plain } = toPlacedLofts({
+    const placedLofts = toPlacedLofts({
       lofts: { ...lofts, b: takeOne(Object.values(lofts)) },
       placements: [placement, { ...placement, position: [20, 0, 0] }],
     });
 
-    expect(plain).toHaveLength(1);
-    expect(takeOne(plain).matrices.map((matrix) => new Vector3(1, 0, 0).applyMatrix4(matrix).toArray())).toStrictEqual([
+    expect(placedLofts).toHaveLength(1);
+    expect(
+      toMatrices(takeOne(placedLofts).matrices).map((matrix) => new Vector3(1, 0, 0).applyMatrix4(matrix).toArray()),
+    ).toStrictEqual([
       [12, 0, 0],
       [22, 0, 0],
     ]);
@@ -56,25 +58,19 @@ describe(toPlacedLofts, () => {
       lofts: { [MESH]: [loft, { ...loft, glow: [1, 1, 1] }, { ...loft, shine }] },
       placements: [placement],
     });
-    const [glowing, plain, shining] = [PartLight.Glowing, PartLight.Plain, PartLight.Shining].map((light) =>
-      takeOne(placedLofts[light]),
-    );
-    assert.exists(glowing);
-    assert.exists(plain);
-    assert.exists(shining);
 
-    expect([glowing, plain, shining].map(({ geometry }) => geometry.hasAttribute(GLOW_ATTRIBUTE))).toStrictEqual([
-      true,
-      false,
-      true,
+    expect(
+      placedLofts.map(({ light, surface: { glows, shines } }) => ({
+        isGlowing: Boolean(glows),
+        isShining: Boolean(shines),
+        light,
+      })),
+    ).toStrictEqual([
+      { isGlowing: false, isShining: false, light: PartLight.Plain },
+      { isGlowing: true, isShining: false, light: PartLight.Glowing },
+      { isGlowing: true, isShining: true, light: PartLight.Shining },
     ]);
-    expect([glowing, plain, shining].map(({ geometry }) => geometry.hasAttribute(SHINE_ATTRIBUTE))).toStrictEqual([
-      false,
-      false,
-      true,
-    ]);
-    expect(glowing.matrices).toStrictEqual(plain.matrices);
-    expect(shining.matrices).toStrictEqual(plain.matrices);
+    expect(new Set(placedLofts.map(({ matrices }) => matrices.join(",")))).toHaveProperty("size", 1);
   });
 
   test("refuses a place whose part the record does not hold", () => {

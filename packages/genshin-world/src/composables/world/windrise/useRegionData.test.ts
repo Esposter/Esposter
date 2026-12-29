@@ -60,6 +60,9 @@ const createArea = (id: string, outline: GroundPoint[]) => ({
 });
 
 describe(useRegionData, () => {
+  // No region's lofts are read, since the region's read is mocked
+  const createLoftsWorker = vi.fn<() => Worker>();
+
   beforeEach(() => {
     camera.value = { position: { x: 0, z: 0 } };
     vi.mocked(selectLaidGroundKeys).mockReturnValue([]);
@@ -90,7 +93,7 @@ describe(useRegionData, () => {
     expect.hasAssertions();
 
     vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const { regionChestMap } = useRegionData(new Vector3(), "", "game-data", catalogue, ref(true));
+    const { regionChestMap } = useRegionData(new Vector3(), "", "game-data", catalogue, ref(true), createLoftsWorker);
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -122,7 +125,14 @@ describe(useRegionData, () => {
     vi.mocked(readRegionPlaces).mockImplementation((_gameDataBaseUrl, key) =>
       Promise.resolve(puzzleKeys.includes(key) ? [PUZZLE_PLACE] : []),
     );
-    const { regionPuzzlePlaceMap } = useRegionData(new Vector3(), "", "game-data", catalogue, ref(true));
+    const { regionPuzzlePlaceMap } = useRegionData(
+      new Vector3(),
+      "",
+      "game-data",
+      catalogue,
+      ref(true),
+      createLoftsWorker,
+    );
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -142,7 +152,14 @@ describe(useRegionData, () => {
     vi.mocked(readRegionPlaces).mockImplementation((_gameDataBaseUrl, key) =>
       Promise.resolve(materialSourceKeys.includes(key) ? [MATERIAL_SOURCE] : []),
     );
-    const { regionMaterialSourceMap } = useRegionData(new Vector3(), "", "game-data", catalogue, ref(true));
+    const { regionMaterialSourceMap } = useRegionData(
+      new Vector3(),
+      "",
+      "game-data",
+      catalogue,
+      ref(true),
+      createLoftsWorker,
+    );
     renderFrame(onBeforeRender);
     await flushReads();
 
@@ -193,6 +210,7 @@ describe(useRegionData, () => {
       "game-data",
       { regions: [{ areas, id: region, name: region }] },
       ref(true),
+      createLoftsWorker,
     );
     renderFrame(onBeforeRender);
     await flushReads();
@@ -234,7 +252,14 @@ describe(useRegionData, () => {
         { areas: [createArea("id", createSquare(200, 0))], id: FAR_REGION_ID, name: FAR_REGION_ID },
       ],
     };
-    const { isRegionDataSettled } = useRegionData(new Vector3(), "", "game-data", neighbourCatalogue, ref(false));
+    const { isRegionDataSettled } = useRegionData(
+      new Vector3(),
+      "",
+      "game-data",
+      neighbourCatalogue,
+      ref(false),
+      createLoftsWorker,
+    );
     renderFrame(onBeforeRender);
     await flushReads();
 

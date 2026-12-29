@@ -7,7 +7,7 @@ import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 import { readRegionData } from "#src/services/genshinAssets/shared/readRegionData";
 import { createLandmarkCollider } from "genshin-engine";
 import { BuildingKit, LandmarkKind, RegionIds } from "genshin-world/definitions";
-import { computeJumpHeight, createBuildingParts, toPlacedLofts } from "genshin-world/worldHeight";
+import { computeJumpHeight, createBuildingParts, toPlacedLoftGeometries } from "genshin-world/worldHeight";
 import { Matrix4 } from "three";
 
 // How wide the probe that finds a floor is, in metres: thin, so it rests on what is right under the place, and as fine
@@ -48,7 +48,7 @@ export const readFloorOffset = async (
             matrices: [matrix],
           }));
         }),
-        ...(lofts ? Object.values(toPlacedLofts(lofts)).flat() : []),
+        ...(lofts ? toPlacedLoftGeometries(lofts) : []),
       ];
     }),
   );
