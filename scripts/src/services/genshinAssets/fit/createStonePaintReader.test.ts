@@ -5,18 +5,16 @@ import { createStonePaintReader } from "#src/services/genshinAssets/fit/createSt
 import { createTexel } from "#src/services/genshinAssets/fit/createTexel.test";
 import { describe, expect, test } from "vitest";
 
-// What a stone drawn in its three colours by its normal map is switched on by
-const RAMP_KEYWORD = "ENABLE_RAMP_DIFFUSE_AND_SMOOTHNESS_ON";
-const createMaterial = (material: Partial<SceneMaterial>): SceneMaterial => ({
-  colors: {},
-  floats: {},
-  keywords: [RAMP_KEYWORD],
-  name: "a",
-  textures: {},
-  ...material,
-});
-
 describe(createStonePaintReader, () => {
+  const RAMP_KEYWORD = "ENABLE_RAMP_DIFFUSE_AND_SMOOTHNESS_ON";
+  const createMaterial = (material: Partial<SceneMaterial>): SceneMaterial => ({
+    colors: {},
+    floats: {},
+    keywords: [RAMP_KEYWORD],
+    name: "a",
+    textures: {},
+    ...material,
+  });
   const colors: SceneMaterial["colors"] = {
     _LerpColorA: [0, 0, 1, 1],
     _LerpColorB: [1, 0, 0, 1],
