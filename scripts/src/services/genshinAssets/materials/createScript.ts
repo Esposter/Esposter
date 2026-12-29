@@ -1,3 +1,5 @@
+import { quotePowerShell } from "#src/services/shared/quotePowerShell";
+
 // Windows' own shader compiler library disassembles a DXBC program into its assembly text, so nothing is installed:
 // PowerShell binds `D3DDisassemble` and writes each `<name>.dxbc` in the folder beside it as `<name>.asm`, printing
 // How many it wrote
@@ -25,7 +27,7 @@ public static class Dxbc {
 }
 "@
 $count = 0
-foreach ($file in Get-ChildItem -LiteralPath '${directory.replaceAll("'", "''")}' -Filter *.dxbc) {
+foreach ($file in Get-ChildItem -LiteralPath ${quotePowerShell(directory)} -Filter *.dxbc) {
   $text = [Dxbc]::Disassemble([System.IO.File]::ReadAllBytes($file.FullName))
   if ($text) {
     [System.IO.File]::WriteAllText([System.IO.Path]::ChangeExtension($file.FullName, ".asm"), $text)

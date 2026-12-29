@@ -2,17 +2,17 @@ import type { ResolvedObject } from "#src/models/genshinAssets/shared/ResolvedOb
 
 import { CUBE_FACE_COUNT, CUBE_PIXEL_BYTES } from "#src/services/genshinAssets/cubeMaps/constants";
 import { INSTALLED_BLOCKS_DIRECTORY } from "#src/services/genshinAssets/shared/constants";
+import { quotePowerShell } from "#src/services/shared/quotePowerShell";
 import { WINDOWS_ANIMESTUDIO_DIRECTORY } from "@esposter/shared-node/cache";
 import { join } from "node:path";
 
-const quote = (text: string): string => `'${text.replaceAll("'", "''")}'`;
 // AnimeStudio's command line exports no cube map, so PowerShell drives its library: it opens the block, reads the
 // Cube's record for its size and where its faces are streamed from, and decodes each face's first level (BC6H, the one
 // Format the game's cube maps are packed in) into the folder as `<path ID>.bgra`, the six one after another, in linear
 // Light held at white. The library reads its keys beside itself, so the application's base is set to its folder
 export const createCubeMapScript = (cubes: readonly ResolvedObject[], directory: string): string => `
 $ErrorActionPreference = 'Stop'
-$studio = ${quote(join(WINDOWS_ANIMESTUDIO_DIRECTORY, "bin"))}
+$studio = ${quotePowerShell(join(WINDOWS_ANIMESTUDIO_DIRECTORY, "bin"))}
 [AppContext]::SetData('APP_CONTEXT_BASE_DIRECTORY', "$studio/")
 Add-Type -Path "$studio/AnimeStudio.dll", "$studio/Texture2DDecoderWrapper.dll"
 Set-Location $studio
@@ -57,7 +57,7 @@ public static class CubeMaps {
 ${cubes
   .map(
     ({ block, file, pathId }) =>
-      `[CubeMaps]::Write(${quote(join(INSTALLED_BLOCKS_DIRECTORY, block))}, ${quote(file)}, ${pathId}, ${quote(join(directory, `${pathId}.bgra`))})`,
+      `[CubeMaps]::Write(${quotePowerShell(join(INSTALLED_BLOCKS_DIRECTORY, block))}, ${quotePowerShell(file)}, ${pathId}, ${quotePowerShell(join(directory, `${pathId}.bgra`))})`,
   )
   .join("\n")}
 `;
