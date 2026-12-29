@@ -41,7 +41,7 @@ const MIN_VIEW_DISTANCE = 0.001;
 // 4. Where a scene has a sight, its reach mutes what is not lit and shows what is in the colour it is lit in
 // 5. Bloom lifts only what is brighter than the game's threshold, as its own programs draw it: the sun, glints
 // And elemental light
-// 6. The grade maps display colours through the region's LUT, so it follows the tone mapping rather than feeding it.
+// 6. The grade maps display colours through the sky's LUT, so it follows the tone mapping rather than feeding it.
 // TRAA resolves the scene's edges before the tone mapping, from a velocity target the scene pass writes beside its
 // Colour; SMAA smooths the graded frame instead, for a tier that pays for neither
 export const createPostPipeline = ({
@@ -52,7 +52,7 @@ export const createPostPipeline = ({
   gradeLutTexture,
   isBloomed = true,
   occlusionRadius,
-  postUniforms: { godraysColor, gradeIntensity, outlineColor, outlineFadeDistance, outlineThickness, whiteBalance },
+  postUniforms: { godraysColor, outlineColor, outlineFadeDistance, outlineThickness, whiteBalance },
   qualityTierSettings: { antialiasingMode, godraysStepCount, isBloomEnabled, isOcclusionEnabled },
   renderer,
   scene,
@@ -143,7 +143,7 @@ export const createPostPipeline = ({
   // The white balance before the curve, as the uber pass draws _WhiteBalanceMat
   const displayNode = renderOutput(vec4(toneMapGenshinNode(whiteBalance.mul(resolvedNode.rgb)), resolvedNode.a));
   const gradedNode = gradeLutTexture
-    ? lut3D(displayNode, texture3D(gradeLutTexture), gradeLutTexture.image.width, gradeIntensity)
+    ? lut3D(displayNode, texture3D(gradeLutTexture), gradeLutTexture.image.width, float(1))
     : displayNode;
 
   if (isTraa) renderPipeline.outputNode = gradedNode;

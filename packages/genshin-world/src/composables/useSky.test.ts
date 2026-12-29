@@ -3,12 +3,14 @@ import type { SceneClock } from "vue-threejs-headless";
 
 import { useSky } from "#src/composables/useSky";
 import { RegionId } from "#src/models/shared/RegionId";
+import { GradeId } from "#src/models/world/GradeId";
 import { SNEZHNAYA_SKY } from "#src/services/snezhnaya/snezhnayaSky";
 import { WINDRISE_SKY } from "#src/services/windrise/windriseSky";
 import { takeOne } from "@esposter/shared";
 import {
   createCloudShadowUniforms,
   createFogUniforms,
+  createGradeLutTexture,
   createLightUniforms,
   createPostUniforms,
   createSkyUniforms,
@@ -20,7 +22,7 @@ import {
 } from "genshin-engine";
 import { DirectionalLight, HemisphereLight, Scene, Vector3 } from "three";
 import { assert, beforeEach, describe, expect, test, vi } from "vitest";
-import { effectScope, nextTick, ref } from "vue";
+import { effectScope, nextTick, ref, shallowRef } from "vue";
 
 const { useSceneFrame } = vi.hoisted(() => ({
   useSceneFrame: vi.fn<(callback: (clock: SceneClock) => void) => void>(),
@@ -36,6 +38,8 @@ const step = (delta: number) => {
 const setUp = (startRegionId: "" | RegionId) => {
   const regionId = ref<"" | RegionId>(startRegionId);
   const subareaId = ref("");
+  const gradeLutMap = shallowRef<ReadonlyMap<GradeId, Uint8Array>>();
+  const gradeLutTexture = createGradeLutTexture();
   const origin = new Vector3();
   const cloudShadowUniforms = createCloudShadowUniforms();
   const skyTargets: SkyTargets = {
@@ -51,8 +55,10 @@ const setUp = (startRegionId: "" | RegionId) => {
   const sky = effectScope().run(() =>
     useSky({
       checkIsHeld: () => true,
+      getGradeLutMap: () => gradeLutMap.value,
       getRegionId: () => regionId.value,
       getSubareaId: () => subareaId.value,
+      gradeLutTexture,
       origin,
       scene: new Scene(),
       skyTargets,
@@ -60,7 +66,7 @@ const setUp = (startRegionId: "" | RegionId) => {
       windUniforms: createWindUniforms(),
     }),
   );
-  return { cloudShadowUniforms, origin, regionId, sky, skyTargets, subareaId };
+  return { cloudShadowUniforms, gradeLutMap, gradeLutTexture, origin, regionId, sky, skyTargets, subareaId };
 };
 
 describe(useSky, () => {
@@ -142,6 +148,38 @@ describe(useSky, () => {
     expect(enteredColor).toStrictEqual(regionColor);
     expect(insideColor).toStrictEqual(cityColor);
     expect(color).toStrictEqual(regionColor);
+  });
+
+  test("the city's own grade blends in at its edge", async () => {
+    expect.hasAssertions();
+
+    const { gradeLutMap, gradeLutTexture, subareaId } = setUp(RegionId.Snezhnaya);
+    const readGrade = () => Uint8Array.from(gradeLutTexture.image.data ?? []);
+    const neutral = readGrade();
+    const black = new Uint8Array(neutral.length);
+    gradeLutMap.value = new Map([[GradeId.SnezhnogradStreets, black]]);
+    subareaId.value = "snezhnograd";
+    await nextTick();
+    step(0);
+    const enteredGrade = readGrade();
+    step(WEATHER_TRANSITION_SECONDS);
+
+    expect(enteredGrade).toStrictEqual(neutral);
+    expect(readGrade()).toStrictEqual(black);
+  });
+
+  test("a grade that arrives after its sky is drawn is taken at once", async () => {
+    expect.hasAssertions();
+
+    const { gradeLutMap, gradeLutTexture, subareaId } = setUp(RegionId.Snezhnaya);
+    subareaId.value = "snezhnograd";
+    await nextTick();
+    step(WEATHER_TRANSITION_SECONDS);
+    const black = new Uint8Array(gradeLutTexture.image.data?.length ?? 0);
+    gradeLutMap.value = new Map([[GradeId.SnezhnogradStreets, black]]);
+    await nextTick();
+
+    expect(Uint8Array.from(gradeLutTexture.image.data ?? [])).toStrictEqual(black);
   });
 
   test("the clouds of a region shade its ground, and their shade holds still as the scene's origin moves", () => {

@@ -9,8 +9,8 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 9ba5500b0e
-- Node: v26.10.0
+- Commit: 6f27b1c279
+- Node: v26.15.1
 - OS: win32 10.0.19045 (x64)
 - CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
 - RAM: 31.9 GiB
@@ -19,12 +19,12 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task    | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ------- | ------- | --------- | ------- | -------- | ------- |
-| neutral | 1.00×   | 0.1671    | ±5.50%  | 0.1884   | 10      |
-| graded  | 0.64×   | 0.2601    | ±16.93% | 0.4124   | 10      |
+| graded  | 1.00×   | 0.4472    | ±14.06% | 0.6319   | 10      |
+| neutral | 0.89×   | 0.5041    | ±7.53%  | 0.6143   | 10      |
 
 ## computeGradeLut > 32 texels a side
 
 | task    | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ------- | ------- | --------- | ------ | -------- | ------- |
-| neutral | 1.00×   | 0.4129    | ±1.01% | 0.4216   | 10      |
-| graded  | 0.61×   | 0.6776    | ±2.30% | 0.7252   | 10      |
+| neutral | 1.00×   | 2.7601    | ±1.71% | 2.8940   | 10      |
+| graded  | 0.88×   | 3.1331    | ±0.67% | 3.1839   | 10      |

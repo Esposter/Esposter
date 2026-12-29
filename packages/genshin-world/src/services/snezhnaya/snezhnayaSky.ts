@@ -1,6 +1,7 @@
 import type { RegionSky } from "#src/models/world/RegionSky";
 import type { SkyKeyframe } from "genshin-engine";
 
+import { GradeId } from "#src/models/world/GradeId";
 import { Color } from "three";
 
 // The colours the whole night holds, from the last of the dusk to the first of the dawn
@@ -121,68 +122,110 @@ const settings: RegionSky["settings"] = {
   fogDensity: 0.0015,
   fogHeightFalloff: 0.015,
   fogStartDistance: 400,
-  // The colours above are the game's as it shows them, and its own grade changes none
-  gradeStrength: 0,
   horizonBand: 0.25,
   moonSize: 6,
 };
-// The haze, the ambient and the light inside Snezhnograd's walls through the night. The haze and the ambient are solved
-// From the palace's reference (ParityReferenceMap's zapolyarny-palace-location), the ambient over its walls and great
-// Stair with each of the lights drawn alone. By day the haze is the region's own horizon
+// The sky, the haze and the light over Snezhnograd's streets through the night, each the colour the city's own grade
+// Then changes. The light and the clouds are the profile's below. The sky, the haze and how much of each channel of the
+// Profile's ambient reaches the walls are solved under that grade from the palace's reference (ParityReferenceMap's
+// Zapolyarny-palace-location)
 const cityNight = {
-  fogColor: new Color(0x6fc7fa),
-  hemisphereGroundColor: new Color(0x0a33a5),
+  cloudLitColor: new Color(0x8abde2),
+  cloudShadeColor: new Color(0x294ea4),
+  fogColor: new Color(0x7dc4ef),
+  hemisphereGroundColor: new Color(0x3e70ff),
   hemisphereIntensity: 1,
-  hemisphereSkyColor: new Color(0x1041dd),
-  lightColor: new Color(0x82c2ff),
+  hemisphereSkyColor: new Color(0x3556dc),
+  horizonColor: new Color(0x507dd6),
+  lightColor: new Color(0x7daeff),
+  moonGlowColor: new Color(0x53ade4),
+  zenithColor: new Color(0x314b8b),
 } as const satisfies Partial<SkyKeyframe>;
-// The same at each of the region's key hours, by day as the city's own profile states them (ESP_Zd70_ZDB_Inside). It
-// Leaves its zenith unset, so the sky over the streets is the region's
+// The same at each of the region's key hours, by day as the profile the game lights the streets by states them
+// (ESP_Zd70_ZDB_GJY, block 00/10418262.blk; its neighbour ESP_Zd70_ZDB_Inside lights rooms)
 const minutesCityLightMap: Readonly<Record<(typeof keyframes)[number]["minutes"], Partial<SkyKeyframe>>> = {
   0: cityNight,
   300: cityNight,
   360: {
-    hemisphereGroundColor: new Color(0x79a5d4),
-    hemisphereSkyColor: new Color(0x749dcf),
-    lightColor: new Color(0xe1e3d4),
+    cloudLitColor: new Color(0xd0c6ab),
+    cloudShadeColor: new Color(0x3a77ae),
+    hemisphereGroundColor: new Color(0x64aeec),
+    hemisphereSkyColor: new Color(0x4f90d2),
+    horizonColor: new Color(0xc8d4aa),
+    lightColor: new Color(0xbfcbce),
+    zenithColor: new Color(0x1c64ac),
   },
   400: {
-    hemisphereGroundColor: new Color(0x8cc0f2),
-    hemisphereSkyColor: new Color(0x78a9d4),
-    lightColor: new Color(0xffe4ba),
+    cloudLitColor: new Color(0xe8c999),
+    cloudShadeColor: new Color(0x4693b4),
+    hemisphereGroundColor: new Color(0x73bff1),
+    hemisphereSkyColor: new Color(0x5ba3de),
+    horizonColor: new Color(0xfff5a8),
+    lightColor: new Color(0xffe79f),
+    zenithColor: new Color(0x2c88e3),
   },
   480: {
-    hemisphereGroundColor: new Color(0x99b3ff),
-    hemisphereSkyColor: new Color(0x92b2ff),
-    lightColor: new Color(0xffd8ae),
+    cloudLitColor: new Color(0xe3c9a0),
+    cloudShadeColor: new Color(0x6098ba),
+    hemisphereGroundColor: new Color(0x96c6f9),
+    hemisphereSkyColor: new Color(0x8caefd),
+    horizonColor: new Color(0xb0c9cb),
+    lightColor: new Color(0xffeed3),
+    zenithColor: new Color(0x4f89ff),
   },
   560: {
-    hemisphereGroundColor: new Color(0x92aefa),
-    hemisphereSkyColor: new Color(0xc7d8ff),
-    lightColor: new Color(0xfffdfc),
+    cloudLitColor: new Color(0xbed2d8),
+    cloudShadeColor: new Color(0x7591be),
+    hemisphereGroundColor: new Color(0xb2ccff),
+    hemisphereSkyColor: new Color(0x9cb8f1),
+    horizonColor: new Color(0x85b1de),
+    lightColor: new Color(0xffeed7),
+    zenithColor: new Color(0x6b78ff),
   },
   960: {
-    hemisphereGroundColor: new Color(0xbabdc1),
-    hemisphereSkyColor: new Color(0xbfcaf5),
-    lightColor: new Color(0xe4edff),
+    cloudLitColor: new Color(0xbdd7e5),
+    cloudShadeColor: new Color(0x8daee5),
+    hemisphereGroundColor: new Color(0xa8bfff),
+    hemisphereSkyColor: new Color(0x96ace6),
+    horizonColor: new Color(0x85b1de),
+    lightColor: new Color(0xffd9ae),
+    zenithColor: new Color(0x656feb),
   },
   1037: {
-    hemisphereGroundColor: new Color(0x988eac),
-    hemisphereSkyColor: new Color(0x9199d8),
-    lightColor: new Color(0xdde7ff),
+    cloudLitColor: new Color(0xed7ca0),
+    cloudShadeColor: new Color(0x6b4ddb),
+    hemisphereGroundColor: new Color(0x99a9ff),
+    hemisphereSkyColor: new Color(0x858acc),
+    horizonColor: new Color(0xd69e6d),
+    lightColor: new Color(0xffaf5f),
+    zenithColor: new Color(0x454080),
   },
   1080: {
-    hemisphereGroundColor: new Color(0x7d81a6),
-    hemisphereSkyColor: new Color(0x7285cc),
-    lightColor: new Color(0xe6ceff),
+    cloudLitColor: new Color(0xf06692),
+    cloudShadeColor: new Color(0x6034c2),
+    hemisphereGroundColor: new Color(0x99a9ff),
+    hemisphereSkyColor: new Color(0x858acc),
+    horizonColor: new Color(0xbb9878),
+    lightColor: new Color(0xfeaf60),
+    zenithColor: new Color(0x3f3e7c),
   },
   1150: cityNight,
 };
-// The sky over Snezhnograd: the region's, with the city's own haze, light and ambient under it. How far off its haze
-// Begins and how thick it is are solved from the palace's reference, over the depth of what stands in it
+// The sky over Snezhnograd: the city's own colours at the region's hours, shown through the grade its profile names.
+// How far off its haze begins and how thick it is, how high its horizon reaches and the size of its moon's glow are
+// Solved from the palace's reference, whose open sky holds no cloud
 const SNEZHNOGRAD_SKY: RegionSky = {
+  grade: GradeId.SnezhnogradStreets,
   keyframes: keyframes.map((keyframe) => ({ ...keyframe, ...minutesCityLightMap[keyframe.minutes] })),
-  settings: { ...settings, fogDensity: 0.004, fogHeightFalloff: 0, fogStartDistance: 160 },
+  settings: {
+    ...settings,
+    cloudCoverage: 0,
+    fogDensity: 0.004,
+    fogHeightFalloff: 0,
+    fogStartDistance: 160,
+    horizonBand: 0.37,
+    moonSize: 3,
+  },
 };
 // Snezhnaya's sky. The night is fitted to Everfrozen Earth's reference (ParityReferenceMap's everfrozen-earth-location)
 // At its solved camera: its zenith, horizon and clouds, and how high the horizon reaches, to the open sky; its ambient

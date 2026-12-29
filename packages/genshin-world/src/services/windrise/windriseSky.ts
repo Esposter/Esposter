@@ -1,5 +1,6 @@
 import type { RegionSky } from "#src/models/world/RegionSky";
 
+import { WINDRISE_GRADE_OPTIONS } from "#src/services/windrise/constants";
 import { DEFAULT_SKY_SHAPE } from "genshin-engine";
 import { Color } from "three";
 
@@ -8,6 +9,7 @@ import { Color } from "three";
 // Scattered cumulus, and its haze is thickest on the valley floor and gone a few hundred metres up, starting past the
 // Knoll so the oak stays clear
 export const WINDRISE_SKY: RegionSky = {
+  grade: WINDRISE_GRADE_OPTIONS,
   keyframes: [
     {
       cloudLitColor: new Color(0x3c5288),
@@ -136,7 +138,6 @@ export const WINDRISE_SKY: RegionSky = {
     fogDensity: 0.0024,
     fogHeightFalloff: 0.02,
     fogStartDistance: 60,
-    gradeStrength: 1,
     horizonBand: DEFAULT_SKY_SHAPE.horizonBand,
     moonSize: DEFAULT_SKY_SHAPE.moonSize,
   },

@@ -177,6 +177,7 @@ export const GameDataKeys = {
     Turkish: "gcgText/Turkish",
     Vietnamese: "gcgText/Vietnamese",
   },
+  grades: { SnezhnogradStreets: "grades/SnezhnogradStreets" },
   ground: {
     fontaine: {
       "belleau-region": "ground/fontaine/belleau-region",

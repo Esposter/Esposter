@@ -1,13 +1,12 @@
-import type { GradeOptions } from "#src/models/post/GradeOptions";
-
 import { computeGradeLut } from "#src/post/computeGradeLut";
+import { GRADE_SIZE, NEUTRAL_GRADE_OPTIONS } from "#src/post/constants";
 import { Data3DTexture, LinearFilter } from "three";
 
-// The grade's cube as a texture the LUT pass samples, filtered linearly so a small cube grades smoothly between its
-// Texels. Its bytes are display values already, so no colour space converts them
-export const createGradeLutTexture = (gradeOptions: GradeOptions): Data3DTexture => {
-  const { size } = gradeOptions;
-  const gradeLutTexture = new Data3DTexture(computeGradeLut(gradeOptions), size, size, size);
+// The cube the post chain grades a frame through, neutral until a sky's own is written into it (`blendGradeLut`). It is
+// Filtered linearly, so a small cube grades smoothly between its texels, and its bytes are display values already, so
+// No colour space converts them
+export const createGradeLutTexture = (): Data3DTexture => {
+  const gradeLutTexture = new Data3DTexture(computeGradeLut(NEUTRAL_GRADE_OPTIONS), GRADE_SIZE, GRADE_SIZE, GRADE_SIZE);
   gradeLutTexture.magFilter = LinearFilter;
   gradeLutTexture.minFilter = LinearFilter;
   gradeLutTexture.needsUpdate = true;

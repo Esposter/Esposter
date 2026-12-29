@@ -121,6 +121,18 @@ A city the game lights by a profile of its own SHALL be shown in that light whil
 - **WHEN** the camera enters the city
 - **THEN** the light and the shade pass from the region's to the city's over the time a weather takes to change
 
+#### Scenario: The city's own grade blends in at its edge
+
+- **GIVEN** a city the game shows through a grading table of its own
+- **WHEN** the camera enters the city
+- **THEN** the frame's colours pass from the region's grade to the city's over the time a weather takes to change
+
+#### Scenario: A grade that arrives after its sky is drawn is taken at once
+
+- **GIVEN** the camera stands in a city whose grade is still being fetched
+- **WHEN** the grade arrives
+- **THEN** the frame is shown through it at once
+
 #### Scenario: Blends a haze of its own out of the horizon's colour
 
 - **GIVEN** an hour hazed in a colour of its own after one hazed in its horizon's

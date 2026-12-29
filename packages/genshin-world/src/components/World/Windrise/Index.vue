@@ -105,7 +105,6 @@ import {
   WATER_DEEP_DEPTH,
   WATER_FOAM_DEPTH,
   WATER_SHALLOW_COLOR,
-  WINDRISE_GRADE_OPTIONS,
   WINDRISE_RAMP_OPTIONS,
   WINDRISE_SCENE_EXPORT_COMPONENT,
 } from "#src/services/windrise/constants";
@@ -438,15 +437,19 @@ waterUniforms.underwaterFogColor.value.set(UNDERWATER_FOG_COLOR);
 waterUniforms.underwaterFogDensity.value = UNDERWATER_FOG_DENSITY;
 const skyUniforms = createSkyUniforms();
 const cameraArea = useCameraArea(origin, catalogue);
+const gradeLutTexture = own(createGradeLutTexture());
 const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useWindriseSky({
   checkIsHeld: () => Boolean(isHeld) || heldMinutes !== undefined || (witness?.isClockHeld.value ?? false),
   enemyMap,
   fogUniforms,
   getCharacterBody: () => characterBody,
   getCharacterLocomotion: () => characterLocomotion,
+  getGradeLutMap: () =>
+    cameraArea.regionId.value ? regionDataMap.get(cameraArea.regionId.value)?.gradeLutMap : undefined,
   getHeldMinutes: () => heldMinutes,
   getRegionId: () => cameraArea.regionId.value,
   getSubareaId: () => cameraArea.subareaId.value,
+  gradeLutTexture,
   hemisphere,
   lightUniforms,
   origin,
@@ -496,7 +499,6 @@ useSheerColdGauge({
   onColdDamage: (damage) => emit("coldDamage", damage),
   onSheerCold: (value) => emit("sheerCold", value),
 });
-const gradeLutTexture = own(createGradeLutTexture(WINDRISE_GRADE_OPTIONS));
 const postPipeline = usePostChain(
   {
     fogUniforms,

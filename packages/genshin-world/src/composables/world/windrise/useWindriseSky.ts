@@ -1,5 +1,6 @@
 import type { Enemy } from "#src/models/enemy/Enemy";
 import type { RegionId } from "#src/models/shared/RegionId";
+import type { GradeId } from "#src/models/world/GradeId";
 import type {
   FogUniforms,
   LightUniforms,
@@ -9,7 +10,7 @@ import type {
   SunLight,
   WindUniforms,
 } from "genshin-engine";
-import type { HemisphereLight, Object3D, Scene, Vector3 } from "three";
+import type { Data3DTexture, HemisphereLight, Object3D, Scene, Vector3 } from "three";
 
 import { useSky } from "#src/composables/useSky";
 import { useSunShadow } from "#src/composables/useSunShadow";
@@ -26,12 +27,16 @@ interface WindriseSkyOptions {
   getCharacterBody: () => Object3D | undefined;
   // How the character on the field moves, whose body's height lifts the cascades' anchor to the camera's pivot
   getCharacterLocomotion: () => Locomotion | undefined;
+  // The game's own grades the skies of the region the camera stands in are shown through, undefined until it has loaded
+  getGradeLutMap: () => ReadonlyMap<GradeId, Uint8Array> | undefined;
   // The game's minute of the day the clock is held at, in place of its running from the region's start
   getHeldMinutes: () => number | undefined;
   // The region the camera stands in, whose sky is drawn, empty until it is known
   getRegionId: () => "" | RegionId;
   // The id of the subarea the camera stands in, which may have a sky of its own, and empty where it is in none
   getSubareaId: () => string;
+  // The cube the post chain grades the frame through, which the sky's grade is written into
+  gradeLutTexture: Data3DTexture;
   hemisphere: HemisphereLight;
   lightUniforms: LightUniforms;
   // The world's place the scene's origin stands on
@@ -52,9 +57,11 @@ export const useWindriseSky = ({
   fogUniforms,
   getCharacterBody,
   getCharacterLocomotion,
+  getGradeLutMap,
   getHeldMinutes,
   getRegionId,
   getSubareaId,
+  gradeLutTexture,
   hemisphere,
   lightUniforms,
   origin,
@@ -66,8 +73,10 @@ export const useWindriseSky = ({
 }: WindriseSkyOptions) => {
   const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useSky({
     checkIsHeld,
+    getGradeLutMap,
     getRegionId,
     getSubareaId,
+    gradeLutTexture,
     origin,
     scene,
     skyTargets: {

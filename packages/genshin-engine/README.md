@@ -62,13 +62,7 @@ const { renderPipeline } = createPostPipeline({
   camera,
   fogUniforms: createFogUniforms(),
   godraysLight,
-  gradeLutTexture: createGradeLutTexture({
-    contrast: 1,
-    highlightTint: [0, 0, 0],
-    saturation: 1,
-    shadowTint: [0, 0, 0],
-    size: 16,
-  }),
+  gradeLutTexture: createGradeLutTexture(),
   postUniforms: createPostUniforms(),
   qualityTierSettings: QualityTierSettingsMap[QualityTier.High],
   renderer,
@@ -89,10 +83,10 @@ A Node script that reads the engine's enums and helpers without three imports th
 | `createFogUniforms`      | function | One set of fog uniforms for each world, read by the fog pass                                               |
 | `createGenshinRenderer`  | function | A three.js WebGPU renderer, falling back to WebGL 2 when WebGPU is missing                                 |
 | `createGodraysLight`     | function | A second, unlit sun, with one shadow map that covers the view the god rays march through                   |
-| `createGradeLutTexture`  | function | The colour grade cube, as a 3D texture that the LUT pass samples                                           |
+| `createGradeLutTexture`  | function | The colour grade cube, neutral until `blendGradeLut` writes a grade into it                                |
 | `createLightUniforms`    | function | One set of light uniforms for each world, shared by every material                                         |
 | `createPostPipeline`     | function | Builds the frame's post chain over a scene, from outlines to grade and anti-aliasing                       |
-| `createPostUniforms`     | function | The post chain's uniforms: outline colour and thickness, god-ray colour, grade and white balance           |
+| `createPostUniforms`     | function | The post chain's uniforms: outline colour and thickness, god-ray colour and white balance                  |
 | `createRampTexture`      | function | A one-row texture of the irradiance that the toon lighting steps between                                   |
 | `createToonMaterial`     | function | The environment's toon material, stepping from shade to lit on the world's ramp, and drawing the sky's rim |
 | `QualityTier`            | const    | The three quality tiers that set a renderer's cost                                                         |

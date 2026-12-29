@@ -1,6 +1,7 @@
 import type { GradeOptions } from "#src/models/post/GradeOptions";
 
 import { MAX_BYTE } from "#src/constants";
+import { GRADE_SIZE } from "#src/post/constants";
 import { toGradedByte } from "#src/post/toGradedByte";
 
 const RED_LUMINANCE = 0.2126;
@@ -8,14 +9,12 @@ const GREEN_LUMINANCE = 0.7152;
 const BLUE_LUMINANCE = 0.0722;
 // A grade as a cube of RGBA bytes, red along x fastest, then green, then blue, as a 3D texture reads it. The shadow
 // Tint is weighted by the square of a colour's darkness and the highlight tint by the square of its luminance, so
-// Each reaches only its own end of the range
-export const computeGradeLut = ({
-  contrast,
-  highlightTint,
-  saturation,
-  shadowTint,
-  size,
-}: GradeOptions): Uint8Array => {
+// Each reaches only its own end of the range. The size is a whole number of at least two, so both ends of every channel
+// Are a texel
+export const computeGradeLut = (
+  { contrast, highlightTint, saturation, shadowTint }: GradeOptions,
+  size: number = GRADE_SIZE,
+): Uint8Array<ArrayBuffer> => {
   const values = new Uint8Array(size * size * size * 4);
   const step = 1 / (size - 1);
   let offset = 0;

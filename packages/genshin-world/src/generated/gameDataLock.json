@@ -1124,6 +1124,12 @@
       "scope": "gcgText/Vietnamese",
       "sha256": "107bfb0f53d97335c4447252f9483712a0cb84610e990002bd93ded0e8d99dfa"
     },
+    "grades/SnezhnogradStreets": {
+      "bytes": 4128,
+      "extension": ".json",
+      "scope": "grades/SnezhnogradStreets",
+      "sha256": "a664313fb82d99f740aa541c22ca1a4ba71ca6d5693a5899a4fcd9c2403f0278"
+    },
     "ground/fontaine/belleau-region": {
       "bytes": 107156,
       "extension": ".json",
@@ -3105,16 +3111,16 @@
       "sha256": "fe91595e2968a98e8b8a93dcde1c44c103594931c257ee5054830383ffac513b"
     },
     "regions/snezhnaya/halos": {
-      "bytes": 62298,
+      "bytes": 70862,
       "extension": ".json",
       "scope": "regions/snezhnaya/halos",
-      "sha256": "40d8c20c649200014a9d9f92eb7b5ae9831b42536e2ff270185e476036831629"
+      "sha256": "05fe1969b74c1d98f435c293cde35bae2229b563fcf38e2dc5f18bd58891eccb"
     },
     "regions/snezhnaya/lofts": {
-      "bytes": 32229505,
+      "bytes": 33699126,
       "extension": ".json",
       "scope": "regions/snezhnaya/lofts",
-      "sha256": "8996ff59d12d31f9c19b33d7aeaf3a47c07d9055ae802985fd833d2a6f4f646b"
+      "sha256": "a16df377f7e7e3fbc86694ff7ea8515ba260bd6073e488232b89722f59d19052"
     },
     "regions/snezhnaya/plants": {
       "bytes": 595764,

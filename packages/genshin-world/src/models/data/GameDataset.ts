@@ -31,6 +31,7 @@ export const GameDataset = {
   Gathering: "gathering",
   Gcg: "gcg",
   GcgText: "gcgText",
+  Grades: "grades",
   Ground: "ground",
   Home: "home",
   Hud: "hud",

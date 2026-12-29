@@ -1,4 +1,5 @@
 import { computeGradeLut } from "#src/post/computeGradeLut";
+import { NEUTRAL_GRADE_OPTIONS } from "#src/post/constants";
 import { BENCHMARK_RUN_OPTIONS } from "@esposter/shared-node/bench";
 import { describe, test } from "vitest";
 
@@ -10,10 +11,10 @@ describe(computeGradeLut, () => {
   test.for(BENCH_SIZES)("%i texels a side", async (size, { bench }) => {
     await bench.compare(
       bench("neutral", () => {
-        computeGradeLut({ contrast: 1, highlightTint: [0, 0, 0], saturation: 1, shadowTint: [0, 0, 0], size });
+        computeGradeLut(NEUTRAL_GRADE_OPTIONS, size);
       }),
       bench("graded", () => {
-        computeGradeLut({ contrast: 1.1, highlightTint: [0.1, 0, 0], saturation: 1.2, shadowTint: [0, 0, 0.1], size });
+        computeGradeLut({ contrast: 1.1, highlightTint: [0.1, 0, 0], saturation: 1.2, shadowTint: [0, 0, 0.1] }, size);
       }),
       BENCHMARK_RUN_OPTIONS,
     );

@@ -40,7 +40,6 @@ export const WINDRISE_GRADE_OPTIONS: GradeOptions = {
   highlightTint: [0.03, 0.015, -0.015],
   saturation: 1.12,
   shadowTint: [-0.01, 0, 0.04],
-  size: 32,
 };
 // The reference screenshots' hour, three in the afternoon, which a load starts at
 export const WINDRISE_START_MINUTES = 900;
