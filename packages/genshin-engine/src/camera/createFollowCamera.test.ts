@@ -1,6 +1,7 @@
 import type { InputState } from "#src/models/input/InputState";
 
 import {
+  FOLLOW_CAMERA_ARM_STEP,
   FOLLOW_CAMERA_CLEARANCE,
   FOLLOW_CAMERA_DEFAULT_SETTINGS,
   FOLLOW_CAMERA_DISTANCE_PER_ZOOM_STEP,
@@ -91,6 +92,41 @@ describe(createFollowCamera, () => {
     expect({ easedOutZ: camera.position.z, pulledInZ }).toStrictEqual({
       easedOutZ: CLIFF_Z + FOLLOW_CAMERA_EASE_OUT_SPEED * FRAME_SECONDS,
       pulledInZ: CLIFF_Z,
+    });
+  });
+
+  test("the eye stays at the shore when the next frame would ease it into water between steps", () => {
+    expect.hasAssertions();
+
+    const camera = new PerspectiveCamera();
+    const pivot = new Vector3(0, PIVOT_HEIGHT, 0);
+    const origin = new Vector3();
+    const { defaultDistance } = FOLLOW_CAMERA_DEFAULT_SETTINGS;
+    const extension = FOLLOW_CAMERA_ARM_STEP / 4;
+    const shore = defaultDistance + extension;
+    const frameSeconds = extension / FOLLOW_CAMERA_EASE_OUT_SPEED;
+    const followCamera = createFollowCamera({
+      camera,
+      ground: createGroundQuery(
+        () => 0,
+        (_x, z) => (z > shore && z < defaultDistance + FOLLOW_CAMERA_ARM_STEP ? PIVOT_HEIGHT : WATER_LEVEL),
+      ),
+      landmarkCollider: createLandmarkCollider(),
+      settings: FOLLOW_CAMERA_DEFAULT_SETTINGS,
+    });
+    followCamera.look({ ...STILL_INPUT, zoomSteps: 1 }, 0);
+    followCamera.follow(pivot, origin, frameSeconds);
+    const extendedZ = camera.position.z;
+    followCamera.follow(pivot, origin, frameSeconds);
+    const heldZ = camera.position.z;
+    // Moving the pivot makes the old distance unsafe. The eye has to pull in to stay on the shore.
+    pivot.z += extension;
+    followCamera.follow(pivot, origin, frameSeconds);
+
+    expect({ extendedZ, heldZ, pulledInZ: camera.position.z }).toStrictEqual({
+      extendedZ: shore,
+      heldZ: shore,
+      pulledInZ: shore,
     });
   });
 

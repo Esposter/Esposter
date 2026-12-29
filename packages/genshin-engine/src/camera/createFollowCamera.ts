@@ -68,14 +68,18 @@ export const createFollowCamera = ({
   };
   // How far the arm reaches out from the pivot before the ground or the water's surface stands within its clearance
   const computeGroundReach = (pivot: Vector3, reach: number): number => {
-    for (let travelled = FOLLOW_CAMERA_ARM_STEP; travelled <= reach; travelled += FOLLOW_CAMERA_ARM_STEP) {
+    let clearDistance = 0;
+    while (clearDistance < reach) {
+      let travelled = Math.min(clearDistance + FOLLOW_CAMERA_ARM_STEP, reach);
+      // Recheck the old length before extending past it. If only the extension is blocked, the eye stays put.
+      if (clearDistance < armLength && armLength < travelled) travelled = armLength;
       const x = pivot.x + armDirection.x * travelled;
       const z = pivot.z + armDirection.z * travelled;
       const floorHeight = Math.max(ground.getHeight(x, z), ground.getWaterLevel(x, z));
-      if (pivot.y + armDirection.y * travelled < floorHeight + FOLLOW_CAMERA_CLEARANCE)
-        return travelled - FOLLOW_CAMERA_ARM_STEP;
+      if (pivot.y + armDirection.y * travelled < floorHeight + FOLLOW_CAMERA_CLEARANCE) break;
+      clearDistance = travelled;
     }
-    return reach;
+    return clearDistance;
   };
   // The pitch that runs the arm parallel to the ground along the eye's side: the rise from under the pivot to the
   // Ground the arm reaches across its horizontal run, so the eye keeps its height above the slope
@@ -98,8 +102,9 @@ export const createFollowCamera = ({
       // A landmark never pulls the eye in under the minimum distance, so it cannot collapse the arm onto the body. The
       // Ground or the water's surface under the arm wins over that minimum, so the eye stays above it, even at the
       // Pivot
-      const reach = computeGroundReach(pivot, Math.max(FOLLOW_CAMERA_MIN_DISTANCE, landmarkReach));
-      armLength = reach < armLength ? reach : Math.min(reach, armLength + FOLLOW_CAMERA_EASE_OUT_SPEED * frameSeconds);
+      const reach = Math.max(FOLLOW_CAMERA_MIN_DISTANCE, landmarkReach);
+      // Easing can put the eye between samples. Check the exact point it would occupy this frame.
+      armLength = computeGroundReach(pivot, Math.min(reach, armLength + FOLLOW_CAMERA_EASE_OUT_SPEED * frameSeconds));
       camera.position.copy(pivot).addScaledVector(armDirection, armLength).sub(origin);
     },
     look: (input, facing) => {

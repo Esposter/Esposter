@@ -54,6 +54,17 @@ describe(createLandmarkCollider, () => {
     expect(travelled).toBe(8.25);
   });
 
+  test("keeps the last clear stride when only the end of a short final stride touches", () => {
+    expect.hasAssertions();
+
+    const landmarkCollider = createLandmarkCollider();
+    landmarkCollider.syncLandmarks(createRoot());
+    // The face at 9 first touches the sphere after 0.4 metres, beyond the clear stride at 0.25.
+    const travelled = landmarkCollider.castSphere(new Vector3(8.1, 0, 0), new Vector3(1, 0, 0), 0.45, RADIUS);
+
+    expect(travelled).toBe(0.25);
+  });
+
   test("casts a sphere no distance onto a landmark a stride away, and not at all where it starts touching one", () => {
     expect.hasAssertions();
 

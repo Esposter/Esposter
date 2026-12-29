@@ -52,6 +52,18 @@ The camera SHALL pull in toward the character as soon as the ground, the water's
 - **WHEN** the wall no longer stands between the camera and the character
 - **THEN** the camera eases back out at a steady pace
 
+#### Scenario: The eye reaches a shore between terrain samples
+
+- **GIVEN** the camera is easing out and its current distance is clear
+- **WHEN** this frame's extension would put the eye within the water's clearance
+- **THEN** the eye stays at the last clear distance even if the water falls between regular samples
+
+#### Scenario: A wall blocks only the end of a short final stride
+
+- **GIVEN** the camera's sphere has one partial stride left after a clear sample beyond the minimum distance
+- **WHEN** the sphere touches a wall at the endpoint
+- **THEN** the camera can reach the last clear sample without losing a full stride
+
 #### Scenario: Camera never closes onto the character
 
 - **GIVEN** the player looks up from below the character

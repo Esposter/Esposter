@@ -15,8 +15,9 @@ sequenceDiagram
   WC->>FC: follow(the body blended by that share, lifted to the pivot)
   FC->>CL: a sphere cast along the arm through the landmarks
   CL-->>FC: how far the arm reaches clear
-  FC->>FC: the arm stepped through the ground's heights and the water's level
-  FC->>FC: the eye pulled in at once, or eased back out
+  FC->>FC: limit extension to this frame's travel
+  FC->>FC: check terrain and water through the proposed eye position
+  FC->>FC: place the eye at the last clear sample
   FO->>FO: the shift reads where the camera now stands
 ```
 
@@ -30,7 +31,9 @@ sequenceDiagram
 
 ## Pulled in
 
-The arm is cleared each frame before the eye is placed. A sphere of the camera's clearance is cast from the pivot along the arm through the landmarks' bounding volume hierarchies ([character controller](../character-controller/design.md)), and the arm is then stepped through the terrain's own height function and the water's level, exact for a height field, until a step stands within the clearance of either. The eye stands at the shorter reach. It is pulled in at once, so nothing ever stands between it and the character, and eases back out at a steady pace once the way clears.
+Each frame the camera casts a sphere from the pivot along the arm through the landmarks' bounding volume hierarchies ([character controller](../character-controller/design.md)). The cast checks its endpoint even when the last stride is short. A hit there leaves the arm at the previous clear sample. A hit at the pivot leaves no clear sample.
+
+The arm can shorten immediately. Its extension is limited to the distance the eye can travel this frame. The camera samples terrain and water out to that proposed eye position, including the endpoint. On the way out it also checks the previous arm length against the current pivot and direction. If only the extension is blocked, the eye holds its distance without bouncing back to an earlier sample. The check samples a height field at discrete points, so it can miss a narrow feature between them.
 
 ## The pointer and photo mode
 
