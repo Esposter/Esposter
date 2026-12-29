@@ -9,6 +9,6 @@ export interface HaloMaterial {
   farFade?: DistanceFade | undefined;
   // Whether it hides what is behind it as a mist does, where any other adds its light to it
   isCovering?: boolean | undefined;
-  // Whether it turns to face the camera. One that does not stands as it is placed and is drawn from its front alone
+  // Whether a disc turns to face the camera. One that does not stands as it is placed and is drawn from its front alone
   isFacing?: boolean | undefined;
 }

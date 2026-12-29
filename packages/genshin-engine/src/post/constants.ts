@@ -8,7 +8,7 @@ export const GRADE_SIZE = 8;
 // The grade that changes no colour
 export const NEUTRAL_GRADE_OPTIONS: Readonly<GradeOptions> = Object.freeze({
   contrast: 1,
-  highlightTint: [0, 0, 0],
+  highlightTint: Object.freeze([0, 0, 0]),
   saturation: 1,
-  shadowTint: [0, 0, 0],
+  shadowTint: Object.freeze([0, 0, 0]),
 } satisfies GradeOptions);
