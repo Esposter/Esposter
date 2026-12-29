@@ -115,6 +115,5 @@ Evaluated at each of the star's points in Zapolyarny Palace's picture, it follow
 - **A crystal's reflections are not drawn.** Some of the ice multiplies its paint by a cube map seen through it, whose pixels no exporter writes yet, so such ice is lit by its own light and not by what the cube holds. A crystal's layers also fade with a distance of hundreds of metres, and ours do not.
 - **The ice's own light is not drawn.** The stone shader lets thin ice glow faintly in its hollows, and gives snow a glitter, and neither is read.
 - **A cliff is drawn as from afar.** The stone shader fades its layers with distance, and a loft holds one colour, so it takes the colours past the fade.
-- **A tree wears its species' own colours.** The scene's tables can give a tree another palette by its place, and none is read, so every birch is drawn in one.
 - **A few roots are not drawn.** The "Stem" meshes are painted by the stone shader with settings of their own, or by an effect's, and neither is read.
 - **Every lamp is lit by the hour.** The game lights some of them by day too, or lets them breathe, by the material's "EMISSION_TYPE".
