@@ -25,17 +25,17 @@ flowchart TD
 
 ## Key files
 
-| File                                                               | Role                                                    |
-| :----------------------------------------------------------------- | :------------------------------------------------------ |
-| `scripts/src/services/genshinAssets/fit/createRegionHalosFit.ts`   | A region's halos, from its witness                      |
-| `scripts/src/services/genshinAssets/fit/toHaloLight.ts`            | A disc's light and fades, from its material             |
-| `scripts/src/services/genshinAssets/fit/toHaloMaterial.ts`         | How a kind of disc is drawn                             |
-| `scripts/src/services/genshinAssets/scene/applyPlacementValues.ts` | A placement's own values, held in a material of its own |
-| `packages/genshin-world/src/components/World/Halos/Index.vue`      | A region's halos, drawn while it is in reach            |
-| `packages/genshin-engine/src/atmosphere/createHaloGeometry.ts`     | The halos of one kind as one geometry of a quad each    |
-| `packages/genshin-engine/src/nodes/createHaloMaterial.ts`          | The material the halos of one kind are drawn in         |
-| `packages/genshin-engine/src/nodes/createBeamLightNode.ts`         | A ray's light, along it and across it                   |
-| `packages/genshin-engine/src/post/createHazeNodes.ts`              | The haze between the eye and a point, for both readers  |
+| File                                                               | Role                                                                       |
+| :----------------------------------------------------------------- | :------------------------------------------------------------------------- |
+| `scripts/src/services/genshinAssets/fit/createRegionHalosFit.ts`   | A region's halos, from its witness                                         |
+| `scripts/src/services/genshinAssets/fit/toHaloLight.ts`            | A disc's light and fades, from its material                                |
+| `scripts/src/services/genshinAssets/fit/toHaloMaterial.ts`         | How a kind of disc is drawn                                                |
+| `scripts/src/services/genshinAssets/scene/applyPlacementValues.ts` | A placement's own values, held in a material of its own                    |
+| `packages/genshin-world/src/components/World/Halos/Index.vue`      | A region's halos, drawn while it is in reach                               |
+| `packages/genshin-engine/src/atmosphere/createHaloGeometry.ts`     | The halos of one kind as one geometry, a quad a disc and two crossed a ray |
+| `packages/genshin-engine/src/nodes/createHaloMaterial.ts`          | The material the halos of one kind are drawn in                            |
+| `packages/genshin-engine/src/nodes/createBeamLightNode.ts`         | A ray's light, along it and across it                                      |
+| `packages/genshin-engine/src/post/createHazeNodes.ts`              | The haze between the eye and a point, for both readers                     |
 
 ## Decisions
 
