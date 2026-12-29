@@ -144,7 +144,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
         )
       ).flat();
       const sampled = await exportResolvedAssets(textures, [AssetType.Texture2D], stagedDirectory.assets);
-      const cubeMapCount = await exportMaterialCubeMaps(stagedDirectory.assets);
+      const cubeMapCount = await exportMaterialCubeMaps(stagedDirectory.assets, cabMap);
       if (namePattern)
         for (const block of await readAssetBlocks(namePattern))
           runAnimeStudio(

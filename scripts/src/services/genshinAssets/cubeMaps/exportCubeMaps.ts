@@ -11,8 +11,8 @@ import sharp from "sharp";
 // (+X, −X, +Y, −Y, +Z, −Z), in linear light, in place of what the folder held
 export const exportCubeMaps = async (cubes: readonly ResolvedObject[], directory: string): Promise<void> => {
   await rm(directory, { force: true, recursive: true });
-  await mkdir(directory, { recursive: true });
   if (cubes.length === 0) return;
+  await mkdir(directory, { recursive: true });
   execFileSync("pwsh", ["-NoProfile", "-Command", createCubeMapScript(cubes, directory)], { encoding: "utf8" });
   await Promise.all(
     cubes.map(async ({ pathId }) => {
