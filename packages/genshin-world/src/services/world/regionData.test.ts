@@ -13,7 +13,11 @@ import { readGameDataIndex } from "#src/services/data/readGameDataIndex";
 import { readWeeklyBossDomains } from "#src/services/domains/readWeeklyBossDomains";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { readResidentBodies } from "#src/services/resident/readResidentBodies";
-import { MAX_UNLOCKED_LANDMARK_COUNT } from "#src/services/save/constants";
+import {
+  MAX_CLEARED_CAMP_COUNT,
+  MAX_ENEMY_RESPAWN_COUNT,
+  MAX_UNLOCKED_LANDMARK_COUNT,
+} from "#src/services/save/constants";
 import {
   checkIsJumpKind,
   JUMP_LANDMARK_KINDS,
@@ -25,7 +29,7 @@ import { RegionIdSkyMap } from "#src/services/world/RegionIdSkyMap";
 import { jsonDateParse } from "@esposter/shared";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test } from "vitest";
 import { z } from "zod";
 
 const readEnemyKindIds = async (): Promise<Set<string>> =>
@@ -39,26 +43,41 @@ const findUnpublishedReferences = (
 
 describe("regionData", () => {
   const REGION_DIRECTORY = join(import.meta.dirname, "../../data/regions");
-  // A region file's provenance sidecar sits beside it in the folder and is no region
-  const readRegionFilenames = async (): Promise<string[]> =>
-    (await readdir(REGION_DIRECTORY)).filter((filename) => /^[^.]+\.json$/u.test(filename));
-  const readRegionFile = async (filename: string): Promise<RegionData> =>
-    regionDataSchema.parse(jsonDateParse(await readFile(join(REGION_DIRECTORY, filename), "utf8")));
+  let filenames: string[];
+  let loadedRegions: RegionData[];
+  beforeAll(async () => {
+    // Exclude landmark files and provenance sidecars.
+    filenames = (await readdir(REGION_DIRECTORY)).filter((filename) => /^[^.]+\.json$/u.test(filename));
+    loadedRegions = await Promise.all(
+      filenames.map(async (filename) =>
+        regionDataSchema.parse(jsonDateParse(await readFile(join(REGION_DIRECTORY, filename), "utf8"))),
+      ),
+    );
+  });
 
-  test("every region file parses against its schema", async () => {
+  test("every region file parses against its schema", () => {
     expect.hasAssertions();
 
-    const filenames = await readRegionFilenames();
-    const regionIds = await Promise.all(filenames.map(async (filename) => (await readRegionFile(filename)).id));
+    const regionIds = loadedRegions.map(({ id }) => id);
 
     expect(regionIds).toStrictEqual(filenames.map((filename) => filename.replace(/\.json$/u, "")));
   });
 
-  test("every region has a place to travel to", async () => {
+  test("one save can hold every cleared camp and a respawn time for every member", () => {
     expect.hasAssertions();
 
-    const regions = await Promise.all((await readRegionFilenames()).map((filename) => readRegionFile(filename)));
-    const jumpLandmarkIds = regions.flatMap(({ landmarks }) =>
+    const camps = loadedRegions.flatMap(({ enemyCamps }) => enemyCamps);
+    const memberCount = camps.reduce((total, { members }) => total + members.length, 0);
+
+    expect(new Set(camps.map(({ id }) => id)).size).toBe(camps.length);
+    expect(camps.length).toBeLessThanOrEqual(MAX_CLEARED_CAMP_COUNT);
+    expect(memberCount).toBeLessThanOrEqual(MAX_ENEMY_RESPAWN_COUNT);
+  });
+
+  test("every region has a place to travel to", () => {
+    expect.hasAssertions();
+
+    const jumpLandmarkIds = loadedRegions.flatMap(({ landmarks }) =>
       landmarks.filter(({ kind }) => checkIsJumpKind(kind)).map(({ id }) => id),
     );
     const kindsByRegion = Array.from(
@@ -83,11 +102,9 @@ describe("regionData", () => {
   test("every region's landmarks file holds its jump landmarks, as its data file does", async () => {
     expect.hasAssertions();
 
-    const filenames = await readRegionFilenames();
     await Promise.all(
-      filenames.map(async (filename) => {
-        const { landmarks } = await readRegionFile(filename);
-        const landmarksFile = filename.replace(/\.json$/u, REGION_LANDMARKS_SUFFIX);
+      loadedRegions.map(async ({ id, landmarks }) => {
+        const landmarksFile = `${id}${REGION_LANDMARKS_SUFFIX}`;
         const regionLandmarks = regionLandmarksSchema.parse(
           jsonDateParse(await readFile(join(REGION_DIRECTORY, landmarksFile), "utf8")),
         );
@@ -109,8 +126,6 @@ describe("regionData", () => {
     expect(jumpKinds.has(LandmarkKind.Tree)).toBe(false);
   });
 
-  const readRegions = async (): Promise<RegionData[]> =>
-    Promise.all((await readRegionFilenames()).map((filename) => readRegionFile(filename)));
   const PUBLISHED_REFERENCES = [
     {
       name: "outlined subarea with a sky of its own",
@@ -194,8 +209,6 @@ describe("regionData", () => {
   test.each(PUBLISHED_REFERENCES)("every $name is published", async ({ published, references }) => {
     expect.hasAssertions();
 
-    const regions = await readRegions();
-
-    expect(findUnpublishedReferences(references(regions), await published())).toStrictEqual([]);
+    expect(findUnpublishedReferences(references(loadedRegions), await published())).toStrictEqual([]);
   });
 });

@@ -176,6 +176,10 @@ The cost basis is the operations: each write is one billed write operation on th
 - **Genshin saves do not count against the storage quota.** Its writes go through the blob-state path, which does not charge the ledger, so the quota never refuses a save. `apps/web/server/services/blobState/writeBlobState.ts` imports only the JSON write, and `apps/web/server/services/genshin/writeGenshinSaveEnvelope.ts` calls no ledger. The save's own size is still bounded: the schema refuses one past `MAX_GENSHIN_SAVE_LENGTH` `packages/genshin-world/src/services/save/constants.ts`, as the bounds in `packages/genshin-world/src/services/save/constants.ts` derive it. The [storage quotas](../../resource/storage-quotas/design.md) page's what-is-not-counted list records it.
 - **A save is the player’s own, so the server checks its shape and size and not its progress.** A reward, an experience total or a star count is computed by the client and stored as sent. A client that edits them changes its own game and no other player’s, since a save holds no state anyone else reads, so this is an accepted risk and not a missing server rule. A value that another player can read would be decided on the server (`openspec/specs/architecture/security/server-authority/design.md`).
 
+## Camp capacity
+
+Each cleared camp contributes one ID and position. Respawn times use the combined camp and member ID. The region tests check that camp IDs are unique across files and that all camps and members fit their respective limits. Counting every member gives an upper bound because boss camps store defeats separately. The serialized size limit grows with the camp limit. Existing saves retain their shape.
+
 ## Key files
 
 Paths relative to the repository root.

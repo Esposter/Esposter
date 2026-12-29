@@ -284,6 +284,16 @@ A player whose session is replaced SHALL be told at once while the page is subsc
 - **THEN** the page reloads and its start replaces the holder directly
 - **AND** the page adopts the holder's journal
 
+### Requirement: A save has room for every regional camp
+
+One save SHALL hold a clear for every distinct regional camp and a respawn time for every eligible member.
+
+#### Scenario: Clearing the last camp
+
+- **GIVEN** the player has cleared every regional camp except one
+- **WHEN** the player clears the remaining camp and saves
+- **THEN** the save accepts all camp IDs and retains their positions
+
 ### Requirement: A save over its bounds is refused
 
 A save whose bag, achievements, identifiers or serialized size pass their bounds SHALL be refused rather than stored.

@@ -65,8 +65,8 @@ export const MAX_CLEARED_DOMAIN_COUNT = 64;
 // The Oculi a player finds once each, across every region the game has, so the bound is the whole map's with room to
 // Spare
 export const MAX_FOUND_OCULUS_COUNT = 4096;
-// The camps a player clears once each, bounded by the enemy camps the regions' data holds: 4795 of them
-export const MAX_CLEARED_CAMP_COUNT = 4795;
+// One clear per camp. The region suite checks this capacity against all regions together.
+export const MAX_CLEARED_CAMP_COUNT = 8192;
 // The mined outcrops a save holds, each once by its place: a mining prunes the ones whose respawn has come, so the save
 // Holds only the ones mined since the last reset
 export const MAX_MINED_OUTCROP_COUNT = 256;
@@ -95,8 +95,7 @@ export const MAX_ARCHIVE_ENTRY_COUNT = 4096;
 // The Living Beings the Archive counts defeats of, one entry each, bounded by the codex's rows with room to spare
 export const MAX_ARCHIVE_KILL_COUNT = 4096;
 export const MAX_SHOWN_TIP_COUNT = 4096;
-// The enemies a player defeats in the camps with no boss among them, one entry each, bounded by the 7421 enemy members
-// The mapped regions' data holds, with room to spare
+// One respawn per member of a camp without a boss. All regional members give a conservative upper bound.
 export const MAX_ENEMY_RESPAWN_COUNT = 8192;
 // The bosses a player defeats and has not seen come back, one entry each, bounded by the bosses the mapped regions hold
 // With room to spare
