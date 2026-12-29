@@ -9,6 +9,7 @@ const reading = (isFailed: boolean): LoadReading => ({
     gameDataRequests: 0,
     geometries: 0,
     kindCounts: {},
+    longestFrameMs: 0,
     longFrameMs: 0,
     measures: [{ duration: 1, isFailed, name: "a", tileCount: 0 }],
     programs: 0,

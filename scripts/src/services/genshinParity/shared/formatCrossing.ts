@@ -27,6 +27,7 @@ export const formatCrossing = (
       ...rows.map(({ line }) => line),
       `${"settled".padEnd(16)}${formatFigure(settledMs, LoadFigureUnit.Milliseconds).padStart(12)}`,
       `${"long frames".padEnd(16)}${formatFigure(bench.longFrameMs, LoadFigureUnit.Milliseconds).padStart(12)}`,
+      `${"longest frame".padEnd(16)}${formatFigure(bench.longestFrameMs, LoadFigureUnit.Milliseconds).padStart(12)}`,
       "",
       "crossing measures, slowest first:",
       ...formatMeasures(bench),

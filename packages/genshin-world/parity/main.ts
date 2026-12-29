@@ -71,12 +71,18 @@ window.addEventListener("unhandledrejection", ({ reason }) => {
 // A surface's statistics, reduced on the GPU for the host, which hands each array over as base64 and keeps the rest
 Reflect.set(window, "computeSurfaceStatistics", computeSurfaceStatisticsFromBase64);
 Reflect.set(window, "computeLabelSimilarity", computeLabelSimilarityFromBase64);
-// The page's long frames from its start, which the load bench reads the main thread's time held by
+// The page's long frames from its start, which the load bench reads the main thread's time held by, those the observer
+// Has yet to hand over among them, so the frame just drawn is never left out
 const longFrames: PerformanceEntry[] = [];
+const longFrameObserver = new PerformanceObserver((list) => {
+  longFrames.push(...list.getEntries());
+});
 if (PerformanceObserver.supportedEntryTypes.includes("long-animation-frame"))
-  new PerformanceObserver((list) => {
-    longFrames.push(...list.getEntries());
-  }).observe({ buffered: true, type: "long-animation-frame" });
+  longFrameObserver.observe({ buffered: true, type: "long-animation-frame" });
+const readLongFrames = (): readonly PerformanceEntry[] => {
+  longFrames.push(...longFrameObserver.takeRecords());
+  return longFrames;
+};
 const searchParameters = new URLSearchParams(window.location.search);
 const name = searchParameters.get("screen");
 const motion = searchParameters.get("motion");
@@ -182,7 +188,7 @@ if (screen && root) {
   Reflect.set(window, "setScreenProps", (screenProps: Record<string, unknown>) => Object.assign(props, screenProps));
   Reflect.set(window, "checkSceneRendered", () => sceneContext.value !== undefined);
   Reflect.set(window, "benchScene", (frameCount: number) => benchScene(sceneContext.value, frameCount));
-  Reflect.set(window, "benchLoad", (since = 0) => benchLoad(sceneContext.value, longFrames, since));
+  Reflect.set(window, "benchLoad", (since = 0) => benchLoad(sceneContext.value, readLongFrames(), since));
   Reflect.set(window, "getSceneCamera", () => getSceneCamera(sceneContext.value));
   Reflect.set(window, "getSceneSky", () => getSceneSky(sceneContext.value));
   Reflect.set(window, "getSceneFog", () => getSceneFog(sceneContext.value));
@@ -261,7 +267,7 @@ if (screen && root) {
 // The load as the page signals ready, taken at that moment so a fetch the page issues after it is not in the reading
 // Which a tool reads back
 Reflect.set(window, "loadAtReady", {
-  bench: benchLoad(sceneContext.value, longFrames, 0, packWindow),
+  bench: benchLoad(sceneContext.value, readLongFrames(), 0, packWindow),
   readyMs: performance.now(),
 });
 window.document.body.dataset.parityReady = screen?.name ?? "";

@@ -22,7 +22,10 @@ export const benchLoad = (
   const measures = performance
     .getEntriesByType("measure")
     .filter((entry) => entry instanceof PerformanceMeasure)
-    .filter(({ name, startTime }) => name.startsWith(LOAD_STEP_MEASURE_PREFIX) && isKept(startTime))
+    // A step under way at that moment is one of its costs, so a step is kept by its end
+    .filter(
+      ({ duration, name, startTime }) => name.startsWith(LOAD_STEP_MEASURE_PREFIX) && isKept(startTime + duration),
+    )
     .map(({ detail, duration, name }) => ({
       duration,
       isFailed: detail?.isFailed === true,
@@ -36,9 +39,9 @@ export const benchLoad = (
   const gameDataResources = resources.filter(({ name }) => name.includes(GAME_DATA_LOCAL_BASE_URL));
   const totalBytes = resources.reduce((sum, { transferSize }) => sum + transferSize, 0);
   const gameDataBytes = gameDataResources.reduce((sum, { transferSize }) => sum + transferSize, 0);
-  const longFrameMs = longFrames
-    .filter(({ startTime }) => isKept(startTime))
-    .reduce((sum, { duration }) => sum + duration, 0);
+  const longFrameDurations = longFrames.filter(({ startTime }) => isKept(startTime)).map(({ duration }) => duration);
+  const longFrameMs = longFrameDurations.reduce((sum, duration) => sum + duration, 0);
+  const longestFrameMs = Math.max(0, ...longFrameDurations);
   const { geometries, programs, textures } = context?.renderer.info.memory ?? {
     geometries: 0,
     programs: 0,
@@ -49,6 +52,7 @@ export const benchLoad = (
     gameDataRequests: gameDataResources.length,
     geometries,
     kindCounts: context ? countSceneKinds(context.scene) : {},
+    longestFrameMs,
     longFrameMs,
     measures,
     programs,

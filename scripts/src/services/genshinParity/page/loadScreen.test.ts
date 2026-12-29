@@ -15,6 +15,7 @@ describe(loadScreen, () => {
     gameDataRequests: 2,
     geometries: 3,
     kindCounts: {},
+    longestFrameMs: 0,
     longFrameMs: 0,
     measures: [],
     programs: 4,
