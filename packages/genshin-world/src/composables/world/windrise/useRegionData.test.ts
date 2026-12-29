@@ -40,9 +40,7 @@ vi.mock(import("#src/services/chest/readRegionChestPlaces"));
 vi.mock(import("#src/services/data/readGameData"));
 vi.mock(import("#src/services/data/readRegionPlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
-vi.mock(import("#src/services/world/selectLaidGroundKeys"), () => ({
-  selectLaidGroundKeys: vi.fn<typeof selectLaidGroundKeys>(() => []),
-}));
+vi.mock(import("#src/services/world/selectLaidGroundKeys"));
 
 // A square of a hundred metres centred on the point
 const createSquare = (x: number, z: number): GroundPoint[] => [
@@ -64,6 +62,7 @@ const createArea = (id: string, outline: GroundPoint[]) => ({
 describe(useRegionData, () => {
   beforeEach(() => {
     camera.value = { position: { x: 0, z: 0 } };
+    vi.mocked(selectLaidGroundKeys).mockReturnValue([]);
     vi.mocked(readLoadedRegion).mockImplementation((_regionDataBaseUrl, _gameDataBaseUrl, id) =>
       Promise.resolve(createLoadedRegion(id)),
     );
