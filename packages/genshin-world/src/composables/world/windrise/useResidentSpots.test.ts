@@ -91,7 +91,13 @@ describe(useResidentSpots, () => {
 
     expect(residentSpots.value.get(resident.id)).toStrictEqual(resident.day);
 
-    // The ground arrives higher, which puts the day spot out of view, so the change goes through
+    // The day spot leaves the frame first. Moving now would make the resident appear at the visible night spot.
+    getGroundHeight = (x) => (x === 0 ? 20 : 0);
+    renderFrame(onBeforeRender);
+
+    expect(residentSpots.value.get(resident.id)).toStrictEqual(resident.day);
+
+    // Once both spots are out of view the move goes through.
     getGroundHeight = () => 20;
     renderFrame(onBeforeRender);
 

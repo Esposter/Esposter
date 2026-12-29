@@ -52,7 +52,7 @@ A resident marked absent at night SHALL NOT be shown, offered as a talk or point
 
 ### Requirement: A change of spot waits while the resident is in view
 
-A resident SHALL keep the spot it stands at while that spot is due to change and the resident is in view, and SHALL move once the resident is out of view.
+A resident SHALL wait to move while either the current spot or the destination is in view.
 
 #### Scenario: The hour turns while a resident is in view
 
@@ -60,10 +60,16 @@ A resident SHALL keep the spot it stands at while that spot is due to change and
 - **WHEN** the hour turns so that its night spot is due
 - **THEN** the resident stays at its day spot while it remains in view
 
-#### Scenario: The resident moves once it is out of view
+#### Scenario: Only the destination is visible
+
+- **GIVEN** a resident's day spot is behind the camera and its night spot is in view
+- **WHEN** the night schedule starts
+- **THEN** the resident stays at the day spot until both spots are out of view
+
+#### Scenario: The resident moves once both spots are out of view
 
 - **GIVEN** a resident's spot is due to change
-- **WHEN** the resident is out of view
+- **WHEN** neither the current spot nor the destination is in view
 - **THEN** the resident moves to the spot the clock gives
 
 #### Scenario: A resident appearing or disappearing at the turn does so out of view

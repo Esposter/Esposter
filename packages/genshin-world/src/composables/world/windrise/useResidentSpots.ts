@@ -62,10 +62,7 @@ export const useResidentSpots = (
           continue;
         }
         const shownSpot = shownSpots.get(id);
-        // The spot a change would leave, or the one it would appear at, is the one whose view holds it back
-        const viewedSpot = shownSpot ?? targetSpot;
-        const isInView = viewedSpot !== undefined && checkIsInView(viewedSpot);
-        const nextSpot = computeShownResidentSpot(shownSpot, targetSpot, isInView);
+        const nextSpot = computeShownResidentSpot(shownSpot, targetSpot, checkIsInView);
         if (nextSpot === shownSpot) continue;
         shownSpots.set(id, nextSpot);
         isChanged = true;
