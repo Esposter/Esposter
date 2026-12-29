@@ -51,19 +51,22 @@ describe(applyPlacementValues, () => {
     });
   });
 
-  test("draws a placement that sets what its material holds in that material", () => {
-    expect.hasAssertions();
+  // Each as a table's float holds it: a fifth, a value past what a small one's rounding loses, and one with no end
+  test.each([0.2, 550.1, Infinity])(
+    "draws a placement that sets the %s its material holds in that material",
+    (held) => {
+      expect.hasAssertions();
 
-    const { placements } = applyPlacementValues({
-      materials: { a: { ...material, floats: { _Alpha: 0.2 } } },
-      // As a table's float holds a fifth
-      placements: [
-        createPlacement(["a"], [{ ...values, colors: {}, floats: { [getNameHash("_Alpha")]: Math.fround(0.2) } }]),
-      ],
-    });
+      const { placements } = applyPlacementValues({
+        materials: { a: { ...material, floats: { _Alpha: held } } },
+        placements: [
+          createPlacement(["a"], [{ ...values, colors: {}, floats: { [getNameHash("_Alpha")]: Math.fround(held) } }]),
+        ],
+      });
 
-    expect(placements.map((placement) => placement.materials)).toStrictEqual([["a"]]);
-  });
+      expect(placements.map((placement) => placement.materials)).toStrictEqual([["a"]]);
+    },
+  );
 
   test("sets values on the one material they name", () => {
     expect.hasAssertions();

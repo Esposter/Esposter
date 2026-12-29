@@ -5,11 +5,20 @@ import { getOrCreate } from "@esposter/shared";
 
 // The material index of values a placement sets on every material of its renderer
 const EVERY_MATERIAL = -1;
-// How near two values are one, wider than what a float saved in a table loses of one written out
+// How near two values are one, as a share of the larger past one: wider than what a float saved in a table loses of one
+// Written out, which grows with the value
 const SAME_VALUE = 1e-6;
 const checkIsSame = (held: number | readonly number[], value: number | readonly number[]): boolean => {
   const [heldNumbers, numbers] = [held, value].map((side) => [side].flat());
-  return numbers?.every((number, index) => Math.abs(number - (heldNumbers?.[index] ?? 0)) < SAME_VALUE) ?? false;
+  return (
+    numbers?.every((number, index) => {
+      const heldNumber = heldNumbers?.[index] ?? 0;
+      return (
+        number === heldNumber ||
+        Math.abs(number - heldNumber) < SAME_VALUE * Math.max(1, Math.abs(number), Math.abs(heldNumber))
+      );
+    }) ?? false
+  );
 };
 // The values a material holds that others set anew, by its own names for them: each other set names a property by its
 // Hash, so one the material does not hold is never read, and one set to what it holds is no change
