@@ -91,11 +91,11 @@ export const UNDRAWN_STAGE_PLANES_MESH_REGEX = /^Stages_(?:DecalCube|Plane)_/u;
 // The game's terrain meshes, which each family of a region's parts stands in for as its ground
 export const GROUND_MESH_REGEX = /^BigWorldTerrain_/u;
 // The game's meshes a region drawn from its own placements stands in for as lofts, under any region's code, since an
-// Export borrows another's: what people built, furnished and laid, the railway's track, the trees, and the rocks,
-// Cliffs, floes and sculpted ledges they stand on. The copy the game hides what stands behind a building by is never
-// Drawn
+// Export borrows another's: what people built, furnished and laid, the railway's track, the trees and their
+// Roots, and the rocks, cliffs, floes and sculpted ledges they stand on. The copy the game hides what stands behind a
+// Building by is never drawn, and the mirror trees' roots are light with nothing solid in it
 export const LOFT_MESH_REGEX =
-  /^(?:Area_[A-Za-z]+_(?:Berg|Build|Floe|Gigas|Light|Plot|Prop|Rock|Stairs|Stone|Tree)|BigWorld_\d+_\d+_(?:TerrainMesh|\w+_Gigas)|Stages_Props)_(?!.*_Ocl$)/u;
+  /^(?:Area_[A-Za-z]+_(?:Berg|Build|Floe|Gigas|Light|Plot|Prop|Rock|Stairs|Stem|Stone|Tree)|BigWorld_\d+_\d+_(?:TerrainMesh|\w+_Gigas)|Stages_Props)_(?!.*(?:_Ocl$|Xiaoshenjing))/u;
 // The ceilings of the records holding a model's or a scene's materials, and of those holding a material's colours,
 // Floats or textures, well past what the exports hold
 export const MAX_MATERIAL_COUNT = 1024;

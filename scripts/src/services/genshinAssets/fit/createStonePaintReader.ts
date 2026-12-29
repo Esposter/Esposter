@@ -25,6 +25,9 @@ export const STONE_LAYERS = [
 ] as const;
 // The shader's own snow, in linear light
 const SNOW_ALBEDO = 0.353;
+// The ground's colour, which the game lays under the edge of a stone's snow from a map of the ground round the camera.
+// Provisional: that map is drawn as the game runs, so the ground is taken to lie under snow
+const GROUND_TINT: Vector = [SNOW_ALBEDO, SNOW_ALBEDO, SNOW_ALBEDO];
 // How a layer's texture meets the stone under it: the darker of the two, or their product at this gain
 const DARKER_BLEND = 1;
 const MULTIPLY_BLEND = 2;
@@ -37,14 +40,18 @@ const toCorner = ([x, y]: readonly [number, number], tiling: readonly number[] =
   x * takeOne(tiling, 0) + takeOne(tiling, 2),
   y * takeOne(tiling, 1) + takeOne(tiling, 3),
 ];
+// The share of a point its snow hides. The shader scatters the snow's edge by dither, so what shows is the part of the
+// Dither its cover passes
+const getSnowShare = (cover: number): number => (cover < 1 ? MathUtils.clamp((cover - 1 / 2) / (1 - cover), 0, 1) : 1);
 // What a stone shader's material draws at a point of its surface, as the program the game compiles for it computes it,
-// Seen from past the distance its layers fade over. The stone is one of three colours by its normal map, under the
-// Layers its material draws over it. Where it is thin, or its hollows are open, it takes the ice's colours, which let
-// Light through. Snow lies over that on the faces that look up, as far as the vertices' colour lets it. The light the
-// Ice gives off of its own, and the snow's glitter, are not read
+// Seen from past the distance its layers fade over. The stone is one of three colours by its normal map, or its own
+// Texture's where its material leaves that ramp off, under the layers its material draws over it. Where it is thin, or
+// Its hollows are open, it takes the ice's colours, which let light through. Snow lies over that on the faces that look
+// Up, as far as the vertices' colour lets it. The light the ice gives off of its own, and the snow's glitter, are not
+// Read
 export const createStonePaintReader = (
   material: SceneMaterial,
-  { layers, normal, thickness }: StoneTextures,
+  { diffuse, layers, normal, thickness }: StoneTextures,
 ): ((point: SurfacePoint) => SurfacePaint) => {
   const { colors, floats, keywords } = material;
   const getFloat = (name: string, fallback = 0): number => floats[name] ?? fallback;
@@ -57,17 +64,14 @@ export const createStonePaintReader = (
     getColour(StoneShaderProperty.BaseColor),
     getColour(StoneShaderProperty.LightColor),
   ];
-  // The shader's other colours are linear as they are saved, and the ice's are not
-  const getIceColour = (letter: string): Vector => {
-    const colour = getColour(`${StoneShaderProperty.IceColorPrefix}${letter}`);
-    return mapVector((channel) => toLinear(colour[channel]));
-  };
   const [thinIce, thickIce, shallowIce, deepIce] = [
-    getIceColour("A"),
-    getIceColour("B"),
-    getIceColour("C"),
-    getIceColour("D"),
+    getColour(`${StoneShaderProperty.IceColorPrefix}A`),
+    getColour(`${StoneShaderProperty.IceColorPrefix}B`),
+    getColour(`${StoneShaderProperty.IceColorPrefix}C`),
+    getColour(`${StoneShaderProperty.IceColorPrefix}D`),
   ];
+  const isRamp = keywords.includes("ENABLE_RAMP_DIFFUSE_AND_SMOOTHNESS_ON");
+  const isGroundTinted = keywords.includes("ENABLE_TERRAIN_TINT_ON");
   const isIce = keywords.includes("ENABLE_STONE_TRANSMISSION_ON");
   const iceShare = 1 - MathUtils.clamp(getFloat(StoneShaderProperty.IceHeightBlend), 0, 1);
   const tint = getColour(MAIN_COLOUR_PROPERTY);
@@ -117,26 +121,33 @@ export const createStonePaintReader = (
     const iced = mixVectors(mixVectors(stone, body, readThickness()), hollow, readHollow());
     return mixVectors(iced, stone, getFloat(StoneShaderProperty.IceBlend));
   };
-  // The share of a point its snow covers. The shader scatters the snow's edge by dither, so what shows is the part of
-  // The dither its cover passes
-  const getCoverShare = (point: SurfacePoint): number => {
-    const cover = readCoverMask ? blendHeights(readCoverMask(point)) : 0;
-    return cover < 1 ? MathUtils.clamp((cover - 1 / 2) / (1 - cover), 0, 1) : 1;
+  // The stone alone at a place of its texture: what its normal map's blue names between the three colours, or its own
+  // Texture, white where its material names none
+  const getStone = (corner: [number, number], blue: number): Vector => {
+    if (!isRamp) {
+      const texel = diffuse && sampleSurfaceTexture(diffuse, corner).colour;
+      return texel ? mapVector((channel) => toLinear(texel[channel] / BYTE)) : WHITE;
+    }
+    const ramp = (2 * blue) / BYTE;
+    return ramp < 1 ? mixVectors(dark, base, ramp) : mixVectors(base, light, ramp - 1);
   };
+  // How far a point lies in its cover
+  const getCover = (point: SurfacePoint): number => (readCoverMask ? blendHeights(readCoverMask(point)) : 0);
   return (point) => {
+    const corner = toCorner(point.uv, colors[StoneShaderProperty.NormalTiling]);
     const { colour: normalTexel, coverage } = normal
-      ? sampleSurfaceTexture(normal, toCorner(point.uv, colors[StoneShaderProperty.NormalTiling]))
+      ? sampleSurfaceTexture(normal, corner)
       : { colour: mapVector(() => BYTE / 2), coverage: 1 };
-    const ramp = (2 * normalTexel[2]) / BYTE;
-    const stone = getLayered(ramp < 1 ? mixVectors(dark, base, ramp) : mixVectors(base, light, ramp - 1), point);
+    const stone = getLayered(getStone(corner, normalTexel[2]), point);
     const thicknessShare = thickness ? sampleSurfaceTexture(thickness, point.uv).colour[0] / BYTE : coverage;
-    const bare = isIce ? getIced(stone, thicknessShare) : stone;
-    const coverShare = getCoverShare(point);
+    const iced = isIce ? getIced(stone, thicknessShare) : stone;
+    const cover = getCover(point);
+    const uncovered = mapVector((channel) => iced[channel] * uncoveredTint[channel]);
+    const bare = isGroundTinted ? mixVectors(uncovered, GROUND_TINT, cover) : uncovered;
+    const snowShare = getSnowShare(cover);
     return {
       colour: mapVector(
-        (channel) =>
-          MathUtils.lerp(bare[channel] * uncoveredTint[channel], SNOW_ALBEDO * coverTint[channel], coverShare) *
-          tint[channel],
+        (channel) => MathUtils.lerp(bare[channel], SNOW_ALBEDO * coverTint[channel], snowShare) * tint[channel],
       ),
       glow: NONE,
     };

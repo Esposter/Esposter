@@ -3123,10 +3123,10 @@
       "sha256": "a43182fcbbbbddbe1f6aa07440a2c0d2c77edcba8f9ca99808b1d886adecbee4"
     },
     "regions/snezhnaya/lofts": {
-      "bytes": 33699126,
+      "bytes": 33804536,
       "extension": ".json",
       "scope": "regions/snezhnaya/lofts",
-      "sha256": "a16df377f7e7e3fbc86694ff7ea8515ba260bd6073e488232b89722f59d19052"
+      "sha256": "e6369a6bfe7861f32b06a4d6f3501a29e652806a68ba6d285f144e63ac53651d"
     },
     "regions/snezhnaya/plants": {
       "bytes": 595764,

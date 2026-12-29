@@ -49,6 +49,6 @@ flowchart TD
 
 - **Provisional: the falloff of a lamp with no table of its own** (`getLampFalloff`). The game reads it from a row of a table no file holds. Ours is the one Unity gives a light, and of the curves tried against Zapolyarny Palace's picture none served better.
 - **Provisional: how smooth each surface is under a glint** (`LAMP_GLINT_ROUGHNESS`). The game reads it from the surface's own texture, and ours is one stone's for all.
-- **No lamp casts a shadow.** The game bakes a shadow for about a tenth of the region's lights, and ours pass through a wall that stands in their way.
+- **No lamp casts a shadow.** The game bakes one for about an eighth of the region's lamps, nearly all spots and among the strongest, and ours pass through a wall that stands in their way. The baked maps are the game's own pictures, so ours are to be drawn from the lofts ([Snezhnaya](../../../changes/genshin-snezhnaya/tasks.md), task 3.35).
 - **A lamp's colour by the hour is not read.** An indoor light may hold a script that turns its colour through the day, and a few lights hold a colour temperature.
 - **Only Snezhnaya has a record.** Another region needs its streams' export, its `lamps` export and one entry in `DerivedAssetFitMap`.

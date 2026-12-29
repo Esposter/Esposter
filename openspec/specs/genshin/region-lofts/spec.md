@@ -102,6 +102,19 @@ A part SHALL be drawn in the colours the game's material paints it, with the sno
 - **THEN** it is the snow's under the third layer's tint
 - **AND** it is the prop's own colour elsewhere
 
+#### Scenario: draws a stone with no ramp in its own texture under its uncovered tint, and none of the ramp's colours
+
+- **GIVEN** a stone whose material leaves the shader's three-colour ramp off
+- **WHEN** its colour is read where no snow lies
+- **THEN** it is its own texture's colour under its tint
+- **AND** the three colours of the ramp show nowhere on it
+
+#### Scenario: tints a stone toward the ground as far as its cover goes, before any snow shows on it
+
+- **GIVEN** a stone that takes the ground's tint, at a place its cover only begins to reach
+- **WHEN** its colour is read there
+- **THEN** it has passed part of the way to the ground's colour
+
 ### Requirement: Windows and lamps are lit at night
 
 A part's windows and lamps SHALL give off light at night and none of it by day, a lamp's tinted by its own paint.

@@ -1,7 +1,8 @@
 // The names the game's stone shader reads a material's textures, colours and switches by, as its export writes them.
 // Its cliffs, its rocks and its trees' snow are drawn by it. The normal map's blue channel says where a point falls
-// Between the three colours, and its alpha how thick the stone is there where the material has no thickness map. The
-// Layers over it are `STONE_LAYERS`, and where its snow lies is `CoverMaskProperty`'s
+// Between the three colours, which a stone with its ramp off leaves for its own texture's, and its alpha how thick the
+// Stone is there where the material has no thickness map. The layers over it are `STONE_LAYERS`, and where its snow
+// Lies is `CoverMaskProperty`'s
 export const StoneShaderProperty = {
   AoColorOffset: "_AoColorOffset",
   AoRange: "_AoRange",
@@ -10,6 +11,7 @@ export const StoneShaderProperty = {
   BaseColor: "_LerpColorBase",
   CoverTint: "_CoverTint",
   DarkColor: "_LerpColorB",
+  Diffuse: "_StoneDiffuse",
   HeightContrast: "_HeightBlendContrast",
   HeightInversion: "_InverseHeightBlend",
   HeightOffset: "_HeightBlendOffset",

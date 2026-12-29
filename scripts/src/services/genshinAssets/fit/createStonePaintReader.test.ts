@@ -5,10 +5,12 @@ import { createStonePaintReader } from "#src/services/genshinAssets/fit/createSt
 import { createTexel } from "#src/services/genshinAssets/fit/createTexel.test";
 import { describe, expect, test } from "vitest";
 
+// What a stone drawn in its three colours by its normal map is switched on by
+const RAMP_KEYWORD = "ENABLE_RAMP_DIFFUSE_AND_SMOOTHNESS_ON";
 const createMaterial = (material: Partial<SceneMaterial>): SceneMaterial => ({
   colors: {},
   floats: {},
-  keywords: [],
+  keywords: [RAMP_KEYWORD],
   name: "a",
   textures: {},
   ...material,
@@ -45,6 +47,17 @@ describe(createStonePaintReader, () => {
     expect(read(point)).toStrictEqual({ colour, glow: [0, 0, 0] });
   });
 
+  test("draws a stone with no ramp in its own texture under its uncovered tint, and none of the ramp's colours", () => {
+    expect.hasAssertions();
+
+    const read = createStonePaintReader(
+      createMaterial({ colors: { ...colors, _NoneCoverAreaTint: [0.5, 1, 1, 1] }, keywords: [] }),
+      { diffuse: createTexel(255, 0, 255), layers: [], normal: createTexel(0, 0, 0) },
+    );
+
+    expect(read(point).colour).toStrictEqual([0.5, 0, 1]);
+  });
+
   test("draws a layer over the stone at the share it keeps past its fade", () => {
     expect.hasAssertions();
 
@@ -61,14 +74,14 @@ describe(createStonePaintReader, () => {
 
     const read = createStonePaintReader(
       createMaterial({
-        colors: { ...colors, _TransmissionColor_A: [1, 1, 0, 0], _TransmissionColor_B: [1, 1, 0, 0] },
+        colors: { ...colors, _TransmissionColor_A: [0.5, 1, 0, 0], _TransmissionColor_B: [0.5, 1, 0, 0] },
         floats: { _AoRange: 1, _ThicknessRange: 0.5, _ThicknessSoft: 0.25, _ThicknessStrength: 1 },
-        keywords: ["ENABLE_STONE_TRANSMISSION_ON"],
+        keywords: [RAMP_KEYWORD, "ENABLE_STONE_TRANSMISSION_ON"],
       }),
       { layers: [], normal: createTexel(0, 0, 0), thickness: createTexel(255, 0, 0) },
     );
 
-    expect(read(point).colour).toStrictEqual([1, 1, 0]);
+    expect(read(point).colour).toStrictEqual([0.5, 1, 0]);
   });
 
   test.each([
@@ -84,5 +97,22 @@ describe(createStonePaintReader, () => {
     });
 
     expect(read({ ...point, up, vertexColour }).colour).toStrictEqual(colour);
+  });
+
+  test("tints a stone toward the ground as far as its cover goes, before any snow shows on it", () => {
+    expect.hasAssertions();
+
+    // Painted for three quarters, which the cover's easing makes a little over a quarter, where no snow shows yet
+    const read = createStonePaintReader(
+      createMaterial({
+        colors,
+        floats: { ...coverFloats, _HeightBlendSpread: 9.1 },
+        keywords: [RAMP_KEYWORD, "ENABLE_TERRAIN_TINT_ON"],
+      }),
+      { layers: [], normal: createTexel(0, 0, 0) },
+    );
+    const { colour } = read({ ...point, vertexColour: [1, 1, 0.75, 1] });
+
+    expect(colour.map((value) => Number(value.toFixed(3)))).toStrictEqual([0.828, 0.094, 0.094]);
   });
 });

@@ -58,14 +58,15 @@ const readMaterialPaint = async (
   }
   const normalName = textures[StoneShaderProperty.Normal]?.name;
   if (normalName) {
-    const [normal, thickness, ...layers] = await Promise.all(
+    const [diffuse, normal, thickness, ...layers] = await Promise.all(
       [
+        textures[StoneShaderProperty.Diffuse]?.name,
         normalName,
         textures[StoneShaderProperty.Thickness]?.name,
         ...STONE_LAYERS.map(({ texture }) => textures[texture]?.name),
       ].map((name) => readNamedTexture(name)),
     );
-    return createStonePaintReader(material, { layers, normal, thickness });
+    return createStonePaintReader(material, { diffuse, layers, normal, thickness });
   }
   const { covers, ...names } = getMaterialTextureNames(material);
   const [base, mask, room, roomTint, firstLayer, secondLayer, layerMask, ice] = await Promise.all(

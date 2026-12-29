@@ -1,22 +1,9 @@
 import { ShaderPropertyType } from "#src/models/genshinAssets/materials/ShaderPropertyType";
 import { createInt32 } from "#src/services/genshinAssets/materials/createInt32.test";
+import { createShaderProperty } from "#src/services/genshinAssets/materials/createShaderProperty.test";
 import { createString } from "#src/services/genshinAssets/materials/createString.test";
 import { parseShaderProperties } from "#src/services/genshinAssets/materials/parseShaderProperties";
 import { describe, expect, test } from "vitest";
-
-// The fixture is written in the layout the parser reads, from synthetic values only, so no game bytes are in the repo
-const property = (name: string, type: ShaderPropertyType, flags: number, attributes: string[]): Buffer =>
-  Buffer.concat([
-    createString(name),
-    createString("a"),
-    createInt32(attributes.length),
-    ...attributes.map((attribute) => createString(attribute)),
-    createInt32(type),
-    createInt32(flags),
-    Buffer.alloc(16),
-    createString(""),
-    createInt32(1),
-  ]);
 
 describe(parseShaderProperties, () => {
   test("reads each property's name, type and flags past its description, attributes and defaults", () => {
@@ -25,8 +12,8 @@ describe(parseShaderProperties, () => {
     const data = Buffer.concat([
       createString(""),
       createInt32(2),
-      property("_Tint", ShaderPropertyType.Color, 32, ["a"]),
-      property("_Knots", ShaderPropertyType.Vector, 0, []),
+      createShaderProperty("_Tint", ShaderPropertyType.Color, 32, ["a"]),
+      createShaderProperty("_Knots", ShaderPropertyType.Vector, 0),
       Buffer.from("DXBC"),
     ]);
 
