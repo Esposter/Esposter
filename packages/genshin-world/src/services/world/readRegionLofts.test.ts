@@ -2,6 +2,7 @@
 import { RegionId } from "#src/models/shared/RegionId";
 import { getGameDataRecord } from "#src/services/data/getGameDataRecord";
 import { readRegionLofts } from "#src/services/world/readRegionLofts";
+import { InvalidOperationError, Operation } from "@esposter/shared";
 import { getHostedAssetUrl } from "hosted-assets";
 import { describe, expect, test, vi } from "vitest";
 
@@ -49,9 +50,11 @@ describe(readRegionLofts, () => {
 
     const worker = new AnsweringWorker(new ErrorEvent("error", { message: "a" }));
 
-    await expect(readRegionLofts(() => worker, GAME_DATA_BASE_URL, RegionId.Snezhnaya)).rejects.toMatchObject({
-      message: `Invalid operation: Read, name: ${url}, a`,
-    });
+    await expect(
+      readRegionLofts(() => worker, GAME_DATA_BASE_URL, RegionId.Snezhnaya),
+    ).rejects.toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: ${new InvalidOperationError(Operation.Read, url, "a").message}]`,
+    );
     expect(worker.isTerminated).toBe(true);
   });
 
