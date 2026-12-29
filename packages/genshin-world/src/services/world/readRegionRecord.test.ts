@@ -4,6 +4,7 @@ import { regionGroundPaintSchema } from "#src/models/world/RegionGroundPaint";
 import { createWorldGroundPaint } from "#src/services/world/createWorldGroundPaint";
 import { readCatalogue } from "#src/services/world/readCatalogue";
 import { readRegionRecord } from "#src/services/world/readRegionRecord";
+import { setupRegionLofts } from "#src/services/world/setupRegionLofts.test";
 import { takeOne } from "@esposter/shared";
 import { GroundLayer } from "genshin-engine";
 import { computeOutlineDistance } from "genshin-engine/pure";
@@ -11,6 +12,7 @@ import { Color } from "three";
 import { assert, describe, expect, test } from "vitest";
 
 describe(readRegionRecord, () => {
+  const getRecord = setupRegionLofts();
   // The two sides of the city's main street and the palace over it, by the names the game gives their parts
   const STREET_AND_PALACE_PARTS = ["_Zuojiedao_", "_Youjiedao_", "_Chengbao_"];
   // The snow pines and the bare ones, by the names the game gives them
@@ -22,12 +24,9 @@ describe(readRegionRecord, () => {
   test("snezhnograd's main street is drawn in Everfrozen Earth", async () => {
     expect.hasAssertions();
 
-    const [record, { regions }] = await Promise.all([
-      readRegionRecord(GAME_DATA_LOCAL_BASE_URL, "snezhnaya", "lofts", loftsRecordSchema),
-      readCatalogue(GAME_DATA_LOCAL_BASE_URL),
-    ]);
+    const record = getRecord();
+    const { regions } = await readCatalogue(GAME_DATA_LOCAL_BASE_URL);
     const area = regions.flatMap(({ areas }) => areas).find(({ id }) => id === "everfrozen-earth");
-    assert.exists(record);
     assert.exists(area);
 
     for (const part of STREET_AND_PALACE_PARTS) {
@@ -39,22 +38,20 @@ describe(readRegionRecord, () => {
     }
   });
 
-  test("a factory stands among the nation's industrial landmarks", async () => {
+  test("a factory stands among the nation's industrial landmarks", () => {
     expect.hasAssertions();
 
-    const record = await readRegionRecord(GAME_DATA_LOCAL_BASE_URL, "snezhnaya", "lofts", loftsRecordSchema);
-    assert.exists(record);
+    const record = getRecord();
 
     // The city's boiler works and the chimneys over them
     for (const part of ["_Guolu_", "_Yancong_"])
       expect(record.placements.filter(({ mesh }) => mesh.includes(part))).not.toHaveLength(0);
   });
 
-  test("dark conifers stand on the peaks", async () => {
+  test("dark conifers stand on the peaks", () => {
     expect.hasAssertions();
 
-    const record = await readRegionRecord(GAME_DATA_LOCAL_BASE_URL, "snezhnaya", "lofts", loftsRecordSchema);
-    assert.exists(record);
+    const record = getRecord();
     const heights = record.placements.flatMap(({ mesh, position: [, y] }) => (PINE_REGEX.test(mesh) ? [y] : []));
     const cityHeight = Math.max(
       ...record.placements.flatMap(({ mesh, position: [, y] }) => (mesh.includes("_Zuojiedao_") ? [y] : [])),
@@ -72,11 +69,13 @@ describe(readRegionRecord, () => {
   test("a birch forest stands in snow", async () => {
     expect.hasAssertions();
 
-    const [record, groundPaint] = await Promise.all([
-      readRegionRecord(GAME_DATA_LOCAL_BASE_URL, "snezhnaya", "lofts", loftsRecordSchema),
-      readRegionRecord(GAME_DATA_LOCAL_BASE_URL, "snezhnaya", "ground-paint", regionGroundPaintSchema),
-    ]);
-    assert.exists(record);
+    const record = getRecord();
+    const groundPaint = await readRegionRecord(
+      GAME_DATA_LOCAL_BASE_URL,
+      "snezhnaya",
+      "ground-paint",
+      regionGroundPaintSchema,
+    );
     assert.exists(groundPaint);
     const birches = record.placements.filter(({ mesh }) => BIRCH_REGEX.test(mesh) && mesh.includes("_Bark_"));
     const [firstBirch] = birches;

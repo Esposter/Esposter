@@ -3,10 +3,9 @@ import type { Loft } from "genshin-engine";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
-import { loftsRecordSchema } from "#src/models/world/LoftsRecord";
 import { readRegionKresnikTorchLandmarks } from "#src/services/world/readRegionKresnikTorchLandmarks";
 import { readRegionLandmarkModels } from "#src/services/world/readRegionLandmarkModels";
-import { readRegionRecord } from "#src/services/world/readRegionRecord";
+import { setupRegionLofts } from "#src/services/world/setupRegionLofts.test";
 import { takeOne } from "@esposter/shared";
 import { assert, describe, expect, test } from "vitest";
 
@@ -15,6 +14,7 @@ const getBrightestGlow = (lofts: readonly Pick<Loft, "glow">[]): number =>
   Math.max(...lofts.map(({ glow: [red, green, blue] = [0, 0, 0] }) => 0.2126 * red + 0.7152 * green + 0.0722 * blue));
 
 describe(readRegionKresnikTorchLandmarks, () => {
+  const getRecord = setupRegionLofts();
   // The doors and windows of a village's houses, by the names the game gives them, and how far across a village reaches
   const HOUSE_REGEX = /_Build_Common_(?:Door|Window)_/u;
   const VILLAGE_METRES = 60;
@@ -39,13 +39,10 @@ describe(readRegionKresnikTorchLandmarks, () => {
   test("a village's torch is the brightest light at night", async () => {
     expect.hasAssertions();
 
-    const [torches, record] = await Promise.all([
-      readRegionKresnikTorchLandmarks(GAME_DATA_LOCAL_BASE_URL, "snezhnaya"),
-      readRegionRecord(GAME_DATA_LOCAL_BASE_URL, "snezhnaya", "lofts", loftsRecordSchema),
-    ]);
+    const record = getRecord();
+    const torches = await readRegionKresnikTorchLandmarks(GAME_DATA_LOCAL_BASE_URL, "snezhnaya");
     const models = await readRegionLandmarkModels(GAME_DATA_LOCAL_BASE_URL, torches);
     const model = models.get(LandmarkModelId.KresnikTorch);
-    assert.exists(record);
     assert.exists(model);
     const torchLofts = Object.values(model.parts).flatMap((part) => ("lofts" in part ? part.lofts : []));
     const villageGlows = torches.flatMap(({ position: { x, z } }) => {
