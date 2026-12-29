@@ -4,7 +4,7 @@ import { readQuests } from "#src/services/quest/readQuests";
 import { readQuestChaptersOrEmpty } from "#src/services/readQuestChaptersOrEmpty";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
-import { createMainQuest } from "#src/store/progression/quests.fixture";
+import { createInteractQuest, createMainQuest } from "#src/store/progression/quests.fixture";
 import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
 import { GameLanguage } from "genshin-text";
 import { describe, expect, test, vi } from "vitest";
@@ -62,6 +62,23 @@ describe(useWorldQuestsStore, () => {
       finishQuestCalls: onFinishQuest.mock.calls.length,
       questsInProgress: worldQuestsStore.questsInProgress,
     }).toStrictEqual({ finishedMainQuestIds: [7], finishQuestCalls: 1, questsInProgress: [] });
+  });
+
+  test("finishing the navigated quest leaves the next quest visible without navigating to it", () => {
+    expect.hasAssertions();
+
+    const { worldQuestsStore } = setUpQuests();
+    const other = createInteractQuest(8);
+    worldQuestsStore.quests = [QUEST, other];
+    worldQuestsStore.acceptQuest(other.id);
+    worldQuestsStore.trackedQuestId = QUEST.id;
+    worldQuestsStore.doQuestEvent({ kind: QuestObjectiveKind.GoTo, targetId: "0" });
+
+    expect({
+      target: worldQuestsStore.questTargetId,
+      tracked: worldQuestsStore.trackedQuestId,
+      visible: worldQuestsStore.trackerQuest?.id,
+    }).toStrictEqual({ target: "", tracked: "", visible: other.id });
   });
 
   test("a quest event for another target leaves the quest in progress", () => {

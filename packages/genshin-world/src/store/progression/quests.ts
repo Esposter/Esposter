@@ -96,7 +96,10 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
       const nextProgress = advanceQuest(quest, progress, questEvent);
       nextProgressMap.set(quest.id, nextProgress);
       achievementEvents.push(...getFinishedQuestEvents(quest, progress, nextProgress));
-      if (checkIsQuestFinished(quest, nextProgress)) completions.push([quest, progress, nextProgress]);
+      if (checkIsQuestFinished(quest, nextProgress)) {
+        if (quest.id === trackedQuestId.value) trackedQuestId.value = "";
+        completions.push([quest, progress, nextProgress]);
+      }
     }
     questProgressMap.value = startQuests(quests.value, nextProgressMap, questEvent, questChapters.value);
     // Reward listeners can trigger more events. They must see every completion from this action.

@@ -21,6 +21,14 @@ describe(getQuestCounter, () => {
     expect([getQuestCounter(step, [1, 1]), getQuestCounter(step, [])]).toStrictEqual(["(1/2)", "(0/2)"]);
   });
 
+  test("moves the counter to the next unfinished collection", () => {
+    expect.hasAssertions();
+
+    const objectives = [...step.objectives, { count: 3, kind: QuestObjectiveKind.Collect, targetIds: ["1"] }];
+
+    expect(getQuestCounter({ ...step, objectives }, [1, 2, 1])).toBe("(1/3)");
+  });
+
   test("shows nothing for a step with no objective counted past one", () => {
     expect.hasAssertions();
 

@@ -188,9 +188,25 @@ The quest screen's navigate button SHALL cancel the navigation of the quest alre
 - **WHEN** the player presses F on that quest
 - **THEN** the navigation is cancelled
 
+### Requirement: Navigation ends with the selected quest
+
+Completing a navigated quest SHALL clear the navigation selection.
+
+#### Scenario: Finishing a navigated quest
+
+- **GIVEN** two quests are in progress and the player is navigating to one of them
+- **WHEN** that quest finishes
+- **THEN** navigation ends and the tracker shows the remaining quest without selecting its destination
+
 ### Requirement: A navigated objective is marked by a beam from 50 metres off
 
 A navigated objective SHALL have a beam rising over its target, shown once the camera is 50 metres or more away from it.
+
+#### Scenario: Completing one of several objectives on a step
+
+- **GIVEN** the player is navigating to a step with several objectives
+- **WHEN** the first objective reaches its required count
+- **THEN** navigation points to the first unfinished objective on that step
 
 #### Scenario: Camera 50 metres away
 

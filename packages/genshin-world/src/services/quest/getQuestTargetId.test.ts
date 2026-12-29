@@ -26,6 +26,21 @@ describe(getQuestTargetId, () => {
     ]);
   });
 
+  test("keeps a partial target and moves past it once its count is met", () => {
+    expect.hasAssertions();
+
+    const objectives = [
+      { count: 2, kind: QuestObjectiveKind.Collect, targetIds: ["item"] },
+      { count: 1, kind: QuestObjectiveKind.GoTo, targetIds: ["place"] },
+    ];
+    const multi = createQuest({ steps: [{ id: "0", objectives, textId: "0" }] });
+
+    expect([
+      getQuestTargetId(multi, { objectiveCounts: [1], stepIndex: 0 }),
+      getQuestTargetId(multi, { objectiveCounts: [2], stepIndex: 0 }),
+    ]).toStrictEqual(["item", "place"]);
+  });
+
   test("sends any other objective to its target, and a quest past its last step nowhere", () => {
     expect.hasAssertions();
 
