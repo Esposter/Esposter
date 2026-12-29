@@ -262,6 +262,27 @@ describe(createMaterialPaintReader, () => {
     expect(readWindow?.(point).glow).toStrictEqual([0.25, 0.25, 0.25]);
   });
 
+  test("a lamp's main colour tints its paint and its light once, with a texture or none", () => {
+    expect.hasAssertions();
+
+    const material = createMaterial({
+      colors: { _Color: [0.5, 1, 1, 1], _DiffuseColor: [1, 1, 1, 1], _EmissionColor: [1, 1, 1, 1] },
+      floats: { _MulAlbedo: 1 },
+      keywords: ["ENABLE_SCENE_EMISSION"],
+      textures: { _DiffuseTex: slot },
+    });
+    const paints = [{ base: white }, {}].map((textures) => createMaterialPaintReader(material, textures)(point));
+
+    expect(paints.map(({ colour }) => colour)).toStrictEqual([
+      [0.5, 1, 1],
+      [0.5, 1, 1],
+    ]);
+    expect(paints.map(({ glow }) => glow)).toStrictEqual([
+      [0.5, 1, 1],
+      [0.5, 1, 1],
+    ]);
+  });
+
   test("a lamp whose flame stands inside it shows the flame's colour through its paint", () => {
     expect.hasAssertions();
 

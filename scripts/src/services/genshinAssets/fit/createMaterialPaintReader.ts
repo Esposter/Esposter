@@ -85,6 +85,8 @@ export const createMaterialPaintReader = (
     createCoverReader(material, coverLayer, covers[index] ?? {}),
   );
   const mainColour = getMainColour(material);
+  // What a material with no texture is painted in, white where the main colour is laid over the paint besides
+  const plainColour: Vector = BuildingShaderProperty.DiffuseTint in colors ? WHITE : [red, green, blue];
   // A lit window shows its room through its glass, the room's picture in its midnight tint and under its own light, and
   // Any other lamp gives off its emission. A room whose picture its material does not name is taken for white
   const isRoom = keywords.includes("ENABLE_INTERIORLIGHT_ON");
@@ -142,7 +144,7 @@ export const createMaterialPaintReader = (
     const { quadrant, sheetUv } = isSheet
       ? toSheet(point.uv)
       : { quadrant: "", sheetUv: isLayered ? point.uv : toTiled(point.uv) };
-    let colour: Vector = [red * opacity, green * opacity, blue * opacity];
+    let colour = mapVector((channel) => plainColour[channel] * opacity);
     if (base) {
       const baseSample = sampleLinearTexture(base, sheetUv);
       let tint = getDiffuseTint(baseSample.coverage);
@@ -162,7 +164,7 @@ export const createMaterialPaintReader = (
       bareShare *= 1 - cover.share;
     }
     const shownTile = 1 - bareShare < MAX_BARE_COVER_SHARE ? tile : undefined;
-    const shownColour = base ? multiply(colour, mainColour) : colour;
+    const shownColour = multiply(colour, mainColour);
     if (!isGlowing) return { colour: shownColour, glow: NONE, tile: shownTile };
     const maskShare = mask ? sampleSurfaceTexture(mask, sheetUv).coverage : 1;
     const light = isRoom ? roomGlow : getEmission(colour, point.vertexColour);
