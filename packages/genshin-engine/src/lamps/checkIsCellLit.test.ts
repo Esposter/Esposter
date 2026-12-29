@@ -25,4 +25,16 @@ describe(checkIsCellLit, () => {
     expect(checkIsCellLit(lamp, LAMP_CELL_SIZE * 2, 0, 0)).toBe(true);
     expect(checkIsCellLit(lamp, -LAMP_CELL_SIZE * 2, 0, 0)).toBe(false);
   });
+
+  test("a cube behind a narrow cone is lit only where it touches the lamp", () => {
+    expect.hasAssertions();
+
+    const lamp = createLamp({
+      cone: { direction: [1, 0, 0], innerCosine: 1, outerCosine: Math.cos(Math.PI / 6) },
+      reach: LAMP_CELL_SIZE * 2,
+    });
+
+    expect(checkIsCellLit(lamp, -LAMP_CELL_SIZE / 2, 0, 0)).toBe(true);
+    expect(checkIsCellLit(lamp, -LAMP_CELL_SIZE * 1.5, 0, 0)).toBe(false);
+  });
 });

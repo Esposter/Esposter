@@ -17,7 +17,11 @@ export const checkIsCellLit = ({ cone, reach }: Lamp, x: number, y: number, z: n
   if (!cone) return true;
   const [directionX, directionY, directionZ] = cone.direction;
   const along = x * directionX + y * directionY + z * directionZ;
-  const across = Math.sqrt(Math.max(x ** 2 + y ** 2 + z ** 2 - along ** 2, 0));
+  const distance = Math.hypot(x, y, z);
+  if (along >= cone.outerCosine * distance) return true;
+  const across = Math.sqrt(Math.max(distance ** 2 - along ** 2, 0));
   const outerSine = Math.sqrt(1 - MathUtils.clamp(cone.outerCosine, -1, 1) ** 2);
-  return cone.outerCosine * across - outerSine * along <= CELL_RADIUS;
+  // The cone's side starts at the lamp, so a middle that lies behind that start is nearest the lamp itself
+  const isNearestSide = cone.outerCosine * along + outerSine * across > 0;
+  return (isNearestSide ? cone.outerCosine * across - outerSine * along : distance) <= CELL_RADIUS;
 };
