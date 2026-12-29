@@ -110,8 +110,10 @@ flowchart TD
   K --> A
   A --> W
   W --> C{"a change, a grant, the autosave interval or the page left"}
-  C -->|"hidden or left: the journal written at once, then the save"| J["genshin-pending:{userId}:{sessionId}, the save"]
-  C -->|"signed in"| SV["one save at a time: the schema, the journal written with it, then genshin.saveGenshin"]
+  C -->|"signed in, including on exit"| VALID{"pending save passes the schema?"}
+  VALID -->|"no"| KEEP["keep the last valid recovery copy"]
+  VALID -->|"yes"| J["write genshin-pending:{userId}:{sessionId} when storage permits"]
+  J --> SV["one save at a time through genshin.saveGenshin"]
   C -->|"signed out"| LS["localStorage under the same schema"]
   SV -->|"CONFLICT"| R["replaced: the page stops saving and offers to take the game back"]
   RP["replaceSession UserEvent, the replacing session's id"] -->|"not this session"| R
@@ -130,9 +132,9 @@ For an accepted import, the page retains the guest's original JSON until the acc
 
 A signed-in start that fails does not fall back to the browser's copy. The page holds its loading screen and retries the start with backoff, doubling from a base to a cap, both named in `apps/web/app/services/genshin/constants.ts`, and the page's Retry cuts a wait short. Every attempt sends the page's one session id, so a retry of an attempt whose write landed is answered that attempt's start. The save loads in the background. The timer, a manual retry and cancellation each release the timer and abort listener for that wait. A failure received after cancellation starts no further wait.
 
-The save a page has not had acknowledged is kept in a journal under the account and the session that holds it, `genshin-pending:{userId}:{sessionId}` `apps/web/app/services/shared/LocalStorageKey.ts`, in the save's own schema. Each save is written to the journal before it is sent, and the journal is written at once when the page is hidden or left, and cleared once the account acknowledges the save. So the journal is never older than the save the account may hold under that session. The next start reads the journal of the session it replaced from the browser as it answers, rather than from a copy the page kept, since another window of the browser may have written it since, and adopts it.
+The save a page has not had acknowledged is kept in a journal under the account and the session that holds it, `genshin-pending:{userId}:{sessionId}` `apps/web/app/services/shared/LocalStorageKey.ts`, in the save's own schema. The same schema check guards uploads and journal writes, including when a reply arrives or the page closes. An invalid change leaves the previous recovery copy intact. The page tries to write each valid pending save before sending it and clears the journal when the account acknowledges the latest save. A storage failure still allows the upload. The next start reads the journal of the session it replaced from the browser as it answers, rather than from a copy the page kept, since another window of the browser may have written it since, and adopts it.
 
-The page writes the latest pending save directly to browser storage on teardown because Vue has already stopped its storage watcher by then. Saving touches only the page's own key, so a delayed acknowledgement or a replaced page's late write cannot reach the journal of the page holding the lease. One key per account was rejected: a page then has to tell whether the journal it finds is from a session before or after its own, and session ids cannot say, since a page whose failed start was retried takes the lease from a page that opened after it.
+The page writes a valid pending save directly to browser storage on teardown because Vue has already stopped its storage watcher by then. Saving touches only the page's own key, so a delayed acknowledgement or a replaced page's late write cannot reach the journal of the page holding the lease. One key per account was rejected: a page then has to tell whether the journal it finds is from a session before or after its own, and session ids cannot say, since a page whose failed start was retried takes the lease from a page that opened after it.
 
 Sending a save invalidates the page's comparison with the last acknowledged value. The write may land even if its reply is lost, so an undo to that earlier value must also be journaled and sent. The next acknowledgement supplies the new baseline.
 

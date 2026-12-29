@@ -288,19 +288,14 @@ describe(useGenshinSave, () => {
     expect(getItem(previousKey)).toBe(journalJson);
   });
 
-  test.each([
-    ["another change", { ...journalSave, adventureExp: 2 }],
-    ["an undo to the last acknowledged save", EMPTY_GENSHIN_SAVE],
-  ] as const)("leaving during a save journals %s before the first save answers", async (_change, latest) => {
-    expect.hasAssertions();
-
+  const leaveDuringSave = async (latest: GenshinSave, finish: typeof saveResult) => {
     const sent = Promise.withResolvers<void>();
     const reply = Promise.withResolvers<void>();
     trpcMsw.genshin.startGenshin.mutation(() => startResult());
     trpcMsw.genshin.saveGenshin.mutation(async () => {
       sent.resolve();
       await reply.promise;
-      return saveResult();
+      return finish();
     });
     const page = await mountGenshinSave();
     await until(page.isSaveLoaded).toBe(true);
@@ -315,9 +310,32 @@ describe(useGenshinSave, () => {
     const onLeave = localStorage.getItem(key);
     reply.resolve();
     await saving;
+    return { afterReply: localStorage.getItem(key), onLeave };
+  };
+
+  test.each([
+    ["another change", { ...journalSave, adventureExp: 2 }],
+    ["an undo to the last acknowledged save", EMPTY_GENSHIN_SAVE],
+  ] as const)("leaving during a save journals %s before the first save answers", async (_change, latest) => {
+    expect.hasAssertions();
+
+    const { afterReply, onLeave } = await leaveDuringSave(latest, saveResult);
 
     expect(onLeave).toBe(JSON.stringify(latest));
-    expect(localStorage.getItem(key)).toBeNull();
+    expect(afterReply).toBeNull();
+  });
+
+  test("an invalid change cannot replace the last recoverable save on exit or after a failed upload", async () => {
+    expect.hasAssertions();
+
+    const failUpload = vi.fn(() => {
+      throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+    });
+    const { afterReply, onLeave } = await leaveDuringSave({ ...journalSave, adventureExp: -1 }, failUpload);
+
+    expect(failUpload).toHaveBeenCalledOnce();
+    expect(onLeave).toBe(JSON.stringify(journalSave));
+    expect(afterReply).toBe(JSON.stringify(journalSave));
   });
 
   // The lease order is the server's, not the session ids': a page whose failed start was retried takes the lease from a

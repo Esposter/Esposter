@@ -134,16 +134,23 @@ export const useGenshinSave = async () => {
   const retryStart = () => {
     retryStartNow?.();
   };
-  // The journal holds the save the account has not acknowledged, and is cleared once it has. A page can be closed the
-  // Moment it is hidden, so the journal is written at once rather than sent, and the next start adopts it only when it
-  // Replaced the session that wrote it. Each save is journaled before it is sent, so the journal is never older than a
-  // Save the account may hold. Its key is this session's own, so a page that lost the lease can never write over or
-  // Clear the journal of the page holding it
-  const updateJournal = (save?: GenshinSave) => {
+  // The page can close as soon as it is hidden. Write synchronously under this session's key so a late reply
+  // cannot clear another session's save. A full browser must still let the account save go through.
+  const syncJournal = (serializedSave?: string) => {
+    if (!sessionId || !isSaveLoaded.value || isReplaced.value) return;
+
+    // Teardown and a late reply can both see a newer change. Only a valid save may replace the recovery copy.
+    const saveJson = serializedSave ?? JSON.stringify(latestSave);
+    const pending = saveJson === persistedJson ? undefined : genshinSaveSchema.safeParse(latestSave);
+    if (pending && !pending.success) {
+      console.error(pending.error);
+      createAlert(z.prettifyError(pending.error), "error");
+      return;
+    }
     getResult(() => {
       const storage = window.localStorage;
       const journalKey = LocalStorageKey.GenshinPending(accountUserId, sessionId);
-      if (save) storage.setItem(journalKey, JSON.stringify(save));
+      if (pending) storage.setItem(journalKey, saveJson);
       else storage.removeItem(journalKey);
       // A failed write leaves the adopted copy in place until a later write or the account's acknowledgement.
       if (adoptedJournalKey) {
@@ -151,6 +158,7 @@ export const useGenshinSave = async () => {
         adoptedJournalKey = undefined;
       }
     }).orTee(console.error);
+    return pending?.data;
   };
   const readJournalKeys = () =>
     getResult(() => {
@@ -159,33 +167,21 @@ export const useGenshinSave = async () => {
     })
       .orTee(console.error)
       .unwrapOr([]);
-  const syncJournal = () => {
-    if (!sessionId || !isSaveLoaded.value || isReplaced.value) return;
-
-    updateJournal(JSON.stringify(latestSave) === persistedJson ? undefined : latestSave);
-  };
   // One save at a time: a save requested while one is in flight is sent once after it settles, carrying the newest save
   // And the ETag that save acknowledged, so the page never sends a save over one it has not heard back about
   const sendSave = async () => {
-    const save = latestSave;
-    const saveJson = JSON.stringify(save);
     if (!isSaveLoaded.value || isReplaced.value) return;
+    const saveJson = JSON.stringify(latestSave);
     if (saveJson === persistedJson) {
       acknowledgeGuestSave();
       return;
     }
     if (!sessionId) {
-      if (saveToLocalStorage(genshinLocalSave.key, genshinLocalSave.schema, save)) persistedJson = saveJson;
+      if (saveToLocalStorage(genshinLocalSave.key, genshinLocalSave.schema, latestSave)) persistedJson = saveJson;
       return;
     }
-    // A save the schema refuses is not sent and is never marked saved: it is logged and shown, and is sent again only
-    // Once it changes
-    const parsedResult = genshinSaveSchema.safeParse(save);
-    if (!parsedResult.success) {
-      console.error(parsedResult.error);
-      createAlert(z.prettifyError(parsedResult.error), "error");
-      return;
-    }
+    const save = syncJournal(saveJson);
+    if (!save) return;
     if (etag === undefined) {
       const missingEtagError = new InvalidOperationError(
         Operation.Update,
@@ -201,10 +197,8 @@ export const useGenshinSave = async () => {
     const sentAt = Date.now();
     // The write may land even if the reply is lost. An undo to the previous value must also be journaled and sent.
     persistedJson = undefined;
-    updateJournal(save);
     const outcome = await executeMutation(
-      () =>
-        $trpc.genshin.saveGenshin.mutate({ etag: currentEtag, save: parsedResult.data, sessionId: currentSessionId }),
+      () => $trpc.genshin.saveGenshin.mutate({ etag: currentEtag, save, sessionId: currentSessionId }),
       {
         // The etag this save answers is the one the next save is conditioned on, and the single flight holds that next
         // Save until it arrives, so the answer is awaited

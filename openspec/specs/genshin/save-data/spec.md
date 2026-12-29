@@ -113,7 +113,7 @@ A start retried under the same session SHALL be answered by the start that its f
 
 ### Requirement: An unacknowledged save is journaled and adopted by the same session's next start
 
-A save the server has not acknowledged SHALL be kept in the browser under the account, and the next start SHALL adopt it only when it replaced the session that wrote it.
+The browser SHALL keep the newest valid unacknowledged save under the account. The next start SHALL adopt it only when it replaced the session that wrote it.
 
 #### Scenario: A hidden page keeps its unsent save
 
@@ -125,9 +125,16 @@ A save the server has not acknowledged SHALL be kept in the browser under the ac
 
 - **GIVEN** the player made another change while the first save was in flight
 - **WHEN** the page unmounts
-- **THEN** the journal SHALL contain the newest change before the first save answers
+- **THEN** the journal SHALL contain the newest valid change before the first save answers
 - **AND** this includes undoing the change back to the last acknowledged save
 - **AND** the journal SHALL clear when the server acknowledges the newest change
+
+#### Scenario: A later change fails validation while an upload is pending
+
+- **GIVEN** the browser holds a valid save that the server has yet to acknowledge
+- **WHEN** the player leaves with an invalid change and the pending upload fails
+- **THEN** both page teardown and the failed upload leave the valid recovery copy intact
+- **AND** the client never sends the invalid change
 
 #### Scenario: Another session writes a journal before an acknowledgement
 
