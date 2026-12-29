@@ -45,6 +45,7 @@ describe("regionData", () => {
   const REGION_DIRECTORY = join(import.meta.dirname, "../../data/regions");
   let filenames: string[];
   let loadedRegions: RegionData[];
+
   beforeAll(async () => {
     // Exclude landmark files and provenance sidecars.
     filenames = (await readdir(REGION_DIRECTORY)).filter((filename) => /^[^.]+\.json$/u.test(filename));

@@ -44,10 +44,12 @@ describe(useWorldQuestTargets, () => {
     const { mapCamera, regionDataMap, visits } = setUpTargets();
     regionDataMap.set(region.id, region);
     await nextTick();
+
     expect(visits).toStrictEqual([]);
 
     mapCamera.value = { ...mapCamera.value };
     await nextTick();
+
     expect(visits).toStrictEqual([visit]);
   });
 
@@ -61,6 +63,7 @@ describe(useWorldQuestTargets, () => {
     await nextTick();
     regionDataMap.set(region.id, region);
     await nextTick();
+
     expect(visits).toStrictEqual([visit]);
 
     const neighbour = createRegionData({ goToPlaces: [], id: RegionId.Liyue });
