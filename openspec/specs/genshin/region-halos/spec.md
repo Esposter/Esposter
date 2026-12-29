@@ -49,9 +49,15 @@ Each halo SHALL take the colour, the strength, the share of the fog and the fade
 - **WHEN** its light is read
 - **THEN** its colour is multiplied by the ramp's midnight
 
-### Requirement: Each kind of halo is drawn by its own material
+### Requirement: Each halo is drawn as its kind is
 
 A region's halos SHALL be drawn by the kind the game draws each in: whether it adds its light or covers what is behind it, whether it turns to the camera, and whether it goes out past a distance.
+
+#### Scenario: Draws halos of every kind together, each as its own kind is
+
+- **GIVEN** a disc that covers what is behind it and one that turns to the camera and goes out past a distance
+- **WHEN** they are drawn
+- **THEN** each keeps its own kind's measures
 
 #### Scenario: A disc blended over what is behind it covers it
 

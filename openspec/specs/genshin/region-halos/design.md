@@ -12,35 +12,36 @@ flowchart TD
   RAMP["Its ramp through the day, at midnight"] --> LIGHT
   KIND --> REC["The region's halos record"]
   LIGHT --> REC
-  REC --> MESH["One mesh a kind, of one quad a disc and two a ray, spread in the shader"]
+  REC --> MESH["One mesh a region, of one quad a disc and two a ray, spread in the shader"]
   HAZE["The world's haze, from the eye to the halo"] --> MESH
 ```
 
 - **Each disc has a light of its own.** Nearly every disc is drawn in one of a few materials whose saved colour is white, and what it shows is in the game's own tables of what a placement sets (`openspec/specs/genshin/game-data-formats/design.md`, "The open world"). The witness draws such a placement in a material of its own (`applyPlacementValues`), so the fit reads a disc's light as it reads any material's (`toHaloLight`). A lamp's glow is warm there, and the mist beside it may be blue.
 - **The material is the game's glow program.** The light falls off from the disc's middle by a curve fitted to the glow texture. It fades over the metres to whatever stands behind it, as the camera comes close, as one that does not turn to the camera is seen edge on, and, for the great disc, past a far distance. A disc may also shrink to nothing as the camera nears it (`createHaloMaterial`).
 - **A ray is two sheets that cross along it.** Its material adds an even light and streaks that drift across it, both under a ramp along its length, and fades it out at its sides, its foot and its head (`createBeamLightNode`). The strengths and the tilings are the material's own (`HaloBeam`), and the shapes of the streaks and the ramp are curves fitted to the game's two textures, so neither texture ships. Everything else a ray does, its colour, its fades and its haze, it does as a disc does, but that the camera nears it point by point and not as a whole.
-- **A kind is what a draw cannot mix.** The record groups the halos by what is one for a whole draw (`toHaloMaterial`): most add their light, some cover what is behind them, some turn to the camera, and the rays are kinds of their own by their streaks and their ramp. Everything else is an attribute of each halo's corners (`createHaloGeometry`), so a few hundred lights are a handful of draws.
+- **Every kind is one draw.** The record groups the halos by how the game's material draws them (`toHaloMaterial`): most add their light, some cover what is behind them, some turn to the camera, and the rays are kinds of their own by their streaks and their ramp. A halo carries its kind's measures on its corners beside its own (`HaloAttribute`), so a region's few hundred lights are one mesh in one material. A light laid already multiplied by its strength covers what is behind it by its alpha, so one that only adds has none, and the two blend alike.
+- **The program is built while the world loads.** A kind that was a program of its own held the graphics card for tens of milliseconds as its region arrived. `WorldHalos` keeps the one material for every region and draws a halo of no size in it until the world is shown (`HALO_STAND_IN_GROUPS`), so the first region to arrive builds nothing.
 - **A disc is hazed on its own way to the eye.** The game passes each disc through its fog by the disc's own share, so a far one glows in the fog's colour and hardly its own. The world lays its haze over the finished frame by what stands behind each pixel, so the disc's own haze is added in its material, and its light is raised by as much as that later pass hides. Both read one computation (`createHazeNodes`).
 - **The halos are lit as the lamps are.** They follow the lamps' strength through the day, and a day has none.
 
 ## Key files
 
-| File                                                               | Role                                                                       |
-| :----------------------------------------------------------------- | :------------------------------------------------------------------------- |
-| `scripts/src/services/genshinAssets/fit/createRegionHalosFit.ts`   | A region's halos, from its witness                                         |
-| `scripts/src/services/genshinAssets/fit/toHaloLight.ts`            | A disc's light and fades, from its material                                |
-| `scripts/src/services/genshinAssets/fit/toHaloMaterial.ts`         | How a kind of disc is drawn                                                |
-| `scripts/src/services/genshinAssets/scene/applyPlacementValues.ts` | A placement's own values, held in a material of its own                    |
-| `packages/genshin-world/src/components/World/Halos/Index.vue`      | A region's halos, drawn while it is in reach                               |
-| `packages/genshin-engine/src/atmosphere/createHaloGeometry.ts`     | The halos of one kind as one geometry, a quad a disc and two crossed a ray |
-| `packages/genshin-engine/src/nodes/createHaloMaterial.ts`          | The material the halos of one kind are drawn in                            |
-| `packages/genshin-engine/src/nodes/createBeamLightNode.ts`         | A ray's light, along it and across it                                      |
-| `packages/genshin-engine/src/post/createHazeNodes.ts`              | The haze between the eye and a point, for both readers                     |
+| File                                                               | Role                                                                     |
+| :----------------------------------------------------------------- | :----------------------------------------------------------------------- |
+| `scripts/src/services/genshinAssets/fit/createRegionHalosFit.ts`   | A region's halos, from its witness                                       |
+| `scripts/src/services/genshinAssets/fit/toHaloLight.ts`            | A disc's light and fades, from its material                              |
+| `scripts/src/services/genshinAssets/fit/toHaloMaterial.ts`         | How a kind of disc is drawn                                              |
+| `scripts/src/services/genshinAssets/scene/applyPlacementValues.ts` | A placement's own values, held in a material of its own                  |
+| `packages/genshin-world/src/components/World/Halos/Index.vue`      | The halos of the regions in reach, and the one material they share       |
+| `packages/genshin-engine/src/atmosphere/createHaloGeometry.ts`     | Halos of every kind as one geometry, a quad a disc and two crossed a ray |
+| `packages/genshin-engine/src/nodes/createHaloMaterial.ts`          | The one material halos of every kind are drawn in                        |
+| `packages/genshin-engine/src/nodes/createBeamLightNode.ts`         | A ray's light, along it and across it                                    |
+| `packages/genshin-engine/src/post/createHazeNodes.ts`              | The haze between the eye and a point, for both readers                   |
 
 ## Decisions
 
 - **The game's own light for each disc over the colour of the lit parts round it.** The borrowed colour made two wide discs over the palace square warm, which the game sets blue, and they washed the houses under them. No rule over the neighbours can tell the two apart.
-- **One mesh of quads a kind over an instanced one, or one mesh for all.** A region has a few hundred discs of a handful of kinds. Discs that cover and discs that add cannot share a draw.
+- **One mesh for every kind over a mesh a kind.** A mesh a kind is a program a kind, each built on the frame its region is first drawn. What parted them, whether a disc covers or adds, is a blend one material holds once its light is multiplied beforehand.
 - **A ramp read at midnight over one run through the day.** The discs are lit only while the lamps are, and the ramps hold one colour through the night.
 
 - **A ray as a kind of halo over a pass of its own.** The post chain's god rays march the sun's shadow, and the city's are sheets the game hangs by hand, lit in colours the sun never has. They share their placement, light, fades and haze with the discs, so only the light along a ray is theirs alone.

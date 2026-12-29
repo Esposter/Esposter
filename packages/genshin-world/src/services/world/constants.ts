@@ -1,3 +1,6 @@
+import type { LoadedRegion } from "#src/models/world/LoadedRegion";
+import type { HaloGroup } from "genshin-engine";
+
 // The region whose ground is the world's base, read whole and laid over by none of the others
 export const WINDRISE_GROUND_REGION = "windrise";
 // The colour a rock is drawn in: its record carries none, so a neutral stone grey stands in until a rock's colour is
@@ -10,3 +13,29 @@ export const GROUND_BLEND_WIDTH = 6;
 // The quarter indices a joined group names on its level
 export const GROUND_KEY_SEPARATOR = "/";
 export const GROUND_GROUP_SEPARATOR = "-";
+// One halo of no size, whose drawing shows nothing
+export const HALO_STAND_IN_GROUPS: readonly HaloGroup[] = [
+  {
+    halos: [
+      {
+        color: [0, 0, 0],
+        depthFade: 0,
+        edgeFade: 0,
+        edgePower: 0,
+        hazeShare: 0,
+        nearFade: { length: 0, start: 0 },
+        opacity: 0,
+        position: [0, 0, 0],
+        rotation: [0, 0, 0, 1],
+        scale: [0, 0, 0],
+        sizeFade: { length: 0, start: 0 },
+      },
+    ],
+    material: {},
+  },
+];
+// A bank of one cloud of no size and no painting, whose drawing shows nothing
+export const CLOUD_BANK_STAND_IN: NonNullable<LoadedRegion["cloudBank"]> = {
+  aspect: 1,
+  sprites: [{ lit: [], outline: [] }],
+};

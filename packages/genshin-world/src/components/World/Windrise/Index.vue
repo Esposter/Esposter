@@ -554,7 +554,12 @@ defineExpose({
   <SceneObject :object="sun.target" />
   <SceneObject :object="hemisphere" />
   <!-- The sky's own, which keep their distance from the eye, so outside the floating origin's group -->
-  <WorldCloudBanks :cover="witness?.isAlone.value ? 0 : cloudBankCover" :region-data-map :sky-uniforms />
+  <WorldCloudBanks
+    :cover="witness?.isAlone.value ? 0 : cloudBankCover"
+    :is-world-ready
+    :region-data-map
+    :sky-uniforms
+  />
   <SceneObject v-if="witness" :object="witness.parts" />
   <!-- Everything placed in the world is in this group, which the floating origin offsets -->
   <WorldOriginGroup :group="worldGroup">
@@ -670,9 +675,7 @@ defineExpose({
       />
     </SceneGroup>
     <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Halos)" :user-data="halosUserData">
-      <template v-for="[regionId, { haloGroups }] of regionDataMap" :key="regionId">
-        <WorldHalos v-if="haloGroups.length > 0" :fog-uniforms :halo-groups :light-uniforms />
-      </template>
+      <WorldHalos :fog-uniforms :is-world-ready :light-uniforms :region-data-map />
     </SceneGroup>
     <!-- The plants the game places round the oak, instanced once per prefab, drawn as the grass family alone where
       the witness does not -->

@@ -1,3 +1,4 @@
+import type { DistanceFade } from "#src/models/atmosphere/DistanceFade";
 import type { LightningBoltOptions } from "#src/models/atmosphere/LightningBoltOptions";
 import type { LightningFlashPulse } from "#src/models/atmosphere/LightningFlashPulse";
 import type { PrecipitationSettings } from "#src/models/atmosphere/PrecipitationSettings";
@@ -161,15 +162,11 @@ export const BEAM_STREAK_WAVES: readonly { count: number; drift: number; swing: 
 export const BEAM_STREAK_DRIFT = 0.03;
 // The metres a halo's fade is taken to be at the least, so one no metres long steps in place of dividing by nothing
 export const HALO_MIN_FADE = 1e-4;
+// Where a halo that never fades out as the camera leaves it is taken to start to, in metres, past any the world draws
+export const HALO_ENDLESS_FADE: DistanceFade = { length: 0, start: 1e9 };
 // How bright one of the game's own light is in our scene, for a halo's. Provisional: measured over both of
 // Snezhnograd's references, the palace's and the city's, since our night is lit to the screen's colours and not by the
 // Game's numbers
 export const HALO_LIGHT_SCALE = 0.15;
 // The least of a halo the frame's haze is taken to leave, so none is brightened without end to make up for it
 export const HALO_MIN_CLEARNESS = 0.05;
-export const HALO_COLOR_ATTRIBUTE = "haloColor";
-export const HALO_CORNER_ATTRIBUTE = "haloCorner";
-export const HALO_FADE_ATTRIBUTE = "haloFade";
-export const HALO_RIGHT_ATTRIBUTE = "haloRight";
-export const HALO_SOFTNESS_ATTRIBUTE = "haloSoftness";
-export const HALO_UP_ATTRIBUTE = "haloUp";

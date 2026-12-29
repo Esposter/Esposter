@@ -78,7 +78,8 @@ export const createCloudBandSprite = (
   const cells = new InstancedBufferAttribute(new Float32Array(clouds.length * 2), 2);
   const ranks = new InstancedBufferAttribute(new Float32Array(clouds.length), 1);
   const cover = uniform(1);
-  const mask = texture(atlas, uv().add(instancedBufferAttribute(cells)).div(columns));
+  // The atlas's width is a uniform, so a band of any atlas is the one program
+  const mask = texture(atlas, uv().add(instancedBufferAttribute(cells)).div(uniform(columns)));
   const place = instancedBufferAttribute<"vec3">(positions);
   const direction = modelWorldMatrix.mul(vec4(place, 1)).xyz.sub(cameraPosition).normalize();
   const elevation = asin(clamp(direction.y, -1, 1)).mul(2 / Math.PI);

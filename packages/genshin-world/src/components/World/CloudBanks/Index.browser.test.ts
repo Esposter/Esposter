@@ -34,12 +34,13 @@ describe("worldCloudBanksScene", () => {
       h(ScenePerspectiveCamera, { position }),
       h(CloudBanksScene, {
         cover: 1,
+        isWorldReady: true,
         regionDataMap: new Map([[RegionId.Mondstadt, { ...createLoadedRegion(RegionId.Mondstadt), cloudBank }]]),
         skyUniforms: createSkyUniforms(),
       }),
       h(frameProbe),
     );
-    const banks = scene.children.find((child): child is Sprite => child instanceof Sprite);
+    const banks = scene.children.find((child): child is Sprite => child instanceof Sprite && child.visible);
 
     assert.exists(banks);
 
@@ -58,12 +59,13 @@ describe("worldCloudBanksScene", () => {
     const { scene, screen } = await mountScene(
       h(CloudBanksScene, {
         cover: 0,
+        isWorldReady: true,
         regionDataMap: new Map([[RegionId.Mondstadt, createLoadedRegion(RegionId.Mondstadt)]]),
         skyUniforms: createSkyUniforms(),
       }),
     );
 
-    expect(scene.children).toHaveLength(0);
+    expect(scene.children.filter(({ visible }) => visible)).toStrictEqual([]);
 
     await screen.unmount();
   });
