@@ -81,7 +81,7 @@ describe(pickUpMaterialSource, () => {
       quickSwapItemIds: [],
     });
     expect(pickUp.overflow).toBe(0);
-    expect(pickUp.isPicked).toBe(true);
+    expect(pickUp.pickedItemId).toBe(itemId);
   });
 
   test("a bag with no room for the item keeps the source in the world and counts it as overflow", () => {
@@ -101,6 +101,6 @@ describe(pickUpMaterialSource, () => {
 
     expect(pickUp.inventory).toStrictEqual(EMPTY_INVENTORY);
     expect(pickUp.overflow).toBe(1);
-    expect(pickUp.isPicked).toBe(false);
+    expect(pickUp.pickedItemId).toBeUndefined();
   });
 });

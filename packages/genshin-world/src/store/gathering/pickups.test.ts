@@ -1,12 +1,18 @@
 import type { MaterialData } from "#src/models/inventory/MaterialData";
+import type { QuestEvent } from "#src/models/quest/QuestEvent";
 import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
 import type { WorldSessionContext } from "#src/models/world/WorldSessionContext";
 import type { WorldStaticTables } from "#src/models/world/WorldStaticTables";
 
+import { GatheringRespawn } from "#src/models/gathering/GatheringRespawn";
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
+import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { RegionId } from "#src/models/shared/RegionId";
+import { readGatheringItems } from "#src/services/gathering/readGatheringItems";
+import { readMondstadtGatheringPlaces } from "#src/services/gathering/readMondstadtGatheringPlaces";
 import { MORA_ITEM_ID } from "#src/services/inventory/constants";
+import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
@@ -14,10 +20,21 @@ import { ID_SEPARATOR } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { describe, expect, test, vi } from "vitest";
 
+vi.mock(import("#src/services/gathering/readGatheringItems"));
+vi.mock(import("#src/services/gathering/readMondstadtGatheringPlaces"));
+
 describe(useWorldPickupsStore, () => {
   const SOURCE = { id: "a", position: { x: 1, z: 2 } };
   const MORA_COUNT = 1;
   const GROUND_HEIGHT = 1;
+  const material: MaterialData = {
+    id: 1,
+    materialType: MaterialType.Exchange,
+    nameTextId: "1",
+    rank: 1,
+    rarity: 1,
+    stackLimit: 99,
+  };
 
   const setUpPickups = (
     regionMaterialSourceMap = new Map<RegionId, MaterialSourcePlace[]>(),
@@ -59,6 +76,7 @@ describe(useWorldPickupsStore, () => {
     const [worldDrop] = worldPickupsStore.worldDrops;
     if (!worldDrop) throw new Error(" ");
     worldPickupsStore.pickUpWorldDrop(worldDrop);
+    worldPickupsStore.pickUpWorldDrop(worldDrop);
 
     expect({
       drops: worldPickupsStore.worldDrops,
@@ -67,24 +85,39 @@ describe(useWorldPickupsStore, () => {
     }).toStrictEqual({ drops: [], mora: MORA_COUNT, told: 1 });
   });
 
+  test("a stale gathering prompt cannot give a second item or advance a quest twice", async () => {
+    expect.hasAssertions();
+
+    vi.mocked(readGatheringItems).mockResolvedValue([{ ...material, respawn: GatheringRespawn.Daily }]);
+    vi.mocked(readMondstadtGatheringPlaces).mockResolvedValue([{ ...SOURCE, kind: material.id }]);
+    let now = Temporal.Instant.fromEpochMilliseconds(0);
+    const { worldPickupsStore, worldSessionStore } = setUpPickups(undefined, {
+      getWorldNow: () => now,
+      nameText: { "1": "Mint" },
+    });
+    const onQuestEvent = vi.fn<(event: QuestEvent) => void>();
+    worldSessionStore.events.on("questEvent", onQuestEvent);
+    worldSessionStore.markWorldReady();
+    await flushReads();
+    worldPickupsStore.pickUpGatheringPlace(SOURCE.id);
+    worldPickupsStore.pickUpGatheringPlace(SOURCE.id);
+
+    expect(worldSessionStore.inventory.items[0]?.quantity).toBe(1);
+    expect(onQuestEvent).toHaveBeenCalledExactlyOnceWith({
+      kind: QuestObjectiveKind.Collect,
+      targetId: String(material.id),
+    });
+
+    now = now.add({ hours: 24 });
+    worldPickupsStore.pickUpGatheringPlace(SOURCE.id);
+    expect(worldSessionStore.inventory.items[0]?.quantity).toBe(2);
+  });
+
   test("a material source picked up goes into the bag and leaves the world, in whichever region it lies", () => {
     expect.hasAssertions();
 
-    const MATERIAL_ITEM_ID = 1;
-    const CRAB = { id: "", kind: { hasStandIn: true, itemId: MATERIAL_ITEM_ID }, position: { x: 1, z: 2 } };
-    const materialDataMap = new Map<number, MaterialData>([
-      [
-        MATERIAL_ITEM_ID,
-        {
-          id: MATERIAL_ITEM_ID,
-          materialType: MaterialType.Exchange,
-          nameTextId: "1",
-          rank: 1,
-          rarity: 1,
-          stackLimit: 1,
-        },
-      ],
-    ]);
+    const CRAB = { id: "crab", kind: { hasStandIn: true, itemId: material.id }, position: { x: 1, z: 2 } };
+    const materialDataMap = new Map([[material.id, material]]);
     // The source lies in the second region, so a pick up that reads only the first region would miss it
     const { worldPickupsStore, worldSessionStore } = setUpPickups(
       new Map([
@@ -94,8 +127,15 @@ describe(useWorldPickupsStore, () => {
       { materialDataMap, nameText: { "1": "Crab" } },
     );
     const sourceIdsBefore = worldPickupsStore.materialSources.map(({ id }) => id);
+    const onQuestEvent = vi.fn<(event: QuestEvent) => void>();
+    worldSessionStore.events.on("questEvent", onQuestEvent);
+    worldPickupsStore.pickUpMaterialSourcePlace(CRAB.id);
     worldPickupsStore.pickUpMaterialSourcePlace(CRAB.id);
 
+    expect(onQuestEvent).toHaveBeenCalledExactlyOnceWith({
+      kind: QuestObjectiveKind.Collect,
+      targetId: String(material.id),
+    });
     expect({
       after: worldPickupsStore.materialSources,
       before: sourceIdsBefore,

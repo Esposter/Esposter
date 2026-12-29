@@ -4,6 +4,16 @@ Genshin's quests as built (the five kinds are `packages/genshin-world/src/models
 
 ## Requirements
 
+### Requirement: Collection objectives count successful pickups
+
+The world SHALL report items taken from gathering points, material sources and loose drops to collection objectives only when the bag or wallet accepts them.
+
+#### Scenario: A picked material source advances a matching objective once
+
+- **GIVEN** the player has a collection objective for a material
+- **WHEN** the player picks up a source of that material and repeats the same pickup
+- **THEN** the item enters the bag once and the objective advances once
+
 ### Requirement: A quest is one of five kinds, a run of steps with objectives
 
 A quest SHALL be one of the game's five kinds, holding ordered steps, each with the objectives it asks of the Traveler: go to, talk to, defeat, collect or interact.

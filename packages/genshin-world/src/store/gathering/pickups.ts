@@ -59,6 +59,12 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const gatheringPlaces = shallowRef<GatheringPlace[]>([]);
   const idGatheringItemMap = computed(() => new Map(gatheringItems.value.map((item) => [item.id, item] as const)));
   const gatheringPlaceIdPickedAtMap = shallowRef<ReadonlyMap<string, Temporal.Instant>>(new Map());
+  const getStandingItem = ({ id, kind }: GatheringPlace, now: Temporal.Instant) => {
+    const item = idGatheringItemMap.value.get(kind);
+    return item && checkIsGatheringPlaceStanding(gatheringPlaceIdPickedAtMap.value.get(id), item.respawn, now)
+      ? item
+      : undefined;
+  };
   // The scene's region material source map, read where the sources are derived, since the scene mounts after the
   // Session starts
   const getRegionMaterialSourceMap = shallowRef<() => ReadonlyMap<RegionId, MaterialSourcePlace[]> | undefined>();
@@ -93,14 +99,15 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     }));
     const now = worldSessionStore.worldNow;
     // An ore is struck until it breaks rather than picked up, so its points are left out of the pick ups
-    const gatherings = gatheringPlaces.value.flatMap(({ id, kind, position: { x, z } }) => {
-      const item = idGatheringItemMap.value.get(kind);
-      if (
-        !item ||
-        kind in OreItemIdBreakPoiseMap ||
-        !checkIsGatheringPlaceStanding(gatheringPlaceIdPickedAtMap.value.get(id), item.respawn, now)
-      )
-        return [];
+    const gatherings = gatheringPlaces.value.flatMap((place) => {
+      const {
+        id,
+        kind,
+        position: { x, z },
+      } = place;
+      if (kind in OreItemIdBreakPoiseMap) return [];
+      const item = getStandingItem(place, now);
+      if (!item) return [];
       return [
         {
           id,
@@ -129,12 +136,17 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const setBagFullHint = (overflow: number) => {
     bagFullHint.value = overflow > 0 ? worldTablesStore.gameText[GameTextKey.BagFull] : "";
   };
+  const recordCollection = (itemId: number) => {
+    events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(itemId) });
+  };
   // A pick up takes the drop's Mora or item into the wallet or the bag, and what the bag has no room for stays on the
   // Ground as a smaller drop. Mora picked up is told to the team's kits, which an artifact set answers
   const pickUpWorldDrop = (worldDrop: WorldDrop) => {
+    const dropIndex = worldDrops.value.indexOf(worldDrop);
+    if (dropIndex < 0) return;
     // A volume is taken straight into the Archive, which opens its entry, and never into the bag
     if (worldArchiveStore.takeBook(worldDrop.itemId)) {
-      worldDrops.value = worldDrops.value.filter((drop) => drop !== worldDrop);
+      worldDrops.value = worldDrops.value.toSpliced(dropIndex, 1);
       return;
     }
     const pickUp = pickUpDroppedItem(
@@ -150,19 +162,20 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     setInventory(pickUp.inventory);
     setWallet(pickUp.wallet);
     setBagFullHint(pickUp.overflow);
-    if (worldDrop.itemId === MORA_ITEM_ID) events.emit("pickUpMora");
-    if (pickUp.overflow < worldDrop.count)
-      events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(worldDrop.itemId) });
+    if (pickUp.overflow === worldDrop.count) return;
     worldDrops.value =
       pickUp.overflow > 0
-        ? worldDrops.value.map((drop) => (drop === worldDrop ? { ...drop, count: pickUp.overflow } : drop))
-        : worldDrops.value.filter((drop) => drop !== worldDrop);
+        ? worldDrops.value.with(dropIndex, { ...worldDrop, count: pickUp.overflow })
+        : worldDrops.value.toSpliced(dropIndex, 1);
+    if (worldDrop.itemId === MORA_ITEM_ID) events.emit("pickUpMora");
+    recordCollection(worldDrop.itemId);
   };
   // A gathering point is picked into the bag as one of its item, and is kept as picked only once the bag has taken it
   const pickUpGatheringPlace = (placeId: string) => {
     const place = gatheringPlaces.value.find(({ id }) => id === placeId);
-    if (!place) return;
-    const item = idGatheringItemMap.value.get(place.kind);
+    if (!place || place.kind in OreItemIdBreakPoiseMap) return;
+    const now = getWorldNow();
+    const item = getStandingItem(place, now);
     if (!item) return;
     const addition = addInventoryItem(
       worldSessionStore.inventory,
@@ -173,9 +186,9 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     setInventory(addition.inventory);
     setBagFullHint(addition.overflow);
     if (addition.overflow === 0) {
-      events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(item.id) });
+      gatheringPlaceIdPickedAtMap.value = new Map([...gatheringPlaceIdPickedAtMap.value, [placeId, now]]);
+      recordCollection(item.id);
       events.emit("gatheringPickedUp", String(item.id));
-      gatheringPlaceIdPickedAtMap.value = new Map([...gatheringPlaceIdPickedAtMap.value, [placeId, getWorldNow()]]);
     }
   };
   // A material source is picked into the bag as its item and taken out of the world, which keeps it where it lies when
@@ -191,7 +204,9 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     );
     setInventory(pickUp.inventory);
     setBagFullHint(pickUp.overflow);
-    if (pickUp.isPicked) pickedMaterialSourceIds.value = new Set([...pickedMaterialSourceIds.value, placeId]);
+    if (pickUp.pickedItemId === undefined) return;
+    pickedMaterialSourceIds.value = new Set([...pickedMaterialSourceIds.value, placeId]);
+    recordCollection(pickUp.pickedItemId);
   };
   // An ore's break: its drops are placed where it stood and counted as obtained. The gathering ores and the mining
   // Outcrops break alike
@@ -209,24 +224,19 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   // That breaks drops its pieces where it lies and is kept as picked at the instant it broke
   const strikeGatheringOres = (body: KitBody, hit: OreHit, random: () => number) => {
     const now = getWorldNow();
-    for (const { id, kind, position } of gatheringPlaces.value) {
+    for (const place of gatheringPlaces.value) {
+      const { id, kind, position } = place;
       const requirement = OreItemIdBreakPoiseMap[kind];
-      const item = idGatheringItemMap.value.get(kind);
-      if (
-        !requirement ||
-        !item ||
-        !checkIsGatheringPlaceStanding(gatheringPlaceIdPickedAtMap.value.get(id), item.respawn, now) ||
-        !checkIsInAttackArea(hit.hitArea, body, { position })
-      )
+      if (!requirement || !getStandingItem(place, now) || !checkIsInAttackArea(hit.hitArea, body, { position }))
         continue;
       const brokenShare = strikeOre(oreIdBrokenShareMap.value.get(id) ?? 0, hit, requirement);
       if (brokenShare < 1) {
         oreIdBrokenShareMap.value = new Map([...oreIdBrokenShareMap.value, [id, brokenShare]]);
         continue;
       }
-      breakOre({ id, kind, position }, random);
       gatheringPlaceIdPickedAtMap.value = new Map([...gatheringPlaceIdPickedAtMap.value, [id, now]]);
       oreIdBrokenShareMap.value = new Map([...oreIdBrokenShareMap.value].filter(([oreId]) => oreId !== id));
+      breakOre(place, random);
     }
   };
   const start = (starting: {

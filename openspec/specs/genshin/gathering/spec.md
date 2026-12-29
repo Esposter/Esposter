@@ -36,6 +36,13 @@ Pressing F on a gathering point SHALL pick its item into the bag.
 
 A gathering point SHALL stay standing when the bag has no room for it.
 
+#### Scenario: The same prompt is used twice before a point returns
+
+- **GIVEN** a gathering point has just given its item
+- **WHEN** its old prompt is used again before the point returns
+- **THEN** the bag and collection objectives stay unchanged
+- **AND** a new pick is possible once the point returns
+
 #### Scenario: Pick puts the item in the bag
 
 - **GIVEN** a gathering point is standing in reach and the bag has room

@@ -16,7 +16,8 @@ flowchart TD
   L --> PL
   PL --> SLICE["One record per region, and the items record beside them"]
   SLICE -->|"fetched by key as the session starts"| W["Standing points: nearest rows in reach"]
-  W -->|"F picks it, bag takes it"| PK["Picked at the instant of the pick"]
+  W -->|"F rechecks availability and the bag takes the item"| PK["Picked at the instant of the pick"]
+  PK --> Q["Notify collection objectives"]
   PK -->|"respawn has come"| W
 ```
 
@@ -61,6 +62,8 @@ Each kind of attack takes the hits below to break an ore, its kit's poise run th
 ## The pick
 
 F on a gathering point's row picks one of its item into the bag, through the same `addInventoryItem` a drop uses (`packages/genshin-world/src/store/gathering/pickups.ts`, `pickUpGatheringPlace`). The point is kept as picked only when the bag takes the item, so a full bag leaves it standing. The picked points are kept for the page's life only, as the drops are. An ore's point is never offered here: it is struck, not picked.
+
+A prompt can outlive its source. The pickup action checks the current clock against the same respawn rule that built the prompt. A drop must still be the one on the ground, including after a partial pickup replaces it with a smaller drop. The store records the pick, removes a material source or updates the remaining drop before notifying collection objectives. A stale prompt or a full bag gives no credit.
 
 ## Key files
 
