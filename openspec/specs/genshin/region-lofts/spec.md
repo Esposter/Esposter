@@ -134,6 +134,31 @@ A part SHALL be drawn in the colours the game's material paints it, with the sno
 - **WHEN** its colour is read there
 - **THEN** the light the ice lets through is added to its side's colour
 
+#### Scenario: shows its body over its first texture, and its ends in a colour of their own
+
+- **GIVEN** a mirror tree whose vertices say how far a point is its body and how far its ends
+- **WHEN** its light is read at each
+- **THEN** it is the first texture's where neither is painted, the body's on its body and the ends' at its ends
+
+#### Scenario: is lit for the share its material names, and gives off the rest with its rim's light
+
+- **GIVEN** a mirror tree whose material is lit for half of what it shows
+- **WHEN** its paint and its light are read
+- **THEN** half of its colour is its paint and half its own light
+- **AND** its rim's light is added toward its edges
+
+#### Scenario: is as dim as it is seen through
+
+- **GIVEN** a mirror tree whose texture covers nothing at a place
+- **WHEN** its light is read there
+- **THEN** it gives off none
+
+#### Scenario: holds the colour it has from afar where its material changes it as the player nears
+
+- **GIVEN** a mirror tree whose body changes colour as the player nears
+- **WHEN** its light is read
+- **THEN** it is the colour the tree holds from afar
+
 ### Requirement: Windows and lamps are lit at night
 
 A part's windows and lamps SHALL give off light at night and none of it by day, a lamp's tinted by its own paint.

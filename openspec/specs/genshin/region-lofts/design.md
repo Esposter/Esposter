@@ -117,6 +117,6 @@ Evaluated at each of the star's points in Zapolyarny Palace's picture, it follow
 - **The ice's own light is not drawn.** The stone shader lets thin ice glow faintly in its hollows, and gives snow a glitter, and neither is read.
 - **A cliff is drawn as from afar.** The stone shader fades its layers with distance, and a loft holds one colour, so it takes the colours past the fade.
 - **The great star's shimmer is not drawn.** The shell of light round it, its sparks and its slow float are left out, and so are the pale caps at its arms' tips, which are under the least area a mesh's trim is fitted at.
-- **The mirror trees are drawn solid white.** They glow and are seen through, drawn by an effect's shader that is not read, and the roots and the ivy that shader also draws are left out ([Snezhnaya](../../../changes/genshin-snezhnaya/tasks.md), task 3.36).
+- **The mirror trees are solid.** The game's are seen through, and a loft never is, so a mirror tree shows as dim as the game's covers what stands behind it. Its three textures drift through it by the place in the world, and each of its lofts holds their mean.
 - **Provisional: the ground's tint on a stone or on cracked ice** (`createSnowCover`). Where the material asks for it, the game lays the ground's own colour under the edge of its snow, and ours takes that ground to lie under snow, as nearly all of Everfrozen Earth's does.
 - **Every lamp is lit by the hour.** The game lights some of them by day too, or lets them breathe, by the material's "EMISSION_TYPE".

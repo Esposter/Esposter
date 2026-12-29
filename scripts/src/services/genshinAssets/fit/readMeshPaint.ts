@@ -4,12 +4,14 @@ import type { ExportedMesh } from "#src/models/genshinAssets/shared/ExportedMesh
 import type { SceneMaterial } from "genshin-engine";
 
 import { CrystalShaderProperty } from "#src/models/genshinAssets/fit/CrystalShaderProperty";
+import { EffectShaderProperty } from "#src/models/genshinAssets/fit/EffectShaderProperty";
 import { IceShaderProperty } from "#src/models/genshinAssets/fit/IceShaderProperty";
 import { LeafShaderProperty } from "#src/models/genshinAssets/fit/LeafShaderProperty";
 import { StoneShaderProperty } from "#src/models/genshinAssets/fit/StoneShaderProperty";
 import { TerrainShaderProperty } from "#src/models/genshinAssets/fit/TerrainShaderProperty";
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { computeDotProduct } from "#src/services/genshinAssets/fit/computeDotProduct";
+import { createEffectPaintReader } from "#src/services/genshinAssets/fit/createEffectPaintReader";
 import { createIcePaintReader } from "#src/services/genshinAssets/fit/createIcePaintReader";
 import { createLeafPaintReader } from "#src/services/genshinAssets/fit/createLeafPaintReader";
 import {
@@ -33,8 +35,8 @@ const COLOUR_SIZE = 4;
 const NORMAL_SIZE = 3;
 // What a material draws at a point, by the shader it is saved for: the leaf's, which alone names a leaf's light colour,
 // The terrain's, which alone reads a splat map, the stone's, which alone reads a stone's normal map, the ice's, which
-// Alone reads its sides' detail, or the building's, with a crystal's or a lamp's glass's own light over it where its
-// Keywords draw one (`createShineReader`)
+// Alone reads its sides' detail, the effect's, which alone drifts a third texture, or the building's, with a crystal's
+// Or a lamp's glass's own light over it where its keywords draw one (`createShineReader`)
 const readMaterialPaint = async (
   assets: string,
   material: SceneMaterial,
@@ -82,6 +84,14 @@ const readMaterialPaint = async (
       ].map((slot) => readNamedTexture(textures[slot]?.name)),
     );
     return createIcePaintReader(material, { near, side, structure, top, underlayer });
+  }
+  if (textures[EffectShaderProperty.ThirdTexture]) {
+    const [first, second, third] = await Promise.all(
+      [EffectShaderProperty.FirstTexture, EffectShaderProperty.SecondTexture, EffectShaderProperty.ThirdTexture].map(
+        (slot) => readNamedTexture(textures[slot]?.name),
+      ),
+    );
+    return createEffectPaintReader(material, { first, second, third });
   }
   const { covers, ...names } = getMaterialTextureNames(material);
   const [base, mask, room, roomTint, firstLayer, secondLayer, layerMask, ice] = await Promise.all(
