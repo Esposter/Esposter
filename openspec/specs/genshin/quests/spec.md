@@ -89,6 +89,19 @@ A quest with parent quests SHALL start at its first shown step once every one of
 
 A quest in progress SHALL advance when the Traveler's doing meets an objective of its current step: a talk ended, an item collected, an enemy defeated or a thing acted on.
 
+#### Scenario: An interaction arrives before quest definitions
+
+- **GIVEN** a saved quest is waiting for an interaction
+- **WHEN** that interaction happens while quest definitions are loading
+- **THEN** the store applies it once after loading the definitions and restoring progress
+- **AND** it never carries the interaction into a later session
+
+#### Scenario: A completion listener triggers another event
+
+- **GIVEN** an action finishes a quest
+- **WHEN** a completion listener immediately triggers another matching action
+- **THEN** the listener sees the first completion in the store and the quest pays once
+
 #### Scenario: Objective met and counted
 
 - **GIVEN** a step with an objective that asks for a count of enemies

@@ -4,6 +4,7 @@ import type { QuestChapter } from "#src/models/quest/QuestChapter";
 import type { QuestEvent } from "#src/models/quest/QuestEvent";
 import type { QuestProgress } from "#src/models/quest/QuestProgress";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
+import type { WorldEventMap } from "#src/models/world/WorldEventMap";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { advanceQuest } from "#src/services/quest/advanceQuest";
@@ -79,19 +80,27 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   const acceptQuest = (questId: string) => {
     questProgressMap.value = startQuests(quests.value, questProgressMap.value, undefined, questChapters.value, questId);
   };
+  // An arrival or pickup can precede the quest definitions, even for a quest already in the save.
+  let pendingQuestEvents: QuestEvent[] | undefined;
   const doQuestEvent = (questEvent: QuestEvent) => {
+    if (pendingQuestEvents) {
+      pendingQuestEvents.push(questEvent);
+      return;
+    }
     const nextProgressMap = new Map(questProgressMap.value);
     const achievementEvents: AchievementEvent[] = [];
+    const completions: WorldEventMap["finishQuest"][] = [];
     for (const quest of questsInProgress.value) {
       const progress = nextProgressMap.get(quest.id);
       if (!progress) continue;
       const nextProgress = advanceQuest(quest, progress, questEvent);
       nextProgressMap.set(quest.id, nextProgress);
       achievementEvents.push(...getFinishedQuestEvents(quest, progress, nextProgress));
-      if (checkIsQuestFinished(quest, nextProgress) && !checkIsQuestFinished(quest, progress))
-        events.emit("finishQuest", quest, progress, nextProgress);
+      if (checkIsQuestFinished(quest, nextProgress)) completions.push([quest, progress, nextProgress]);
     }
     questProgressMap.value = startQuests(quests.value, nextProgressMap, questEvent, questChapters.value);
+    // Reward listeners can trigger more events. They must see every completion from this action.
+    for (const completion of completions) events.emit("finishQuest", ...completion);
     events.emit("achievementEvents", achievementEvents);
     for (const { targetId } of achievementEvents.filter(
       ({ kind }) => kind === AchievementEventKind.ParentQuestFinished,
@@ -100,6 +109,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   };
   const start = (savedQuestProgressMap: ReadonlyMap<string, QuestProgress>) => {
     questProgressMap.value = savedQuestProgressMap;
+    pendingQuestEvents = [];
     events.on("questEvent", doQuestEvent);
     getSynchronizedFunction(() =>
       runInSession(
@@ -112,6 +122,12 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
           quests.value = newQuests;
           questChapters.value = newQuestChapters;
           questProgressMap.value = startQuests(newQuests, questProgressMap.value, undefined, newQuestChapters);
+          const pending = pendingQuestEvents;
+          pendingQuestEvents = undefined;
+          for (const event of pending ?? []) doQuestEvent(event);
+        },
+        () => {
+          pendingQuestEvents = undefined;
         },
       ),
     )();
@@ -125,6 +141,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     )();
   };
   const stop = () => {
+    pendingQuestEvents = undefined;
     quests.value = [];
     questChapters.value = [];
     questProgressMap.value = new Map();

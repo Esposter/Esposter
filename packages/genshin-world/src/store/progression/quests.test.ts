@@ -1,8 +1,16 @@
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { QuestTextLoaderMap } from "#src/services/quest/QuestTextLoaderMap";
+import { readQuests } from "#src/services/quest/readQuests";
+import { readQuestChaptersOrEmpty } from "#src/services/readQuestChaptersOrEmpty";
+import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { createMainQuest } from "#src/store/progression/quests.fixture";
-import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
+import { GameLanguage } from "genshin-text";
 import { describe, expect, test, vi } from "vitest";
+
+vi.mock(import("#src/services/quest/readQuests"));
+vi.mock(import("#src/services/readQuestChaptersOrEmpty"));
 
 describe(useWorldQuestsStore, () => {
   // A main quest of one step that asks for a place to be reached
@@ -16,11 +24,35 @@ describe(useWorldQuestsStore, () => {
     return { worldQuestsStore, worldSessionStore };
   };
 
+  test("an objective reached during loading counts only in the session that reached it", async () => {
+    expect.hasAssertions();
+
+    const worldSessionStore = startTestWorldSession();
+    const worldQuestsStore = useWorldQuestsStore();
+    const progress = new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]);
+    const arrival = { kind: QuestObjectiveKind.GoTo, targetId: "0" };
+    vi.spyOn(QuestTextLoaderMap, GameLanguage.English).mockResolvedValue({});
+    vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
+    const objective = { count: 2, kind: arrival.kind, targetIds: [arrival.targetId] };
+    vi.mocked(readQuests).mockResolvedValue([{ ...QUEST, steps: [{ id: "0", objectives: [objective], textId: "1" }] }]);
+    worldQuestsStore.start(progress);
+    worldSessionStore.events.emit("questEvent", arrival);
+    worldQuestsStore.stop();
+    worldSessionStore.stop();
+    restartTestWorldSession();
+    worldQuestsStore.start(progress);
+    worldSessionStore.events.emit("questEvent", arrival);
+    await flushReads();
+    expect(worldQuestsStore.questProgressMap.get(QUEST.id)).toStrictEqual({ objectiveCounts: [1], stepIndex: 0 });
+  });
+
   test("a quest event that meets the last objective finishes the quest and says so once", () => {
     expect.hasAssertions();
 
     const { worldQuestsStore, worldSessionStore } = setUpQuests();
-    const onFinishQuest = vi.fn<() => void>();
+    const onFinishQuest = vi.fn<() => void>().mockImplementationOnce(() => {
+      worldQuestsStore.doQuestEvent({ kind: QuestObjectiveKind.GoTo, targetId: "0" });
+    });
     worldSessionStore.events.on("finishQuest", onFinishQuest);
     worldQuestsStore.doQuestEvent({ kind: QuestObjectiveKind.GoTo, targetId: "0" });
 

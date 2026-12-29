@@ -12,13 +12,17 @@ flowchart TD
   READ --> WORDS["questText per language: the quests' words, one record each"]
   FILES --> START["startQuests: each quest whose start is due"]
   START --> PROGRESS["Quests in progress, from step 0"]
-  DOING["Traveler's doing: a talk ended, an item collected,<br/>an enemy defeated, a thing acted on"] --> ADVANCE["doQuestEvent: advanceQuest on each quest in progress"]
+  DOING["Quest event"] --> READY{"Quest definitions loaded?"}
+  READY -->|"no"| WAIT["Keep events in order for this session"]
+  WAIT -->|"loaded"| ADVANCE["doQuestEvent: advanceQuest on each quest in progress"]
+  READY -->|"yes"| ADVANCE
   PROGRESS --> ADVANCE
   ADVANCE --> MET{"Every objective of the step met?"}
   MET -->|"no"| COUNT["Add the accepted quantity or one action, capped at the objective's count"]
   MET -->|"yes"| STEP["The next step, nothing met"]
   STEP --> DONE{"Past the last step?"}
-  DONE -->|"yes"| FINISHED["The quest is finished: ParentQuestFinished,<br/>its Travel Log entry opens"]
+  DONE -->|"yes"| COMMIT["Store progress for all quests and start newly available quests"]
+  COMMIT --> FINISHED["Notify completion listeners and achievements"]
   J["J"] --> SCREEN["Quest screen: the four lists, the selected quest's step"]
   SCREEN -->|"Navigate, or F"| TRACKED["The quest navigated to"]
   TRACKED --> TARGET["findQuestTargetPosition: the objective's resident or landmark"]
@@ -42,6 +46,8 @@ The kinds are the game's five (`packages/genshin-world/src/models/quest/QuestObj
 ### Progress
 
 A quest's progress records its current step and the count for each objective on that step. `advanceQuest` (`packages/genshin-world/src/services/quest/advanceQuest.ts`) matches a `QuestEvent` by kind and target. A collection adds the quantity that entered the bag or wallet. A single action adds one. Each count stops at the objective's limit. Completing every objective advances the quest one step with empty counts, so a stack cannot also count toward the next step. An unmatched event or a finished quest leaves progress unchanged.
+
+While the quest definitions load, the store holds events in arrival order. It applies saved progress and starts eligible quests before replaying those events. A failed read or a stopped session discards the pending events. Each action updates the whole progress map before completion callbacks run, so a reward that triggers another action cannot finish the same quest again.
 
 ### Starting and finishing
 
