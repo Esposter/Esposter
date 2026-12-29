@@ -17,16 +17,17 @@ import { GameDataset, HALO_MESH_REGEX } from "genshin-world/definitions";
 import { join } from "node:path";
 
 const checkIsHaloMesh = createMeshFamilyCheck(HALO_MESH_REGEX);
-// A region's halos fit, published as the region's own record, `regions/<region>/halos`: every glow disc its witness
-// Places, each with the light the game sets for it, by the kind it is drawn as, once where two streams place the same
+// A region's halos fit, published as the region's own record, `regions/<region>/halos`: every glow disc and ray its
+// Witness places, each with the light the game sets for it, by the kind it is drawn as, once where two streams place
+// The same
 export const createRegionHalosFit =
   (region: DerivedAssetComponent): RunFitEntry[1] =>
   async () => {
     const { materials, placements } = await readWitnessLayout(region);
     const textureDirectory = join(getComponentDirectory(region).assets, AssetType.Texture2D);
-    // Many discs run through one ramp, so each is read once
+    // Many halos run through one ramp, so each is read once
     const nameRampMap = new Map<string, Promise<Texture | undefined>>();
-    const discs = await Promise.all(
+    const halos = await Promise.all(
       placements
         .filter(({ mesh }) => checkIsHaloMesh(mesh))
         .map(async (placement) => {
@@ -42,15 +43,15 @@ export const createRegionHalosFit =
         }),
     );
     const haloGroups = Array.from(
-      Map.groupBy(discs, ({ material }) => JSON.stringify(material)).values(),
-      (kindDiscs): HaloGroup => {
-        const placeHaloMap = new Map(kindDiscs.map(({ halo }) => [JSON.stringify(halo), halo]));
-        return { halos: [...placeHaloMap.values()], material: takeOne(kindDiscs).material };
+      Map.groupBy(halos, ({ material }) => JSON.stringify(material)).values(),
+      (kindHalos): HaloGroup => {
+        const placeHaloMap = new Map(kindHalos.map(({ halo }) => [JSON.stringify(halo), halo]));
+        return { halos: [...placeHaloMap.values()], material: takeOne(kindHalos).material };
       },
     );
-    const haloCount = haloGroups.reduce((count, { halos }) => count + halos.length, 0);
+    const haloCount = haloGroups.reduce((count, haloGroup) => count + haloGroup.halos.length, 0);
     return {
-      notes: [`${region} halos: ${haloCount} of ${discs.length} discs, each once, of ${haloGroups.length} kinds`],
+      notes: [`${region} halos: ${haloCount} of ${halos.length}, each once, of ${haloGroups.length} kinds`],
       objects: { [`${GameDataset.Regions}/${region}/halos`]: { haloGroups } },
     };
   };

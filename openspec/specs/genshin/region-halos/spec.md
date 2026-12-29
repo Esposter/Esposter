@@ -1,12 +1,12 @@
 ## Purpose
 
-The soft light a region hangs in its air at night: the glow round its lamps and up its walls, and the lit mist over its streets and round its palace, each where the game places it. Snezhnaya is the first region that has any.
+The soft light a region hangs in its air at night: the glow round its lamps and up its walls, and the lit mist over its streets and round its palace, and the rays that slant through its halls, each where the game places it. Snezhnaya is the first region that has any.
 
 ## Requirements
 
 ### Requirement: Every halo hangs where the game places it
 
-A region with a halos record SHALL draw each soft disc of light at the game's place, turn and size, once where the game's data places the same disc twice.
+A region with a halos record SHALL draw each soft disc and ray of light at the game's place, turn and size, once where the game's data places the same one twice.
 
 #### Scenario: Draws a halo as one quad round its place
 
@@ -19,6 +19,13 @@ A region with a halos record SHALL draw each soft disc of light at the game's pl
 - **GIVEN** two halos turned alike, one of which faces the camera
 - **WHEN** they are drawn
 - **THEN** only the other keeps its turn
+
+#### Scenario: Draws a ray as two sheets that cross along it, hung from its head and narrowing toward it
+
+- **GIVEN** a ray at a place
+- **WHEN** the region is drawn
+- **THEN** two sheets cross along it, from its foot up to that place
+- **AND** each is narrower at the ray's head than at its foot
 
 ### Requirement: A halo shines in the light the game sets for it
 
@@ -57,6 +64,12 @@ A region's halos SHALL be drawn by the kind the game draws each in: whether it a
 - **GIVEN** the material of the great disc over a palace
 - **WHEN** its halos' material is read
 - **THEN** it fades out past its far distance and faces the camera
+
+#### Scenario: A ray's light is its even light, its streaks and its ramp, each by its own measure
+
+- **GIVEN** the material of a ray
+- **WHEN** its halos' material is read
+- **THEN** it holds how strongly the even light and the streaks show, how often the streaks repeat and where the ramp starts and ends
 
 ### Requirement: A halo fades only as its material says
 

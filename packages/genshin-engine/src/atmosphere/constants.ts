@@ -136,8 +136,29 @@ export const SPLASH_LIFT = 0.03;
 export const HALO_RADIUS = 2.87;
 export const HALO_FALLOFF_RADIUS = 0.445;
 export const HALO_FALLOFF_POWER = 2.6;
-// The power the game's glow material raises how far a disc is turned edge on to, before the disc's own measure of it
-export const HALO_EDGE_POWER = 0.6;
+// The game's ray, two sheets that cross along its length: the metres from its foot to its head at a scale of one, the
+// Half width of each sheet at the foot, and the head's share of that width
+export const BEAM_LENGTH = 1.287;
+export const BEAM_HALF_WIDTHS: readonly number[] = [0.901, 0.824];
+export const BEAM_HEAD_SHARE = 0.4216;
+// The shares of a ray's half width, from its sides, and of its length, from its foot and its head, it fades in over
+export const BEAM_SIDE_FADE = 0.25;
+export const BEAM_FOOT_FADE = 0.375;
+export const BEAM_HEAD_FADE = 0.25;
+// The game's ray ramp by how far along it is read from its middle, in the form of the disc's own falloff, fitted to it
+export const BEAM_FALLOFF_RADIUS = 0.262;
+export const BEAM_FALLOFF_POWER = 1.45;
+// The game's streak texture in linear light, fitted to it: the light of the corner a ray's even light is read from, and
+// Across the ray a mean with waves about it, each by how many cross the texture, how far it swings, and how many times
+// Over it passes in the time the texture's own drift does once
+export const BEAM_BASE_LIGHT = 0.78;
+export const BEAM_STREAK_MEAN = 0.39;
+export const BEAM_STREAK_WAVES: readonly { count: number; drift: number; swing: number }[] = [
+  { count: 1, drift: 1, swing: 0.2 },
+  { count: 2, drift: -1, swing: 0.11 },
+  { count: 3, drift: 2, swing: 0.08 },
+];
+export const BEAM_STREAK_DRIFT = 0.03;
 // The metres a halo's fade is taken to be at the least, so one no metres long steps in place of dividing by nothing
 export const HALO_MIN_FADE = 1e-4;
 // How bright one of the game's own light is in our scene, for a halo's. Provisional: measured over both of

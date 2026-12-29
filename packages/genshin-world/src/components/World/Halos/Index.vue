@@ -6,9 +6,9 @@ import { Mesh } from "three";
 import { SceneObject, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
-  // The haze a far disc's light is seen through
+  // The haze a far halo's light is seen through
   fogUniforms: FogUniforms;
-  // The soft discs of light a region hangs round its lamps, by kind, which never change while it is in reach
+  // The soft discs and rays of light a region hangs in its air, by kind, which never change while it is in reach
   haloGroups: readonly HaloGroup[];
   lightUniforms: LightUniforms;
 }

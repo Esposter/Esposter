@@ -11,7 +11,7 @@ import { takeOne } from "@esposter/shared";
 
 const COLOR_DECIMALS = 4;
 const EDGE_FADE_KEYWORD = "ENABLE_ALPHA_SOFT_EDGE_FADE_ON";
-// The light of one glow disc and how it fades, from the material it is drawn in, which holds what the game sets for
+// The light of one halo and how it fades, from the material it is drawn in, which holds what the game sets for
 // That disc alone (`applyPlacementValues`). A disc whose colour runs through a ramp by the hour takes the ramp's
 // Midnight, since it is lit only while the lamps are
 export const toHaloLight = (
@@ -27,6 +27,7 @@ export const toHaloLight = (
     ),
     depthFade: getFloat(GlowShaderProperty.DepthFade),
     edgeFade: keywords.includes(EDGE_FADE_KEYWORD) ? getFloat(GlowShaderProperty.EdgeFade) : 0,
+    edgePower: getFloat(GlowShaderProperty.EdgePower),
     hazeShare: getFloat(GlowShaderProperty.FogShare),
     nearFade: {
       length: getFloat(GlowShaderProperty.NearFadeLength),
