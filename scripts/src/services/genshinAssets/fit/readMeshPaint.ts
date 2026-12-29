@@ -18,6 +18,7 @@ import {
   createMaterialPaintReader,
   getMaterialTextureNames,
 } from "#src/services/genshinAssets/fit/createMaterialPaintReader";
+import { createSheetPaintReader } from "#src/services/genshinAssets/fit/createSheetPaintReader";
 import { createShineReader } from "#src/services/genshinAssets/fit/createShineReader";
 import { createStonePaintReader, STONE_LAYERS } from "#src/services/genshinAssets/fit/createStonePaintReader";
 import { createTerrainPaintReader, TERRAIN_LAYERS } from "#src/services/genshinAssets/fit/createTerrainPaintReader";
@@ -84,6 +85,17 @@ const readMaterialPaint = async (
       ].map((slot) => readNamedTexture(textures[slot]?.name)),
     );
     return createIcePaintReader(material, { near, side, structure, top, underlayer });
+  }
+  if (textures[IceShaderProperty.TopDetail]) {
+    const [near, sheet, top, underlayer] = await Promise.all(
+      [
+        IceShaderProperty.NearDetail,
+        IceShaderProperty.SheetTint,
+        IceShaderProperty.TopDetail,
+        IceShaderProperty.Underlayer,
+      ].map((slot) => readNamedTexture(textures[slot]?.name)),
+    );
+    if (sheet) return createSheetPaintReader(material, { near, sheet, top, underlayer });
   }
   if (textures[EffectShaderProperty.ThirdTexture]) {
     const [first, second, third] = await Promise.all(

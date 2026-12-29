@@ -1,30 +1,20 @@
 import type { IceTextures } from "#src/models/genshinAssets/fit/IceTextures";
 import type { SurfacePaint } from "#src/models/genshinAssets/fit/SurfacePaint";
 import type { SurfacePoint } from "#src/models/genshinAssets/fit/SurfacePoint";
-import type { Texture } from "#src/models/genshinAssets/fit/Texture";
 import type { Vector } from "#src/models/shared/Vector";
 import type { SceneMaterial } from "genshin-engine";
 
 import { CoverMaskProperty } from "#src/models/genshinAssets/fit/CoverMaskProperty";
 import { IceShaderProperty } from "#src/models/genshinAssets/fit/IceShaderProperty";
+import { computeIceTopColour } from "#src/services/genshinAssets/fit/computeIceTopColour";
 import { computeMeanTexel } from "#src/services/genshinAssets/fit/computeMeanTexel";
 import { NONE } from "#src/services/genshinAssets/fit/constants";
 import { createSnowCover } from "#src/services/genshinAssets/fit/createSnowCover";
-import { mapTextureGrid } from "#src/services/genshinAssets/fit/mapTextureGrid";
-import { sampleSurfaceTexture } from "#src/services/genshinAssets/fit/sampleSurfaceTexture";
-import { computeMeanVector } from "#src/services/shared/computeMeanVector";
-import { BYTE } from "#src/services/shared/constants";
+import { readIceDetail } from "#src/services/genshinAssets/fit/readIceDetail";
 import { mapVector } from "#src/services/shared/mapVector";
 import { mixVectors } from "#src/services/shared/mixVectors";
 import { MathUtils } from "three";
 
-// How light a detail map is at a point, and its alpha: neither is a colour, so neither is decoded. None is dark and
-// Flat
-const readDetail = (texture: Texture | undefined, uv: readonly [number, number]): { height: number; light: number } => {
-  if (!texture) return { height: 0, light: 0 };
-  const { colour, coverage } = sampleSurfaceTexture(texture, uv);
-  return { height: coverage, light: colour[2] / BYTE };
-};
 // What a cracked ice's material draws at a point of its surface, as the program the game compiles for it computes it,
 // Seen from past the distance its cracks fade over. Its sides are a tint as light as their detail map over the tint
 // That lies under them, and its top a tint between a dark and a light one over its under layer, where the vertices'
@@ -49,23 +39,7 @@ export const createIcePaintReader = (
   ];
   const [width = 1, height = 1, left = 0, down = 0] = colors[IceShaderProperty.SideTiling] ?? [];
   const isTopped = !keywords.includes("ENABLE_SIDE_CRACK_ONLY_ON");
-  const getTopColour = (): Vector => {
-    const [dark, light, underlayerTint] = [
-      getColour(IceShaderProperty.Dark),
-      getColour(IceShaderProperty.Light),
-      getColour(IceShaderProperty.UnderlayerTint),
-    ];
-    const surface = computeMeanVector(
-      mapTextureGrid((uv): Vector => {
-        const { light: share } = readDetail(top, uv);
-        const lit = mixVectors(dark, light, share);
-        return mapVector((channel) => lit[channel] * share);
-      }),
-    );
-    const under = underlayer ? computeMeanTexel(underlayer).colour : NONE;
-    return mapVector((channel) => surface[channel] + under[channel] * underlayerTint[channel]);
-  };
-  const topColour = isTopped ? getTopColour() : NONE;
+  const topColour = isTopped ? computeIceTopColour(material, { top, underlayer }) : NONE;
   const topHeight = near ? computeMeanTexel(near).coverage : 0;
   const [edgeOffset = 0, edgeScale = 1] = colors[IceShaderProperty.TopEdge] ?? [];
   const edge = MathUtils.clamp(topHeight * edgeScale + edgeOffset, 0, 1);
@@ -74,8 +48,8 @@ export const createIcePaintReader = (
   const coverSnow = createSnowCover({ ...material, floats: { ...floats, [CoverMaskProperty.Mask]: 1 } });
   return (point) => {
     const { uv, vertexColour } = point;
-    const { light: sideLight } = readDetail(side, [uv[0] * width + left, uv[1] * height + down]);
-    const { height: shapeHeight, light: shapeLight } = readDetail(structure, uv);
+    const { light: sideLight } = readIceDetail(side, [uv[0] * width + left, uv[1] * height + down]);
+    const { height: shapeHeight, light: shapeLight } = readIceDetail(structure, uv);
     const painted = isTopped ? (vertexColour[topChannel] ?? 0) : 0;
     const topShare = painted * (1 - painted * edge) + painted * edge;
     const sideColour = mapVector((channel) => sideLight * sideTint[channel] + sideUnderlayer[channel]);

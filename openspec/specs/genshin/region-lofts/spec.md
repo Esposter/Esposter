@@ -84,6 +84,29 @@ A region's parts SHALL be drawn and collided with while the region is in reach, 
 - **THEN** its parts are gone from the scene
 - **AND** nothing of them stops the body or the camera
 
+### Requirement: A sheet of ice shows its snow where the game's does
+
+A flat sheet of ice SHALL show bare ice and snow where the game's own map of it does, and SHALL have no gap between them.
+
+#### Scenario: is bare ice where its own map holds no alpha, and snow in the map's colour where it does
+
+- **GIVEN** a sheet of sea ice with a map of its own
+- **WHEN** its paint is read where the map's alpha is empty and where it is full
+- **THEN** it is the ice's top where it is empty, and snow where it is full
+
+#### Scenario: draws a sheet's two paints apart, and leaves no gap between them
+
+- **GIVEN** a sheet that is part snow and part ice
+- **WHEN** its lofts are fitted
+- **THEN** each loft is in one of the two paints
+- **AND** together they cover the sheet
+
+#### Scenario: ends where its mesh does
+
+- **GIVEN** a sheet whose edge runs slantwise
+- **WHEN** its lofts are fitted
+- **THEN** none is drawn past the cells its edge crosses
+
 ### Requirement: A region arrives without a pause
 
 A region's parts SHALL be read and built while the world goes on being drawn, and SHALL appear over the frames that follow.

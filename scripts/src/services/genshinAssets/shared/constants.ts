@@ -527,6 +527,8 @@ export const LOFT_CORNER_AREA_SHARE = 0.01;
 export const LOFT_MAX_CUTS = 24;
 export const LOFT_MIN_CUT_HEIGHT = 0.25;
 export const LOFT_OUTLINE_DECIMALS = 3;
+// A flat sheet with a map of its own is read at the corners of cells no larger than this, in metres
+export const LOFT_SHEET_CELL = 8;
 // A tree's crown is read off this many points of its leaf cards, in this many slices of its height. A slice's ring
 // Leaves out this share of its leaves at each side, the stray tips, and a conifer's tier is drawn in to this share of
 // The next one's width at its head. The rings are thinned to the ones the profile bends at by a share of the crown's

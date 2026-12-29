@@ -5,7 +5,7 @@ import type { SceneMaterial } from "genshin-engine";
 import { SnowCoverProperty } from "#src/models/genshinAssets/fit/SnowCoverProperty";
 import { WHITE } from "#src/services/genshinAssets/fit/constants";
 import { createCoverMaskReader } from "#src/services/genshinAssets/fit/createCoverMaskReader";
-import { createHeightBlend } from "#src/services/genshinAssets/fit/createHeightBlend";
+import { createSnowHeightBlend } from "#src/services/genshinAssets/fit/createSnowHeightBlend";
 import { MAIN_COLOUR_PROPERTY } from "#src/services/genshinAssets/shared/constants";
 import { mapVector } from "#src/services/shared/mapVector";
 import { mixVectors } from "#src/services/shared/mixVectors";
@@ -42,12 +42,7 @@ export const createSnowCover = ({
   ];
   const isGroundTinted = keywords.includes("ENABLE_TERRAIN_TINT_ON");
   const readCoverMask = createCoverMaskReader({ floats });
-  const blendHeights = createHeightBlend({
-    contrast: floats[SnowCoverProperty.HeightContrast] ?? 0,
-    inversion: floats[SnowCoverProperty.HeightInversion] ?? 0,
-    offset: floats[SnowCoverProperty.HeightOffset] ?? 0,
-    spread: floats[SnowCoverProperty.HeightSpread] ?? 0,
-  });
+  const blendHeights = createSnowHeightBlend({ floats });
   return (colour, point, height) => {
     const cover = readCoverMask ? blendHeights(readCoverMask(point), height) : 0;
     const uncovered = mapVector((channel) => colour[channel] * uncoveredTint[channel]);
