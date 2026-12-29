@@ -121,7 +121,7 @@ describe(useWorldPickupsStore, () => {
     const room = 2;
     const { worldPickupsStore, worldSessionStore } = setUpPickups(undefined, {
       materialDataMap: new Map([[material.id, { ...material, stackLimit: room }]]),
-      nameText: { "1": "Mint" },
+      nameText: { "1": "" },
     });
     const onQuestEvent = vi.fn<(event: QuestEvent) => void>();
     worldSessionStore.events.on("questEvent", onQuestEvent);

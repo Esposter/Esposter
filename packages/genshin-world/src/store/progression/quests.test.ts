@@ -43,6 +43,7 @@ describe(useWorldQuestsStore, () => {
     worldQuestsStore.start(progress);
     worldSessionStore.events.emit("questEvent", arrival);
     await flushReads();
+
     expect(worldQuestsStore.questProgressMap.get(QUEST.id)).toStrictEqual({ objectiveCounts: [1], stepIndex: 0 });
   });
 
