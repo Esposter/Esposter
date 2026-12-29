@@ -8,12 +8,11 @@ import { DEEP_ICE_KEYWORD, NONE, WHITE } from "#src/services/genshinAssets/fit/c
 import { getChannelShare } from "#src/services/genshinAssets/fit/getChannelShare";
 import { sampleChannels } from "#src/services/genshinAssets/fit/sampleChannels";
 import { mapVector } from "#src/services/shared/mapVector";
+import { mixVectors } from "#src/services/shared/mixVectors";
 import { takeOne } from "@esposter/shared";
 import { MathUtils } from "three";
 
 const DRIFTING_ICE_KEYWORD = "ENABLE_BASE_TEX_LITE_ON";
-const mix = (dark: readonly number[], light: readonly number[], share: number): Vector =>
-  mapVector((index) => MathUtils.lerp(takeOne(dark, index), takeOne(light, index), share));
 // The ice under a crystal's surface at a point: its colour, and how much of it the crystal's mask lets show. Its layers
 // Drift over the crystal or lie under it at a depth, so each is taken at its texture's mean. Undefined for a material
 // That names neither form of them
@@ -29,7 +28,7 @@ export const createIceReader = (
     ): Vector => {
       const channel = floats[channelProperty] ?? 0;
       const lightShare = ice && channel ? computeMeanChannel(ice, channel - 1) : 1;
-      return mix(colors[darkProperty] ?? NONE, colors[lightProperty] ?? WHITE, lightShare);
+      return mixVectors(colors[darkProperty] ?? NONE, colors[lightProperty] ?? WHITE, lightShare);
     };
     const shallow = readLayer(
       CrystalShaderProperty.ShallowChannel,
@@ -58,7 +57,7 @@ export const createIceReader = (
       CrystalShaderProperty.LayerDarkTint,
       CrystalShaderProperty.LayerLightTint,
     ].map((name) => colors[`${name}${suffix}`] ?? WHITE);
-    const tint = mix(darkTint ?? WHITE, lightTint ?? WHITE, lightShare);
+    const tint = mixVectors(darkTint ?? WHITE, lightTint ?? WHITE, lightShare);
     return mapVector((index) => takeOne(layerColor ?? WHITE, index) * tint[index]);
   };
   const firstColour = readLayer(firstLayer);

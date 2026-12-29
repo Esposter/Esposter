@@ -11,9 +11,9 @@ export const STREAM_INDEX_SUFFIX = "_Index";
 // Stream's name (`getNameHash`), so only the script each is of tells them apart, held here as its path ID
 export const STREAM_TEMPLATES_SUFFIX = "_Templates";
 export const STREAM_VARIANTS_SUFFIX = "_Variants";
-export const STREAM_TABLE_SUFFIXES: ReadonlyMap<bigint, string> = new Map([
-  [1_886_866_134_431_269_408n, STREAM_VARIANTS_SUFFIX],
-  [7_359_684_257_263_671_956n, STREAM_TEMPLATES_SUFFIX],
+export const STREAM_TABLE_SUFFIXES: ReadonlyMap<string, string> = new Map([
+  ["1886866134431269408", STREAM_VARIANTS_SUFFIX],
+  ["7359684257263671956", STREAM_TEMPLATES_SUFFIX],
 ]);
 // The number the game gives a prefab's finest level of detail
 export const FINEST_LEVEL = 0;
