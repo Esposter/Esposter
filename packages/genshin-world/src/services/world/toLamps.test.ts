@@ -32,4 +32,16 @@ describe(toLamps, () => {
     expect(toLamps(lampLofts).map(({ position }) => position[0])).toStrictEqual([0.5, 1.5]);
     expect(toLamps([{ geometry: createLoftsGeometry([crystal]), matrices }])).toStrictEqual([]);
   });
+
+  test("stands a lamp in the middle of its glass, whatever only shines beside it", () => {
+    expect.hasAssertions();
+
+    const besideRings = crystal.rings.map(([along, x, ...ring]): Loft["rings"][number] => [along, x + 1, ...ring]);
+    const geometry = createLoftsGeometry([
+      { ...crystal, glow: [1, 0, 0] },
+      { ...crystal, rings: besideRings },
+    ]);
+
+    expect(toLamps([{ geometry, matrices: [new Matrix4()] }]).map(({ position }) => position[0])).toStrictEqual([0.5]);
+  });
 });

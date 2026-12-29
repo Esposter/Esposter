@@ -5,11 +5,12 @@ import { GLOW_ATTRIBUTE } from "genshin-engine";
 import { Triangle, Vector3 } from "three";
 
 // The windows and lamps of parts, each part one lamp at every place it stands: what its triangles give off over their
-// Surface, from the middle of it
+// Surface, from the middle of those that give any off
 export const toLamps = (glowingLofts: readonly PlacedGeometry[]): Lamp[] => {
   const triangle = new Triangle();
-  const corner = new Vector3();
+  const midpoint = new Vector3();
   const scale = new Vector3();
+  const triangleGlow = new Vector3();
   return glowingLofts.flatMap(({ geometry, matrices }) => {
     const position = geometry.getAttribute("position");
     const glow = geometry.getAttribute(GLOW_ATTRIBUTE);
@@ -19,6 +20,8 @@ export const toLamps = (glowingLofts: readonly PlacedGeometry[]): Lamp[] => {
     let area = 0;
     for (let index = 0; index < (indices?.count ?? 0); index += 3) {
       const first = indices?.getX(index) ?? 0;
+      triangleGlow.fromBufferAttribute(glow, first);
+      if (triangleGlow.lengthSq() === 0) continue;
       triangle.setFromAttributeAndIndices(
         position,
         first,
@@ -27,11 +30,11 @@ export const toLamps = (glowingLofts: readonly PlacedGeometry[]): Lamp[] => {
       );
       const triangleArea = triangle.getArea();
       area += triangleArea;
-      middle.addScaledVector(triangle.getMidpoint(corner), triangleArea);
-      flux.addScaledVector(corner.fromBufferAttribute(glow, first), triangleArea);
+      middle.addScaledVector(triangle.getMidpoint(midpoint), triangleArea);
+      flux.addScaledVector(triangleGlow, triangleArea);
     }
     // A part that only shines, as a crystal does, is no lamp
-    if (flux.lengthSq() === 0) return [];
+    if (area === 0) return [];
     middle.divideScalar(area);
     return matrices.map((matrix): Lamp => {
       // A copy's surface grows with the square of its scale
