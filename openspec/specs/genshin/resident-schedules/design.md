@@ -49,7 +49,7 @@ The record's NPCs are filled from the dump's NPC births, which give one place fo
 | `packages/genshin-world/src/models/world/Resident.ts`                       | A resident with an optional day spot, night spot and explicit absence at night       |
 | `packages/genshin-world/src/models/world/ResidentSpot.ts`                   | One spot: its ground point and the way it faces                                      |
 | `packages/genshin-world/src/services/resident/computeResidentSpot.ts`       | The spot the clock gives at a minute, or none                                        |
-| `packages/genshin-world/src/services/resident/computeShownResidentSpot.ts`  | The spot shown, held while the resident is in view across a change                   |
+| `packages/genshin-world/src/services/resident/computeShownResidentSpot.ts`  | The spot shown, held while either spot of a change is in view                        |
 | `packages/genshin-world/src/composables/world/windrise/useResidentSpots.ts` | The shown spot of each resident, read each frame from the clock and the camera       |
 | `packages/genshin-world/src/services/shop/checkIsVendorHourOpen.ts`         | The hours a city vendor's shop is open, from the wiki's pages                        |
 | `packages/genshin-world/src/components/World/Windrise/Index.vue`            | Holds the residents' spots and exposes them to the world screen                      |

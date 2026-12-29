@@ -9,10 +9,11 @@ import { Frustum, Vector3 } from "three";
 import { shallowRef } from "vue";
 import { useSceneFrame } from "vue-threejs-headless";
 
-// Where each resident of the regions in reach stands at the clock's minute, a change of spot held while the resident is
-// In view. Read each frame from the clock and the camera, so an hour passing moves them with no watch, and the map is
-// Replaced only when a resident's spot has changed. A resident is placed the first frame they are in the data, and one
-// Whose region leaves reach is dropped, so coming back into reach places them afresh
+// Where each resident of the regions in reach stands at the clock's minute, a change of spot held while either the
+// Shown spot or the one it changes to is in view. Read each frame from the clock and the camera, so an hour passing
+// Moves them with no watch, and the map is replaced only when a resident's spot has changed. A resident is placed the
+// First frame they are in the data, and one whose region leaves reach is dropped, so coming back into reach places them
+// Afresh
 export const useResidentSpots = (
   regionDataMap: ReadonlyMap<string, RegionData>,
   gameClock: GameClock,
