@@ -1,5 +1,6 @@
 import type { LampLight } from "#src/models/genshinAssets/lamps/LampLight";
 
+import { SERIALIZED_WORD_BYTES } from "#src/services/genshinAssets/shared/constants";
 import { readObjectPointer } from "#src/services/genshinAssets/shared/readObjectPointer";
 import { readSerializedGameObject } from "#src/services/genshinAssets/shared/readSerializedGameObject";
 
@@ -19,7 +20,6 @@ const LightOffset = {
   Wrap: 304,
 } as const;
 const SPOT_KIND = 0;
-const FLOAT_BYTES = 4;
 // A light's own fields from its raw export, whose layout is the game's own and no type data names
 export const parseLampLight = (bytes: Buffer): LampLight => {
   const readFloat = (offset: number): number => bytes.readFloatLE(offset);
@@ -27,8 +27,8 @@ export const parseLampLight = (bytes: Buffer): LampLight => {
     angle: readFloat(LightOffset.Angle),
     color: [
       readFloat(LightOffset.Color),
-      readFloat(LightOffset.Color + FLOAT_BYTES),
-      readFloat(LightOffset.Color + FLOAT_BYTES * 2),
+      readFloat(LightOffset.Color + SERIALIZED_WORD_BYTES),
+      readFloat(LightOffset.Color + SERIALIZED_WORD_BYTES * 2),
     ],
     cookie: readObjectPointer(bytes, LightOffset.Cookie),
     falloff: readObjectPointer(bytes, LightOffset.Falloff),

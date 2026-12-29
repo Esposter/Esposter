@@ -1,3 +1,5 @@
+import { LampTexel } from "#src/models/lamps/LampTexel";
+
 // The cubes the lamps lighting a place are listed by, in metres
 export const LAMP_CELL_SIZE = 32;
 // How many numbers a row of the texture of the cubes' list holds
@@ -21,11 +23,7 @@ export const LAMP_EDGE_COUNT = 4;
 export const LAMP_ROW_STEP: number = LAMP_EDGE_COUNT + 1;
 // How many lamps a row of the lamps' texture holds, so as many as several regions hold fit within a texture's height
 export const LAMPS_PER_ROW = 256;
-// What a lamp's run of the lamps' texture holds, a texel each: its place and one over its reach squared, its light and
-// How steeply its cone fades, the way it looks and where that fade starts, the share of it a surface's own colour
-// Takes, how many edges stop it with the row of its falloff (`LAMP_ROW_STEP`), how strongly it glints and how far it
-// Wraps, and its edges after them
-export const LampTexel = { Place: 0, Light: 1, Direction: 2, Shape: 3, Edges: 4 } as const;
+// How many texels a lamp's run of the lamps' texture holds
 export const LAMP_TEXEL_COUNT: number = LampTexel.Edges + LAMP_EDGE_COUNT;
 // The floats of a texel
 export const LAMP_CHANNEL_COUNT = 4;

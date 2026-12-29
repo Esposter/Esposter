@@ -1,4 +1,4 @@
-import { SerializedClassId } from "#src/services/genshinAssets/lamps/SerializedClassId";
+import { SerializedClassId } from "#src/models/genshinAssets/lamps/SerializedClassId";
 
 // What reads a block's layers, in the C# `runStudioScript` runs: of the files standing at the offsets given, each that
 // Holds a light, as the raw bytes of the classes its lamps are read from (`LampLayer`)

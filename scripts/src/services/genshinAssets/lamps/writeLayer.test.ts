@@ -1,6 +1,6 @@
 import type { LampLayer } from "#src/models/genshinAssets/lamps/LampLayer";
 
-import { SerializedClassId } from "#src/services/genshinAssets/lamps/SerializedClassId";
+import { SerializedClassId } from "#src/models/genshinAssets/lamps/SerializedClassId";
 import { writeWords } from "#src/services/genshinAssets/lamps/writeWords.test";
 import { describe } from "vitest";
 

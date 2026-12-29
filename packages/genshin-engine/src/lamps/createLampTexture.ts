@@ -1,6 +1,7 @@
 import type { Lamp } from "#src/models/lamps/Lamp";
 
-import { LAMP_CHANNEL_COUNT, LAMP_ROW_STEP, LAMP_TEXEL_COUNT, LAMPS_PER_ROW, LampTexel } from "#src/lamps/constants";
+import { LAMP_CHANNEL_COUNT, LAMP_ROW_STEP, LAMP_TEXEL_COUNT, LAMPS_PER_ROW } from "#src/lamps/constants";
+import { LampTexel } from "#src/models/lamps/LampTexel";
 import { takeOne } from "#src/services/shared/takeOne";
 import { DataTexture, FloatType, RGBAFormat } from "three";
 

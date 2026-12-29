@@ -4,6 +4,7 @@ import type { Vector } from "#src/models/shared/Vector";
 import type { Lamp, LampCone } from "genshin-engine";
 import type { Matrix4 } from "three";
 
+import { SerializedClassId } from "#src/models/genshinAssets/lamps/SerializedClassId";
 import { roundFitted } from "#src/services/genshinAssets/fit/roundFitted";
 import { roundRotation } from "#src/services/genshinAssets/fit/roundRotation";
 import {
@@ -21,15 +22,13 @@ import { readLayerObjects } from "#src/services/genshinAssets/lamps/readLayerObj
 import { toLampKeys } from "#src/services/genshinAssets/lamps/toLampKeys";
 import { composeWorldMatrices } from "#src/services/genshinAssets/shared/composeWorldMatrices";
 import { ROOT_PARENT_ID } from "#src/services/genshinAssets/shared/constants";
-import { readObjectPointer } from "#src/services/genshinAssets/shared/readObjectPointer";
+import { readMonoBehaviourScriptId } from "#src/services/genshinAssets/shared/readMonoBehaviourScriptId";
 import { readSerializedGameObject } from "#src/services/genshinAssets/shared/readSerializedGameObject";
 import { toObjectKey } from "#src/services/genshinAssets/shared/toObjectKey";
 import { mapVector } from "#src/services/shared/mapVector";
 import { toLinear } from "#src/services/shared/toLinear";
 import { MathUtils, Matrix3, Vector3 } from "three";
 
-// Where a MonoBehaviour's raw export names its script, past its game object's pointer and its enabled flag
-const SCRIPT_POINTER_OFFSET = 16;
 // A lamp whose brightest channel is dimmer than this lights nothing the eye can tell
 const LEAST_LIGHT = 0.001;
 const WHITE: Vector = [1, 1, 1];
@@ -44,9 +43,12 @@ const toCone = ({ angle, innerAngle }: LampLight, matrix: Matrix4): LampCone => 
 // The record the engine draws it by. None for a layer drawn at another setting or on a festival's days
 export const toLayerLamps = ({ cookies, falloffs, file, objects }: LampLayer, origin: Readonly<Vector3>): Lamp[] => {
   const idGameObjectMap = new Map(
-    readLayerObjects(objects, "GameObject").map(({ bytes, pathId }) => [pathId, parseGameObject(bytes)]),
+    readLayerObjects(objects, SerializedClassId.GameObject).map(({ bytes, pathId }) => [
+      pathId,
+      parseGameObject(bytes),
+    ]),
   );
-  const transforms = readLayerObjects(objects, "Transform").map(({ bytes, pathId }) => ({
+  const transforms = readLayerObjects(objects, SerializedClassId.Transform).map(({ bytes, pathId }) => ({
     ...parseTransform(bytes),
     file,
     parentFile: file,
@@ -61,13 +63,13 @@ export const toLayerLamps = ({ cookies, falloffs, file, objects }: LampLayer, or
     const parent = idTransformMap.get(transform.parentId);
     return !parent || checkIsActive(parent);
   };
-  const scripts = readLayerObjects(objects, "MonoBehaviour").map(({ bytes }) => ({
+  const scripts = readLayerObjects(objects, SerializedClassId.MonoBehaviour).map(({ bytes }) => ({
     bytes,
     gameObjectId: readSerializedGameObject(bytes, file).pathId,
-    scriptId: readObjectPointer(bytes, SCRIPT_POINTER_OFFSET).pathId,
+    scriptId: readMonoBehaviourScriptId(bytes),
   }));
   const keyMatrixMap = composeWorldMatrices(transforms);
-  return readLayerObjects(objects, "Light").flatMap(({ bytes }): Lamp[] => {
+  return readLayerObjects(objects, SerializedClassId.Light).flatMap(({ bytes }): Lamp[] => {
     const light = parseLampLight(bytes);
     const transform = gameObjectTransformMap.get(light.gameObjectId);
     const matrix = transform && keyMatrixMap.get(toObjectKey(file, transform.transformId));

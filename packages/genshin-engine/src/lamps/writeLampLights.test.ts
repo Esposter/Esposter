@@ -1,7 +1,8 @@
-import { LAMP_CHANNEL_COUNT, LAMP_TEXEL_COUNT, LampTexel } from "#src/lamps/constants";
+import { LAMP_CHANNEL_COUNT, LAMP_TEXEL_COUNT } from "#src/lamps/constants";
 import { createLamp } from "#src/lamps/createLamp.test";
 import { createLampTexture } from "#src/lamps/createLampTexture";
 import { writeLampLights } from "#src/lamps/writeLampLights";
+import { LampTexel } from "#src/models/lamps/LampTexel";
 import { describe, expect, test } from "vitest";
 
 describe(writeLampLights, () => {
