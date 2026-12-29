@@ -7,6 +7,7 @@ import { Triangle, Vector3 } from "three";
 // The windows and lamps of parts, each part one lamp at every place it stands: what its triangles give off over their
 // Surface, from the middle of those that give any off
 export const toLamps = (glowingLofts: readonly PlacedGeometry[]): Lamp[] => {
+  const cornerGlow = new Vector3();
   const triangle = new Triangle();
   const midpoint = new Vector3();
   const scale = new Vector3();
@@ -19,19 +20,16 @@ export const toLamps = (glowingLofts: readonly PlacedGeometry[]): Lamp[] => {
     const flux = new Vector3();
     let area = 0;
     for (let index = 0; index < (indices?.count ?? 0); index += 3) {
-      const first = indices?.getX(index) ?? 0;
-      triangleGlow.fromBufferAttribute(glow, first);
+      const corners = [0, 1, 2].map((corner) => indices?.getX(index + corner) ?? 0);
+      const [first = 0, second = 0, third = 0] = corners;
+      triangleGlow.set(0, 0, 0);
+      for (const corner of corners) triangleGlow.add(cornerGlow.fromBufferAttribute(glow, corner));
       if (triangleGlow.lengthSq() === 0) continue;
-      triangle.setFromAttributeAndIndices(
-        position,
-        first,
-        indices?.getX(index + 1) ?? 0,
-        indices?.getX(index + 2) ?? 0,
-      );
+      triangle.setFromAttributeAndIndices(position, first, second, third);
       const triangleArea = triangle.getArea();
       area += triangleArea;
       middle.addScaledVector(triangle.getMidpoint(midpoint), triangleArea);
-      flux.addScaledVector(triangleGlow, triangleArea);
+      flux.addScaledVector(triangleGlow, triangleArea / corners.length);
     }
     // A part that only shines, as a crystal does, is no lamp
     if (area === 0) return [];

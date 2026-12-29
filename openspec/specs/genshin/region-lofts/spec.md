@@ -136,6 +136,18 @@ A crystal the game draws with a light of its own SHALL give off that light by da
 - **WHEN** the light it gives off is read
 - **THEN** its edges glow in the rim's colour over the colour painted there
 
+#### Scenario: Paints a crystal's arm from its colour at its foot to its colour at its tip
+
+- **GIVEN** a part whose paint changes along its length
+- **WHEN** it is fitted
+- **THEN** its loft is drawn in the one colour at its foot, passing into the other at its head
+
+#### Scenario: A cube brighter than its ice passes shows as much as the ice passes
+
+- **GIVEN** a block of ice the game shows a cube map through, which passes only so much light
+- **WHEN** the cube is brighter than that
+- **THEN** the ice shows its paint in the light it passes and no more
+
 #### Scenario: a block's ice glows from under its surface between its dark and its light, in no colour of its paint
 
 - **GIVEN** a block of ice whose two layers lie under its surface

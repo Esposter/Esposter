@@ -108,4 +108,20 @@ describe(computeLoftSurface, () => {
     ]);
     expect(computeLoftSurface([box])).not.toHaveProperty("shines");
   });
+
+  test("passes from a loft's paint at its foot to its head's paint at its head", () => {
+    expect.hasAssertions();
+
+    // The box's foot and its head, then a side, which runs from the one to the other
+    const { colors, glows } = computeLoftSurface([
+      { ...box, color: 0, faces: [0, 4, 5], glow: [0, 0, 0], headPaint: { color: 0xffffff, glow: [2, 4, 6] } },
+    ]);
+
+    expect([0, 1, 2, 3].map((vertex) => colors[vertex * 3])).toStrictEqual([0, 0, 1, 1]);
+    expect([4, 8].map((vertex) => colors[vertex * 3])).toStrictEqual([0, 1]);
+    expect([4, 8].map((vertex) => [...(glows?.slice(vertex * 3, vertex * 3 + 3) ?? [])])).toStrictEqual([
+      [0, 0, 0],
+      [2, 4, 6],
+    ]);
+  });
 });

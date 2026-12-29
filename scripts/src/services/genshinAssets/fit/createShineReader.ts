@@ -6,6 +6,7 @@ import type { SceneMaterial } from "genshin-engine";
 
 import { BuildingShaderProperty } from "#src/models/genshinAssets/fit/BuildingShaderProperty";
 import { CrystalShaderProperty } from "#src/models/genshinAssets/fit/CrystalShaderProperty";
+import { computeCubeLight } from "#src/services/genshinAssets/fit/computeCubeLight";
 import { DEEP_ICE_KEYWORD, NONE } from "#src/services/genshinAssets/fit/constants";
 import { createIceReader } from "#src/services/genshinAssets/fit/createIceReader";
 import { getChannelShare } from "#src/services/genshinAssets/fit/getChannelShare";
@@ -15,6 +16,7 @@ import { mapVector } from "#src/services/shared/mapVector";
 import { takeOne } from "@esposter/shared";
 import { MathUtils } from "three";
 
+const CUBE_KEYWORD = "ENABLE_MAGIC_CUBE_MAP_ON";
 const EMISSION_KEYWORD = "ENABLE_MAGIC_EMISSION_ON";
 const MASK_KEYWORD = "ENABLE_MAGIC_GLOBAL_TEXTURE_ON";
 const RIM_KEYWORD = "ENABLE_RIM_GLOW_ON";
@@ -27,8 +29,8 @@ const GLOWING_BLEND = 2;
 // The paint of its surface, each term only where the material's keywords draw it: its ice, passing into its rim's glow
 // Toward its edges, and its emission over both where its surface's mask says, all tinted by its paint as far as the
 // Material says and only as its vertices are painted for it. A lamp's glass has the rim alone. Ice may be drawn into
-// The paint instead, and the paint may be lost where the crystal shines. Undefined for a material that draws none of
-// Them
+// The paint instead, the paint may be dimmed by a cube map seen through it, and it may be lost where the crystal
+// Shines. Undefined for a material that draws none of them
 export const createShineReader = (
   material: Pick<SceneMaterial, "colors" | "floats" | "keywords">,
   textures: CrystalTextures,
@@ -44,7 +46,9 @@ export const createShineReader = (
   const isEmitting = keywords.includes(EMISSION_KEYWORD);
   const isRimmed = keywords.includes(RIM_KEYWORD);
   const readIce = createIceReader(material, textures);
-  if (!(isEmitting || isRimmed || readIce)) return undefined;
+  const cube = keywords.includes(CUBE_KEYWORD) ? textures.cube : undefined;
+  if (!(cube || isEmitting || isRimmed || readIce)) return undefined;
+  const cubeLight = cube ? computeCubeLight(cube, getFloat(CrystalShaderProperty.CubeMaxLight, 1)) : 1;
   const iceBlend = keywords.includes(DEEP_ICE_KEYWORD)
     ? getFloat(CrystalShaderProperty.IceBlend, REPLACING_BLEND)
     : GLOWING_BLEND;
@@ -61,13 +65,19 @@ export const createShineReader = (
   return ({ uv, vertexColour }, colour) => {
     const ice = readIce?.(uv) ?? { colour: NONE, share: 0 };
     const isPainted = iceBlend !== GLOWING_BLEND;
-    const paint = isPainted
-      ? mapVector((channel) =>
-          iceBlend === ADDING_BLEND
-            ? colour[channel] + ice.colour[channel] * ice.share
-            : MathUtils.lerp(colour[channel], ice.colour[channel], MathUtils.clamp(ice.share, 0, 1)),
-        )
-      : colour;
+    const mask = sampleChannels(textures.layerMask, uv);
+    const cubeShare = MathUtils.lerp(
+      1,
+      cubeLight,
+      getChannelShare(mask, getFloat(CrystalShaderProperty.CubeMaskChannel)),
+    );
+    const toPaint = (channel: 0 | 1 | 2): number => {
+      if (!isPainted) return colour[channel];
+      return iceBlend === ADDING_BLEND
+        ? colour[channel] + ice.colour[channel] * ice.share
+        : MathUtils.lerp(colour[channel], ice.colour[channel], MathUtils.clamp(ice.share, 0, 1));
+    };
+    const paint = mapVector((channel) => toPaint(channel) * cubeShare);
     const iceShare = isPainted ? 0 : ice.share;
     const painted = vertexColour.reduce((sum, value, channel) => sum + value * (rimVertexMask[channel] ?? 0), 0);
     const rimShare =

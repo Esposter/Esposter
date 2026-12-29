@@ -37,8 +37,8 @@ const readMaterialPaint = async (
   material: SceneMaterial,
   farTints: PartSource["farTints"],
 ): Promise<ReturnType<typeof createMaterialPaintReader>> => {
-  const readNamedTexture = (name?: string) =>
-    name ? readOptionalTexture(join(assets, AssetType.Texture2D, `${name}.png`)) : Promise.resolve(undefined);
+  const readNamedTexture = (name?: string, type: AssetType = AssetType.Texture2D) =>
+    name ? readOptionalTexture(join(assets, type, `${name}.png`)) : Promise.resolve(undefined);
   const { colors, textures } = material;
   if (colors[LeafShaderProperty.LightColor]) {
     const [diffuse, masks, palettes] = await Promise.all(
@@ -93,7 +93,8 @@ const readMaterialPaint = async (
     { base, covers: coverTextures, mask, room, roomTint },
     farTints,
   );
-  const readShine = createShineReader(material, { firstLayer, ice, layerMask, mask, secondLayer });
+  const cube = await readNamedTexture(textures[CrystalShaderProperty.CubeMap]?.name, AssetType.Cubemap);
+  const readShine = createShineReader(material, { cube, firstLayer, ice, layerMask, mask, secondLayer });
   if (!readShine) return readPaint;
   return (point) => {
     const paint = readPaint(point);

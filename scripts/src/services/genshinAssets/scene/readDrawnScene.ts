@@ -60,6 +60,8 @@ export const readDrawnScene = async (
           shader: pathIdNameMap.get(shaderPathId) ?? "",
           textures: Object.fromEntries(
             Object.entries(textures).flatMap(([slot, { offset, pathId, scale }]) => {
+              // A cube map is in no index, so its export is named by its path ID
+              if (checkHasFile(AssetType.Cubemap, pathId, "png")) return [[slot, { name: pathId, offset, scale }]];
               const textureName = pathIdNameMap.get(pathId) ?? "";
               return checkHasFile(AssetType.Texture2D, textureName, "png")
                 ? [[slot, { name: textureName, offset, scale }]]

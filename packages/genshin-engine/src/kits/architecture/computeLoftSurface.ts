@@ -1,12 +1,28 @@
 import type { Loft } from "#src/models/kits/architecture/Loft";
+import type { LoftPaint } from "#src/models/kits/architecture/LoftPaint";
 import type { LoftSurface } from "#src/models/kits/architecture/LoftSurface";
 
 import { LOFT_UP_NORMAL } from "#src/kits/architecture/constants";
 import { getLoftFaceCount } from "#src/kits/architecture/getLoftFaceCount";
 import { takeOne } from "#src/services/shared/takeOne";
-import { Color, Quaternion, Vector3 } from "three";
+import { Color, MathUtils, Quaternion, Vector3 } from "three";
 
 const SIDE_CORNER_COUNT = 4;
+const NONE = [0, 0, 0] as const;
+// Writes one light of a corner's, passing from its loft's foot to its head by the corner's share of the way
+const writeLight = (
+  lights: Float32Array | undefined,
+  offset: number,
+  share: number,
+  foot: readonly number[] = NONE,
+  head: readonly number[] = NONE,
+): void => {
+  if (!lights) return;
+  for (let channel = 0; channel < NONE.length; channel++)
+    lights[offset + channel] = MathUtils.lerp(takeOne(foot, channel), takeOne(head, channel), share);
+};
+const getFaceColor = ({ color: sideColor, upColor }: LoftPaint, isUp: boolean): number =>
+  isUp ? (upColor ?? sideColor) : sideColor;
 // The surface of a set of lofts, every drawn face of every loft written in order into one set of arrays sized once
 export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
   let vertexCount = 0;
@@ -24,7 +40,7 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
   const colors = new Float32Array(vertexCount * 3);
   const isShining = lofts.some(({ shine }) => shine);
   // Lofts that shine are drawn by one material that adds what they glow with too, as a lamp's glass does both
-  const isGlowing = isShining || lofts.some(({ glow }) => glow);
+  const isGlowing = isShining || lofts.some(({ glow, headPaint }) => glow ?? headPaint?.glow);
   const glows = isGlowing ? new Float32Array(vertexCount * 3) : undefined;
   const shines = isShining ? new Float32Array(vertexCount * 3) : undefined;
   const shineRims = isShining ? new Float32Array(vertexCount * 4) : undefined;
@@ -32,7 +48,10 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
   const indices = new Uint32Array(triangleCount * 3);
   const normals = new Float32Array(vertexCount * 3);
   const positions = new Float32Array(vertexCount * 3);
+  // How far up its loft's axis each corner stands, from its foot to its head
+  const axisShares = new Float32Array(vertexCount);
   const color = new Color();
+  const headColor = new Color();
   const corner = new Vector3();
   const normal = new Vector3();
   const rotation = new Quaternion();
@@ -41,6 +60,9 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
   // Writes one corner of a loft, turned by the rotation the loft being written set
   const writeCorner = ({ outline, rings }: Loft, ring: number, side: number): void => {
     const [height, minX, minZ, maxX, maxZ] = takeOne(rings, ring);
+    const [foot] = takeOne(rings, 0);
+    const [head] = takeOne(rings, rings.length - 1);
+    axisShares[vertex] = MathUtils.inverseLerp(foot, head, height);
     const [x, z] = takeOne(outline, side % outline.length);
     corner
       .set(minX + (maxX - minX) * x, height, minZ + (maxZ - minZ) * z)
@@ -49,7 +71,7 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
     vertex++;
   };
   for (const [index, loft] of lofts.entries()) {
-    const { glow, outline, rings, shine } = loft;
+    const { headPaint = loft, outline, rings, shine } = loft;
     const cornerCount = outline.length;
     const sideCount = getLoftFaceCount(loft) - 2;
     rotation.fromArray(loft.rotation).normalize();
@@ -84,16 +106,19 @@ export const computeLoftSurface = (lofts: readonly Loft[]): LoftSurface => {
         normal.z += (fromX - toX) * (fromY + toY);
       }
       normal.normalize();
-      color.set(normal.y > LOFT_UP_NORMAL ? (loft.upColor ?? loft.color) : loft.color);
-      for (let offset = 0; offset < count; offset++) {
-        normal.toArray(normals, (start + offset) * 3);
-        color.toArray(colors, (start + offset) * 3);
-        if (glow) glows?.set(glow, (start + offset) * 3);
-        if (shine) {
-          shines?.set(shine.color, (start + offset) * 3);
-          shineRims?.set(shine.rimColor, (start + offset) * 4);
-          shineRims?.fill(shine.rimPower, (start + offset) * 4 + 3, (start + offset) * 4 + 4);
-        }
+      const isUp = normal.y > LOFT_UP_NORMAL;
+      headColor.set(getFaceColor(headPaint, isUp));
+      for (let cornerIndex = start; cornerIndex < vertex; cornerIndex++) {
+        const share = takeOne(axisShares, cornerIndex);
+        normal.toArray(normals, cornerIndex * 3);
+        color
+          .set(getFaceColor(loft, isUp))
+          .lerp(headColor, share)
+          .toArray(colors, cornerIndex * 3);
+        writeLight(glows, cornerIndex * 3, share, loft.glow, headPaint.glow);
+        writeLight(shines, cornerIndex * 3, share, shine?.color, headPaint.shine?.color);
+        writeLight(shineRims, cornerIndex * 4, share, shine?.rimColor, headPaint.shine?.rimColor);
+        if (shine) shineRims?.fill(shine.rimPower, cornerIndex * 4 + 3, cornerIndex * 4 + 4);
       }
       for (let offset = 1; offset + 1 < count; offset++) {
         indices[triangle * 3] = start;

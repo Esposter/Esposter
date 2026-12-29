@@ -44,4 +44,15 @@ describe(toLamps, () => {
 
     expect(toLamps([{ geometry, matrices: [new Matrix4()] }]).map(({ position }) => position[0])).toStrictEqual([0.5]);
   });
+
+  test("lights a lamp that glows at its head alone by half of what it gives off there", () => {
+    expect.hasAssertions();
+
+    const [whole, half] = [
+      { ...crystal, faces: [0], glow: [1, 0, 0] satisfies Loft["glow"] },
+      { ...crystal, faces: [0], headPaint: { color: 0, glow: [1, 0, 0] satisfies Loft["glow"] } },
+    ].map((loft) => toLamps([{ geometry: createLoftsGeometry([loft]), matrices: [new Matrix4()] }]));
+
+    expect(half?.[0]?.flux[0]).toBeCloseTo((whole?.[0]?.flux[0] ?? 0) / 2);
+  });
 });

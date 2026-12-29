@@ -5,6 +5,7 @@ export const AssetType = {
   AnimatorController: "AnimatorController",
   Avatar: "Avatar",
   Camera: "Camera",
+  Cubemap: "Cubemap",
   GameObject: "GameObject",
   Light: "Light",
   LightWeightInstanceModularGroupAsset: "LightWeightInstanceModularGroupAsset",

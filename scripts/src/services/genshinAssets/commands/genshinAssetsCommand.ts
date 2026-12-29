@@ -17,6 +17,7 @@ import { clipsCommand } from "#src/services/genshinAssets/commands/clipsCommand"
 import { commissionsCommand } from "#src/services/genshinAssets/commands/commissionsCommand";
 import { cookingCommand } from "#src/services/genshinAssets/commands/cookingCommand";
 import { craftingCommand } from "#src/services/genshinAssets/commands/craftingCommand";
+import { cubeMapsCommand } from "#src/services/genshinAssets/commands/cubeMapsCommand";
 import { domainLevelsCommand } from "#src/services/genshinAssets/commands/domainLevelsCommand";
 import { domainsCommand } from "#src/services/genshinAssets/commands/domainsCommand";
 import { effectShadersCommand } from "#src/services/genshinAssets/commands/effectShadersCommand";
@@ -35,6 +36,7 @@ import { friendshipCommand } from "#src/services/genshinAssets/commands/friendsh
 import { gadgetsCommand } from "#src/services/genshinAssets/commands/gadgetsCommand";
 import { gatheringCommand } from "#src/services/genshinAssets/commands/gatheringCommand";
 import { gcgCommand } from "#src/services/genshinAssets/commands/gcgCommand";
+import { gradesCommand } from "#src/services/genshinAssets/commands/gradesCommand";
 import { homeCommand } from "#src/services/genshinAssets/commands/homeCommand";
 import { imaginariumCommand } from "#src/services/genshinAssets/commands/imaginariumCommand";
 import { indexFindCommand } from "#src/services/genshinAssets/commands/indexFindCommand";
@@ -108,6 +110,7 @@ export const genshinAssetsCommand: CommandDef = defineCommand({
     behaviours: behavioursCommand,
     bounds: boundsCommand,
     clearance: clearanceCommand,
+    "cube-maps": cubeMapsCommand,
     shaders: shadersCommand,
     "effect-shaders": effectShadersCommand,
     inventory: inventoryCommand,
@@ -139,6 +142,7 @@ export const genshinAssetsCommand: CommandDef = defineCommand({
     "points-fit": pointsFitCommand,
     profile: profileCommand,
     fit: fitCommand,
+    grades: gradesCommand,
     fishing: fishingCommand,
     rank: rankCommand,
     statues: statuesCommand,

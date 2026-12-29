@@ -104,4 +104,22 @@ describe(fitMeshLofts, () => {
 
     expect(new Set(shines)).toStrictEqual(new Set([shine, undefined]));
   });
+
+  test("paints a crystal's arm from its colour at its foot to its colour at its tip", () => {
+    expect.hasAssertions();
+
+    // A tall box whose paint runs from black at its foot to red at its head
+    const { faces, vertices } = toMesh(new BoxGeometry(2, 20, 2));
+    const [loft] = fitMeshLofts(vertices, faces, (face, weights) => {
+      const height = takeOne(faces, face).reduce(
+        (sum, vertex, corner) => sum + takeOne(vertices, vertex)[1] * takeOne(weights, corner),
+        0,
+      );
+      return { colour: [(height + 10) / 20, 0, 0], glow: [0, 0, 0] };
+    });
+    const reds = [loft?.color, loft?.headPaint?.color].map((color) => (color ?? 0) >> 16);
+
+    expect(Math.min(...reds)).toBeLessThan(0x40);
+    expect(Math.max(...reds)).toBeGreaterThan(0xf0);
+  });
 });

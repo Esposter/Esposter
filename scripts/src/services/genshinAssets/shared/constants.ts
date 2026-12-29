@@ -503,9 +503,11 @@ export const HULL_MESH_READ_CONCURRENCY = 4;
 // Triangles are charged against its fit, `LOFT_TRIANGLE_COST` of them as much as one tolerance, and a piece of less
 // Than `LOFT_MIN_AREA_SHARE` of its mesh's surface, or `LOFT_MIN_AREA` square metres, is left out as trim. A face no
 // Loft shows from outside is fitted again, `LOFT_COVER_ROUNDS` times over, while such faces are more than
-// `LOFT_MAX_MISS_SHARE` of the surface
+// `LOFT_MAX_MISS_SHARE` of the surface. A loft is painted by a line up its axis where a channel of its paint or its
+// Light runs by more than `LOFT_MIN_TREND`, in linear light, and flat otherwise
 export const LOFT_SAMPLE_COUNT = 120;
 export const LOFT_SEED = 1;
+export const LOFT_MIN_TREND = 0.1;
 export const LOFT_MIN_TOLERANCE = 0.15;
 export const LOFT_TOLERANCE_SHARE = 0.03;
 export const LOFT_FACE_COVER_SHARE = 0.6;

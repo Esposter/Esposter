@@ -6,9 +6,9 @@ import { InvalidOperationError, Operation } from "@esposter/shared";
 import { createLoftsGeometry, createStacksGeometry } from "genshin-engine";
 import { Matrix4, Quaternion, Vector3 } from "three";
 
-const getLoftLight = ({ glow, shine }: Loft): PartLight => {
+const getLoftLight = ({ glow, headPaint, shine }: Loft): PartLight => {
   if (shine) return PartLight.Shining;
-  return glow ? PartLight.Glowing : PartLight.Plain;
+  return (glow ?? headPaint?.glow) ? PartLight.Glowing : PartLight.Plain;
 };
 // The geometry of each part a record holds and the places it stands, built once however many those are, a part no place
 // Stands left out. The lofts of each light are a geometry of their own, since only those that give any off hold it, and

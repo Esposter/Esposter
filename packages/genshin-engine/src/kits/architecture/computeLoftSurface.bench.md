@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: d4f90e3ebf
+- Commit: 6f27b1c279
 - Node: v26.15.1
 - OS: win32 10.0.19045 (x64)
 - CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
@@ -19,12 +19,12 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 | task       | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
 | ---------- | ------- | --------- | ------- | -------- | ------- |
-| one face   | 1.00×   | 0.0857    | ±84.78% | 0.3455   | 10      |
-| every face | 0.25×   | 0.3383    | ±18.98% | 0.5377   | 10      |
+| one face   | 1.00×   | 0.0635    | ±11.18% | 0.0829   | 10      |
+| every face | 0.11×   | 0.5765    | ±15.77% | 0.8320   | 10      |
 
 ## computeLoftSurface > 500 lofts
 
-| task       | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| ---------- | ------- | --------- | ------- | -------- | ------- |
-| one face   | 1.00×   | 0.7007    | ±6.43%  | 0.8536   | 10      |
-| every face | 0.17×   | 4.2124    | ±15.09% | 6.4808   | 10      |
+| task       | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| ---------- | ------- | --------- | ------ | -------- | ------- |
+| one face   | 1.00×   | 0.8170    | ±8.94% | 1.0274   | 10      |
+| every face | 0.13×   | 6.4158    | ±4.57% | 7.1933   | 10      |

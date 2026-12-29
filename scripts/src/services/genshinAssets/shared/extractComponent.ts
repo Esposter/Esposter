@@ -6,6 +6,7 @@ import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
 import { EXTRACT_PRODUCER_PATHS, GROUP_BY_TYPE } from "#src/services/genshinAssets/blocks/constants";
 import { exportIndexedAssets } from "#src/services/genshinAssets/blocks/exportIndexedAssets";
 import { exportResolvedAssets } from "#src/services/genshinAssets/blocks/exportResolvedAssets";
+import { exportMaterialCubeMaps } from "#src/services/genshinAssets/cubeMaps/exportMaterialCubeMaps";
 import { exportFarModels } from "#src/services/genshinAssets/farModels/exportFarModels";
 import {
   ANIMESTUDIO_TOOL,
@@ -51,7 +52,7 @@ import { join } from "node:path";
 // It is exported from the block holding it, by its exact name.
 // A mesh the game streams in over a prefab's coarse one is found by its object's name and exported beside it.
 // Its meshes are OBJ, with every field beside each as JSON (the skin and bind poses an OBJ drops among them).
-// Its textures are PNG and its materials JSON, grouped by type.
+// Its textures are PNG and its materials JSON, grouped by type, with the cube maps its ice is seen through beside them.
 // Assets no pointer reaches are exported by the component's name pattern.
 // A part of the open world's streams, terrain and far models is exported beside them.
 // What was reached is returned as counts, with every pointer that could not be resolved.
@@ -143,6 +144,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
         )
       ).flat();
       const sampled = await exportResolvedAssets(textures, [AssetType.Texture2D], stagedDirectory.assets);
+      const cubeMapCount = await exportMaterialCubeMaps(stagedDirectory.assets);
       if (namePattern)
         for (const block of await readAssetBlocks(namePattern))
           runAnimeStudio(
@@ -164,7 +166,7 @@ export const extractComponent = async (component: DerivedAssetComponent): Promis
       const worldLines = world ? await extractWorld(world, stagedDirectory) : [];
       const unresolved = [...closure.unresolved, ...drawn.unresolved, ...sharedNames, ...sampled.unresolved];
       return [
-        `${closure.objects.length} objects reached from ${roots.length} roots, ${drawn.assets.length} meshes and materials, ${uniqueStreamedMeshes.length} finer meshes, ${sampled.assets.length} textures`,
+        `${closure.objects.length} objects reached from ${roots.length} roots, ${drawn.assets.length} meshes and materials, ${uniqueStreamedMeshes.length} finer meshes, ${sampled.assets.length} textures, ${cubeMapCount} cube maps`,
         ...(derived?.lines ?? []),
         ...worldLines,
         ...(unresolved.length > 0
