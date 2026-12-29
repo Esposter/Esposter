@@ -18,7 +18,7 @@ import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { ID_SEPARATOR } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
-import { describe, expect, test, vi } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/gathering/readGatheringItems"));
 vi.mock(import("#src/services/gathering/readMondstadtGatheringPlaces"));
@@ -74,7 +74,7 @@ describe(useWorldPickupsStore, () => {
     worldSessionStore.events.on("pickUpMora", onPickUpMora);
     worldPickupsStore.placeWorldDrops(SOURCE, [{ count: MORA_COUNT, itemId: MORA_ITEM_ID }]);
     const [worldDrop] = worldPickupsStore.worldDrops;
-    if (!worldDrop) throw new Error(" ");
+    assert(worldDrop);
     worldPickupsStore.pickUpWorldDrop(worldDrop);
     worldPickupsStore.pickUpWorldDrop(worldDrop);
 
@@ -105,12 +105,37 @@ describe(useWorldPickupsStore, () => {
     expect(worldSessionStore.inventory.items[0]?.quantity).toBe(1);
     expect(onQuestEvent).toHaveBeenCalledExactlyOnceWith({
       kind: QuestObjectiveKind.Collect,
+      quantity: 1,
       targetId: String(material.id),
     });
 
     now = now.add({ hours: 24 });
     worldPickupsStore.pickUpGatheringPlace(SOURCE.id);
     expect(worldSessionStore.inventory.items[0]?.quantity).toBe(2);
+  });
+
+  test("a partial pickup credits only what fits and leaves the rest available once", () => {
+    expect.hasAssertions();
+
+    const room = 2;
+    const { worldPickupsStore, worldSessionStore } = setUpPickups(undefined, {
+      materialDataMap: new Map([[material.id, { ...material, stackLimit: room }]]),
+      nameText: { "1": "Mint" },
+    });
+    const onQuestEvent = vi.fn<(event: QuestEvent) => void>();
+    worldSessionStore.events.on("questEvent", onQuestEvent);
+    worldPickupsStore.placeWorldDrops(SOURCE, [{ count: room + 1, itemId: material.id }]);
+    const [drop] = worldPickupsStore.worldDrops;
+    assert(drop);
+    worldPickupsStore.pickUpWorldDrop(drop);
+    worldPickupsStore.pickUpWorldDrop(drop);
+
+    expect(worldPickupsStore.worldDrops).toStrictEqual([{ ...drop, count: 1 }]);
+    expect(onQuestEvent).toHaveBeenCalledExactlyOnceWith({
+      kind: QuestObjectiveKind.Collect,
+      quantity: room,
+      targetId: String(material.id),
+    });
   });
 
   test("a material source picked up goes into the bag and leaves the world, in whichever region it lies", () => {
@@ -134,6 +159,7 @@ describe(useWorldPickupsStore, () => {
 
     expect(onQuestEvent).toHaveBeenCalledExactlyOnceWith({
       kind: QuestObjectiveKind.Collect,
+      quantity: 1,
       targetId: String(material.id),
     });
     expect({

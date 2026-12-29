@@ -136,8 +136,8 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const setBagFullHint = (overflow: number) => {
     bagFullHint.value = overflow > 0 ? worldTablesStore.gameText[GameTextKey.BagFull] : "";
   };
-  const recordCollection = (itemId: number) => {
-    events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(itemId) });
+  const recordCollection = (itemId: number, quantity = 1) => {
+    events.emit("questEvent", { kind: QuestObjectiveKind.Collect, quantity, targetId: String(itemId) });
   };
   // A pick up takes the drop's Mora or item into the wallet or the bag, and what the bag has no room for stays on the
   // Ground as a smaller drop. Mora picked up is told to the team's kits, which an artifact set answers
@@ -168,7 +168,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
         ? worldDrops.value.with(dropIndex, { ...worldDrop, count: pickUp.overflow })
         : worldDrops.value.toSpliced(dropIndex, 1);
     if (worldDrop.itemId === MORA_ITEM_ID) events.emit("pickUpMora");
-    recordCollection(worldDrop.itemId);
+    recordCollection(worldDrop.itemId, worldDrop.count - pickUp.overflow);
   };
   // A gathering point is picked into the bag as one of its item, and is kept as picked only once the bag has taken it
   const pickUpGatheringPlace = (placeId: string) => {
@@ -304,6 +304,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     pickUpMaterialSourcePlace,
     pickUpWorldDrop,
     placeWorldDrops,
+    recordCollection,
     start,
     stop,
     strikeGatheringOres,

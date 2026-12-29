@@ -15,7 +15,7 @@ flowchart TD
   DOING["Traveler's doing: a talk ended, an item collected,<br/>an enemy defeated, a thing acted on"] --> ADVANCE["doQuestEvent: advanceQuest on each quest in progress"]
   PROGRESS --> ADVANCE
   ADVANCE --> MET{"Every objective of the step met?"}
-  MET -->|"no"| COUNT["The objective's count goes up, held at its own"]
+  MET -->|"no"| COUNT["Add the accepted quantity or one action, capped at the objective's count"]
   MET -->|"yes"| STEP["The next step, nothing met"]
   STEP --> DONE{"Past the last step?"}
   DONE -->|"yes"| FINISHED["The quest is finished: ParentQuestFinished,<br/>its Travel Log entry opens"]
@@ -41,7 +41,7 @@ The kinds are the game's five (`packages/genshin-world/src/models/quest/QuestObj
 
 ### Progress
 
-A quest's progress is the step it is on, which equals the number of steps once it is finished, and how many times each of that step's objectives has been met. `advanceQuest` (`packages/genshin-world/src/services/quest/advanceQuest.ts`) takes a `QuestEvent`, the kind of the Traveler's doing and the id it names. Each objective of the current step that names the event's target is met once more, held at its count. Once every objective is met, the quest moves on to its next step with nothing met. An event no objective names leaves the quest where it was, and so does any event once the quest is finished.
+A quest's progress records its current step and the count for each objective on that step. `advanceQuest` (`packages/genshin-world/src/services/quest/advanceQuest.ts`) matches a `QuestEvent` by kind and target. A collection adds the quantity that entered the bag or wallet. A single action adds one. Each count stops at the objective's limit. Completing every objective advances the quest one step with empty counts, so a stack cannot also count toward the next step. An unmatched event or a finished quest leaves progress unchanged.
 
 ### Starting and finishing
 

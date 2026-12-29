@@ -4,5 +4,7 @@ import type { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 // Collected, a thing acted on or a place reached, by the id an objective names it with
 export interface QuestEvent {
   kind: QuestObjectiveKind;
+  // A stack counts the items accepted together. A single action counts once.
+  quantity?: number;
   targetId: string;
 }

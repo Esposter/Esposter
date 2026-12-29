@@ -14,6 +14,13 @@ The world SHALL report items taken from gathering points, material sources and l
 - **WHEN** the player picks up a source of that material and repeats the same pickup
 - **THEN** the item enters the bag once and the objective advances once
 
+#### Scenario: A stack only partly fits
+
+- **GIVEN** the bag has room for two of the three items in a stack
+- **WHEN** the player collects the stack
+- **THEN** the current objective gains two items up to its limit
+- **AND** the remaining item stays on the ground and counts only when collected
+
 ### Requirement: A quest is one of five kinds, a run of steps with objectives
 
 A quest SHALL be one of the game's five kinds, holding ordered steps, each with the objectives it asks of the Traveler: go to, talk to, defeat, collect or interact.

@@ -8,7 +8,6 @@ import type { RegionId } from "#src/models/shared/RegionId";
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
 import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
 import { Currency } from "#src/models/inventory/Currency";
-import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { computeChestInteractables } from "#src/services/chest/computeChestInteractables";
 import { openChest } from "#src/services/chest/openChest";
 import { checkIsDropFallingAway } from "#src/services/interaction/checkIsDropFallingAway";
@@ -42,7 +41,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   const { register } = worldSaveStore;
   const worldPuzzlesStore = useWorldPuzzlesStore();
   const worldPickupsStore = useWorldPickupsStore();
-  const { placeWorldDrops } = worldPickupsStore;
+  const { placeWorldDrops, recordCollection } = worldPickupsStore;
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight, getWaterLevel } = worldGroundStore;
   const worldInteractionStore = useWorldInteractionStore();
@@ -109,6 +108,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
     openedChestIds.value = opening.openedChestIds;
     let nextInventory = worldSessionStore.inventory;
     const overflowDrops: DroppedItem[] = [];
+    const collected = new Map<number, number>();
     for (const dropped of opening.bagDrops) {
       const { itemId } = dropped;
       const definition = getDroppedItemDefinition(
@@ -121,11 +121,13 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
       const addition = addDroppedItem(nextInventory, dropped, definition, worldTablesStore.itemRooms);
       nextInventory = addition.inventory;
       if (addition.overflow > 0) overflowDrops.push({ ...dropped, count: addition.overflow });
-      if (addition.overflow < dropped.count)
-        events.emit("questEvent", { kind: QuestObjectiveKind.Collect, targetId: String(itemId) });
+      const accepted = dropped.count - addition.overflow;
+      if (accepted > 0) collected.set(itemId, (collected.get(itemId) ?? 0) + accepted);
     }
     setInventory(nextInventory);
     placeWorldDrops(chestPlace, [...opening.drops, ...overflowDrops]);
+    // A collection can finish a quest whose reward writes to the same bag.
+    for (const [itemId, quantity] of collected) recordCollection(itemId, quantity);
     // A chest left as it was, opened already or of a kind with no reward, is no opening: it counts toward no
     // Achievement and reaches no combat
     if (opening.openedChestIds.has(chestId) && !previousOpenedChestIds.has(chestId)) {

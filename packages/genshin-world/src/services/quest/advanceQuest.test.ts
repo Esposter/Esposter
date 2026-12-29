@@ -83,6 +83,17 @@ describe(advanceQuest, () => {
     ).toStrictEqual({ objectiveCounts: [0, 2], stepIndex: 0 });
   });
 
+  test("a stack counts each collected item up to the current objective's limit", () => {
+    expect.hasAssertions();
+
+    const collection = { kind: QuestObjectiveKind.Collect, quantity: 3, targetId: "0" };
+
+    expect(advanceQuest(quest, { objectiveCounts: [], stepIndex: 0 }, collection)).toStrictEqual({
+      objectiveCounts: [0, 2],
+      stepIndex: 0,
+    });
+  });
+
   test("moves on once every objective of the step is done", () => {
     expect.hasAssertions();
 

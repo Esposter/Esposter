@@ -1,5 +1,6 @@
 import type { ChestPlace } from "#src/models/chest/ChestPlace";
 import type { ExplorationArea } from "#src/models/exploration/ExplorationArea";
+import type { QuestEvent } from "#src/models/quest/QuestEvent";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { WorldTables } from "#src/models/world/WorldTables";
 
@@ -7,10 +8,13 @@ import { useWorldDoings } from "#src/composables/useWorldDoings";
 import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { ChestKind } from "#src/models/chest/ChestKind";
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
+import { MaterialType } from "#src/models/inventory/MaterialType";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { SeelieState } from "#src/models/puzzle/SeelieState";
+import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { WorldLayer } from "#src/models/world/WorldLayer";
+import { openChest } from "#src/services/chest/openChest";
 import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
 import { getGameDataRecord } from "#src/services/data/getGameDataRecord";
 import { readGameDataObject } from "#src/services/data/readGameDataObject";
@@ -30,6 +34,8 @@ import { storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { shallowReactive } from "vue";
 
+vi.mock(import("#src/services/chest/openChest"), { spy: true });
+
 // Each region's record is served from the fetch the reader makes, so a record is read through its reader and its schema
 const { urlRecordsMap } = vi.hoisted(() => ({ urlRecordsMap: new Map<string, unknown[]>() }));
 
@@ -48,8 +54,12 @@ type PuzzleOptions = Parameters<ReturnType<typeof useWorldPuzzlesStore>["start"]
   Pick<WorldTables, "monumentPlaces" | "seelies" | "shrinePlaces" | "timeTrialPlaces">;
 
 const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, ...puzzleOptions }: PuzzleOptions) => {
-  startTestWorldSession({
+  const worldSessionStore = startTestWorldSession({
+    materialDataMap: new Map([
+      [1, { id: 1, materialType: MaterialType.Exchange, nameTextId: "1", rank: 1, rarity: 1, stackLimit: 2 }],
+    ]),
     monumentPlaces,
+    nameText: { "1": "Mint" },
     seelies,
     shrinePlaces,
     timeTrialPlaces,
@@ -66,7 +76,7 @@ const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, 
   worldChestsStore.start({ getRegionChestMap: () => regionChestMap, openedChestIds: new Set(), random: () => 0 });
   const { chestInteractables, openedChestIds } = storeToRefs(worldChestsStore);
   const { openChestById } = worldChestsStore;
-  return { chestInteractables, openChestById, openedChestIds, regionChestMap };
+  return { chestInteractables, openChestById, openedChestIds, regionChestMap, worldSessionStore };
 };
 
 describe(useWorldChestsStore, () => {
@@ -139,6 +149,31 @@ describe(useWorldChestsStore, () => {
       chestInteractables: [],
       openedChestIds: [SEELIE_CHEST_ID],
     });
+  });
+
+  test("a chest credits the accepted part of a stack after the bag receives it", () => {
+    expect.hasAssertions();
+
+    const { openChestById, worldSessionStore } = createChests(puzzleOptions);
+    vi.mocked(openChest).mockReturnValueOnce({
+      adventureExp: 0,
+      bagDrops: [
+        { count: 1, itemId: 1 },
+        { count: 2, itemId: 1 },
+      ],
+      drops: [],
+      openedChestIds: new Set([SEELIE_CHEST_ID]),
+      wallet: worldSessionStore.wallet,
+    });
+    const collections: { event: QuestEvent; inBag: number | undefined }[] = [];
+    worldSessionStore.events.on("questEvent", (event) => {
+      collections.push({ event, inBag: worldSessionStore.inventory.items[0]?.quantity });
+    });
+    openChestById(SEELIE_CHEST_ID, () => 0);
+
+    expect(collections).toStrictEqual([
+      { event: { kind: QuestObjectiveKind.Collect, quantity: 2, targetId: "1" }, inBag: 2 },
+    ]);
   });
 
   test("a chest stays locked while a puzzle within its reach is unsolved", () => {
