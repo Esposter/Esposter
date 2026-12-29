@@ -165,7 +165,7 @@ describe(useWorldChestsStore, () => {
       openedChestIds: new Set([SEELIE_CHEST_ID]),
       wallet: worldSessionStore.wallet,
     });
-    const collections: { event: QuestEvent; inBag: number | undefined }[] = [];
+    const collections: { event: QuestEvent; inBag?: number | undefined }[] = [];
     worldSessionStore.events.on("questEvent", (event) => {
       collections.push({ event, inBag: worldSessionStore.inventory.items[0]?.quantity });
     });

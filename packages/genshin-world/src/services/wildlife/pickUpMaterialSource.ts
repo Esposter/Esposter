@@ -16,7 +16,7 @@ export const pickUpMaterialSource = (
   names: Readonly<Record<string, string>>,
   materialDataMap: ReadonlyMap<number, MaterialData>,
   itemRooms: ItemCategoryRoomMap,
-): InventoryAddition & { pickedItemId?: number } => {
+): { pickedItemId?: number } & InventoryAddition => {
   const place = materialSources.find(({ id }) => id === placeId);
   if (!place) return { inventory, overflow: 0 };
   const addition = addInventoryItem(

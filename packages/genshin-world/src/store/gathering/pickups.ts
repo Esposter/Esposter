@@ -143,7 +143,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   // Ground as a smaller drop. Mora picked up is told to the team's kits, which an artifact set answers
   const pickUpWorldDrop = (worldDrop: WorldDrop) => {
     const dropIndex = worldDrops.value.indexOf(worldDrop);
-    if (dropIndex < 0) return;
+    if (dropIndex === -1) return;
     // A volume is taken straight into the Archive, which opens its entry, and never into the bag
     if (worldArchiveStore.takeBook(worldDrop.itemId)) {
       worldDrops.value = worldDrops.value.toSpliced(dropIndex, 1);

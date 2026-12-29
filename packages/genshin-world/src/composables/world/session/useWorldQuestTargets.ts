@@ -28,8 +28,8 @@ export const useWorldQuestTargets = ({ inputState, mapCamera, windrise }: WorldQ
     storeToRefs(worldQuestsStore);
   const worldSessionStore = useWorldSessionStore();
   const { events } = worldSessionStore;
-  // The region map changes in place. Keep its previous membership so a late load can report an arrival
-  // without repeating visits in neighbouring regions. The HUD's initial camera has no player position yet.
+  // The region map changes in place. Keep its previous membership so a late load can report an arrival without
+  // Repeating visits in neighbouring regions. The HUD's initial camera has no player position yet
   const initialCamera = mapCamera.value;
   const regions = computed(() => new Set(windrise.value?.regionDataMap.values()));
   watch([mapCamera, regions], ([camera, loaded], [previousCamera, previousRegions]) => {
