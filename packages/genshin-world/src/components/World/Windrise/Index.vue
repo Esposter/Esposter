@@ -442,6 +442,7 @@ const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useWindriseSky(
   checkIsHeld: () => Boolean(isHeld) || heldMinutes !== undefined || (witness?.isClockHeld.value ?? false),
   enemyMap,
   fogUniforms,
+  getArrivals: () => [isWorldReady.value, ...regionDataMap.keys()],
   getCharacterBody: () => characterBody,
   getCharacterLocomotion: () => characterLocomotion,
   getGradeLutMap: () =>

@@ -8,6 +8,7 @@ import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
 import { createSunLight } from "genshin-engine";
 import { DirectionalLight, Object3D } from "three";
 import { describe, expect, test, vi } from "vitest";
+import { nextTick, ref } from "vue";
 
 const readNeedsUpdate = (lights: ReturnType<typeof createSunLight>["cascadedShadowNode"]["lights"]) =>
   lights.map(({ shadow }) => shadow?.needsUpdate);
@@ -36,14 +37,16 @@ describe(useSunShadow, () => {
       shadowMapSize: 256,
     });
     for (let index = 0; index < CASCADE_COUNT; index++) sunLight.cascadedShadowNode.lights.push(new DirectionalLight());
+    const arrivals = ref<string[]>([]);
     const body = new Object3D();
     useSunShadow({
       enemyMap: new Map(),
+      getArrivals: () => arrivals.value,
       getCharacterBody: () => body,
       getCharacterLocomotion: () => ({ capsuleHeight: 0 }) as Locomotion,
       sunLight,
     });
-    return { body, sunLight };
+    return { arrivals, body, sunLight };
   };
 
   test("an idle frame leaves no cascade to be drawn", () => {
@@ -63,6 +66,19 @@ describe(useSunShadow, () => {
     renderFrame(onBeforeRender);
     renderFrame(onBeforeRender);
     sunLight.light.position.set(1, 1, 0);
+    renderFrame(onBeforeRender);
+
+    expect(readNeedsUpdate(sunLight.cascadedShadowNode.lights)).toStrictEqual([true, true, true, true]);
+  });
+
+  test("an arrival draws every cascade under a still sun", async () => {
+    expect.hasAssertions();
+
+    const { arrivals, sunLight } = setUp();
+    renderFrame(onBeforeRender);
+    renderFrame(onBeforeRender);
+    arrivals.value = [""];
+    await nextTick();
     renderFrame(onBeforeRender);
 
     expect(readNeedsUpdate(sunLight.cascadedShadowNode.lights)).toStrictEqual([true, true, true, true]);

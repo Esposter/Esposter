@@ -24,6 +24,8 @@ interface WindriseSkyOptions {
   enemyMap: Map<string, Enemy>;
   fogUniforms: FogUniforms;
   // The character's body, whose moves redraw the shadow it casts where a character stands on the field
+  // What has arrived in the world to cast a shadow, whose change draws the shadows again
+  getArrivals: () => readonly unknown[];
   getCharacterBody: () => Object3D | undefined;
   // How the character on the field moves, whose body's height lifts the cascades' anchor to the camera's pivot
   getCharacterLocomotion: () => Locomotion | undefined;
@@ -55,6 +57,7 @@ export const useWindriseSky = ({
   checkIsHeld,
   enemyMap,
   fogUniforms,
+  getArrivals,
   getCharacterBody,
   getCharacterLocomotion,
   getGradeLutMap,
@@ -94,7 +97,7 @@ export const useWindriseSky = ({
   });
   // The sun's shadows are drawn again only when the sun, the view or a caster has moved, after the sky has turned the
   // Sun
-  useSunShadow({ enemyMap, getCharacterBody, getCharacterLocomotion, sunLight });
+  useSunShadow({ enemyMap, getArrivals, getCharacterBody, getCharacterLocomotion, sunLight });
   // The clock only starts at its held minute, so a minute held anew is set on it
   watch(getHeldMinutes, (minutes) => {
     if (minutes !== undefined) gameClock.minutes = minutes;
