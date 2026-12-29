@@ -10,9 +10,7 @@ export type DeepOmit<T, TKey extends PropertyKey> = T extends DeepOmitKeptValue
       ? // An object type with no keys, such as `object`, has nothing to walk, so it is kept as it is
         [keyof T] extends [never]
         ? T
-        : {
-            [P in keyof T as P extends symbol ? never : P extends TKey ? never : P]: DeepOmit<T[P], TKey>;
-          }
+        : { [P in keyof T as P extends symbol ? never : P extends TKey ? never : P]: DeepOmit<T[P], TKey> }
       : T;
 // The built-ins `omitDeep` keeps by reference, since each has internal slots a key walk would destroy
 type DeepOmitKeptValue =

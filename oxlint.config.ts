@@ -582,6 +582,9 @@ const oxlintConfiguration: OxlintConfig = defineConfig({
     "unicorn/prefer-event-target": "off",
     "unicorn/prefer-export-from": "off",
     "unicorn/prefer-global-this": "off",
+    // A guard can compare a string with each member of a literal tuple. includes instead requires the caller
+    // To have narrowed the string to a member already
+    "unicorn/prefer-includes": "off",
     "unicorn/prefer-query-selector": "off",
     "unicorn/prefer-ternary": "off",
     // Its message is the same for a worker's call as for a window's, and it reads only the argument count, so

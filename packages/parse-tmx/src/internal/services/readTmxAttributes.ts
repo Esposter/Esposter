@@ -7,9 +7,7 @@ type TMXAttributeValue<Kind extends AttributeKind> = Kind extends TMXNumberKind 
 // The model an element table reads as: a required kind is always a key, an optional one a key only when written
 type TMXAttributeValues<Table extends Record<string, AttributeKind>> = {
   [Name in keyof Table as Table[Name] extends TMXRequiredKind ? Name : never]: TMXAttributeValue<Table[Name]>;
-} & {
-  [Name in keyof Table as Table[Name] extends TMXRequiredKind ? never : Name]?: TMXAttributeValue<Table[Name]>;
-};
+} & { [Name in keyof Table as Table[Name] extends TMXRequiredKind ? never : Name]?: TMXAttributeValue<Table[Name]> };
 type TMXNumberKind = typeof AttributeKind.Number | typeof AttributeKind.RequiredNumber;
 
 type TMXRequiredKind = typeof AttributeKind.RequiredNumber | typeof AttributeKind.RequiredString;

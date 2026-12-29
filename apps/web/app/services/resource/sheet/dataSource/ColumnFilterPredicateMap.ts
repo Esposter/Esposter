@@ -28,6 +28,4 @@ export const ColumnFilterPredicateMap = {
     else return true;
   },
   [ColumnType.String]: checkIsMatchingStringCell,
-} as const satisfies {
-  [K in ColumnFilter["type"]]: ColumnFilterPredicate<ColumnFilterOfType<K>>;
-};
+} as const satisfies { [K in ColumnFilter["type"]]: ColumnFilterPredicate<ColumnFilterOfType<K>> };

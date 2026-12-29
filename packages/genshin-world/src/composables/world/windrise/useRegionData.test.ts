@@ -40,7 +40,9 @@ vi.mock(import("#src/services/chest/readRegionChestPlaces"));
 vi.mock(import("#src/services/data/readGameData"));
 vi.mock(import("#src/services/data/readRegionPlaces"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
-vi.mock(import("#src/services/world/selectLaidGroundKeys"), () => ({ selectLaidGroundKeys: vi.fn(() => []) }));
+vi.mock(import("#src/services/world/selectLaidGroundKeys"), () => ({
+  selectLaidGroundKeys: vi.fn<typeof selectLaidGroundKeys>(() => []),
+}));
 
 // A square of a hundred metres centred on the point
 const createSquare = (x: number, z: number): GroundPoint[] => [

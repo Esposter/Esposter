@@ -19,23 +19,22 @@ import { readWeaponLevelRequiredExps } from "#src/services/weapon/readWeaponLeve
 import { readWishSchedule } from "#src/services/wish/readWishSchedule";
 
 // Each record's reader, by its key, which reads it from the game data's base
-export const ScreenRecordLoaderMap: {
-  [K in ScreenRecordKey]: (gameDataBaseUrl: string) => Promise<ScreenRecords[K]>;
-} = {
-  [ScreenRecordKey.CharacterTrials]: readCharacterTrials,
-  [ScreenRecordKey.CookingTalents]: readCookingTalents,
-  [ScreenRecordKey.CraftingRecipes]: readCraftingRecipes,
-  [ScreenRecordKey.CraftingStrongboxes]: readCraftingStrongboxes,
-  [ScreenRecordKey.Dishes]: readDishes,
-  [ScreenRecordKey.DomainChallengeLevels]: readDomainChallengeLevels,
-  [ScreenRecordKey.ForgeDailyPointCap]: readForgeDailyPointCap,
-  [ScreenRecordKey.ForgeRecipes]: readForgeRecipes,
-  [ScreenRecordKey.ForgeTalents]: readForgeTalents,
-  [ScreenRecordKey.HomeBlueprints]: readHomeBlueprints,
-  [ScreenRecordKey.PaimonsBargainsRotation]: readPaimonsBargainsRotation,
-  [ScreenRecordKey.ProcessingRecipes]: readProcessingRecipes,
-  [ScreenRecordKey.ShopIdShopGoodMap]: readShopGoodMap,
-  [ScreenRecordKey.TalentUpgradeMap]: readTalentUpgradeMap,
-  [ScreenRecordKey.WeaponLevelRequiredExps]: readWeaponLevelRequiredExps,
-  [ScreenRecordKey.WishSchedule]: readWishSchedule,
-};
+export const ScreenRecordLoaderMap: { [K in ScreenRecordKey]: (gameDataBaseUrl: string) => Promise<ScreenRecords[K]> } =
+  {
+    [ScreenRecordKey.CharacterTrials]: readCharacterTrials,
+    [ScreenRecordKey.CookingTalents]: readCookingTalents,
+    [ScreenRecordKey.CraftingRecipes]: readCraftingRecipes,
+    [ScreenRecordKey.CraftingStrongboxes]: readCraftingStrongboxes,
+    [ScreenRecordKey.Dishes]: readDishes,
+    [ScreenRecordKey.DomainChallengeLevels]: readDomainChallengeLevels,
+    [ScreenRecordKey.ForgeDailyPointCap]: readForgeDailyPointCap,
+    [ScreenRecordKey.ForgeRecipes]: readForgeRecipes,
+    [ScreenRecordKey.ForgeTalents]: readForgeTalents,
+    [ScreenRecordKey.HomeBlueprints]: readHomeBlueprints,
+    [ScreenRecordKey.PaimonsBargainsRotation]: readPaimonsBargainsRotation,
+    [ScreenRecordKey.ProcessingRecipes]: readProcessingRecipes,
+    [ScreenRecordKey.ShopIdShopGoodMap]: readShopGoodMap,
+    [ScreenRecordKey.TalentUpgradeMap]: readTalentUpgradeMap,
+    [ScreenRecordKey.WeaponLevelRequiredExps]: readWeaponLevelRequiredExps,
+    [ScreenRecordKey.WishSchedule]: readWishSchedule,
+  };
