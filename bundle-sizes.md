@@ -4,7 +4,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 5046551 | 4928.3 |
+| genshin-world              | **/*.js                       | 5046567 | 4928.3 |
 | genshin-world              | **/*.d.ts                     | 3026357 | 2955.4 |
 | @esposter/db               | **/*.js                       |  898375 |  877.3 |
 | genshin-interface          | **/*.d.ts                     |  715436 |  698.7 |
@@ -191,4 +191,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-world              | regionLoftsWorker.d.ts        |       9 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 186 files, 15392299 bytes, 15031.5 KiB, 14.68 MiB
+**Total:** 186 files, 15392315 bytes, 15031.6 KiB, 14.68 MiB
