@@ -34,6 +34,7 @@ flowchart TD
 - **A weather raises the region's clear values; it never lowers them.** Cloud coverage and fog density take the larger of the region's own and the weather's, so a clear weather leaves the region's sky as it was (`packages/genshin-engine/src/atmosphere/applyWeatherState.ts`, which takes a `Math.max` of each). These are written only while a change runs, so the development build's cloud and fog sliders hold otherwise.
 - **A sandstorm's haze takes the sand's colour.** A weather may tint the haze (`fogColor`). The sky writes the fog's colour every frame, so the weather lays its tint over it every frame it holds one, by its share, as a scene colour through the tone curve's inverse, as the sky's own colours are (`packages/genshin-engine/src/atmosphere/constants.ts`, where the sandstorm's `fogColor` is `0xc9a66b`).
 - **Particles fall in a box round the eye.** A particle's base is a hash of its instance's index. It falls on the wind's drift over its fall speed, and is wrapped inside a box as wide as `PRECIPITATION_VOLUME_SIZE` and as high as `PRECIPITATION_VOLUME_HEIGHT`, so the particles stay put in the world and the box never empties (`packages/genshin-engine/src/atmosphere/constants.ts`; `packages/genshin-engine/src/nodes/createPrecipitationMaterial.ts`). Each streak is a quad stretched along its velocity, turned to face the camera, and lit by the light's colour, so it dims at night with the sky.
+- **A flake is a soft round dot that never looms.** Its look is the game's own snow's, whose flake sheet, materials and shader are read from its files ("Eff_Stages_Weather_Zd_SnowLevel1_02" and "Eff_Stages_Weather_Zd_SnowLevel_01_Diffuse"). It turns to face the eye, fades from its middle as the sheet's blobs do on average, shrinks to nothing as it nears the eye and turns whole over the few metres past the nearest it is seen from (`FLAKE_SIZE_FADE_SCALE`, `FLAKE_OPACITY_FADE_DISTANCE`), so one near the camera looks no larger than one across the street. The sheet itself does not ship. How large a flake is and how thickly they fall are matched to Everfrozen Earth's picture, since the game's emitter holds both and its bytes are unread.
 - **Rain splashes where it meets the ground.** A second draw of small rings lies flat round the eye, each widening and fading over `SPLASH_LIFETIME` and then landing somewhere new, its place a hash of its instance and its life's count (`createSplashMaterial`). It stands on the ground capture's height, the one the grass grows on, or on the water where the ground lies under it, so rain rings the lake too. Its share is the rain's, so snow and sand splash nothing.
 - **Lightning flashes and strikes.** A thunderstorm strikes 27.6 times a minute, the flashes counted off Yashiori Island's perpetual storm, at random at its rate, one strike at a time (`packages/genshin-engine/src/atmosphere/constants.ts`, where the thunderstorm's `lightningRate` is 27.6). A strike's flash is two pulses, the second dimmer, each dying away on `LIGHTNING_FLASH_DECAY_SECONDS` (`computeLightningFlash`; the constant is declared in `packages/genshin-engine/src/atmosphere/constants.ts`), laid over the sky the clock has just written: the sky's and the clouds' colours turned toward the flash's and the ambient light raised (`applyLightningFlash`). Its bolt stands on the ground between 150 and six hundred metres from the eye, turned at random: a seeded channel climbing to the cloud base in jagged segments with a few branches falling away from it (`computeLightningBolt`), each segment a ribbon turned to face the eye, adding light, writing no depth and glowing as bright as the flash.
 - **Wet ground darkens and takes a glint.** Every toon material, the ground's and the grass's read the one wetness uniform: its colour darkens by up to `WET_DARKENING` (declared in `packages/genshin-engine/src/nodes/constants.ts`, read at `packages/genshin-engine/src/nodes/createWetDarkeningNode.ts`; the game's own figure is open below), and the sun's half-way highlight adds a glint in proportion. The grass glints off the ground's upward normal it shades by, so a wet meadow shines as one surface.
@@ -64,27 +65,27 @@ The values are starting points, not the game's: each is marked provisional where
 
 ## Key files
 
-| File                                                                           | Role                                                                       |
-| :----------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
-| `packages/genshin-engine/src/atmosphere/constants.ts`                          | Each weather's settings, the transition, the lightning and splashes' looks |
-| `packages/genshin-engine/src/atmosphere/blendWeatherState.ts`                  | The weather part way from where it stood to the next one's settings        |
-| `packages/genshin-engine/src/atmosphere/applyWeatherState.ts`                  | The weather as it stands written into the sky, fog, wetness and particles  |
-| `packages/genshin-engine/src/atmosphere/computeLightningFlash.ts`              | A strike's two pulses of flash                                             |
-| `packages/genshin-engine/src/atmosphere/applyLightningFlash.ts`                | The flash laid over the sky's colours and the ambient light                |
-| `packages/genshin-engine/src/atmosphere/computeLightningBolt.ts`               | A bolt's seeded channel and branches                                       |
-| `packages/genshin-engine/src/nodes/createLightningBoltMaterial.ts`             | The bolt's segments facing the eye and glowing with the flash              |
-| `packages/genshin-engine/src/nodes/createPrecipitationMaterial.ts`             | The particles: the wrapped box, the sway, the streaks facing the eye       |
-| `packages/genshin-engine/src/nodes/createSplashMaterial.ts`                    | The rain's splashes on the ground capture or the water                     |
-| `packages/genshin-engine/src/nodes/createWetDarkeningNode.ts`                  | How far a wet surface darkens                                              |
-| `packages/genshin-engine/src/water/updateUnderwaterFog.ts`                     | The water's haze under its surface, keeping what the weather writes above  |
-| `packages/genshin-world/src/composables/world/windrise/useCameraArea.ts`       | The area, the city and the region the camera stands in                     |
-| `packages/genshin-world/src/composables/world/windrise/useAreaWeather.ts`      | The weather of the area the camera stands in, turning through its weathers |
-| `packages/genshin-world/src/services/world/getNextAreaWeather.ts`              | The next weather an area turns to, drawn by the standard chain             |
-| `packages/genshin-world/src/services/world/getAreaWeathers.ts`                 | The weathers an area turns through, Inazuma's storm lifted unless restored |
-| `packages/genshin-world/src/services/world/checkIsInCity.ts`                   | Whether the camera stands inside one of its area's cities                  |
-| `packages/genshin-world/src/services/world/WeatherKindTransitionWeightsMap.ts` | The standard chain's weights, each weather's row for the next              |
-| `packages/genshin-world/src/services/constants.ts`                             | The area weather's change interval, provisional                            |
-| `packages/genshin-world/src/components/World/Weather/Index.vue`                | The blend, the particles, the splashes, the haze's tint and the lightning  |
+| File                                                                           | Role                                                                            |
+| :----------------------------------------------------------------------------- | :------------------------------------------------------------------------------ |
+| `packages/genshin-engine/src/atmosphere/constants.ts`                          | Each weather's settings, the transition, the lightning and splashes' looks      |
+| `packages/genshin-engine/src/atmosphere/blendWeatherState.ts`                  | The weather part way from where it stood to the next one's settings             |
+| `packages/genshin-engine/src/atmosphere/applyWeatherState.ts`                  | The weather as it stands written into the sky, fog, wetness and particles       |
+| `packages/genshin-engine/src/atmosphere/computeLightningFlash.ts`              | A strike's two pulses of flash                                                  |
+| `packages/genshin-engine/src/atmosphere/applyLightningFlash.ts`                | The flash laid over the sky's colours and the ambient light                     |
+| `packages/genshin-engine/src/atmosphere/computeLightningBolt.ts`               | A bolt's seeded channel and branches                                            |
+| `packages/genshin-engine/src/nodes/createLightningBoltMaterial.ts`             | The bolt's segments facing the eye and glowing with the flash                   |
+| `packages/genshin-engine/src/nodes/createPrecipitationMaterial.ts`             | The particles: the wrapped box, the sway, the streaks and flakes facing the eye |
+| `packages/genshin-engine/src/nodes/createSplashMaterial.ts`                    | The rain's splashes on the ground capture or the water                          |
+| `packages/genshin-engine/src/nodes/createWetDarkeningNode.ts`                  | How far a wet surface darkens                                                   |
+| `packages/genshin-engine/src/water/updateUnderwaterFog.ts`                     | The water's haze under its surface, keeping what the weather writes above       |
+| `packages/genshin-world/src/composables/world/windrise/useCameraArea.ts`       | The area, the city and the region the camera stands in                          |
+| `packages/genshin-world/src/composables/world/windrise/useAreaWeather.ts`      | The weather of the area the camera stands in, turning through its weathers      |
+| `packages/genshin-world/src/services/world/getNextAreaWeather.ts`              | The next weather an area turns to, drawn by the standard chain                  |
+| `packages/genshin-world/src/services/world/getAreaWeathers.ts`                 | The weathers an area turns through, Inazuma's storm lifted unless restored      |
+| `packages/genshin-world/src/services/world/checkIsInCity.ts`                   | Whether the camera stands inside one of its area's cities                       |
+| `packages/genshin-world/src/services/world/WeatherKindTransitionWeightsMap.ts` | The standard chain's weights, each weather's row for the next                   |
+| `packages/genshin-world/src/services/constants.ts`                             | The area weather's change interval, provisional                                 |
+| `packages/genshin-world/src/components/World/Weather/Index.vue`                | The blend, the particles, the splashes, the haze's tint and the lightning       |
 
 ## Notes
 

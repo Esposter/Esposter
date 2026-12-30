@@ -10,6 +10,7 @@ export const createPrecipitationUniforms = (): PrecipitationUniforms => ({
   fallSpeed: uniform(0),
   length: uniform(0),
   opacity: uniform(0),
+  roundness: uniform(0),
   splashDensity: uniform(0),
   sway: uniform(0),
   width: uniform(0),

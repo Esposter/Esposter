@@ -9,6 +9,7 @@ export interface PrecipitationUniforms {
   fallSpeed: UniformNode<"float", number>;
   length: UniformNode<"float", number>;
   opacity: UniformNode<"float", number>;
+  roundness: UniformNode<"float", number>;
   splashDensity: UniformNode<"float", number>;
   sway: UniformNode<"float", number>;
   width: UniformNode<"float", number>;

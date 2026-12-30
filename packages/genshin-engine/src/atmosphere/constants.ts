@@ -48,18 +48,57 @@ export const PRECIPITATION_COUNT = 2048;
 export const PRECIPITATION_VOLUME_SIZE = 60;
 export const PRECIPITATION_VOLUME_HEIGHT = 30;
 export const PRECIPITATION_SWAY_SPEED = 1.3;
+// How a flake fades by its distance from the eye, as the game's own snow does ("Eff_Stages_Weather_Zd_SnowLevel1_02"):
+// It grows from nothing by this share of its size a metre past an offset, so none looms however near it falls, and
+// Turns whole over this many metres past the nearest it is seen from
+export const FLAKE_SIZE_FADE_SCALE = 0.05;
+export const FLAKE_SIZE_FADE_OFFSET = -0.1;
+export const FLAKE_OPACITY_FADE_START = 1;
+export const FLAKE_OPACITY_FADE_DISTANCE = 5;
+// Where a flake's soft edge starts and ends, as shares of the way from its middle to its square's side. The four blobs
+// Of the game's flake sheet, averaged round their middles, fade so to within a hundredth
+export const FLAKE_EDGE_START = 0.1;
+export const FLAKE_EDGE_END = 0.85;
+// The smallest flake's size as a share of the largest's. Provisional: the game's emitter holds it, whose bytes are
+// Unread
+export const FLAKE_LEAST_SIZE = 0.3;
 // Each kind's look, as starting values to be fitted to the game's recordings: rain's streaks fall fast and lean with
 // The wind a little, snow's flakes drift down slowly and sway, and sand is carried along the wind
 export const PRECIPITATION_SETTINGS_MAP: Readonly<Record<PrecipitationKind, PrecipitationSettings>> = {
-  [PrecipitationKind.Rain]: { fallSpeed: 14, length: 0.9, opacity: 0.35, sway: 0, width: 0.03, windDrift: 0.2 },
-  [PrecipitationKind.Sand]: { fallSpeed: 1.5, length: 2.5, opacity: 0.3, sway: 0.2, width: 0.05, windDrift: 1 },
-  [PrecipitationKind.Snow]: { fallSpeed: 1.6, length: 0.12, opacity: 0.9, sway: 0.8, width: 0.12, windDrift: 0.3 },
+  [PrecipitationKind.Rain]: {
+    fallSpeed: 14,
+    length: 0.9,
+    opacity: 0.35,
+    roundness: 0,
+    sway: 0,
+    width: 0.03,
+    windDrift: 0.2,
+  },
+  [PrecipitationKind.Sand]: {
+    fallSpeed: 1.5,
+    length: 2.5,
+    opacity: 0.3,
+    roundness: 0,
+    sway: 0.2,
+    width: 0.05,
+    windDrift: 1,
+  },
+  [PrecipitationKind.Snow]: {
+    fallSpeed: 1.6,
+    length: 0.24,
+    opacity: 0.9,
+    roundness: 1,
+    sway: 0.8,
+    width: 0.24,
+    windDrift: 0.3,
+  },
 };
-// The snow's sky, fog and snowfall. It falls under the region's own clouds, as Everfrozen Earth's reference shows it
+// The snow's sky, fog and snowfall. It falls under the region's own clouds, as Everfrozen Earth's reference shows it,
+// And as thickly as that picture's flakes count over its cliffs
 const SNOW_WEATHER_SETTINGS: WeatherSettings = {
   cloudCoverage: 0,
   fogDensity: 0.001,
-  precipitation: { density: 0.5, kind: PrecipitationKind.Snow },
+  precipitation: { density: 0.35, kind: PrecipitationKind.Snow },
   wetness: 0,
 };
 // Each weather's sky, fog, wetness, particles and lightning, as starting values to be fitted to the game's own weather
