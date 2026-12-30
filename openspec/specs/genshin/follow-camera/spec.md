@@ -14,6 +14,12 @@ The follow camera SHALL orbit a pivot above the character, turned by the mouse o
 - **WHEN** the player moves the mouse
 - **THEN** the view turns round the character by the amount of the movement
 
+#### Scenario: The camera takes over a tilted view
+
+- **GIVEN** the previous view was looking straight up
+- **WHEN** the follow camera takes over
+- **THEN** the eye starts level with the pivot and looks toward it
+
 #### Scenario: Wheel zooms within the game's range
 
 - **GIVEN** the camera is at some distance from the character
@@ -35,6 +41,12 @@ The camera's pitch SHALL be clamped so the view never reaches straight up or str
 - **GIVEN** the view is already at its upward limit
 - **WHEN** the player keeps turning the view upward
 - **THEN** the pitch stays at the upward limit
+
+#### Scenario: Turning off slope tracking keeps the player's look
+
+- **GIVEN** the player has tilted the view while the camera follows a slope
+- **WHEN** the player turns off slope tracking
+- **THEN** the next frame keeps the player's tilt and removes the terrain's contribution
 
 ### Requirement: The camera is pulled in by anything between it and the character
 
@@ -85,6 +97,13 @@ The reset input SHALL swing the camera level behind the way the character faces,
 - **GIVEN** the camera is turned away from behind the character
 - **WHEN** the player presses the right stick
 - **THEN** the camera swings level behind the character at its default distance
+
+#### Scenario: A reset checks the new pivot without carrying over the old obstruction
+
+- **GIVEN** the terrain has pulled the camera close to the character
+- **WHEN** a teleport resets the camera
+- **THEN** the first frame uses the default distance if the view is clear
+- **AND** an obstruction at the destination still pulls the camera in immediately
 
 ### Requirement: The camera follows the character between steps without stutter
 

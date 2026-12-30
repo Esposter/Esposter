@@ -196,6 +196,7 @@ describe(createFollowCamera, () => {
     followCamera.follow(new Vector3(0, PIVOT_HEIGHT, 0), new Vector3(), FRAME_SECONDS);
 
     expect(camera.position.y).toBeCloseTo(PIVOT_HEIGHT);
+    expect(new Euler().setFromQuaternion(camera.quaternion, "YXZ").x).toBeCloseTo(0);
   });
 
   test("starts its eye behind the facing it is reset to, not the yaw of the camera it takes over", () => {
@@ -219,24 +220,33 @@ describe(createFollowCamera, () => {
     expect(camera.position.z).toBeCloseTo(Math.cos(FACING) * FOLLOW_CAMERA_DEFAULT_SETTINGS.defaultDistance);
   });
 
-  test("resets its eye to the settings' default distance after a zoom", () => {
+  test("a reset checks the new pivot without carrying over the old obstruction", () => {
     expect.hasAssertions();
 
     const camera = new PerspectiveCamera();
+    const origin = new Vector3();
+    const cliff = new Vector3(0, PIVOT_HEIGHT, 0);
+    const clearing = new Vector3(0, PIVOT_HEIGHT, -DEFAULT_DISTANCE);
     const followCamera = createFollowCamera({
       camera,
       ground: createGroundQuery(
-        () => 0,
+        (_x, z) => (z > CLIFF_Z ? PIVOT_HEIGHT * 2 : 0),
         () => WATER_LEVEL,
       ),
       landmarkCollider: createLandmarkCollider(),
       settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, defaultDistance: DEFAULT_DISTANCE },
     });
     followCamera.look({ ...STILL_INPUT, zoomSteps: ZOOM_OUT_STEPS }, 0);
-    followCamera.reset(0);
-    followCamera.follow(new Vector3(0, PIVOT_HEIGHT, 0), new Vector3(), FRAME_SECONDS);
+    followCamera.follow(cliff, origin, FRAME_SECONDS);
+    expect(camera.position.z).toBeCloseTo(CLIFF_Z);
 
-    expect(camera.position.z).toBeCloseTo(DEFAULT_DISTANCE);
+    followCamera.reset(0);
+    followCamera.follow(clearing, origin, FRAME_SECONDS);
+    expect(camera.position.distanceTo(clearing)).toBeCloseTo(DEFAULT_DISTANCE);
+
+    followCamera.reset(0);
+    followCamera.follow(cliff, origin, FRAME_SECONDS);
+    expect(camera.position.z).toBeCloseTo(CLIFF_Z);
   });
 
   test("the wheel stops at the nearest and furthest distances", () => {
@@ -351,10 +361,13 @@ describe(createFollowCamera, () => {
     expect(new Euler().setFromQuaternion(camera.quaternion, "YXZ").x).toBeCloseTo(SLOPE_LOOK_PITCH);
   });
 
-  test("a look is held beside the pitch settled on the slope", () => {
+  test("turning off slope tracking keeps the player's look", () => {
     expect.hasAssertions();
 
     const camera = new PerspectiveCamera();
+    const settings = { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, slopePitch: true };
+    const pivot = new Vector3(0, PIVOT_HEIGHT, 0);
+    const origin = new Vector3();
     const followCamera = createFollowCamera({
       camera,
       ground: createGroundQuery(
@@ -362,15 +375,18 @@ describe(createFollowCamera, () => {
         () => WATER_LEVEL,
       ),
       landmarkCollider: createLandmarkCollider(),
-      settings: { ...FOLLOW_CAMERA_DEFAULT_SETTINGS, slopePitch: true },
+      settings,
     });
     followCamera.look({ ...STILL_INPUT, lookPitch: SLOPE_LOOK_PITCH }, 0);
-    for (let frame = 0; frame < SLOPE_FRAMES; frame++)
-      followCamera.follow(new Vector3(0, PIVOT_HEIGHT, 0), new Vector3(), FRAME_SECONDS);
+    for (let frame = 0; frame < SLOPE_FRAMES; frame++) followCamera.follow(pivot, origin, FRAME_SECONDS);
 
     expect(new Euler().setFromQuaternion(camera.quaternion, "YXZ").x).toBeCloseTo(
       SLOPE_LOOK_PITCH - Math.atan(SLOPE_RISE_PER_METRE),
     );
+
+    settings.slopePitch = false;
+    followCamera.follow(pivot, origin, FRAME_SECONDS);
+    expect(new Euler().setFromQuaternion(camera.quaternion, "YXZ").x).toBeCloseTo(SLOPE_LOOK_PITCH);
   });
 
   test("a reset drops the look, so the pitch settles from level", () => {

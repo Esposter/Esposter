@@ -47,23 +47,23 @@ export const createFollowCamera = ({
   camera.updateProjectionMatrix();
   // The pitch the baseline and the look make together, the look's offset held short of the limits so it never winds up
   // Past them
-  const settlePitch = (): void => {
-    lookOffset = clampPitch(slopeBaseline + lookOffset) - slopeBaseline;
-    pitch = slopeBaseline + lookOffset;
-  };
   const turn = (): void => {
+    pitch = clampPitch(slopeBaseline + lookOffset);
+    lookOffset = pitch - slopeBaseline;
     euler.set(pitch, yaw, 0, "YXZ");
     camera.quaternion.setFromEuler(euler);
   };
+  turn();
   const returnToDefaultDistance = (): void => {
     distance = settings.defaultDistance;
   };
   const reset = (facing: number): void => {
     yaw = facing;
-    pitch = 0;
     slopeBaseline = 0;
     lookOffset = 0;
     returnToDefaultDistance();
+    // The next follow checks the full arm at the new pivot, even if the old one was obstructed.
+    armLength = distance;
     turn();
   };
   // How far the arm reaches out from the pivot before the ground or the water's surface stands within its clearance
@@ -83,18 +83,21 @@ export const createFollowCamera = ({
   };
   // The pitch that runs the arm parallel to the ground along the eye's side: the rise from under the pivot to the
   // Ground the arm reaches across its horizontal run, so the eye keeps its height above the slope
-  const computeSlopePitch = (pivot: Vector3): number => {
+  const computeSlopeBaseline = (pivot: Vector3, frameSeconds: number): number => {
+    if (!settings.slopePitch) return 0;
+
     const runX = Math.sin(yaw) * distance;
     const runZ = Math.cos(yaw) * distance;
     const rise = ground.getHeight(pivot.x + runX, pivot.z + runZ) - ground.getHeight(pivot.x, pivot.z);
-    return -Math.atan2(rise, distance);
+    const target = -Math.atan2(rise, distance);
+    const settle = 1 - Math.exp(-FOLLOW_CAMERA_SLOPE_PITCH_SPEED * frameSeconds);
+    return slopeBaseline + (target - slopeBaseline) * settle;
   };
   return {
     follow: (pivot, origin, frameSeconds) => {
-      if (settings.slopePitch) {
-        const settle = 1 - Math.exp(-FOLLOW_CAMERA_SLOPE_PITCH_SPEED * frameSeconds);
-        slopeBaseline += (computeSlopePitch(pivot) - slopeBaseline) * settle;
-        settlePitch();
+      const baseline = computeSlopeBaseline(pivot, frameSeconds);
+      if (baseline !== slopeBaseline) {
+        slopeBaseline = baseline;
         turn();
       }
       armDirection.set(Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
@@ -114,7 +117,6 @@ export const createFollowCamera = ({
       }
       yaw += input.lookYaw * (settings.horizontalSensitivity / FOLLOW_CAMERA_NEUTRAL_SENSITIVITY);
       lookOffset += input.lookPitch * (settings.verticalSensitivity / FOLLOW_CAMERA_NEUTRAL_SENSITIVITY);
-      settlePitch();
       distance = Math.max(
         FOLLOW_CAMERA_MIN_DISTANCE,
         Math.min(FOLLOW_CAMERA_MAX_DISTANCE, distance + input.zoomSteps * FOLLOW_CAMERA_DISTANCE_PER_ZOOM_STEP),
