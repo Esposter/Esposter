@@ -120,10 +120,10 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-world              | save.d.ts                     |    1220 |    1.2 |
 | pitch-transcription        | notes.d.ts                    |    1211 |    1.2 |
 | @esposter/shared-node      | bench-smoke-provider.js       |    1184 |    1.2 |
+| genshin-world              | regionRecordWorker.js         |    1140 |    1.1 |
 | pitch-transcription        | constants.js                  |    1119 |    1.1 |
 | genshin-world              | sceneExport.d.ts              |    1100 |    1.1 |
 | genshin-world              | save.js                       |    1097 |    1.1 |
-| genshin-world              | regionRecordWorker.js         |    1096 |    1.1 |
 | keyframe-store             | **/*.d.ts                     |    1031 |    1.0 |
 | @esposter/shared-node      | cache.js                      |    1007 |    1.0 |
 | @esposter/shared-node      | cache.d.ts                    |    1006 |    1.0 |
@@ -191,4 +191,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-world              | regionRecordWorker.d.ts       |       9 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 186 files, 15414822 bytes, 15053.5 KiB, 14.70 MiB
+**Total:** 186 files, 15414866 bytes, 15053.6 KiB, 14.70 MiB
