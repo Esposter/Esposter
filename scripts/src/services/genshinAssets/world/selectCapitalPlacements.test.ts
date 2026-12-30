@@ -23,6 +23,27 @@ describe(selectCapitalPlacements, () => {
     [DECORATION_PREFAB_ID, "Area_MdProps_Flower03_Vo"],
   ]);
 
+  test("keeps whatever stands inside an area's outline, however far from the place", () => {
+    expect.hasAssertions();
+
+    const outline = [
+      { x: 5000, z: 0 },
+      { x: 5010, z: 0 },
+      { x: 5010, z: 10 },
+      { x: 5000, z: 10 },
+    ];
+    const decorationInOutline = createPlacement(DECORATION_PREFAB_ID, 5005, 5);
+    const decorationPastOutline = createPlacement(DECORATION_PREFAB_ID, 5020, 5);
+
+    expect(
+      selectCapitalPlacements([decorationInOutline, decorationPastOutline], PREFAB_NAMES, {
+        outlines: [outline],
+        place: CAPITAL_PLACE,
+        viewMetres: CAPITAL_VIEW_METRES,
+      }),
+    ).toStrictEqual([decorationInOutline]);
+  });
+
   test("keeps architecture in the radius past the view, and leaves out decoration there and far placements", () => {
     expect.hasAssertions();
 
@@ -36,8 +57,7 @@ describe(selectCapitalPlacements, () => {
       selectCapitalPlacements(
         [architectureInRadius, architecturePastRadius, decorationInRadius, architectureInView, decorationInView],
         PREFAB_NAMES,
-        CAPITAL_PLACE,
-        CAPITAL_VIEW_METRES,
+        { outlines: [], place: CAPITAL_PLACE, viewMetres: CAPITAL_VIEW_METRES },
       ),
     ).toStrictEqual([architectureInRadius, architectureInView, decorationInView]);
   });

@@ -1,9 +1,12 @@
 import type { WorldPlacement } from "#src/models/genshinAssets/world/WorldPlacement";
-import type { GroundPoint } from "genshin-engine";
+import type { WorldView } from "#src/models/genshinAssets/world/WorldView";
 
-// Whether a placement stands within the square of half side `viewMetres` round a capital's place, in the game's axes
+import { computeOutlineDistance } from "genshin-engine";
+
+// Whether a placement stands within a world's view: its place's square, or any of its areas' outlines
 export const checkIsInView = (
   { position: [x, , z] }: WorldPlacement,
-  { x: centerX, z: centerZ }: GroundPoint,
-  viewMetres: number,
-): boolean => Math.abs(x - centerX) <= viewMetres && Math.abs(z - centerZ) <= viewMetres;
+  { outlines, place, viewMetres }: WorldView,
+): boolean =>
+  (Math.abs(x - place.x) <= viewMetres && Math.abs(z - place.z) <= viewMetres) ||
+  outlines.some((outline) => computeOutlineDistance(outline, x, z) === 0);

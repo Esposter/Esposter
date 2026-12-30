@@ -5,6 +5,7 @@ import type { GroundPoint } from "genshin-engine";
 import { readCapitalWorldPlace } from "#src/services/genshinAssets/world/readCapitalWorldPlace";
 import { readWorldOrigin } from "#src/services/genshinAssets/world/readWorldOrigin";
 import { toCapitalWorldPlace } from "#src/services/genshinAssets/world/toCapitalWorldPlace";
+import { toOutlineExtent } from "#src/services/genshinAssets/world/toOutlineExtent";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 import { checkIsRegionId } from "genshin-world/definitions";
 
@@ -19,8 +20,7 @@ export const readDerivedWorldPlace = async (
     if (!checkIsRegionId(component)) throw new InvalidOperationError(Operation.Read, component, "is no region or area");
     return readCapitalWorldPlace(component);
   }
-  const xs = subarea.outline.map(({ x }) => x);
-  const zs = subarea.outline.map(({ z }) => z);
-  const centre = { x: (Math.min(...xs) + Math.max(...xs)) / 2, z: (Math.min(...zs) + Math.max(...zs)) / 2 };
+  const { maxX, maxZ, minX, minZ } = toOutlineExtent(subarea.outline);
+  const centre = { x: (minX + maxX) / 2, z: (minZ + maxZ) / 2 };
   return toCapitalWorldPlace(centre, await readWorldOrigin(component));
 };

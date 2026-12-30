@@ -1,6 +1,7 @@
 import type { ComponentDirectory } from "#src/models/genshinAssets/shared/ComponentDirectory";
 import type { WorldOptions } from "#src/models/genshinAssets/world/WorldOptions";
 import type { WorldStreamPrefab } from "#src/models/genshinAssets/world/WorldStreamPrefab";
+import type { WorldView } from "#src/models/genshinAssets/world/WorldView";
 import type { CabEntry } from "#src/models/recreation/animeStudio/CabEntry";
 
 import { AssetType } from "#src/models/genshinAssets/shared/AssetType";
@@ -21,6 +22,7 @@ import { exportTerrainTiles } from "#src/services/genshinAssets/world/exportTerr
 import { exportWorldStreams } from "#src/services/genshinAssets/world/exportWorldStreams";
 import { getCityStreamName } from "#src/services/genshinAssets/world/getCityStreamName";
 import { getCoveredTiles } from "#src/services/genshinAssets/world/getCoveredTiles";
+import { getOutlineTiles } from "#src/services/genshinAssets/world/getOutlineTiles";
 import { getReferenceCameraPlaces } from "#src/services/genshinAssets/world/getReferenceCameraPlaces";
 import { getStreamBlobName } from "#src/services/genshinAssets/world/getStreamBlobName";
 import { getTerrainSearchBlocks } from "#src/services/genshinAssets/world/getTerrainSearchBlocks";
@@ -38,21 +40,21 @@ import { readSubareaArea } from "#src/services/genshinAssets/world/readSubareaAr
 import { readWorldOrigin } from "#src/services/genshinAssets/world/readWorldOrigin";
 import { selectCapitalPlacements } from "#src/services/genshinAssets/world/selectCapitalPlacements";
 import { selectCityAreasInView } from "#src/services/genshinAssets/world/selectCityAreasInView";
+import { toCapitalWorldPlace } from "#src/services/genshinAssets/world/toCapitalWorldPlace";
+import { toOutlineExtent } from "#src/services/genshinAssets/world/toOutlineExtent";
 import { readIndexedAssets } from "#src/services/recreation/animeStudio/readIndexedAssets";
 import { InvalidOperationError, Operation } from "@esposter/shared";
 
-// A region's open world block derived from its capital the way Windrise's is laid out, with no hand step.
-// The tiles its view and its architecture radius cover are read, with the StreamGen blob of every city area they reach.
-// The view is as wide as the farthest camera its references are shot from (`computeViewMetres`).
-// Those blobs are all read by path hash.
-// The placements those select are read too: every one in view, and each architecture placement within the radius.
-// Each prefab of them is the file its path hash names in the game's own index of its files, and is rooted at that
-// File's one object with no parent.
-// The 2x2 of terrain tiles its place stands in is read as well.
-// A sub-area's place is its outline's centre, and its terrain is the tiles its outline reaches instead of the region's.
-// Each step reads the game's own data: its file index, the CAB map, the blobs and the game's tables of its prefabs.
-// So a region or a sub-area gives only its own place.
-// It returns the block with the lines that report what did not resolve.
+// A region's open world block derived from its capital the way Windrise's is laid out, with no hand step. The tiles its
+// View and its architecture radius cover are read, with the StreamGen blob of every city area they reach. The view is
+// As wide as the farthest camera its references are shot from (`computeViewMetres`), and takes in every area its ground
+// Is fitted in besides, so nothing its records hold ground for is left bare. Those blobs are all read by path hash. The
+// Placements those select are read too: every one in view, and each architecture placement within the radius. Each
+// Prefab of them is the file its path hash names in the game's own index of its files, and is rooted at that file's one
+// Object with no parent. The 2x2 of terrain tiles its place stands in is read as well. A sub-area's place is its
+// Outline's centre, and its terrain is the tiles its outline reaches instead of the region's. Each step reads the
+// Game's own data: its file index, the CAB map, the blobs and the game's tables of its prefabs. So a region or a
+// Sub-area gives only its own place. It returns the block with the lines that report what did not resolve.
 export const deriveCapitalWorld = async (
   component: DerivedAssetComponent,
   directory: ComponentDirectory,
@@ -66,14 +68,24 @@ export const deriveCapitalWorld = async (
   const worldOrigin = await readWorldOrigin(component);
   const viewMetres = computeViewMetres(place, getReferenceCameraPlaces(component, worldOrigin));
   const reach = Math.max(ARCHITECTURE_VIEW_METRES, viewMetres);
+  const groundPieceAreas = subarea ? [subarea] : await readGroundPieceAreas(component);
+  const outlines = groundPieceAreas.map(({ outline }) =>
+    outline.map((point) => toCapitalWorldPlace(point, worldOrigin)),
+  );
+  const view: WorldView = { outlines, place, viewMetres };
   const lines: string[] = [];
   // Each covered tile's blob and index are read, then those of every city area the view reaches.
   // They are found by the names their path hash and index name give.
   // A city area's blob holds the props and buildings the tiles do not.
-  const tileNames = getCoveredTiles(place, reach).map(({ column, row }) => getWorldTileName(column, row));
-  const cityCodes = selectCityAreasInView(await readCityAreas(), place, reach).map(({ code }) => code);
+  const tiles = [
+    ...getCoveredTiles(place, reach),
+    ...groundPieceAreas.flatMap(({ outline }) => getOutlineTiles(outline, worldOrigin)),
+  ];
+  const tileNames = [...new Set(tiles.map(({ column, row }) => getWorldTileName(column, row)))];
+  const outlineExtents = outlines.map((outline) => toOutlineExtent(outline));
+  const cityCodes = selectCityAreasInView(await readCityAreas(), place, reach, outlineExtents).map(({ code }) => code);
   lines.push(
-    `${cityCodes.length} city areas within ${reach} metres of the place${cityCodes.length > 0 ? `: ${cityCodes.join(", ")}` : ""}`,
+    `${cityCodes.length} city areas within ${reach} metres of the place or on its areas${cityCodes.length > 0 ? `: ${cityCodes.join(", ")}` : ""}`,
   );
   const streamNames = [...tileNames, ...cityCodes.map((code) => getCityStreamName(code))];
   const streamAssetNames = new Set(
@@ -97,8 +109,7 @@ export const deriveCapitalWorld = async (
   );
   const nearPlacements = streamPlacements.map((placements) =>
     placements.filter(
-      (placement) =>
-        checkIsInView(placement, place, viewMetres) || checkIsInArchitectureView(placement.position, place),
+      (placement) => checkIsInView(placement, view) || checkIsInArchitectureView(placement.position, place),
     ),
   );
   // The game's tables name a prefab by its world id, taken before what its placement carries.
@@ -120,9 +131,7 @@ export const deriveCapitalWorld = async (
   const unrootedCount = nearPlacements.flat().filter(({ prefabId }) => unrootedIds.has(prefabId)).length;
   // The placements the capital keeps, by the names their roots carry
   const prefabNames = new Map(Array.from(prefabFiles, ([prefabId, { root }]) => [prefabId, root.name]));
-  const viewPlacements = nearPlacements.map((placements) =>
-    selectCapitalPlacements(placements, prefabNames, place, viewMetres),
-  );
+  const viewPlacements = nearPlacements.map((placements) => selectCapitalPlacements(placements, prefabNames, view));
   const streamsWithPrefabs = streams.map(({ blob, index }, streamIndex) => ({
     blob,
     index,
@@ -141,7 +150,6 @@ export const deriveCapitalWorld = async (
   }));
   // The terrain tiles the place's 2x2 and every area outline reach, each TerrainData found in the blocks naming a tile
   const capitalTile = { column: Math.floor(place.x / TERRAIN_TILE_SIZE), row: Math.floor(place.z / TERRAIN_TILE_SIZE) };
-  const groundPieceAreas = subarea ? [subarea] : await readGroundPieceAreas(component);
   const terrainNames = getTerrainTileNames(capitalTile, groundPieceAreas, worldOrigin);
   const terrainAssets = await readIndexedAssets(
     ({ name }) => name.includes(TERRAIN_NAME_MARK),

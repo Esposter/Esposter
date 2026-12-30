@@ -1,5 +1,5 @@
 import type { WorldPlacement } from "#src/models/genshinAssets/world/WorldPlacement";
-import type { GroundPoint } from "genshin-engine";
+import type { WorldView } from "#src/models/genshinAssets/world/WorldView";
 
 import { checkIsArchitectureName } from "#src/services/genshinAssets/world/checkIsArchitectureName";
 import { checkIsInArchitectureView } from "#src/services/genshinAssets/world/checkIsInArchitectureView";
@@ -11,12 +11,11 @@ import { checkIsInView } from "#src/services/genshinAssets/world/checkIsInView";
 export const selectCapitalPlacements = (
   placements: readonly WorldPlacement[],
   prefabNames: ReadonlyMap<number, string>,
-  place: GroundPoint,
-  viewMetres: number,
+  view: WorldView,
 ): WorldPlacement[] =>
   placements.filter(
     (placement) =>
-      checkIsInView(placement, place, viewMetres) ||
+      checkIsInView(placement, view) ||
       (checkIsArchitectureName(prefabNames.get(placement.prefabId) || "") &&
-        checkIsInArchitectureView(placement.position, place)),
+        checkIsInArchitectureView(placement.position, view.place)),
   );
