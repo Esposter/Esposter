@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DevRegistry } from "#src/models/dev/DevRegistry";
+import type { ArrivalQueue } from "#src/models/world/ArrivalQueue";
 import type { LaidRegion } from "#src/models/world/LaidRegion";
 import type { TerrainWorkerGround } from "#src/models/world/TerrainWorkerGround";
 import type { LightUniforms, TerrainOptions, TerrainSelection, WaterUniforms, WindUniforms } from "genshin-engine";
@@ -23,6 +24,8 @@ import { uniform } from "three/tsl";
 import { SceneObject, useSceneContext, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
+  // An arriving region's ground is sent to the workers through it, one worker a frame
+  arrivalQueue: ArrivalQueue;
   // Starts one of the pool's workers, which the app builds with its bundler from the package's worker entry
   createTerrainWorker: () => Worker;
   // The development registry the settled read is registered with, given in development alone
@@ -50,6 +53,7 @@ interface Props {
 }
 
 const {
+  arrivalQueue,
   createTerrainWorker,
   devRegistry,
   draws,
@@ -103,12 +107,13 @@ const workers = useTerrainWorkers({
 own({ dispose: () => workers.terminate() });
 const { disposeTileMesh, endRefresh, failTile, getRing, ringDrawnKeysMap, ringMap, tileStreamer } = useTerrainResidency(
   {
+    arrivalQueue,
     // The selection is made below, so the residency reads its check through this closure, once the selection exists
     checkIsSettled: () => checkIsSettled(),
     devRegistry,
     laidRegionMap: () => laidRegionMap,
     postTile: workers.postTile,
-    postToEach: workers.postToEach,
+    postToWorker: workers.postToWorker,
     terrainMaterial,
     terrainOptions,
     tileGroup,

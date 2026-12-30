@@ -60,8 +60,8 @@ export const useTerrainWorkers = ({
       if (workerIndex === undefined) onTileFailed(key);
       else workers[workerIndex]?.postMessage(message, []);
     },
-    postToEach: (message: TerrainWorkerMessage) => {
-      for (const worker of workers) worker.postMessage(message, []);
+    postToWorker: (workerIndex: number, message: TerrainWorkerMessage) => {
+      workers[workerIndex]?.postMessage(message, []);
     },
     terminate: () => {
       for (const worker of workers) worker.terminate();

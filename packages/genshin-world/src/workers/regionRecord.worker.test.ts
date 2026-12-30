@@ -3,6 +3,7 @@ import type { LoftsRecord } from "#src/models/world/LoftsRecord";
 
 import { BuiltRegionRecordName } from "#src/models/world/BuiltRegionRecordName";
 import { readGameDataObject } from "#src/services/data/readGameDataObject";
+import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
 import { isAbsolute, resolve } from "node:path";
 import { scan } from "rolldown/experimental";
@@ -35,7 +36,7 @@ describe("regionRecordWorker", () => {
     vi.unstubAllGlobals();
   });
 
-  test("hands over every array of every part it built, each once", async () => {
+  test("hands over every array of every part it built in one buffer", async () => {
     expect.hasAssertions();
 
     // One part whose two lofts give off different lights, standing at two places
@@ -63,17 +64,12 @@ describe("regionRecordWorker", () => {
     await receive(BuiltRegionRecordName.Lofts);
     const [placedLofts, { transfer = [] } = {}] = postMessage.mock.lastCall ?? [];
     assert(Array.isArray(placedLofts));
-    const buffers = placedLofts.flatMap(
-      ({ matrices, surface: { colors, faceIndices, glows, indices, normals, positions } }) =>
-        [matrices, colors, faceIndices, indices, normals, positions, ...(glows ? [glows] : [])].map(
-          ({ buffer }) => buffer,
-        ),
-    );
+    const [firstLofts] = placedLofts;
+    assert(firstLofts && "matrices" in firstLofts);
 
     expect(readGameDataObject).toHaveBeenCalledExactlyOnceWith(URL);
-    expect(placedLofts).toHaveLength(2);
-    expect(new Set(transfer)).toStrictEqual(new Set(buffers));
-    expect(transfer).toHaveLength(buffers.length);
+    expect(placedLofts).toStrictEqual(toPlacedLofts(record));
+    expect(transfer).toStrictEqual([firstLofts.matrices.buffer]);
   });
 
   test("hands over a ground's cuts as one grid", async () => {
@@ -81,7 +77,7 @@ describe("regionRecordWorker", () => {
 
     vi.mocked(readGameDataObject).mockResolvedValueOnce({ runs: [{ column: 1, depths: [2], row: 3 }], spacing: 4 });
     await receive(BuiltRegionRecordName.GroundCuts);
-    const depths = new Float32Array([2]);
+    const depths = new Uint16Array([20]);
 
     expect(postMessage).toHaveBeenCalledExactlyOnceWith(
       { column: 1, columnCount: 1, depths, row: 3, spacing: 4 },

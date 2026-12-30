@@ -65,6 +65,7 @@ import PlaceStandIns from "#src/components/World/Windrise/PlaceStandIns/Index.vu
 import { useLamps } from "#src/composables/useLamps";
 import { useSceneExports } from "#src/composables/useSceneExports";
 import { useAreaWeather } from "#src/composables/world/windrise/useAreaWeather";
+import { useArrivalQueue } from "#src/composables/world/windrise/useArrivalQueue";
 import { useCameraArea } from "#src/composables/world/windrise/useCameraArea";
 import { useCharacterAvatar } from "#src/composables/world/windrise/useCharacterAvatar";
 import { useFloatingOrigin } from "#src/composables/world/windrise/useFloatingOrigin";
@@ -111,6 +112,7 @@ import {
 import { createWindrisePavingGeometry } from "#src/services/windrise/createWindrisePavingGeometry";
 import { createWindriseTerrainOptions } from "#src/services/windrise/createWindriseTerrainOptions";
 import { LandmarkKindWindrisePartFamilyMap } from "#src/services/windrise/LandmarkKindWindrisePartFamilyMap";
+import { createPartMaterials } from "#src/services/world/createPartMaterials";
 import { createTreeGeometryCache } from "#src/services/world/createTreeGeometryCache";
 import { createTreeSpeciesOptionsMap } from "#src/services/world/createTreeSpeciesOptionsMap";
 import { WorldSceneExportFamilyMeshRegexMap } from "#src/services/world/WorldSceneExportFamilyMeshRegexMap";
@@ -315,6 +317,9 @@ const { camera, scene } = sceneContext;
 const { own } = useSceneOwned();
 const rampTexture = own(createRampTexture(WINDRISE_RAMP_OPTIONS));
 const lightUniforms = createLightUniforms();
+// The one material for each light the parts a region places give off, its lofts and its landmarks' models alike
+const partMaterials = createPartMaterials({ lightUniforms, rampTexture });
+for (const partMaterial of Object.values(partMaterials)) own(partMaterial);
 lightUniforms.rimStrength.value = RIM_STRENGTH;
 const drawnCharacterAvatar = useCharacterAvatar(sceneExportBaseUrl, () => activeCharacterId, {
   lightUniforms,
@@ -378,18 +383,31 @@ const hemisphere = own(new HemisphereLight());
 const worldGroup = useFloatingOrigin(origin);
 // Set once the world is ready, from which the regions in reach that the camera does not stand in are read
 const isWorldReady = ref(false);
-// How many of the meshes of arriving regions' lofts have been drawn, each an arrival whose shadows are cast
-const loftMeshCount = ref(0);
+const { arrivalQueue, isArrivalSettled } = useArrivalQueue(isWorldReady);
+// How many times the lofts, the landmarks and their models of arriving regions have been drawn, each an arrival whose
+// Shadows are cast
+const arrivalDrawCount = ref(0);
 const {
   isRegionDataSettled,
   laidRegionMap,
   regionChestMap,
   regionDataMap,
   regionDataProgress,
+  regionHaloGroupsMap,
+  regionLampsMap,
+  regionLoftsMap,
   regionMaterialSourceMap,
   regionOculusMap,
   regionPuzzlePlaceMap,
-} = useRegionData(origin, regionDataBaseUrl, gameDataBaseUrl, catalogue, isWorldReady, createRegionRecordWorker);
+} = useRegionData(
+  origin,
+  regionDataBaseUrl,
+  gameDataBaseUrl,
+  catalogue,
+  isWorldReady,
+  arrivalQueue,
+  createRegionRecordWorker,
+);
 // The game's own exports of Windrise and of each region in reach, where the host serves them, lit as our stand-ins are
 // And drawn in their place: the leaf cards in the wind as our crowns are, and every other part in the toon material
 const sceneExportMap = useSceneExports(
@@ -447,7 +465,7 @@ const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useWindriseSky(
   checkIsHeld: () => Boolean(isHeld) || heldMinutes !== undefined || (witness?.isClockHeld.value ?? false),
   enemyMap,
   fogUniforms,
-  getArrivals: () => [isWorldReady.value, loftMeshCount.value, ...regionDataMap.keys(), ...sceneExportMap.keys()],
+  getArrivals: () => [isWorldReady.value, arrivalDrawCount.value, ...regionDataMap.keys(), ...sceneExportMap.keys()],
   getCharacterBody: () => characterBody,
   getCharacterLocomotion: () => characterLocomotion,
   getGradeLutMap: () =>
@@ -465,8 +483,8 @@ const { cloudBankCover, cloudCoverage, fogDensity, gameClock } = useWindriseSky(
   sunLight,
   windUniforms,
 });
-const lamps = computed(() => [...regionDataMap.values()].flatMap((region) => region.lamps));
-useLamps({ gameClock, getLamps: () => lamps.value, lampUniforms: lightUniforms.lamps, origin });
+const lamps = computed(() => [...regionLampsMap.values()].flat());
+useLamps({ arrivalQueue, gameClock, getLamps: () => lamps.value, lampUniforms: lightUniforms.lamps, origin });
 // Where the residents stand at the clock's minute, which the quest's target and the world's prompts read
 const { residentSpots } = useResidentSpots(regionDataMap, gameClock, origin, () => getCurrentGroundHeight);
 const questTargetPosition = computed(() =>
@@ -533,11 +551,12 @@ const settleTerrain = useSceneReady({
 });
 // The regions' data and grounds, and the spot each resident is shown at, which the world screen reads the residents
 // And the world's ground from, and the clock the Time screen sets the hour of, and the weather the area shows, which a
-// Developer's `state` reads. How much of the regions the camera stands in has arrived is read by a jump's loading
-// Screen
+// Developer's `state` reads. How much of the regions the camera stands in has arrived, and whether all that
+// Arrived is built, are read by a jump's loading screen
 defineExpose({
   areaWeather,
   gameClock,
+  isArrivalSettled,
   laidRegionMap,
   regionChestMap,
   regionDataMap,
@@ -578,6 +597,7 @@ defineExpose({
           :light-uniforms
           :origin
           :ramp-texture
+          :arrival-queue
           :laid-region-map
           :shadow-reach="SHADOW_MAX_FAR"
           :terrain-options
@@ -641,6 +661,7 @@ defineExpose({
     <WorldWaterfalls :region-data-map :scene-export-map :water-uniforms />
     <WorldRivers :is-world-ready :light-uniforms :region-data-map :scene-export-map :sky-uniforms :water-uniforms />
     <WorldLandmarks
+      :arrival-queue
       :get-ground-height="getCurrentGroundHeight"
       :hidden-kinds="hiddenLandmarkKinds"
       :is-world-ready
@@ -653,35 +674,38 @@ defineExpose({
       :surfaces
       :tree-geometry-cache
       :wind-uniforms
+      @draw="arrivalDrawCount++"
     />
     <WorldLandmarkModels
+      :arrival-queue
       :get-ground-height="getCurrentGroundHeight"
       :hidden-kinds="hiddenLandmarkKinds"
       :kind-family-map="LandmarkKindWindrisePartFamilyMap"
       :landmark-collider
-      :light-uniforms
-      :ramp-texture
+      :part-materials
       :region-data-map
       :scene-export-map
+      @draw="arrivalDrawCount++"
     />
     <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Lofts)" :user-data="loftsUserData">
       <WorldLofts
+        :arrival-queue
         :is-world-ready
         :landmark-collider
-        :light-uniforms
-        :ramp-texture
-        :region-data-map
+        :part-materials
+        :region-lofts-map
         :scene-export-map
-        @draw="loftMeshCount++"
+        @draw="arrivalDrawCount++"
       />
     </SceneGroup>
     <SceneGroup :is-visible="!checkIsWitnessed(SnezhnayaPartFamily.Halos)" :user-data="halosUserData">
-      <WorldHalos :fog-uniforms :is-world-ready :light-uniforms :region-data-map />
+      <WorldHalos :fog-uniforms :is-world-ready :light-uniforms :region-halo-groups-map />
     </SceneGroup>
     <!-- The plants the game places round the oak, instanced once per prefab, drawn as the grass family alone where
       the witness does not -->
     <SceneGroup :is-visible="checkIsOwnFamilyDrawn(WindrisePartFamily.Grass)" :user-data="grassUserData">
       <WorldPlants
+        :arrival-queue
         :get-ground-height="getCurrentGroundHeight"
         :light-uniforms
         :origin

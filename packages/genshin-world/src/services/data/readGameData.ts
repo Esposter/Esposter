@@ -1,10 +1,10 @@
 import type { GameDataKey } from "#src/generated/gameDataKeys";
 import type { z } from "zod";
 
-import { getGameDataRecord } from "#src/services/data/getGameDataRecord";
-import { readGameDataObject } from "#src/services/data/readGameDataObject";
-import { getHostedAssetUrl } from "hosted-assets";
+import { readGameDataOpener } from "#src/services/data/readGameDataOpener";
 
-// A record read by its key: the lock names its object, and its schema parses it, a copy for each caller
-export const readGameData = async <T>(gameDataBaseUrl: string, key: GameDataKey, schema: z.ZodType<T>): Promise<T> =>
-  schema.parse(await readGameDataObject(getHostedAssetUrl(gameDataBaseUrl, getGameDataRecord(key))));
+// A record read by its key (`readGameDataOpener`) and parsed by its schema as it arrives, a copy for each caller
+export const readGameData = async <T>(gameDataBaseUrl: string, key: GameDataKey, schema: z.ZodType<T>): Promise<T> => {
+  const openRecord = await readGameDataOpener(gameDataBaseUrl, key, schema);
+  return openRecord();
+};

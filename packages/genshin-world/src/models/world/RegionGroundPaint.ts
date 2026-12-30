@@ -1,7 +1,7 @@
 import type { GroundLayerField } from "genshin-engine";
 
 import { groundLayerFieldSchema } from "#src/models/windrise/groundLayerFieldSchema";
-import { GroundLayer } from "genshin-engine";
+import { GroundLayer } from "genshin-engine/pure";
 import { z } from "zod";
 
 // How a region's ground is painted, as its fit reads the game's terrain tiles: where each layer lies, none where the

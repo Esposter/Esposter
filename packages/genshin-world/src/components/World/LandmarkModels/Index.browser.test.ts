@@ -4,6 +4,7 @@ import type { LandmarkModel } from "#src/models/world/LandmarkModel";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { StatueLandmark } from "#src/models/world/StatueLandmark";
 import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
+import type { Object3D } from "three";
 
 import WorldLandmarkModels from "#src/components/World/LandmarkModels/Index.vue";
 import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
@@ -14,11 +15,13 @@ import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { LandmarkModelId } from "#src/models/world/LandmarkModelId";
 import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
+import { createPartMaterials } from "#src/services/world/createPartMaterials";
+import { createWholeArrivalQueue } from "#src/services/world/createWholeArrivalQueue.test";
 import { noop } from "@esposter/shared";
 import { createLandmarkCollider, createLightUniforms } from "genshin-engine";
 import { GameTextKey } from "genshin-text";
 import { BatchedMesh, Box3, DataTexture, Group, Vector3 } from "three";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test, vi } from "vitest";
 import { defineComponent, h, nextTick, shallowRef } from "vue";
 
 describe("worldLandmarkModelsScene", () => {
@@ -74,23 +77,24 @@ describe("worldLandmarkModelsScene", () => {
     // The ground is a new function each time a height it gives changes, as the world's is
     const getGroundHeight = shallowRef<(x: number, z: number) => number>(() => 0);
     const hiddenKinds = shallowRef<LandmarkKind[]>([]);
+    const onDraw = vi.fn<() => void>();
     const regionDataMap = shallowRef<ReadonlyMap<RegionId, LoadedRegion>>(
       new Map([[RegionId.Mondstadt, { ...createLoadedRegion(RegionId.Mondstadt), landmarkModelMap, landmarks }]]),
     );
     const sceneExportMap = shallowRef<ReadonlyMap<string, SceneExport>>(new Map());
-    const lightUniforms = createLightUniforms();
-    const rampTexture = new DataTexture();
+    const partMaterials = createPartMaterials({ lightUniforms: createLightUniforms(), rampTexture: new DataTexture() });
     const { scene, screen } = await mountScene(
       h(
         defineComponent({
           setup: () => () =>
             h(WorldLandmarkModels, {
+              arrivalQueue: createWholeArrivalQueue(),
               getGroundHeight: getGroundHeight.value,
               hiddenKinds: hiddenKinds.value,
               kindFamilyMap: { [LandmarkKind.StatueOfTheSeven]: FAMILY },
               landmarkCollider,
-              lightUniforms,
-              rampTexture,
+              onDraw,
+              partMaterials,
               regionDataMap: regionDataMap.value,
               sceneExportMap: sceneExportMap.value,
             }),
@@ -111,6 +115,7 @@ describe("worldLandmarkModelsScene", () => {
       getGroups,
       getMeshes,
       hiddenKinds,
+      onDraw,
       regionDataMap,
       scene,
       sceneExportMap,
@@ -118,10 +123,31 @@ describe("worldLandmarkModelsScene", () => {
     };
   };
 
+  test("a landmark stood anew leaves the scene before the mesh it was drawn in is freed", async () => {
+    expect.hasAssertions();
+
+    const { getGroundHeight, getMeshes, screen } = await mountLandmarkModels([statue]);
+    const [oldMesh] = getMeshes();
+    assert.exists(oldMesh);
+    const onDispose = vi.fn<(parent: null | Object3D) => void>();
+    oldMesh.geometry.addEventListener("dispose", () => {
+      onDispose(oldMesh.parent);
+    });
+    getGroundHeight.value = () => 1;
+    await nextTick();
+    await nextTick();
+
+    expect(getMeshes()).toHaveLength(1);
+    expect(getMeshes()).not.toContain(oldMesh);
+    expect(onDispose).toHaveBeenCalledExactlyOnceWith(null);
+
+    await screen.unmount();
+  });
+
   test("the landmarks are drawn a group a kind, the kind's family marked on it, and a hidden kind stays mounted", async () => {
     expect.hasAssertions();
 
-    const { getGroups, getMeshes, hiddenKinds, screen } = await mountLandmarkModels([
+    const { getGroups, getMeshes, hiddenKinds, onDraw, screen } = await mountLandmarkModels([
       statue,
       { ...statue, id: "secondStatue", position: { x: 5, z: 5 } },
       entrance,
@@ -129,6 +155,7 @@ describe("worldLandmarkModelsScene", () => {
     ]);
 
     expect(getMeshes().map(({ instanceCount }) => instanceCount)).toStrictEqual([2, 1]);
+    expect(onDraw).toHaveBeenCalledTimes(2);
     expect(getGroups().map(({ userData }) => userData[SCENE_FAMILY_KEY])).toStrictEqual([FAMILY, undefined]);
 
     hiddenKinds.value = [LandmarkKind.StatueOfTheSeven];

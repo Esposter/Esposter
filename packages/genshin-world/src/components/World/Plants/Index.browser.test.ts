@@ -5,6 +5,7 @@ import PlantsScene from "#src/components/World/Plants/Index.vue";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { nextFrame } from "#src/services/scene/nextFrame.fixture";
 import { createWindriseSurfaces } from "#src/services/windrise/createWindriseSurfaces.fixture";
+import { createWholeArrivalQueue } from "#src/services/world/createWholeArrivalQueue.test";
 import { takeOne } from "@esposter/shared";
 import { createLightUniforms } from "genshin-engine";
 import { BoxGeometry, DataTexture, Group, Vector3 } from "three";
@@ -39,6 +40,7 @@ describe("worldPlantsScene", () => {
 
     const { scene, screen } = await mountScene(
       h(PlantsScene, {
+        arrivalQueue: createWholeArrivalQueue(),
         getGroundHeight: () => 0,
         lightUniforms: createLightUniforms(),
         origin: new Vector3(),
@@ -70,6 +72,7 @@ describe("worldPlantsScene", () => {
         defineComponent({
           setup: () => () =>
             h(PlantsScene, {
+              arrivalQueue: createWholeArrivalQueue(),
               getGroundHeight: getGroundHeight.value,
               lightUniforms: createLightUniforms(),
               origin: new Vector3(),

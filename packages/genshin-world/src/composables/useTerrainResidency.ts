@@ -1,4 +1,5 @@
 import type { DevRegistry } from "#src/models/dev/DevRegistry";
+import type { ArrivalQueue } from "#src/models/world/ArrivalQueue";
 import type { LaidRegion } from "#src/models/world/LaidRegion";
 import type { TerrainWorkerMessage } from "#src/models/world/TerrainWorkerMessage";
 import type { TerrainBounds, TerrainOptions, TerrainRing } from "genshin-engine";
@@ -7,7 +8,12 @@ import type { MaybeRefOrGetter } from "vue";
 
 import { useDevRegistration } from "#src/composables/useDevRegistration";
 import { TerrainWorkerMessageKind } from "#src/models/world/TerrainWorkerMessageKind";
-import { MAX_PENDING_TILE_COUNT, TILE_SELECTION_CAPACITY } from "#src/services/constants";
+import {
+  GROUNDS_PER_MESSAGE,
+  MAX_PENDING_TILE_COUNT,
+  TERRAIN_WORKER_COUNT,
+  TILE_SELECTION_CAPACITY,
+} from "#src/services/constants";
 import { createSettledCommand } from "#src/services/dev/commands/createSettledCommand";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import { disposeTileMesh } from "#src/services/world/disposeTileMesh";
@@ -28,22 +34,24 @@ import { useSceneOwned } from "vue-threejs-headless";
 // The tiles the view holds, each as a streamed tile or, past the shadows' reach, a slot in its level's ring. The
 // Streamer asks the pool for each tile the view wants and frees the one the view has moved on from
 export const useTerrainResidency = ({
+  arrivalQueue,
   checkIsSettled,
   devRegistry,
   laidRegionMap,
   postTile,
-  postToEach,
+  postToWorker,
   terrainMaterial,
   terrainOptions,
   tileGroup,
   tileIndices,
 }: {
+  arrivalQueue: ArrivalQueue;
   // Whether the view the selection holds is settled with nothing in flight behind it, which the settled read answers
   checkIsSettled: () => boolean;
   devRegistry?: DevRegistry | undefined;
   laidRegionMap: MaybeRefOrGetter<ReadonlyMap<string, LaidRegion>>;
   postTile: (key: number, message: TerrainWorkerMessage) => void;
-  postToEach: (message: TerrainWorkerMessage) => void;
+  postToWorker: (workerIndex: number, message: TerrainWorkerMessage) => void;
   terrainMaterial: Material;
   terrainOptions: TerrainOptions;
   tileGroup: Group;
@@ -94,30 +102,55 @@ export const useTerrainResidency = ({
     },
   });
   own(tileStreamer);
-  // A region's ground arrives after the tiles over it may have been built, so each worker is sent the arriving grounds
-  // Ahead of any tile asked of it after, with what the region's grounds share the first time it is, and every tile held
-  // Or generating whose heights an arriving ground reaches is asked for again over them, each held one drawn until its
-  // Replacement arrives. A tile past every arriving ground's reach would be built again over the very heights it holds,
-  // So it is kept
+  // Asks again for every tile held or generating whose heights an arriving ground reaches, each held one drawn until
+  // Its replacement arrives. A tile past every arriving ground's reach would be built again over the very heights it
+  // Holds, so it is kept
+  const refreshTiles = (arrivingReaches: readonly TerrainBounds[]) => {
+    tileStreamer.refresh((key) => {
+      const tileBounds = getTerrainTileBounds(key, finestTileSize, cellsPerSide);
+      return arrivingReaches.some((reach) => checkTerrainBoundsOverlap(reach, tileBounds));
+    });
+    if (refreshStart !== undefined) return;
+    refreshStart = performance.now();
+    rebuiltTileCount = 0;
+  };
+  // A region's ground arrives after the tiles over it may have been built, so each worker is sent what the region's
+  // Grounds share the first time it is, then the arriving grounds. All of it is copied for every worker, so one worker
+  // Is sent one or the other a frame, a few grounds at once. A ground arriving while others are being sent is sent with
+  // Them, and the tiles are asked for again once the last worker holds them all, so a tile two of them reach is built
+  // Again once
+  const waitingPosts: { message: TerrainWorkerMessage; workerIndex: number }[] = [];
+  let arrivingReaches: TerrainBounds[] = [];
+  const postNextGrounds = (): boolean => {
+    const post = waitingPosts.shift();
+    if (post) {
+      postToWorker(post.workerIndex, post.message);
+      return true;
+    }
+    if (arrivingReaches.length > 0) refreshTiles(arrivingReaches);
+    arrivingReaches = [];
+    return false;
+  };
   watch(
     () => toValue(laidRegionMap),
     (regionMap, previousRegionMap) => {
-      const arrivingReaches: TerrainBounds[] = [];
+      const messages: TerrainWorkerMessage[] = [];
       for (const [regionId, laidRegion] of regionMap) {
         const previousRegion = previousRegionMap.get(regionId);
-        const grounds = laidRegion.grounds.slice(previousRegion?.grounds.length);
-        if (grounds.length === 0) continue;
-        const arriving: LaidRegion = previousRegion ? { grounds } : laidRegion;
-        postToEach({ arriving, kind: TerrainWorkerMessageKind.RegionGrounds, regionId });
-        arrivingReaches.push(...grounds.map((laidGround) => getLaidGroundBounds(laidGround)));
+        const pushArriving = (arriving: LaidRegion) => {
+          messages.push({ arriving, kind: TerrainWorkerMessageKind.RegionGrounds, regionId });
+        };
+        if (!previousRegion) pushArriving({ ...laidRegion, grounds: [] });
+        const laidCount = previousRegion?.grounds.length ?? 0;
+        for (let start = laidCount; start < laidRegion.grounds.length; start += GROUNDS_PER_MESSAGE) {
+          const grounds = laidRegion.grounds.slice(start, start + GROUNDS_PER_MESSAGE);
+          pushArriving({ grounds });
+          arrivingReaches.push(...grounds.map((laidGround) => getLaidGroundBounds(laidGround)));
+        }
       }
-      tileStreamer.refresh((key) => {
-        const tileBounds = getTerrainTileBounds(key, finestTileSize, cellsPerSide);
-        return arrivingReaches.some((reach) => checkTerrainBoundsOverlap(reach, tileBounds));
-      });
-      if (refreshStart !== undefined) return;
-      refreshStart = performance.now();
-      rebuiltTileCount = 0;
+      for (let workerIndex = 0; workerIndex < TERRAIN_WORKER_COUNT; workerIndex++)
+        waitingPosts.push(...messages.map((message) => ({ message, workerIndex })));
+      arrivalQueue.add(() => postNextGrounds());
     },
   );
   // A tile that cannot be built is released, so it is asked for again or given up, and the world is not held on it

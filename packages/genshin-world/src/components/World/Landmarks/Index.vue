@@ -2,6 +2,7 @@
 import type { SceneExport } from "#src/models/scene/SceneExport";
 import type { RegionId } from "#src/models/shared/RegionId";
 import type { WindriseSurfaces } from "#src/models/windrise/WindriseSurfaces";
+import type { ArrivalQueue } from "#src/models/world/ArrivalQueue";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { RegionPaletteMap } from "#src/models/world/RegionPaletteMap";
 import type { RockLandmark } from "#src/models/world/RockLandmark";
@@ -17,6 +18,7 @@ import WorldLandmarkOfferingScene from "#src/components/World/Landmark/Offering/
 import WorldLandmarkRockScene from "#src/components/World/Landmark/Rock/Index.vue";
 import WorldLandmarkTreeScene from "#src/components/World/Landmark/Tree/Index.vue";
 import { LandmarkKind } from "#src/models/world/LandmarkKind";
+import { LANDMARKS_PER_FRAME } from "#src/services/constants";
 import { LOAD_STEP_MEASURE_PREFIX } from "#src/services/loading/constants";
 import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { OAK_BARK_PART, OAK_LEAF_PART } from "#src/services/windrise/constants";
@@ -26,6 +28,7 @@ import { checkIsBuiltLandmark } from "#src/services/world/BuiltLandmark";
 import { ROCK_STAND_IN_BOXES } from "#src/services/world/constants";
 import { createStandInMesh } from "#src/services/world/createStandInMesh";
 import { getExportedLandmarkIds } from "#src/services/world/getExportedLandmarkIds";
+import { watchImmediate } from "@vueuse/core";
 import {
   createBoxesGeometry,
   createDitherFadeNode,
@@ -34,7 +37,7 @@ import {
   createToonMaterial,
 } from "genshin-engine";
 import { Group } from "three";
-import { computed, onMounted, onUnmounted, watch } from "vue";
+import { computed, onMounted, onUnmounted, shallowRef, watch } from "vue";
 import {
   SceneGroup,
   SceneObject,
@@ -44,7 +47,15 @@ import {
   useSceneOwned,
 } from "vue-threejs-headless";
 
+interface LandmarkEntry {
+  key: string;
+  landmark: BuiltLandmark;
+  userData: Record<string, unknown>;
+}
+
 interface Props {
+  // The landmarks are stood through it, a few a frame, so an arriving region's hold no frame up
+  arrivalQueue: ArrivalQueue;
   // The world's ground at a point in its own coordinates, which each landmark stands on
   getGroundHeight: (x: number, z: number) => number;
   // The kinds a witness render draws in place of ours, which stay mounted, unseen
@@ -71,6 +82,7 @@ interface Props {
 }
 
 const {
+  arrivalQueue,
   getGroundHeight,
   hiddenKinds,
   kindFamilyMap = {},
@@ -82,6 +94,8 @@ const {
   surfaces,
   windUniforms,
 } = defineProps<Props>();
+// Some of the landmarks as they are stood, an arrival whose shadows are cast
+const emit = defineEmits<{ draw: [] }>();
 // Every landmark of every region in reach built by a kit of its kind, so a region's landmarks appear as its data
 // Arrives and go when it is released. A waypoint, a statue and a domain's door are drawn as models beside them, by
 // `World/LandmarkModels`
@@ -99,17 +113,38 @@ const getLandmarkKey = (landmark: BuiltLandmark): string => {
 };
 // Each landmark with the user data its group is given, made once per landmark rather than on every render of the list
 const regionLandmarkEntries = computed(() =>
-  regionLandmarks.value.map((landmark) => ({
+  regionLandmarks.value.map((landmark): LandmarkEntry => ({
     key: getLandmarkKey(landmark),
     landmark,
     userData: { [SCENE_FAMILY_KEY]: kindFamilyMap[landmark.kind] },
   })),
 );
+// The landmarks standing, by their ids. Those that arrive or whose ground has moved are stood a few a frame, one whose
+// Ground has moved standing where it did until then, since each is built as it mounts
+const standingEntryMap = shallowRef<ReadonlyMap<string, LandmarkEntry>>(new Map());
+const standNextLandmarks = (): boolean => {
+  const entryMap = new Map<string, LandmarkEntry>();
+  let mountedCount = 0;
+  for (const entry of regionLandmarkEntries.value) {
+    const { id } = entry.landmark;
+    const standingEntry = standingEntryMap.value.get(id);
+    const isDue = standingEntry?.key !== entry.key;
+    if (!isDue || mountedCount < LANDMARKS_PER_FRAME) entryMap.set(id, entry);
+    else if (standingEntry) entryMap.set(id, standingEntry);
+    if (isDue) mountedCount++;
+  }
+  standingEntryMap.value = entryMap;
+  if (mountedCount > 0) emit("draw");
+  return mountedCount > LANDMARKS_PER_FRAME;
+};
+watchImmediate(regionLandmarkEntries, () => {
+  arrivalQueue.add(() => standNextLandmarks());
+});
 // The landmarks the exports draw in place of ours, read again as a region or a component's exports arrive or go
 const exportedLandmarkIds = computed(() => getExportedLandmarkIds(regionLandmarks.value, sceneExportMap.values()));
 // Each entry with whether its group is drawn: not while a witness render holds its kind, nor while an export draws it
 const landmarkEntries = computed(() =>
-  regionLandmarkEntries.value.map((entry) => ({
+  Array.from(standingEntryMap.value.values(), (entry) => ({
     ...entry,
     isVisible: !hiddenKinds.includes(entry.landmark.kind) && !exportedLandmarkIds.value.has(entry.landmark.id),
   })),
@@ -179,7 +214,7 @@ onMounted(() => {
   syncLandmarkColliders();
 });
 
-watch(regionLandmarkEntries, () => syncLandmarkColliders(), { flush: "post" });
+watch(standingEntryMap, () => syncLandmarkColliders(), { flush: "post" });
 
 // The impostors are baked by the trees, which share them by species through this map, so the map frees them. They are
 // Not owned by the tree that bakes one, since the other trees of its species keep drawing it

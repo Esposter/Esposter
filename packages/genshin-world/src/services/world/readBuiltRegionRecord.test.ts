@@ -39,14 +39,14 @@ describe(readBuiltRegionRecord, () => {
     expect.hasAssertions();
 
     const worker = new AnsweringWorker(new MessageEvent("message", { data: [] }));
-    const placedLofts = await readBuiltRegionRecord(
+    const message = await readBuiltRegionRecord(
       () => worker,
       GAME_DATA_BASE_URL,
       RegionId.Snezhnaya,
       BuiltRegionRecordName.Lofts,
     );
 
-    expect(placedLofts).toStrictEqual([]);
+    expect(message?.data).toStrictEqual([]);
     expect(worker.messages).toStrictEqual([{ name: BuiltRegionRecordName.Lofts, url }]);
     expect(worker.isTerminated).toBe(true);
   });
@@ -68,14 +68,14 @@ describe(readBuiltRegionRecord, () => {
     expect.hasAssertions();
 
     const createRegionRecordWorker = vi.fn<() => Worker>();
-    const placedLofts = await readBuiltRegionRecord(
+    const message = await readBuiltRegionRecord(
       createRegionRecordWorker,
       GAME_DATA_BASE_URL,
       "",
       BuiltRegionRecordName.Lofts,
     );
 
-    expect(placedLofts).toBeUndefined();
+    expect(message).toBeUndefined();
     expect(createRegionRecordWorker).not.toHaveBeenCalled();
   });
 });

@@ -1,16 +1,17 @@
 import type { SceneExport } from "#src/models/scene/SceneExport";
-import type { LoadedRegion } from "#src/models/world/LoadedRegion";
+import type { PlacedLofts } from "#src/models/world/PlacedLofts";
 import type { Scene } from "three";
 
 import WorldLofts from "#src/components/World/Lofts/Index.vue";
-import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
+import { useArrivalQueue } from "#src/composables/world/windrise/useArrivalQueue";
 import { RegionId } from "#src/models/shared/RegionId";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
+import { createPartMaterials } from "#src/services/world/createPartMaterials";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { createLandmarkCollider, createLightUniforms } from "genshin-engine";
 import { BatchedMesh, DataTexture, Vector3 } from "three";
 import { assert, describe, expect, test } from "vitest";
-import { defineComponent, h, nextTick, shallowRef } from "vue";
+import { defineComponent, h, nextTick, ref, shallowRef } from "vue";
 import { ScenePerspectiveCamera } from "vue-threejs-headless";
 
 // A region's meshes join the scene after the stand-ins that build their programs
@@ -47,24 +48,24 @@ describe("worldLoftsScene", () => {
     expect.hasAssertions();
 
     const landmarkCollider = createLandmarkCollider();
-    const regionDataMap = shallowRef<ReadonlyMap<RegionId, LoadedRegion>>(
-      new Map([[REGION_ID, { ...createLoadedRegion(REGION_ID), lofts }]]),
-    );
+    const regionLoftsMap = shallowRef<ReadonlyMap<RegionId, readonly PlacedLofts[]>>(new Map([[REGION_ID, lofts]]));
     const sceneExportMap = shallowRef<ReadonlyMap<string, SceneExport>>(new Map());
-    const lightUniforms = createLightUniforms();
-    const rampTexture = new DataTexture();
+    const partMaterials = createPartMaterials({ lightUniforms: createLightUniforms(), rampTexture: new DataTexture() });
     const { scene, screen } = await mountScene(
       h(
         defineComponent({
-          setup: () => () =>
-            h(WorldLofts, {
-              isWorldReady: false,
-              landmarkCollider,
-              lightUniforms,
-              rampTexture,
-              regionDataMap: regionDataMap.value,
-              sceneExportMap: sceneExportMap.value,
-            }),
+          setup: () => {
+            const { arrivalQueue } = useArrivalQueue(ref(false));
+            return () =>
+              h(WorldLofts, {
+                arrivalQueue,
+                isWorldReady: false,
+                landmarkCollider,
+                partMaterials,
+                regionLoftsMap: regionLoftsMap.value,
+                sceneExportMap: sceneExportMap.value,
+              });
+          },
         }),
       ),
     );
@@ -82,7 +83,7 @@ describe("worldLoftsScene", () => {
 
     expect(mesh.visible).toBe(false);
 
-    regionDataMap.value = new Map();
+    regionLoftsMap.value = new Map();
     await nextTick();
 
     expect(scene.children).not.toContain(mesh);
@@ -96,15 +97,26 @@ describe("worldLoftsScene", () => {
 
     const { promise, resolve } = Promise.withResolvers<void>();
     const { scene, screen } = await mountScene(
-      h(WorldLofts, {
-        isWorldReady: true,
-        landmarkCollider: createLandmarkCollider(),
-        lightUniforms: createLightUniforms(),
-        onDraw: resolve,
-        rampTexture: new DataTexture(),
-        regionDataMap: new Map([[REGION_ID, { ...createLoadedRegion(REGION_ID), lofts: [...lofts, ...lofts] }]]),
-        sceneExportMap: new Map(),
-      }),
+      h(
+        defineComponent({
+          setup: () => {
+            const { arrivalQueue } = useArrivalQueue(ref(true));
+            return () =>
+              h(WorldLofts, {
+                arrivalQueue,
+                isWorldReady: true,
+                landmarkCollider: createLandmarkCollider(),
+                onDraw: resolve,
+                partMaterials: createPartMaterials({
+                  lightUniforms: createLightUniforms(),
+                  rampTexture: new DataTexture(),
+                }),
+                regionLoftsMap: new Map([[REGION_ID, [...lofts, ...lofts]]]),
+                sceneExportMap: new Map(),
+              });
+          },
+        }),
+      ),
     );
     await promise;
     await nextTick();
@@ -120,25 +132,27 @@ describe("worldLoftsScene", () => {
     expect.hasAssertions();
 
     const { promise, resolve } = Promise.withResolvers<void>();
-    const regionDataMap = shallowRef<ReadonlyMap<RegionId, LoadedRegion>>(new Map());
+    const regionLoftsMap = shallowRef<ReadonlyMap<RegionId, readonly PlacedLofts[]>>(new Map());
     const landmarkCollider = createLandmarkCollider();
-    const lightUniforms = createLightUniforms();
-    const rampTexture = new DataTexture();
+    const partMaterials = createPartMaterials({ lightUniforms: createLightUniforms(), rampTexture: new DataTexture() });
     // The slab stands behind the camera
     const { scene, screen } = await mountScene(
       h(ScenePerspectiveCamera, { lookAt: [-100, 5, 0], position: [0, 5, 0] }),
       h(
         defineComponent({
-          setup: () => () =>
-            h(WorldLofts, {
-              isWorldReady: true,
-              landmarkCollider,
-              lightUniforms,
-              onDraw: resolve,
-              rampTexture,
-              regionDataMap: regionDataMap.value,
-              sceneExportMap: new Map(),
-            }),
+          setup: () => {
+            const { arrivalQueue } = useArrivalQueue(ref(true));
+            return () =>
+              h(WorldLofts, {
+                arrivalQueue,
+                isWorldReady: true,
+                landmarkCollider,
+                onDraw: resolve,
+                partMaterials,
+                regionLoftsMap: regionLoftsMap.value,
+                sceneExportMap: new Map(),
+              });
+          },
         }),
       ),
     );
@@ -154,7 +168,7 @@ describe("worldLoftsScene", () => {
     };
     // The canvas's first resize draws once more outside the frames, so the region arrives after it
     await waitForDraws(2);
-    regionDataMap.value = new Map([[REGION_ID, { ...createLoadedRegion(REGION_ID), lofts }]]);
+    regionLoftsMap.value = new Map([[REGION_ID, lofts]]);
     await promise;
     await nextTick();
     const mesh = getLastMesh(scene);

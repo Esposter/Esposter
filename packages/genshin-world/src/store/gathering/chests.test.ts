@@ -7,6 +7,7 @@ import type { WorldTables } from "#src/models/world/WorldTables";
 import { useWorldDoings } from "#src/composables/useWorldDoings";
 import { GameDataKeys } from "#src/generated/gameDataKeys";
 import { ChestKind } from "#src/models/chest/ChestKind";
+import { chestPlaceSchema } from "#src/models/chest/ChestPlace";
 import { ExplorationKind } from "#src/models/exploration/ExplorationKind";
 import { MaterialType } from "#src/models/inventory/MaterialType";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
@@ -15,9 +16,9 @@ import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { WorldLayer } from "#src/models/world/WorldLayer";
 import { openChest } from "#src/services/chest/openChest";
-import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
 import { getGameDataRecord } from "#src/services/data/getGameDataRecord";
 import { readGameDataObject } from "#src/services/data/readGameDataObject";
+import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
 import { computeExplorationProgress } from "#src/services/exploration/computeExplorationProgress";
 import { computeExploredDoingIds } from "#src/services/exploration/computeExploredDoingIds";
 import { ExplorationKindWeightMap } from "#src/services/exploration/ExplorationKindWeightMap";
@@ -120,7 +121,10 @@ describe(useWorldChestsStore, () => {
     const { chestInteractables, regionChestMap } = createChests({ ...puzzleOptions, seelies: [] });
     // Liyue's record is read once its region comes within reach, and the scene's region chest map holds it from then on
     // The store offers its chests from that map, with no copy of it kept beside it
-    regionChestMap.set(LIYUE_REGION_ID, await readRegionChestPlaces(gameDataBaseUrl, GameDataKeys.chests.liyue));
+    regionChestMap.set(
+      LIYUE_REGION_ID,
+      await readRegionPlaces(gameDataBaseUrl, GameDataKeys.chests.liyue, chestPlaceSchema),
+    );
 
     expect(chestInteractables.value.map(({ id }) => id)).toStrictEqual([LIYUE_CHEST_ID]);
   });

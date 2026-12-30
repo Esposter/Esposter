@@ -1,14 +1,20 @@
+import type WorldCharacter from "#src/components/World/Character/Index.vue";
+import type WorldWindrise from "#src/components/World/Windrise/Index.vue";
+
 import { useWorldTeleportPlacement } from "#src/composables/world/session/useWorldTeleportPlacement";
 import { useWorldMapStore } from "#src/store/world/map";
 import { createPinia, setActivePinia } from "pinia";
-import { assert, describe, expect, onTestFinished, test } from "vitest";
-import { effectScope, nextTick, shallowRef } from "vue";
+import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
+import { effectScope, nextTick, shallowReactive, shallowRef } from "vue";
 
 describe(useWorldTeleportPlacement, () => {
   const pose = { heightOffset: 0, point: { x: 1, z: 2 }, yaw: 0 };
 
   // A trip already covered, placed and settled, its screen still mounted at full progress
-  const createSettledTrip = async () => {
+  const createSettledTrip = async (
+    character: null | Pick<InstanceType<typeof WorldCharacter>, "place"> = null,
+    windrise: null | Pick<InstanceType<typeof WorldWindrise>, "isArrivalSettled" | "regionDataProgress"> = null,
+  ) => {
     setActivePinia(createPinia());
     const worldMapStore = useWorldMapStore();
     const scope = effectScope();
@@ -16,7 +22,7 @@ describe(useWorldTeleportPlacement, () => {
       scope.stop();
     });
     const placement = scope.run(() =>
-      useWorldTeleportPlacement({ character: shallowRef<null>(null), windrise: shallowRef<null>(null) }),
+      useWorldTeleportPlacement({ character: shallowRef(character), windrise: shallowRef(windrise) }),
     );
     assert.exists(placement);
     worldMapStore.jumpPose = pose;
@@ -71,6 +77,22 @@ describe(useWorldTeleportPlacement, () => {
     placement.placeTeleport();
     placement.liftTeleport();
 
+    expect(worldMapStore.jumpPose).toBeUndefined();
+  });
+
+  test("the character is placed on the land it jumped to only once all that arrived there is built", async () => {
+    expect.hasAssertions();
+
+    const place = vi.fn<InstanceType<typeof WorldCharacter>["place"]>();
+    const windrise = shallowReactive({ isArrivalSettled: false, regionDataProgress: 1 });
+    const { placement, worldMapStore } = await createSettledTrip({ place }, windrise);
+    const placedCount = place.mock.calls.length;
+    const heldPose = worldMapStore.jumpPose;
+    windrise.isArrivalSettled = true;
+    placement.liftTeleport();
+
+    expect({ heldPose, placedCount }).toStrictEqual({ heldPose: pose, placedCount: 1 });
+    expect(place).toHaveBeenCalledTimes(2);
     expect(worldMapStore.jumpPose).toBeUndefined();
   });
 });

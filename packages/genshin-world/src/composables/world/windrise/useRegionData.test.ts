@@ -12,12 +12,12 @@ import { ChestKind } from "#src/models/chest/ChestKind";
 import { PuzzleKind } from "#src/models/puzzle/PuzzleKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { WorldLayer } from "#src/models/world/WorldLayer";
-import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
 import { readGameData } from "#src/services/data/readGameData";
-import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
+import { readGameDataOpener } from "#src/services/data/readGameDataOpener";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { renderFrame } from "#src/services/shared/renderFrame.test";
 import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
+import { createWholeArrivalQueue } from "#src/services/world/createWholeArrivalQueue.test";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { Vector3 } from "three";
@@ -36,9 +36,8 @@ vi.mock(import("vue-threejs-headless"), async (importOriginal) => ({
   },
 }));
 
-vi.mock(import("#src/services/chest/readRegionChestPlaces"));
 vi.mock(import("#src/services/data/readGameData"));
-vi.mock(import("#src/services/data/readRegionPlaces"));
+vi.mock(import("#src/services/data/readGameDataOpener"));
 vi.mock(import("#src/services/world/readLoadedRegion"));
 vi.mock(import("#src/services/world/selectLaidGroundKeys"));
 
@@ -58,6 +57,17 @@ const createArea = (id: string, outline: GroundPoint[]) => ({
   subregion: "",
   weathers: [],
 });
+// Every region's places of these keys hold one record, and of any other key none
+const mockPlaces = (keys: readonly string[], place: object) => {
+  vi.mocked(readGameDataOpener).mockImplementation((_gameDataBaseUrl, key) =>
+    Promise.resolve(() => (keys.includes(key) ? [place] : [])),
+  );
+};
+const readOpenedKeys = (prefix: string) =>
+  vi
+    .mocked(readGameDataOpener)
+    .mock.calls.filter(([, key]) => key.startsWith(prefix))
+    .map(([gameDataBaseUrl, key]) => [gameDataBaseUrl, key]);
 
 describe(useRegionData, () => {
   // No region's records are read, since the region's read is mocked
@@ -66,6 +76,7 @@ describe(useRegionData, () => {
   beforeEach(() => {
     camera.value = { position: { x: 0, z: 0 } };
     vi.mocked(selectLaidGroundKeys).mockReturnValue([]);
+    mockPlaces([], {});
     vi.mocked(readLoadedRegion).mockImplementation((_regionDataBaseUrl, _gameDataBaseUrl, id) =>
       Promise.resolve(createLoadedRegion(id)),
     );
@@ -92,26 +103,27 @@ describe(useRegionData, () => {
   test("a region's chest record is read once in reach and kept after", async () => {
     expect.hasAssertions();
 
-    vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
+    mockPlaces(Object.values(GameDataKeys.chests), CHEST);
     const { regionChestMap } = useRegionData(
       new Vector3(),
       "",
       "game-data",
       catalogue,
       ref(true),
+      createWholeArrivalQueue(),
       createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);
     await flushReads();
 
-    expect(readRegionChestPlaces).toHaveBeenCalledExactlyOnceWith("game-data", GameDataKeys.chests[NEAR_REGION_ID]);
+    expect(readOpenedKeys("chests/")).toStrictEqual([["game-data", GameDataKeys.chests[NEAR_REGION_ID]]]);
 
     camera.value = { position: FAR_POSITION };
     renderFrame(onBeforeRender);
     await flushReads();
 
     expect({
-      calls: vi.mocked(readRegionChestPlaces).mock.calls,
+      calls: readOpenedKeys("chests/"),
       keys: [...regionChestMap.keys()],
       nearChests: regionChestMap.get(NEAR_REGION_ID),
     }).toStrictEqual({
@@ -127,44 +139,36 @@ describe(useRegionData, () => {
   test("a region's puzzle places are read by its key once in reach", async () => {
     expect.hasAssertions();
 
-    vi.mocked(readRegionChestPlaces).mockResolvedValue([CHEST]);
-    const puzzleKeys: string[] = Object.values(GameDataKeys.puzzles);
-    vi.mocked(readRegionPlaces).mockImplementation((_gameDataBaseUrl, key) =>
-      Promise.resolve(puzzleKeys.includes(key) ? [PUZZLE_PLACE] : []),
-    );
+    mockPlaces(Object.values(GameDataKeys.puzzles), PUZZLE_PLACE);
     const { regionPuzzlePlaceMap } = useRegionData(
       new Vector3(),
       "",
       "game-data",
       catalogue,
       ref(true),
+      createWholeArrivalQueue(),
       createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);
     await flushReads();
 
-    expect({
-      calls: vi
-        .mocked(readRegionPlaces)
-        .mock.calls.filter(([, key]) => key.startsWith("puzzles/"))
-        .map(([gameDataBaseUrl, key]) => [gameDataBaseUrl, key]),
-      nearPlaces: regionPuzzlePlaceMap.get(NEAR_REGION_ID),
-    }).toStrictEqual({ calls: [["game-data", GameDataKeys.puzzles[NEAR_REGION_ID]]], nearPlaces: [PUZZLE_PLACE] });
+    expect({ calls: readOpenedKeys("puzzles/"), nearPlaces: regionPuzzlePlaceMap.get(NEAR_REGION_ID) }).toStrictEqual({
+      calls: [["game-data", GameDataKeys.puzzles[NEAR_REGION_ID]]],
+      nearPlaces: [PUZZLE_PLACE],
+    });
   });
 
   test("a region's material sources are read by its key once in reach", async () => {
     expect.hasAssertions();
 
-    const materialSourceKeys: string[] = Object.values(GameDataKeys.materialSources);
-    vi.mocked(readRegionPlaces).mockImplementation((_gameDataBaseUrl, key) =>
-      Promise.resolve(materialSourceKeys.includes(key) ? [MATERIAL_SOURCE] : []),
-    );
+    mockPlaces(Object.values(GameDataKeys.materialSources), MATERIAL_SOURCE);
     const { regionMaterialSourceMap } = useRegionData(
       new Vector3(),
       "",
       "game-data",
       catalogue,
       ref(true),
+      createWholeArrivalQueue(),
       createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);
@@ -175,10 +179,7 @@ describe(useRegionData, () => {
     await flushReads();
 
     expect({
-      calls: vi
-        .mocked(readRegionPlaces)
-        .mock.calls.filter(([, key]) => key.startsWith("materialSources/"))
-        .map(([gameDataBaseUrl, key]) => [gameDataBaseUrl, key]),
+      calls: readOpenedKeys("materialSources/"),
       keys: [...regionMaterialSourceMap.keys()],
       nearPlaces: regionMaterialSourceMap.get(NEAR_REGION_ID),
     }).toStrictEqual({
@@ -217,6 +218,7 @@ describe(useRegionData, () => {
       "game-data",
       { regions: [{ areas, id: region, name: region }] },
       ref(true),
+      createWholeArrivalQueue(),
       createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);
@@ -270,6 +272,7 @@ describe(useRegionData, () => {
       "game-data",
       { regions: [{ areas, id: region, name: region }] },
       ref(true),
+      createWholeArrivalQueue(),
       createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);
@@ -309,6 +312,7 @@ describe(useRegionData, () => {
       "game-data",
       neighbourCatalogue,
       ref(false),
+      createWholeArrivalQueue(),
       createRegionRecordWorker,
     );
     renderFrame(onBeforeRender);

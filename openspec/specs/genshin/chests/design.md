@@ -54,7 +54,6 @@ When a chest sends items straight to the bag, the store commits the inventory an
 | `packages/genshin-world/src/store/gathering/chests.ts`                   | Reads the chests of the regions in reach from the scene's chest map, and opens one on F                          |
 | `packages/genshin-world/src/composables/world/windrise/useRegionData.ts` | Requests each region's chest record once the camera comes within reach, and keeps it                             |
 | `packages/genshin-world/src/components/World/Session/Index.vue`          | Hands the store a getter for the scene's region chest map, as each record arrives                                |
-| `packages/genshin-world/src/services/chest/readRegionChestPlaces.ts`     | Reads a region's chests from the record of the lock key it is given                                              |
 | `packages/genshin-world/src/services/chest/ChestKindRewardMap.ts`        | Each tier's Primogem and Mora ranges, from the wiki's chest reward table                                         |
 
 ## Sources

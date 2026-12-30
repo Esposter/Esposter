@@ -16,11 +16,10 @@ export const loadCommand: SubCommandsDef[string] = defineCommand({
   args: {
     ...screenArgs,
     crossing: {
-      default: false,
       description:
-        "Then measure the screen's crossing: moved once ready as its crossing names, what the move cost until it settled",
+        "Then measure one of the screen's crossings, by its name in ScreenCrossingMap: moved once ready as it names, what the move cost until it settled",
       required: false,
-      type: "boolean",
+      type: "string",
     },
     dev: {
       default: false,
@@ -42,9 +41,9 @@ export const loadCommand: SubCommandsDef[string] = defineCommand({
     name: "load",
   },
   run: async ({ args }) => {
-    const crossing = args.crossing ? ScreenCrossingMap[args.screen] : undefined;
+    const crossing = args.crossing ? ScreenCrossingMap[args.screen]?.[args.crossing] : undefined;
     if (args.crossing && !crossing)
-      throw new InvalidOperationError(Operation.Read, args.screen, "has no crossing in ScreenCrossingMap");
+      throw new InvalidOperationError(Operation.Read, args.screen, `has no crossing ${args.crossing}`);
     // A paused screen draws only the frames it asks for, so nothing it streams after ready would settle
     if (crossing && args.paused)
       throw new InvalidOperationError(Operation.Read, args.screen, "cannot measure its crossing paused");
@@ -65,7 +64,7 @@ export const loadCommand: SubCommandsDef[string] = defineCommand({
         ),
       stop,
     );
-    const { isOver, lines } = formatLoadMeter(reading, ScreenLoadBudgetMap[args.screen], hostname());
+    const { isOver, lines } = formatLoadMeter(reading, ScreenLoadBudgetMap[args.screen], hostname(), args.crossing);
     for (const line of lines) console.log(line);
     if (isOver) process.exitCode = 1;
   },

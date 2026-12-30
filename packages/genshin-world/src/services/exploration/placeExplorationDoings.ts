@@ -4,9 +4,9 @@ import type { PlacedDoing } from "#src/models/exploration/PlacedDoing";
 import type { Catalogue } from "#src/models/world/Catalogue";
 
 import { ExplorationKindWeightMap } from "#src/services/exploration/ExplorationKindWeightMap";
-import { findAreaAt } from "#src/services/map/findAreaAt";
+import { createAreaFinder } from "#src/services/map/createAreaFinder";
 
-// Adds each placed doing to the area its point stands in, by the catalogue's outlines, weighted by its kind.
+// Adds each placed doing to the area its point stands in, weighted by its kind.
 // A placed doing standing in none of the areas adds to none.
 // So the four level-one areas count only what stands in them.
 export const placeExplorationDoings = (
@@ -14,8 +14,9 @@ export const placeExplorationDoings = (
   catalogue: Catalogue,
   placedDoings: readonly PlacedDoing[],
 ): ExplorationArea[] => {
+  const findArea = createAreaFinder(catalogue);
   const placed = placedDoings.flatMap(({ id, kind, position }) => {
-    const areaId = findAreaAt(catalogue, position.x, position.z)?.id;
+    const areaId = findArea(position.x, position.z)?.id;
     if (areaId === undefined) return [];
     const doing: ExplorationDoing = { id, kind, weight: ExplorationKindWeightMap[kind] };
     return [{ areaId, doing }];

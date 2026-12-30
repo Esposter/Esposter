@@ -2,6 +2,7 @@ import TerrainScene from "#src/components/World/Terrain/Index.vue";
 import { TILE_SELECTION_CAPACITY } from "#src/services/constants";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createWindriseSurfaces } from "#src/services/windrise/createWindriseSurfaces.fixture";
+import { createWholeArrivalQueue } from "#src/services/world/createWholeArrivalQueue.test";
 import { createLightUniforms, createTerrainSelection, createWaterUniforms, createWindUniforms } from "genshin-engine";
 import { DataTexture, Group, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
@@ -15,6 +16,7 @@ describe("worldTerrainScene", () => {
     const workerUrl = URL.createObjectURL(new Blob(["self.onmessage = () => {};"], { type: "text/javascript" }));
     const { scene, screen } = await mountScene(
       h(TerrainScene, {
+        arrivalQueue: createWholeArrivalQueue(),
         createTerrainWorker: () => new Worker(workerUrl),
         draws: createTerrainSelection(TILE_SELECTION_CAPACITY),
         isGroundSettled: true,

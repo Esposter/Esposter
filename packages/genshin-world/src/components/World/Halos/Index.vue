@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { RegionId } from "#src/models/shared/RegionId";
-import type { LoadedRegion } from "#src/models/world/LoadedRegion";
-import type { FogUniforms, LightUniforms } from "genshin-engine";
+import type { FogUniforms, HaloGroup, LightUniforms } from "genshin-engine";
 
 import WorldHalosMesh from "#src/components/World/Halos/Mesh/Index.vue";
 import { HALO_STAND_IN_GROUPS } from "#src/services/world/constants";
@@ -15,8 +14,8 @@ interface Props {
   // Region's halos share, so the first region to arrive never waits on it
   isWorldReady: boolean;
   lightUniforms: LightUniforms;
-  // The regions in reach, each with the soft discs and rays of light it hangs in its air
-  regionDataMap: ReadonlyMap<RegionId, LoadedRegion>;
+  // The soft discs and rays of light each region in reach hangs in its air
+  regionHaloGroupsMap: ReadonlyMap<RegionId, readonly HaloGroup[]>;
 }
 
 const { fogUniforms, lightUniforms } = defineProps<Props>();
@@ -26,7 +25,7 @@ const haloMaterial = own(createHaloMaterial(lightUniforms, fogUniforms));
 
 <template>
   <WorldHalosMesh :halo-groups="HALO_STAND_IN_GROUPS" :halo-material :is-visible="!isWorldReady" />
-  <template v-for="[regionId, { haloGroups }] of regionDataMap" :key="regionId">
+  <template v-for="[regionId, haloGroups] of regionHaloGroupsMap" :key="regionId">
     <WorldHalosMesh v-if="haloGroups.length > 0" :halo-groups :halo-material is-visible />
   </template>
 </template>

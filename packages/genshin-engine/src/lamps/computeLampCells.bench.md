@@ -9,7 +9,7 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 3e6b731418
+- Commit: 2e5b3ea515
 - Node: v26.15.1
 - OS: win32 10.0.19045 (x64)
 - CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
@@ -17,14 +17,14 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## computeLampCells > 400 lamps
 
-| task           | vs base | mean (ms) | ±rme    | p99 (ms) | samples |
-| -------------- | ------- | --------- | ------- | -------- | ------- |
-| close together | 1.00×   | 0.9891    | ±11.45% | 1.3735   | 10      |
-| spread wide    | 0.54×   | 1.8192    | ±9.31%  | 2.3716   | 10      |
+| task           | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
+| -------------- | ------- | --------- | ------ | -------- | ------- |
+| close together | 1.00×   | 1.1362    | ±4.58% | 1.2531   | 10      |
+| spread wide    | 0.55×   | 2.0658    | ±6.02% | 2.4197   | 10      |
 
 ## computeLampCells > 4000 lamps
 
 | task           | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | -------------- | ------- | --------- | ------ | -------- | ------- |
-| close together | 1.00×   | 8.9594    | ±1.72% | 9.3470   | 10      |
-| spread wide    | 0.92×   | 9.7411    | ±1.70% | 10.1679  | 10      |
+| close together | 1.00×   | 10.7924   | ±9.45% | 14.0013  | 10      |
+| spread wide    | 0.96×   | 11.2371   | ±3.00% | 12.0484  | 10      |

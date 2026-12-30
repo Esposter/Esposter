@@ -1,6 +1,7 @@
 import type { StatueSection } from "#src/models/kits/statue/StatueSection";
 import type { StatueSurface } from "#src/models/kits/statue/StatueSurface";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { Color } from "three";
 
 interface Ring {
@@ -9,27 +10,33 @@ interface Ring {
   height: number;
   radii: readonly number[];
 }
+// The way each sector of a ring looks, which every ring of a stack shares
+interface Turns {
+  cosines: Float64Array;
+  sines: Float64Array;
+}
 
 const FULL_TURN = Math.PI * 2;
-// The one colour each vertex's packed sRGB hex is read through into linear, so no vertex makes one of its own
-const sectionColor = new Color();
+// Each value of an sRGB channel in linear light, so no vertex works one out
+const linearColor = new Color();
+const LINEAR_CHANNELS = Float32Array.from({ length: 256 }, (_channel, value) => linearColor.setHex(value).b);
+const getLinearChannel = (hex: number, shift: number): number => takeOne(LINEAR_CHANNELS, (hex >> shift) & 0xff);
 
 const writeRingVertex = (
   { colors, positions }: Pick<StatueSurface, "colors" | "positions">,
   vertex: number,
   { centre: [x = 0, z = 0], colors: ringColors, height, radii }: Ring,
   sector: number,
-  angleCount: number,
+  { cosines, sines }: Turns,
 ): void => {
   const radius = radii[sector] ?? 0;
-  const turn = (sector / angleCount) * FULL_TURN;
-  positions[vertex * 3] = x + radius * Math.cos(turn);
+  const hex = ringColors[sector] ?? 0;
+  positions[vertex * 3] = x + radius * takeOne(cosines, sector);
   positions[vertex * 3 + 1] = height;
-  positions[vertex * 3 + 2] = z + radius * Math.sin(turn);
-  sectionColor.setHex(ringColors[sector] ?? 0);
-  colors[vertex * 3] = sectionColor.r;
-  colors[vertex * 3 + 1] = sectionColor.g;
-  colors[vertex * 3 + 2] = sectionColor.b;
+  positions[vertex * 3 + 2] = z + radius * takeOne(sines, sector);
+  colors[vertex * 3] = getLinearChannel(hex, 16);
+  colors[vertex * 3 + 1] = getLinearChannel(hex, 8);
+  colors[vertex * 3 + 2] = getLinearChannel(hex, 0);
 };
 // A cap's centre: its ring's centre at its height, in the mean of its ring's colours
 const writeRingCentre = (
@@ -42,10 +49,9 @@ const writeRingCentre = (
   positions[vertex * 3 + 2] = z;
   let [red, green, blue] = [0, 0, 0];
   for (const hex of ringColors) {
-    sectionColor.setHex(hex);
-    red += sectionColor.r;
-    green += sectionColor.g;
-    blue += sectionColor.b;
+    red += getLinearChannel(hex, 16);
+    green += getLinearChannel(hex, 8);
+    blue += getLinearChannel(hex, 0);
   }
   colors[vertex * 3] = red / ringColors.length;
   colors[vertex * 3 + 1] = green / ringColors.length;
@@ -78,6 +84,12 @@ export const computeStatueSurface = (sections: readonly StatueSection[]): Statue
     rings.push({ ...topSection, height });
   }
   const angleCount = sections[0]?.radii.length ?? 0;
+  const turns: Turns = { cosines: new Float64Array(angleCount), sines: new Float64Array(angleCount) };
+  for (let sector = 0; sector < angleCount; sector++) {
+    const turn = (sector / angleCount) * FULL_TURN;
+    turns.cosines[sector] = Math.cos(turn);
+    turns.sines[sector] = Math.sin(turn);
+  }
   const ringCount = rings.length;
   const bottomCapCentre = ringCount * angleCount;
   const topCapCentre = bottomCapCentre + angleCount + 1;
@@ -85,15 +97,15 @@ export const computeStatueSurface = (sections: readonly StatueSection[]): Statue
   const surface = { colors: new Float32Array(vertexCount * 3), positions: new Float32Array(vertexCount * 3) };
   for (const [ringIndex, ring] of rings.entries())
     for (let sector = 0; sector < angleCount; sector++)
-      writeRingVertex(surface, ringIndex * angleCount + sector, ring, sector, angleCount);
+      writeRingVertex(surface, ringIndex * angleCount + sector, ring, sector, turns);
   const bottomRing = rings[0];
   const topRing = rings.at(-1);
   if (bottomRing && topRing) {
     writeRingCentre(surface, bottomCapCentre, bottomRing);
     writeRingCentre(surface, topCapCentre, topRing);
     for (let sector = 0; sector < angleCount; sector++) {
-      writeRingVertex(surface, bottomCapCentre + 1 + sector, bottomRing, sector, angleCount);
-      writeRingVertex(surface, topCapCentre + 1 + sector, topRing, sector, angleCount);
+      writeRingVertex(surface, bottomCapCentre + 1 + sector, bottomRing, sector, turns);
+      writeRingVertex(surface, topCapCentre + 1 + sector, topRing, sector, turns);
     }
   }
   const indices = new Uint32Array((Math.max(0, ringCount - 1) * 6 + 6) * angleCount);

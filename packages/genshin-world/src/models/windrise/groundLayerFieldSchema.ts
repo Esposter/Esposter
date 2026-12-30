@@ -1,6 +1,6 @@
 import type { GroundLayerField } from "genshin-engine";
 
-import { GroundLayer } from "genshin-engine";
+import { GroundLayer } from "genshin-engine/pure";
 import { z } from "zod";
 
 // Where a ground's layers lie, as the Windrise fit writes its field: the side of a cell in metres, the corner of its

@@ -8,17 +8,26 @@ import { formatRow } from "#src/services/genshinParity/shared/formatRow";
 import { getGameDataFigure } from "#src/services/genshinParity/shared/getGameDataFigure";
 import { getRequestsFigure } from "#src/services/genshinParity/shared/getRequestsFigure";
 
-// A crossing as the meter prints it: its counts against its budget, then the time from the move to its settling and
-// The main thread's time in long frames over it, which no budget holds, and the measures taken after the move
+// A crossing as the meter prints it: its counts and its longest frame against its budget, then the time from the move
+// To its settling and the main thread's time in long frames over it, which no budget holds, and the measures taken
+// After the move
 export const formatCrossing = (
   { bench, settledMs }: CrossingReading,
   budget: CrossingBudget | undefined,
+  isTimeChecked: boolean,
 ): { isOver: boolean; lines: string[] } => {
   const tileCount = bench.measures.reduce((sum, { tileCount: measureTileCount }) => sum + measureTileCount, 0);
   const rows = [
     getRequestsFigure(budget, bench.requests),
     getGameDataFigure(budget, bench.gameDataBytes),
     { budget: budget?.tileCount, isChecked: true, name: "tiles rebuilt", unit: LoadFigureUnit.Count, value: tileCount },
+    {
+      budget: budget?.longestFrameMs,
+      isChecked: isTimeChecked,
+      name: "longest frame",
+      unit: LoadFigureUnit.Milliseconds,
+      value: bench.longestFrameMs,
+    },
   ].map((figure) => formatRow(figure));
   return {
     isOver: rows.some(({ isOver }) => isOver),
@@ -27,7 +36,6 @@ export const formatCrossing = (
       ...rows.map(({ line }) => line),
       `${"settled".padEnd(16)}${formatFigure(settledMs, LoadFigureUnit.Milliseconds).padStart(12)}`,
       `${"long frames".padEnd(16)}${formatFigure(bench.longFrameMs, LoadFigureUnit.Milliseconds).padStart(12)}`,
-      `${"longest frame".padEnd(16)}${formatFigure(bench.longestFrameMs, LoadFigureUnit.Milliseconds).padStart(12)}`,
       "",
       "crossing measures, slowest first:",
       ...formatMeasures(bench),

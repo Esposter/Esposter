@@ -7,16 +7,16 @@ import { storeToRefs } from "pinia";
 import { shallowRef, watch } from "vue";
 
 // The character is placed once a jump's loading screen covers the view, and the screen lifts only once the regions the
-// Camera stands in have settled there, so the character is not seen over ground still being read. It is placed again as
-// They settle, since only then is what the jump lands on built. A read that fails settles too, so a failed read lifts
-// The screen rather than holding it. How far the land has loaded lights the screen's marks, counted from the placement,
-// Since what the camera left had already loaded
+// Camera stands in have settled there and all that arrived is built, so the character is not seen over ground still
+// Being read. It is placed again then, since only then does what the jump lands on stand. A read that fails settles
+// Too, so a failed read lifts the screen rather than holding it. How far the land has loaded lights the screen's marks,
+// Counted from the placement, since what the camera left had already loaded
 export const useWorldTeleportPlacement = ({
   character,
   windrise,
 }: {
-  character: ShallowRef<InstanceType<typeof WorldCharacter> | null>;
-  windrise: ShallowRef<InstanceType<typeof WorldWindrise> | null>;
+  character: ShallowRef<null | Pick<InstanceType<typeof WorldCharacter>, "place">>;
+  windrise: ShallowRef<null | Pick<InstanceType<typeof WorldWindrise>, "isArrivalSettled" | "regionDataProgress">>;
 }) => {
   const worldMapStore = useWorldMapStore();
   const { jumpPose } = storeToRefs(worldMapStore);
@@ -51,7 +51,7 @@ export const useWorldTeleportPlacement = ({
       return;
     }
     teleportProgress.value = windrise.value?.regionDataProgress ?? 1;
-    if (teleportProgress.value < 1) return;
+    if (teleportProgress.value < 1 || (windrise.value && !windrise.value.isArrivalSettled)) return;
     character.value?.place(jumpPose.value);
     jumpPose.value = undefined;
   };

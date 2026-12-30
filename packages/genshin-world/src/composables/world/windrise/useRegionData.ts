@@ -1,26 +1,23 @@
 import type { GameDataKey } from "#src/generated/gameDataKeys";
-import type { ChestPlace } from "#src/models/chest/ChestPlace";
-import type { OculusPlace } from "#src/models/oculus/OculusPlace";
-import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 import type { RegionId } from "#src/models/shared/RegionId";
-import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
+import type { ArrivalQueue } from "#src/models/world/ArrivalQueue";
 import type { Catalogue } from "#src/models/world/Catalogue";
 import type { LaidRegion } from "#src/models/world/LaidRegion";
-import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { Vector3 } from "three";
 import type { Ref } from "vue";
+import type { z } from "zod";
 
 import { GameDataKeys } from "#src/generated/gameDataKeys";
+import { chestPlaceSchema } from "#src/models/chest/ChestPlace";
 import { oculusPlaceSchema } from "#src/models/oculus/OculusPlace";
 import { puzzlePlaceSchema } from "#src/models/puzzle/PuzzlePlace";
 import { materialSourcePlaceSchema } from "#src/models/wildlife/MaterialSourcePlace";
 import { BuiltRegionRecordName } from "#src/models/world/BuiltRegionRecordName";
+import { halosRecordSchema } from "#src/models/world/HalosRecord";
 import { regionGroundSchema } from "#src/models/world/RegionGround";
-import { regionGroundPaintSchema } from "#src/models/world/RegionGroundPaint";
-import { readRegionChestPlaces } from "#src/services/chest/readRegionChestPlaces";
 import { gameDataLockKeys } from "#src/services/data/gameDataLockKeys";
 import { readGameData } from "#src/services/data/readGameData";
-import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
+import { readGameDataOpener } from "#src/services/data/readGameDataOpener";
 import { measureLoadStep } from "#src/services/loading/measureLoadStep";
 import { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
@@ -32,7 +29,7 @@ import { readRegionRecord } from "#src/services/world/readRegionRecord";
 import { selectGroundKeysInReach } from "#src/services/world/selectGroundKeysInReach";
 import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { toLaidGround } from "#src/services/world/toLaidGround";
-import { getOrCreate, getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { createUniqueArraySchema, getOrCreate, getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { computeOutlineDistance } from "genshin-engine/pure";
 import { computed, ref, shallowReactive, shallowRef } from "vue";
 import { useSceneFrame } from "vue-threejs-headless";
@@ -56,55 +53,39 @@ export const useRegionData = (
   gameDataBaseUrl: string,
   catalogue: Catalogue,
   isWorldReady: Ref<boolean>,
+  arrivalQueue: ArrivalQueue,
   createRegionRecordWorker: () => Worker,
 ) => {
-  const regionDataMap = shallowReactive(new Map<RegionId, LoadedRegion>());
   // What each region has laid over Windrise's ground, a new map each time grounds of it arrive, and the lock keys of
   // Every ground laid, each laid once and kept after
   const laidRegionMap = shallowRef<ReadonlyMap<string, LaidRegion>>(new Map());
   const laidGroundKeys = new Set<string>();
   // What every piece of each region's ground shares, read once for them all, and again where the read failed
-  const regionSharedGroundMap = new Map<string, Promise<SharedGround>>();
-  const readSharedGround = async (regionId: string): Promise<SharedGround> => {
-    const [cuts, paint] = await Promise.all([
-      readBuiltRegionRecord(createRegionRecordWorker, gameDataBaseUrl, regionId, BuiltRegionRecordName.GroundCuts),
-      readRegionRecord(gameDataBaseUrl, regionId, "ground-paint", regionGroundPaintSchema),
+  const regionSharedGroundMap = new Map<string, Promise<() => SharedGround>>();
+  const readBuiltRecord = <TName extends BuiltRegionRecordName>(regionId: string, name: TName) =>
+    readBuiltRegionRecord(createRegionRecordWorker, gameDataBaseUrl, regionId, name);
+  const readSharedGround = async (regionId: string): Promise<() => SharedGround> => {
+    const [cutsMessage, paintMessage] = await Promise.all([
+      readBuiltRecord(regionId, BuiltRegionRecordName.GroundCuts),
+      readBuiltRecord(regionId, BuiltRegionRecordName.GroundPaint),
     ]);
-    return { cuts, paint };
+    return () => ({ cuts: cutsMessage?.data, paint: paintMessage?.data });
   };
-  const requestSharedGround = (regionId: string): Promise<SharedGround> => {
+  const requestSharedGround = (regionId: string): Promise<() => SharedGround> => {
     const sharedGround = regionSharedGroundMap.get(regionId) ?? readSharedGround(regionId);
     regionSharedGroundMap.set(regionId, sharedGround);
     return getResultAsync(() => sharedGround).match(
-      (shared) => shared,
+      (openSharedGround) => openSharedGround,
       (error) => {
         regionSharedGroundMap.delete(regionId);
         throw error;
       },
     );
   };
-  // Each region's chest record by its id, set once as the region comes within reach and kept after, as its ground is
-  const regionChestMap = shallowReactive(new Map<RegionId, ChestPlace[]>());
-  // Each region's puzzle places by its id, set and kept as its chests are
-  const regionPuzzlePlaceMap = shallowReactive(new Map<RegionId, PuzzlePlace[]>());
-  // Each region's material sources by its id, set and kept as its chests are
-  const regionMaterialSourceMap = shallowReactive(new Map<RegionId, MaterialSourcePlace[]>());
-  // Each region's Oculi by its id, set and kept as its chests are
-  const regionOculusMap = shallowReactive(new Map<RegionId, OculusPlace[]>());
   const groundKeys = selectLaidGroundKeys(gameDataLockKeys);
   const pendingGroundKeys = new Set<string>();
-  const pendingChestRegionIds = new Set<string>();
-  const pendingPuzzleRegionIds = new Set<string>();
-  const pendingMaterialSourceRegionIds = new Set<string>();
-  const pendingOculusRegionIds = new Set<string>();
-  // The lock's chest, puzzle, material source and Oculus keys by region id. A region without its record fails the
-  // Typecheck
-  const chestKeys: Record<RegionId, GameDataKey> = GameDataKeys.chests;
-  const puzzleKeys: Record<RegionId, GameDataKey> = GameDataKeys.puzzles;
-  const materialSourceKeys: Record<RegionId, GameDataKey> = GameDataKeys.materialSources;
-  const oculusKeys: Record<RegionId, GameDataKey> = GameDataKeys.oculi;
-  const pendingRegionIds = new Set<string>();
-  const wantedRegionIds = new Set<string>();
+  // The regions in reach as of the last check
+  const reachedRegionIds = new Set<string>();
   // The regions the camera stands in as of the last check, the only ones the world waits on
   const ownRegionIds = new Set<string>();
   // A trip can leave a ground piece behind without leaving its region. Only pieces still in reach hold the view.
@@ -118,7 +99,7 @@ export const useRegionData = (
   let ownReadCount = 0;
   const settle = () => {
     let pendingCount = 0;
-    for (const id of pendingRegionIds) if (ownRegionIds.has(id)) pendingCount++;
+    for (const { pendingIds } of drawnReads) pendingCount += pendingIds.intersection(ownRegionIds).size;
     for (const key of pendingGroundKeys) if (ownGroundKeys.has(key)) pendingCount++;
     ownReadCount = pendingCount === 0 ? 0 : Math.max(ownReadCount, pendingCount);
     regionDataProgress.value = pendingCount === 0 ? 1 : 1 - pendingCount / ownReadCount;
@@ -126,11 +107,12 @@ export const useRegionData = (
   // Whether a region's reads are made now: the region the camera stands in at once, and a neighbour once the world is
   // Ready
   const checkIsReadNow = (regionId: string): boolean => isWorldReady.value || ownRegionIds.has(regionId);
-  // A load is requested once and held pending until it settles. One that fails leaves its id out of both, so the next
-  // Check requests it again. One load may hold several ids pending, which settle together
-  const requestLoad = <TLoaded>(
-    pendingIds: Set<string>,
-    ids: readonly string[],
+  // A load is requested once and held pending until what it read is taken in, in its turn among what else arrives. One
+  // That fails leaves its id out of both, so the next check requests it again. One load may hold several ids pending,
+  // Which settle together
+  const requestLoad = <TId extends string, TLoaded>(
+    pendingIds: Set<TId>,
+    ids: readonly TId[],
     load: () => Promise<TLoaded>,
     onLoaded: (loaded: TLoaded) => void,
   ) => {
@@ -138,9 +120,12 @@ export const useRegionData = (
     getSynchronizedFunction(() =>
       getResultAsync(() => measureLoadStep("regions", load())).match(
         (loaded) => {
-          for (const id of ids) pendingIds.delete(id);
-          onLoaded(loaded);
-          settle();
+          arrivalQueue.add(() => {
+            for (const id of ids) pendingIds.delete(id);
+            onLoaded(loaded);
+            settle();
+            return false;
+          });
         },
         (error) => {
           for (const id of ids) pendingIds.delete(id);
@@ -150,28 +135,66 @@ export const useRegionData = (
       ),
     )();
   };
-  // A region's record, by the lock's key for it, fetched once it comes within reach and kept after
-  const requestRegionRecord = <TRecord>(
-    keys: Record<RegionId, GameDataKey>,
-    pendingIds: Set<string>,
-    recordMap: Map<RegionId, TRecord>,
-    id: RegionId,
-    read: (key: GameDataKey) => Promise<TRecord>,
+  // One kind of record every region has, read by the region's id once it comes within reach, and opened as it is taken
+  // In, while it is still wanted
+  const createRegionRead = <TRecord>(
+    read: (id: RegionId) => Promise<() => TRecord>,
+    checkIsWanted: (id: RegionId) => boolean = () => true,
   ) => {
-    if (recordMap.has(id) || pendingIds.has(id)) return;
-    requestLoad(
+    const pendingIds = new Set<RegionId>();
+    const recordMap = shallowReactive(new Map<RegionId, TRecord>());
+    return {
       pendingIds,
-      [id],
-      () => read(keys[id]),
-      (record) => {
-        recordMap.set(id, record);
+      recordMap,
+      request: (id: RegionId) => {
+        if (recordMap.has(id) || pendingIds.has(id)) return;
+        requestLoad(
+          pendingIds,
+          [id],
+          () => read(id),
+          (openRecord) => {
+            if (checkIsWanted(id)) recordMap.set(id, openRecord());
+          },
+        );
       },
-    );
+    };
   };
+  // What the game places in a region for the player to find, each kept once it arrives, as the region's ground is
+  const createPlacedRead = <TPlace extends { id: string }>(
+    keys: Readonly<Record<RegionId, GameDataKey>>,
+    placeSchema: z.ZodType<TPlace>,
+  ) =>
+    createRegionRead((id) => readGameDataOpener(gameDataBaseUrl, keys[id], createUniqueArraySchema(placeSchema, "id")));
+  const chestRead = createPlacedRead(GameDataKeys.chests, chestPlaceSchema);
+  const puzzleRead = createPlacedRead(GameDataKeys.puzzles, puzzlePlaceSchema);
+  const materialSourceRead = createPlacedRead(GameDataKeys.materialSources, materialSourcePlaceSchema);
+  const oculusRead = createPlacedRead(GameDataKeys.oculi, oculusPlaceSchema);
+  const placedReads = [chestRead, puzzleRead, materialSourceRead, oculusRead];
+  // What a region is drawn from, which the world waits on where the camera stands, each let go as its region leaves
+  // Reach, and not taken in where it left while it was being read
+  const createDrawnRead = <TRecord>(read: (id: RegionId) => Promise<() => TRecord>) =>
+    createRegionRead(read, (id) => reachedRegionIds.has(id));
+  const regionRead = createDrawnRead(async (id) => {
+    const loadedRegion = await readLoadedRegion(regionDataBaseUrl, gameDataBaseUrl, id);
+    return () => loadedRegion;
+  });
+  const haloRead = createDrawnRead(async (id) => {
+    const record = await readRegionRecord(gameDataBaseUrl, id, "halos", halosRecordSchema);
+    return () => record?.haloGroups ?? [];
+  });
+  const lampRead = createDrawnRead(async (id) => {
+    const message = await readBuiltRecord(id, BuiltRegionRecordName.Lamps);
+    return () => message?.data ?? [];
+  });
+  const loftRead = createDrawnRead(async (id) => {
+    const message = await readBuiltRecord(id, BuiltRegionRecordName.Lofts);
+    return () => message?.data ?? [];
+  });
+  const drawnReads = [regionRead, haloRead, lampRead, loftRead];
   // A region's grounds by their lock keys, with what they share. A ground that fails is logged and left out, and
   // Requested again by the next check, so it holds back none of the others
   const readRegionGrounds = async (regionId: string, keys: readonly GameDataKey[]) => {
-    const [sharedGround, ...pieces] = await Promise.all([
+    const [openSharedGround, ...pieces] = await Promise.all([
       requestSharedGround(regionId),
       ...keys.map((key) =>
         getResultAsync(() => readGameData(gameDataBaseUrl, key, regionGroundSchema)).match(
@@ -183,7 +206,7 @@ export const useRegionData = (
         ),
       ),
     ]);
-    return { pieces: pieces.flat(), sharedGround };
+    return { openSharedGround, pieces: pieces.flat() };
   };
   const checkIsRecheckDue = createRecheckDueCheck();
 
@@ -211,47 +234,24 @@ export const useRegionData = (
         pendingGroundKeys,
         keys,
         () => readRegionGrounds(region, keys),
-        ({ pieces, sharedGround }) => {
+        ({ openSharedGround, pieces }) => {
           if (pieces.length === 0) return;
           for (const { key } of pieces) laidGroundKeys.add(key);
           laidRegionMap.value = layRegionGrounds(laidRegionMap.value, region, {
-            ...sharedGround,
+            ...openSharedGround(),
             grounds: pieces.map(({ laidGround }) => laidGround),
           });
         },
       );
     for (const { areas, id } of catalogue.regions) {
-      const isInReach = areas.some(({ outline }) => checkIsOutlineInReach(outline, x, z));
-      if (!isInReach) {
-        wantedRegionIds.delete(id);
-        regionDataMap.delete(id);
+      if (!areas.some(({ outline }) => checkIsOutlineInReach(outline, x, z))) {
+        reachedRegionIds.delete(id);
+        for (const { recordMap } of drawnReads) recordMap.delete(id);
         continue;
       }
 
-      wantedRegionIds.add(id);
-      if (!checkIsReadNow(id)) continue;
-      requestRegionRecord(chestKeys, pendingChestRegionIds, regionChestMap, id, (key) =>
-        readRegionChestPlaces(gameDataBaseUrl, key),
-      );
-      requestRegionRecord(puzzleKeys, pendingPuzzleRegionIds, regionPuzzlePlaceMap, id, (key) =>
-        readRegionPlaces(gameDataBaseUrl, key, puzzlePlaceSchema),
-      );
-      requestRegionRecord(materialSourceKeys, pendingMaterialSourceRegionIds, regionMaterialSourceMap, id, (key) =>
-        readRegionPlaces(gameDataBaseUrl, key, materialSourcePlaceSchema),
-      );
-      requestRegionRecord(oculusKeys, pendingOculusRegionIds, regionOculusMap, id, (key) =>
-        readRegionPlaces(gameDataBaseUrl, key, oculusPlaceSchema),
-      );
-      if (regionDataMap.has(id) || pendingRegionIds.has(id)) continue;
-      requestLoad(
-        pendingRegionIds,
-        [id],
-        () => readLoadedRegion(regionDataBaseUrl, gameDataBaseUrl, id, createRegionRecordWorker),
-        (regionData) => {
-          // A region that left reach while it was fetching is not kept
-          if (wantedRegionIds.has(id)) regionDataMap.set(id, regionData);
-        },
-      );
+      reachedRegionIds.add(id);
+      if (checkIsReadNow(id)) for (const { request } of [...placedReads, ...drawnReads]) request(id);
     }
     // A check that has nothing to fetch settles at once
     settle();
@@ -260,11 +260,14 @@ export const useRegionData = (
   return {
     isRegionDataSettled,
     laidRegionMap,
-    regionChestMap,
-    regionDataMap,
+    regionChestMap: chestRead.recordMap,
+    regionDataMap: regionRead.recordMap,
     regionDataProgress,
-    regionMaterialSourceMap,
-    regionOculusMap,
-    regionPuzzlePlaceMap,
+    regionHaloGroupsMap: haloRead.recordMap,
+    regionLampsMap: lampRead.recordMap,
+    regionLoftsMap: loftRead.recordMap,
+    regionMaterialSourceMap: materialSourceRead.recordMap,
+    regionOculusMap: oculusRead.recordMap,
+    regionPuzzlePlaceMap: puzzleRead.recordMap,
   };
 };

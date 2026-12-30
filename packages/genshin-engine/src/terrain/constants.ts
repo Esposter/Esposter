@@ -14,3 +14,6 @@ export const GAUSSIAN_REACH_WIDTHS = 3;
 // How many vertices a tile's heights reach past it on every side: the next level's normals are taken two vertices
 // Either side of an even vertex, its own grid's one
 export const TERRAIN_HEIGHT_PADDING = 2;
+// How many steps of a metre a ground's cuts are held in, a tenth each as the fit rounds them, so a depth takes two
+// Bytes
+export const GROUND_CUT_STEPS_PER_METRE = 10;

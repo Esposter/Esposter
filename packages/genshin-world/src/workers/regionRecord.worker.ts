@@ -3,9 +3,11 @@ import type { RegionRecordRequest } from "#src/models/world/RegionRecordRequest"
 
 import { BuiltRegionRecordName } from "#src/models/world/BuiltRegionRecordName";
 import { groundCutsSchema } from "#src/models/world/groundCutsSchema";
+import { lampsRecordSchema } from "#src/models/world/LampsRecord";
 import { loftsRecordSchema } from "#src/models/world/LoftsRecord";
+import { regionGroundPaintSchema } from "#src/models/world/RegionGroundPaint";
 import { readGameDataObject } from "#src/services/data/readGameDataObject";
-import { collectBuffers } from "#src/services/world/collectBuffers";
+import { packArrays } from "#src/services/world/packArrays";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { getResultAsync, InvalidOperationError, Operation } from "@esposter/shared";
 import { createGroundCutsGrid } from "genshin-engine/worker";
@@ -13,6 +15,8 @@ import { createGroundCutsGrid } from "genshin-engine/worker";
 // Each record checked and built into what the world draws it from
 const RegionRecordBuilderMap: { [TName in BuiltRegionRecordName]: (record: unknown) => BuiltRegionRecords[TName] } = {
   [BuiltRegionRecordName.GroundCuts]: (record) => createGroundCutsGrid(groundCutsSchema.parse(record)),
+  [BuiltRegionRecordName.GroundPaint]: (record) => regionGroundPaintSchema.parse(record),
+  [BuiltRegionRecordName.Lamps]: (record) => lampsRecordSchema.parse(record).lamps,
   [BuiltRegionRecordName.Lofts]: (record) => toPlacedLofts(loftsRecordSchema.parse(record)),
 };
 // Reads the record it is sent off the main thread, and hands what it built of it back without a copy. One that fails is
@@ -27,7 +31,7 @@ self.onmessage = (event: MessageEvent<RegionRecordRequest>) =>
     return RegionRecordBuilderMap[name](await readGameDataObject(url));
   }).match(
     (builtRecord) => {
-      self.postMessage(builtRecord, { transfer: collectBuffers(builtRecord) });
+      self.postMessage(builtRecord, { transfer: [packArrays(builtRecord)] });
     },
     (error) => {
       self.reportError(error);

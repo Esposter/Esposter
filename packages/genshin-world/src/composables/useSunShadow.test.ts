@@ -49,47 +49,56 @@ describe(useSunShadow, () => {
     return { arrivals, body, sunLight };
   };
 
+  // Which cascades each of the frames that follow draws, to one past the last
+  const readTurns = (lights: ReturnType<typeof createSunLight>["cascadedShadowNode"]["lights"]) =>
+    Array.from({ length: CASCADE_COUNT + 1 }, () => {
+      renderFrame(onBeforeRender);
+      return readNeedsUpdate(lights);
+    });
+  const EACH_IN_TURN = [
+    [true, false, false, false],
+    [false, true, false, false],
+    [false, false, true, false],
+    [false, false, false, true],
+    [false, false, false, false],
+  ];
+
   test("an idle frame leaves no cascade to be drawn", () => {
     expect.hasAssertions();
 
     const { sunLight } = setUp();
-    renderFrame(onBeforeRender);
+    readTurns(sunLight.cascadedShadowNode.lights);
     renderFrame(onBeforeRender);
 
     expect(readNeedsUpdate(sunLight.cascadedShadowNode.lights)).toStrictEqual([false, false, false, false]);
   });
 
-  test("a turned sun draws every cascade", () => {
+  test("a turned sun is drawn by one cascade a frame until every one has turned", () => {
     expect.hasAssertions();
 
     const { sunLight } = setUp();
-    renderFrame(onBeforeRender);
-    renderFrame(onBeforeRender);
+    readTurns(sunLight.cascadedShadowNode.lights);
     sunLight.light.position.set(1, 1, 0);
-    renderFrame(onBeforeRender);
 
-    expect(readNeedsUpdate(sunLight.cascadedShadowNode.lights)).toStrictEqual([true, true, true, true]);
+    expect(readTurns(sunLight.cascadedShadowNode.lights)).toStrictEqual(EACH_IN_TURN);
   });
 
-  test("an arrival draws every cascade under a still sun", async () => {
+  test("an arrival under a still sun is drawn by one cascade a frame until every one holds it", async () => {
     expect.hasAssertions();
 
     const { arrivals, sunLight } = setUp();
-    renderFrame(onBeforeRender);
-    renderFrame(onBeforeRender);
+    readTurns(sunLight.cascadedShadowNode.lights);
     arrivals.value = [""];
     await nextTick();
-    renderFrame(onBeforeRender);
 
-    expect(readNeedsUpdate(sunLight.cascadedShadowNode.lights)).toStrictEqual([true, true, true, true]);
+    expect(readTurns(sunLight.cascadedShadowNode.lights)).toStrictEqual(EACH_IN_TURN);
   });
 
   test("a step of the body draws only the nearest cascades the body reaches", () => {
     expect.hasAssertions();
 
     const { body, sunLight } = setUp();
-    renderFrame(onBeforeRender);
-    renderFrame(onBeforeRender);
+    readTurns(sunLight.cascadedShadowNode.lights);
     body.position.x = 1;
     renderFrame(onBeforeRender);
 

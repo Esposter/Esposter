@@ -17,6 +17,7 @@ export const formatLoadMeter = (
   { bench, crossing, readyMs }: LoadReading,
   budget: LoadBudget | undefined,
   machine: string,
+  crossingName?: string,
 ): { isOver: boolean; lines: string[] } => {
   const isTimeChecked = budget?.machine === machine;
   const objects = Object.values(bench.kindCounts).reduce((sum, count) => sum + count, 0);
@@ -42,7 +43,10 @@ export const formatLoadMeter = (
     { budget: budget?.programs, isChecked: true, name: "programs", unit: LoadFigureUnit.Count, value: bench.programs },
   ];
   const rows = figures.map((figure) => formatRow(figure));
-  const crossingMeter = crossing ? formatCrossing(crossing, budget?.crossing) : { isOver: false, lines: [] };
+  const crossingBudget = crossingName ? budget?.crossings?.[crossingName] : undefined;
+  const crossingMeter = crossing
+    ? formatCrossing(crossing, crossingBudget, isTimeChecked)
+    : { isOver: false, lines: [] };
   const kinds = Object.entries(bench.kindCounts)
     .toSorted(([, firstCount], [, secondCount]) => secondCount - firstCount)
     .map(([kind, count]) => `${count} ${kind}`)

@@ -1,0 +1,37 @@
+// Each vertex's normal over an indexed surface, the mean of its triangles' by their areas, as three's own
+// `computeVertexNormals` gives, but read and written as plain numbers, several times faster over a sculpture's
+// Thousands of corners
+export const computeSurfaceNormals = (positions: Float32Array, indices: Uint32Array): Float32Array => {
+  const normals = new Float32Array(positions.length);
+  const read = (offset: number): number => positions[offset] ?? 0;
+  const add = (offset: number, x: number, y: number, z: number) => {
+    normals[offset] = (normals[offset] ?? 0) + x;
+    normals[offset + 1] = (normals[offset + 1] ?? 0) + y;
+    normals[offset + 2] = (normals[offset + 2] ?? 0) + z;
+  };
+  for (let index = 0; index < indices.length; index += 3) {
+    const a = (indices[index] ?? 0) * 3;
+    const b = (indices[index + 1] ?? 0) * 3;
+    const c = (indices[index + 2] ?? 0) * 3;
+    const acrossX = read(c) - read(b);
+    const acrossY = read(c + 1) - read(b + 1);
+    const acrossZ = read(c + 2) - read(b + 2);
+    const alongX = read(a) - read(b);
+    const alongY = read(a + 1) - read(b + 1);
+    const alongZ = read(a + 2) - read(b + 2);
+    const x = acrossY * alongZ - acrossZ * alongY;
+    const y = acrossZ * alongX - acrossX * alongZ;
+    const z = acrossX * alongY - acrossY * alongX;
+    add(a, x, y, z);
+    add(b, x, y, z);
+    add(c, x, y, z);
+  }
+  for (let offset = 0; offset < normals.length; offset += 3) {
+    const [x = 0, y = 0, z = 0] = [normals[offset], normals[offset + 1], normals[offset + 2]];
+    const length = Math.hypot(x, y, z) || 1;
+    normals[offset] = x / length;
+    normals[offset + 1] = y / length;
+    normals[offset + 2] = z / length;
+  }
+  return normals;
+};

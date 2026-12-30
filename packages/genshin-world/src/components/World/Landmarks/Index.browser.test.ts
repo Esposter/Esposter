@@ -8,6 +8,7 @@ import { LandmarkKind } from "#src/models/world/LandmarkKind";
 import { SCENE_FAMILY_KEY } from "#src/services/scene/constants";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createWindriseSurfaces } from "#src/services/windrise/createWindriseSurfaces.fixture";
+import { createWholeArrivalQueue } from "#src/services/world/createWholeArrivalQueue.test";
 import { createLandmarkCollider, createLightUniforms, createWindUniforms } from "genshin-engine";
 import { BoxGeometry, DataTexture, Group, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
@@ -32,6 +33,7 @@ describe("worldLandmarksScene", () => {
     const family = " ";
     const { scene, screen } = await mountScene(
       h(WorldLandmarksScene, {
+        arrivalQueue: createWholeArrivalQueue(),
         getGroundHeight: () => 0,
         hiddenKinds: [],
         isWorldReady: true,
@@ -78,6 +80,7 @@ describe("worldLandmarksScene", () => {
         defineComponent({
           setup: () => () =>
             h(WorldLandmarksScene, {
+              arrivalQueue: createWholeArrivalQueue(),
               getGroundHeight: getGroundHeight.value,
               hiddenKinds: [],
               isWorldReady: true,

@@ -1,14 +1,16 @@
-import type { GameClock, Lamp, LampUniforms } from "genshin-engine";
-import type { DataTexture } from "three";
+import type { ArrivalQueue } from "#src/models/world/ArrivalQueue";
+import type { GameClock, Lamp, LampCells, LampTextures, LampUniforms } from "genshin-engine";
 
 import { LAMP_REDRAW_DISTANCE } from "#src/services/constants";
 import { watchImmediate } from "@vueuse/core";
-import { syncLamps, writeLampLights } from "genshin-engine";
+import { computeLampCells, createLampTextures, listLampCells, syncLamps, writeLampLights } from "genshin-engine";
 import { Vector3 } from "three";
 import { onScopeDispose } from "vue";
 import { useSceneFrame } from "vue-threejs-headless";
 
 interface LampsOptions {
+  // The lamps are listed through it, so a region's hold no frame up as they arrive
+  arrivalQueue: ArrivalQueue;
   gameClock: GameClock;
   // The lamps of the regions in reach
   getLamps: () => readonly Lamp[];
@@ -19,26 +21,46 @@ interface LampsOptions {
 // The lamps of the regions in reach, which every material is lit by. They are listed by cube anew only as a region
 // Comes in reach or leaves it. Some shine by the hour and some by how far the eye stands from them, so their light is
 // Written again once a minute of the game's day, and once the eye has moved `LAMP_REDRAW_DISTANCE`
-export const useLamps = ({ gameClock, getLamps, lampUniforms, origin }: LampsOptions): void => {
+export const useLamps = ({ arrivalQueue, gameClock, getLamps, lampUniforms, origin }: LampsOptions): void => {
   const eye = new Vector3();
   const litEye = new Vector3();
-  let lampTexture: DataTexture | undefined;
+  // The lamps every material is lit by, with the texture their light is written into
+  let lit: { lamps: readonly Lamp[]; textures: LampTextures } | undefined;
   let litMinute = -1;
   watchImmediate(getLamps, (lamps) => {
-    lampTexture = syncLamps(lampUniforms, lamps);
-    litMinute = -1;
+    const listing = listLampCells(lamps);
+    let lampCells: LampCells | undefined;
+    let textures: LampTextures | undefined;
+    // The lamps are listed by their cubes over as many frames as it takes, their textures made on the next, and every
+    // Material handed them on the one after, whose draw binds each of the materials anew
+    arrivalQueue.add((deadline) => {
+      if (!lampCells) {
+        let step = listing.next();
+        while (!step.done && performance.now() < deadline) step = listing.next();
+        if (step.done) lampCells = step.value;
+        return true;
+      }
+      if (!textures) {
+        textures = createLampTextures(lamps, lampCells);
+        return true;
+      }
+      syncLamps(lampUniforms, textures);
+      lit = { lamps, textures };
+      litMinute = -1;
+      return false;
+    });
   });
   useSceneFrame(({ camera }) => {
     lampUniforms.origin.value.set(origin.x, 0, origin.z);
-    if (!camera || !lampTexture) return;
+    if (!camera || !lit) return;
     const minute = Math.floor(gameClock.minutes);
     camera.getWorldPosition(eye).add(lampUniforms.origin.value);
     if (minute === litMinute && eye.distanceTo(litEye) < LAMP_REDRAW_DISTANCE) return;
-    writeLampLights(lampTexture, getLamps(), minute, eye);
+    writeLampLights(lit.textures.lamps, lit.lamps, minute, eye);
     litEye.copy(eye);
     litMinute = minute;
   });
   onScopeDispose(() => {
-    syncLamps(lampUniforms, []);
+    syncLamps(lampUniforms, createLampTextures([], computeLampCells([])));
   });
 };

@@ -8,6 +8,7 @@ import { regionDataSchema } from "#src/models/world/RegionData";
 import { createStatue } from "#src/services/shared/createStatue.test";
 import { createLandmarkModelGeometries } from "#src/services/world/createLandmarkModelGeometries";
 import { readRegionLandmarkModels } from "#src/services/world/readRegionLandmarkModels";
+import { toPlacedParts } from "#src/services/world/toPlacedParts";
 import { Box3, Vector3 } from "three";
 import { assert, describe, expect, test } from "vitest";
 
@@ -36,7 +37,7 @@ describe(readRegionLandmarkModels, () => {
       Object.values(LandmarkModelId).map((modelId) => ({ ...createStatue(modelId, 0), modelId })),
     );
     const boxes = Array.from(landmarkModelMap.values(), (landmarkModel) => {
-      const geometry = createLandmarkModelGeometries(landmarkModel).get(PartLight.Plain);
+      const geometry = createLandmarkModelGeometries(toPlacedParts(landmarkModel)).get(PartLight.Plain);
       assert.exists(geometry);
       return new Box3().setFromBufferAttribute(geometry.getAttribute("position") as BufferAttribute);
     });
