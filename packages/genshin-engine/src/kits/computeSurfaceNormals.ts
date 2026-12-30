@@ -27,7 +27,9 @@ export const computeSurfaceNormals = (positions: Float32Array, indices: Uint32Ar
     add(c, x, y, z);
   }
   for (let offset = 0; offset < normals.length; offset += 3) {
-    const [x = 0, y = 0, z = 0] = [normals[offset], normals[offset + 1], normals[offset + 2]];
+    const x = normals[offset] ?? 0;
+    const y = normals[offset + 1] ?? 0;
+    const z = normals[offset + 2] ?? 0;
     const length = Math.hypot(x, y, z) || 1;
     normals[offset] = x / length;
     normals[offset + 1] = y / length;
