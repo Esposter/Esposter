@@ -428,8 +428,8 @@ catalogs:
       specifier: ^2.6.0
       version: 2.6.0
     '@vuetify/v0':
-      specifier: ^1.5.0
-      version: 1.5.0
+      specifier: ^1.5.1
+      version: 1.5.1
     '@vueuse/core':
       specifier: ^15.1.0
       version: 15.1.0
@@ -971,7 +971,7 @@ importers:
         version: 11.37.2(@types/ws@8.18.2)(typescript@6.0.3)
       '@vuetify/v0':
         specifier: 'catalog:'
-        version: 1.5.0(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(vue@3.6.0-rc.19(typescript@6.0.3))
+        version: 1.5.1(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(vue@3.6.0-rc.19(typescript@6.0.3))
       '@vueuse/core':
         specifier: 'catalog:'
         version: 15.1.0(vue@3.6.0-rc.19(typescript@6.0.3))
@@ -6375,8 +6375,8 @@ packages:
       '@vue/server-renderer':
         optional: true
 
-  '@vuetify/v0@1.5.0':
-    resolution: {integrity: sha512-GVlMN06S42THo1Uf++0RTo7kpQ1CL2eUzBg2KlxItrVcU9wiRTgEFNVm6gxYYmBJd47ZoVsPsjTy98hLVkWDAw==}
+  '@vuetify/v0@1.5.1':
+    resolution: {integrity: sha512-PBo0knBV2laczo03IbHqmwUXVOxkpgIkCv5F8w4GLLoiGi82yq5Mp21Ih7R0oTO+ivASDg6Vp8nDUR79nR57oA==}
     peerDependencies:
       '@adobe/leonardo-contrast-colors': '>=1.0.0'
       '@ant-design/colors': '>=7.0.0'
@@ -15834,7 +15834,7 @@ snapshots:
       vue: 3.6.0-rc.19(typescript@6.0.3)
       vue-component-type-helpers: 3.4.5
 
-  '@vuetify/v0@1.5.0(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(vue@3.6.0-rc.19(typescript@6.0.3))':
+  '@vuetify/v0@1.5.1(@floating-ui/dom@1.8.1)(@vue/devtools-api@8.2.1)(vue@3.6.0-rc.19(typescript@6.0.3))':
     dependencies:
       vue: 3.6.0-rc.19(typescript@6.0.3)
     optionalDependencies:
