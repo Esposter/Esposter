@@ -1,5 +1,8 @@
 import type { Vector3 } from "three";
 
+import { computeCornerCross } from "#src/services/genshinAssets/shared/computeCornerCross";
+import { walkTriangleCells } from "#src/services/genshinAssets/shared/walkTriangleCells";
+
 interface View {
   // The way the view looks, from its place, which nothing nearer than `near` along it is seen from
   direction: Vector3;
@@ -32,28 +35,17 @@ export const rasterizeNearestDepths = (
 ): Float64Array => {
   // One over the depth runs straight across a face as the view sees it, where the depth does not
   const inverseDepths = new Float64Array(size ** 2);
-  const toTexels = (across: number, depth: number): number => ((across / depth + 1) / 2) * size;
+  const toTexel = ([x, y, depth]: ViewCorner): [number, number] => [
+    ((x / depth + 1) / 2) * size,
+    ((y / depth + 1) / 2) * size,
+  ];
   const drawFace = (a: ViewCorner, b: ViewCorner, c: ViewCorner) => {
-    const [ax, ay] = [toTexels(a[0], a[2]), toTexels(a[1], a[2])];
-    const [bx, by] = [toTexels(b[0], b[2]), toTexels(b[1], b[2])];
-    const [cx, cy] = [toTexels(c[0], c[2]), toTexels(c[1], c[2])];
-    const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
-    if (area <= 0) return;
-    const firstColumn = Math.max(Math.floor(Math.min(ax, bx, cx)), 0);
-    const lastColumn = Math.min(Math.floor(Math.max(ax, bx, cx)), size - 1);
-    const firstRow = Math.max(Math.floor(Math.min(ay, by, cy)), 0);
-    const lastRow = Math.min(Math.floor(Math.max(ay, by, cy)), size - 1);
-    for (let row = firstRow; row <= lastRow; row++)
-      for (let column = firstColumn; column <= lastColumn; column++) {
-        const [x, y] = [column + 0.5, row + 0.5];
-        const aWeight = ((bx - x) * (cy - y) - (by - y) * (cx - x)) / area;
-        const bWeight = ((cx - x) * (ay - y) - (cy - y) * (ax - x)) / area;
-        const cWeight = 1 - aWeight - bWeight;
-        if (aWeight < 0 || bWeight < 0 || cWeight < 0) continue;
-        const texel = row * size + column;
-        const inverseDepth = aWeight / a[2] + bWeight / b[2] + cWeight / c[2];
-        if (inverseDepth > (inverseDepths[texel] ?? 0)) inverseDepths[texel] = inverseDepth;
-      }
+    const texels = [toTexel(a), toTexel(b), toTexel(c)] as const;
+    if (computeCornerCross(...texels) <= 0) return;
+    walkTriangleCells(texels, { height: size, width: size }, (texel, aWeight, bWeight, cWeight) => {
+      const inverseDepth = aWeight / a[2] + bWeight / b[2] + cWeight / c[2];
+      if (inverseDepth > (inverseDepths[texel] ?? 0)) inverseDepths[texel] = inverseDepth;
+    });
   };
   for (const { indices, places } of meshes) {
     const corners = Array.from({ length: places.length / AXIS_COUNT }, (_corner, index): ViewCorner => {
