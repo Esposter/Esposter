@@ -1,5 +1,6 @@
-// The `pure` subpath: the engine's helpers and enums with no three.js in their import graph, so a consumer whose entry
-// Must load none of it reads them here. The root entry re-exports each of these as well
+// The `pure` subpath: the engine's helpers, constants and enums with no three.js in their import graph, so a consumer
+// Whose entry must load none of it reads them here. The root entry re-exports each of these as well
+export * from "#src/lamps/constants";
 export * from "#src/models/atmosphere/WeatherKind";
 export * from "#src/models/character/MmdBoneName";
 export * from "#src/models/input/InputAction";

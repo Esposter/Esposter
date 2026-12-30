@@ -1,12 +1,13 @@
 import type { Lamp, LampCone, LampEdge, LampKey, LampShadow } from "genshin-engine";
 
 import { vector3TupleSchema } from "#src/models/scene/vector3TupleSchema";
+import { LAMP_SHADOW_SIZE } from "genshin-engine/pure";
 import { z } from "zod";
 
 const lampKeySchema = z.object({ at: z.number(), strength: z.number().nonnegative() }) satisfies z.ZodType<LampKey>;
-// A lamp's shadow, its bytes held as text
+// A lamp's shadow, the bytes of its whole square held as text
 const lampShadowSchema = z.object({
-  depths: z.codec(z.base64(), z.instanceof(Uint8Array), {
+  depths: z.codec(z.base64(), z.instanceof(Uint8Array).check(z.length(LAMP_SHADOW_SIZE ** 2)), {
     decode: (text) => Uint8Array.fromBase64(text),
     encode: (depths) => depths.toBase64(),
   }),

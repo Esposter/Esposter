@@ -5,6 +5,7 @@ import { BuiltRegionRecordName } from "#src/models/world/BuiltRegionRecordName";
 import { readGameDataObject } from "#src/services/data/readGameDataObject";
 import { toPlacedLofts } from "#src/services/world/toPlacedLofts";
 import { SOURCE_CONDITION } from "@esposter/configuration/constants";
+import { LAMP_SHADOW_SIZE } from "genshin-engine/pure";
 import { isAbsolute, resolve } from "node:path";
 import { scan } from "rolldown/experimental";
 import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
@@ -88,7 +89,8 @@ describe("regionRecordWorker", () => {
   test("hands over a lamp's shadow as the bytes its text holds", async () => {
     expect.hasAssertions();
 
-    const depths = new Uint8Array([1, 2]);
+    const depths = new Uint8Array(LAMP_SHADOW_SIZE ** 2);
+    depths.set([1, 2]);
     const cone = { direction: [0, -1, 0], innerCosine: 1, outerCosine: 0 };
     const lamp = { color: [1, 1, 1], position: [0, 0, 0], reach: 1, shine: 0, softness: 0, wrap: 0 };
     vi.mocked(readGameDataObject).mockResolvedValueOnce({
@@ -98,7 +100,7 @@ describe("regionRecordWorker", () => {
 
     expect(postMessage).toHaveBeenCalledExactlyOnceWith(
       [{ ...lamp, cone: { ...cone, shadow: { depths, strength: 1 } } }],
-      { transfer: [new Uint8Array([1, 2, 0, 0]).buffer] },
+      { transfer: [depths.buffer] },
     );
   });
 
