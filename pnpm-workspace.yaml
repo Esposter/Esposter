@@ -154,7 +154,7 @@ catalog:
   msw: ^3.0.13
   neverthrow: ^8.2.0
   nitro: ^3.0.26122300
-  node-html-parser: ^9.0.25
+  node-html-parser: ^9.1.0
   # @TODO: https://github.com/nuxt/nuxt/pull/37770 — return to ranges when Nuxt 5 releases the client-only fix
   nuxt: npm:nuxt-nightly@5x
   ohash: ^2.0.12
