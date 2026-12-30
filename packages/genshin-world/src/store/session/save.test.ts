@@ -32,6 +32,7 @@ describe(useWorldSaveStore, () => {
     const worldSaveStore = useWorldSaveStore();
     const { register, toSave } = worldSaveStore;
     const save = computed(() => toSave());
+
     expect(save.value.travelerName).toBe(EMPTY_GENSHIN_SAVE.travelerName);
 
     register(() => ({ travelerName: TRAVELER_NAME }));

@@ -151,24 +151,24 @@ export const useGenshinSave = () => {
   // Keep the browser current synchronously, even if an earlier upload is still in flight.
   // Only a valid, unacknowledged account save needs an upload.
   const syncSave = () => {
-    if (!isSaveLoaded.value || isReplaced.value) return;
+    if (!isSaveLoaded.value || isReplaced.value) return undefined;
     const saveJson = JSON.stringify(latestSave);
     const isDirty = saveJson !== persistedJson;
     if (!sessionId) {
       if (isDirty && saveToLocalStorage(genshinLocalSave.key, genshinLocalSave.schema, latestSave))
         persistedJson = saveJson;
-      return;
+      return undefined;
     }
     if (!isDirty) {
       acknowledgeGuestSave();
-      if (!journal && !adoptedJournalKey) return;
+      if (!journal && !adoptedJournalKey) return undefined;
     } else if (journal?.saveJson === saveJson) return journal;
 
     const parsedResult = isDirty ? genshinSaveSchema.safeParse(latestSave) : undefined;
     if (parsedResult && !parsedResult.success) {
       console.error(parsedResult.error);
       createAlert(z.prettifyError(parsedResult.error), "error");
-      return;
+      return undefined;
     }
     const pending = parsedResult && { save: parsedResult.data, saveJson };
     getResult(() => {
@@ -304,7 +304,6 @@ export const useGenshinSave = () => {
     useEventListener(() => window, "pagehide", leave);
   }
 
-  // The world's save is its whole state, kept as the latest for the next save to send
   const onWorldSave = (save: GenshinSave) => {
     latestSave = save;
   };

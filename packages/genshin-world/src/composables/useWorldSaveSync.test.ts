@@ -104,9 +104,10 @@ describe(useWorldSaveSync, () => {
     await nextTick();
     scope.stop();
 
-    expect(grants).toHaveLength(1);
     const [grant] = grants;
     assert.exists(grant);
+
+    expect(grants).toHaveLength(1);
     expect(grant.wallet.currencies[Currency.Primogem]).toBe(PRIMOGEMS);
     expect(grant.inventory.nextId).toBe(nextId);
     expect(grant.wishPity[BannerKind.Standard].wishCount).toBe(1);

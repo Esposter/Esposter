@@ -35,7 +35,7 @@ mockComponent("Genshin", {
 describe(useGenshinSave, () => {
   const { trpcMsw } = setupMswTrpc();
   const userId = v7();
-  const session = ref<null | { user: { id: string } }>(null);
+  const session = ref<{ user: { id: string } } | null>(null);
   const sessionId = v7();
   const etag = "etag";
   const journalSave: GenshinSave = { ...EMPTY_GENSHIN_SAVE, adventureExp: 1 };
@@ -120,7 +120,7 @@ describe(useGenshinSave, () => {
     expect.hasAssertions();
 
     trpcMsw.genshin.startGenshin.mutation(() => startResult());
-    const upload = vi.fn(saveResult);
+    const upload = vi.fn<typeof saveResult>(saveResult);
     trpcMsw.genshin.saveGenshin.mutation(upload);
     const page = await mountGenshinSave();
     await until(page.isSaveLoaded).toBe(true);
@@ -402,7 +402,7 @@ describe(useGenshinSave, () => {
   test("an invalid change cannot replace the last recoverable save on exit or after a failed upload", async () => {
     expect.hasAssertions();
 
-    const failUpload = vi.fn(() => {
+    const failUpload = vi.fn<typeof saveResult>(() => {
       throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
     });
     const { afterReply, onLeave } = await leaveDuringSave({ ...journalSave, adventureExp: -1 }, failUpload);
