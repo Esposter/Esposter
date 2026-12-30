@@ -800,7 +800,14 @@ defineExpose({
       :ramp-texture
     />
     <!-- The drops and the residents in the world are stood in as well, which a witness render draws none of either -->
-    <WorldInteractables v-if="!witness" :get-ground-height :interactables :light-uniforms :ramp-texture :sight-scene />
+    <WorldInteractables
+      v-if="!witness"
+      :get-ground-height="getCurrentGroundHeight"
+      :interactables
+      :light-uniforms
+      :ramp-texture
+      :sight-scene
+    />
     <QuestBeam v-if="questTargetPosition" :origin :position="questTargetPosition" />
     <!-- The sight's trails to the resting Seelies' courts and the bounties' targets, in the sight's scene only -->
     <WorldSightTrails
