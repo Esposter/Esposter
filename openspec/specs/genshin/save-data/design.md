@@ -109,18 +109,24 @@ flowchart TD
   V -->|"no"| K["warn and keep the guest copy"]
   K --> A
   A --> W
-  W --> C{"a change, a grant, the autosave interval or the page left"}
-  C -->|"signed in, including on exit"| VALID{"pending save passes the schema?"}
+  W --> C{"save requested or upload settled"}
+  C -->|"same as acknowledged"| CLEAR["retire recovery copies, no upload"]
+  C -->|"pending on account"| HIT{"already journaled by this session?"}
+  HIT -->|"yes"| READY["validated snapshot ready for upload"]
+  HIT -->|"no"| VALID{"pending save passes the schema?"}
   VALID -->|"no"| KEEP["keep the last valid recovery copy"]
   VALID -->|"yes"| J["write genshin-pending:{userId}:{sessionId} when storage permits"]
-  J --> SV["one save at a time through genshin.saveGenshin"]
-  C -->|"signed out"| LS["localStorage under the same schema"]
+  J --> READY
+  READY -->|"on a save request"| SV["one save at a time through genshin.saveGenshin"]
+  C -->|"pending as guest"| LS["localStorage under the same schema"]
   SV -->|"CONFLICT"| R["replaced: the page stops saving and offers to take the game back"]
   RP["replaceSession UserEvent, the replacing session's id"] -->|"not this session"| R
   R -->|"Take back reloads the page"| ST
 ```
 
-Saves go one at a time `apps/web/app/services/shared/createSingleFlight.ts`. A save requested while one is in flight runs once after it settles, carrying the newest save and the ETag the last acknowledgement returned, so no save is sent over one the page has not heard back about. Before a save is sent, the same schema the server parses is run on it: a save the schema refuses is logged and shown, is not sent and is never marked saved. A save equal to the last one stored is not sent at all.
+The page compares the latest save with the last acknowledged value in one place. Startup, save requests, page exit and upload replies all use that comparison. A successful journal write lets the page reuse the validated snapshot while its JSON is unchanged. A failed browser write leaves the previous copy intact and the next attempt retries storage. The upload can proceed in either case.
+
+Saves go one at a time through `apps/web/app/services/shared/createSingleFlight.ts`. A request during an upload runs once after the reply, using the newest snapshot and the ETag returned by the last acknowledgement. A reply alone updates recovery without starting another upload. A save the schema refuses is logged and shown to the player.
 
 The page saves on three occasions. On the autosave interval (`AUTOSAVE_INTERVAL_MS` `apps/web/app/composables/genshin/useGenshinSave.ts`, the same clock the Clicker saves on), when a change is pending. At once after a grant, which is one tick's changes to the bag, the wallet, the wish counters or an achievement's progress: a pickup, a wish with its spend and pity, and an achievement's progress with the Primogems it paid each save once. And when the page is left, which writes the journal before it sends.
 

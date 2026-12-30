@@ -65,6 +65,21 @@ describe(useGenshinSave, () => {
     localStorage.clear();
   });
 
+  test("leaving as a guest stores the last change before teardown returns", async () => {
+    expect.hasAssertions();
+
+    useSession.mockReturnValue({ data: ref(null) });
+    localStorage.setItem(LocalStorageKey.GenshinSave, JSON.stringify(EMPTY_GENSHIN_SAVE));
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+    const save = { ...page.initialSave.value, adventureExp: 1 };
+    page.onWorldSave(save);
+    wrapper?.unmount();
+    wrapper = undefined;
+
+    expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(JSON.stringify(save));
+  });
+
   test("loads a signed-in page's account save while its own session is still pending", async () => {
     expect.hasAssertions();
 
@@ -175,27 +190,41 @@ describe(useGenshinSave, () => {
     expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(newer);
   });
 
-  test("the first successful retry retires a failed guest upload", async () => {
-    expect.hasAssertions();
+  test.each([false, true])(
+    "a guest upload retry reuses a written journal (first write refused %s)",
+    async (isFirstWriteRefused) => {
+      expect.hasAssertions();
 
-    const guestJson = JSON.stringify(journalSave);
-    localStorage.setItem(LocalStorageKey.GenshinSave, guestJson);
-    trpcMsw.genshin.startGenshin.mutation(() => startResult());
-    let attempts = 0;
-    trpcMsw.genshin.saveGenshin.mutation(() => {
-      if (++attempts === 1) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
-      return saveResult();
-    });
-    const page = await mountGenshinSave();
-    await until(page.isSaveLoaded).toBe(true);
-    await flushPromises();
+      const guestJson = JSON.stringify(journalSave);
+      localStorage.setItem(LocalStorageKey.GenshinSave, guestJson);
+      const key = LocalStorageKey.GenshinPending(userId, sessionId);
+      const setItem = vi.spyOn(localStorage, "setItem");
+      trpcMsw.genshin.startGenshin.mutation(() => {
+        if (isFirstWriteRefused)
+          setItem.mockImplementationOnce(() => {
+            throw new DOMException("full", "QuotaExceededError");
+          });
+        return startResult();
+      });
+      let attempts = 0;
+      trpcMsw.genshin.saveGenshin.mutation(() => {
+        if (++attempts === 1) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR" });
+        return saveResult();
+      });
+      const page = await mountGenshinSave();
+      await until(page.isSaveLoaded).toBe(true);
+      await flushPromises();
 
-    expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(guestJson);
+      expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(guestJson);
+      expect(localStorage.getItem(key)).toBe(JSON.stringify(page.initialSave.value));
 
-    await page.onWorldGrant();
+      await page.onWorldGrant();
 
-    expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBeNull();
-  });
+      expect(setItem.mock.calls.filter(([storageKey]) => storageKey === key)).toHaveLength(isFirstWriteRefused ? 2 : 1);
+      expect(localStorage.getItem(key)).toBeNull();
+      expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBeNull();
+    },
+  );
 
   test("taking back reloads without claiming an intermediate session", async () => {
     expect.hasAssertions();

@@ -136,6 +136,13 @@ The browser SHALL keep the newest valid unacknowledged save under the account. T
 - **THEN** both page teardown and the failed upload leave the valid recovery copy intact
 - **AND** the client never sends the invalid change
 
+#### Scenario: An unchanged guest import is retried after an upload fails
+
+- **GIVEN** the page journaled the guest import and the account upload failed
+- **WHEN** the page retries the same save
+- **THEN** the page reuses the recovery copy without writing it again
+- **AND** acknowledgement retires the journal and the original guest copy if it is unchanged
+
 #### Scenario: Another session writes a journal before an acknowledgement
 
 - **GIVEN** a new session wrote its pending save in this browser

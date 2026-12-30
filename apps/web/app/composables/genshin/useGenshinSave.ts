@@ -65,12 +65,16 @@ export const useGenshinSave = async () => {
     clearGuestSave(pendingGuestJson);
     pendingGuestJson = undefined;
   };
-  // The save the page holds, and the JSON of the save the account or the browser last stored, so an unchanged save is
-  // Never sent again. This is not `useSave`'s skip: its baseline is the state it was handed, while this one is the
-  // Account's save as the start read it, which the journal and the lease's ETag are kept against, sent through a single
-  // Flight
   let latestSave: GenshinSave = EMPTY_GENSHIN_SAVE;
   let persistedJson: string | undefined;
+  // Only a successful write can stand in for the browser's recovery copy on a retry.
+  let journal: { save: GenshinSave; saveJson: string } | undefined;
+  const loadSave = (save: GenshinSave, storedSave = save) => {
+    initialSave.value = save;
+    latestSave = save;
+    persistedJson = JSON.stringify(storedSave);
+    isSaveLoaded.value = true;
+  };
   // Resolves the wait between two start attempts early, when the page's retry asks for it
   let retryStartNow: (() => void) | undefined;
   // The server's now is read between the call's send and its answer, so the offset is taken from their midpoint
@@ -134,31 +138,42 @@ export const useGenshinSave = async () => {
   const retryStart = () => {
     retryStartNow?.();
   };
-  // The page can close as soon as it is hidden. Write synchronously under this session's key so a late reply
-  // cannot clear another session's save. A full browser must still let the account save go through.
-  const syncJournal = (serializedSave?: string) => {
-    if (!sessionId || !isSaveLoaded.value || isReplaced.value) return;
-
-    // Teardown and a late reply can both see a newer change. Only a valid save may replace the recovery copy.
-    const saveJson = serializedSave ?? JSON.stringify(latestSave);
-    const pending = saveJson === persistedJson ? undefined : genshinSaveSchema.safeParse(latestSave);
-    if (pending && !pending.success) {
-      console.error(pending.error);
-      createAlert(z.prettifyError(pending.error), "error");
+  // Keep the browser current synchronously, even if an earlier upload is still in flight.
+  // Only a valid, unacknowledged account save needs an upload.
+  const syncSave = () => {
+    if (!isSaveLoaded.value || isReplaced.value) return;
+    const saveJson = JSON.stringify(latestSave);
+    const isDirty = saveJson !== persistedJson;
+    if (!sessionId) {
+      if (isDirty && saveToLocalStorage(genshinLocalSave.key, genshinLocalSave.schema, latestSave))
+        persistedJson = saveJson;
       return;
     }
+    if (!isDirty) {
+      acknowledgeGuestSave();
+      if (!journal && !adoptedJournalKey) return;
+    } else if (journal?.saveJson === saveJson) return journal;
+
+    const parsedResult = isDirty ? genshinSaveSchema.safeParse(latestSave) : undefined;
+    if (parsedResult && !parsedResult.success) {
+      console.error(parsedResult.error);
+      createAlert(z.prettifyError(parsedResult.error), "error");
+      return;
+    }
+    const pending = parsedResult && { save: parsedResult.data, saveJson };
     getResult(() => {
       const storage = window.localStorage;
       const journalKey = LocalStorageKey.GenshinPending(accountUserId, sessionId);
       if (pending) storage.setItem(journalKey, saveJson);
       else storage.removeItem(journalKey);
+      journal = pending;
       // A failed write leaves the adopted copy in place until a later write or the account's acknowledgement.
       if (adoptedJournalKey) {
         storage.removeItem(adoptedJournalKey);
         adoptedJournalKey = undefined;
       }
     }).orTee(console.error);
-    return pending?.data;
+    return pending;
   };
   const readJournalKeys = () =>
     getResult(() => {
@@ -169,19 +184,9 @@ export const useGenshinSave = async () => {
       .unwrapOr([]);
   // One save at a time: a save requested while one is in flight is sent once after it settles, carrying the newest save
   // And the ETag that save acknowledged, so the page never sends a save over one it has not heard back about
-  const sendSave = async () => {
-    if (!isSaveLoaded.value || isReplaced.value) return;
-    const saveJson = JSON.stringify(latestSave);
-    if (saveJson === persistedJson) {
-      acknowledgeGuestSave();
-      return;
-    }
-    if (!sessionId) {
-      if (saveToLocalStorage(genshinLocalSave.key, genshinLocalSave.schema, latestSave)) persistedJson = saveJson;
-      return;
-    }
-    const save = syncJournal(saveJson);
-    if (!save) return;
+  const persist = createSingleFlight(async () => {
+    const pending = syncSave();
+    if (!pending) return;
     if (etag === undefined) {
       const missingEtagError = new InvalidOperationError(
         Operation.Update,
@@ -198,7 +203,7 @@ export const useGenshinSave = async () => {
     // The write may land even if the reply is lost. An undo to the previous value must also be journaled and sent.
     persistedJson = undefined;
     const outcome = await executeMutation(
-      () => $trpc.genshin.saveGenshin.mutate({ etag: currentEtag, save, sessionId: currentSessionId }),
+      () => $trpc.genshin.saveGenshin.mutate({ etag: currentEtag, save: pending.save, sessionId: currentSessionId }),
       {
         // The etag this save answers is the one the next save is conditioned on, and the single flight holds that next
         // Save until it arrives, so the answer is awaited
@@ -207,7 +212,7 @@ export const useGenshinSave = async () => {
       },
     );
     if (outcome.status === MutationStatus.Succeeded) {
-      persistedJson = saveJson;
+      persistedJson = pending.saveJson;
       acknowledgeGuestSave();
       etag = outcome.result.etag;
       setServerClockOffset(outcome.result.serverNow, sentAt, Date.now());
@@ -216,18 +221,11 @@ export const useGenshinSave = async () => {
     // Stays unsaved and is sent again by the next save
     else if (outcome.status === MutationStatus.Failed && checkIsTRPCConflict(outcome.error)) isReplaced.value = true;
     else if (outcome.status === MutationStatus.Failed) console.error(outcome.error);
-    syncJournal();
-  };
-  const persist = createSingleFlight(sendSave);
+    syncSave();
+  });
   const persistInBackground = getSynchronizedFunction(persist);
-  // Signed out, the page plays the browser's save. Signed in, the account's save is loaded, and a guest save the
-  // Browser Holds is uploaded when the account has none, or merged into the account's when it has one A guest with no
-  // Save of their own starts as a new player, whose Original Resin is the game's cap as its record gives it
   const readLocalSave = async () => {
-    initialSave.value = readGuestSave()?.save ?? createStartingGenshinSave(await readResinParam(gameDataBaseUrl));
-    latestSave = initialSave.value;
-    persistedJson = JSON.stringify(latestSave);
-    isSaveLoaded.value = true;
+    loadSave(readGuestSave()?.save ?? createStartingGenshinSave(await readResinParam(gameDataBaseUrl)));
   };
   const loadAccountSave = () =>
     runScope.run(
@@ -259,18 +257,14 @@ export const useGenshinSave = async () => {
             pendingGuestJson = guest.json;
           }
         }
-        initialSave.value = loadedSave;
-        latestSave = loadedSave;
-        persistedJson = JSON.stringify(start.save);
-        isSaveLoaded.value = true;
         if (journalJson !== null) adoptedJournalKey = previousJournalKey;
         // Free space from older sessions before trying to copy the previous session's journal.
         getResult(() => {
           for (const key of earlierJournalKeys) if (key !== previousJournalKey) window.localStorage.removeItem(key);
         }).orTee(console.error);
         earlierJournalKeys = [];
+        loadSave(loadedSave, start.save);
         await persist();
-        syncJournal();
       },
     );
   // The account's save loads in the background, so the page is not held in setup while a start is retried. Its loading
@@ -291,18 +285,12 @@ export const useGenshinSave = async () => {
       if (sessionId && replacingSessionId !== sessionId) isReplaced.value = true;
     });
     onScopeDispose(unregisterReplaceSession);
-    // Leaving the page, in the app or out of it, writes the journal at once and sends the save. The journal is what
-    // Survives a page closed before the send lands
+    // A queued upload may never run if the browser closes the page.
     const leave = () => {
-      syncJournal();
-      persistInBackground();
+      if (syncSave()) persistInBackground();
     };
-    onScopeDispose(() => {
-      leave();
-    });
-    useWorkerInterval(() => {
-      persistInBackground();
-    }, AUTOSAVE_INTERVAL_MS);
+    onScopeDispose(leave);
+    useWorkerInterval(persistInBackground, AUTOSAVE_INTERVAL_MS);
     useEventListener(
       () => window.document,
       "visibilitychange",
@@ -310,13 +298,7 @@ export const useGenshinSave = async () => {
         if (window.document.visibilityState === "hidden") leave();
       },
     );
-    useEventListener(
-      () => window,
-      "pagehide",
-      () => {
-        leave();
-      },
-    );
+    useEventListener(() => window, "pagehide", leave);
   }
 
   await useReadData(readLocalSave, readAccountSave);
