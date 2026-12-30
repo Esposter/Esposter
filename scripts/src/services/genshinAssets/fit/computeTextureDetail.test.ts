@@ -1,9 +1,17 @@
 import type { Texture } from "#src/models/genshinAssets/fit/Texture";
 
-import { computeMxPerlinNoise } from "#src/services/genshinAssets/fit/computeMxPerlinNoise";
 import { computeTextureDetail } from "#src/services/genshinAssets/fit/computeTextureDetail";
 import { computeStatisticalStructure } from "#src/services/genshinParity/passes/computeStatisticalStructure";
-import { computeSurfaceOctaves } from "genshin-engine";
+import { takeOne } from "@esposter/shared";
+import {
+  computeSurfaceOctaves,
+  createNoiseVolume,
+  NOISE_TURN,
+  NOISE_VOLUME_CELL_SAMPLES,
+  NOISE_VOLUME_CELLS,
+  NOISE_VOLUME_SEED,
+} from "genshin-engine";
+import { MathUtils, Vector3 } from "three";
 import { describe, expect, test } from "vitest";
 
 const toLuminance = (texture: Texture): Float32Array => Float32Array.from(texture.data, (byte) => byte / 128);
@@ -37,8 +45,32 @@ describe("detail closure", () => {
   // The metres a texel of a test texture spans, a base map's
   const METRES_PER_TEXEL = 2;
 
+  const NOISE_SIDE = NOISE_VOLUME_CELLS * NOISE_VOLUME_CELL_SAMPLES;
+  const noiseVolume = createNoiseVolume(NOISE_VOLUME_CELLS, NOISE_VOLUME_SEED);
+
+  // The engine's noise at a point of the ground, its volume read as `createNoiseNode` reads it: turned, and blended
+  // Between the eight samples around the point
+  const readNoise = (x: number, y: number): number => {
+    const point = new Vector3(x, y, 0).applyMatrix3(NOISE_TURN).multiplyScalar(NOISE_VOLUME_CELL_SAMPLES);
+    const corner = point.clone().floor();
+    const fraction = point.sub(corner);
+    const readSample = (offsetX: number, offsetY: number, offsetZ: number): number => {
+      const [sampleX, sampleY, sampleZ] = [corner.x + offsetX, corner.y + offsetY, corner.z + offsetZ].map((sample) =>
+        MathUtils.euclideanModulo(sample, NOISE_SIDE),
+      ) as [number, number, number];
+      return takeOne(noiseVolume, (sampleX + (sampleY + sampleZ * NOISE_SIDE) * NOISE_SIDE) * 4 + 3) / 127;
+    };
+    const readRow = (offsetY: number, offsetZ: number): number =>
+      MathUtils.lerp(readSample(0, offsetY, offsetZ), readSample(1, offsetY, offsetZ), fraction.x);
+    return MathUtils.lerp(
+      MathUtils.lerp(readRow(0, 0), readRow(1, 0), fraction.y),
+      MathUtils.lerp(readRow(0, 1), readRow(1, 1), fraction.y),
+      fraction.z,
+    );
+  };
+
   // The luminance the engine draws from its octaves.
-  // Each is a unit-amplitude mx noise at the octave's world frequency, scaled by its amplitude.
+  // Each is a unit-amplitude noise at the octave's world frequency, scaled by its amplitude.
   // `createSurfaceDetailNode` multiplies the colour by it.
   // An offset moves the noise to another realisation of the same statistics.
   // So an export and its reproduction share no texel.
@@ -49,11 +81,7 @@ describe("detail closure", () => {
         (sum, { amplitude, frequency }) =>
           sum +
           amplitude *
-            computeMxPerlinNoise(
-              (x + offset) * METRES_PER_TEXEL * frequency,
-              (y + offset) * METRES_PER_TEXEL * frequency,
-              0,
-            ),
+            readNoise((x + offset) * METRES_PER_TEXEL * frequency, (y + offset) * METRES_PER_TEXEL * frequency),
         0,
       );
       return 128 * (1 + variation);

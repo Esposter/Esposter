@@ -30,6 +30,7 @@ The design, from each module's job to the order a frame runs in, is `openspec/sp
 - **One outline material serves every toon material, and the view compiles before it shows** — `references/post-pipeline.md`.
 - **An instanced mesh is `createInstancedMesh`, never three's `InstancedMesh` constructed by hand** — `references/materials.md`.
 - **A material is made once per kind, not per landmark** — `references/materials.md`.
+- **A shader's noise is read from the engine's one volume, never hashed** — `references/materials.md`.
 - **Ground, lofts, landmark models, leaves and flowers are not outlined** — `references/post-pipeline.md`.
 - **The sun casts through cascades; the god rays read their own sun** — `references/lighting.md`.
 - **The ground streams; nothing places a heightfield by hand** — `references/terrain-streaming.md`.
@@ -57,7 +58,7 @@ The design, from each module's job to the order a frame runs in, is `openspec/sp
 - `references/lighting.md` — when a material reads light, the sky or the weather writes its colours, or a sun shadow or the god rays are drawn.
 - `references/characters.md` — when a character's model, its MMD pack, or its materials and outline are in question.
 - `references/post-pipeline.md` — when a post pass, the outline, a mask for the post chain, or the view's compile before it shows is in question.
-- `references/materials.md` — when a mesh is instanced, a material is made for a kind of thing, or a change of detail cross-fades.
+- `references/materials.md` — when a mesh is instanced, a material is made for a kind of thing, a shader needs noise, or a change of detail cross-fades.
 - `references/terrain-streaming.md` — when a region's ground streams from the terrain worker, or anything is placed in the world group.
 - `references/wind.md` — when anything moves in the wind, such as grass, crowns or clouds.
 - `references/ground-paint.md` — when a region's ground colour is painted from its layers.

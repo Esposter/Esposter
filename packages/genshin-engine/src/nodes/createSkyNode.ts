@@ -5,6 +5,7 @@ import type { Node } from "three/webgpu";
 
 import { LEAST_DIVISOR } from "#src/nodes/constants";
 import { createCloudLayerNode } from "#src/nodes/createCloudLayerNode";
+import { createNoiseNode } from "#src/nodes/createNoiseNode";
 import { createSkyColorNode } from "#src/nodes/createSkyColorNode";
 import {
   float,
@@ -12,7 +13,6 @@ import {
   max,
   mix,
   mx_cell_noise_float,
-  mx_fractal_noise_float,
   normalWorldGeometry,
   pow,
   saturate,
@@ -86,7 +86,7 @@ export const createSkyNode = (
       .mul(smoothstep(0, 0.1, height));
     // The cloud plane overhead, reached by dividing by the ray's height, so clouds shrink toward the horizon
     const cloudPosition = direction.xz.div(max(height, CLOUD_MIN_HEIGHT)).mul(CLOUD_SCALE).add(cloudDrift);
-    const cloudNoise = mx_fractal_noise_float(vec3(cloudPosition, 0), 4, 2, 0.5).mul(0.5).add(0.5);
+    const cloudNoise = createNoiseNode(vec3(cloudPosition, 0), 4).mul(0.5).add(0.5);
     const cloudThreshold = float(1).sub(cloudCoverage);
     const cloudDensity = smoothstep(cloudThreshold, cloudThreshold.add(CLOUD_EDGE), cloudNoise).mul(
       smoothstep(0, 0.12, height),

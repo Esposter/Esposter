@@ -59,6 +59,7 @@ import {
   LOGIN_CLOUD_SEA_EDGE_END,
   LOGIN_CLOUD_SEA_EDGE_START,
   LOGIN_CLOUD_SEA_HEIGHT,
+  LOGIN_CLOUD_SEA_OCTAVES,
   LOGIN_CLOUD_SEA_SCALE,
   LOGIN_CLOUD_SEA_SIZE,
   LOGIN_DOOR_RUSH_LIMIT,
@@ -108,6 +109,7 @@ import {
   createCloudLayerUniforms,
   createFogUniforms,
   createLightUniforms,
+  createNoiseNode,
   createNormalDetailNode,
   createPostUniforms,
   createSkyGradientTexture,
@@ -124,12 +126,12 @@ import {
   exp,
   mix,
   modelWorldMatrix,
-  mx_fractal_noise_float,
   positionLocal,
   positionWorld,
   smoothstep,
   uniform,
   vec2,
+  vec3,
   vec4,
 } from "three/tsl";
 import { MeshBasicNodeMaterial } from "three/webgpu";
@@ -441,7 +443,10 @@ cloudSeaMaterial.colorNode = mix(
   smoothstep(
     LOGIN_CLOUD_SEA_EDGE_START,
     LOGIN_CLOUD_SEA_EDGE_END,
-    mx_fractal_noise_float(positionWorld.xz.add(vec2(0, cloudSeaScrolled)).mul(LOGIN_CLOUD_SEA_SCALE)),
+    createNoiseNode(
+      vec3(positionWorld.xz.add(vec2(0, cloudSeaScrolled)).mul(LOGIN_CLOUD_SEA_SCALE), 0),
+      LOGIN_CLOUD_SEA_OCTAVES,
+    ),
   ),
 );
 // The cloud sea's place, turn and plane size, each kept as one value so the template's props keep their identity

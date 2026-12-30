@@ -1,0 +1,28 @@
+{
+  "files": [
+    {
+      "filepath": "src/noise/createNoiseVolume.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 5.107200000000001,
+              "name": "6 cells a side",
+              "p99": 5.20596099999999,
+              "rme": 1.029240695663173,
+              "sampleCount": 10
+            },
+            {
+              "mean": 41.52871,
+              "name": "12 cells a side",
+              "p99": 42.928357,
+              "rme": 1.0665779467464627,
+              "sampleCount": 10
+            }
+          ],
+          "fullName": "createNoiseVolume > a volume of each side"
+        }
+      ]
+    }
+  ]
+}

@@ -28,15 +28,15 @@ export const SURFACE_DETAIL_BAND_SIGMAS: number[] = [1, 2, 4, 8];
 // Coarser than the next, which spreads the octaves across the bands and the variance so their responses are independent
 export const SURFACE_OCTAVE_TEXEL_FREQUENCIES: number[] = [0.9, 0.3, 0.1, 0.033, 0.011];
 // The statistics one unit amplitude of each octave's noise draws, as the detail's own statistics read them: the four
-// Bands finest first, then the variance, per octave in `SURFACE_OCTAVE_TEXEL_FREQUENCIES`' order. Measured by sampling
-// The engine's `mx_noise_float` at each frequency (`computeMxPerlinNoise`), so the amplitudes solve against the energy
-// The render draws rather than a sinusoid's
+// Bands finest first, then the variance, per octave in `SURFACE_OCTAVE_TEXEL_FREQUENCIES`' order. Measured on slices of
+// The noise volume cut as `createNoiseNode` reads it at each frequency, so the amplitudes solve against the energy the
+// Render draws rather than a sinusoid's
 export const SURFACE_OCTAVE_RESPONSES: number[][] = [
-  [0.0529, 0.00115, 0.00013, 0.0000385, 0.0618],
-  [0.0162, 0.00896, 0.00235, 0.000251, 0.0605],
-  [0.000543, 0.00257, 0.00927, 0.00654, 0.0626],
-  [0.0000099, 0.0000654, 0.000742, 0.0048, 0.0534],
-  [0.000000419, 0.00000155, 0.0000169, 0.000188, 0.0379],
+  [0.0532, 0.00186, 0.000403, 0.0000902, 0.0662],
+  [0.0139, 0.00959, 0.00371, 0.000862, 0.0661],
+  [0.000437, 0.0022, 0.0086, 0.00736, 0.0656],
+  [0.00000968, 0.0000501, 0.0006, 0.00449, 0.0687],
+  [0.000000331, 0.00000126, 0.0000115, 0.000134, 0.0569],
 ];
 // The user data keys a mesh carries its own surface and fade under, which a material shared by many meshes reads as
 // Each is drawn (`setObjectSurface`, `setObjectFade`)

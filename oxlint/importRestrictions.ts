@@ -66,6 +66,14 @@ export const OTHER_RESTRICTED_IMPORT_PATHS: RestrictedImportPath[] = [
     message: NEVERTHROW_MESSAGE,
     name: "neverthrow",
   },
+  // Three's MaterialX noise hashes eight corners a call, which a shader's compiler takes most of a second over once a
+  // Material calls it a few times, on the frame that first draws it
+  {
+    importNames: ["mx_fractal_noise_float", "mx_fractal_noise_vec3", "mx_noise_float", "mx_noise_vec3"],
+    message:
+      "Read noise from the engine's one volume with `createNoiseNode`, or its slope with `createNoiseSlopeNode`, never three's MaterialX noise, which takes a shader's compiler twenty times as long. See the genshin-engine skill.",
+    name: "three/tsl",
+  },
   {
     importNames: ["Editor"],
     message:

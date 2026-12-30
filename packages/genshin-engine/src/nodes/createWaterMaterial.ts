@@ -4,6 +4,7 @@ import type { WaterFlow } from "#src/models/water/WaterFlow";
 import type { WaterUniforms } from "#src/models/water/WaterUniforms";
 import type { Node } from "three/webgpu";
 
+import { createNoiseNode } from "#src/nodes/createNoiseNode";
 import { createWaterRippleNormal } from "#src/nodes/createWaterRippleNormal";
 import { DoubleSide } from "three";
 import {
@@ -12,7 +13,6 @@ import {
   cameraPosition,
   float,
   mix,
-  mx_fractal_noise_float,
   perspectiveDepthToViewZ,
   positionView,
   positionWorld,
@@ -73,7 +73,7 @@ export const createWaterMaterial = (
   const highlight = pow(reflect(sunDirection.negate(), normal).dot(eyeDirection).max(0), GLINT_POWER);
   const glints = lightColor.mul(smoothstep(0.45, 0.5, highlight).mul(GLINT_BRIGHTNESS));
   const shore = float(1).sub(smoothstep(0, foamDepth, depth));
-  const foamNoise = mx_fractal_noise_float(vec3(flowedPosition.mul(FOAM_SCALE), time.mul(0.3)), 2)
+  const foamNoise = createNoiseNode(vec3(flowedPosition.mul(FOAM_SCALE), time.mul(0.3)), 2)
     .mul(0.5)
     .add(0.5);
   const gathered = shore.max(bendFoam);

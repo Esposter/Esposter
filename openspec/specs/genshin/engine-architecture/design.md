@@ -31,7 +31,7 @@ The Genshin program is long: terrain, water, vegetation, every region, then a ch
   | `water`      | still water's uniforms, and the fog under its surface                                                                                               |
   | `kits`       | the parametric generators a region's kits are built from: trees, the statue, architecture                                                           |
   | `audio`      | the music's player, its synthesizer and sampler, and the sound effects' buffers                                                                     |
-  | `noise`      | simplex noise, the one source of procedural detail                                                                                                  |
+  | `noise`      | the ground's simplex noise, and the one noise volume every shader reads for its detail                                                              |
   | `random`     | a seeded random source, so a generator runs the same everywhere                                                                                     |
 
   A module is added by the proposal that first needs it, never ahead of it as an empty folder: `input`, `simulation`, `camera` and `collision` with the [follow camera](../follow-camera/design.md), `locomotion` with the [character controller](../character-controller/design.md) (`packages/genshin-engine/src/input`, `packages/genshin-engine/src/simulation`, `packages/genshin-engine/src/camera`, `packages/genshin-engine/src/collision`, `packages/genshin-engine/src/locomotion`), and per-instance culling with [trees and scatter](../../../changes/genshin-trees-and-scatter/design.md).

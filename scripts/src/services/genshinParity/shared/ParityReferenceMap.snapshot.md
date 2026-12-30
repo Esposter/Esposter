@@ -30,7 +30,7 @@ committed.
 | `dialogue-choices-speaker`             | `DialogueTalk`              |                                                                           6.37% | 0.798 |  4.63% | 0.2878 |
 | `dialogue-line`                        | `DialogueTalk`              |                                                                           8.52% | 0.987 |  1.64% | 0.2789 |
 | `dialogue-paimon-line`                 | `DialogueTalk`              |                                                                           8.56% | 0.962 |  1.36% | 0.2339 |
-| `everfrozen-earth-location`            | `WorldScreen`               |                                                                           4.71% | 0.631 |  3.49% | 0.2559 |
+| `everfrozen-earth-location`            | `WorldScreen`               |                                                                           4.69% | 0.617 |  3.48% | 0.2551 |
 | `exit-prompt`                          | `MenuExit`                  |                                                                           1.59% | 0.999 |  1.24% | 0.1205 |
 | `expedition-screen`                    | `ExpeditionScreen`          |                                                                           1.56% | 0.934 |  0.44% | 0.0674 |
 | `fishing-screen`                       | `FishingScreen`             |                                                                           0.05% | 0.998 |  0.03% | 0.0035 |
@@ -53,12 +53,12 @@ committed.
 | `interaction-prompts-pickup`           | `InteractionPromptList`     |                                                                           5.07% | 0.937 |  2.64% | 0.2181 |
 | `inventory-food`                       | `InventoryScreen`           |                                                                           3.00% | 0.994 |  1.96% | 0.1851 |
 | `inventory-weapons`                    | `InventoryScreen`           |                                                                           5.38% | 0.855 |  2.06% | 0.2405 |
-| `liyue-harbor-location`                | `WorldScreen`               |                                                                          20.98% | 0.288 | 18.59% | 0.7210 |
+| `liyue-harbor-location`                | `WorldScreen`               |                                                                          20.75% | 0.287 | 18.42% | 0.7145 |
 | `loading-startup`                      | `LoadingStartup`            |                                                                           0.03% | 0.988 |  0.00% | 0.0013 |
 | `loading-teleport`                     | `LoadingTeleport`           |                                                                           1.98% | 0.999 |  0.21% | 0.0732 |
 | `login-dawn-title`                     | `LoginScreen`               |                                                                          10.83% | 0.460 |  7.81% | 0.4328 |
-| `login-day-title`                      | `LoginScreen`               |                                                                          12.91% | 0.336 |  9.95% | 0.4660 |
-| `login-door`                           | `LoginScreen`               |                                                                          12.14% | 0.225 | 10.06% | 0.4760 |
+| `login-day-title`                      | `LoginScreen`               |                                                                          12.92% | 0.337 |  9.96% | 0.4662 |
+| `login-door`                           | `LoginScreen`               |                                                                          12.13% | 0.227 | 10.05% | 0.4758 |
 | `login-door-recording`                 | `LoginScreen`               |                                                                          16.73% | 0.338 | 12.26% | 0.5918 |
 | `login-door-session`                   | `LoginScreen`               |                                                                          11.82% | 0.375 |  8.05% | 0.4462 |
 | `login-interface-arriving`             | `LoginInterface`            |                                      pending: no screenshot of this variant yet |       |        |        |
@@ -118,13 +118,13 @@ committed.
 | `weapon-screen-rank-five`              | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
 | `weapon-screen-refine`                 | `WeaponScreen`              |                                                                           2.88% | 0.886 |  0.96% | 0.1008 |
 | `weapon-screen-two-star`               | `WeaponScreen`              |                                      pending: no screenshot of this variant yet |       |        |        |
-| `windrise-statue-day`                  | `WorldScreen`               |                                                                          26.92% | 0.306 | 27.32% | 0.7695 |
+| `windrise-statue-day`                  | `WorldScreen`               |                                                                          26.84% | 0.314 | 27.15% | 0.7657 |
 | `wish-screen`                          | `WishScreen`                |                                                                           9.02% | 0.627 |  6.18% | 0.2759 |
 | `world-level-dialog`                   | `MenuWorldLevelDialog`      |                                                                           5.74% | 0.864 |  1.72% | 0.1914 |
 | `world-level-dialog-lowered`           | `MenuWorldLevelDialog`      |                                      pending: no screenshot of this variant yet |       |        |        |
 | `world-realm-placement-editor`         | `WorldRealmPlacementEditor` |                                        pending: no screenshot of the screen yet |       |        |        |
 | `world-realm-placement-editor-at-load` | `WorldRealmPlacementEditor` |                                      pending: no screenshot of this variant yet |       |        |        |
-| `zapolyarny-palace-location`           | `WorldScreen`               |                                                                           7.67% | 0.704 |  4.70% | 0.3518 |
+| `zapolyarny-palace-location`           | `WorldScreen`               |                                                                           7.65% | 0.704 |  4.70% | 0.3514 |
 
 ## Layers
 
@@ -141,25 +141,27 @@ drawn away from the reference shows on its own row.
 | `everfrozen-earth-location/sky`        |   100.0% |  25.24 | 19.17% | 0.6961 |
 | `inazuma-city-location/frame`          |   100.0% |  12.18 | 16.73% | 0.6035 |
 | `inazuma-city-location/sky`            |   100.0% |  12.18 | 16.73% | 0.6035 |
-| `liyue-harbor-location/frame`          |   100.0% |  10.56 | 17.24% | 0.6757 |
-| `liyue-harbor-location/sky`            |   100.0% |  10.56 | 17.24% | 0.6757 |
+| `liyue-harbor-location/frame`          |   100.0% |   7.76 | 18.42% | 0.7145 |
+| `liyue-harbor-location/Buildings`      |     0.0% |  34.93 | 37.91% | 0.8592 |
+| `liyue-harbor-location/Ground`         |    14.9% |  11.34 | 23.62% | 0.7756 |
+| `liyue-harbor-location/sky`            |    85.1% |   8.30 | 17.51% | 0.7038 |
 | `login-dawn-title/frame`               |   100.0% |   4.37 |  7.81% | 0.4328 |
 | `login-dawn-title/Door`                |     3.1% |   3.68 |  7.53% | 0.4893 |
 | `login-dawn-title/Walkway`             |    12.7% |   3.37 |  9.16% | 0.5640 |
 | `login-dawn-title/Bridges`             |     2.3% |   9.74 |  8.57% | 0.5313 |
 | `login-dawn-title/Towers`              |    34.8% |   9.45 |  9.23% | 0.4950 |
 | `login-dawn-title/sky`                 |    47.1% |   2.48 |  6.39% | 0.3429 |
-| `login-day-title/frame`                |   100.0% |   2.77 |  9.95% | 0.4660 |
+| `login-day-title/frame`                |   100.0% |   2.78 |  9.96% | 0.4662 |
 | `login-day-title/Door`                 |     3.5% |   6.13 |  6.23% | 0.4477 |
-| `login-day-title/Walkway`              |     7.9% |   5.41 | 10.70% | 0.4465 |
-| `login-day-title/Bridges`              |     1.5% |   2.04 |  3.66% | 0.3960 |
-| `login-day-title/Towers`               |    54.8% |   3.70 | 11.83% | 0.5350 |
-| `login-day-title/sky`                  |    32.4% |   2.27 |  7.26% | 0.3592 |
-| `login-door/frame`                     |   100.0% |   6.55 | 10.06% | 0.4760 |
-| `login-door/Door`                      |    13.9% |  15.17 | 13.48% | 0.6456 |
-| `login-door/Walkway`                   |    20.2% |   7.14 |  7.59% | 0.4709 |
-| `login-door/Bridges`                   |     5.8% |   4.61 |  5.92% | 0.3888 |
-| `login-door/Towers`                    |    26.3% |   1.34 |  8.59% | 0.4672 |
+| `login-day-title/Walkway`              |     7.9% |   5.42 | 10.72% | 0.4462 |
+| `login-day-title/Bridges`              |     1.5% |   2.04 |  3.67% | 0.3960 |
+| `login-day-title/Towers`               |    54.8% |   3.72 | 11.85% | 0.5354 |
+| `login-day-title/sky`                  |    32.4% |   2.28 |  7.27% | 0.3594 |
+| `login-door/frame`                     |   100.0% |   6.52 | 10.05% | 0.4758 |
+| `login-door/Door`                      |    13.9% |  15.08 | 13.43% | 0.6441 |
+| `login-door/Walkway`                   |    20.2% |   7.13 |  7.57% | 0.4708 |
+| `login-door/Bridges`                   |     5.8% |   4.60 |  5.90% | 0.3886 |
+| `login-door/Towers`                    |    26.3% |   1.32 |  8.60% | 0.4675 |
 | `login-door/sky`                       |    33.9% |  11.19 | 11.97% | 0.4311 |
 | `login-door-recording/frame`           |   100.0% |   5.47 | 12.26% | 0.5918 |
 | `login-door-recording/Door`            |     4.3% |  25.55 | 16.74% | 0.7105 |
@@ -188,9 +190,9 @@ drawn away from the reference shows on its own row.
 | `people-of-the-springs-location/sky`   |   100.0% |  16.47 | 17.64% | 0.7110 |
 | `sumeru-city-location/frame`           |   100.0% |  14.45 | 21.33% | 0.6945 |
 | `sumeru-city-location/sky`             |   100.0% |  14.45 | 21.33% | 0.6945 |
-| `windrise-statue-day/frame`            |   100.0% |  26.42 | 27.32% | 0.7695 |
-| `windrise-statue-day/Statue`           |     0.8% |  32.85 | 15.80% | 0.7374 |
-| `windrise-statue-day/Oak`              |    32.5% |  25.25 | 25.46% | 0.7319 |
-| `windrise-statue-day/Paving`           |     0.5% |  46.58 | 17.13% | 0.7687 |
-| `windrise-statue-day/Ground`           |    58.8% |  30.06 | 26.59% | 0.7776 |
-| `windrise-statue-day/sky`              |     7.4% |  43.08 | 43.21% | 0.8740 |
+| `windrise-statue-day/frame`            |   100.0% |  25.61 | 27.15% | 0.7657 |
+| `windrise-statue-day/Statue`           |     0.8% |  33.50 | 15.75% | 0.7394 |
+| `windrise-statue-day/Oak`              |    32.5% |  25.06 | 25.38% | 0.7295 |
+| `windrise-statue-day/Paving`           |     0.5% |  46.69 | 16.58% | 0.7713 |
+| `windrise-statue-day/Ground`           |    58.8% |  28.69 | 26.42% | 0.7730 |
+| `windrise-statue-day/sky`              |     7.4% |  42.22 | 42.73% | 0.8696 |

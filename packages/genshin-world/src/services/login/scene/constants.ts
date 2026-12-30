@@ -89,5 +89,7 @@ export const LOGIN_CLOUD_COVERAGE = 0;
 export const LOGIN_SCENE_READY_FRAME_COUNT = 10;
 // The cloud sea's billows, as the noise's scale on the ground plane and where its lit tops start
 export const LOGIN_CLOUD_SEA_SCALE = 0.048;
+// The octaves of noise the billows are drawn from
+export const LOGIN_CLOUD_SEA_OCTAVES = 3;
 export const LOGIN_CLOUD_SEA_EDGE_START = 0.05;
 export const LOGIN_CLOUD_SEA_EDGE_END = 0.35;
