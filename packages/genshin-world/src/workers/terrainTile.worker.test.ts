@@ -19,7 +19,7 @@ import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vites
 
 const { baseGrounds, groundLayers, surfaces, water } = await readWindriseData(GAME_DATA_LOCAL_BASE_URL);
 const { regions } = await readCatalogue(GAME_DATA_LOCAL_BASE_URL);
-const laidGrounds = await Promise.all(
+const grounds = await Promise.all(
   selectLaidGroundKeys(gameDataLockKeys).map(async (key) =>
     toLaidGround(key, await readGameData(GAME_DATA_LOCAL_BASE_URL, key, regionGroundSchema), regions),
   ),
@@ -99,15 +99,17 @@ describe("terrainTileWorker", () => {
   test("raises a tile asked for after the regions' grounds arrive by them", async () => {
     expect.hasAssertions();
 
-    const [plateau] = laidGrounds.flatMap(({ ground }) =>
+    const [plateau] = grounds.flatMap(({ ground }) =>
       ground.features.flatMap((feature) => (feature.kind === TerrainFeatureKind.Plateau ? [feature] : [])),
     );
     assert.exists(plateau);
     const x = Math.round(plateau.x);
     const z = Math.round(plateau.z);
-    const getGroundHeight = createWorldHeight(baseGrounds, laidGrounds);
+    const getGroundHeight = createWorldHeight(baseGrounds, [{ grounds }]);
     await receive(loadMessage);
-    await receive({ kind: TerrainWorkerMessageKind.RegionGrounds, laidGrounds });
+    const { kind, regionId } = { kind: TerrainWorkerMessageKind.RegionGrounds, regionId: "regionId" } as const;
+    await receive({ arriving: { grounds: grounds.slice(0, 1) }, kind, regionId });
+    await receive({ arriving: { grounds: grounds.slice(1) }, kind, regionId });
     await receive({
       kind: TerrainWorkerMessageKind.Tile,
       request: { cellsPerSide: 1, finestTileSize: 1, key: getTerrainTileKey(0, x, z) },

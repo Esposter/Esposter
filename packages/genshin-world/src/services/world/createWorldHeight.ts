@@ -1,4 +1,4 @@
-import type { LaidGround } from "#src/models/world/LaidGround";
+import type { LaidRegion } from "#src/models/world/LaidRegion";
 import type { RegionGround } from "#src/models/world/RegionGround";
 
 import { GROUND_BLEND_WIDTH } from "#src/services/world/constants";
@@ -12,8 +12,9 @@ import { createGroundCutsDepth, createTerrainShapeHeight } from "genshin-engine/
 // Where a region's floors are laid over its ground, the ground is lowered beneath them
 export const createWorldHeight = (
   baseGrounds: readonly [RegionGround, ...RegionGround[]],
-  laidGrounds: readonly LaidGround[],
+  laidRegions: readonly LaidRegion[],
 ): ((x: number, z: number) => number) => {
+  const laidGrounds = laidRegions.flatMap(({ grounds }) => grounds);
   const plateaus = laidGrounds.flatMap(({ domain, ground }) => (domain ? [] : [ground]));
   const pieces = laidGrounds.flatMap(({ domain, ground }) =>
     domain ? [{ domain, getHeight: createTerrainShapeHeight(ground) }] : [],
@@ -23,9 +24,7 @@ export const createWorldHeight = (
     pieces,
     GROUND_BLEND_WIDTH,
   );
-  const cutsDepths = Array.from(new Set(laidGrounds.flatMap(({ cuts }) => cuts ?? [])), (cuts) =>
-    createGroundCutsDepth(cuts),
-  );
+  const cutsDepths = laidRegions.flatMap(({ cuts }) => (cuts ? [createGroundCutsDepth(cuts)] : []));
   if (cutsDepths.length === 0) return getHeight;
   return (x, z) => cutsDepths.reduce((height, getDepth) => height - getDepth(x, z), getHeight(x, z));
 };

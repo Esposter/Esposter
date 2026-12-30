@@ -213,21 +213,15 @@ When one member of a camp is engaged, every idle member of that camp SHALL be al
 - **WHEN** the step is taken
 - **THEN** every idle camp-mate is alerted
 
-### Requirement: Camps spawn when their region arrives and leave when the region leaves reach
+### Requirement: Camps stand only near the player
 
-A camp SHALL spawn when its region's data arrives and leave when the region leaves reach.
+A camp of a region in reach SHALL spawn as the player comes near it and leave as they leave it behind.
 
-#### Scenario: A region arriving in reach spawns its camps
+#### Scenario: A region's camp stands only while the player is near it
 
-- **GIVEN** a region whose data arrives in reach
-- **WHEN** the data arrives
-- **THEN** its camps spawn at the level their World Level gives
-
-#### Scenario: A region leaving reach removes its enemies
-
-- **GIVEN** a region with spawned camps
-- **WHEN** the region leaves reach
-- **THEN** its enemies are removed
+- **GIVEN** a region in reach with a camp the player is far from
+- **WHEN** the player walks up to the camp and away again
+- **THEN** its enemies spawn as they come near and are removed as they leave
 
 ### Requirement: Every camp spawns anew when the World Level changes
 

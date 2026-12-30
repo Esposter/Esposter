@@ -21,7 +21,7 @@ import { stubSceneFrame } from "#src/services/shared/stubSceneFrame.test";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
 import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { Vector3 } from "three";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { assert, beforeEach, describe, expect, test, vi } from "vitest";
 import { ref } from "vue";
 
 const { camera, onBeforeRender } = vi.hoisted(() => ({
@@ -211,7 +211,7 @@ describe(useRegionData, () => {
       if (key === destinationKey) return destinationRead.promise;
       return Promise.resolve(undefined);
     });
-    const { isRegionDataSettled, regionGroundMap } = useRegionData(
+    const { isRegionDataSettled, laidRegionMap } = useRegionData(
       new Vector3(),
       "",
       "game-data",
@@ -232,7 +232,7 @@ describe(useRegionData, () => {
     await flushReads();
 
     expect(isRegionDataSettled.value).toBe(true);
-    expect(regionGroundMap.has(destinationKey)).toBe(true);
+    expect(laidRegionMap.value.get(region)?.grounds).toHaveLength(1);
 
     camera.value = { position: { x: 0, z: 0 } };
     renderFrame(onBeforeRender);
@@ -244,6 +244,50 @@ describe(useRegionData, () => {
 
     expect(isRegionDataSettled.value).toBe(true);
     expect(vi.mocked(readGameData).mock.calls.filter(([_url, key]) => key === departureKey)).toHaveLength(1);
+  });
+
+  test("a region's grounds in reach are laid together, one that fails left out and read again by the next check", async () => {
+    expect.hasAssertions();
+
+    const region = RegionId.Fontaine;
+    const areaIds = ["belleau-region", "beryl-region"] as const;
+    const [laidKey, failingKey] = areaIds.map((areaId) => GameDataKeys.ground[region][areaId]);
+    assert.exists(laidKey);
+    assert.exists(failingKey);
+    const consoleError = vi.spyOn(console, "error").mockReturnValue();
+    const laidRead = Promise.withResolvers<RegionGround>();
+    const error = new Error("ground");
+    vi.mocked(selectLaidGroundKeys).mockReturnValueOnce([laidKey, failingKey]);
+    vi.mocked(readGameData).mockImplementation((_url, key) => {
+      if (key === laidKey) return laidRead.promise;
+      if (key === failingKey) return Promise.reject(error);
+      return Promise.resolve(undefined);
+    });
+    const areas = areaIds.map((areaId) => createArea(areaId, createSquare(0, 0)));
+    const { laidRegionMap } = useRegionData(
+      new Vector3(),
+      "",
+      "game-data",
+      { regions: [{ areas, id: region, name: region }] },
+      ref(true),
+      createRegionRecordWorker,
+    );
+    renderFrame(onBeforeRender);
+    await flushReads();
+
+    expect(laidRegionMap.value.size).toBe(0);
+
+    laidRead.resolve({ base: 0, features: [], hills: [] });
+    await flushReads();
+
+    expect(consoleError).toHaveBeenCalledExactlyOnceWith(error);
+    expect(laidRegionMap.value.get(region)?.grounds).toHaveLength(1);
+
+    camera.value = { position: { x: 100, z: 0 } };
+    renderFrame(onBeforeRender);
+
+    expect(vi.mocked(readGameData).mock.calls.filter(([_url, key]) => key === failingKey)).toHaveLength(2);
+    expect(vi.mocked(readGameData).mock.calls.filter(([_url, key]) => key === laidKey)).toHaveLength(1);
   });
 
   test("the world is ready without a region in reach that the camera does not stand in", async () => {

@@ -1,4 +1,6 @@
 import { EnemyState } from "#src/models/enemy/EnemyState";
+import { CHEST_LOCK_REACH } from "#src/services/chest/constants";
+import { STANDING_REACH } from "#src/services/world/constants";
 
 // Enemies move in fixed steps of a sixtieth of a second, so their motion is the same at any frame rate
 export const ENEMY_STEP_SECONDS = 1 / 60;
@@ -29,6 +31,9 @@ export const ENEMY_DEATH_SECONDS = 2;
 export const ENEMY_LAUNCHED_STATUS_ID = "launched";
 // How near a point an enemy walking to it has arrived, in metres
 export const ENEMY_ARRIVAL_DISTANCE = 0.1;
+// How far from the player a camp stands: a chest's lock reach past the chests, so a chest in reach is never read
+// Without the camp that locks it
+export const ENEMY_CAMP_REACH = STANDING_REACH + CHEST_LOCK_REACH;
 // The states in which an enemy is fighting, so its idle camp-mates are woken
 export const ENGAGED_ENEMY_STATES: EnemyState[] = [
   EnemyState.Alert,
@@ -95,7 +100,7 @@ export const ENEMY_MATERIAL_TIER_SHARES: number[][] = [
 // Provisional: the Hilichurl's collider in the exports
 export const ENEMY_CAPSULE_RADIUS = 0.4;
 export const ENEMY_CAPSULE_HEIGHT = 1.6;
-export const ENEMY_CAPACITY = 64;
+export const ENEMY_CAPACITY = 128;
 // What a reaction on an enemy leaves, a Crystallize shard or a Dendro Core, drops half a metre out from its edge.
 // Both drop at this offset, as gcsim does
 export const ENEMY_DROP_OFFSET = 0.5;

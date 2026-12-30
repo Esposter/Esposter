@@ -11,6 +11,7 @@ import { regionDataSchema } from "#src/models/world/RegionData";
 import { readGameData } from "#src/services/data/readGameData";
 import { readGameDataIndex } from "#src/services/data/readGameDataIndex";
 import { readWeeklyBossDomains } from "#src/services/domains/readWeeklyBossDomains";
+import { ENEMY_CAMP_REACH, ENEMY_CAPACITY } from "#src/services/enemy/constants";
 import { readEnemyTables } from "#src/services/enemy/readEnemyTables";
 import { readResidentBodies } from "#src/services/resident/readResidentBodies";
 import {
@@ -27,6 +28,7 @@ import {
 import { parsePointLandmarkId } from "#src/services/world/parsePointLandmarkId";
 import { RegionIdSkyMap } from "#src/services/world/RegionIdSkyMap";
 import { jsonDateParse } from "@esposter/shared";
+import { fileByCell } from "genshin-engine";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, test } from "vitest";
@@ -54,6 +56,28 @@ describe("regionData", () => {
         regionDataSchema.parse(jsonDateParse(await readFile(join(REGION_DIRECTORY, filename), "utf8"))),
       ),
     );
+  });
+
+  test("no place stands more enemies than the draw holds", () => {
+    expect.hasAssertions();
+
+    const places = loadedRegions.flatMap(({ enemyCamps }) =>
+      enemyCamps.flatMap(({ members }) => members.map(({ position }) => position)),
+    );
+    const getNearPlaces = fileByCell(places, (place) => ({
+      maxX: place.x + ENEMY_CAMP_REACH,
+      maxZ: place.z + ENEMY_CAMP_REACH,
+      minX: place.x - ENEMY_CAMP_REACH,
+      minZ: place.z - ENEMY_CAMP_REACH,
+    }));
+    const standingCounts = places.map(
+      (centre) =>
+        getNearPlaces(centre.x, centre.z).filter(
+          (place) => Math.hypot(place.x - centre.x, place.z - centre.z) <= ENEMY_CAMP_REACH,
+        ).length,
+    );
+
+    expect(Math.max(...standingCounts)).toBeLessThanOrEqual(ENEMY_CAPACITY);
   });
 
   test("every region file parses against its schema", () => {

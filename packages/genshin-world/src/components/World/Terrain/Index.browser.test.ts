@@ -18,7 +18,7 @@ describe("worldTerrainScene", () => {
         createTerrainWorker: () => new Worker(workerUrl),
         draws: createTerrainSelection(TILE_SELECTION_CAPACITY),
         isGroundSettled: true,
-        laidGrounds: [],
+        laidRegionMap: new Map(),
         lightUniforms: createLightUniforms(),
         origin: new Vector3(),
         rampTexture: new DataTexture(),

@@ -3,8 +3,7 @@ import { createLoadedRegion } from "#src/composables/createLoadedRegion.test";
 import { RegionId } from "#src/models/shared/RegionId";
 import { mountScene } from "#src/services/scene/mountScene.fixture";
 import { createLightUniforms, createSkyUniforms, createWaterUniforms } from "genshin-engine";
-import { Mesh } from "three";
-import { assert, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { h } from "vue";
 
 describe("worldRiversScene", () => {
@@ -22,6 +21,7 @@ describe("worldRiversScene", () => {
     };
     const { scene, screen } = await mountScene(
       h(RiverScene, {
+        isWorldReady: true,
         lightUniforms: createLightUniforms(),
         regionDataMap: new Map([[region.id, region]]),
         sceneExportMap: new Map(),
@@ -29,11 +29,8 @@ describe("worldRiversScene", () => {
         waterUniforms: createWaterUniforms(),
       }),
     );
-    const ribbon = scene.children.find((child): child is Mesh => child instanceof Mesh);
 
-    expect(scene.children).toHaveLength(1);
-
-    assert.exists(ribbon);
+    expect(scene.children.filter(({ visible }) => visible)).toHaveLength(1);
 
     await screen.unmount();
 

@@ -1,28 +1,33 @@
 import type { TerrainBounds } from "#src/models/terrain/TerrainBounds";
 
+import { takeOne } from "#src/services/shared/takeOne";
 import { TERRAIN_CELL_SIZE } from "#src/terrain/constants";
 import { getTerrainTileKey } from "#src/terrain/getTerrainTileKey";
 
-const NO_ITEMS: never[] = [];
-// A cell is keyed by the packed tile key of level zero, so the map is keyed by a number and a query builds no string
-const toCellKey = (column: number, row: number): number => getTerrainTileKey(0, column, row);
-// Files each item under every cell its bounds cover, and returns the items filed under the cell a point stands in, so
-// A point reads one cell's list rather than every item
+const toCell = (coordinate: number): number => Math.floor(coordinate / TERRAIN_CELL_SIZE);
+// The items whose bounds cover the cell a point stands in, so a point reads one cell's list rather than every item. A
+// Cell is filed the first time a point in it is read and kept after, since most readers visit a few of the thousands
+// Of cells a region's items cover. A cell is keyed by the packed tile key of level zero, so a query builds no string
 export const fileByCell = <T>(
   items: readonly T[],
   getBounds: (item: T) => TerrainBounds,
 ): ((x: number, z: number) => readonly T[]) => {
-  const cellItemsMap = new Map<number, T[]>();
-  for (const item of items) {
+  const itemCells = items.map((item) => {
     const { maxX, maxZ, minX, minZ } = getBounds(item);
-    for (let column = Math.floor(minX / TERRAIN_CELL_SIZE); column <= Math.floor(maxX / TERRAIN_CELL_SIZE); column++)
-      for (let row = Math.floor(minZ / TERRAIN_CELL_SIZE); row <= Math.floor(maxZ / TERRAIN_CELL_SIZE); row++) {
-        const key = toCellKey(column, row);
-        const cellItems = cellItemsMap.get(key);
-        if (cellItems) cellItems.push(item);
-        else cellItemsMap.set(key, [item]);
-      }
-  }
-  return (x, z) =>
-    cellItemsMap.get(toCellKey(Math.floor(x / TERRAIN_CELL_SIZE), Math.floor(z / TERRAIN_CELL_SIZE))) ?? NO_ITEMS;
+    return { maxColumn: toCell(maxX), maxRow: toCell(maxZ), minColumn: toCell(minX), minRow: toCell(minZ) };
+  });
+  const cellItemsMap = new Map<number, readonly T[]>();
+  return (x, z) => {
+    const column = toCell(x);
+    const row = toCell(z);
+    const key = getTerrainTileKey(0, column, row);
+    const heldItems = cellItemsMap.get(key);
+    if (heldItems) return heldItems;
+    const cellItems = items.filter((_item, index) => {
+      const { maxColumn, maxRow, minColumn, minRow } = takeOne(itemCells, index);
+      return column >= minColumn && column <= maxColumn && row >= minRow && row <= maxRow;
+    });
+    cellItemsMap.set(key, cellItems);
+    return cellItems;
+  };
 };

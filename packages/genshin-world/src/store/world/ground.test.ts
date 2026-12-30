@@ -1,4 +1,4 @@
-import type { LaidGround } from "#src/models/world/LaidGround";
+import type { LaidRegion } from "#src/models/world/LaidRegion";
 
 import { HOME_REALM_GROUND_HEIGHT } from "#src/services/home/constants";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
@@ -17,30 +17,36 @@ describe(useWorldGroundStore, () => {
       windriseData: { ...worldTables.windriseData, baseGrounds: [{ base: BASE_HEIGHT, features: [], hills: [] }] },
     });
     const isInHomeRealm = shallowRef(false);
-    const regionGrounds = shallowRef<LaidGround[]>([]);
+    const laidRegions = shallowRef<LaidRegion[]>([]);
     const worldGroundStore = useWorldGroundStore();
     worldGroundStore.start({
       getIsInHomeRealm: () => isInHomeRealm.value,
-      getLaidGrounds: () => regionGrounds.value,
+      getLaidRegions: () => laidRegions.value,
       getRegionWaters: () => [],
     });
-    return { isInHomeRealm, regionGrounds, worldGroundStore };
+    return { isInHomeRealm, laidRegions, worldGroundStore };
   };
 
   test("the ground is built again as a region's ground arrives", () => {
     expect.hasAssertions();
 
-    const { regionGrounds, worldGroundStore } = setUpGround();
+    const { laidRegions, worldGroundStore } = setUpGround();
 
     expect(worldGroundStore.getGroundHeight(0, 0)).toBe(BASE_HEIGHT);
 
-    regionGrounds.value = [
+    laidRegions.value = [
       {
-        ground: {
-          base: BASE_HEIGHT,
-          features: [{ falloff: 1, height: PLATEAU_HEIGHT, kind: TerrainFeatureKind.Plateau, radius: 10, x: 0, z: 0 }],
-          hills: [],
-        },
+        grounds: [
+          {
+            ground: {
+              base: BASE_HEIGHT,
+              features: [
+                { falloff: 1, height: PLATEAU_HEIGHT, kind: TerrainFeatureKind.Plateau, radius: 10, x: 0, z: 0 },
+              ],
+              hills: [],
+            },
+          },
+        ],
       },
     ];
 
@@ -50,12 +56,12 @@ describe(useWorldGroundStore, () => {
   test("the current height function is the same one until a region's ground arrives or the realm's floor changes", () => {
     expect.hasAssertions();
 
-    const { isInHomeRealm, regionGrounds, worldGroundStore } = setUpGround();
+    const { isInHomeRealm, laidRegions, worldGroundStore } = setUpGround();
     const heightBefore = worldGroundStore.groundHeight;
 
     expect(worldGroundStore.groundHeight).toBe(heightBefore);
 
-    regionGrounds.value = [{ ground: { base: BASE_HEIGHT, features: [], hills: [] } }];
+    laidRegions.value = [{ grounds: [{ ground: { base: BASE_HEIGHT, features: [], hills: [] } }] }];
     const heightAfterGround = worldGroundStore.groundHeight;
 
     expect(heightAfterGround).not.toBe(heightBefore);

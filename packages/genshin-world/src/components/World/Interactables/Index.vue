@@ -5,7 +5,6 @@ import type { DataTexture, InstancedMesh, Scene } from "three";
 
 import { createSightProxy } from "#src/services/elementalSight/createSightProxy";
 import {
-  CHEST_STAND_IN_CAPACITY,
   CHEST_STAND_IN_COLOR,
   CHEST_STAND_IN_SIZE,
   DROP_STAND_IN_COLOR,
@@ -39,7 +38,7 @@ const dropMaterial = own(createToonMaterial({ color: DROP_STAND_IN_COLOR, lightU
 const dropMesh = own(createInstancedMesh(dropGeometry, dropMaterial, INTERACTABLE_CAPACITY));
 const chestGeometry = own(new BoxGeometry(CHEST_STAND_IN_SIZE, CHEST_STAND_IN_SIZE, CHEST_STAND_IN_SIZE));
 const chestMaterial = own(createToonMaterial({ color: CHEST_STAND_IN_COLOR, lightUniforms, rampTexture }));
-const chestMesh = own(createInstancedMesh(chestGeometry, chestMaterial, CHEST_STAND_IN_CAPACITY));
+const chestMesh = own(createInstancedMesh(chestGeometry, chestMaterial, INTERACTABLE_CAPACITY));
 // Every resident is this one capsule scaled to its shape, so the body types share one instanced draw
 const residentGeometry = own(
   new CapsuleGeometry(
@@ -100,7 +99,7 @@ watchImmediate([() => interactables, () => getGroundHeight], ([rows]) => {
   writeStandIns(
     chestMesh,
     chestSightProxy,
-    rows.filter(({ kind }) => kind === InteractionKind.Open).slice(0, CHEST_STAND_IN_CAPACITY),
+    rows.filter(({ kind }) => kind === InteractionKind.Open).slice(0, INTERACTABLE_CAPACITY),
     CHEST_STAND_IN_SIZE / 2,
   );
   writeResidentStandIns(rows.filter(({ kind }) => kind === InteractionKind.Talk).slice(0, INTERACTABLE_CAPACITY));

@@ -9,16 +9,16 @@ Numbers are machine- and commit-dependent (see Environment); only compare runs f
 
 ## Environment
 
-- Commit: 5cd6dcac4a
-- Node: v26.13.1
-- OS: darwin 27.0.0 (arm64)
-- CPU: Apple M1 × 8
-- RAM: 16.0 GiB
+- Commit: 8e55829e66
+- Node: v26.15.1
+- OS: win32 10.0.19045 (x64)
+- CPU: AMD Ryzen 7 3700X 8-Core Processor × 16
+- RAM: 31.9 GiB
 
 ## createTerrainShapeHeight > a tile's heights over 76 hills
 
 | task          | vs base | mean (ms) | ±rme   | p99 (ms) | samples |
 | ------------- | ------- | --------- | ------ | -------- | ------- |
-| hills         | 1.00×   | 5.5928    | ±1.08% | 6.0505   | 64      |
-| 28 more hills | 0.8×    | 6.9945    | ±1.34% | 8.3478   | 64      |
-| 28 features   | 0.46×   | 12.0305   | ±1.23% | 13.5053  | 64      |
+| hills         | 1.00×   | 6.7001    | ±0.41% | 7.0061   | 64      |
+| 28 more hills | 0.79×   | 8.5012    | ±0.96% | 9.6602   | 64      |
+| 28 features   | 0.41×   | 16.2620   | ±0.12% | 16.4697  | 64      |

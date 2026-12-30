@@ -130,6 +130,7 @@ import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldLoadingScreenStore } from "#src/store/world/loadingScreen";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
+import { useWorldReachStore } from "#src/store/world/reach";
 import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { useWorldWeatherStore } from "#src/store/world/weather";
@@ -487,13 +488,18 @@ useMenuNavigation({ inputState, root: worldScreen });
 const origin = new Vector3();
 // The Serenitea Pot on the open world and the realm the player goes into from it
 const { homePotPoint, homeRealmVisit, placeUsedGadget, teleport } = useWorldHomeRealm({ characterBody });
+// What of the world is near enough the character to be stood in it
+const worldReachStore = useWorldReachStore();
+const { start: startReach, stop: stopReach } = worldReachStore;
+startReach(() => characterBody.position);
+onUnmounted(stopReach);
 // The world's one ground, which everything in the world stands on
 const worldGroundStore = useWorldGroundStore();
 const { getGroundHeight, getWaterLevel, start: startGround, stop: stopGround } = worldGroundStore;
 const { groundHeight: getCurrentGroundHeight } = storeToRefs(worldGroundStore);
 startGround({
   getIsInHomeRealm: () => homeRealmVisit.value !== undefined,
-  getLaidGrounds: () => [...(windrise.value?.regionGroundMap.values() ?? [])],
+  getLaidRegions: () => [...(windrise.value?.laidRegionMap.values() ?? [])],
   getRegionWaters: () => Array.from(windrise.value?.regionDataMap.values() ?? [], ({ waters }) => waters),
 });
 onUnmounted(stopGround);

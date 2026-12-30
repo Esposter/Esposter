@@ -13,7 +13,7 @@ describe(createWindriseTerrainOptions, () => {
       ground: { base: 60, features: [], hills: [], maxHeight: 520, minHeight: 40 },
     };
 
-    const options = createWindriseTerrainOptions([baseGround], [laidGround]);
+    const options = createWindriseTerrainOptions([baseGround], [{ grounds: [laidGround] }]);
 
     expect(options.maxHeight).toBe(520);
     expect(options.minHeight).toBe(-8);

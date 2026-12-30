@@ -30,10 +30,8 @@ import {
   HIT_TINT_COLOR,
 } from "#src/services/enemy/constants";
 import { EnemyStateColorMap } from "#src/services/enemy/EnemyStateColorMap";
-import { selectDrawnEnemies } from "#src/services/enemy/selectDrawnEnemies";
 import { writeTelegraphs } from "#src/services/enemy/writeTelegraphs";
 import { composeHeadingMatrix } from "#src/services/world/composeHeadingMatrix";
-import { takeOne } from "@esposter/shared";
 import { createInstancedMesh, createToonMaterial } from "genshin-engine";
 import { CapsuleGeometry, CircleGeometry, Color, Matrix4, MeshBasicMaterial, SphereGeometry, Vector3 } from "three";
 import { SceneObject, SceneRoot, useSceneFrame, useSceneOwned } from "vue-threejs-headless";
@@ -192,43 +190,39 @@ const color = new Color();
 const sightColor = new Color();
 const matrix = new Matrix4();
 const point = new Vector3();
-// The draw's enemies and their distances, overwritten each frame rather than allocated
-const drawnEnemies: Enemy[] = [];
-const drawnDistances: number[] = [];
 // The tint is written for every instance up front, so the material is built reading it
 for (let index = 0; index < ENEMY_CAPACITY; index += 1) {
   enemyMesh.setColorAt(index, color);
   sightProxy.setColorAt(index, sightColor);
 }
-// Whether the held picture is written, and the target and the ground it was written for. While held or paused nothing
-// Moves, so one write after a hold or a pause begins stands until a load, a spawn, a removal, a move of the target or a
-// Change of the ground's heights writes it again
+// Whether the held picture is written, and the ground it was written for. While held or paused nothing moves, so one
+// Write after a hold or a pause begins stands until a load, a spawn, a removal or a change of the ground's heights
+// Writes it again
 let isHeldPictureSettled = false;
-let drawnTargetX: number | undefined;
-let drawnTargetZ: number | undefined;
 let drawnGroundHeight: ((x: number, z: number) => number) | undefined;
 // Writes the drawn enemies' capsules, hit flashes and windup telegraphs, and the counts that show each of them
 const drawEnemies = (): void => {
+  let drawnCount = 0;
   let flashCount = 0;
-  const drawnCount = selectDrawnEnemies(enemyMap.values(), target, ENEMY_CAPACITY, drawnEnemies, drawnDistances);
-  for (let index = 0; index < drawnCount; index += 1) {
-    const { elementalState, heading, hitSeconds, position, state, traits } = takeOne(drawnEnemies, index);
+  for (const { elementalState, heading, hitSeconds, position, state, traits } of enemyMap.values()) {
+    if (drawnCount === ENEMY_CAPACITY) break;
     point.set(position.x, getGroundHeight(position.x, position.z) + ENEMY_CAPSULE_HEIGHT / 2, position.z);
-    enemyMesh.setMatrixAt(index, composeHeadingMatrix(matrix, point, heading));
+    enemyMesh.setMatrixAt(drawnCount, composeHeadingMatrix(matrix, point, heading));
     enemyMesh.setColorAt(
-      index,
+      drawnCount,
       color.setHex(hitSeconds < ENEMY_HIT_TINT_SECONDS ? HIT_TINT_COLOR : EnemyStateColorMap[state]),
     );
-    sightProxy.setColorAt(index, sightColor.set(computeEnemySightColor(elementalState, traits.element)));
+    sightProxy.setColorAt(drawnCount, sightColor.set(computeEnemySightColor(elementalState, traits.element)));
     if (hitSeconds < ENEMY_HIT_FLASH_SECONDS) {
       hitFlashMesh.setMatrixAt(flashCount, matrix.makeTranslation(point.x, point.y, point.z));
       flashCount += 1;
     }
+    drawnCount += 1;
   }
   enemyMesh.count = drawnCount;
   sightProxy.count = drawnCount;
   hitFlashMesh.count = flashCount;
-  telegraphMesh.count = writeTelegraphs(telegraphMesh, drawnEnemies, drawnCount, getGroundHeight);
+  telegraphMesh.count = writeTelegraphs(telegraphMesh, enemyMap.values(), getGroundHeight);
   enemyMesh.instanceMatrix.needsUpdate = true;
   if (enemyMesh.instanceColor) enemyMesh.instanceColor.needsUpdate = true;
   if (sightProxy.instanceColor) sightProxy.instanceColor.needsUpdate = true;
@@ -238,13 +232,10 @@ const drawEnemies = (): void => {
 useSceneFrame(({ delta }) => {
   const isStill = isHeld || isPaused;
   if (!isHeld && !isPaused) fixedStepLoop.advance(delta);
-  const isTargetMoved = target?.x !== drawnTargetX || target?.z !== drawnTargetZ;
   const isGroundChanged = getGroundHeight !== drawnGroundHeight;
-  if (isStill && isHeldPictureSettled && !isTargetMoved && !isLoadChanged && !isGroundChanged) return;
+  if (isStill && isHeldPictureSettled && !isLoadChanged && !isGroundChanged) return;
   isHeldPictureSettled = isStill;
   isLoadChanged = false;
-  drawnTargetX = target?.x;
-  drawnTargetZ = target?.z;
   drawnGroundHeight = getGroundHeight;
   drawEnemies();
 });

@@ -32,6 +32,7 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
+import { useWorldReachStore } from "#src/store/world/reach";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -77,6 +78,8 @@ export const useWorldTalks = ({
   const { completedMainQuestIds, rank } = storeToRefs(worldAdventureRankStore);
   const worldQuestsStore = useWorldQuestsStore();
   const { questProgressMap, questsInProgress, questsOffered, questTextMap } = storeToRefs(worldQuestsStore);
+  const worldReachStore = useWorldReachStore();
+  const { checkIsInReach } = worldReachStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
   const { events, runInSession } = worldSessionStore;
@@ -170,15 +173,17 @@ export const useWorldTalks = ({
       levels: gcgLevels.value,
     });
   };
-  // A resident is a row only at the spot they are shown at this hour, so one absent from it is no row. F begins their
-  // Own talk where the world holds it, else the first quest talk open to them, and a resident with neither is no row
+  // A resident is a row only at the spot they are shown at this hour, near the player, so one absent from it is no row.
+  // F begins their own talk where the world holds it, else the first quest talk open to them, and a resident with
+  // Neither is no row
   const residentInteractables = computed<Interactable[]>(() =>
     getResidents().flatMap(({ id, nameTextId, talkId }) => {
       const spot = getResidentSpot(id);
+      if (!spot || !checkIsInReach(spot.position)) return [];
       const residentTalkId = talkMap.value.has(talkId)
         ? talkId
         : (getTalkOffers(questsOpen.value, questProgressMap.value, [id])[0]?.talkId ?? "");
-      if (!spot || !residentTalkId) return [];
+      if (!residentTalkId) return [];
       return [
         {
           bodyType: residentBodies.value[id] || undefined,

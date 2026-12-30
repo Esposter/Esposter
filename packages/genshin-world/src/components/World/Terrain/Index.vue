@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { DevRegistry } from "#src/models/dev/DevRegistry";
-import type { LaidGround } from "#src/models/world/LaidGround";
+import type { LaidRegion } from "#src/models/world/LaidRegion";
 import type { TerrainWorkerGround } from "#src/models/world/TerrainWorkerGround";
 import type { LightUniforms, TerrainOptions, TerrainSelection, WaterUniforms, WindUniforms } from "genshin-engine";
 import type { DataTexture } from "three";
@@ -32,9 +32,8 @@ interface Props {
   // Whether the region the camera stands in has arrived or failed, so no ground under the view is still coming. The
   // Terrain is not ready before then, since a ground arriving after would rebuild the tiles its first view waited on
   isGroundSettled: boolean;
-  // The regions' grounds laid over Windrise's so far, each as its region first comes within reach, with the domain its
-  // Key names
-  laidGrounds: LaidGround[];
+  // What each region has laid over Windrise's ground so far, a new map each time any of it arrives
+  laidRegionMap: ReadonlyMap<string, LaidRegion>;
   lightUniforms: LightUniforms;
   // The world coordinate the scene's origin stands on, which the floating origin moves
   origin: Vector3;
@@ -55,7 +54,7 @@ const {
   devRegistry,
   draws,
   isGroundSettled,
-  laidGrounds,
+  laidRegionMap,
   lightUniforms,
   origin,
   rampTexture,
@@ -107,7 +106,7 @@ const { disposeTileMesh, endRefresh, failTile, getRing, ringDrawnKeysMap, ringMa
     // The selection is made below, so the residency reads its check through this closure, once the selection exists
     checkIsSettled: () => checkIsSettled(),
     devRegistry,
-    laidGrounds: () => laidGrounds,
+    laidRegionMap: () => laidRegionMap,
     postTile: workers.postTile,
     postToEach: workers.postToEach,
     terrainMaterial,

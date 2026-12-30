@@ -85,12 +85,19 @@ describe(computeChestInteractables, () => {
     ).toStrictEqual([]);
   });
 
-  test.each([
-    ["the camp within its reach is cleared", { isDone: true, positions: [NEAR_POSITION] }],
-    ["the camp standing is beyond its reach", { isDone: false, positions: [FAR_POSITION] }],
-  ])("a chest is offered once %s", (_title, lockSource) => {
+  test("a chest opens once the camp within its reach is cleared", () => {
     expect.hasAssertions();
 
-    expect(computeChestInteractables(chestPlaces, NO_IDS, NO_IDS, gameText, [lockSource])).toHaveLength(1);
+    expect(
+      computeChestInteractables(chestPlaces, NO_IDS, NO_IDS, gameText, [{ isDone: true, positions: [NEAR_POSITION] }]),
+    ).toHaveLength(1);
+  });
+
+  test("a chest is offered while the camp standing is beyond its reach", () => {
+    expect.hasAssertions();
+
+    expect(
+      computeChestInteractables(chestPlaces, NO_IDS, NO_IDS, gameText, [{ isDone: false, positions: [FAR_POSITION] }]),
+    ).toHaveLength(1);
   });
 });

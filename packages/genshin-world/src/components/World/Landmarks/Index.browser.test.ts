@@ -34,6 +34,7 @@ describe("worldLandmarksScene", () => {
       h(WorldLandmarksScene, {
         getGroundHeight: () => 0,
         hiddenKinds: [],
+        isWorldReady: true,
         kindFamilyMap: { [LandmarkKind.Offering]: family },
         landmarkCollider: createLandmarkCollider(),
         lightUniforms: createLightUniforms(),
@@ -47,7 +48,7 @@ describe("worldLandmarksScene", () => {
     );
     const landmarksGroup = scene.children.find((child): child is Group => child instanceof Group);
 
-    expect(scene.children).toHaveLength(1);
+    expect(scene.children.filter(({ visible }) => visible)).toHaveLength(1);
     expect(landmarksGroup?.children).toHaveLength(1);
 
     const [entry] = landmarksGroup?.children ?? [];
@@ -79,6 +80,7 @@ describe("worldLandmarksScene", () => {
             h(WorldLandmarksScene, {
               getGroundHeight: getGroundHeight.value,
               hiddenKinds: [],
+              isWorldReady: true,
               landmarkCollider,
               lightUniforms,
               rampTexture,

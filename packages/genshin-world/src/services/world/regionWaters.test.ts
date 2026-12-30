@@ -25,14 +25,14 @@ describe("regionWaters", () => {
       readWindriseData(GAME_DATA_LOCAL_BASE_URL),
       readCatalogue(GAME_DATA_LOCAL_BASE_URL),
     ]);
-    const laidGrounds = await Promise.all(
+    const grounds = await Promise.all(
       selectLaidGroundKeys(gameDataLockKeys)
         .filter((key) => key.includes(AREA))
         .map(async (key) =>
           toLaidGround(key, await readGameData(GAME_DATA_LOCAL_BASE_URL, key, regionGroundSchema), regions),
         ),
     );
-    const getHeight = createWorldHeight(baseGrounds, laidGrounds);
+    const getHeight = createWorldHeight(baseGrounds, [{ grounds }]);
     const { waters } = regionDataSchema.parse(snezhnaya);
     const getWaterLevel = createWaterLevelQuery(water.level, [waters]);
 

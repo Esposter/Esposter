@@ -1,4 +1,4 @@
-import type { LaidGround } from "#src/models/world/LaidGround";
+import type { LaidRegion } from "#src/models/world/LaidRegion";
 import type { RegionGround } from "#src/models/world/RegionGround";
 import type { TerrainOptions } from "genshin-engine";
 
@@ -9,9 +9,12 @@ import type { TerrainOptions } from "genshin-engine";
 // Each stand between, so a region's ground above Windrise's own top is bounded too
 export const createWindriseTerrainOptions = (
   baseGrounds: readonly RegionGround[],
-  laidGrounds: readonly LaidGround[],
+  laidRegions: readonly LaidRegion[],
 ): TerrainOptions => {
-  const grounds = [...baseGrounds, ...laidGrounds.map(({ ground }) => ground)];
+  const grounds = [
+    ...baseGrounds,
+    ...laidRegions.flatMap((laidRegion) => laidRegion.grounds.map(({ ground }) => ground)),
+  ];
   return {
     cellsPerSide: 32,
     finestRange: 64,

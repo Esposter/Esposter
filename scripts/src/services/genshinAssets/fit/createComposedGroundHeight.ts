@@ -12,7 +12,6 @@ export const createComposedGroundHeight = (
   region: ComposedRegion,
   fits: readonly GroundPieceFit[],
 ): ((x: number, z: number) => number) =>
-  createWorldHeight(
-    base,
-    fits.flatMap(({ key, measure }) => (measure ? [toLaidGround(key, measure.ground, [region])] : [])),
-  );
+  createWorldHeight(base, [
+    { grounds: fits.flatMap(({ key, measure }) => (measure ? [toLaidGround(key, measure.ground, [region])] : [])) },
+  ]);

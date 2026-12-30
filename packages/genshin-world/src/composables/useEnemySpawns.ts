@@ -9,17 +9,19 @@ import type { MaybeRefOrGetter } from "vue";
 
 import { EnemyType } from "#src/models/enemy/EnemyType";
 import { checkIsEnemyRespawned } from "#src/services/enemy/checkIsEnemyRespawned";
+import { ENEMY_CAMP_REACH } from "#src/services/enemy/constants";
 import { createEnemy } from "#src/services/enemy/createEnemy";
 import { getEnemyKind } from "#src/services/enemy/getEnemyKind";
 import { getSpawnKey } from "#src/services/enemy/getSpawnKey";
 import { useWorldEnemyKindMovesStore } from "#src/store/encounters/enemyKindMoves";
+import { useWorldReachStore } from "#src/store/world/reach";
 import { watchImmediate } from "@vueuse/core";
 import { storeToRefs } from "pinia";
-import { toValue } from "vue";
+import { computed, toValue } from "vue";
 
-// A camp spawns as its region's data arrives, each member whose respawn time has come, and is dropped as it leaves,
-// So an enemy comes back only on a load, never in view. An outcrop's camp spawns whole as its fight starts, so no
-// Member's respawn time applies to it
+// A camp of the regions in reach spawns as the player comes near it, each member whose respawn time has come, and is
+// Dropped as they leave it behind, so an enemy comes back only on a load, never in view. An outcrop's camp spawns whole
+// As its fight starts, so no member's respawn time applies to it
 export const useEnemySpawns = ({
   bossDefeatMap,
   enemyMap,
@@ -57,8 +59,15 @@ export const useEnemySpawns = ({
   // The bosses the save holds as defeated, so a reload keeps each one down until its return
   for (const [spawnKey, defeatedAt] of bossDefeatMap)
     spawnKeyDefeatedAtMap.set(spawnKey, Temporal.Instant.from(defeatedAt));
-  // Every camp of every region whose data has arrived
-  const getEnemyCamps = () => [...toValue(regionDataMap).values()].flatMap(({ enemyCamps }) => enemyCamps);
+  const worldReachStore = useWorldReachStore();
+  const { checkIsInReach } = worldReachStore;
+  // Every camp near the player, of the regions whose data has arrived
+  const enemyCampsInReach = computed(() =>
+    [...toValue(regionDataMap).values()].flatMap(({ enemyCamps }) =>
+      enemyCamps.filter(({ members }) => members.some(({ position }) => checkIsInReach(position, ENEMY_CAMP_REACH))),
+    ),
+  );
+  const getEnemyCamps = () => enemyCampsInReach.value;
   const loadedCampIds = new Set<string>();
   const worldEnemyKindMovesStore = useWorldEnemyKindMovesStore();
   const { enemyKindMovesFailureMap, enemyKindMovesMap } = storeToRefs(worldEnemyKindMovesStore);

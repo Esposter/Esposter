@@ -30,6 +30,7 @@ import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
+import { useWorldReachStore } from "#src/store/world/reach";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
@@ -43,6 +44,8 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const worldArchiveStore = useWorldArchiveStore();
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
+  const worldReachStore = useWorldReachStore();
+  const { checkIsInReach } = worldReachStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
   const { events, getWorldNow, runInSession, setInventory, setWallet } = worldSessionStore;
@@ -77,8 +80,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   );
   // The broken share of each ore struck and not yet broken, by its point, which the ore breaking takes out
   const oreIdBrokenShareMap = shallowRef<ReadonlyMap<string, number>>(new Map());
-  // Each drop, named by its item, and each gathering point that stands now, named by its item, each standing on the
-  // Ground beneath its point
+  // Each drop, and each gathering point and material source near the player that stands now, named by its item
   const pickUpInteractables = computed<Interactable[]>(() => {
     const drops = worldDrops.value.map(({ id, itemId, position }) => ({
       id,
@@ -99,19 +101,21 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
     // An ore is struck until it breaks rather than picked up, so its points are left out of the pick ups
     const gatherings = gatheringPlaces.value.flatMap((place) => {
       const { id, kind, position } = place;
-      if (kind in OreItemIdBreakPoiseMap) return [];
+      if (kind in OreItemIdBreakPoiseMap || !checkIsInReach(position)) return [];
       const item = getStandingItem(place, now);
       if (!item) return [];
       return [
         { id, kind: InteractionKind.PickUp, name: toItemDefinition(item, worldTablesStore.nameText).name, position },
       ];
     });
-    const sources = materialSources.value.map(({ id, kind, position }) => ({
-      id,
-      kind: InteractionKind.PickUp,
-      name: getItemDefinition(kind.itemId, worldTablesStore.nameText, worldTablesStore.materialDataMap).name,
-      position,
-    }));
+    const sources = materialSources.value
+      .filter(({ position }) => checkIsInReach(position))
+      .map(({ id, kind, position }) => ({
+        id,
+        kind: InteractionKind.PickUp,
+        name: getItemDefinition(kind.itemId, worldTablesStore.nameText, worldTablesStore.materialDataMap).name,
+        position,
+      }));
     return [...drops, ...gatherings, ...sources];
   });
   // The items a source drops lie at its point, numbered on from the drops placed before them

@@ -1,8 +1,14 @@
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
-import type { HaloGroup } from "genshin-engine";
+import type { RockLandmark } from "#src/models/world/RockLandmark";
+import type { HaloGroup, RiverCoursePoint } from "genshin-engine";
 
 // The region whose ground is the world's base, read whole and laid over by none of the others
 export const WINDRISE_GROUND_REGION = "windrise";
+// Provisional: how far from the player the world stands its chests, drops and residents, and how far the player goes
+// Before what is in reach is worked out again, in metres. The game sets out only what is near the player too, and none
+// Of its tables gives the distance
+export const STANDING_REACH = 160;
+export const STANDING_RECHECK_DISTANCE = 32;
 // The colour a rock is drawn in: its record carries none, so a neutral stone grey stands in until a rock's colour is
 // Fitted
 export const ROCK_STAND_IN_COLOR = "#8c8a84";
@@ -39,3 +45,10 @@ export const CLOUD_BANK_STAND_IN: NonNullable<LoadedRegion["cloudBank"]> = {
   aspect: 1,
   sprites: [{ lit: [], outline: [] }],
 };
+// A river of no width or length, whose drawing shows nothing
+export const RIVER_STAND_IN_COURSE: readonly RiverCoursePoint[] = [
+  { level: 0, width: 0, x: 0, z: 0 },
+  { level: 0, width: 0, x: 0, z: 0 },
+];
+// A rock of one box of no size, whose drawing shows nothing
+export const ROCK_STAND_IN_BOXES: RockLandmark["boxes"] = [[0, 0, 0, 0, 0, 0]];

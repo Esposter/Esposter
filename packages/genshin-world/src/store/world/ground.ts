@@ -1,4 +1,4 @@
-import type { LaidGround } from "#src/models/world/LaidGround";
+import type { LaidRegion } from "#src/models/world/LaidRegion";
 import type { WaterSurface } from "genshin-engine";
 
 import { HOME_REALM_GROUND_HEIGHT } from "#src/services/home/constants";
@@ -11,7 +11,7 @@ import { computed, shallowRef } from "vue";
 
 interface GroundSource {
   getIsInHomeRealm: () => boolean;
-  getLaidGrounds: () => readonly LaidGround[];
+  getLaidRegions: () => readonly LaidRegion[];
   // The waters of each region in reach that has its own
   getRegionWaters: () => readonly (readonly WaterSurface[])[];
 }
@@ -31,10 +31,10 @@ export const useWorldGroundStore = defineStore("world/ground", () => {
   // Ground laid over the base arrives, or the realm's floor is taken up or left. What is drawn once and held reads it
   // By identity, one check a frame, and is written again only when it is a new one
   const groundHeight = computed<(x: number, z: number) => number>(() => {
-    const { getIsInHomeRealm, getLaidGrounds } = getSource();
+    const { getIsInHomeRealm, getLaidRegions } = getSource();
     return getIsInHomeRealm()
       ? () => HOME_REALM_GROUND_HEIGHT
-      : createWorldHeight(worldTablesStore.windriseData.baseGrounds, getLaidGrounds());
+      : createWorldHeight(worldTablesStore.windriseData.baseGrounds, getLaidRegions());
   });
   const getGroundHeight = (x: number, z: number): number => groundHeight.value(x, z);
   // The world's one sea with the waters of each region in reach laid in its place, and the sea alone in the realm

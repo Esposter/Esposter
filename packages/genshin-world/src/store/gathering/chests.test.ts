@@ -29,6 +29,7 @@ import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { worldTables } from "#src/store/session/worldTables.fixture";
 import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
+import { useWorldReachStore } from "#src/store/world/reach";
 import { getHostedAssetUrl } from "hosted-assets";
 import { storeToRefs } from "pinia";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -66,6 +67,8 @@ const createChests = ({ monumentPlaces, seelies, shrinePlaces, timeTrialPlaces, 
     windriseData: { ...worldTables.windriseData, water: { level: -1 } },
   });
   startTestWorldGround();
+  const worldReachStore = useWorldReachStore();
+  worldReachStore.start(() => ({ x: 0, z: 0 }));
   const worldPuzzlesStore = useWorldPuzzlesStore();
   worldPuzzlesStore.start(puzzleOptions);
   const worldAdventureRankStore = useWorldAdventureRankStore();

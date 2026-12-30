@@ -21,6 +21,7 @@ import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
+import { useWorldReachStore } from "#src/store/world/reach";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -44,6 +45,8 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   const { placeWorldDrops, recordCollection } = worldPickupsStore;
   const worldGroundStore = useWorldGroundStore();
   const { getGroundHeight, getWaterLevel } = worldGroundStore;
+  const worldReachStore = useWorldReachStore();
+  const { checkIsInReach } = worldReachStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
@@ -69,7 +72,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   ]);
   const chestInteractables = computed<Interactable[]>(() =>
     computeChestInteractables(
-      worldChestPlaces.value,
+      worldChestPlaces.value.filter(({ position }) => checkIsInReach(position)),
       openedChestIds.value,
       dugChestIds.value,
       worldTablesStore.gameText,

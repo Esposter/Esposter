@@ -1,5 +1,5 @@
 import type { PlantedTerrainTile } from "#src/models/shared/PlantedTerrainTile";
-import type { LaidGround } from "#src/models/world/LaidGround";
+import type { LaidRegion } from "#src/models/world/LaidRegion";
 import type { TerrainTileRequest } from "#src/models/world/TerrainTileRequest";
 import type { TerrainWorkerContext } from "#src/models/world/TerrainWorkerContext";
 import type { TerrainWorkerFailure } from "#src/models/world/TerrainWorkerFailure";
@@ -11,13 +11,14 @@ import { computeWindrisePlants } from "#src/services/windrise/computeWindrisePla
 import { WINDRISE_SEED } from "#src/services/windrise/constants";
 import { createWorldGroundPaint } from "#src/services/world/createWorldGroundPaint";
 import { createWorldHeight } from "#src/services/world/createWorldHeight";
+import { layRegionGrounds } from "#src/services/world/layRegionGrounds";
 import { computeTerrainTile, getTerrainTileLevel } from "genshin-engine/worker";
 
 // What the tiles are computed with, built from the ground the world's first message to the worker loads.
 // It also takes the regions' grounds laid over it so far, and is built again as each region's ground arrives
 let context: TerrainWorkerContext | undefined;
 let loadedGround: TerrainWorkerGround | undefined;
-let laidGrounds: LaidGround[] = [];
+let laidRegionMap: ReadonlyMap<string, LaidRegion> = new Map();
 // Tiles asked for before the ground loads, answered in the order they came once it does
 let queuedRequests: TerrainTileRequest[] = [];
 // The tiles' heights, paint and flowers over the loaded ground with the regions' grounds laid over it so far
@@ -28,16 +29,15 @@ const createContext = ({
   waterLevel,
 }: TerrainWorkerGround): TerrainWorkerContext => {
   const { color, layers } = surfaces.Ground;
-  // A region's pieces share the one paint, which the message they arrive in keeps one copy of
-  const regionPaints = new Set(laidGrounds.flatMap(({ paint }) => paint ?? []));
+  const laidRegions = [...laidRegionMap.values()];
   const { getWeights, writeColor } = createWorldGroundPaint(
     { colors: layers, field: groundLayers },
-    [...regionPaints],
+    laidRegions.flatMap(({ paint }) => paint ?? []),
     color,
     WINDRISE_SEED + 1,
   );
   return {
-    plantsGround: { getHeight: createWorldHeight(baseGrounds, laidGrounds), getWeights, waterLevel },
+    plantsGround: { getHeight: createWorldHeight(baseGrounds, laidRegions), getWeights, waterLevel },
     writeColor,
   };
 };
@@ -84,7 +84,7 @@ const answerTile = async (request: TerrainTileRequest, terrainWorkerContext: Ter
 };
 const handleMessage = async (message: TerrainWorkerMessage) => {
   if (message.kind === TerrainWorkerMessageKind.RegionGrounds) {
-    ({ laidGrounds } = message);
+    laidRegionMap = layRegionGrounds(laidRegionMap, message.regionId, message.arriving);
     if (loadedGround) context = createContext(loadedGround);
     return;
   }

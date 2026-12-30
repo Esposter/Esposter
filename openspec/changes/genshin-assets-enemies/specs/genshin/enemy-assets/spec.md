@@ -1,20 +1,14 @@
 ## ADDED Requirements
 
-### Requirement: Enemies nearer the character are drawn first
+### Requirement: Every enemy that stands is drawn
 
-An enemy nearer the character SHALL be drawn before one farther away, and when the draw is full the farther enemies stay undrawn.
+Every enemy standing near the player SHALL be drawn, wherever in the world they are.
 
-#### Scenario: An enemy beside the character is drawn when more are loaded than the draw holds
+#### Scenario: no place stands more enemies than the draw holds
 
-- **GIVEN** more enemies are loaded than the draw holds
-- **WHEN** the enemies are drawn
-- **THEN** the enemies nearest the character are drawn, up to the draw's capacity
-
-#### Scenario: A farther enemy is not drawn once the draw is full
-
-- **GIVEN** the draw holds as many enemies as its capacity, and one more enemy stands farther away than all of them
-- **WHEN** the enemies are drawn
-- **THEN** the farther enemy is not drawn
+- **GIVEN** the camps of every region
+- **WHEN** the player stands at any of them
+- **THEN** the enemies standing near them are no more than the draw holds
 
 ### Requirement: An enemy with a fitted body is drawn with it
 

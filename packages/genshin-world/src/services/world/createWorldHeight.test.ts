@@ -6,7 +6,7 @@ import { readWindriseData } from "#src/services/windrise/readWindriseData";
 import { createOutline } from "#src/services/world/createOutline.test";
 import { createWorldHeight } from "#src/services/world/createWorldHeight";
 import { createGroundCutsGrid, createTerrainShapeHeight, TerrainFeatureKind } from "genshin-engine";
-import { assert, describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 
 const { baseGrounds } = await readWindriseData(GAME_DATA_LOCAL_BASE_URL);
 
@@ -45,24 +45,21 @@ describe(createWorldHeight, () => {
 
     const height = 150;
     const plateau = { falloff: 300, height, kind: TerrainFeatureKind.Plateau, radius: 300, x: 5000, z: 5000 } as const;
-    const plateauGrounds = [{ ground: { base: 0, features: [plateau], hills: [] } }];
+    const plateauRegions = [{ grounds: [{ ground: { base: 0, features: [plateau], hills: [] } }] }];
     const { x, z } = plateau;
-    const groundHeight = createWorldHeight(baseGrounds, plateauGrounds)(x, z);
-    const { maxHeight, minHeight } = createWindriseTerrainOptions(baseGrounds, plateauGrounds);
+    const groundHeight = createWorldHeight(baseGrounds, plateauRegions)(x, z);
+    const { maxHeight, minHeight } = createWindriseTerrainOptions(baseGrounds, plateauRegions);
 
     expect(groundHeight - createWorldHeight(baseGrounds, [])(x, z)).toBeCloseTo(height);
     expect(groundHeight).toBeGreaterThanOrEqual(minHeight);
     expect(groundHeight).toBeLessThanOrEqual(maxHeight);
   });
 
-  test("lowers a region's ground beneath its floors once, however many pieces share its cuts", () => {
+  test("lowers a region's ground beneath its floors", () => {
     expect.hasAssertions();
 
     const cuts = createGroundCutsGrid({ runs: [{ column: 0, depths: [1], row: 0 }], spacing: 1 });
-    const [firstGround, secondGround] = [0, 1].map(() => ({ cuts, ground: { base: 0, features: [], hills: [] } }));
-    assert.exists(firstGround);
-    assert.exists(secondGround);
-    const getHeight = createWorldHeight(baseGrounds, [firstGround, secondGround]);
+    const getHeight = createWorldHeight(baseGrounds, [{ cuts, grounds: [] }]);
 
     expect(createWorldHeight(baseGrounds, [])(0, 0) - getHeight(0, 0)).toBeCloseTo(1);
   });
@@ -74,12 +71,16 @@ describe(createWorldHeight, () => {
       [{ base: 24, features: [], hills: [] }],
       [
         {
-          domain: { outline: createOutline({ maxX: 200, maxZ: 200, minX: 0, minZ: 0 }) },
-          ground: { base: 50, features: [], hills: [] },
-        },
-        {
-          domain: { outline: createOutline({ maxX: 350, maxZ: 200, minX: 150, minZ: 0 }) },
-          ground: { base: 250, features: [], hills: [] },
+          grounds: [
+            {
+              domain: { outline: createOutline({ maxX: 200, maxZ: 200, minX: 0, minZ: 0 }) },
+              ground: { base: 50, features: [], hills: [] },
+            },
+            {
+              domain: { outline: createOutline({ maxX: 350, maxZ: 200, minX: 150, minZ: 0 }) },
+              ground: { base: 250, features: [], hills: [] },
+            },
+          ],
         },
       ],
     );

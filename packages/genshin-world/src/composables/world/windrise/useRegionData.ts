@@ -5,7 +5,7 @@ import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 import type { RegionId } from "#src/models/shared/RegionId";
 import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePlace";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { LaidGround } from "#src/models/world/LaidGround";
+import type { LaidRegion } from "#src/models/world/LaidRegion";
 import type { LoadedRegion } from "#src/models/world/LoadedRegion";
 import type { Vector3 } from "three";
 import type { Ref } from "vue";
@@ -24,6 +24,7 @@ import { readRegionPlaces } from "#src/services/data/readRegionPlaces";
 import { measureLoadStep } from "#src/services/loading/measureLoadStep";
 import { checkIsOutlineInReach } from "#src/services/world/checkIsOutlineInReach";
 import { createRecheckDueCheck } from "#src/services/world/createRecheckDueCheck";
+import { layRegionGrounds } from "#src/services/world/layRegionGrounds";
 import { parseGroundPieceKey } from "#src/services/world/parseGroundPieceKey";
 import { readBuiltRegionRecord } from "#src/services/world/readBuiltRegionRecord";
 import { readLoadedRegion } from "#src/services/world/readLoadedRegion";
@@ -31,23 +32,24 @@ import { readRegionRecord } from "#src/services/world/readRegionRecord";
 import { selectGroundKeysInReach } from "#src/services/world/selectGroundKeysInReach";
 import { selectLaidGroundKeys } from "#src/services/world/selectLaidGroundKeys";
 import { toLaidGround } from "#src/services/world/toLaidGround";
-import { getResultAsync, getSynchronizedFunction } from "@esposter/shared";
+import { getOrCreate, getResultAsync, getSynchronizedFunction } from "@esposter/shared";
 import { computeOutlineDistance } from "genshin-engine/pure";
-import { computed, ref, shallowReactive } from "vue";
+import { computed, ref, shallowReactive, shallowRef } from "vue";
 import { useSceneFrame } from "vue-threejs-headless";
 
 // What every piece of a region's ground shares: its paint and its cuts
-type SharedGround = Pick<LaidGround, "cuts" | "paint">;
+type SharedGround = Pick<LaidRegion, "cuts" | "paint">;
 // Each region's data and the palettes its buildings are drawn in are fetched when the camera comes within reach of any
 // Of its areas' outlines, and released when it leaves. Each region's ground, its own record or its areas' pieces, is
 // Fetched as the region or that area comes within reach and kept once it arrives, since it is drawn past the reach a
-// Region is released at. It is fetched rather than imported. Because the browser keeps an imported module for the life
-// Of the page, so an imported region could never be released.
-// Reach is rechecked only once the camera has moved a stretch, and a region whose data fails its schema or does not
-// Arrive in time is logged and left undrawn while the rest of the world loads. The data is settled whenever every
-// Region the camera stands in has arrived or failed, which the first view's settling marks as the world ready to be
-// Shown. A region in reach that the camera does not stand in is fetched only once the world is ready, so a neighbour's
-// Data never holds the world back, and the reach loads it as the camera comes near it from then on
+// Region is released at. The pieces a check asks for of one region are laid together once all of them have arrived or
+// Failed, since each laying builds the world's ground again. It is fetched rather than imported. Because the browser
+// Keeps an imported module for the life of the page, so an imported region could never be released. Reach is rechecked
+// Only once the camera has moved a stretch, and a region whose data fails its schema or does not arrive in time is
+// Logged and left undrawn while the rest of the world loads. The data is settled whenever every region the camera
+// Stands in has arrived or failed, which the first view's settling marks as the world ready to be shown. A region in
+// Reach that the camera does not stand in is fetched only once the world is ready, so a neighbour's data never holds
+// The world back, and the reach loads it as the camera comes near it from then on
 export const useRegionData = (
   origin: Vector3,
   regionDataBaseUrl: string,
@@ -57,9 +59,10 @@ export const useRegionData = (
   createRegionRecordWorker: () => Worker,
 ) => {
   const regionDataMap = shallowReactive(new Map<RegionId, LoadedRegion>());
-  // Each ground laid over Windrise's, by its lock key, with the domain its key names, set once as it arrives and kept
-  // After
-  const regionGroundMap = shallowReactive(new Map<string, LaidGround>());
+  // What each region has laid over Windrise's ground, a new map each time grounds of it arrive, and the lock keys of
+  // Every ground laid, each laid once and kept after
+  const laidRegionMap = shallowRef<ReadonlyMap<string, LaidRegion>>(new Map());
+  const laidGroundKeys = new Set<string>();
   // What every piece of each region's ground shares, read once for them all, and again where the read failed
   const regionSharedGroundMap = new Map<string, Promise<SharedGround>>();
   const readSharedGround = async (regionId: string): Promise<SharedGround> => {
@@ -124,23 +127,23 @@ export const useRegionData = (
   // Ready
   const checkIsReadNow = (regionId: string): boolean => isWorldReady.value || ownRegionIds.has(regionId);
   // A load is requested once and held pending until it settles. One that fails leaves its id out of both, so the next
-  // Check requests it again
+  // Check requests it again. One load may hold several ids pending, which settle together
   const requestLoad = <TLoaded>(
     pendingIds: Set<string>,
-    id: string,
+    ids: readonly string[],
     load: () => Promise<TLoaded>,
     onLoaded: (loaded: TLoaded) => void,
   ) => {
-    pendingIds.add(id);
+    for (const id of ids) pendingIds.add(id);
     getSynchronizedFunction(() =>
       getResultAsync(() => measureLoadStep("regions", load())).match(
         (loaded) => {
-          pendingIds.delete(id);
+          for (const id of ids) pendingIds.delete(id);
           onLoaded(loaded);
           settle();
         },
         (error) => {
-          pendingIds.delete(id);
+          for (const id of ids) pendingIds.delete(id);
           console.error(error);
           settle();
         },
@@ -158,12 +161,29 @@ export const useRegionData = (
     if (recordMap.has(id) || pendingIds.has(id)) return;
     requestLoad(
       pendingIds,
-      id,
+      [id],
       () => read(keys[id]),
       (record) => {
         recordMap.set(id, record);
       },
     );
+  };
+  // A region's grounds by their lock keys, with what they share. A ground that fails is logged and left out, and
+  // Requested again by the next check, so it holds back none of the others
+  const readRegionGrounds = async (regionId: string, keys: readonly GameDataKey[]) => {
+    const [sharedGround, ...pieces] = await Promise.all([
+      requestSharedGround(regionId),
+      ...keys.map((key) =>
+        getResultAsync(() => readGameData(gameDataBaseUrl, key, regionGroundSchema)).match(
+          (ground) => [{ key, laidGround: toLaidGround(key, ground, catalogue.regions) }],
+          (error) => {
+            console.error(error);
+            return [];
+          },
+        ),
+      ),
+    ]);
+    return { pieces: pieces.flat(), sharedGround };
   };
   const checkIsRecheckDue = createRecheckDueCheck();
 
@@ -178,26 +198,28 @@ export const useRegionData = (
     for (const { areas, id } of catalogue.regions)
       if (areas.some(({ outline }) => computeOutlineDistance(outline, x, z) === 0)) ownRegionIds.add(id);
     ownGroundKeys.clear();
+    const regionGroundKeysMap = new Map<string, GameDataKey[]>();
     for (const key of selectGroundKeysInReach(catalogue.regions, groundKeys, x, z)) {
-      if (regionGroundMap.has(key)) continue;
+      if (laidGroundKeys.has(key)) continue;
       const { region } = parseGroundPieceKey(key);
       if (ownRegionIds.has(region)) ownGroundKeys.add(key);
       if (pendingGroundKeys.has(key) || !checkIsReadNow(region)) continue;
+      getOrCreate(regionGroundKeysMap, region, () => []).push(key);
+    }
+    for (const [region, keys] of regionGroundKeysMap)
       requestLoad(
         pendingGroundKeys,
-        key,
-        async () => {
-          const [ground, sharedGround] = await Promise.all([
-            readGameData(gameDataBaseUrl, key, regionGroundSchema),
-            requestSharedGround(region),
-          ]);
-          return { ...toLaidGround(key, ground, catalogue.regions), ...sharedGround };
-        },
-        (laidGround) => {
-          regionGroundMap.set(key, laidGround);
+        keys,
+        () => readRegionGrounds(region, keys),
+        ({ pieces, sharedGround }) => {
+          if (pieces.length === 0) return;
+          for (const { key } of pieces) laidGroundKeys.add(key);
+          laidRegionMap.value = layRegionGrounds(laidRegionMap.value, region, {
+            ...sharedGround,
+            grounds: pieces.map(({ laidGround }) => laidGround),
+          });
         },
       );
-    }
     for (const { areas, id } of catalogue.regions) {
       const isInReach = areas.some(({ outline }) => checkIsOutlineInReach(outline, x, z));
       if (!isInReach) {
@@ -223,7 +245,7 @@ export const useRegionData = (
       if (regionDataMap.has(id) || pendingRegionIds.has(id)) continue;
       requestLoad(
         pendingRegionIds,
-        id,
+        [id],
         () => readLoadedRegion(regionDataBaseUrl, gameDataBaseUrl, id, createRegionRecordWorker),
         (regionData) => {
           // A region that left reach while it was fetching is not kept
@@ -237,10 +259,10 @@ export const useRegionData = (
 
   return {
     isRegionDataSettled,
+    laidRegionMap,
     regionChestMap,
     regionDataMap,
     regionDataProgress,
-    regionGroundMap,
     regionMaterialSourceMap,
     regionOculusMap,
     regionPuzzlePlaceMap,

@@ -1,7 +1,7 @@
 import type { DevRegistry } from "#src/models/dev/DevRegistry";
-import type { LaidGround } from "#src/models/world/LaidGround";
+import type { LaidRegion } from "#src/models/world/LaidRegion";
 import type { TerrainWorkerMessage } from "#src/models/world/TerrainWorkerMessage";
-import type { TerrainOptions, TerrainRing } from "genshin-engine";
+import type { TerrainBounds, TerrainOptions, TerrainRing } from "genshin-engine";
 import type { Group, Material } from "three";
 import type { MaybeRefOrGetter } from "vue";
 
@@ -30,7 +30,7 @@ import { useSceneOwned } from "vue-threejs-headless";
 export const useTerrainResidency = ({
   checkIsSettled,
   devRegistry,
-  laidGrounds,
+  laidRegionMap,
   postTile,
   postToEach,
   terrainMaterial,
@@ -41,7 +41,7 @@ export const useTerrainResidency = ({
   // Whether the view the selection holds is settled with nothing in flight behind it, which the settled read answers
   checkIsSettled: () => boolean;
   devRegistry?: DevRegistry | undefined;
-  laidGrounds: MaybeRefOrGetter<LaidGround[]>;
+  laidRegionMap: MaybeRefOrGetter<ReadonlyMap<string, LaidRegion>>;
   postTile: (key: number, message: TerrainWorkerMessage) => void;
   postToEach: (message: TerrainWorkerMessage) => void;
   terrainMaterial: Material;
@@ -94,17 +94,23 @@ export const useTerrainResidency = ({
     },
   });
   own(tileStreamer);
-  // A region's ground arrives after the tiles over it may have been built, so each worker is sent the grounds so far
-  // Ahead of any tile asked of it after, and every tile held or generating whose heights an arriving ground reaches is
-  // Asked for again over them, each held one drawn until its replacement arrives. A tile past every arriving ground's
-  // Reach would be built again over the very heights it holds, so it is kept
+  // A region's ground arrives after the tiles over it may have been built, so each worker is sent the arriving grounds
+  // Ahead of any tile asked of it after, with what the region's grounds share the first time it is, and every tile held
+  // Or generating whose heights an arriving ground reaches is asked for again over them, each held one drawn until its
+  // Replacement arrives. A tile past every arriving ground's reach would be built again over the very heights it holds,
+  // So it is kept
   watch(
-    () => toValue(laidGrounds),
-    (grounds, previousGrounds) => {
-      postToEach({ kind: TerrainWorkerMessageKind.RegionGrounds, laidGrounds: grounds });
-      const arrivingReaches = grounds
-        .filter((ground) => !previousGrounds.includes(ground))
-        .map((laidGround) => getLaidGroundBounds(laidGround));
+    () => toValue(laidRegionMap),
+    (regionMap, previousRegionMap) => {
+      const arrivingReaches: TerrainBounds[] = [];
+      for (const [regionId, laidRegion] of regionMap) {
+        const previousRegion = previousRegionMap.get(regionId);
+        const grounds = laidRegion.grounds.slice(previousRegion?.grounds.length);
+        if (grounds.length === 0) continue;
+        const arriving: LaidRegion = previousRegion ? { grounds } : laidRegion;
+        postToEach({ arriving, kind: TerrainWorkerMessageKind.RegionGrounds, regionId });
+        arrivingReaches.push(...grounds.map((laidGround) => getLaidGroundBounds(laidGround)));
+      }
       tileStreamer.refresh((key) => {
         const tileBounds = getTerrainTileBounds(key, finestTileSize, cellsPerSide);
         return arrivingReaches.some((reach) => checkTerrainBoundsOverlap(reach, tileBounds));

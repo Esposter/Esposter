@@ -7,7 +7,7 @@ Every enemy in the world is one shared capsule. The game's monsters have bodies,
 ## What Changes
 
 - The recipe's missing readers are built first: a monsters subcommand that names each placed kind's prefab, controller and combat config, an enemy wiki page fetch, a drop-family record, the per-attack damage list and the Animator state reader.
-- The enemy framework's draw takes the enemies nearest the character first, within the draw capacity, instead of the first ones in map order.
+- The world stands only the camps near the player, so the enemy framework's draw holds every enemy that stands, instead of the first ones in map order.
 - The Hilichurl Fighter's body is extracted and its avatar written from the install, the monster-shape fit that turns a body into our parameters is registered, and a kind's fitted body replaces its capsule once a still of it is found.
 - A windup draws a telegraph of its reach as our own shape.
 

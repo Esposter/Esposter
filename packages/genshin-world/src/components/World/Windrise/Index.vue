@@ -23,7 +23,6 @@ import type { MaterialSourcePlace } from "#src/models/wildlife/MaterialSourcePla
 import type { Wildlife } from "#src/models/wildlife/Wildlife";
 import type { WindriseData } from "#src/models/windrise/WindriseData";
 import type { Catalogue } from "#src/models/world/Catalogue";
-import type { LaidGround } from "#src/models/world/LaidGround";
 import type { MapPlace } from "#src/models/world/MapPlace";
 import type { TerrainWorkerGround } from "#src/models/world/TerrainWorkerGround";
 import type {
@@ -383,10 +382,10 @@ const isWorldReady = ref(false);
 const loftMeshCount = ref(0);
 const {
   isRegionDataSettled,
+  laidRegionMap,
   regionChestMap,
   regionDataMap,
   regionDataProgress,
-  regionGroundMap,
   regionMaterialSourceMap,
   regionOculusMap,
   regionPuzzlePlaceMap,
@@ -408,8 +407,9 @@ const checkIsOwnFamilyDrawn = (family: WindrisePartFamily): boolean =>
   !checkIsWitnessed(family) && !sceneExportMap.get(WINDRISE_SCENE_EXPORT_COMPONENT)?.familyBoundsMap.has(family);
 // The regions' grounds laid over Windrise's so far, which the terrain's workers raise every tile after by. The box the
 // Terrain is bounded by widens to hold each one as it arrives
-const laidGrounds = computed<LaidGround[]>(() => [...regionGroundMap.values()]);
-watch(laidGrounds, (grounds) => Object.assign(terrainOptions, createWindriseTerrainOptions(baseGrounds, grounds)));
+watch(laidRegionMap, (regionMap) =>
+  Object.assign(terrainOptions, createWindriseTerrainOptions(baseGrounds, [...regionMap.values()])),
+);
 // The fishing-area props of the regions in reach, each region's drawn once its data is in reach, as its ground is laid
 // Over the same reach
 const loadedFishingProps = computed(() =>
@@ -538,10 +538,10 @@ const settleTerrain = useSceneReady({
 defineExpose({
   areaWeather,
   gameClock,
+  laidRegionMap,
   regionChestMap,
   regionDataMap,
   regionDataProgress,
-  regionGroundMap,
   regionMaterialSourceMap,
   regionOculusMap,
   regionPuzzlePlaceMap,
@@ -578,7 +578,7 @@ defineExpose({
           :light-uniforms
           :origin
           :ramp-texture
-          :laid-grounds
+          :laid-region-map
           :shadow-reach="SHADOW_MAX_FAR"
           :terrain-options
           :terrain-worker-ground
@@ -639,10 +639,11 @@ defineExpose({
       :water-uniforms
     />
     <WorldWaterfalls :region-data-map :scene-export-map :water-uniforms />
-    <WorldRivers :light-uniforms :region-data-map :scene-export-map :sky-uniforms :water-uniforms />
+    <WorldRivers :is-world-ready :light-uniforms :region-data-map :scene-export-map :sky-uniforms :water-uniforms />
     <WorldLandmarks
       :get-ground-height="getCurrentGroundHeight"
       :hidden-kinds="hiddenLandmarkKinds"
+      :is-world-ready
       :kind-family-map="LandmarkKindWindrisePartFamilyMap"
       :landmark-collider
       :light-uniforms

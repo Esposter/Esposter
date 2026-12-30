@@ -13,6 +13,6 @@ export const startTestWorldGround = () => {
     windriseData: { ...tables.windriseData, baseGrounds: [{ base: 0, features: [], hills: [] }] },
   });
   const worldGroundStore = useWorldGroundStore();
-  worldGroundStore.start({ getIsInHomeRealm: () => false, getLaidGrounds: () => [], getRegionWaters: () => [] });
+  worldGroundStore.start({ getIsInHomeRealm: () => false, getLaidRegions: () => [], getRegionWaters: () => [] });
   return worldGroundStore;
 };

@@ -23,6 +23,7 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldReachStore } from "#src/store/world/reach";
 import { takeOne } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
@@ -108,6 +109,8 @@ describe(useWorldTalks, () => {
     const worldSessionStore = startTestWorldSession(sessionOverrides);
     startTestAdventureRank(GCG_OPEN_ADVENTURE_RANK);
     finishTestMainQuests(Number(GCG_TUTORIAL_QUEST_ID));
+    const worldReachStore = useWorldReachStore();
+    worldReachStore.start(() => ({ x: 0, z: 0 }));
     const worldScreenStore = useWorldScreenStore();
     vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(closeScreen);
     const talks = useWorldTalks(

@@ -23,6 +23,8 @@ import { OAK_BARK_PART, OAK_LEAF_PART } from "#src/services/windrise/constants";
 import { getWindrisePartColor } from "#src/services/windrise/getWindrisePartColor";
 import { getWindrisePartDetail } from "#src/services/windrise/getWindrisePartDetail";
 import { checkIsBuiltLandmark } from "#src/services/world/BuiltLandmark";
+import { ROCK_STAND_IN_BOXES } from "#src/services/world/constants";
+import { createStandInMesh } from "#src/services/world/createStandInMesh";
 import { getExportedLandmarkIds } from "#src/services/world/getExportedLandmarkIds";
 import {
   createBoxesGeometry,
@@ -33,13 +35,23 @@ import {
 } from "genshin-engine";
 import { Group } from "three";
 import { computed, onMounted, onUnmounted, watch } from "vue";
-import { SceneGroup, useSceneGroup, useSceneOwned } from "vue-threejs-headless";
+import {
+  SceneGroup,
+  SceneObject,
+  SceneRoot,
+  useSceneContext,
+  useSceneGroup,
+  useSceneOwned,
+} from "vue-threejs-headless";
 
 interface Props {
   // The world's ground at a point in its own coordinates, which each landmark stands on
   getGroundHeight: (x: number, z: number) => number;
   // The kinds a witness render draws in place of ours, which stay mounted, unseen
   hiddenKinds: LandmarkKind[];
+  // Whether the world is shown. Until it is, a rock of no size is drawn, whose drawing builds the program every rock is
+  // Drawn by, so the first region to arrive never waits on it
+  isWorldReady: boolean;
   // The witness family each kind's landmarks stand for, marked on their groups so a witness render draws ours of it
   kindFamilyMap?: Partial<Record<LandmarkKind, string>> | undefined;
   // What the body and the camera collide with, given each landmark as it arrives
@@ -112,11 +124,15 @@ const regionPalettes = computed(() => {
 // Once the scene holds its meshes, and lets go of each as it goes. The collider reads the group's matrices, so it is
 // Made here rather than reached through a template ref's readonly proxy
 const landmarksGroup = new Group();
+const { scene } = useSceneContext();
 useSceneGroup(landmarksGroup);
 const { own } = useSceneOwned();
 // One material for each kind of landmark, made once and shared by every landmark of it, each mesh carrying what tells
 // It from the rest: a building's part its surface, a tree's mesh how far its impostor has faded in over it
 const partMaterial = own(createToonMaterial({ isObjectSurface: true, lightUniforms, rampTexture }));
+const standInRockMesh = createStandInMesh(own(createBoxesGeometry(ROCK_STAND_IN_BOXES)), partMaterial);
+standInRockMesh.castShadow = true;
+standInRockMesh.receiveShadow = true;
 const treeMeshMask = createDitherFadeNode(createObjectFadeNode()).not();
 const barkMaterial = own(
   createToonMaterial({
@@ -178,6 +194,10 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <!-- Outside the landmarks' group, all of which the body collides with -->
+  <SceneRoot :object="scene">
+    <SceneObject :is-visible="!isWorldReady" :object="standInRockMesh" />
+  </SceneRoot>
   <SceneGroup v-for="{ isVisible, key, landmark, userData } of landmarkEntries" :key :is-visible :user-data>
     <WorldLandmarkTreeScene
       v-if="landmark.kind === LandmarkKind.Tree"
