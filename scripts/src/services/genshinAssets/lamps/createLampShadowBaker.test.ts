@@ -62,15 +62,21 @@ describe(createLampShadowBaker, () => {
   test("a wall that runs past a lamp shades only what lies ahead of it", () => {
     expect.hasAssertions();
 
-    // The wall stands along the lamp's way, two metres right of it, from far behind it to far ahead
+    // The wall stands along the lamp's way, right of it, from far behind it to far ahead, and at a distance no column
+    // Sees it on the edge between two steps from
+    const distance = 2.1;
     const wall = {
       geometry: new PlaneGeometry(100, 100),
-      matrices: [new Matrix4().makeRotationY(-Math.PI / 2).setPosition(2, 0, 0)],
+      matrices: [new Matrix4().makeRotationY(-Math.PI / 2).setPosition(distance, 0, 0)],
     };
-    const [row = []] = readRows(createLampShadowBaker([wall])(lamp));
+    const shadedRow = LIT_ROW.map((step, column) => {
+      // How far right of the lamp the column looks for each metre ahead
+      const across = (2 * column + 1) / LAMP_SHADOW_SIZE - 1;
+      return across > 0 ? Math.min(Math.ceil((distance / across / lamp.reach) * step), step) : step;
+    });
 
-    expect(row.slice(0, LAMP_SHADOW_SIZE / 2 + 1).every((step) => step === 255)).toBe(true);
-    // The square's right edge sees it as far ahead as it stands aside
-    expect(row.at(-1)).toBe(Math.ceil((2 / (1 - 1 / LAMP_SHADOW_SIZE) / lamp.reach) * 255));
+    expect(readRows(createLampShadowBaker([wall])(lamp))).toStrictEqual(
+      Array.from({ length: LAMP_SHADOW_SIZE }, () => shadedRow),
+    );
   });
 });
