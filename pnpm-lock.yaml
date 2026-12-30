@@ -233,8 +233,8 @@ catalogs:
       specifier: ^1.32.1
       version: 1.32.1
     '@huggingface/hub':
-      specifier: ^2.19.0
-      version: 2.19.0
+      specifier: ^2.19.1
+      version: 2.19.1
     '@huggingface/tokenizers':
       specifier: ^0.3.0
       version: 0.3.0
@@ -2325,7 +2325,7 @@ importers:
         version: 1.32.1
       '@huggingface/hub':
         specifier: 'catalog:'
-        version: 2.19.0
+        version: 2.19.1
       '@huggingface/transformers':
         specifier: 'catalog:'
         version: 4.4.0(@types/node@26.6.12)(onnxruntime-common@1.31.1)
@@ -2977,8 +2977,8 @@ packages:
   '@huggingface/blake3-jit@0.0.2':
     resolution: {integrity: sha512-Bq7B5qabyjrJfhBsl85Jd2QBtf+HzRD7h7A9GfN2lzrrsABhOa5evVPgzoCTxR7Ub0QFj7YDK1YkYRWBU25+2w==}
 
-  '@huggingface/hub@2.19.0':
-    resolution: {integrity: sha512-9wJ6joHwJJ7PnG/LBfuIJ7MDE46hilwQt18Z0F1EkHR8gcjNawYsS8fD9HQViTjL3LEayYlPhiwS/Rcws2Hccw==}
+  '@huggingface/hub@2.19.1':
+    resolution: {integrity: sha512-c1Tra5stj9iw+Hh6jYTxT1dLJvA67KrPhlvQ+KaDitVLSAnd7Gyl2Xsl/vy3+zU2xDb5lOMreuZjIy1iZ4aGWA==}
     engines: {node: '>=18'}
     hasBin: true
 
@@ -11858,7 +11858,7 @@ snapshots:
 
   '@huggingface/blake3-jit@0.0.2': {}
 
-  '@huggingface/hub@2.19.0':
+  '@huggingface/hub@2.19.1':
     dependencies:
       '@huggingface/tasks': 0.22.77
       '@huggingface/xetchunk-wasm': 0.2.0
