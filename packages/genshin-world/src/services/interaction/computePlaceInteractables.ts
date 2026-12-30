@@ -9,9 +9,4 @@ export const computePlaceInteractables = (
   id: string,
   place: { position: GroundPoint } | undefined,
   name: string,
-  getGroundHeight: (x: number, z: number) => number,
-): Interactable[] => {
-  if (!place) return [];
-  const { x, z } = place.position;
-  return [{ id, kind: InteractionKind.Use, name, position: { x, y: getGroundHeight(x, z), z } }];
-};
+): Interactable[] => (place ? [{ id, kind: InteractionKind.Use, name, position: place.position }] : []);

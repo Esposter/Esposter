@@ -10,14 +10,13 @@ import { InteractionKind } from "genshin-interface";
 export const computeOfferingInteractables = (
   offeringLandmarks: OfferingLandmark[],
   gameText: Readonly<Record<string, string>>,
-  getGroundHeight: (x: number, z: number) => number,
 ): Interactable[] =>
-  offeringLandmarks.map(({ id, offeringKind, position: { x, z } }) => {
+  offeringLandmarks.map(({ id, offeringKind, position }) => {
     const nameKey = OfferingKindNameKeyMap[offeringKind];
     return {
       id,
       kind: InteractionKind.Activate,
       name: nameKey === undefined ? "" : (gameText[nameKey] ?? ""),
-      position: { x, y: getGroundHeight(x, z), z },
+      position,
     };
   });

@@ -7,7 +7,6 @@ import { openShrineOfDepths } from "#src/services/puzzle/openShrineOfDepths";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { InteractionKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
@@ -21,22 +20,20 @@ export const useWorldShrines = () => {
   const worldTablesStore = useWorldTablesStore();
   const worldPuzzlesStore = useWorldPuzzlesStore();
   const { shrineMarkers } = storeToRefs(worldPuzzlesStore);
-  const worldGroundStore = useWorldGroundStore();
-  const { getGroundHeight } = worldGroundStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
   const { inventory } = storeToRefs(worldSessionStore);
   const { setInventory } = worldSessionStore;
   const shrineInteractables = computed<Interactable[]>(() =>
-    shrineMarkers.value.flatMap(({ id, position: { x, z }, shrine }): Interactable[] => {
+    shrineMarkers.value.flatMap(({ id, position, shrine }): Interactable[] => {
       if (
         shrine.isOpen ||
         !findShrineKeySource(worldTablesStore.shrineKeySources, shrine.region, inventory.value.items)
       )
         return [];
       const name = worldTablesStore.gameText[GameTextKey.ShrineOfDepths];
-      return [{ id, kind: InteractionKind.Open, name, position: { x, y: getGroundHeight(x, z), z } }];
+      return [{ id, kind: InteractionKind.Open, name, position }];
     }),
   );
   const openShrineById = (shrineId: string) => {

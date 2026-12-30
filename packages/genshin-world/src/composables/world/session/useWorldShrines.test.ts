@@ -12,7 +12,6 @@ import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { SHRINE_REGION_ID } from "#src/services/puzzle/constants";
 import { itemRooms } from "#src/store/session/itemRooms.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldPuzzlesStore } from "#src/store/world/puzzles";
 import { InteractionKind } from "genshin-interface";
 import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
@@ -43,7 +42,6 @@ describe(useWorldShrines, () => {
     rewardId: 2,
   };
   const GAME_TEXT: GameText = { ...ENGLISH_GAME_TEXT, [GameTextKey.ShrineOfDepths]: "Made-up Shrine" };
-  const GROUND_HEIGHT = 3;
   const SHRINE_ID = "id";
   const SHRINE_POSITION = { x: 1, z: 2 };
 
@@ -73,7 +71,6 @@ describe(useWorldShrines, () => {
     });
     const { puzzleChestPlaces } = storeToRefs(worldPuzzlesStore);
     const { shrineMarkers } = worldPuzzlesStore;
-    startTestWorldGround(GROUND_HEIGHT);
     const { openShrineById, shrineInteractables } = useWorldShrines();
     return { inventory, openShrineById, puzzleChestPlaces, setInventory, shrineInteractables, shrineMarkers };
   };
@@ -84,12 +81,7 @@ describe(useWorldShrines, () => {
     const { shrineInteractables } = setup(createBag([KEY_ITEM_ID, 1]), [KEY_SOURCE]);
 
     expect(shrineInteractables.value).toStrictEqual([
-      {
-        id: SHRINE_ID,
-        kind: InteractionKind.Open,
-        name: "Made-up Shrine",
-        position: { x: SHRINE_POSITION.x, y: GROUND_HEIGHT, z: SHRINE_POSITION.z },
-      },
+      { id: SHRINE_ID, kind: InteractionKind.Open, name: "Made-up Shrine", position: SHRINE_POSITION },
     ]);
   });
 

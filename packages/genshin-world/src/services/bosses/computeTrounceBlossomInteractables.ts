@@ -9,18 +9,16 @@ import { GameTextKey } from "genshin-text";
 export const computeTrounceBlossomInteractables = (
   trounceBlossoms: ReadonlyMap<string, TrounceBlossom>,
   gameText: Readonly<Record<string, string>>,
-  getGroundHeight: (x: number, z: number) => number,
   now: Temporal.Instant,
 ): Interactable[] =>
   [...trounceBlossoms].flatMap(([spawnKey, trounceBlossom]): Interactable[] => {
     if (!checkIsTrounceBlossomClaimable(trounceBlossom, now)) return [];
-    const { x, z } = trounceBlossom.place;
     return [
       {
         id: spawnKey,
         kind: InteractionKind.Claim,
         name: gameText[GameTextKey.TrounceBlossom] ?? "",
-        position: { x, y: getGroundHeight(x, z), z },
+        position: trounceBlossom.place,
       },
     ];
   });

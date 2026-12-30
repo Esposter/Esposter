@@ -29,7 +29,6 @@ import { startTestAdventureRank } from "#src/store/progression/adventureRank.fix
 import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
 import { startTestWorldParty } from "#src/store/progression/party.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { takeOne, waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
@@ -101,7 +100,6 @@ describe(useWorldOutcrops, () => {
         party: createParty([CHARACTER_ID]),
       }),
     );
-    startTestWorldGround();
     const enemyMap = new Map<string, Enemy>();
     const outcrops = useWorldOutcrops({ characterBody: new Object3D(), enemyMap, kitRandom: () => 0, placesMap });
     useEnemySpawns({

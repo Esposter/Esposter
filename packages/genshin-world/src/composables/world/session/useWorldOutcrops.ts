@@ -43,7 +43,6 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { useWorldGroundStore } from "#src/store/world/ground";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { watchImmediate } from "@vueuse/core";
@@ -77,8 +76,6 @@ export const useWorldOutcrops = ({
   const { party } = worldPartyStore;
   const worldFriendshipStore = useWorldFriendshipStore();
   const { friendshipLevels } = storeToRefs(worldFriendshipStore);
-  const worldGroundStore = useWorldGroundStore();
-  const { getGroundHeight } = worldGroundStore;
   const worldStatuesStore = useWorldStatuesStore();
   const { regionStatueProgressMap } = storeToRefs(worldStatuesStore);
   const worldAdventureRankStore = useWorldAdventureRankStore();
@@ -134,7 +131,7 @@ export const useWorldOutcrops = ({
     }),
   );
   const outcropInteractables = computed(() =>
-    computeOutcropInteractables(outcrops.value, placements.value, worldTablesStore.gameText, getGroundHeight),
+    computeOutcropInteractables(outcrops.value, placements.value, worldTablesStore.gameText),
   );
   // The claims F offers at a cleared outcrop's blossom, and the place they are offered at, none where the held resin
   // Affords none and no Fragile Resin can restore it

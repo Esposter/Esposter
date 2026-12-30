@@ -11,15 +11,17 @@ describe(computePlaceInteractables, () => {
   const NAME = "Crafting";
   const NO_SELECTION = { selectedId: "", windowStart: 0 };
   const place = { position: { x: 1, z: 2 } };
-  const interactables = computePlaceInteractables(ID, place, NAME, getGroundHeight);
-  const bench = { id: ID, kind: InteractionKind.Use, name: NAME, position: { x: 1, y: GROUND_HEIGHT, z: 2 } };
+  const interactables = computePlaceInteractables(ID, place, NAME);
+  const bench = { id: ID, kind: InteractionKind.Use, name: NAME, position: place.position };
 
   test("the place offers its prompt within reach", () => {
     expect.hasAssertions();
 
     const body = { x: 1, y: GROUND_HEIGHT, z: 2 };
 
-    expect(computeInteractionPrompts(interactables, body, NO_SELECTION).interactables).toStrictEqual([bench]);
+    expect(computeInteractionPrompts(interactables, body, NO_SELECTION, getGroundHeight).interactables).toStrictEqual([
+      bench,
+    ]);
   });
 
   test("the place offers no prompt out of reach", () => {
@@ -27,12 +29,14 @@ describe(computePlaceInteractables, () => {
 
     const body = { x: 1 + INTERACTION_REACH + 1, y: GROUND_HEIGHT, z: 2 };
 
-    expect(computeInteractionPrompts(interactables, body, NO_SELECTION).interactables).toStrictEqual([]);
+    expect(computeInteractionPrompts(interactables, body, NO_SELECTION, getGroundHeight).interactables).toStrictEqual(
+      [],
+    );
   });
 
   test("a place the record does not hold offers no prompt", () => {
     expect.hasAssertions();
 
-    expect(computePlaceInteractables(ID, undefined, NAME, getGroundHeight)).toStrictEqual([]);
+    expect(computePlaceInteractables(ID, undefined, NAME)).toStrictEqual([]);
   });
 });

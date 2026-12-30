@@ -36,7 +36,6 @@ import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { useWorldGroundStore } from "#src/store/world/ground";
 import { takeOne } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -66,8 +65,6 @@ export const useWorldTrounceBlossoms = ({
   const { register: registerInteraction } = worldInteractionStore;
   const worldFriendshipStore = useWorldFriendshipStore();
   const { friendshipLevels } = storeToRefs(worldFriendshipStore);
-  const worldGroundStore = useWorldGroundStore();
-  const { getGroundHeight } = worldGroundStore;
   const worldPartyStore = useWorldPartyStore();
   const { characters } = storeToRefs(worldPartyStore);
   const { party } = worldPartyStore;
@@ -76,12 +73,7 @@ export const useWorldTrounceBlossoms = ({
   const lastTeleportAts = shallowRef<ReadonlyMap<string, Temporal.Instant>>(savedState.lastTeleportAts);
   const claimPrompt = shallowRef<{ offers: BlossomClaimOffer[]; spawnKey: string }>();
   const trounceBlossomInteractables = computed(() =>
-    computeTrounceBlossomInteractables(
-      trounceBlossoms.value,
-      worldTablesStore.gameText,
-      getGroundHeight,
-      worldNow.value,
-    ),
+    computeTrounceBlossomInteractables(trounceBlossoms.value, worldTablesStore.gameText, worldNow.value),
   );
   const writeTrounceBlossom = (spawnKey: string, trounceBlossom: TrounceBlossom) => {
     trounceBlossoms.value = new Map(trounceBlossoms.value).set(spawnKey, trounceBlossom);

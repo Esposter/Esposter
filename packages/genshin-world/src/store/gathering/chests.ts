@@ -73,7 +73,6 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
       openedChestIds.value,
       dugChestIds.value,
       worldTablesStore.gameText,
-      getGroundHeight,
       lockSources.value,
     ),
   );

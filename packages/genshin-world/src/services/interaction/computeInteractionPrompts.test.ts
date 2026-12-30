@@ -3,6 +3,8 @@ import { INTERACTION_REACH, INTERACTION_WINDOW_SIZE } from "#src/services/intera
 import { createInteractable } from "#src/services/interaction/createInteractable.test";
 import { describe, expect, test } from "vitest";
 
+const getGroundHeight = () => 0;
+
 describe(computeInteractionPrompts, () => {
   const position = { x: 0, y: 0, z: 0 };
   const nearest = createInteractable("c", 0);
@@ -14,18 +16,31 @@ describe(computeInteractionPrompts, () => {
   test("rows what is in reach, nearest first and by id at one distance", () => {
     expect.hasAssertions();
 
-    expect(computeInteractionPrompts(interactables, position, { selectedId: "", windowStart: 0 })).toStrictEqual({
-      interactables: [nearest, first, second],
-      selectedId: nearest.id,
-      windowStart: 0,
-    });
+    expect(
+      computeInteractionPrompts(interactables, position, { selectedId: "", windowStart: 0 }, getGroundHeight),
+    ).toStrictEqual({ interactables: [nearest, first, second], selectedId: nearest.id, windowStart: 0 });
+  });
+
+  test("leaves out what stands out of reach over the ground beneath it", () => {
+    expect.hasAssertions();
+
+    const raised = { ...nearest, heightOffset: INTERACTION_REACH + 1 };
+    const NO_SELECTION = { selectedId: "", windowStart: 0 };
+
+    expect(computeInteractionPrompts([raised], position, NO_SELECTION, getGroundHeight).interactables).toStrictEqual(
+      [],
+    );
+    expect(
+      computeInteractionPrompts([nearest], position, NO_SELECTION, () => INTERACTION_REACH + 1).interactables,
+    ).toStrictEqual([]);
   });
 
   test("keeps the selection on its thing", () => {
     expect.hasAssertions();
 
     expect(
-      computeInteractionPrompts(interactables, position, { selectedId: second.id, windowStart: 0 }).selectedId,
+      computeInteractionPrompts(interactables, position, { selectedId: second.id, windowStart: 0 }, getGroundHeight)
+        .selectedId,
     ).toBe(second.id);
   });
 
@@ -33,7 +48,8 @@ describe(computeInteractionPrompts, () => {
     expect.hasAssertions();
 
     expect(
-      computeInteractionPrompts(interactables, position, { selectedId: outOfReach.id, windowStart: 0 }).selectedId,
+      computeInteractionPrompts(interactables, position, { selectedId: outOfReach.id, windowStart: 0 }, getGroundHeight)
+        .selectedId,
     ).toBe(nearest.id);
   });
 
@@ -45,8 +61,14 @@ describe(computeInteractionPrompts, () => {
     );
     const lastId = String(INTERACTION_WINDOW_SIZE);
 
-    expect(computeInteractionPrompts(rows, position, { selectedId: lastId, windowStart: 0 }).windowStart).toBe(1);
-    expect(computeInteractionPrompts(rows, position, { selectedId: "1", windowStart: 1 }).windowStart).toBe(1);
-    expect(computeInteractionPrompts(rows, position, { selectedId: "0", windowStart: 1 }).windowStart).toBe(0);
+    expect(
+      computeInteractionPrompts(rows, position, { selectedId: lastId, windowStart: 0 }, getGroundHeight).windowStart,
+    ).toBe(1);
+    expect(
+      computeInteractionPrompts(rows, position, { selectedId: "1", windowStart: 1 }, getGroundHeight).windowStart,
+    ).toBe(1);
+    expect(
+      computeInteractionPrompts(rows, position, { selectedId: "0", windowStart: 1 }, getGroundHeight).windowStart,
+    ).toBe(0);
   });
 });

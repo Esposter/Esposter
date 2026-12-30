@@ -12,18 +12,16 @@ export const computeOutcropInteractables = (
   outcrops: Outcrop[],
   placements: OutcropPlacement[],
   gameText: Readonly<Record<string, string>>,
-  getGroundHeight: (x: number, z: number) => number,
 ): Interactable[] =>
   outcrops.flatMap(({ kind, placeId, stage }): Interactable[] => {
     const place = placements.find(({ id }) => id === placeId);
     if (stage !== OutcropStage.Cleared || !place) return [];
-    const { x, z } = place.position;
     return [
       {
         id: String(placeId),
         kind: InteractionKind.Claim,
         name: gameText[OutcropKindNameKeyMap[kind]] ?? "",
-        position: { x, y: getGroundHeight(x, z), z },
+        position: place.position,
       },
     ];
   });

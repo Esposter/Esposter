@@ -15,7 +15,6 @@ import { MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldPickupsStore } from "#src/store/gathering/pickups";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { ID_SEPARATOR } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { assert, describe, expect, test, vi } from "vitest";
@@ -23,10 +22,19 @@ import { assert, describe, expect, test, vi } from "vitest";
 vi.mock(import("#src/services/gathering/readGatheringItems"));
 vi.mock(import("#src/services/gathering/readMondstadtGatheringPlaces"));
 
+const setUpPickups = (
+  regionMaterialSourceMap = new Map<RegionId, MaterialSourcePlace[]>(),
+  overrides: Partial<WorldSessionContext & WorldStaticTables> = {},
+) => {
+  const worldSessionStore = startTestWorldSession(overrides);
+  const worldPickupsStore = useWorldPickupsStore();
+  worldPickupsStore.start({ getRegionMaterialSourceMap: () => regionMaterialSourceMap });
+  return { worldPickupsStore, worldSessionStore };
+};
+
 describe(useWorldPickupsStore, () => {
   const SOURCE = { id: "a", position: { x: 1, z: 2 } };
   const MORA_COUNT = 1;
-  const GROUND_HEIGHT = 1;
   const material: MaterialData = {
     id: 1,
     materialType: MaterialType.Exchange,
@@ -36,18 +44,7 @@ describe(useWorldPickupsStore, () => {
     stackLimit: 99,
   };
 
-  const setUpPickups = (
-    regionMaterialSourceMap = new Map<RegionId, MaterialSourcePlace[]>(),
-    overrides: Partial<WorldSessionContext & WorldStaticTables> = {},
-  ) => {
-    const worldSessionStore = startTestWorldSession(overrides);
-    startTestWorldGround(GROUND_HEIGHT);
-    const worldPickupsStore = useWorldPickupsStore();
-    worldPickupsStore.start({ getRegionMaterialSourceMap: () => regionMaterialSourceMap });
-    return { worldPickupsStore, worldSessionStore };
-  };
-
-  test("the drops a source leaves are numbered from the drops placed before them and lie on the ground", () => {
+  test("the drops a source leaves are numbered from the drops placed before them and offered to pick up", () => {
     expect.hasAssertions();
 
     const { worldPickupsStore } = setUpPickups();
@@ -56,13 +53,10 @@ describe(useWorldPickupsStore, () => {
 
     expect({
       ids: worldPickupsStore.worldDrops.map(({ id }) => id),
-      positions: worldPickupsStore.pickUpInteractables.map(({ kind, position }) => [kind, position.y]),
+      kinds: worldPickupsStore.pickUpInteractables.map(({ kind }) => kind),
     }).toStrictEqual({
       ids: [`${SOURCE.id}${ID_SEPARATOR}0`, `${SOURCE.id}${ID_SEPARATOR}1`],
-      positions: [
-        [InteractionKind.PickUp, GROUND_HEIGHT],
-        [InteractionKind.PickUp, GROUND_HEIGHT],
-      ],
+      kinds: [InteractionKind.PickUp, InteractionKind.PickUp],
     });
   });
 

@@ -14,7 +14,11 @@ import { shallowRef } from "vue";
 // Window are handed on only when one of them changed, so a still player re-renders nothing. A press acts on the
 // Selected row, and while Interact stays held each interval picks up what a held F picks up. A row pressed itself is
 // Selected, as the wheel selects one, so the Interact tapped with it acts on that row
-export const useInteraction = (getInteractables: () => Interactable[], body: Object3D) => {
+export const useInteraction = (
+  getInteractables: () => Interactable[],
+  body: Object3D,
+  getGroundHeight: (x: number, z: number) => number,
+) => {
   const interactionPrompts = shallowRef<InteractionPrompts>({ interactables: [], selectedId: "", windowStart: 0 });
   let heldSeconds = 0;
   const readInteraction = (inputState: InputState, frameSeconds: number): Interactable | undefined => {
@@ -24,15 +28,17 @@ export const useInteraction = (getInteractables: () => Interactable[], body: Obj
       return undefined;
     }
 
-    let prompts = computeInteractionPrompts(interactables, body.position, interactionPrompts.value);
+    let prompts = computeInteractionPrompts(interactables, body.position, interactionPrompts.value, getGroundHeight);
     // The wheel steps the rows while more than one shows, and the camera is spared the notches it spent
     if (prompts.interactables.length > 1 && inputState.zoomSteps !== 0) {
       const selectedId = stepInteractionSelection(prompts, inputState.zoomSteps);
       inputState.zoomSteps = 0;
-      prompts = computeInteractionPrompts(interactables, body.position, {
-        selectedId,
-        windowStart: prompts.windowStart,
-      });
+      prompts = computeInteractionPrompts(
+        interactables,
+        body.position,
+        { selectedId, windowStart: prompts.windowStart },
+        getGroundHeight,
+      );
     }
 
     const { interactables: rows, selectedId, windowStart } = interactionPrompts.value;

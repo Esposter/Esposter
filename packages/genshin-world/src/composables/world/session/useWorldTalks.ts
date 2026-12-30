@@ -32,7 +32,6 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { useWorldGroundStore } from "#src/store/world/ground";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -63,8 +62,6 @@ export const useWorldTalks = ({
   // The offerings' progress, which decides whether the Souvenir Shop of the frostbearing tree is open
   offeringProgressMap: Readonly<Ref<ReadonlyMap<string, OfferingProgressSave>>>;
 }) => {
-  const worldGroundStore = useWorldGroundStore();
-  const { getGroundHeight } = worldGroundStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldReputationStore = useWorldReputationStore();
@@ -182,14 +179,13 @@ export const useWorldTalks = ({
         ? talkId
         : (getTalkOffers(questsOpen.value, questProgressMap.value, [id])[0]?.talkId ?? "");
       if (!spot || !residentTalkId) return [];
-      const { x, z } = spot.position;
       return [
         {
           bodyType: residentBodies.value[id] || undefined,
           id: residentTalkId,
           kind: InteractionKind.Talk,
           name: worldTablesStore.nameText[nameTextId] ?? "",
-          position: { x, y: getGroundHeight(x, z), z },
+          position: spot.position,
         },
       ];
     }),

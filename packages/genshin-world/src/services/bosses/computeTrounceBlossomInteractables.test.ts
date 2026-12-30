@@ -9,9 +9,7 @@ import { describe, expect, test } from "vitest";
 
 describe(computeTrounceBlossomInteractables, () => {
   const place = { x: 3, z: 4 };
-  const GROUND_HEIGHT = 5;
   const gameText = { [GameTextKey.TrounceBlossom]: "Test Blossom" };
-  const getGroundHeight = () => GROUND_HEIGHT;
   const now = Temporal.Instant.fromEpochMilliseconds(0);
   const SPAWN_KEY = v7();
 
@@ -25,18 +23,11 @@ describe(computeTrounceBlossomInteractables, () => {
       uniqueDropId: 1,
     };
 
-    expect(
-      computeTrounceBlossomInteractables(new Map([[SPAWN_KEY, unclaimed]]), gameText, getGroundHeight, now),
-    ).toStrictEqual([
-      { id: SPAWN_KEY, kind: InteractionKind.Claim, name: "Test Blossom", position: { x: 3, y: GROUND_HEIGHT, z: 4 } },
+    expect(computeTrounceBlossomInteractables(new Map([[SPAWN_KEY, unclaimed]]), gameText, now)).toStrictEqual([
+      { id: SPAWN_KEY, kind: InteractionKind.Claim, name: "Test Blossom", position: place },
     ]);
     expect(
-      computeTrounceBlossomInteractables(
-        new Map([[SPAWN_KEY, { ...unclaimed, claimedAts: [now] }]]),
-        gameText,
-        getGroundHeight,
-        now,
-      ),
+      computeTrounceBlossomInteractables(new Map([[SPAWN_KEY, { ...unclaimed, claimedAts: [now] }]]), gameText, now),
     ).toStrictEqual([]);
   });
 });

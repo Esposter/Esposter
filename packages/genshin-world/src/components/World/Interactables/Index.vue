@@ -22,6 +22,7 @@ import { BoxGeometry, CapsuleGeometry, Matrix4, Quaternion, SphereGeometry, Vect
 import { SceneObject, SceneRoot, useSceneOwned } from "vue-threejs-headless";
 
 interface Props {
+  getGroundHeight: (x: number, z: number) => number;
   // The drops and the residents in the world, each a row of the prompts
   interactables: Interactable[];
   lightUniforms: LightUniforms;
@@ -30,7 +31,7 @@ interface Props {
   sightScene: Scene;
 }
 
-const { interactables, lightUniforms, rampTexture } = defineProps<Props>();
+const { getGroundHeight, interactables, lightUniforms, rampTexture } = defineProps<Props>();
 const { own } = useSceneOwned();
 // A drop is a small sphere on the ground, a chest a box, and a resident a capsule scaled to its body type's shape
 const dropGeometry = own(new SphereGeometry(DROP_STAND_IN_RADIUS));
@@ -69,8 +70,8 @@ const rotation = new Quaternion();
 const writeStandIns = (mesh: InstancedMesh, sightProxy: InstancedMesh, rows: Interactable[], lift: number) => {
   mesh.count = rows.length;
   sightProxy.count = rows.length;
-  for (const [index, { position }] of rows.entries()) {
-    point.set(position.x, position.y + lift, position.z);
+  for (const [index, { heightOffset = 0, position }] of rows.entries()) {
+    point.set(position.x, getGroundHeight(position.x, position.z) + heightOffset + lift, position.z);
     mesh.setMatrixAt(index, matrix.compose(point, rotation, scale));
   }
   mesh.instanceMatrix.needsUpdate = true;
@@ -79,9 +80,9 @@ const writeStandIns = (mesh: InstancedMesh, sightProxy: InstancedMesh, rows: Int
 const writeResidentStandIns = (rows: Interactable[]) => {
   residentMesh.count = rows.length;
   residentSightProxy.count = rows.length;
-  for (const [index, { bodyType, position }] of rows.entries()) {
+  for (const [index, { bodyType, heightOffset = 0, position }] of rows.entries()) {
     const shape = getResidentShape(bodyType);
-    point.set(position.x, position.y + shape.height / 2, position.z);
+    point.set(position.x, getGroundHeight(position.x, position.z) + heightOffset + shape.height / 2, position.z);
     const radiusScale = shape.radius / PROVISIONAL_LOCOMOTION.capsuleRadius;
     residentScale.set(radiusScale, shape.height / PROVISIONAL_LOCOMOTION.capsuleHeight, radiusScale);
     residentMesh.setMatrixAt(index, matrix.compose(point, rotation, residentScale));
@@ -89,24 +90,21 @@ const writeResidentStandIns = (rows: Interactable[]) => {
   residentMesh.instanceMatrix.needsUpdate = true;
 };
 
-watchImmediate(
-  () => interactables,
-  (rows) => {
-    writeStandIns(
-      dropMesh,
-      dropSightProxy,
-      rows.filter(({ kind }) => kind === InteractionKind.PickUp).slice(0, INTERACTABLE_CAPACITY),
-      DROP_STAND_IN_RADIUS,
-    );
-    writeStandIns(
-      chestMesh,
-      chestSightProxy,
-      rows.filter(({ kind }) => kind === InteractionKind.Open).slice(0, CHEST_STAND_IN_CAPACITY),
-      CHEST_STAND_IN_SIZE / 2,
-    );
-    writeResidentStandIns(rows.filter(({ kind }) => kind === InteractionKind.Talk).slice(0, INTERACTABLE_CAPACITY));
-  },
-);
+watchImmediate([() => interactables, () => getGroundHeight], ([rows]) => {
+  writeStandIns(
+    dropMesh,
+    dropSightProxy,
+    rows.filter(({ kind }) => kind === InteractionKind.PickUp).slice(0, INTERACTABLE_CAPACITY),
+    DROP_STAND_IN_RADIUS,
+  );
+  writeStandIns(
+    chestMesh,
+    chestSightProxy,
+    rows.filter(({ kind }) => kind === InteractionKind.Open).slice(0, CHEST_STAND_IN_CAPACITY),
+    CHEST_STAND_IN_SIZE / 2,
+  );
+  writeResidentStandIns(rows.filter(({ kind }) => kind === InteractionKind.Talk).slice(0, INTERACTABLE_CAPACITY));
+});
 </script>
 
 <template>

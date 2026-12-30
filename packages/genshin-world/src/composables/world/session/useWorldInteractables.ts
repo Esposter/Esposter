@@ -42,8 +42,7 @@ import { storeToRefs } from "pinia";
 import { computed } from "vue";
 
 // Every prompt the world offers, joined from the sources that hold them and read beside the character's body: what is
-// In reach is listed, selected and acted on as the key is pressed. Each prompt stands on the ground beneath its point,
-// And a landmark's at the landmark's own height over that ground
+// In reach is listed, selected and acted on as the key is pressed
 export const useWorldInteractables = ({
   blacksmithPlace,
   characterBody,
@@ -81,13 +80,12 @@ export const useWorldInteractables = ({
   const domainArenaInteractables = computed<Interactable[]>(() => {
     if (!domainArena.value) return [];
     const { x, z } = domainArena.value.center;
-    const y = getGroundHeight(x, z);
     return [
       {
         id: DOMAIN_LEAVE_INTERACTABLE_ID,
         kind: InteractionKind.Activate,
         name: worldTablesStore.gameText[GameTextKey.DomainLeave],
-        position: { x: x - DOMAIN_ARENA_PROMPT_OFFSET, y, z },
+        position: { x: x - DOMAIN_ARENA_PROMPT_OFFSET, z },
       },
       ...(isDomainTreeRaised.value
         ? [
@@ -95,7 +93,7 @@ export const useWorldInteractables = ({
               id: DOMAIN_TREE_INTERACTABLE_ID,
               kind: InteractionKind.Activate,
               name: worldTablesStore.gameText[GameTextKey.PetrifiedTree],
-              position: { x: x + DOMAIN_ARENA_PROMPT_OFFSET, y, z },
+              position: { x: x + DOMAIN_ARENA_PROMPT_OFFSET, z },
             },
           ]
         : []),
@@ -105,12 +103,7 @@ export const useWorldInteractables = ({
   // Language
   const viewpointInteractables = computed<Interactable[]>(() =>
     archiveData.value
-      ? computeViewpointInteractables(
-          offeredViewpoints.value,
-          viewpointPlaceMap.value,
-          archiveData.value.textMap,
-          getGroundHeight,
-        )
+      ? computeViewpointInteractables(offeredViewpoints.value, viewpointPlaceMap.value, archiveData.value.textMap)
       : [],
   );
   const interactables = computed<Interactable[]>(() => {
@@ -119,16 +112,17 @@ export const useWorldInteractables = ({
     // The world's own placing stands on the ground
     const toLandmarkInteractable = (
       {
-        heightOffset = 0,
+        heightOffset,
         id,
-        position: { x, z },
+        position,
       }: Partial<Pick<JumpLandmark, "heightOffset">> & Pick<JumpLandmark, "id" | "position">,
       textKey: GameTextKey,
     ): Interactable => ({
+      heightOffset,
       id,
       kind: InteractionKind.Activate,
       name: worldTablesStore.gameText[textKey],
-      position: { x, y: getGroundHeight(x, z) + heightOffset, z },
+      position,
     });
     // The Spiral Abyss's entrance is offered on the key as the Moon Spire's, standing provisionally at the centre of
     // Cape Oath
@@ -152,11 +146,7 @@ export const useWorldInteractables = ({
       ...offeringInteractables.value,
       ...viewpointInteractables.value,
       abyssEntrance,
-      ...computeStatueInteractables(
-        unlockedLandmarks.value,
-        worldTablesStore.gameText[GameTextKey.StatueWorship],
-        getGroundHeight,
-      ),
+      ...computeStatueInteractables(unlockedLandmarks.value, worldTablesStore.gameText[GameTextKey.StatueWorship]),
       ...lockedJumpLandmarks.value.map((landmark) =>
         toLandmarkInteractable(landmark, computeJumpLandmarkTextKey(landmark)),
       ),
@@ -167,34 +157,25 @@ export const useWorldInteractables = ({
         CRAFTING_BENCH_INTERACTABLE_ID,
         worldTablesStore.craftingBenchPlace,
         worldTablesStore.gameText[GameTextKey.CraftingTitle],
-        getGroundHeight,
       ),
-      ...computeCookingStoveInteractables(
-        worldCookingStore.cookingStovePlace,
-        {
-          cooking: worldTablesStore.gameText[GameTextKey.CookingTitle],
-          processing: worldTablesStore.gameText[GameTextKey.ProcessingStart],
-        },
-        getGroundHeight,
-      ),
+      ...computeCookingStoveInteractables(worldCookingStore.cookingStovePlace, {
+        cooking: worldTablesStore.gameText[GameTextKey.CookingTitle],
+        processing: worldTablesStore.gameText[GameTextKey.ProcessingStart],
+      }),
       ...computePlaceInteractables(
         FORGE_INTERACTABLE_ID,
         blacksmithPlace.value,
         worldTablesStore.gameText[GameTextKey.ForgeTitle],
-        getGroundHeight,
       ),
       ...computeFishingInteractables({
         fishingPoints: fishingPointPlaces.value,
         gameText: worldTablesStore.gameText,
-        getHeight: getGroundHeight,
         isFishingOpen: isFishingOpen.value,
       }),
-      ...(homePotPoint.value
-        ? [computeHomePotInteractable(worldTablesStore.gameText, homePotPoint.value, getGroundHeight)]
-        : []),
+      ...(homePotPoint.value ? [computeHomePotInteractable(worldTablesStore.gameText, homePotPoint.value)] : []),
     ];
   });
-  const interaction = useInteraction(() => interactables.value, characterBody);
+  const interaction = useInteraction(() => interactables.value, characterBody, getGroundHeight);
   // A prompt's row pressed itself, by a tap or a click with the cursor shown: it is selected and Interact tapped
   const pressInteractable = (id: string) => {
     interaction.selectInteractable(id);

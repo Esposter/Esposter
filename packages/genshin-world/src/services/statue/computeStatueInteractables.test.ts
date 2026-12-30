@@ -10,7 +10,6 @@ describe(computeStatueInteractables, () => {
   test("f on a resonated statue opens the worship screen", () => {
     expect.hasAssertions();
 
-    const GROUND_HEIGHT = 3;
     const WORSHIP_NAME = "Worship Statue";
     const statue: StatueLandmark = {
       areaId: "areaId",
@@ -22,12 +21,13 @@ describe(computeStatueInteractables, () => {
       rotation: 0,
     };
 
-    expect(computeStatueInteractables([statue], WORSHIP_NAME, () => GROUND_HEIGHT)).toStrictEqual([
+    expect(computeStatueInteractables([statue], WORSHIP_NAME)).toStrictEqual([
       {
+        heightOffset: statue.heightOffset,
         id: "mondstadt-seven-statue-4",
         kind: InteractionKind.Activate,
         name: WORSHIP_NAME,
-        position: { x: 1, y: GROUND_HEIGHT + statue.heightOffset, z: 2 },
+        position: statue.position,
       },
     ]);
   });

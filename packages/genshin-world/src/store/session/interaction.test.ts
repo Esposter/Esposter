@@ -10,7 +10,7 @@ const createInteractable = (id: string, kind: InteractionKind): Interactable => 
   id,
   kind,
   name: "",
-  position: { x: 0, y: 0, z: 0 },
+  position: { x: 0, z: 0 },
 });
 
 describe(useWorldInteractionStore, () => {

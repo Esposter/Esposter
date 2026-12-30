@@ -14,8 +14,8 @@ describe(computeCookingStoveInteractables, () => {
   const NAMES = { cooking: "Cook", processing: "Process" };
   const NO_SELECTION = { selectedId: "", windowStart: 0 };
   const place: SceneGroupPlace = { position: { x: 1, z: 2 }, source: SceneGroupSource.ScenePoints };
-  const interactables = computeCookingStoveInteractables(place, NAMES, getGroundHeight);
-  const position = { x: 1, y: GROUND_HEIGHT, z: 2 };
+  const interactables = computeCookingStoveInteractables(place, NAMES);
+  const { position } = place;
   const stove = { id: COOKING_STOVE_INTERACTABLE_ID, kind: InteractionKind.Activate, name: NAMES.cooking, position };
   const processing = {
     id: COOKING_PROCESSING_INTERACTABLE_ID,
@@ -29,7 +29,7 @@ describe(computeCookingStoveInteractables, () => {
 
     const body = { x: 1, y: GROUND_HEIGHT, z: 2 };
 
-    const prompts = computeInteractionPrompts(interactables, body, NO_SELECTION).interactables;
+    const prompts = computeInteractionPrompts(interactables, body, NO_SELECTION, getGroundHeight).interactables;
 
     expect(prompts).toStrictEqual([processing, stove]);
   });
@@ -37,7 +37,7 @@ describe(computeCookingStoveInteractables, () => {
   test("a city with no stove offers none", () => {
     expect.hasAssertions();
 
-    expect(computeCookingStoveInteractables(undefined, NAMES, getGroundHeight)).toStrictEqual([]);
+    expect(computeCookingStoveInteractables(undefined, NAMES)).toStrictEqual([]);
   });
 
   test("a stove offers no prompt out of reach", () => {
@@ -45,6 +45,8 @@ describe(computeCookingStoveInteractables, () => {
 
     const body = { x: 1 + INTERACTION_REACH + 1, y: GROUND_HEIGHT, z: 2 };
 
-    expect(computeInteractionPrompts(interactables, body, NO_SELECTION).interactables).toStrictEqual([]);
+    expect(computeInteractionPrompts(interactables, body, NO_SELECTION, getGroundHeight).interactables).toStrictEqual(
+      [],
+    );
   });
 });

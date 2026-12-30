@@ -43,7 +43,6 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
 import { finishTestMainQuests } from "#src/store/progression/quests.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { useWorldMapStore } from "#src/store/world/map";
 import { takeOne } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
@@ -93,7 +92,6 @@ describe(useWorldTrounceBlossoms, () => {
   });
 
   const startClaimableBlossom = (blossom: TrounceBlossom) => {
-    startTestWorldGround();
     startTestWorldFriendship([{ exp: 0, level: 1 }]);
     const trounce = useWorldTrounceBlossoms(createTrounceOptions());
     trounce.trounceBlossoms.value = new Map<string, TrounceBlossom>([[SPAWN_KEY, blossom]]);
@@ -122,7 +120,6 @@ describe(useWorldTrounceBlossoms, () => {
 
     const abyssOnlyKind = takeOne([...enemyTables.enemyKindMap.values()].filter(({ id }) => !checkIsEnemyKindId(id)));
     const { events } = startEpochSession();
-    startTestWorldGround();
     startTestWorldFriendship();
     useWorldTrounceBlossoms({
       emitGrant: () => {},
@@ -146,7 +143,6 @@ describe(useWorldTrounceBlossoms, () => {
     expect.hasAssertions();
 
     const { events } = startEpochSession();
-    startTestWorldGround();
     startTestWorldFriendship();
     const { lastTeleportAts } = useWorldTrounceBlossoms(createTrounceOptions());
     events.emit("teleport", { heightOffset: 0, point: { x: -2390, z: -1560 }, yaw: 0 });
@@ -161,7 +157,6 @@ describe(useWorldTrounceBlossoms, () => {
     // The boss is defeated at the epoch in the Sea of Clouds, and the player jumps out of that area a second later
     const teleportedAt = epoch.add({ seconds: 1 });
     startEpochSession({ getWorldNow: () => teleportedAt });
-    startTestWorldGround();
     startTestWorldFriendship();
     const { lastTeleportAts, trounceBlossoms } = useWorldTrounceBlossoms(createTrounceOptions());
     trounceBlossoms.value = new Map<string, TrounceBlossom>([[SPAWN_KEY, createNormalBoss()]]);
@@ -188,7 +183,6 @@ describe(useWorldTrounceBlossoms, () => {
 
     const clock = createWorldClock(epoch.add({ hours: 1 }));
     startTestWorldSession({ catalogue, getWorldNow: clock.getWorldNow, worldNow: clock.worldNow });
-    startTestWorldGround();
     startTestWorldFriendship();
     const { trounceBlossomInteractables, trounceBlossoms } = useWorldTrounceBlossoms(createTrounceOptions());
     trounceBlossoms.value = new Map<string, TrounceBlossom>([
@@ -204,7 +198,7 @@ describe(useWorldTrounceBlossoms, () => {
         id: SPAWN_KEY,
         kind: InteractionKind.Claim,
         name: ENGLISH_GAME_TEXT[GameTextKey.TrounceBlossom],
-        position: { x: 1, y: 0, z: 2 },
+        position: { x: 1, z: 2 },
       },
     ]);
   });

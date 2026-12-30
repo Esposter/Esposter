@@ -30,7 +30,6 @@ import { useWorldArchiveStore } from "#src/store/progression/archive";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { useWorldGroundStore } from "#src/store/world/ground";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
@@ -42,7 +41,6 @@ import { computed, ref, shallowRef } from "vue";
 // Saved at once. The session starts it with the tables a drop is named from, and stops it as it unmounts
 export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const worldArchiveStore = useWorldArchiveStore();
-  const worldGroundStore = useWorldGroundStore();
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldSessionStore = useWorldSessionStore();
@@ -82,7 +80,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   // Each drop, named by its item, and each gathering point that stands now, named by its item, each standing on the
   // Ground beneath its point
   const pickUpInteractables = computed<Interactable[]>(() => {
-    const drops = worldDrops.value.map(({ id, itemId, position: { x, z } }) => ({
+    const drops = worldDrops.value.map(({ id, itemId, position }) => ({
       id,
       kind: InteractionKind.PickUp,
       name:
@@ -95,33 +93,24 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
               worldTablesStore.materialDataMap,
               worldTablesStore.reliquaryPieceEntryMap,
             ).name,
-      position: { x, y: worldGroundStore.getGroundHeight(x, z), z },
+      position,
     }));
     const now = worldSessionStore.worldNow;
     // An ore is struck until it breaks rather than picked up, so its points are left out of the pick ups
     const gatherings = gatheringPlaces.value.flatMap((place) => {
-      const {
-        id,
-        kind,
-        position: { x, z },
-      } = place;
+      const { id, kind, position } = place;
       if (kind in OreItemIdBreakPoiseMap) return [];
       const item = getStandingItem(place, now);
       if (!item) return [];
       return [
-        {
-          id,
-          kind: InteractionKind.PickUp,
-          name: toItemDefinition(item, worldTablesStore.nameText).name,
-          position: { x, y: worldGroundStore.getGroundHeight(x, z), z },
-        },
+        { id, kind: InteractionKind.PickUp, name: toItemDefinition(item, worldTablesStore.nameText).name, position },
       ];
     });
-    const sources = materialSources.value.map(({ id, kind, position: { x, z } }) => ({
+    const sources = materialSources.value.map(({ id, kind, position }) => ({
       id,
       kind: InteractionKind.PickUp,
       name: getItemDefinition(kind.itemId, worldTablesStore.nameText, worldTablesStore.materialDataMap).name,
-      position: { x, y: worldGroundStore.getGroundHeight(x, z), z },
+      position,
     }));
     return [...drops, ...gatherings, ...sources];
   });

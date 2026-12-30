@@ -16,7 +16,6 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { useWorldGroundStore } from "#src/store/world/ground";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { storeToRefs } from "pinia";
@@ -36,8 +35,6 @@ export const useWorldOfferings = ({
   offeringProgressMap: ShallowRef<ReadonlyMap<string, OfferingProgressSave>>;
 }) => {
   const worldTablesStore = useWorldTablesStore();
-  const worldGroundStore = useWorldGroundStore();
-  const { getGroundHeight } = worldGroundStore;
   const worldInteractionStore = useWorldInteractionStore();
   const { register: registerInteraction } = worldInteractionStore;
   const worldPickupsStore = useWorldPickupsStore();
@@ -49,7 +46,7 @@ export const useWorldOfferings = ({
   const { events, runInSession, setInventory, setWallet } = worldSessionStore;
   // Each offering in reach is a prompt on the ground beneath its point, named by its kind
   const offeringInteractables = computed(() =>
-    computeOfferingInteractables(offeringLandmarks.value, worldTablesStore.gameText, getGroundHeight),
+    computeOfferingInteractables(offeringLandmarks.value, worldTablesStore.gameText),
   );
   // Levels that fail to arrive are logged and the bag is left as it was
   // An offer whose levels arrive after its session has stopped offers nothing, since the stores it writes outlive the

@@ -12,18 +12,16 @@ export const computeViewpointInteractables = (
   viewpoints: readonly ArchiveViewpoint[],
   placeMap: ReadonlyMap<number, SceneGroupPlace>,
   textMap: Readonly<Record<string, string>>,
-  getGroundHeight: (x: number, z: number) => number,
 ): Interactable[] =>
   viewpoints.flatMap(({ id, nameTextId }) => {
     const place = placeMap.get(id);
     if (!place) return [];
-    const { x, z } = place.position;
     return [
       {
         id: getViewpointInteractableId(id),
         kind: InteractionKind.Activate,
         name: textMap[nameTextId] || "",
-        position: { x, y: getGroundHeight(x, z), z },
+        position: place.position,
       },
     ];
   });

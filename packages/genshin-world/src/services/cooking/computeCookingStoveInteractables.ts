@@ -10,11 +10,9 @@ import { InteractionKind } from "genshin-interface";
 export const computeCookingStoveInteractables = (
   place: SceneGroupPlace | undefined,
   names: { cooking: string; processing: string },
-  getGroundHeight: (x: number, z: number) => number,
 ): Interactable[] => {
   if (!place) return [];
-  const { x, z } = place.position;
-  const position = { x, y: getGroundHeight(x, z), z };
+  const { position } = place;
   return [
     { id: COOKING_STOVE_INTERACTABLE_ID, kind: InteractionKind.Activate, name: names.cooking, position },
     { id: COOKING_PROCESSING_INTERACTABLE_ID, kind: InteractionKind.Activate, name: names.processing, position },

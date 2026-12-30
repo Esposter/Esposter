@@ -12,6 +12,7 @@ describe("worldInteractablesScene", () => {
     const sightScene = new SightScene();
     const { scene, screen } = await mountScene(
       h(InteractablesScene, {
+        getGroundHeight: () => 0,
         interactables: [],
         lightUniforms: createLightUniforms(),
         rampTexture: new DataTexture(),

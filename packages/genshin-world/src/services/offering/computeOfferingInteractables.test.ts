@@ -11,7 +11,6 @@ describe(computeOfferingInteractables, () => {
   test("an offering appears at its map point", () => {
     expect.hasAssertions();
 
-    const GROUND_HEIGHT = 3;
     const offering: OfferingLandmark = {
       id: "offering-46466",
       kind: LandmarkKind.Offering,
@@ -19,12 +18,12 @@ describe(computeOfferingInteractables, () => {
       position: { x: 1, z: 2 },
     };
 
-    expect(computeOfferingInteractables([offering], ENGLISH_GAME_TEXT, () => GROUND_HEIGHT)).toStrictEqual([
+    expect(computeOfferingInteractables([offering], ENGLISH_GAME_TEXT)).toStrictEqual([
       {
         id: "offering-46466",
         kind: InteractionKind.Activate,
         name: ENGLISH_GAME_TEXT[GameTextKey.AmritaPool],
-        position: { x: 1, y: GROUND_HEIGHT, z: 2 },
+        position: offering.position,
       },
     ]);
   });

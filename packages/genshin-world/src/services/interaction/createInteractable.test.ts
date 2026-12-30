@@ -7,6 +7,6 @@ export const createInteractable = (
   id: string,
   x = 0,
   kind: InteractionKind = InteractionKind.PickUp,
-): Interactable => ({ id, kind, name: "", position: { x, y: 0, z: 0 } });
+): Interactable => ({ id, kind, name: "", position: { x, z: 0 } });
 
 describe.todo("createInteractable");

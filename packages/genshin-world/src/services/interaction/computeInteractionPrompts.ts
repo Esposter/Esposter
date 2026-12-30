@@ -8,18 +8,20 @@ import { MathUtils } from "three";
 // This frame's prompts from the last frame's: every thing within reach of the body, nearest first and two at one
 // Distance by id, so the rows hold still from frame to frame. The selection stays on its thing while it is in reach and
 // Falls to the first row once it leaves, and the window keeps its first row unless the selection has left it, then
-// Scrolls just far enough to show it again
+// Scrolls just far enough to show it again. A thing's height is read only once it is within reach across the ground
 export const computeInteractionPrompts = (
   interactables: Interactable[],
   position: Vector3Like,
   { selectedId, windowStart }: Pick<InteractionPrompts, "selectedId" | "windowStart">,
+  getGroundHeight: (x: number, z: number) => number,
 ): InteractionPrompts => {
   const reached: { distanceSquared: number; interactable: Interactable }[] = [];
   for (const interactable of interactables) {
-    const distanceSquared =
-      (interactable.position.x - position.x) ** 2 +
-      (interactable.position.y - position.y) ** 2 +
-      (interactable.position.z - position.z) ** 2;
+    const { heightOffset = 0 } = interactable;
+    const { x, z } = interactable.position;
+    const groundDistanceSquared = (x - position.x) ** 2 + (z - position.z) ** 2;
+    if (groundDistanceSquared > INTERACTION_REACH ** 2) continue;
+    const distanceSquared = groundDistanceSquared + (getGroundHeight(x, z) + heightOffset - position.y) ** 2;
     if (distanceSquared <= INTERACTION_REACH ** 2) reached.push({ distanceSquared, interactable });
   }
   const reachedInteractables = reached

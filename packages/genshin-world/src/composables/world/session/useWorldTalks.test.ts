@@ -23,7 +23,6 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { startTestWorldGround } from "#src/store/world/ground.fixture";
 import { takeOne } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { describe, expect, test, vi } from "vitest";
@@ -59,7 +58,6 @@ const useMondstadtTalks = async (adventureRank: number) => {
   const worldSessionStore = startTestWorldSession({ gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL });
   startTestAdventureRank(adventureRank);
   finishTestMainQuests(Number(GCG_TUTORIAL_QUEST_ID));
-  startTestWorldGround();
   const talks = useWorldTalks(talkOptions({ getResidents: () => residents }));
   worldSessionStore.markWorldReady();
   await flushReads();
@@ -112,7 +110,6 @@ describe(useWorldTalks, () => {
     finishTestMainQuests(Number(GCG_TUTORIAL_QUEST_ID));
     const worldScreenStore = useWorldScreenStore();
     vi.spyOn(worldScreenStore, "closeScreen").mockImplementation(closeScreen);
-    startTestWorldGround();
     const talks = useWorldTalks(
       talkOptions({ getCardGameExp: () => cardGameExp, getResidents: () => residents, ...talkOverrides }),
     );

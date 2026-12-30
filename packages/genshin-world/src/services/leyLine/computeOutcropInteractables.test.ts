@@ -16,8 +16,8 @@ describe(computeOutcropInteractables, () => {
 
     const cleared: Outcrop = { kind: OutcropKind.Revelation, placeId: 1, stage: OutcropStage.Cleared };
 
-    expect(computeOutcropInteractables([cleared], PLACEMENTS, GAME_TEXT, () => 2)).toStrictEqual([
-      { id: "1", kind: InteractionKind.Claim, name: "Blossom of Revelation", position: { x: 3, y: 2, z: 4 } },
+    expect(computeOutcropInteractables([cleared], PLACEMENTS, GAME_TEXT)).toStrictEqual([
+      { id: "1", kind: InteractionKind.Claim, name: "Blossom of Revelation", position: { x: 3, z: 4 } },
     ]);
   });
 
@@ -26,12 +26,7 @@ describe(computeOutcropInteractables, () => {
 
     for (const stage of [OutcropStage.Waiting, OutcropStage.Fighting, OutcropStage.Claimed])
       expect(
-        computeOutcropInteractables(
-          [{ kind: OutcropKind.Revelation, placeId: 1, stage }],
-          PLACEMENTS,
-          GAME_TEXT,
-          () => 0,
-        ),
+        computeOutcropInteractables([{ kind: OutcropKind.Revelation, placeId: 1, stage }], PLACEMENTS, GAME_TEXT),
       ).toStrictEqual([]);
   });
 });
