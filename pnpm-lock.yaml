@@ -305,8 +305,8 @@ catalogs:
       specifier: ^6.15.2
       version: 6.15.2
     '@pulumi/pulumi':
-      specifier: ^3.283.0
-      version: 3.283.0
+      specifier: ^3.284.0
+      version: 3.284.0
     '@standard-schema/spec':
       specifier: ^1.1.0
       version: 1.1.0
@@ -773,7 +773,7 @@ importers:
         version: 6.15.2(supports-color@10.2.2)(typescript@6.0.3)
       '@pulumi/pulumi':
         specifier: 'catalog:'
-        version: 3.283.0(supports-color@10.2.2)(typescript@6.0.3)
+        version: 3.284.0(supports-color@10.2.2)(typescript@6.0.3)
     devDependencies:
       '@esposter/configuration':
         specifier: workspace:*
@@ -5138,8 +5138,8 @@ packages:
   '@pulumi/github@6.15.2':
     resolution: {integrity: sha512-sCshNKm+3Qvd6Ua6S3+YR+hg+xwmMVsuAoJPuXYsw+MFBHhNS7RXAIKQZVszIoV1ykepV1kjhEVf/ahCYKHaPQ==}
 
-  '@pulumi/pulumi@3.283.0':
-    resolution: {integrity: sha512-AZZvc4MjSS2YoMpROdXl8nt5qYaFzZ39IMLMXMD5srLivckuS2LgQUIysgfqDs1t1scgtDRHGaAjLfvt3ZslXw==}
+  '@pulumi/pulumi@3.284.0':
+    resolution: {integrity: sha512-1T1qQO7gMeWGeMhV81EB9h92NYoHfgEGDT96f1SZ5Hwfp2mE7aeMQ0Kpv7sEfyABQu2Gc0YY9ANMJW3vcX761g==}
     engines: {node: '>=22'}
     peerDependencies:
       ts-node: '>= 7.0.1 < 12'
@@ -14485,7 +14485,7 @@ snapshots:
 
   '@pulumi/cloudflare@6.25.0(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
-      '@pulumi/pulumi': 3.283.0(supports-color@10.2.2)(typescript@6.0.3)
+      '@pulumi/pulumi': 3.284.0(supports-color@10.2.2)(typescript@6.0.3)
     transitivePeerDependencies:
       - supports-color
       - ts-node
@@ -14493,13 +14493,13 @@ snapshots:
 
   '@pulumi/github@6.15.2(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
-      '@pulumi/pulumi': 3.283.0(supports-color@10.2.2)(typescript@6.0.3)
+      '@pulumi/pulumi': 3.284.0(supports-color@10.2.2)(typescript@6.0.3)
     transitivePeerDependencies:
       - supports-color
       - ts-node
       - typescript
 
-  '@pulumi/pulumi@3.283.0(supports-color@10.2.2)(typescript@6.0.3)':
+  '@pulumi/pulumi@3.284.0(supports-color@10.2.2)(typescript@6.0.3)':
     dependencies:
       '@grpc/grpc-js': 1.14.7
       '@logdna/tail-file': 2.2.0
