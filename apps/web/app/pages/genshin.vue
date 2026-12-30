@@ -7,6 +7,6 @@ const { data: session } = await useAuthSession();
 
 <template>
   <NuxtLayout>
-    <Genshin :key="session?.user.id" />
+    <Genshin :key="session?.user.id ?? ''" />
   </NuxtLayout>
 </template>
