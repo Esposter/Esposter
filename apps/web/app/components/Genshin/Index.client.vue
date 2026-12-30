@@ -37,7 +37,7 @@ const {
   retryStart,
   serverClockOffsetMs,
   takeBack,
-} = await useGenshinSave();
+} = useGenshinSave();
 const { startPacksStallWarning } = useLoadingStallWarning(isDoorOpened, () => ({
   isLoaded: isLoaded.value,
   isOpeningShown: isOpeningShown.value,

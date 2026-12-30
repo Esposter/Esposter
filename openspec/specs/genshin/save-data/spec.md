@@ -8,6 +8,13 @@ The Genshin world's save as one object per signed-in player, written under a ses
 
 A signed-in player's save SHALL be held as one record under the session that most recently started the game, so that starting the game in a new session replaces the one before it.
 
+#### Scenario: The player changes with the page open
+
+- **WHEN** the player signs in, signs out or switches accounts
+- **THEN** the page starts a fresh world and save scope for the new player
+- **AND** any unsent account progress stays in the outgoing player's journal without starting an upload under the new identity
+- **AND** refreshing the session for the same player keeps the current world and lease
+
 #### Scenario: Starting the game in a second tab takes the lease
 
 - **GIVEN** the game is open in one tab for a signed-in player

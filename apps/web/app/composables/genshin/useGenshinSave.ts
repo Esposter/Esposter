@@ -13,9 +13,18 @@ import { createSingleFlight } from "#src/services/shared/createSingleFlight";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { parseJsonWithSchema } from "#src/services/shared/parseJsonWithSchema";
 import { checkIsTRPCConflict } from "#src/services/trpc/checkIsTRPCConflict";
+import { createErrorAlert } from "#src/services/trpc/createErrorAlert";
 import { useAlertStore } from "#src/store/alert";
 import { useConnectionStore } from "#src/store/realtime/connection";
-import { checkIsServer, getResult, getSynchronizedFunction, InvalidOperationError, Operation } from "@esposter/shared";
+import {
+  checkIsServer,
+  getResult,
+  getResultAsync,
+  getSynchronizedFunction,
+  InvalidOperationError,
+  noop,
+  Operation,
+} from "@esposter/shared";
 import {
   createStartingGenshinSave,
   EMPTY_GENSHIN_SAVE,
@@ -34,8 +43,11 @@ const takeBack = () => {
 // The start took, and the page waits on its loading screen until that start takes; signed out, it is this browser's
 // Copy. A change is saved on the clock's autosave cadence, at once after a grant, and when the page is left. The
 // Server's clock Is kept as an offset, which the world reads its timers by
-export const useGenshinSave = async () => {
+export const useGenshinSave = () => {
   const { $trpc } = useNuxtApp();
+  const session = useSessionData();
+  // The page is keyed by player. A late reply still belongs to the account that started this scope.
+  const accountUserId = session.value?.user.id ?? "";
   const { checkIsPending, executeMutation } = useMutation();
   const alertStore = useAlertStore();
   const { createAlert } = alertStore;
@@ -48,8 +60,6 @@ export const useGenshinSave = async () => {
   const isSaveLoaded = ref(false);
   const isStartRetrying = ref(false);
   const serverClockOffsetMs = ref(0);
-  // The account whose save the page plays, empty while it plays the browser's
-  let accountUserId = "";
   // The lease this page holds, empty while the page plays the browser's save, and the ETag of the blob as the last
   // Start Or save acknowledged it, which the next save is conditioned on
   let sessionId = "";
@@ -186,7 +196,8 @@ export const useGenshinSave = async () => {
   // And the ETag that save acknowledged, so the page never sends a save over one it has not heard back about
   const persist = createSingleFlight(async () => {
     const pending = syncSave();
-    if (!pending) return;
+    // Teardown can run after sign-out or a switch. Keep the outgoing journal, but never send it as the next player.
+    if (!pending || session.value?.user.id !== accountUserId) return;
     if (etag === undefined) {
       const missingEtagError = new InvalidOperationError(
         Operation.Update,
@@ -267,15 +278,7 @@ export const useGenshinSave = async () => {
         await persist();
       },
     );
-  // The account's save loads in the background, so the page is not held in setup while a start is retried. Its loading
-  // Screen waits on isSaveLoaded, and a failed start on isStartRetrying. The account is the one useReadData's session
-  // Names, since the client's own session is still pending on a direct load
-  const readAccountSave = (userId: string) => {
-    if (checkIsServer() || accountUserId) return;
-
-    accountUserId = userId;
-    getSynchronizedFunction(loadAccountSave)();
-  };
+  onMounted(() => getResultAsync(accountUserId ? loadAccountSave : readLocalSave).match(noop, createErrorAlert));
   if (!checkIsServer()) {
     // A session another sign-in replaced hears it on the person's user socket, which carries the replacing
     // Session's id to every tab of the person. One that does not hear it is refused by its next save instead
@@ -301,7 +304,6 @@ export const useGenshinSave = async () => {
     useEventListener(() => window, "pagehide", leave);
   }
 
-  await useReadData(readLocalSave, readAccountSave);
   // The world's save is its whole state, kept as the latest for the next save to send
   const onWorldSave = (save: GenshinSave) => {
     latestSave = save;

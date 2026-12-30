@@ -3,12 +3,14 @@ import type { StartGenshinResult } from "#server/services/genshin/startGenshin";
 import type { VueWrapper } from "@vue/test-utils";
 import type { GenshinSave } from "genshin-world/save";
 
+import { mountSuspendedInHost } from "#shared/test/mountSuspendedInHost.test";
 import { useGenshinSave } from "#src/composables/genshin/useGenshinSave";
+import GenshinPage from "#src/pages/genshin.vue";
 import { useSession } from "#src/services/auth/useSession.test";
 import { LocalStorageKey } from "#src/services/shared/LocalStorageKey";
 import { setupMswTrpc } from "#src/services/trpc/setupMswTrpc.test";
-import { noop } from "@esposter/shared";
-import { mountSuspended } from "@nuxt/test-utils/runtime";
+import { noop, waitForSynchronizedFunctions } from "@esposter/shared";
+import { mockComponent, mountSuspended } from "@nuxt/test-utils/runtime";
 import { TRPCError } from "@trpc/server";
 import { flushPromises } from "@vue/test-utils";
 import { EMPTY_GENSHIN_SAVE, MAX_UNLOCKED_LANDMARK_COUNT } from "genshin-world/save";
@@ -21,9 +23,19 @@ vi.mock(import("#src/services/shared/getWorkerTimers"), async () => ({
   getWorkerTimers: (await import("#src/services/shared/getWorkerTimersStandIn.test")).getWorkerTimersStandIn,
 }));
 
+// Observe the route's player lifetime without loading the renderer.
+const mountPlayer = vi.hoisted(() => vi.fn<() => void>());
+mockComponent("Genshin", {
+  setup() {
+    mountPlayer();
+    return () => h("div");
+  },
+});
+
 describe(useGenshinSave, () => {
   const { trpcMsw } = setupMswTrpc();
   const userId = v7();
+  const session = ref<null | { user: { id: string } }>(null);
   const sessionId = v7();
   const etag = "etag";
   const journalSave: GenshinSave = { ...EMPTY_GENSHIN_SAVE, adventureExp: 1 };
@@ -37,30 +49,28 @@ describe(useGenshinSave, () => {
     ...overrides,
   });
   const saveResult = () => ({ etag, serverNow: new Date(0).toISOString() });
-  // The page is mounted the way Genshin's page is, so its setup is held on the save and its lifecycle is the page's
   const mountGenshinSave = async () => {
-    const { promise, resolve } = Promise.withResolvers<Awaited<ReturnType<typeof useGenshinSave>>>();
+    const { promise, resolve } = Promise.withResolvers<ReturnType<typeof useGenshinSave>>();
     wrapper = await mountSuspended(
-      defineComponent({
-        async setup() {
-          resolve(await useGenshinSave());
-          return () => h("div");
-        },
+      defineComponent(() => {
+        resolve(useGenshinSave());
+        return () => h("div");
       }),
     );
     return promise;
   };
 
   beforeEach(() => {
-    // The client's session is still pending, as it is on a direct load, while the server's answer names the account
+    session.value = { user: { id: userId } };
     useSession.mockImplementation((fetcher?: unknown) =>
-      fetcher ? { data: ref({ user: { id: userId } }) } : ref({ data: null, isPending: true }),
+      fetcher ? { data: session } : computed(() => ({ data: session.value })),
     );
   });
 
   afterEach(() => {
     wrapper?.unmount();
     wrapper = undefined;
+    mountPlayer.mockReset();
     vi.restoreAllMocks();
     localStorage.clear();
   });
@@ -68,7 +78,7 @@ describe(useGenshinSave, () => {
   test("leaving as a guest stores the last change before teardown returns", async () => {
     expect.hasAssertions();
 
-    useSession.mockReturnValue({ data: ref(null) });
+    session.value = null;
     localStorage.setItem(LocalStorageKey.GenshinSave, JSON.stringify(EMPTY_GENSHIN_SAVE));
     const page = await mountGenshinSave();
     await until(page.isSaveLoaded).toBe(true);
@@ -80,14 +90,49 @@ describe(useGenshinSave, () => {
     expect(localStorage.getItem(LocalStorageKey.GenshinSave)).toBe(JSON.stringify(save));
   });
 
-  test("loads a signed-in page's account save while its own session is still pending", async () => {
+  test("the page starts a fresh save scope only when the player changes", async () => {
+    expect.hasAssertions();
+
+    // On a direct load the server already knows the account while the browser client is still pending.
+    useSession.mockImplementation((fetcher?: unknown) =>
+      fetcher ? { data: session } : ref({ data: null, isPending: true }),
+    );
+    const owners: string[] = [];
+    mountPlayer.mockImplementation(() => {
+      owners.push(session.value?.user.id ?? "");
+    });
+    wrapper = await mountSuspendedInHost(GenshinPage, { global: { stubs: { NuxtLayout: { template: "<slot />" } } } });
+    await flushPromises();
+    const otherUserId = v7();
+    session.value = { user: { id: userId } };
+    await nextTick();
+    session.value = { user: { id: otherUserId } };
+    await nextTick();
+    session.value = null;
+    await nextTick();
+    session.value = { user: { id: userId } };
+    await nextTick();
+
+    expect(owners).toStrictEqual([userId, otherUserId, "", userId]);
+  });
+
+  test("switching accounts journals the outgoing save without sending it as the next player", async () => {
     expect.hasAssertions();
 
     trpcMsw.genshin.startGenshin.mutation(() => startResult());
-    const genshinSave = await mountGenshinSave();
-    await until(genshinSave.isSaveLoaded).toBe(true);
+    const upload = vi.fn(saveResult);
+    trpcMsw.genshin.saveGenshin.mutation(upload);
+    const page = await mountGenshinSave();
+    await until(page.isSaveLoaded).toBe(true);
+    await flushPromises();
+    page.onWorldSave(journalSave);
+    session.value = { user: { id: v7() } };
+    wrapper?.unmount();
+    wrapper = undefined;
+    await waitForSynchronizedFunctions();
 
-    expect(genshinSave.initialSave.value).toStrictEqual(EMPTY_GENSHIN_SAVE);
+    expect(upload).not.toHaveBeenCalled();
+    expect(localStorage.getItem(LocalStorageKey.GenshinPending(userId, sessionId))).toBe(JSON.stringify(journalSave));
   });
 
   // A start whose response was lost is retried as the same start, so the server answers the attempt it already took

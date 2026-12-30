@@ -95,7 +95,7 @@ The page plays the save its start returned, and the world emits the whole save o
 
 ```mermaid
 flowchart TD
-  L["page loads"] --> S{"signed in?"}
+  L["page loads or player changes"] --> S{"signed in?"}
   S -->|"no"| G["the browser's save, or a new player's"]
   S -->|"yes"| ST["genshin.startGenshin, the offset from the call's midpoint"]
   ST -->|"fails: the loading screen holds, and the start is retried with backoff"| ST
@@ -117,12 +117,15 @@ flowchart TD
   VALID -->|"no"| KEEP["keep the last valid recovery copy"]
   VALID -->|"yes"| J["write genshin-pending:{userId}:{sessionId} when storage permits"]
   J --> READY
-  READY -->|"on a save request"| SV["one save at a time through genshin.saveGenshin"]
+  READY -->|"save requested for the same player"| SV["one save at a time through genshin.saveGenshin"]
+  READY -->|"player changed"| OUT["leave the recovery copy with its owner"]
   C -->|"pending as guest"| LS["localStorage under the same schema"]
   SV -->|"CONFLICT"| R["replaced: the page stops saving and offers to take the game back"]
   RP["replaceSession UserEvent, the replacing session's id"] -->|"not this session"| R
   R -->|"Take back reloads the page"| ST
 ```
+
+The world reads its initial save once. The route keys the game by the user ID from Nuxt's session, so a change of player disposes the old world and its start retries together. A refresh for the same user keeps both. The save scope captures that ID for its journal and checks the live session before uploading. On an account switch the outgoing scope can still write its own recovery copy.
 
 The page compares the latest save with the last acknowledged value in one place. Startup, save requests, page exit and upload replies all use that comparison. A successful journal write lets the page reuse the validated snapshot while its JSON is unchanged. A failed browser write leaves the previous copy intact and the next attempt retries storage. The upload can proceed in either case.
 
@@ -245,6 +248,7 @@ Paths relative to the repository root.
 | `packages/db/src/services/storage/decompressJsonBlob.ts`                               | the zstd decode every server reader of a JSON object shares                                                              |
 | `packages/db/src/services/storage/writeJsonBlob.ts`                                    | a write under conditions, returning its ETag and stored length                                                           |
 | `packages/db-schema/src/models/realtime/UserEvent.ts`                                  | the user socket's event union, with the `replaceSession` frame a start sends                                             |
+| `apps/web/app/pages/genshin.vue`                                                       | The game and its save scope mounted together for one player                                                              |
 | `apps/web/app/composables/genshin/useGenshinSave.ts`                                   | the page's save: start with retry, offset, autosave, grant, leaving, journal, guest merge                                |
 | `apps/web/app/services/shared/createSingleFlight.ts`                                   | one save in flight, and one trailing run for every call made meanwhile                                                   |
 | `apps/web/app/services/shared/parseJsonWithSchema.ts`                                  | the one parse of a stored save or journal: plain JSON, then the schema, or none                                          |
