@@ -28,7 +28,7 @@ import {
 import { parsePointLandmarkId } from "#src/services/world/parsePointLandmarkId";
 import { RegionIdSkyMap } from "#src/services/world/RegionIdSkyMap";
 import { jsonDateParse } from "@esposter/shared";
-import { fileByCell } from "genshin-engine";
+import { computeGroundDistance, fileByCell } from "genshin-engine";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { beforeAll, describe, expect, test } from "vitest";
@@ -61,20 +61,26 @@ describe("regionData", () => {
   test("no place stands more enemies than the draw holds", () => {
     expect.hasAssertions();
 
-    const places = loadedRegions.flatMap(({ enemyCamps }) =>
-      enemyCamps.flatMap(({ members }) => members.map(({ position }) => position)),
-    );
-    const getNearPlaces = fileByCell(places, (place) => ({
-      maxX: place.x + ENEMY_CAMP_REACH,
-      maxZ: place.z + ENEMY_CAMP_REACH,
-      minX: place.x - ENEMY_CAMP_REACH,
-      minZ: place.z - ENEMY_CAMP_REACH,
-    }));
-    const standingCounts = places.map(
-      (centre) =>
-        getNearPlaces(centre.x, centre.z).filter(
-          (place) => Math.hypot(place.x - centre.x, place.z - centre.z) <= ENEMY_CAMP_REACH,
-        ).length,
+    const camps = loadedRegions.flatMap(({ enemyCamps }) => enemyCamps);
+    const getNearCamps = fileByCell(camps, ({ members }) => {
+      const xs = members.map(({ position }) => position.x);
+      const zs = members.map(({ position }) => position.z);
+      return {
+        maxX: Math.max(...xs) + ENEMY_CAMP_REACH,
+        maxZ: Math.max(...zs) + ENEMY_CAMP_REACH,
+        minX: Math.min(...xs) - ENEMY_CAMP_REACH,
+        minZ: Math.min(...zs) - ENEMY_CAMP_REACH,
+      };
+    });
+    // A camp spawns whole once any one of its members is in reach, so each camp in reach counts all of its members
+    const standingCounts = camps.flatMap(({ members }) =>
+      members.map(({ position: centre }) =>
+        getNearCamps(centre.x, centre.z)
+          .filter((camp) =>
+            camp.members.some(({ position }) => computeGroundDistance(position, centre) <= ENEMY_CAMP_REACH),
+          )
+          .reduce((total, camp) => total + camp.members.length, 0),
+      ),
     );
 
     expect(Math.max(...standingCounts)).toBeLessThanOrEqual(ENEMY_CAPACITY);
