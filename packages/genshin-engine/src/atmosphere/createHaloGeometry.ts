@@ -9,8 +9,16 @@ import {
   HALO_RADIUS,
 } from "#src/atmosphere/constants";
 import { HaloAttributeSizeMap } from "#src/atmosphere/HaloAttributeSizeMap";
+import { writeQuadIndices } from "#src/kits/writeQuadIndices";
 import { HaloAttribute } from "#src/models/atmosphere/HaloAttribute";
-import { BufferGeometry, InterleavedBuffer, InterleavedBufferAttribute, Quaternion, Vector3 } from "three";
+import {
+  BufferAttribute,
+  BufferGeometry,
+  InterleavedBuffer,
+  InterleavedBufferAttribute,
+  Quaternion,
+  Vector3,
+} from "three";
 
 interface HaloShape {
   // Each quad's corners round it, in shares of the ways to its right and its top
@@ -53,56 +61,13 @@ const HALO_ATTRIBUTES = Object.values(HaloAttribute);
 // Light and fades and its kind's own measures, all in one buffer, since the GPU takes only a few. A disc that faces the
 // Camera is never seen edge on, and so never fades as it would be
 export const createHaloGeometry = (haloGroups: readonly HaloGroup[]): BufferGeometry => {
-  const indices: number[] = [];
-  const vertices: number[] = [];
+  const quadCount = haloGroups.reduce(
+    (sum, { halos, material: { beam } }) => sum + halos.length * (beam ? BEAM_SHAPE : DISC_SHAPE).rights.length,
+    0,
+  );
+  const indices = new Uint32Array(quadCount * 6);
   const stride = Object.values(HaloAttributeSizeMap).reduce((sum, size) => sum + size, 0);
-  const centre = new Vector3();
-  const right = new Vector3();
-  const rotation = new Quaternion();
-  const size = new Vector3();
-  const up = new Vector3();
-  for (const {
-    halos,
-    material: { beam, farFade = HALO_ENDLESS_FADE, isCovering, isFacing },
-  } of haloGroups) {
-    const { corners, origin, rights, up: shapeUp } = beam ? BEAM_SHAPE : DISC_SHAPE;
-    const { baseLight, rampOffset, rampScale, streakLight, streakScale } = beam ?? NO_BEAM;
-    const kind = [beam, isCovering, isFacing].map((flag) => (flag ? 1 : 0));
-    for (const halo of halos) {
-      if (isFacing) rotation.identity();
-      else rotation.fromArray(halo.rotation);
-      size.fromArray(halo.scale);
-      centre.fromArray(halo.position).add(up.copy(origin).multiply(size).applyQuaternion(rotation));
-      up.copy(shapeUp).multiply(size).applyQuaternion(rotation);
-      for (const shapeRight of rights) {
-        right.copy(shapeRight).multiply(size).applyQuaternion(rotation);
-        const first = vertices.length / stride;
-        for (const corner of corners) {
-          const attributeValues: Record<HaloAttribute, readonly number[]> = {
-            [HaloAttribute.Beam]: [baseLight, rampOffset, rampScale, streakLight],
-            [HaloAttribute.Color]: [...halo.color, halo.opacity],
-            [HaloAttribute.Corner]: corner,
-            [HaloAttribute.Fade]: [
-              halo.nearFade.start,
-              halo.nearFade.length,
-              halo.sizeFade.start,
-              halo.sizeFade.length,
-            ],
-            [HaloAttribute.FarFade]: [farFade.start, farFade.length],
-            [HaloAttribute.Kind]: kind,
-            [HaloAttribute.Position]: centre.toArray(),
-            [HaloAttribute.Right]: right.toArray(),
-            [HaloAttribute.Softness]: [halo.depthFade, isFacing ? 0 : halo.edgeFade, halo.hazeShare, halo.edgePower],
-            [HaloAttribute.StreakScale]: [streakScale],
-            [HaloAttribute.Up]: up.toArray(),
-          };
-          for (const attribute of HALO_ATTRIBUTES) vertices.push(...attributeValues[attribute]);
-        }
-        indices.push(first, first + 1, first + 2, first, first + 2, first + 3);
-      }
-    }
-  }
-  const buffer = new InterleavedBuffer(new Float32Array(vertices), stride);
+  const buffer = new InterleavedBuffer(new Float32Array(quadCount * 4 * stride), stride);
   const geometry = new BufferGeometry();
   let offset = 0;
   for (const attribute of HALO_ATTRIBUTES) {
@@ -110,6 +75,69 @@ export const createHaloGeometry = (haloGroups: readonly HaloGroup[]): BufferGeom
     geometry.setAttribute(attribute, new InterleavedBufferAttribute(buffer, attributeSize, offset));
     offset += attributeSize;
   }
-  geometry.setIndex(indices);
+  geometry.setIndex(new BufferAttribute(indices, 1));
+  const beams = geometry.getAttribute(HaloAttribute.Beam);
+  const colors = geometry.getAttribute(HaloAttribute.Color);
+  const cornerPlaces = geometry.getAttribute(HaloAttribute.Corner);
+  const fades = geometry.getAttribute(HaloAttribute.Fade);
+  const farFades = geometry.getAttribute(HaloAttribute.FarFade);
+  const kinds = geometry.getAttribute(HaloAttribute.Kind);
+  const positions = geometry.getAttribute(HaloAttribute.Position);
+  const quadRights = geometry.getAttribute(HaloAttribute.Right);
+  const softnesses = geometry.getAttribute(HaloAttribute.Softness);
+  const streakScales = geometry.getAttribute(HaloAttribute.StreakScale);
+  const quadUps = geometry.getAttribute(HaloAttribute.Up);
+  const centre = new Vector3();
+  const right = new Vector3();
+  const rotation = new Quaternion();
+  const size = new Vector3();
+  const up = new Vector3();
+  let quad = 0;
+  let vertex = 0;
+  for (const {
+    halos,
+    material: { beam, farFade = HALO_ENDLESS_FADE, isCovering, isFacing },
+  } of haloGroups) {
+    const { corners, origin, rights, up: shapeUp } = beam ? BEAM_SHAPE : DISC_SHAPE;
+    const { baseLight, rampOffset, rampScale, streakLight, streakScale } = beam ?? NO_BEAM;
+    for (const {
+      color: [red, green, blue],
+      depthFade,
+      edgeFade,
+      edgePower,
+      hazeShare,
+      nearFade,
+      opacity,
+      position,
+      rotation: haloRotation,
+      scale,
+      sizeFade,
+    } of halos) {
+      if (isFacing) rotation.identity();
+      else rotation.fromArray(haloRotation);
+      size.fromArray(scale);
+      centre.fromArray(position).add(up.copy(origin).multiply(size).applyQuaternion(rotation));
+      up.copy(shapeUp).multiply(size).applyQuaternion(rotation);
+      for (const shapeRight of rights) {
+        right.copy(shapeRight).multiply(size).applyQuaternion(rotation);
+        writeQuadIndices(indices, quad * 6, vertex);
+        for (const [x, y] of corners) {
+          beams.setXYZW(vertex, baseLight, rampOffset, rampScale, streakLight);
+          colors.setXYZW(vertex, red, green, blue, opacity);
+          cornerPlaces.setXY(vertex, x, y);
+          fades.setXYZW(vertex, nearFade.start, nearFade.length, sizeFade.start, sizeFade.length);
+          farFades.setXY(vertex, farFade.start, farFade.length);
+          kinds.setXYZ(vertex, beam ? 1 : 0, isCovering ? 1 : 0, isFacing ? 1 : 0);
+          positions.setXYZ(vertex, centre.x, centre.y, centre.z);
+          quadRights.setXYZ(vertex, right.x, right.y, right.z);
+          softnesses.setXYZW(vertex, depthFade, isFacing ? 0 : edgeFade, hazeShare, edgePower);
+          streakScales.setX(vertex, streakScale);
+          quadUps.setXYZ(vertex, up.x, up.y, up.z);
+          vertex++;
+        }
+        quad++;
+      }
+    }
+  }
   return geometry;
 };
