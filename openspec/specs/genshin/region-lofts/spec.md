@@ -4,6 +4,15 @@ A region drawn from the game's own placements: its buildings, streets, viaducts,
 
 ## Requirements
 
+### Requirement: The worker accepts only supported region records
+
+The worker SHALL select the builder for ground cuts or lofts before reading the record.
+
+#### Scenario: An unknown name reaches the worker
+
+- **WHEN** a message names an unsupported record, including an inherited property name
+- **THEN** the worker reports an error without fetching data or posting a result
+
 ### Requirement: Every part stands where the game places it
 
 A region with a lofts record SHALL draw each of its parts at every place the game places that part, at the game's position, turn and scale.

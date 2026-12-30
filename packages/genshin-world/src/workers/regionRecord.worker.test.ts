@@ -1,6 +1,5 @@
 import type { BuiltRegionRecords } from "#src/models/world/BuiltRegionRecords";
 import type { LoftsRecord } from "#src/models/world/LoftsRecord";
-import type { RegionRecordRequest } from "#src/models/world/RegionRecordRequest";
 
 import { BuiltRegionRecordName } from "#src/models/world/BuiltRegionRecordName";
 import { readGameDataObject } from "#src/services/data/readGameDataObject";
@@ -18,11 +17,11 @@ describe("regionRecordWorker", () => {
   const reportError = vi.fn<(error: Error) => void>();
   // The worker sets its message handler as `self.onmessage`, read off the stubbed global the test gives it
   const worker: {
-    onmessage?: (event: MessageEvent<RegionRecordRequest>) => Promise<void>;
+    onmessage?: (event: MessageEvent<unknown>) => Promise<void>;
     postMessage: typeof postMessage;
     reportError: typeof reportError;
   } = { postMessage, reportError };
-  const receive = async (name: BuiltRegionRecordName): Promise<void> => {
+  const receive = async (name: string): Promise<void> => {
     assert.exists(worker.onmessage);
     await worker.onmessage(new MessageEvent("message", { data: { name, url: URL } }));
   };
@@ -88,6 +87,16 @@ describe("regionRecordWorker", () => {
       { column: 1, columnCount: 1, depths, row: 3, spacing: 4 },
       { transfer: [depths.buffer] },
     );
+  });
+
+  test.each(["unknown", "toString"])("rejects an unsupported record name before fetching it (%s)", async (name) => {
+    expect.hasAssertions();
+
+    await receive(name);
+
+    expect(readGameDataObject).not.toHaveBeenCalled();
+    expect(postMessage).not.toHaveBeenCalled();
+    expect(reportError).toHaveBeenCalledTimes(1);
   });
 
   test("raises a record that fails its check as its own error", async () => {

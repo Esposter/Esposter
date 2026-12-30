@@ -17,7 +17,9 @@ flowchart TD
   HALVE --> TRY
   OK -->|"yes"| COL["Painted by the piece's own texels: its colour, its colour looking up, its light"]
   COL --> REC["regions/&lt;region&gt;/lofts: each mesh's lofts and every place it stands"]
-  REC -->|"read as the region comes within reach"| WORK["A worker of its own: the record checked, each part's surface built"]
+  REC -->|"region comes within reach"| KIND{"supported worker record?"}
+  KIND -->|"no"| ERR["report a worker error before fetching"]
+  KIND -->|"yes"| WORK["A worker of its own: the record checked, each part's surface built"]
   WORK -->|"arrays handed over, a share of each frame"| MESH["Batched meshes of the parts, those that glow and those that shine apart"]
   LAMPS["The region's lamps"] -->|"light, by the hour,"| MESH
   WORK --> COLL["The collider's placed copies"]
@@ -94,7 +96,7 @@ Evaluated at each of the star's points in Zapolyarny Palace's picture, it follow
 | `scripts/src/services/genshinAssets/fit/createCoverMaskReader.ts`     | Where a material lets its snow lie                                  |
 | `packages/genshin-engine/src/kits/architecture/computeLoftSurface.ts` | Lofts as a flat-lit surface                                         |
 | `packages/genshin-engine/src/renderer/createPlacedMeshFiller.ts`      | Every placement in one batched mesh, filled a shape at a time       |
-| `packages/genshin-world/src/workers/regionRecord.worker.ts`           | A region's record read, checked and built off the main thread       |
+| `packages/genshin-world/src/workers/regionRecord.worker.ts`           | Selects the ground cuts or lofts builder before fetching the record |
 | `packages/genshin-world/src/services/world/toPlacedLofts.ts`          | A record as its shapes and their places                             |
 | `scripts/src/services/genshinAssets/fit/createShineReader.ts`         | The light a crystal or a lamp's glass gives off at a point of it    |
 | `scripts/src/services/genshinAssets/fit/createIceReader.ts`           | The ice under a crystal's surface                                   |
