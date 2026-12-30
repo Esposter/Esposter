@@ -1,6 +1,6 @@
 // Each vertex's normal over an indexed surface, the mean of its triangles' by their areas, as three's own
-// `computeVertexNormals` gives, but read and written as plain numbers, several times faster over a sculpture's
-// Thousands of corners
+// `computeVertexNormals` gives, but read and written as plain numbers, which its bench times against three's.
+// Each element is indexed directly, since the engine's `takeOne` costs several times the loop around it
 export const computeSurfaceNormals = (positions: Float32Array, indices: Uint32Array): Float32Array => {
   const normals = new Float32Array(positions.length);
   const read = (offset: number): number => positions[offset] ?? 0;

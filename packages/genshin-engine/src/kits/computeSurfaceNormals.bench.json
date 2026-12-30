@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "filepath": "src/kits/computeSurfaceNormals.bench.ts",
+      "groups": [
+        {
+          "benchmarks": [
+            {
+              "mean": 0.017138850000001607,
+              "name": "plain numbers",
+              "p99": 0.03989239999997749,
+              "rme": 4.1334636102208915,
+              "sampleCount": 200
+            },
+            {
+              "mean": 0.03136344500000107,
+              "name": "native",
+              "p99": 0.059677580000015364,
+              "rme": 2.830796223286881,
+              "sampleCount": 200
+            }
+          ],
+          "fullName": "computeSurfaceNormals > 16 segments"
+        },
+        {
+          "benchmarks": [
+            {
+              "mean": 0.9473719599999837,
+              "name": "plain numbers",
+              "p99": 1.7872656200001102,
+              "rme": 3.170711418213137,
+              "sampleCount": 200
+            },
+            {
+              "mean": 1.8959747199999983,
+              "name": "native",
+              "p99": 2.0488305599999705,
+              "rme": 0.3077170953862449,
+              "sampleCount": 200
+            }
+          ],
+          "fullName": "computeSurfaceNormals > 128 segments"
+        }
+      ]
+    }
+  ]
+}
