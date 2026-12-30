@@ -25,7 +25,6 @@ import {
   getTerrainTileBounds,
   getTerrainTileLevel,
   MAX_TILE_ATTEMPTS,
-  TERRAIN_LAYER,
 } from "genshin-engine";
 import { Mesh } from "three";
 import { toValue, watch } from "vue";
@@ -59,7 +58,7 @@ export const useTerrainResidency = ({
 }) => {
   const { cellsPerSide, finestTileSize } = terrainOptions;
   const { own } = useSceneOwned();
-  // The rings past the shadows' reach are one mesh a level, made as the level's first tile arrives: a far tile is
+  // The rings past the shadows' reach are a few meshes a level, made as the level's first tile arrives: a far tile is
   // Written into its level's ring as it arrives and freed from it as it leaves, so the frame never rebuilds a ring, and
   // The streamer holds the far tile by its key alone. Beside each ring, the tiles the view draws in it this frame
   const ringMap = new Map<number, TerrainRing>();
@@ -68,11 +67,9 @@ export const useTerrainResidency = ({
     const heldRing = ringMap.get(level);
     if (heldRing) return heldRing;
     const ring = own(createTerrainRing(terrainOptions, tileIndices, terrainMaterial));
-    ring.mesh.receiveShadow = true;
-    ring.mesh.layers.enable(TERRAIN_LAYER);
     ringMap.set(level, ring);
     ringDrawnKeysMap.set(level, []);
-    tileGroup.add(ring.mesh);
+    tileGroup.add(ring.group);
     return ring;
   };
   // The tiles asked for again while the streamer still held them, each built over a ground that arrived under it since,

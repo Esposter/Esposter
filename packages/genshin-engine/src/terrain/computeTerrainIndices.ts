@@ -1,10 +1,10 @@
-const MAX_UINT16_VERTEX_COUNT = 2 ** 16;
+import { createTerrainIndexArray } from "#src/terrain/createTerrainIndexArray";
+
 // The triangles of one tile's grid, which every tile shares since every tile is the same grid: two per cell, each
-// Wound counter-clockwise seen from above. Indices are sixteen-bit while a tile's vertices fit them, and 32-bit past
+// Wound counter-clockwise seen from above
 export const computeTerrainIndices = (cellsPerSide: number): Uint16Array | Uint32Array => {
   const side = cellsPerSide + 1;
-  const indexCount = cellsPerSide * cellsPerSide * 6;
-  const indices = side * side > MAX_UINT16_VERTEX_COUNT ? new Uint32Array(indexCount) : new Uint16Array(indexCount);
+  const indices = createTerrainIndexArray(cellsPerSide * cellsPerSide * 6, side * side);
   let cursor = 0;
   for (let row = 0; row < cellsPerSide; row++)
     for (let column = 0; column < cellsPerSide; column++) {

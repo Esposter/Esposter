@@ -1,7 +1,7 @@
-// Writes the index of the tiles a ring draws, each tile's vertices numbered from its ordinal in the ring times the
-// Vertices a tile has, and returns how many indices it wrote, which is what the ring draws from the front of the index
+// Writes the index of the tiles a block draws, each tile's vertices numbered from its ordinal in the block times the
+// Vertices a tile has, and returns how many indices it wrote, which is what the block draws from the front of the index
 export const writeTerrainRingIndices = (
-  ringIndices: Uint32Array,
+  ringIndices: Uint16Array | Uint32Array,
   tileIndices: Uint16Array | Uint32Array,
   drawnOrdinals: readonly number[],
   vertexCount: number,

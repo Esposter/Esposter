@@ -1,12 +1,19 @@
+import type { TerrainRing } from "#src/models/terrain/TerrainRing";
+
 import { computeTerrainIndices } from "#src/terrain/computeTerrainIndices";
 import { computeTerrainTile } from "#src/terrain/computeTerrainTile";
-import { TERRAIN_RING_INITIAL_TILE_COUNT } from "#src/terrain/constants";
+import { TERRAIN_RING_BLOCK_TILE_COUNT } from "#src/terrain/constants";
 import { createTerrainRing } from "#src/terrain/createTerrainRing";
 import { getTerrainTileKey } from "#src/terrain/getTerrainTileKey";
-import { MeshBasicMaterial } from "three";
-import { describe, expect, test } from "vitest";
+import { Mesh, MeshBasicMaterial } from "three";
+import { assert, describe, expect, test } from "vitest";
 
 const writeNothing = () => {};
+const getBlockMesh = ({ group }: TerrainRing, index = 0): Mesh => {
+  const mesh = group.children[index];
+  assert(mesh instanceof Mesh);
+  return mesh;
+};
 
 describe(createTerrainRing, () => {
   const CELLS_PER_SIDE = 1;
@@ -36,11 +43,11 @@ describe(createTerrainRing, () => {
     ring.add(firstTile);
     ring.add(secondTile);
     ring.draw([secondTile.key]);
-    const { drawRange, index } = ring.mesh.geometry;
-    const positions = ring.mesh.geometry.getAttribute("position");
+    const { drawRange, index } = getBlockMesh(ring).geometry;
+    const positions = getBlockMesh(ring).geometry.getAttribute("position");
     const firstIndex = index?.getX(0) ?? 0;
 
-    expect(ring.mesh.visible).toBe(true);
+    expect(getBlockMesh(ring).visible).toBe(true);
     expect(drawRange.count).toBe(tileIndices.length);
     expect(positions.getX(firstIndex)).toBe(1);
     expect(positions.getY(firstIndex)).toBe(1);
@@ -54,18 +61,18 @@ describe(createTerrainRing, () => {
     ring.add(firstTile);
     ring.remove(firstTile.key);
     ring.add(createTile(2));
-    const positions = ring.mesh.geometry.getAttribute("position");
+    const positions = getBlockMesh(ring).geometry.getAttribute("position");
     ring.draw([firstTile.key]);
 
     expect(positions.getX(0)).toBe(2);
-    expect(ring.mesh.visible).toBe(false);
+    expect(getBlockMesh(ring).visible).toBe(false);
   });
 
   test("writes a tile added again into the slot its key holds, growing no further", () => {
     expect.hasAssertions();
 
     const ring = createRing();
-    const tiles = Array.from({ length: TERRAIN_RING_INITIAL_TILE_COUNT }, (_value, column) => createTile(column));
+    const tiles = Array.from({ length: TERRAIN_RING_BLOCK_TILE_COUNT }, (_value, column) => createTile(column));
     for (const tile of tiles) ring.add(tile);
     const rewrittenTile = computeTerrainTile({
       cellsPerSide: CELLS_PER_SIDE,
@@ -76,29 +83,33 @@ describe(createTerrainRing, () => {
     });
     ring.add(rewrittenTile);
     ring.draw([rewrittenTile.key]);
-    const { index } = ring.mesh.geometry;
-    const positions = ring.mesh.geometry.getAttribute("position");
+    const { index } = getBlockMesh(ring).geometry;
+    const positions = getBlockMesh(ring).geometry.getAttribute("position");
     const firstIndex = index?.getX(0) ?? 0;
 
-    expect(index?.count).toBe(TERRAIN_RING_INITIAL_TILE_COUNT * tileIndices.length);
+    expect(index?.count).toBe(TERRAIN_RING_BLOCK_TILE_COUNT * tileIndices.length);
     expect(positions.getY(firstIndex)).toBe(-1);
   });
 
-  test("keeps what it holds as it grows past its slots, and bounds only the tiles held", () => {
+  test("leaves the tiles it holds as they are as it grows past their slots, and bounds only those held", () => {
     expect.hasAssertions();
 
     const ring = createRing();
-    const tiles = Array.from({ length: TERRAIN_RING_INITIAL_TILE_COUNT + 1 }, (_value, column) => createTile(column));
-    for (const tile of tiles) ring.add(tile);
-    ring.remove(tiles.at(-1)?.key ?? 0);
-    ring.draw([tiles[0]?.key ?? 0]);
-    const { boundingBox, drawRange, index } = ring.mesh.geometry;
-    const positions = ring.mesh.geometry.getAttribute("position");
-    const firstIndex = index?.getX(0) ?? 0;
+    const tiles = Array.from({ length: TERRAIN_RING_BLOCK_TILE_COUNT + 2 }, (_value, column) => createTile(column));
+    const [firstTile, ...restTiles] = tiles;
+    const lastTile = tiles.at(-1);
+    assert(firstTile && lastTile);
+    ring.add(firstTile);
+    const { geometry } = getBlockMesh(ring);
+    for (const tile of restTiles) ring.add(tile);
+    ring.remove(lastTile.key);
+    ring.draw([firstTile.key]);
+    const nextMesh = getBlockMesh(ring, 1);
 
-    expect(index?.count).toBe(TERRAIN_RING_INITIAL_TILE_COUNT * 2 * tileIndices.length);
-    expect(drawRange.count).toBe(tileIndices.length);
-    expect(positions.getX(firstIndex)).toBe(0);
-    expect(boundingBox?.max.x).toBe(TERRAIN_RING_INITIAL_TILE_COUNT);
+    expect(getBlockMesh(ring).geometry).toBe(geometry);
+    expect(geometry.getAttribute("position").getX(0)).toBe(0);
+    expect(nextMesh.visible).toBe(false);
+    expect(nextMesh.geometry.boundingBox?.min.x).toBe(TERRAIN_RING_BLOCK_TILE_COUNT);
+    expect(nextMesh.geometry.boundingBox?.max.x).toBe(TERRAIN_RING_BLOCK_TILE_COUNT + 1);
   });
 });
