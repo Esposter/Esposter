@@ -8,11 +8,11 @@ The lights the game stands through a region, each where the game places it and l
 
 A region with a lamps record SHALL hold a lamp for each light the game's own layers stand in it at its best setting, in that light's colour, reach, cone and edges. It SHALL hold none for a light that is switched off, or for a festival's.
 
-#### Scenario: a light stands where its layer hangs it, in its own colour, cone and edges
+#### Scenario: a light stands where its layer hangs it, in its own colour, cone, shadow and edges
 
-- **GIVEN** a layer of the game's that hangs a light from its root
+- **GIVEN** a layer of the game's that hangs a light with a shadow from its root
 - **WHEN** the region's lamps are read
-- **THEN** one lamp stands at that place with the light's colour, cone and edges
+- **THEN** one lamp stands at that place with the light's colour, cone, shadow and edges
 
 #### Scenario: a light switched off, and a layer of a festival's or a low setting's, give no lamp
 
@@ -35,6 +35,16 @@ A surface SHALL be lit by the lamps whose reach and cone touch the space it stan
 - **GIVEN** a lamp that shines down a cone
 - **WHEN** a place behind it, within its reach, is asked for
 - **THEN** the lamp does not light it
+
+### Requirement: A lamp's light stops at what stands in its way
+
+A lamp the game gives a shadow SHALL leave dark whatever stands behind a part of the region's buildings from where the lamp hangs. The glass of a lantern or a window SHALL let the light through.
+
+#### Scenario: a wall between a lamp and a place leaves it dark
+
+- **GIVEN** a lamp with a shadow, and a wall across half of its light
+- **WHEN** the lamp's shadow is drawn
+- **THEN** its light stops at the wall on that half and goes its whole reach on the other
 
 ### Requirement: A lamp shines by the hour and by the eye's distance
 

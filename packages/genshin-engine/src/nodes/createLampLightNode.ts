@@ -13,6 +13,7 @@ import {
   LAMPS_PER_ROW,
 } from "#src/lamps/constants";
 import { LampTexel } from "#src/models/lamps/LampTexel";
+import { createLampShadowNode } from "#src/nodes/createLampShadowNode";
 import {
   all,
   cameraPosition,
@@ -36,8 +37,8 @@ import {
 // By its falloff over its reach, runs straight from whole to none across its cone's fade and eases to none at each of
 // Its edges, and lights a face by how far it is turned to the lamp, wrapped round it as far as the lamp wraps. The
 // Surface's own colour takes the share its softness leaves, and the lamp glints off it besides. Only the lamps its cube
-// Lists are read, and none past the cubes. A shadow a lamp casts, and what of its light passes through a leaf, are not
-// Drawn
+// Lists are read, and none past the cubes. A lamp with a shadow lights nothing past what stands in its way. What of its
+// Light passes through a leaf is not drawn
 export const createLampLightNode = ({
   cellCounts,
   cellOrigin,
@@ -45,6 +46,7 @@ export const createLampLightNode = ({
   falloffs,
   lamps,
   origin,
+  shadows,
 }: LampUniforms): Node<"vec3"> => {
   const readCells = (index: Node<"int">): Node<"int"> =>
     int(textureLoad(cells, ivec2(index.mod(LAMP_CELL_TEXTURE_WIDTH), index.div(LAMP_CELL_TEXTURE_WIDTH))).x);
@@ -84,6 +86,18 @@ export const createLampLightNode = ({
         Loop({ condition: "<", end: edgeCount, start: int(0), type: "int" }, ({ i: edge }) => {
           const plane = textureLoad(lamps, ivec2(column.add(LampTexel.Edges).add(edge), row)).toVar();
           strength.mulAssign(smoothstep(0, 1, plane.xyz.dot(place).add(plane.w)));
+        });
+        const shadow = textureLoad(lamps, ivec2(column.add(LampTexel.Shadow), row)).toVar();
+        If(shadow.w.greaterThanEqual(0).and(strength.greaterThan(0)), () => {
+          strength.mulAssign(
+            createLampShadowNode({
+              direction: lampDirection.xyz,
+              fromLamp: toLamp.negate(),
+              shadow,
+              shadows,
+              squaredReachShare: lampPlace.w,
+            }),
+          );
         });
         const halfway = lampSide.add(eyeSide).normalize();
         const spread = normalWorld

@@ -85,6 +85,23 @@ describe("regionRecordWorker", () => {
     );
   });
 
+  test("hands over a lamp's shadow as the bytes its text holds", async () => {
+    expect.hasAssertions();
+
+    const depths = new Uint8Array([1, 2]);
+    const cone = { direction: [0, -1, 0], innerCosine: 1, outerCosine: 0 };
+    const lamp = { color: [1, 1, 1], position: [0, 0, 0], reach: 1, shine: 0, softness: 0, wrap: 0 };
+    vi.mocked(readGameDataObject).mockResolvedValueOnce({
+      lamps: [{ ...lamp, cone: { ...cone, shadow: { depths: depths.toBase64(), strength: 1 } } }],
+    });
+    await receive(BuiltRegionRecordName.Lamps);
+
+    expect(postMessage).toHaveBeenCalledExactlyOnceWith(
+      [{ ...lamp, cone: { ...cone, shadow: { depths, strength: 1 } } }],
+      { transfer: [new Uint8Array([1, 2, 0, 0]).buffer] },
+    );
+  });
+
   test.each(["unknown", "toString"])("rejects an unsupported record name before fetching it (%s)", async (name) => {
     expect.hasAssertions();
 

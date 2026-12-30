@@ -7,7 +7,7 @@ import { texture, uniform } from "three/tsl";
 
 // The lamps every material is lit by before any is in reach: none, in no cube
 export const createLampUniforms = (): LampUniforms => {
-  const { cells, falloffs, lamps } = createLampTextures([], computeLampCells([]));
+  const { cells, falloffs, lamps, shadows } = createLampTextures([], computeLampCells([]));
   return {
     cellCounts: uniform(new Vector3()),
     cellOrigin: uniform(new Vector3()),
@@ -15,5 +15,6 @@ export const createLampUniforms = (): LampUniforms => {
     falloffs: texture(falloffs),
     lamps: texture(lamps),
     origin: uniform(new Vector3()),
+    shadows: texture(shadows),
   };
 };

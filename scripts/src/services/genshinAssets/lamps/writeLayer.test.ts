@@ -14,7 +14,8 @@ const writeTransform = (gameObjectId: number, parentId: number, [x, y, z]: [numb
   const floats = [0, 0, 0, 1, x, y, z, 1, 1, 1].map((float) => ({ float }));
   return writeWords(0, gameObjectId, 0, ...floats, 0, 0, parentId, 0);
 };
-// A spot of half a right angle either side of straight ahead, red at half as shown, twice as strong, reaching 10 metres
+// A spot of half a right angle either side of straight ahead, red at half as shown, twice as strong, reaching 10
+// Metres, whose shadow stops half of its light and starts a metre off
 const writeLight = (gameObjectId: number): Buffer => {
   const words: Parameters<typeof writeWords> = Array.from({ length: LIGHT_WORDS }, () => 0);
   const fields: [offset: number, word: (typeof words)[number]][] = [
@@ -24,6 +25,9 @@ const writeLight = (gameObjectId: number): Buffer => {
     [36, { float: 2 }],
     [44, { float: 10 }],
     [48, { float: 90 }],
+    [64, 2],
+    [76, { float: 0.5 }],
+    [88, { float: 1 }],
     [220, { float: 1 }],
     [304, { float: 0.5 }],
   ];

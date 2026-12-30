@@ -1,16 +1,29 @@
-import type { Lamp, LampCone, LampEdge, LampKey } from "genshin-engine";
+import type { Lamp, LampCone, LampEdge, LampKey, LampShadow } from "genshin-engine";
 
 import { vector3TupleSchema } from "#src/models/scene/vector3TupleSchema";
 import { z } from "zod";
 
 const lampKeySchema = z.object({ at: z.number(), strength: z.number().nonnegative() }) satisfies z.ZodType<LampKey>;
+// A lamp's shadow, its bytes held as text
+const lampShadowSchema = z.object({
+  depths: z.codec(z.base64(), z.instanceof(Uint8Array), {
+    decode: (text) => Uint8Array.fromBase64(text),
+    encode: (depths) => depths.toBase64(),
+  }),
+  strength: z.number().positive().max(1),
+}) satisfies z.ZodType<LampShadow>;
 // A region's lamps record as the publish writes it: every light the game stands in it, in the world's own coordinates
 export const lampsRecordSchema = z.object({
   lamps: z.array(
     z.object({
       color: vector3TupleSchema,
       cone: z
-        .object({ direction: vector3TupleSchema, innerCosine: z.number(), outerCosine: z.number() })
+        .object({
+          direction: vector3TupleSchema,
+          innerCosine: z.number(),
+          outerCosine: z.number(),
+          shadow: lampShadowSchema.optional(),
+        })
         .optional() satisfies z.ZodType<LampCone | undefined>,
       distances: z.array(lampKeySchema).optional(),
       edges: z

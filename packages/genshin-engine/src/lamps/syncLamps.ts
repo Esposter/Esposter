@@ -5,7 +5,7 @@ import type { LampUniforms } from "#src/models/lamps/LampUniforms";
 // Textures are freed
 export const syncLamps = (
   lampUniforms: LampUniforms,
-  { cells, counts, falloffs, lamps, origin }: LampTextures,
+  { cells, counts, falloffs, lamps, origin, shadows }: LampTextures,
 ): void => {
   lampUniforms.cellCounts.value.fromArray(counts);
   lampUniforms.cellOrigin.value.fromArray(origin);
@@ -15,4 +15,6 @@ export const syncLamps = (
   lampUniforms.falloffs.value = falloffs;
   lampUniforms.lamps.value.dispose();
   lampUniforms.lamps.value = lamps;
+  lampUniforms.shadows.value.dispose();
+  lampUniforms.shadows.value = shadows;
 };

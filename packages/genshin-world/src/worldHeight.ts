@@ -6,4 +6,5 @@
 export * from "#src/services/map/computeJumpHeight";
 export * from "#src/services/world/createBuildingParts";
 export * from "#src/services/world/createWorldHeight";
+export * from "#src/services/world/toCastingLoftGeometries";
 export * from "#src/services/world/toPlacedLoftGeometries";

@@ -1,6 +1,7 @@
 import type { LampLayer } from "#src/models/genshinAssets/lamps/LampLayer";
 import type { LampLight } from "#src/models/genshinAssets/lamps/LampLight";
 import type { Vector } from "#src/models/shared/Vector";
+import type { createLampShadowBaker } from "#src/services/genshinAssets/lamps/createLampShadowBaker";
 import type { Lamp, LampCone } from "genshin-engine";
 import type { Matrix4 } from "three";
 
@@ -40,8 +41,13 @@ const toCone = ({ angle, innerAngle }: LampLight, matrix: Matrix4): LampCone => 
   outerCosine: Math.cos(MathUtils.degToRad(angle) / 2),
 });
 // The lamps of a layer round an origin given in three's axes: each of its lights that is on, wherever it hangs from, as
-// The record the engine draws it by. None for a layer drawn at another setting or on a festival's days
-export const toLayerLamps = ({ cookies, falloffs, file, objects }: LampLayer, origin: Readonly<Vector3>): Lamp[] => {
+// The record the engine draws it by, with the shadow baked for each the game gives one. None for a layer drawn at
+// Another setting or on a festival's days
+export const toLayerLamps = (
+  { cookies, falloffs, file, objects }: LampLayer,
+  origin: Readonly<Vector3>,
+  bakeShadow: ReturnType<typeof createLampShadowBaker>,
+): Lamp[] => {
   const idGameObjectMap = new Map(
     readLayerObjects(objects, SerializedClassId.GameObject).map(({ bytes, pathId }) => [
       pathId,
@@ -79,13 +85,20 @@ export const toLayerLamps = ({ cookies, falloffs, file, objects }: LampLayer, or
     const position = new Vector3().setFromMatrixPosition(matrix).sub(origin);
     const cookie = cookies[light.cookie.pathId];
     const plainCone = light.isSpot ? toCone(light, matrix) : undefined;
-    const { cone, tint } =
+    const { cone: foldedCone, tint } =
       plainCone && cookie ? foldLampCookie(plainCone, cookie) : { cone: plainCone, tint: cookie?.[0] ?? WHITE };
+    const cone = foldedCone && {
+      ...foldedCone,
+      innerCosine: roundRotation(foldedCone.innerCosine),
+      outerCosine: roundRotation(foldedCone.outerCosine),
+    };
     // A light's colour is saved as it is shown, and its strength multiplies the light that colour is
     const color = mapVector((channel) =>
       roundFitted(toLinear(light.color[channel]) * Math.max(light.intensity, 0) * tint[channel], 4),
     );
     if (Math.max(...color) < LEAST_LIGHT) return [];
+    const place = roundVector(position, (value) => roundFitted(value));
+    const reach = roundFitted(light.range);
     const curvesScript = readScript(LAMP_CURVES_SCRIPT_ID);
     const { distances, hours } = curvesScript ? parseLampCurves(curvesScript) : {};
     const distanceKeys = distances && toLampKeys(distances);
@@ -98,21 +111,29 @@ export const toLayerLamps = ({ cookies, falloffs, file, objects }: LampLayer, or
       const [normalX, normalY, normalZ] = roundVector(new Vector3(x, y, -z).applyMatrix3(normalMatrix), (value) =>
         roundFitted(value, 5),
       );
-      const place = new Vector3(normalX, normalY, normalZ).dot(position);
-      return { offset: roundFitted(offset - place, 3), x: normalX, y: normalY, z: normalZ };
+      const originOffset = new Vector3(normalX, normalY, normalZ).dot(position);
+      return { offset: roundFitted(offset - originOffset, 3), x: normalX, y: normalY, z: normalZ };
     });
     return [
       {
         color,
         ...(cone && {
-          cone: { ...cone, innerCosine: roundRotation(cone.innerCosine), outerCosine: roundRotation(cone.outerCosine) },
+          cone: {
+            ...cone,
+            ...(light.shadow && {
+              shadow: {
+                depths: bakeShadow({ cone, near: light.shadow.near, position: place, reach }),
+                strength: roundFitted(light.shadow.strength),
+              },
+            }),
+          },
         }),
         ...(distanceKeys && { distances: distanceKeys }),
         ...(edges.length > 0 && { edges }),
         ...(falloff && { falloff }),
         ...(hourKeys && { hours: hourKeys }),
-        position: roundVector(position, (value) => roundFitted(value)),
-        reach: roundFitted(light.range),
+        position: place,
+        reach,
         shine: roundFitted(light.shine, 3),
         softness: roundFitted(light.softness, 3),
         wrap: roundFitted(light.wrap, 3),

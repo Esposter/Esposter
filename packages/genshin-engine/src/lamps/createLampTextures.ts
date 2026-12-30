@@ -4,6 +4,7 @@ import type { LampTextures } from "#src/models/lamps/LampTextures";
 
 import { createLampCellTexture } from "#src/lamps/createLampCellTexture";
 import { createLampFalloffTexture } from "#src/lamps/createLampFalloffTexture";
+import { createLampShadowTexture } from "#src/lamps/createLampShadowTexture";
 import { createLampTexture } from "#src/lamps/createLampTexture";
 import { listLampFalloffs } from "#src/lamps/listLampFalloffs";
 
@@ -17,5 +18,6 @@ export const createLampTextures = (lamps: readonly Lamp[], lampCells: LampCells)
     falloffs: createLampFalloffTexture(falloffs),
     lamps: createLampTexture(lamps, rows),
     origin: lampCells.origin,
+    shadows: createLampShadowTexture(lamps),
   };
 };

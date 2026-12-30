@@ -25,5 +25,11 @@ export const LAMP_ROW_STEP: number = LAMP_EDGE_COUNT + 1;
 export const LAMPS_PER_ROW = 256;
 // How many texels a lamp's run of the lamps' texture holds
 export const LAMP_TEXEL_COUNT: number = LampTexel.Edges + LAMP_EDGE_COUNT;
+// How many texels a side of the square a lamp's shadow is held in, small enough for a row of a texture to hold a whole
+// Square
+export const LAMP_SHADOW_SIZE = 64;
+// How much nearer than a place a thing must stand to shade it, as a share of the lamp's reach, as the game holds nearly
+// Every lamp's
+export const LAMP_SHADOW_BIAS = 0.005;
 // The floats of a texel
 export const LAMP_CHANNEL_COUNT = 4;
