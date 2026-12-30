@@ -230,8 +230,8 @@ catalogs:
       specifier: ^6.0.1
       version: 6.0.1
     '@hpcc-js/wasm-graphviz':
-      specifier: ^1.32.1
-      version: 1.32.1
+      specifier: ^1.32.2
+      version: 1.32.2
     '@huggingface/hub':
       specifier: ^2.19.0
       version: 2.19.0
@@ -2322,7 +2322,7 @@ importers:
         version: link:../packages/shared-node
       '@hpcc-js/wasm-graphviz':
         specifier: 'catalog:'
-        version: 1.32.1
+        version: 1.32.2
       '@huggingface/hub':
         specifier: 'catalog:'
         version: 2.19.0
@@ -2971,8 +2971,8 @@ packages:
     peerDependencies:
       hono: ^4 || ^5.0.0-0
 
-  '@hpcc-js/wasm-graphviz@1.32.1':
-    resolution: {integrity: sha512-n3PfxUOhPbk1SDDuw1iMqI1+99B2AsYcn5i5kWJkvLgmEdjm00oe85pBQNr/7BlZQAaVBoeynuaUGD3+s2NVVg==}
+  '@hpcc-js/wasm-graphviz@1.32.2':
+    resolution: {integrity: sha512-q2ohbsMD3pr7Qpp42DmzaUyQBKGQT3hk1IIoOo2TMIK+IBSOHCDauqUJk6DykaILHtbxA7f/2i37gfOTuCu/FA==}
 
   '@huggingface/blake3-jit@0.0.2':
     resolution: {integrity: sha512-Bq7B5qabyjrJfhBsl85Jd2QBtf+HzRD7h7A9GfN2lzrrsABhOa5evVPgzoCTxR7Ub0QFj7YDK1YkYRWBU25+2w==}
@@ -11854,7 +11854,7 @@ snapshots:
     dependencies:
       hono: 4.13.28
 
-  '@hpcc-js/wasm-graphviz@1.32.1': {}
+  '@hpcc-js/wasm-graphviz@1.32.2': {}
 
   '@huggingface/blake3-jit@0.0.2': {}
 
