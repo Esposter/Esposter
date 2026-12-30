@@ -4,9 +4,9 @@ import type { HaloGroup, RiverCoursePoint } from "genshin-engine";
 
 // The region whose ground is the world's base, read whole and laid over by none of the others
 export const WINDRISE_GROUND_REGION = "windrise";
-// Provisional: how far from the player the world stands its chests, drops and residents, and how far the player goes
-// Before what is in reach is worked out again, in metres. The game sets out only what is near the player too, and none
-// Of its tables gives the distance
+// Provisional: how far from the player the world stands its chests, residents, gathering points and material sources,
+// And how far the player goes before what is in reach is worked out again, in metres. The game sets out only what is
+// Near the player too, and none of its tables gives the distance
 export const STANDING_REACH = 160;
 export const STANDING_RECHECK_DISTANCE = 32;
 // The colour a rock is drawn in: its record carries none, so a neutral stone grey stands in until a rock's colour is

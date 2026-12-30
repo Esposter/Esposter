@@ -3,6 +3,7 @@ import type { GroundPoint } from "genshin-engine";
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { STANDING_REACH, STANDING_RECHECK_DISTANCE } from "#src/services/world/constants";
 import { useWorldFrameStore } from "#src/store/session/frame";
+import { computeGroundDistance } from "genshin-engine";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
@@ -14,8 +15,8 @@ export const useWorldReachStore = defineStore("world/reach", () => {
   const reachCentre = shallowRef<GroundPoint>();
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
-  const checkIsInReach = ({ x, z }: GroundPoint, reach = STANDING_REACH): boolean =>
-    Boolean(reachCentre.value && Math.hypot(reachCentre.value.x - x, reachCentre.value.z - z) <= reach);
+  const checkIsInReach = (point: GroundPoint, reach = STANDING_REACH): boolean =>
+    Boolean(reachCentre.value && computeGroundDistance(reachCentre.value, point) <= reach);
   const start = (getBodyPosition: () => GroundPoint) => {
     const followBody = () => {
       const { x, z } = getBodyPosition();
