@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import type { GameText } from "genshin-text";
 
-import { GameButton, GameButtonKind, GameScreen } from "genshin-interface";
+import { GameButton, GameButtonKind, GameScreen, LoadingSpinner } from "genshin-interface";
 import { GAME_CREAM } from "genshin-interface/constants";
 import { GameTextKey } from "genshin-text";
 import { onMounted, useTemplateRef } from "vue";
 
 interface Props {
   gameText: GameText;
-  // The screen's title in the game's words
-  title: string;
+  // An unbuilt screen shows its title. A screen waiting on data shows the loading mark instead.
+  title?: string;
 }
 
 defineProps<Props>();
@@ -22,10 +22,14 @@ onMounted(() => {
 </script>
 
 <template>
-  <!-- A screen the world does not have yet, opened all the same so its shortcut and its way back work as the game's:
-       Its title over the world, veiled as a menu veils it, and the way back -->
-  <GameScreen class="menu-placeholder" role="dialog" aria-modal="true" :aria-label="title">
-    <p class="title" role="heading" aria-level="2">{{ title }}</p>
+  <GameScreen
+    class="menu-placeholder"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="title ?? gameText[GameTextKey.Loading]"
+  >
+    <p v-if="title !== undefined" class="title" role="heading" aria-level="2">{{ title }}</p>
+    <LoadingSpinner v-else :label="gameText[GameTextKey.Loading]" />
     <GameButton ref="backButton" class="back" :kind="GameButtonKind.Pill" tip="" @click="emit('close')">
       {{ gameText[GameTextKey.Back] }}
     </GameButton>

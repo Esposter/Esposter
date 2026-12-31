@@ -15,6 +15,7 @@ import OfferChoice from "#src/components/Interaction/OfferChoice/Index.vue";
 import InventoryScreen from "#src/components/Inventory/Screen/Index.vue";
 import LoadingTeleport from "#src/components/Loading/Teleport/Index.vue";
 import MapOverlay from "#src/components/Map/Overlay/Index.vue";
+import MenuPlaceholder from "#src/components/Menu/Placeholder/Index.vue";
 import MenuScreen from "#src/components/Menu/Screen/Index.vue";
 import QuestScreen from "#src/components/Quest/Screen/Index.vue";
 import WorldEffects from "#src/components/World/Effects/Index.vue";
@@ -601,7 +602,7 @@ const { stop: stopPartyDown } = worldPartyDownStore;
 onUnmounted(stopPartyDown);
 // The records the screens read as they open, held after: the character trials' tables among them
 const worldRecordsStore = useWorldRecordsStore();
-const { records } = storeToRefs(worldRecordsStore);
+const { isWaitingForRecords, records } = storeToRefs(worldRecordsStore);
 const { start: startRecords, stop: stopRecords } = worldRecordsStore;
 startRecords();
 onUnmounted(stopRecords);
@@ -680,7 +681,7 @@ startShop(savedState.shopPurchases);
 onUnmounted(stopShop);
 // The weapon whose page is open over the bag, and the art of the weapons the bag and Paimon's Bargains list
 const worldBagStore = useWorldBagStore();
-const { openEntryId } = storeToRefs(worldBagStore);
+const { isWeaponShapeRead, openEntryId } = storeToRefs(worldBagStore);
 const { openWeapon, start: startBag, stop: stopBag } = worldBagStore;
 startBag();
 onUnmounted(stopBag);
@@ -1132,7 +1133,6 @@ useWorldSaveSync({
       </template>
       <template #[ScreenKind.Inventory]>
         <InventoryScreen
-          v-if="records.craftingRecipes && records.dishes && records.forgeRecipes && records.homeBlueprints"
           :blueprint-map
           :cooking-progress
           :crafting-progress
@@ -1221,6 +1221,11 @@ useWorldSaveSync({
     <WorldSessionCrafting :get-character-name />
     <WorldSessionForge />
     <WorldSessionWeapon />
+    <MenuPlaceholder
+      v-if="isWaitingForRecords || (screenKind === ScreenKind.Weapon && !isWeaponShapeRead)"
+      :game-text
+      @close="closeScreen()"
+    />
     <Transition name="teleport" @after-enter="placeTeleport()" @before-leave="leaveTeleport()">
       <LoadingTeleport
         v-if="jumpPose"

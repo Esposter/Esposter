@@ -21,6 +21,24 @@ The bag SHALL hold everything the player carries in nine tabs, in the game's ord
 - **THEN** the weapons tab is open
 - **AND** its weapons are sorted by level from the highest
 
+### Requirement: The bag opens while item actions load
+
+The bag SHALL show the player's items immediately and offer each action once its own data is available.
+
+#### Scenario: The player inspects a weapon while recipes load
+
+- **GIVEN** the player has a weapon and the recipe list is still loading
+- **WHEN** the player opens the bag
+- **THEN** the player can inspect the weapon and leave the bag
+- **AND** an item that needs the missing recipe list offers no Use action yet
+
+#### Scenario: A failed recipe read leaves the bag open and retries on the next visit
+
+- **GIVEN** the player has the bag open
+- **WHEN** a recipe list fails to load
+- **THEN** the player can keep browsing
+- **AND** reopening the bag retries the missing list and keeps the lists already loaded
+
 ### Requirement: Stacks fill to their item's own limit and weapons and artifacts never stack
 
 An item SHALL stack up to its own stack limit and each weapon or artifact SHALL be an entry of its own.

@@ -30,7 +30,7 @@ import { useWorldStatuesStore } from "#src/store/world/statues";
 import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
-import { watch } from "vue";
+import { nextTick, watch } from "vue";
 import { z } from "zod";
 
 // The three readings a session holds across a save: a quest's step, the defeats the Archive counts and Mora in the
@@ -394,7 +394,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const { screenKind } = storeToRefs(worldScreenStore);
       screenKind.value = ScreenKind.Wish;
       const opened = await stepFramesUntil(sessionDriver.frame, () =>
-        document.querySelector('[role="dialog"]') ? true : undefined,
+        document.querySelector(".wish-screen") ? true : undefined,
       );
       // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
       const saved = await sessionDriver.save();
@@ -415,29 +415,34 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const mounted = await sessionDriver.mount(WEAPON_SAVE);
       const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
       const { screenKind } = storeToRefs(worldScreenStore);
+      // Each click replaces the dialog, so find the button on the current screen and wait for its render.
+      const clickButton = async (selector: string) => {
+        const button = document.querySelector<HTMLButtonElement>(selector);
+        assert.exists(button);
+        button.click();
+        await nextTick();
+      };
       screenKind.value = ScreenKind.Inventory;
-      const details = await stepFramesUntil(
-        sessionDriver.frame,
-        () => document.querySelector<HTMLButtonElement>("button.details") ?? undefined,
-      );
-      assert.exists(details);
-      details.click();
+      // The saved weapon can be inspected on the first render, while the bag's action tables are still in flight.
+      await nextTick();
+      await clickButton("button.details");
+      await clickButton(".menu-placeholder button.back");
+      expect(screenKind.value).toBe(ScreenKind.Inventory);
+
+      await clickButton("button.details");
       const opened = await stepFramesUntil(sessionDriver.frame, () =>
         document.querySelector(".weapon-screen canvas") ? true : undefined,
       );
-      const openedKind = screenKind.value;
-      worldScreenStore.closeScreen();
-      const returned = await stepFramesUntil(sessionDriver.frame, () =>
-        document.querySelector("button.details") && !document.querySelector(".weapon-screen") ? true : undefined,
-      );
-      const returnedKind = screenKind.value;
+      expect(opened).toBe(true);
+      expect(screenKind.value).toBe(ScreenKind.Weapon);
+      await clickButton(".weapon-screen button.close");
+      expect(screenKind.value).toBe(ScreenKind.Inventory);
+
+      await clickButton(".inventory-screen button.back");
+      expect(screenKind.value).toBe(ScreenKind.World);
       const saved = await sessionDriver.save();
 
       expect(mounted).toStrictEqual({ ok: true });
-      expect(opened).toBe(true);
-      expect(openedKind).toBe(ScreenKind.Weapon);
-      expect(returned).toBe(true);
-      expect(returnedKind).toBe(ScreenKind.Inventory);
       expect(saved).toStrictEqual({ ok: true });
     },
     SESSION_TEST_TIMEOUT_MS,
@@ -454,7 +459,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const { screenKind } = storeToRefs(worldScreenStore);
       screenKind.value = ScreenKind.Crafting;
       const opened = await stepFramesUntil(sessionDriver.frame, () =>
-        document.querySelector('[role="dialog"]') ? true : undefined,
+        document.querySelector(".crafting-screen") ? true : undefined,
       );
       // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
       const saved = await sessionDriver.save();
@@ -477,7 +482,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const { screenKind } = storeToRefs(worldScreenStore);
       screenKind.value = ScreenKind.Forge;
       const opened = await stepFramesUntil(sessionDriver.frame, () =>
-        document.querySelector('[role="dialog"]') ? true : undefined,
+        document.querySelector(".forge-screen") ? true : undefined,
       );
       // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
       const saved = await sessionDriver.save();

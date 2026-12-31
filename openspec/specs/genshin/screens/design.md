@@ -60,6 +60,10 @@ Every menu answers true to all three (`packages/genshin-world/src/services/scree
 
 The session draws the screens in `ScreenKindOpenerMap` directly. A shop, a statue or a weapon page owns its dialog and Back button. The menu would otherwise draw a second dialog for a screen with no menu slot.
 
+While required records or a weapon's shape are pending, the session shows a loading mark and a focused Back button. Back follows the same parent as the finished screen, so leaving a loading weapon returns to the bag. Reads can finish in the background and populate the session cache without reopening a screen.
+
+`ScreenKindRecordKeysMap` lists the reads each visit starts. The [inventory](../inventory/design.md) can already show its entries, so its reads only enable individual actions. Other screens wait for their listed records. A failed read closes a screen only if the screen currently open needs that record to appear. The next visit retries missing records.
+
 `MenuScreen` handles the remaining kinds over the canvas:
 
 - the [Paimon menu](../paimon-menu/design.md);
@@ -93,7 +97,9 @@ A talk is none of these: `MenuScreen` draws nothing for it, and the world screen
 | `packages/genshin-world/src/components/Menu/Settings/Index.vue`                                  | the settings: their tabs and the Graphics and Audio tabs' rows, held until the world opens them                                                                |
 | `packages/genshin-world/src/components/Menu/Settings/Tabs/Index.vue`                             | the settings' tabs, each named in the game's words                                                                                                             |
 | `packages/genshin-world/src/components/Menu/Settings/Row/Index.vue`                              | one settings row: its label, the slider or choice it draws, and its options list when open                                                                     |
-| `packages/genshin-world/src/components/Menu/Placeholder/Index.vue`                               | an unbuilt screen's title and way back                                                                                                                         |
+| `packages/genshin-world/src/components/Menu/Placeholder/Index.vue`                               | the loading mark or a missing screen's title, with a focused Back button                                                                                       |
+| `packages/genshin-world/src/store/session/records.ts`                                            | loads and caches screen records and reports when the active screen needs to wait                                                                               |
+| `packages/genshin-world/src/services/screen/ScreenKindRecordKeysMap.ts`                          | the records requested by each screen                                                                                                                           |
 
 ## Sources
 

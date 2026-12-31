@@ -238,7 +238,61 @@ describe(useWorldRecordsStore, () => {
     expect(readPaimonsBargainsRotation).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
   });
 
-  test("closes a screen sharing a record whose read fails, not only the screen that started the read", async () => {
+  test("Back leaves a loading bench and the bag can use its recipes when they arrive", async () => {
+    expect.hasAssertions();
+
+    startTestWorldSession({ gameDataBaseUrl });
+    const pendingRead = Promise.withResolvers<CraftingRecipe[]>();
+    vi.mocked(readCraftingRecipes).mockReturnValueOnce(pendingRead.promise);
+    const records = startRecords();
+    const worldRecordsStore = useWorldRecordsStore();
+    const worldScreenStore = useWorldScreenStore();
+    worldScreenStore.screenKind = ScreenKind.Crafting;
+    await nextTick();
+    await flushReads();
+    expect(worldRecordsStore.isWaitingForRecords).toBe(true);
+
+    worldScreenStore.closeScreen();
+    expect(worldRecordsStore.isWaitingForRecords).toBe(false);
+    await nextTick();
+    worldScreenStore.screenKind = ScreenKind.Inventory;
+    await nextTick();
+    expect(worldRecordsStore.isWaitingForRecords).toBe(false);
+
+    pendingRead.resolve(recipes);
+    await flushReads();
+    expect(records.value.craftingRecipes).toBe(recipes);
+    expect(worldScreenStore.screenKind).toBe(ScreenKind.Inventory);
+    expect(readCraftingRecipes).toHaveBeenCalledTimes(1);
+  });
+
+  test("a failed recipe read leaves the bag open and retries on the next visit", async () => {
+    expect.hasAssertions();
+
+    startTestWorldSession({ gameDataBaseUrl });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(readCraftingRecipes).mockRejectedValueOnce(new Error(" "));
+    const records = startRecords();
+    const worldScreenStore = useWorldScreenStore();
+    worldScreenStore.screenKind = ScreenKind.Inventory;
+    await nextTick();
+    await flushReads();
+
+    expect(worldScreenStore.screenKind).toBe(ScreenKind.Inventory);
+    expect(records.value.craftingRecipes).toBeUndefined();
+    expect(records.value.homeBlueprints).toBeDefined();
+
+    worldScreenStore.closeScreen();
+    await nextTick();
+    worldScreenStore.screenKind = ScreenKind.Inventory;
+    await nextTick();
+    await flushReads();
+
+    expect(records.value.craftingRecipes).toStrictEqual([]);
+    expect(readHomeBlueprints).toHaveBeenCalledTimes(1);
+  });
+
+  test("a failed read started by the bag closes a bench that needs the same recipes", async () => {
     expect.hasAssertions();
 
     startTestWorldSession({ gameDataBaseUrl });
@@ -247,11 +301,11 @@ describe(useWorldRecordsStore, () => {
     vi.mocked(readCraftingRecipes).mockReturnValueOnce(pendingRead.promise);
     startRecords();
     const worldScreenStore = useWorldScreenStore();
-    worldScreenStore.screenKind = ScreenKind.Crafting;
+    worldScreenStore.screenKind = ScreenKind.Inventory;
     await nextTick();
     worldScreenStore.screenKind = ScreenKind.World;
     await nextTick();
-    worldScreenStore.screenKind = ScreenKind.Inventory;
+    worldScreenStore.screenKind = ScreenKind.Crafting;
     await nextTick();
     pendingRead.reject(new Error(" "));
     await flushReads();

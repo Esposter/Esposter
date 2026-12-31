@@ -4,6 +4,8 @@ The game keeps everything the player carries in one bag of nine tabs, opened wit
 
 ## How it works
 
+The bag opens from the inventory already in the session. The recipe, dish and blueprint lookups start empty and fill independently. As each arrives the open tab updates its available actions in place, keeping the player's selection. A missing list leaves only the actions that depend on it unavailable. The [screen record store](../screens/design.md#drawing-the-open-screen) retries missing lists on the next visit.
+
 ```mermaid
 flowchart TD
   P["A pick up, a chest, a wish's weapon"] --> A{"Weapon or artifact?"}

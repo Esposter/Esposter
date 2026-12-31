@@ -55,6 +55,23 @@ Escape, the Start button and a pad's cancel SHALL close any screen back to the w
 - **WHEN** the player chooses Back
 - **THEN** the world is shown again
 
+### Requirement: The player can leave a screen while its data loads
+
+A screen waiting for required data SHALL show a loading indicator and offer the same way back as the ready screen.
+
+#### Scenario: Back works from the keyboard while a screen loads
+
+- **GIVEN** the crafting bench is waiting for its recipes
+- **WHEN** the player activates Back with the keyboard
+- **THEN** the world resumes immediately
+- **AND** the recipes arriving later do not reopen the bench
+
+#### Scenario: Leaving a loading weapon page returns to inventory
+
+- **GIVEN** a player opened a weapon from inventory and its display is still loading
+- **WHEN** the player chooses Back
+- **THEN** inventory opens with that weapon selected
+
 ### Requirement: A talk stays open until its own end
 
 A talk over the world SHALL stay open against every key, Escape and the Start button included, and SHALL close only at its own end.

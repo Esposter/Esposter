@@ -1,5 +1,6 @@
 import type { ScreenRecords } from "#src/models/screen/ScreenRecords";
 
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { ScreenRecordKey } from "#src/models/screen/ScreenRecordKey";
 import { holdRecord } from "#src/services/screen/holdRecord";
 import { ScreenKindRecordKeysMap } from "#src/services/screen/ScreenKindRecordKeysMap";
@@ -9,12 +10,11 @@ import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
-import { shallowReactive, watch } from "vue";
+import { computed, shallowReactive, watch } from "vue";
 
 // The records a screen reads, read the first time its screen opens and held after, so the world's first frame reads
-// None of them. A record that fails to read is logged and every screen that lists it closed, since a screen left open
-// Without its record has nothing to draw, and the next open reads it again. The session starts it with the game's
-// Data base and stops it as it unmounts, so a second session reads its own records
+// None of them. A failed read closes the current screen only if it needs the record to open. The next visit retries
+// The missing record. Each session starts with its own records.
 export const useWorldRecordsStore = defineStore("world/records", () => {
   const worldScreenStore = useWorldScreenStore();
   const { closeScreen } = worldScreenStore;
@@ -22,6 +22,13 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
   const { runInSession } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
   const records = shallowReactive<Partial<ScreenRecords>>({});
+  // The bag already holds its entries. Its records add actions to those entries as they arrive.
+  const requiredKeys = computed(() =>
+    worldScreenStore.screenKind === ScreenKind.Inventory
+      ? undefined
+      : ScreenKindRecordKeysMap[worldScreenStore.screenKind],
+  );
+  const isWaitingForRecords = computed(() => requiredKeys.value?.some((key) => records[key] === undefined) ?? false);
   const readingKeys = new Set<ScreenRecordKey>();
   let stopWatch: (() => void) | undefined;
   const readRecord = (key: ScreenRecordKey) => {
@@ -35,7 +42,7 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
         },
         () => {
           readingKeys.delete(key);
-          if (ScreenKindRecordKeysMap[worldScreenStore.screenKind]?.includes(key)) closeScreen();
+          if (requiredKeys.value?.includes(key)) closeScreen();
         },
       ),
     )();
@@ -55,5 +62,5 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
     for (const key of Object.values(ScreenRecordKey)) delete records[key];
   };
 
-  return { records, start, stop };
+  return { isWaitingForRecords, records, start, stop };
 });
