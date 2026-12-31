@@ -3,6 +3,64 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.27.0](https://github.com/Esposter/Esposter/compare/v4.26.0...v4.27.0) (2026-12-31)
+
+### Bug Fixes
+
+* **controls:** keep typing and repeated keydowns out of screen shortcuts ([3449fe6](https://github.com/Esposter/Esposter/commit/3449fe68bbf33875910ae0c703e9fd8fc4d34756))
+* **genshin-assets:** a window shows its room no brighter than the room's own picture ([f0a1523](https://github.com/Esposter/Esposter/commit/f0a152333966c4dd3945e6cfcb92f49936520627))
+* **genshin-parity:** a crossing is read by the end of its step, with its longest frame ([ca00e52](https://github.com/Esposter/Esposter/commit/ca00e52010979fc4c89be76abfd120851f9be759))
+* **genshin-world:** a lamp stands in the middle of its glowing glass alone ([e7707ba](https://github.com/Esposter/Esposter/commit/e7707badbb73b6b0ff4f1d6551272104544ad279))
+* **genshin-world:** a lamp's shadow is refused unless it holds its whole square ([9ee5adc](https://github.com/Esposter/Esposter/commit/9ee5adc5e504e17c6d14e9cb2c170ed637f86196))
+* **genshin-world:** a scene export arriving late draws the sun's shadows again ([8812969](https://github.com/Esposter/Esposter/commit/8812969937797633b82c1bbffbe62ae6546b4a64))
+* **genshin-world:** the stand-ins follow a region's ground as it arrives ([17ab4aa](https://github.com/Esposter/Esposter/commit/17ab4aa43c577365e1e55ecd035c14ded06e0e39))
+* **genshin:** a stone is coloured as its material says, by its ramp or by its texture ([58c8753](https://github.com/Esposter/Esposter/commit/58c875330cd9cd22e5c19548b2ae813d417b9f64))
+* **genshin:** an arriving loft mesh is culled only once a frame has drawn it ([6640dce](https://github.com/Esposter/Esposter/commit/6640dce7d6a0fae29736201199a8dab0a0afe522))
+* **genshin:** every halo shines in the light the game sets for it, read from its placements' own values ([2a03b8f](https://github.com/Esposter/Esposter/commit/2a03b8f6e38ed0f055c854bb4039ce73ec15adac))
+* **genshin:** the queue's lint is clean, and a region's parts are read once a suite ([7c39a59](https://github.com/Esposter/Esposter/commit/7c39a59cc8d60fc15d0468b6c256af52a4f9de38))
+* **genshin:** the sun's shadows are drawn again as a part of the world arrives ([d03eb43](https://github.com/Esposter/Esposter/commit/d03eb436024b5dea001cdcaec0e1e3911264be8b))
+* **map:** refresh selected destinations and preserve saved pins at hidden locations ([9c8c7c2](https://github.com/Esposter/Esposter/commit/9c8c7c25920885a7c16abd11debe56660106b3a0))
+* **quests:** count accepted stack quantities after committing chest rewards ([d9f496a](https://github.com/Esposter/Esposter/commit/d9f496a78f5a2f0c233e9ae771c8f6555016f794))
+* **quests:** count arrivals when destination data loads after travel ([3d7af90](https://github.com/Esposter/Esposter/commit/3d7af900f4cc91f748c8f4fb3dc3b9efe118ec1b))
+* **quests:** follow unfinished objectives and end navigation on completion ([987acd5](https://github.com/Esposter/Esposter/commit/987acd50ce2d314fc466e3cb12ae8e3c527af5c5))
+* **quests:** replay early actions and commit progress before completion callbacks ([8a38e78](https://github.com/Esposter/Esposter/commit/8a38e78f5966a78e033d656fd27a78b874e95978))
+* **save:** allow every region camp to be cleared in one save ([3811d23](https://github.com/Esposter/Esposter/commit/3811d23705ff4d6f1f3c0126a1f384779dda5b59))
+* **save:** make skipped writes explicit and clear save test lint failures ([105eb98](https://github.com/Esposter/Esposter/commit/105eb9846950aa05c8384318a46135eef85f9ff4))
+* **tooling:** preserve membership guards and align formatting with Oxc ([b8aac2f](https://github.com/Esposter/Esposter/commit/b8aac2fdda5bc303099210b8c3837075ff83a0d7))
+* **water:** keep the current sky profile when surfacing after a region transition ([16f5f4f](https://github.com/Esposter/Esposter/commit/16f5f4f48c7958294ffed3b025b4442169f80637))
+* **worker:** reject unsupported region records before fetching ([1c7c278](https://github.com/Esposter/Esposter/commit/1c7c2781bb8db67cb817e07702db35f3478135d6))
+* **world:** reject stale pickups and credit collected materials to quests ([6f27b1c](https://github.com/Esposter/Esposter/commit/6f27b1c279b41c005c981820ee1dafa3ae37331e))
+* **world:** stop waiting for out-of-reach ground after travel ([58d7f72](https://github.com/Esposter/Esposter/commit/58d7f72e80b881e1d911da6898d7ad1ef1fda028))
+* **world:** wait for both resident locations to leave the camera view ([2aae335](https://github.com/Esposter/Esposter/commit/2aae3357272da8019c9d9d6562584b4af54075d3))
+
+### Features
+
+* **genshin:** draw Snezhnograd's god rays as a kind of halo ([3e6b731](https://github.com/Esposter/Esposter/commit/3e6b731418bf89ca0026d8b3a7cf6017c53023b8))
+* **genshin:** light a region by the lights the game stands in it ([335834a](https://github.com/Esposter/Esposter/commit/335834a194f7ef8e610dd4869688d001fa558b8d))
+* **genshin:** paint a loft from its foot to its head, and see the city's ice through its cubes ([64e1c7f](https://github.com/Esposter/Esposter/commit/64e1c7f78984ee7f69c16bc48397b038f32dd7f9))
+* **genshin:** show Snezhnograd through the game's own grade and its streets' own light ([f4375d3](https://github.com/Esposter/Esposter/commit/f4375d39ce85aa8c9c8f9c9d88c077cac0f580f5))
+* **genshin:** Snezhnaya's icebergs, floes and blue rocks are drawn by the cracked ice shader ([926f199](https://github.com/Esposter/Esposter/commit/926f199a9a3588a1dccc5403ad88d03f67241ac5))
+* **genshin:** Snezhnaya's mirror trees glow by the effect shader, and its ivy is drawn ([b6088ab](https://github.com/Esposter/Esposter/commit/b6088abe56d801e8350dee29f90c945086e7007c))
+* **genshin:** Snezhnaya's sheets of sea ice ([013d3ff](https://github.com/Esposter/Esposter/commit/013d3ff8dbc5c581b331d83474dcb8abb4ac0e1e))
+* **genshin:** Snezhnograd stands in its own night, its haze and its halos drawn as the game draws each ([ad4dc5e](https://github.com/Esposter/Esposter/commit/ad4dc5e389724e976fe6b6734984c535f519bde2))
+* **genshin:** Snezhnograd's crystals, ice and lamps shine by their own programs, and its props wear their snow ([a5926d5](https://github.com/Esposter/Esposter/commit/a5926d565103296c356f1f2887ea64354345c99f))
+* **genshin:** Snezhnograd's houses, bank and great stair stand, and its roofs are closed ([e7330b0](https://github.com/Esposter/Esposter/commit/e7330b098712e9df9cec3be43e835627de602d7c))
+* **genshin:** the great star over Snezhnograd's square shines by its own shader ([5a8153d](https://github.com/Esposter/Esposter/commit/5a8153d47593c75a0a920a71db4f7dbc5bbf7ea3))
+* **genshin:** the lamps the game gives a shadow cast one ([f59388c](https://github.com/Esposter/Esposter/commit/f59388c32d371485a24bad1fbed8da03925c70da))
+* **genshin:** the sun and the moon turn on the game's own path, and Snezhnaya's moon lights the air round it ([3a54c84](https://github.com/Esposter/Esposter/commit/3a54c84ccc3baec3ee5619e4a9640d120a4d5a34))
+
+### Performance Improvements
+
+* **genshin-engine:** a far terrain ring grows by a block, not by doubling ([e19affd](https://github.com/Esposter/Esposter/commit/e19affde58a845b9513d827c75406bbe1954ace5))
+* **genshin-world:** a lamp's glow is summed with no array a triangle ([86bd813](https://github.com/Esposter/Esposter/commit/86bd81368c8466d4d846d549f26f21cfe02cf195))
+* **genshin:** a prompt holds no height, so ground arriving lists none again ([d636970](https://github.com/Esposter/Esposter/commit/d6369703ff4e4b05c718af0333cc04161b13302e))
+* **genshin:** a region comes into the world with no long frame ([436ebf1](https://github.com/Esposter/Esposter/commit/436ebf1f0d5966d162f624c96f1ed3d2f75bc936))
+* **genshin:** a region's ground cuts are one grid, built in a worker ([a92132d](https://github.com/Esposter/Esposter/commit/a92132d02aaffa6bc933af4a1d242fc234c1feb2))
+* **genshin:** a region's lofts are built in a worker and drawn a mesh at a time ([4bb1cb8](https://github.com/Esposter/Esposter/commit/4bb1cb8cfe4dd2d64f253fb97bd8fae86db6b471))
+* **genshin:** a shader reads its noise from one volume instead of hashing it ([1949f82](https://github.com/Esposter/Esposter/commit/1949f82970f3fab137d0f129c764c030dd04ff1a))
+* **genshin:** every halo is one draw in one program, built while loading ([3763de9](https://github.com/Esposter/Esposter/commit/3763de9be2d20e20d8a3ff1ef9c18bd01a0d1789))
+* **genshin:** only what is near the player stands, and a region's ground is laid once ([2e5b3ea](https://github.com/Esposter/Esposter/commit/2e5b3ea51579e4f56c766a35a2aa56b67cebd84a))
+
 # [4.26.0](https://github.com/Esposter/Esposter/compare/v4.25.0...v4.26.0) (2026-12-27)
 
 ### Bug Fixes

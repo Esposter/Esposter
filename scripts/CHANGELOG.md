@@ -3,6 +3,56 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.27.0](https://github.com/Esposter/Esposter/compare/v4.26.0...v4.27.0) (2026-12-31)
+
+### Bug Fixes
+
+* **fleet:** a copy into a linked folder unpacks into a folder of its own ([0537456](https://github.com/Esposter/Esposter/commit/0537456034e59c88fadeb376b2712659845c7ded))
+* **genshin-assets:** a face no loft shows is a hole, however near a loft stands to it ([2180b47](https://github.com/Esposter/Esposter/commit/2180b479e966665621e491b2674a69f972a31704))
+* **genshin-assets:** a layout store in use is never removed, and is keyed by the types it dumps ([03d5a06](https://github.com/Esposter/Esposter/commit/03d5a06cc2daccb5593d898d89af2760a83a1a11))
+* **genshin-assets:** a window shows its room no brighter than the room's own picture ([f0a1523](https://github.com/Esposter/Esposter/commit/f0a152333966c4dd3945e6cfcb92f49936520627))
+* **genshin-assets:** an extraction's stamp covers its cube maps, which read the map it holds and leave no empty folder ([0ab799f](https://github.com/Esposter/Esposter/commit/0ab799f1df16e9b1644c1d734bd584f433b537ab))
+* **genshin-assets:** an extraction's stamp lists the lamps' code ([8cdf9fc](https://github.com/Esposter/Esposter/commit/8cdf9fcc77bdd91076ebc3a5f006811200834847))
+* **genshin-parity:** a crossing is read by the end of its step, with its longest frame ([ca00e52](https://github.com/Esposter/Esposter/commit/ca00e52010979fc4c89be76abfd120851f9be759))
+* **genshin:assets:** a lamp with no texture takes its main colour once ([a600697](https://github.com/Esposter/Esposter/commit/a600697c54a8112d7bd7471216ec1e0e757c33cf))
+* **genshin:assets:** a material's own shader is found by its path ID, never by the values it saves ([48a4569](https://github.com/Esposter/Esposter/commit/48a45690173638752b6a295953a2e406bcb26af0))
+* **genshin:assets:** a material's shader run stamps its own shader's folder, never the whole component's ([10c2a90](https://github.com/Esposter/Esposter/commit/10c2a900073a55e29dbad0f0fc8fff9cfc01c70f))
+* **genshin:assets:** a placement's value is compared with its material's by the value's own size ([26b26d2](https://github.com/Esposter/Esposter/commit/26b26d2d939e3b1de13b46fe813f03f2c17685b8))
+* **genshin:** a stone is coloured as its material says, by its ramp or by its texture ([58c8753](https://github.com/Esposter/Esposter/commit/58c875330cd9cd22e5c19548b2ae813d417b9f64))
+* **genshin:** every halo shines in the light the game sets for it, read from its placements' own values ([2a03b8f](https://github.com/Esposter/Esposter/commit/2a03b8f6e38ed0f055c854bb4039ce73ec15adac))
+
+### Features
+
+* **genshin-assets:** the buildings the game assembles as it runs stand as their parts ([d2c9725](https://github.com/Esposter/Esposter/commit/d2c9725158d984634419a247b45c0a925459a989))
+* **genshin:assets:** a shader's program names every constant buffer it reads, not the first alone ([df387d5](https://github.com/Esposter/Esposter/commit/df387d5a8e77c0b5507f646d6df7308305095bdd))
+* **genshin:** draw Snezhnograd's god rays as a kind of halo ([3e6b731](https://github.com/Esposter/Esposter/commit/3e6b731418bf89ca0026d8b3a7cf6017c53023b8))
+* **genshin:** light a region by the lights the game stands in it ([335834a](https://github.com/Esposter/Esposter/commit/335834a194f7ef8e610dd4869688d001fa558b8d))
+* **genshin:** paint a loft from its foot to its head, and see the city's ice through its cubes ([64e1c7f](https://github.com/Esposter/Esposter/commit/64e1c7f78984ee7f69c16bc48397b038f32dd7f9))
+* **genshin:** show Snezhnograd through the game's own grade and its streets' own light ([f4375d3](https://github.com/Esposter/Esposter/commit/f4375d39ce85aa8c9c8f9c9d88c077cac0f580f5))
+* **genshin:** Snezhnaya's icebergs, floes and blue rocks are drawn by the cracked ice shader ([926f199](https://github.com/Esposter/Esposter/commit/926f199a9a3588a1dccc5403ad88d03f67241ac5))
+* **genshin:** Snezhnaya's mirror trees glow by the effect shader, and its ivy is drawn ([b6088ab](https://github.com/Esposter/Esposter/commit/b6088abe56d801e8350dee29f90c945086e7007c))
+* **genshin:** Snezhnaya's sheets of sea ice ([013d3ff](https://github.com/Esposter/Esposter/commit/013d3ff8dbc5c581b331d83474dcb8abb4ac0e1e))
+* **genshin:** Snezhnograd stands in its own night, its haze and its halos drawn as the game draws each ([ad4dc5e](https://github.com/Esposter/Esposter/commit/ad4dc5e389724e976fe6b6734984c535f519bde2))
+* **genshin:** Snezhnograd's crystals, ice and lamps shine by their own programs, and its props wear their snow ([a5926d5](https://github.com/Esposter/Esposter/commit/a5926d565103296c356f1f2887ea64354345c99f))
+* **genshin:** Snezhnograd's houses, bank and great stair stand, and its roofs are closed ([e7330b0](https://github.com/Esposter/Esposter/commit/e7330b098712e9df9cec3be43e835627de602d7c))
+* **genshin:** snow falls as small soft flakes that never loom ([713e9f9](https://github.com/Esposter/Esposter/commit/713e9f962f961f2329fb34453c445bf8ad398adb))
+* **genshin:** the great star over Snezhnograd's square shines by its own shader ([5a8153d](https://github.com/Esposter/Esposter/commit/5a8153d47593c75a0a920a71db4f7dbc5bbf7ea3))
+* **genshin:** the lamps the game gives a shadow cast one ([f59388c](https://github.com/Esposter/Esposter/commit/f59388c32d371485a24bad1fbed8da03925c70da))
+* **genshin:** the sun and the moon turn on the game's own path, and Snezhnaya's moon lights the air round it ([3a54c84](https://github.com/Esposter/Esposter/commit/3a54c84ccc3baec3ee5619e4a9640d120a4d5a34))
+
+### Performance Improvements
+
+* **genshin-assets:** a block's layout is dumped once for every component, and a stopped run keeps what it finished ([0d175d6](https://github.com/Esposter/Esposter/commit/0d175d66c115ca2faba5f0859a2ef12fe1868795))
+* **genshin-assets:** a capital's derivation exports the game's file index once ([2528788](https://github.com/Esposter/Esposter/commit/2528788f773f6ff3181b2058150b0e260378ef0b))
+* **genshin-assets:** a face's paints are read once for its glow and its shine ([d04fa9e](https://github.com/Esposter/Esposter/commit/d04fa9eb5d146357eac6c20e18092730464c840e))
+* **genshin:assets:** a halo's day ramp is read once, by the one linear sampler ([8ba1b27](https://github.com/Esposter/Esposter/commit/8ba1b27f28bcf12f7f6acab6c2120542bcd8b415))
+* **genshin:** a region comes into the world with no long frame ([436ebf1](https://github.com/Esposter/Esposter/commit/436ebf1f0d5966d162f624c96f1ed3d2f75bc936))
+* **genshin:** a region's ground cuts are one grid, built in a worker ([a92132d](https://github.com/Esposter/Esposter/commit/a92132d02aaffa6bc933af4a1d242fc234c1feb2))
+* **genshin:** a region's lofts are built in a worker and drawn a mesh at a time ([4bb1cb8](https://github.com/Esposter/Esposter/commit/4bb1cb8cfe4dd2d64f253fb97bd8fae86db6b471))
+* **genshin:** a shader reads its noise from one volume instead of hashing it ([1949f82](https://github.com/Esposter/Esposter/commit/1949f82970f3fab137d0f129c764c030dd04ff1a))
+* **genshin:** every halo is one draw in one program, built while loading ([3763de9](https://github.com/Esposter/Esposter/commit/3763de9be2d20e20d8a3ff1ef9c18bd01a0d1789))
+* **genshin:** only what is near the player stands, and a region's ground is laid once ([2e5b3ea](https://github.com/Esposter/Esposter/commit/2e5b3ea51579e4f56c766a35a2aa56b67cebd84a))
+
 # [4.26.0](https://github.com/Esposter/Esposter/compare/v4.25.0...v4.26.0) (2026-12-27)
 
 ### Bug Fixes
