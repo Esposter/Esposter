@@ -27,6 +27,12 @@ The world SHALL show at most one screen at a time, and each screen SHALL open fr
 - **WHEN** the player chooses an enabled entry
 - **THEN** that screen replaces the menu
 
+#### Scenario: A shop opened in the world gets no second dialog from the menu
+
+- **GIVEN** a resident offers a shop
+- **WHEN** the player opens it
+- **THEN** the shop has the only dialog and Back button over the world
+
 ### Requirement: Escape, Start and cancel return a screen to the world
 
 Escape, the Start button and a pad's cancel SHALL close any screen back to the world, and a screen's own shortcut SHALL close it again.

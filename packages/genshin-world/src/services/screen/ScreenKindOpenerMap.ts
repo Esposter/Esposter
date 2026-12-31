@@ -4,7 +4,7 @@ import { ScreenKindOpener } from "#src/models/screen/ScreenKindOpener";
 // The ways in the world itself declares: the screens an interaction with the world or another screen opens, and the
 // World itself. The Paimon menu's entries and the shortcuts are declared in their own tables, so a kind they open is
 // Never restated here
-export const ScreenKindOpenerMap: Readonly<Partial<Record<ScreenKind, ScreenKindOpener>>> = {
+export const ScreenKindOpenerMap = {
   // Opened from a statue's Worship screen, which the statue's interaction opens
   [ScreenKind.Blessing]: ScreenKindOpener.Interaction,
   [ScreenKind.Cooking]: ScreenKindOpener.Interaction,
@@ -25,4 +25,4 @@ export const ScreenKindOpenerMap: Readonly<Partial<Record<ScreenKind, ScreenKind
   [ScreenKind.Weapon]: ScreenKindOpener.Screen,
   [ScreenKind.World]: ScreenKindOpener.World,
   [ScreenKind.Worship]: ScreenKindOpener.Interaction,
-};
+} as const satisfies Partial<Record<ScreenKind, ScreenKindOpener>>;

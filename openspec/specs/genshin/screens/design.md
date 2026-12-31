@@ -58,10 +58,12 @@ Every menu answers true to all three (`packages/genshin-world/src/services/scree
 
 ## Drawing the open screen
 
-`MenuScreen` draws what is open over the canvas:
+The session draws the screens in `ScreenKindOpenerMap` directly. A shop, a statue or a weapon page owns its dialog and Back button. The menu would otherwise draw a second dialog for a screen with no menu slot.
+
+`MenuScreen` handles the remaining kinds over the canvas:
 
 - the [Paimon menu](../paimon-menu/design.md);
-- a built screen, which is a slot of `MenuScreen` named by its kind, filled by the world screen with what that screen needs and closed by setting the world back;
+- a built menu or shortcut screen in the slot named by its kind, filled by the world session with what that screen needs;
 - or, for a screen nobody has built yet, a placeholder: its title in the game's words (`ScreenKindGameTextKeyMap`) over a veil, and a way back (`packages/genshin-world/src/components/Menu/Placeholder/Index.vue`). Every shortcut therefore opens something, and closes it again, before its screen exists.
 
 The Paimon menu and a placeholder are dialogs that take focus as they open, so the keyboard reaches them without a pointer (`packages/genshin-world/src/components/Menu/Paimon/Index.vue`, which focuses the Back button in `packages/genshin-world/src/components/Menu/Paimon/Back/Index.vue`, and `packages/genshin-world/src/components/Menu/Placeholder/Index.vue`).
