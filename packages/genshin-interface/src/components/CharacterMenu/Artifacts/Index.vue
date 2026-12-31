@@ -4,7 +4,7 @@ import type { ArtifactSlotStats } from "#src/models/ArtifactSlotStats";
 import type { ArtifactStatLine } from "#src/models/ArtifactStatLine";
 import type { CharacterMenuArtifactEmits } from "#src/models/CharacterMenuArtifactEmits";
 
-import CharacterMenuArtifactsDetails from "#src/components/CharacterMenu/Artifacts/Details/Index.vue";
+import ArtifactDetails from "#src/components/ArtifactDetails/Index.vue";
 import CharacterMenuArtifactsFoot from "#src/components/CharacterMenu/Artifacts/Foot/Index.vue";
 import CharacterMenuArtifactsTotals from "#src/components/CharacterMenu/Artifacts/Totals/Index.vue";
 import GameButton from "#src/components/GameButton/Index.vue";
@@ -71,7 +71,7 @@ const selectedStats = computed(() => slotStats[selectedIndex.value]);
     >
       {{ artifactDetailsLabel }}
     </GameButton>
-    <CharacterMenuArtifactsDetails v-if="isDetailsOpen" :selected-stats :slot-name="slotNames[selectedIndex]" />
+    <ArtifactDetails v-if="isDetailsOpen" class="piece" :selected-stats :slot-name="slotNames[selectedIndex]" />
     <CharacterMenuArtifactsTotals v-else :no-set-bonus-label :set-bonus-heading :sets :totals />
     <CharacterMenuArtifactsFoot
       v-model:selected-index="selectedIndex"
@@ -105,6 +105,11 @@ const selectedStats = computed(() => slotStats[selectedIndex.value]);
   position: absolute;
   inset: 0;
   color: #fff;
+}
+
+.piece {
+  position: absolute;
+  inset: calc(var(--unit) * 212) 0 auto;
 }
 
 .notice {

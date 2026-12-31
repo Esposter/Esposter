@@ -5,6 +5,7 @@ import { props, twoSetsProps } from "#src/components/Character/Screen/Index.fixt
 import CharacterScreenContainer from "#src/components/Character/Screen/Index.vue";
 import CharacterScreenHost from "#src/components/Character/Screen/IndexHost.test.vue";
 import { CHARACTER_TERMS_PATH } from "#src/services/character/constants";
+import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
 import { describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
@@ -27,6 +28,18 @@ describe("characterScreen", () => {
 
     await expect.element(page.getByText("Scroll of the Hero of Cinder City", { exact: true })).toBeVisible();
     await expect.element(page.getByText("Gilded Dreams", { exact: true })).toBeVisible();
+  });
+
+  test("the artifact panel opens the worn piece's stats in place of the set bonuses", async () => {
+    expect.hasAssertions();
+
+    await render(CharacterScreenContainer, { props: twoSetsProps });
+    await page.getByRole("button", { name: ENGLISH_GAME_TEXT[GameTextKey.ArtifactDetails] }).click();
+
+    await expect
+      .element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.ArtifactSlotFlowerOfLife], { exact: true }))
+      .toBeVisible();
+    await expect.element(page.getByText("Gilded Dreams", { exact: true })).not.toBeInTheDocument();
   });
 
   // The world mounts the terms in the screen's slot, which the screen passes the character it shows: the terms are the

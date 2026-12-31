@@ -66,7 +66,7 @@ const PLACE_WEAPON_ID_MAP = new Map([
   [34, 12401],
   [EYE_OF_PERCEPTION_INDEX, EYE_OF_PERCEPTION_ID],
 ]);
-const { weaponDataMap, weaponGrowCurveMap } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
+const { artifactMainAffixCurves, weaponDataMap, weaponGrowCurveMap } = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
 // The Eye of Perception's refinement, which the panel's rank reads, and a new weapon's for every other, whose panel the
 // Still does not show
 const EYE_OF_PERCEPTION_REFINEMENT = 5;
@@ -94,6 +94,7 @@ const weapons: InventoryItem[] = Array.from({ length: WEAPON_COUNT }, (_value, i
 });
 
 export const props = {
+  artifactMainAffixCurves,
   // The weapons hold no cooking instruction, diagram or blueprint, and nothing is learned, so the bag's Use check reads
   // None
   blueprintMap: new Map(),

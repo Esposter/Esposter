@@ -14,8 +14,6 @@ interface Props {
   isDestroying: boolean;
   // Whether the entry the detail panel shows has a page of its own, which the Details pill opens
   isDetailed: boolean;
-  // Whether the open tab offers the sort, as the weapons' and artifacts' do
-  isSortable: boolean;
   // The entry the detail panel shows, whose Use pill shows on a usable one
   selectedCell?: InventoryCell | undefined;
   // The detail panel's button that uses the selected entry, in the reader's language
@@ -78,7 +76,6 @@ const recipientId = ref<number>();
   >
     {{ detailsLabel }}
   </button>
-  <span v-else-if="isSortable && !isDestroying" class="details">{{ detailsLabel }}</span>
 </template>
 
 <style scoped>

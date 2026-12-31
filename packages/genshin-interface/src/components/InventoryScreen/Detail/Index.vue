@@ -2,11 +2,13 @@
 import type { InventoryCell } from "#src/models/InventoryCell";
 import type { InventoryWeaponDetails } from "#src/models/InventoryWeaponDetails";
 
+import ArtifactDetails from "#src/components/ArtifactDetails/Index.vue";
 import GameButton from "#src/components/GameButton/Index.vue";
 import ItemArt from "#src/components/ItemArt/Index.vue";
 import RarityStars from "#src/components/RarityStars/Index.vue";
 import { GameButtonKind } from "#src/models/GameButtonKind";
 import { ASCENSION_PHASE_COUNT, GAME_REPLY_HOVER_INK } from "#src/services/constants";
+import { computed } from "vue";
 
 interface Props {
   // The entry the panel shows, its name, rarity, caption and lock
@@ -23,7 +25,8 @@ interface Props {
   weapon?: InventoryWeaponDetails | undefined;
 }
 
-defineProps<Props>();
+const { cell } = defineProps<Props>();
+const artifact = computed(() => cell.getArtifactDetails?.());
 const emit = defineEmits<{ lock: [id: string] }>();
 </script>
 
@@ -63,14 +66,15 @@ const emit = defineEmits<{ lock: [id: string] }>();
       </p>
       <p class="weapon-description">{{ weapon.description }}</p>
     </template>
+    <ArtifactDetails v-if="artifact" class="piece" :selected-stats="artifact.stats" :slot-name="artifact.slotName" />
     <GameButton
-      v-if="cell.isLockable && !isDestroying"
+      v-if="artifact && !isDestroying"
       class="lock translucent-button"
       :kind="GameButtonKind.Row"
       tip=""
       @click="emit('lock', cell.id)"
     >
-      {{ cell.isLocked ? unlockLabel : lockLabel }}
+      {{ artifact.stats.isLocked ? unlockLabel : lockLabel }}
     </GameButton>
   </section>
 </template>
@@ -272,6 +276,12 @@ const emit = defineEmits<{ lock: [id: string] }>();
   font-size: calc(var(--unit) * 30);
   font-weight: 600;
   line-height: calc(var(--unit) * 20);
+}
+
+.piece {
+  position: absolute;
+  inset: calc(var(--unit) * 374) calc(var(--unit) * 26) auto 0;
+  color: var(--detail-ink);
 }
 
 .lock {

@@ -139,7 +139,6 @@ useDestroyFocus(() => isConfirming);
         :details-label
         :is-destroying
         :is-detailed="Boolean(selectedCell && weaponDetails?.[selectedCell.id])"
-        :is-sortable
         :selected-cell
         :use-label
         @details="(id) => emit('details', id)"

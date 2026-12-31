@@ -1133,6 +1133,7 @@ useWorldSaveSync({
       </template>
       <template #[ScreenKind.Inventory]>
         <InventoryScreen
+          :artifact-main-affix-curves="statTables.artifactMainAffixCurves"
           :blueprint-map
           :cooking-progress
           :crafting-progress

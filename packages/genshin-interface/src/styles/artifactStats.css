@@ -1,9 +1,12 @@
-/* The attribute rows the panel's totals and a picked piece's stats draw alike. Each list sets its own top */
-.totals,
-.stats {
+/* The attribute rows shared by the character's totals and a selected piece's stats. */
+.totals {
   position: absolute;
   right: 0;
   left: 0;
+}
+
+.totals,
+.stats {
   margin: 0;
   padding: 0;
   list-style: none;

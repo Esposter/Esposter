@@ -133,6 +133,17 @@ The bag SHALL NOT offer any purchase with money, so the wallet's Genesis Crystal
 - **WHEN** its Genesis Crystals are read
 - **THEN** the count is none
 
+### Requirement: The bag shows the selected artifact's own stats
+
+The artifact panel SHALL show the selected entry's slot, main stat at its current level, rolled substats and lock action. The Details button SHALL appear only for entries with a separate page.
+
+#### Scenario: Two copies have different rolls and locks
+
+- **GIVEN** the bag holds two copies of a piece with different levels, substats and lock states
+- **WHEN** the player selects the other copy
+- **THEN** its stats and lock action replace the previous copy's
+- **AND** the bag offers no separate Details button for the artifact
+
 ### Requirement: Only an entry whose game rule returns materials can be destroyed
 
 An entry SHALL be destroyable only when the game's destroy rule for it returns materials, and a destruction SHALL return exactly the materials the game's table names.

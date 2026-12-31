@@ -1,8 +1,10 @@
 import { EYE_OF_PERCEPTION_ID, props } from "#src/components/Inventory/Screen/Index.fixture";
 import InventoryScreen from "#src/components/Inventory/Screen/Index.vue";
+import { Attribute } from "#src/models/character/Attribute";
 import { DishTarget } from "#src/models/cooking/DishTarget";
+import { DestroyRule } from "#src/models/inventory/DestroyRule";
 import { createFoodDefinition } from "#src/services/cooking/createFoodDefinition.test";
-import { DISH_ID } from "#src/services/inventory/constants.test";
+import { DISH_ID, ROLLED_ARTIFACT } from "#src/services/inventory/constants.test";
 import { createParty } from "#src/services/party/createParty";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { ItemCategory } from "genshin-interface";
@@ -12,6 +14,51 @@ import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
 
 describe("inventoryScreen", () => {
+  test("two copies show their own level, rolls and lock, and quick selection skips the locked copy", async () => {
+    expect.hasAssertions();
+
+    const definition = {
+      category: ItemCategory.Artifact,
+      destroyRule: DestroyRule.ReturnMaterial,
+      id: ROLLED_ARTIFACT.itemId,
+      name: "Meadow flower",
+      rank: 0,
+      rarity: ROLLED_ARTIFACT.rarity,
+      stackLimit: 1,
+    };
+    const base = { artifact: ROLLED_ARTIFACT, definition, id: 0, quantity: 1 };
+    const enhanced = { ...base, artifact: { ...ROLLED_ARTIFACT, isLocked: true, level: 1, minorAffixes: [] }, id: 1 };
+    await render(InventoryScreen, {
+      props: {
+        ...props,
+        artifactMainAffixCurves: [{ attribute: Attribute.Health, rarity: definition.rarity, values: [120, 175] }],
+        initialCategory: ItemCategory.Artifact,
+        initialSelectedId: "",
+        inventory: { ...props.inventory, items: [base, enhanced], nextId: 2 },
+        weaponDetails: {},
+      },
+    });
+    const copies = page.getByRole("button", { name: definition.name });
+    const button = (name: string) => page.getByRole("button", { exact: true, name });
+    await expect.element(copies.nth(0).getByText("+1", { exact: true })).toBeVisible();
+    await expect.element(page.getByText("+175", { exact: true })).toBeVisible();
+    await expect
+      .element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.BagDetails], { exact: true }))
+      .not.toBeInTheDocument();
+    await expect.element(button(ENGLISH_GAME_TEXT[GameTextKey.ArtifactActionUnlock])).toBeVisible();
+    await copies.nth(1).click();
+    await expect.element(copies.nth(1).getByText("+0", { exact: true })).toBeVisible();
+    await expect.element(page.getByText("+120", { exact: true })).toBeVisible();
+    await expect.element(page.getByText("+10", { exact: true })).toBeVisible();
+    await expect.element(button(ENGLISH_GAME_TEXT[GameTextKey.ArtifactActionLock])).toBeVisible();
+
+    await button(ENGLISH_GAME_TEXT[GameTextKey.InventoryDestroy]).click();
+    await button(ENGLISH_GAME_TEXT[GameTextKey.InventoryDestroyArtifactOneStar]).click();
+
+    await expect.element(copies.nth(0)).toHaveAttribute("aria-pressed", "false");
+    await expect.element(copies.nth(1)).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("a revival item can target a fallen teammate without switching the active character", async () => {
     expect.hasAssertions();
 

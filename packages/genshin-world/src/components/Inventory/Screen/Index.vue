@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ArtifactMainAffixCurve } from "#src/models/artifact/ArtifactMainAffixCurve";
 import type { CookingProgress } from "#src/models/cooking/CookingProgress";
 import type { CookingRecipe } from "#src/models/cooking/CookingRecipe";
 import type { DishUse } from "#src/models/cooking/DishUse";
@@ -22,6 +23,8 @@ import type { GameText } from "genshin-text";
 import { useInventoryDestroy } from "#src/composables/useInventoryDestroy";
 import { DishTarget } from "#src/models/cooking/DishTarget";
 import { Currency } from "#src/models/inventory/Currency";
+import { ArtifactSlotGameTextKeyMap } from "#src/services/artifact/ArtifactSlotGameTextKeyMap";
+import { getArtifactDetailStats } from "#src/services/artifact/getArtifactDetailStats";
 import { checkIsDishRecipient } from "#src/services/cooking/checkIsDishRecipient";
 import { equipGadget } from "#src/services/gadget/equipGadget";
 import { checkIsInventoryItemAmountable } from "#src/services/inventory/checkIsInventoryItemAmountable";
@@ -42,6 +45,7 @@ import { fillGameTextValues, GameTextKey } from "genshin-text";
 import { computed, ref } from "vue";
 
 interface Props {
+  artifactMainAffixCurves: readonly ArtifactMainAffixCurve[];
   // The blueprint each diagram item opens in the realm, by the item's id, and the progress each recipe and blueprint is
   // Learned in, which a diagram's or an instruction's Use is offered from
   blueprintMap: ReadonlyMap<number, HomeBlueprint>;
@@ -84,6 +88,7 @@ interface Props {
 }
 
 const {
+  artifactMainAffixCurves,
   blueprintMap,
   cookingProgress,
   craftingProgress,
@@ -171,9 +176,10 @@ const displayCells = computed((): InventoryCell[] => {
     sort: sort.value,
   }).map((item): InventoryCell => {
     const {
+      artifact,
       definition: { name, rarity },
       id,
-      level = item.artifact?.level,
+      level = artifact?.level,
       quantity,
     } = item;
     const dish = category.value === ItemCategory.Food ? itemIdDishUseMap.get(item.definition.id) : undefined;
@@ -187,11 +193,15 @@ const displayCells = computed((): InventoryCell[] => {
       amountMaximum: checkIsInventoryItemAmountable(item, itemIdDishUseMap) ? quantity : undefined,
       art: weaponIdArtMap.get(item.definition.id),
       caption,
+      getArtifactDetails: artifact
+        ? () => ({
+            slotName: gameText[ArtifactSlotGameTextKeyMap[artifact.slot]],
+            stats: getArtifactDetailStats(artifact, gameText, artifactMainAffixCurves),
+          })
+        : undefined,
       id: String(id),
       isDestroyable: checkIsInventoryItemDestroyable(item),
       isEquipable: equipableGadgetIds.value.has(item.definition.id),
-      isLockable: Boolean(item.artifact),
-      isLocked: Boolean(item.artifact?.isLocked),
       isSelected: chosenIds.value.includes(String(id)),
       isUsable: checkIsInventoryItemUsable(item, bagUseContext),
       name,
@@ -215,8 +225,6 @@ const displayCells = computed((): InventoryCell[] => {
     id: currency,
     isDestroyable: false,
     isEquipable: false,
-    isLockable: false,
-    isLocked: false,
     isSelected: false,
     isUsable: false,
     name: gameText[CurrencyGameTextKeyMap[currency]],
