@@ -77,10 +77,12 @@ describe(useInventoryEntry, () => {
     wallet,
   });
 
-  test("a food is eaten through its dish's use", () => {
+  test("a food heals the chosen teammate while the active character stays on the field", () => {
     expect.hasAssertions();
 
-    const party = createParty([EATER_ID]);
+    const fieldId = 10_002;
+    const party = createParty([fieldId, EATER_ID]);
+    getPartyMember(party, fieldId).healthShare = 0.5;
     getPartyMember(party, EATER_ID).healthShare = 0.5;
     const use = useInventoryEntry(
       createInventory(DISH_ID, ItemCategory.Food),
@@ -90,6 +92,8 @@ describe(useInventoryEntry, () => {
 
     expect(use?.inventory.items).toStrictEqual([]);
     expect(getPartyMember(party, EATER_ID).healthShare).toBeCloseTo(0.7);
+    expect(getPartyMember(party, fieldId).healthShare).toBe(0.5);
+    expect(party.activeIndex).toBe(0);
   });
 
   test("a food's use eats the count it is given", () => {

@@ -234,6 +234,20 @@ Each material SHALL be read from the game's material table and named in the read
 
 Using a food SHALL take the chosen amount of that food from the bag, one where none is chosen and never more than the bag holds, and apply its heal to the target the food names for each one taken, never raising a character's health past full.
 
+#### Scenario: A revival item can target a fallen teammate without switching the active character
+
+- **GIVEN** a standing character is on the field and a teammate has fallen
+- **WHEN** the player selects a revival item in the bag
+- **THEN** the player can choose the fallen teammate and cannot choose the standing member
+- **AND** Use requires a choice and clears it after feeding the teammate
+- **AND** the character on the field stays the same
+
+#### Scenario: A party-wide dish needs no individual choice
+
+- **GIVEN** the player has a dish that applies to the entire party
+- **WHEN** the player selects the dish
+- **THEN** Use is available without a recipient
+
 #### Scenario: Using a recovery dish heals the selected character
 
 - **GIVEN** the bag holds a recovery dish and the selected character is below full health

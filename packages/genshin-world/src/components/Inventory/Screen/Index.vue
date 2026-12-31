@@ -15,11 +15,14 @@ import type { InventoryUseContext } from "#src/models/inventory/InventoryUseCont
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
 import type { Wallet } from "#src/models/inventory/Wallet";
+import type { Party } from "#src/models/party/Party";
 import type { InventoryCell, InventoryWeaponDetails, ItemArtRegion } from "genshin-interface";
 import type { GameText } from "genshin-text";
 
 import { useInventoryDestroy } from "#src/composables/useInventoryDestroy";
+import { DishTarget } from "#src/models/cooking/DishTarget";
 import { Currency } from "#src/models/inventory/Currency";
+import { checkIsDishRecipient } from "#src/services/cooking/checkIsDishRecipient";
 import { equipGadget } from "#src/services/gadget/equipGadget";
 import { checkIsInventoryItemAmountable } from "#src/services/inventory/checkIsInventoryItemAmountable";
 import { checkIsInventoryItemDestroyable } from "#src/services/inventory/checkIsInventoryItemDestroyable";
@@ -32,6 +35,8 @@ import { CurrencyRarityMap } from "#src/services/inventory/CurrencyRarityMap";
 import { InventorySortGameTextKeyMap } from "#src/services/inventory/InventorySortGameTextKeyMap";
 import { ItemCategoryGameTextKeyMap } from "#src/services/inventory/ItemCategoryGameTextKeyMap";
 import { toggleInventoryArtifactLock } from "#src/services/inventory/toggleInventoryArtifactLock";
+import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
+import { getPartyMember } from "#src/services/party/getPartyMember";
 import { GameScreen, InventoryScreen, InventorySort, ItemCategories, ItemCategory } from "genshin-interface";
 import { fillGameTextValues, GameTextKey } from "genshin-text";
 import { computed, ref } from "vue";
@@ -49,6 +54,7 @@ interface Props {
   // The widget config's gadgets, whose equipable ones the gadget tab offers to equip to the quick-use slot
   gadgetRows: readonly GadgetRow[];
   gameText: GameText;
+  getCharacterName: (characterId: number) => string;
   homeProgress: HomeProgress;
   // The tab the bag opens on
   initialCategory: ItemCategory;
@@ -68,6 +74,7 @@ interface Props {
   materialDataMap: ReadonlyMap<number, MaterialData>;
   // The game's names in the reader's language, by their text ids, for the materials a destroy returns
   names: Readonly<Record<string, string>>;
+  party: Party;
   wallet: Wallet;
   // The weapons' details by the entry's id, for the entries whose weapon the bag can already read, the detail panel's
   // Stats
@@ -85,6 +92,7 @@ const {
   forgeRecipeMap,
   gadgetRows,
   gameText,
+  getCharacterName,
   homeProgress,
   initialCategory,
   initialSelectedId,
@@ -95,6 +103,7 @@ const {
   itemRooms,
   materialDataMap,
   names,
+  party,
   wallet,
   weaponIdArtMap,
 } = defineProps<Props>();
@@ -103,7 +112,7 @@ const emit = defineEmits<{
   destroy: [destruction: InventoryDestruction];
   details: [entryId: string];
   "update:inventory": [inventory: Inventory];
-  use: [entryId: number, count: number];
+  use: [entryId: number, count: number, recipientId?: number];
 }>();
 const category = ref(initialCategory);
 const selectedId = ref(initialSelectedId);
@@ -136,6 +145,13 @@ const capacity = computed(() => {
         room,
       );
 });
+// The team in slot order, with enough health information to choose whom to feed.
+const members = computed(() =>
+  getDeployedCharacterIds(party).map((id) => {
+    const member = getPartyMember(party, id);
+    return { id, label: `${getCharacterName(id)} · ${Math.ceil(member.healthShare * 100)}%`, member };
+  }),
+);
 // The open tab's entries, a weapon's level as the game writes one and an artifact's as its plus, a stack's count, and
 // On Precious Items the wish's currencies the player holds ahead of the bag's own
 const displayCells = computed((): InventoryCell[] => {
@@ -160,6 +176,7 @@ const displayCells = computed((): InventoryCell[] => {
       level,
       quantity,
     } = item;
+    const dish = category.value === ItemCategory.Food ? itemIdDishUseMap.get(item.definition.id) : undefined;
     let caption = String(quantity);
     if (level !== undefined)
       caption =
@@ -179,6 +196,17 @@ const displayCells = computed((): InventoryCell[] => {
       isUsable: checkIsInventoryItemUsable(item, bagUseContext),
       name,
       rarity,
+      recipients:
+        dish?.target === DishTarget.Selected
+          ? {
+              label: gameText[GameTextKey.ExpeditionSelectCharacter],
+              options: members.value.map(({ id, label, member }) => ({
+                id,
+                isDisabled: !checkIsDishRecipient(dish, member),
+                label,
+              })),
+            }
+          : undefined,
     };
   });
   if (category.value !== ItemCategory.PreciousItem) return itemCells;
@@ -290,7 +318,7 @@ const currencies = computed(() =>
       @quick:select="(rarity) => quickSelect(rarity)"
       @quick-use="(id) => quickUse(id)"
       @toggle-destroy="toggleDestroy()"
-      @use="(id, count) => emit('use', Number(id), count)"
+      @use="(id, count, recipientId) => emit('use', Number(id), count, recipientId)"
     />
   </GameScreen>
 </template>

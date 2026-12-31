@@ -19,4 +19,6 @@ export interface InventoryCell {
   isUsable: boolean;
   name: string;
   rarity: number;
+  // Only an action that needs one party member asks the player to choose a recipient.
+  recipients?: { label: string; options: { id: number; isDisabled: boolean; label: string }[] } | undefined;
 }

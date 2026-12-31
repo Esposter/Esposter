@@ -31,7 +31,7 @@ export const useWorldBagUse = ({
   const worldTablesStore = useWorldTablesStore();
   const { inventory, wallet } = storeToRefs(worldSessionStore);
   const { getWorldNow, setInventory, setWallet } = worldSessionStore;
-  const useBagEntry = (entryId: number, count: number) => {
+  const useBagEntry = (entryId: number, count: number, eaterId = getActiveCharacterId(party)) => {
     const bagUseContext: InventoryUseContext = {
       blueprintMap: blueprintMap.value,
       cookingProgress: cookingProgress.value,
@@ -46,7 +46,7 @@ export const useWorldBagUse = ({
     const use = useInventoryEntry(inventory.value, entryId, {
       ...bagUseContext,
       count,
-      eaterId: getActiveCharacterId(party),
+      eaterId,
       getMaxHealth: (characterId) => getMemberMaxHealth(characterId) ?? 0,
       kitEffectState: kitContext.kitEffectState,
       now: getWorldNow(),

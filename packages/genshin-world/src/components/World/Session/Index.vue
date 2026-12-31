@@ -614,7 +614,7 @@ startTrials({ characterBody, claimedStageIds: savedState.characterTrialClaimedSt
 onUnmounted(stopTrials);
 // The rewards each quest's finish pays into the bag, the wallet, the deployed team and the rank, as it finishes
 const { grantRewards } = useWorldQuestRewards();
-// The dishes' uses, read as the bag opens. A food the bag uses is eaten by the character on the field, through its use
+// The bag can offer a dish's Use once its target and effects have loaded.
 const { itemIdDishUseMap } = useWorldDishes({ dishes: computed(() => records.value.dishes) });
 const { blacksmithPlace, forgeProgress, forgeRecipeMap } = storeToRefs(worldForgeStore);
 const worldFriendshipStore = useWorldFriendshipStore();
@@ -1142,6 +1142,7 @@ useWorldSaveSync({
           :forge-recipe-map
           :game-text
           :gadget-rows
+          :get-character-name
           :home-progress
           :initial-category="ItemCategory.Weapon"
           :initial-selected-id="openEntryId"
@@ -1151,6 +1152,7 @@ useWorldSaveSync({
           :item-rooms
           :material-data-map
           :names="nameText"
+          :party
           :wallet
           :weapon-details="bagWeaponDetails"
           :weapon-id-art-map
@@ -1158,7 +1160,7 @@ useWorldSaveSync({
           @destroy="(destruction) => applyDestruction(destruction)"
           @details="(entryId) => openWeapon(entryId)"
           @update:inventory="(nextInventory) => setInventory(nextInventory)"
-          @use="(entryId, count) => useBagEntry(entryId, count)"
+          @use="(entryId, count, recipientId) => useBagEntry(entryId, count, recipientId)"
         />
       </template>
       <template #[ScreenKind.Wish]>

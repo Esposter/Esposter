@@ -102,6 +102,38 @@ describe(eatDish, () => {
     expect(getPartyMember(party, EATER_ID).healthShare).toBeCloseTo(0.5);
   });
 
+  test("a revive dish cannot be spent on a standing member", () => {
+    expect.hasAssertions();
+
+    const inventory = createInventory(1);
+    const result = eat(inventory, { revive: { flat: 500 }, target: DishTarget.Selected });
+
+    expect(result).toBeUndefined();
+    expect(countInventoryItem(inventory.items, DISH_ID)).toBe(1);
+  });
+
+  test("ordinary recovery food cannot be spent on a fallen member", () => {
+    expect.hasAssertions();
+
+    getPartyMember(party, EATER_ID).healthShare = 0;
+    const result = eat(createInventory(1), { heal: { flat: 100, healthShare: 0 }, target: DishTarget.Selected });
+
+    expect(result).toBeUndefined();
+    expect(getPartyMember(party, EATER_ID).healthShare).toBe(0);
+  });
+
+  test("a teammate who left the deployed team after selection cannot receive the dish", () => {
+    expect.hasAssertions();
+
+    getPartyMember(party, EATER_ID).healthShare = 0.5;
+    party.teams.push({ characterIds: [ALLY_ID], name: "" });
+    party.deployedTeamIndex = party.teams.length - 1;
+    const result = eat(createInventory(1), { heal: { flat: 100, healthShare: 0 }, target: DishTarget.Selected });
+
+    expect(result).toBeUndefined();
+    expect(getPartyMember(party, EATER_ID).healthShare).toBe(0.5);
+  });
+
   test("a food with none in the bag cannot be used", () => {
     expect.hasAssertions();
 

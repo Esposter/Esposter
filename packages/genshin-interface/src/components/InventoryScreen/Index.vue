@@ -101,7 +101,7 @@ const emit = defineEmits<{
   "quick:select": [rarity: number];
   quickUse: [id: string];
   toggleDestroy: [];
-  use: [id: string, amount: number];
+  use: [id: string, amount: number, recipientId?: number];
 }>();
 const selectedCell = computed(() => cells.find(({ id }) => id === selectedId.value) ?? cells[0]);
 useDestroyFocus(() => isConfirming);
@@ -143,7 +143,7 @@ useDestroyFocus(() => isConfirming);
         :selected-cell
         :use-label
         @details="(id) => emit('details', id)"
-        @use="(id, amount) => emit('use', id, amount)"
+        @use="(id, amount, recipientId) => emit('use', id, amount, recipientId)"
       />
       <GameButton
         class="trash foot-disc"

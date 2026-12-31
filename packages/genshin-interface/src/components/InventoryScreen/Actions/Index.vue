@@ -23,13 +23,30 @@ interface Props {
 }
 
 defineProps<Props>();
-const emit = defineEmits<{ details: [id: string]; use: [id: string, amount: number] }>();
+const emit = defineEmits<{ details: [id: string]; use: [id: string, amount: number, recipientId?: number] }>();
 // The amount the Use eats, one until the player picks one. The Index keys this component by the entry it shows, so each
 // Entry starts at one, and a Use sets it back to one, since the stack it came from may now hold less than was picked
 const amount = ref(1);
+const recipientId = ref<number>();
 </script>
 
 <template>
+  <select
+    v-if="selectedCell?.recipients && !isDestroying"
+    v-model="recipientId"
+    class="recipient"
+    :aria-label="selectedCell.recipients.label"
+  >
+    <option disabled :value="undefined">{{ selectedCell.recipients.label }}</option>
+    <option
+      v-for="{ id, isDisabled, label } of selectedCell.recipients.options"
+      :key="id"
+      :disabled="isDisabled"
+      :value="id"
+    >
+      {{ label }}
+    </option>
+  </select>
   <Amount
     v-if="selectedCell?.amountMaximum && !isDestroying"
     v-model:amount="amount"
@@ -40,10 +57,15 @@ const amount = ref(1);
   <button
     v-if="selectedCell?.isUsable && !isDestroying"
     class="use cream-pill-lit"
+    :disabled="
+      selectedCell.recipients &&
+      !selectedCell.recipients.options.some(({ id, isDisabled }) => id === recipientId && !isDisabled)
+    "
     type="button"
     @click="
-      emit('use', selectedCell.id, amount);
+      emit('use', selectedCell.id, amount, recipientId);
       amount = 1;
+      recipientId = undefined;
     "
   >
     {{ useLabel }}
@@ -60,6 +82,25 @@ const amount = ref(1);
 </template>
 
 <style scoped>
+.recipient {
+  position: absolute;
+  top: calc(var(--unit) * 987);
+  left: calc(var(--unit) * 918);
+  width: calc(var(--unit) * 356);
+  height: calc(var(--unit) * 63);
+  padding-inline: calc(var(--unit) * 18);
+  border: none;
+  border-radius: calc(var(--unit) * 12);
+  background: #ece3d8;
+  color: v-bind(GAME_REPLY_HOVER_INK);
+  font: inherit;
+  font-size: calc(var(--unit) * 24);
+}
+
+.use:disabled {
+  opacity: 0.5;
+}
+
 /* The bottom right pill: Use on a usable entry, and on an equipment tab the Details its page opens. Its gold ring stands at its
    left, as the game's controller hint does */
 .use,

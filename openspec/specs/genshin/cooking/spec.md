@@ -286,6 +286,18 @@ Eating a dish SHALL apply the dish's heal, revive or bonus to the party as the d
 - **WHEN** the player eats a heal dish
 - **THEN** the eater's health rises by the dish's heal
 
+#### Scenario: A revive dish cannot be spent on a standing member
+
+- **GIVEN** the selected member is standing
+- **WHEN** the player tries to feed that member a revival dish
+- **THEN** the dish stays in the bag and the member's health stays the same
+
+#### Scenario: Ordinary recovery food cannot be spent on a fallen member
+
+- **GIVEN** the selected member has fallen
+- **WHEN** the player tries to feed that member a healing dish without a revival effect
+- **THEN** the dish stays in the bag and the member remains down
+
 #### Scenario: A revive dish revives a fallen party member
 
 - **GIVEN** a party member has fallen

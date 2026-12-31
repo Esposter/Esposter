@@ -4,12 +4,14 @@ import type { KitEffectState } from "#src/models/kit/KitEffectState";
 import type { Party } from "#src/models/party/Party";
 
 import { DishTarget } from "#src/models/cooking/DishTarget";
+import { checkIsDishRecipient } from "#src/services/cooking/checkIsDishRecipient";
 import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { takeInventoryItems } from "#src/services/inventory/takeInventoryItems";
 import { addKitEffect } from "#src/services/kit/effects/addKitEffect";
 import { buffKitMember } from "#src/services/kit/effects/buffKitMember";
 import { buffKitTeam } from "#src/services/kit/effects/buffKitTeam";
 import { KitEffectKind } from "#src/services/kit/KitEffectKind";
+import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacterIds";
 import { getPartyMember } from "#src/services/party/getPartyMember";
 import { healPartyMember } from "#src/services/party/healPartyMember";
 
@@ -17,8 +19,7 @@ import { healPartyMember } from "#src/services/party/healPartyMember";
 // Where it is down to the HP it restores, a heal is applied to its target, the eater alone or every member the party
 // Holds, each healed by the share of Max HP and the flat amount over its own Max HP for every dish eaten, never past
 // Full. A bonus is given to the same targets for the seconds it lasts, once however many are eaten, and an anti-cold is
-// Held by the team for its own. Undefined, with nothing changed, where the bag holds none of the dish, or a target's
-// Max HP is not known yet, which `getMaxHealth` gives as zero
+// Held by the team for its own. A missing dish, an ineligible recipient or an unknown Max HP leaves everything untouched.
 export const eatDish = (
   inventory: Inventory,
   itemId: number,
@@ -39,6 +40,12 @@ export const eatDish = (
 ): Inventory | undefined => {
   const eatenCount = Math.min(count, countInventoryItem(inventory.items, itemId));
   if (eatenCount <= 0) return undefined;
+  if (
+    dishUse.target === DishTarget.Selected &&
+    (!getDeployedCharacterIds(party).includes(eaterId) ||
+      !checkIsDishRecipient(dishUse, getPartyMember(party, eaterId)))
+  )
+    return undefined;
   const targetIds = dishUse.target === DishTarget.Party ? [...party.characterIdMemberMap.keys()] : [eaterId];
   if (targetIds.some((characterId) => getMaxHealth(characterId) === 0)) return undefined;
   if (dishUse.revive !== undefined) {

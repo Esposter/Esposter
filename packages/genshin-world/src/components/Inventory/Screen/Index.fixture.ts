@@ -2,12 +2,14 @@ import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 
 import { englishNameText } from "#parity/englishNameText";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
+import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { createForgeProgress } from "#src/services/forging/createForgeProgress";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { getBagWeaponDetails } from "#src/services/inventory/getBagWeaponDetails";
 import { readItemCategoryRoomMap } from "#src/services/inventory/readItemCategoryRoomMap";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
+import { createParty } from "#src/services/party/createParty";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
 import { toHomeProgress } from "#src/services/save/toHomeProgress";
 import { readWeaponIdArtMap } from "#src/services/weapon/readWeaponIdArtMap.fixture";
@@ -103,6 +105,7 @@ export const props = {
   forgeRecipeMap: new Map(),
   gadgetRows: [],
   gameText: ENGLISH_GAME_TEXT,
+  getCharacterName: () => "",
   homeProgress: toHomeProgress(EMPTY_GENSHIN_SAVE.homeProgress),
   initialCategory: ItemCategory.Weapon,
   initialSelectedId: String(EYE_OF_PERCEPTION_INDEX),
@@ -112,6 +115,7 @@ export const props = {
   itemRooms: await readItemCategoryRoomMap(GAME_DATA_LOCAL_BASE_URL),
   materialDataMap: await readMaterialDataMap(GAME_DATA_LOCAL_BASE_URL),
   names: englishNameText,
+  party: createParty([TRAVELER_CHARACTER_ID]),
   wallet: EMPTY_WALLET,
   weaponIdArtMap: await readWeaponIdArtMap([...PLACE_WEAPON_ID_MAP.values()], weaponDataMap),
   // The weapons whose game data the bag reads, the Eye of Perception's panel among them, drawn from the game's own
