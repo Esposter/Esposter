@@ -578,8 +578,8 @@ catalogs:
       specifier: ^2.13.1
       version: 2.13.1
     read-excel-file:
-      specifier: ^9.3.34
-      version: 9.3.34
+      specifier: ^9.3.35
+      version: 9.3.35
     rolldown:
       specifier: ^1.6.0
       version: 1.6.0
@@ -1067,7 +1067,7 @@ importers:
         version: 2.13.1
       read-excel-file:
         specifier: 'catalog:'
-        version: 9.3.34
+        version: 9.3.35
       superjson:
         specifier: 'catalog:'
         version: 2.2.7
@@ -9842,8 +9842,8 @@ packages:
     resolution: {integrity: sha512-1zM5HuOfagXCBWMN83fuFI/x+T/UhZ7k+KIzhrHXcQoeX5+7gmaDYjELQHmmzIodumBHeByBJT4QYS7ufAgs7A==}
     engines: {node: ^20.17.0 || >=22.9.0}
 
-  read-excel-file@9.3.34:
-    resolution: {integrity: sha512-rPklhFxOEEf38bGYxABMo6vs9DaHFdFfxcC1z0NiPdo68hvPkD51ogSDU0BsP6gL5WTZF/SkBp5u7qOvxzDc1w==}
+  read-excel-file@9.3.35:
+    resolution: {integrity: sha512-IznZ7ouz29hNZ7QByODQGayJfnuJ7jDl+9H84QQt670wa8CAhjQPUBq/KJ6q3ToqcE/i3b1ZnrAp+mSh9orx4g==}
     engines: {node: '>=18'}
 
   readable-stream@4.8.0:
@@ -19908,7 +19908,7 @@ snapshots:
 
   read-cmd-shim@6.0.0: {}
 
-  read-excel-file@9.3.34:
+  read-excel-file@9.3.35:
     dependencies:
       fflate: 0.8.4
       saxen: 12.1.0

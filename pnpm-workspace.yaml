@@ -171,7 +171,7 @@ catalog:
   playwright: ^1.66.1
   publint: ^0.3.25
   re2js: ^2.13.1
-  read-excel-file: ^9.3.34
+  read-excel-file: ^9.3.35
   rolldown: ^1.6.0
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
