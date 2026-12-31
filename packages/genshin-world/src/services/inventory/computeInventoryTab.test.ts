@@ -1,6 +1,7 @@
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 
 import { computeInventoryTab } from "#src/services/inventory/computeInventoryTab";
+import { ROLLED_ARTIFACT } from "#src/services/inventory/constants.test";
 import { InventorySort, ItemCategory } from "genshin-interface";
 import { describe, expect, test } from "vitest";
 
@@ -31,6 +32,19 @@ describe(computeInventoryTab, () => {
     expect(
       computeInventoryTab(items, ItemCategory.Weapon, { isDescending: false, sort: InventorySort.Quality }),
     ).toStrictEqual([lowLevel, highLevel, highQuality]);
+  });
+
+  test("an enhanced artifact comes first by level and breaks a quality tie", () => {
+    expect.hasAssertions();
+
+    const base = { ...createItem(ItemCategory.Artifact, 0, 1, 0), artifact: ROLLED_ARTIFACT };
+    const enhanced = { ...base, artifact: { ...ROLLED_ARTIFACT, level: 4 }, id: 1 };
+
+    for (const sort of [InventorySort.Level, InventorySort.Quality])
+      expect(computeInventoryTab([base, enhanced], ItemCategory.Artifact, { isDescending: true, sort })).toStrictEqual([
+        enhanced,
+        base,
+      ]);
   });
 
   test("runs furnishings from the first obtained", () => {

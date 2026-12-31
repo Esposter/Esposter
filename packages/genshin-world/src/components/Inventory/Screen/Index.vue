@@ -173,7 +173,7 @@ const displayCells = computed((): InventoryCell[] => {
     const {
       definition: { name, rarity },
       id,
-      level,
+      level = item.artifact?.level,
       quantity,
     } = item;
     const dish = category.value === ItemCategory.Food ? itemIdDishUseMap.get(item.definition.id) : undefined;

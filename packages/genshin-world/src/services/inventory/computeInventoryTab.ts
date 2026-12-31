@@ -15,7 +15,12 @@ export const computeInventoryTab = (
   { isDescending, sort }: InventorySortOrder,
 ): InventoryItem[] => {
   const direction = isDescending ? -1 : 1;
-  const getSortKeys = ({ definition: { rank, rarity }, id, level = 0 }: InventoryItem): number[] => {
+  const getSortKeys = ({
+    artifact,
+    definition: { rank, rarity },
+    id,
+    level = artifact?.level ?? 0,
+  }: InventoryItem): number[] => {
     if (EQUIPMENT_CATEGORIES.includes(category)) {
       const [firstKey, secondKey] = sort === InventorySort.Level ? [level, rarity] : [rarity, level];
       return [direction * firstKey, direction * secondKey, rank, id];

@@ -82,6 +82,12 @@ When a pick up does not fit the bag's room in its tab, the part that does not fi
 
 Each tab SHALL sort its entries in the order the game shows them, with the equipment tabs sorted by level or quality in the chosen direction.
 
+#### Scenario: Enhanced artifacts sort by their own level
+
+- **GIVEN** two artifacts of equal quality with different enhancement levels
+- **WHEN** the player sorts by descending level or descending quality
+- **THEN** the higher level appears first and each caption shows its enhancement level, including +0
+
 #### Scenario: Weapons sort by level in the chosen direction
 
 - **GIVEN** the weapons tab is open with a sort by level
@@ -150,6 +156,13 @@ An entry SHALL be destroyable only when the game's destroy rule for it returns m
 - **WHEN** it is chosen for destruction
 - **THEN** it is destroyed
 - **AND** it returns no material, as the game's table names none for it
+
+#### Scenario: A lock protects an artifact with a material return rule
+
+- **GIVEN** a locked artifact whose definition allows destruction
+- **WHEN** the player selects its rarity for destruction
+- **THEN** the lock excludes that piece from selection
+- **AND** a request that includes its entry id refuses the entire destruction
 
 #### Scenario: A selection holding an entry that cannot be destroyed is refused
 

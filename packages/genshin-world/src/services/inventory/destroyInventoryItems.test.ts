@@ -3,12 +3,11 @@ import type { MaterialData } from "#src/models/inventory/MaterialData";
 
 import { englishNameText } from "#parity/englishNameText";
 import { GAME_DATA_LOCAL_BASE_URL } from "#scripts/gameData/constants";
-import { ArtifactSlot } from "#src/models/artifact/ArtifactSlot";
-import { Attribute } from "#src/models/character/Attribute";
 import { Currency } from "#src/models/inventory/Currency";
 import { DestroyRule } from "#src/models/inventory/DestroyRule";
 import { MaterialType } from "#src/models/inventory/MaterialType";
 import { EMPTY_WALLET } from "#src/services/inventory/constants";
+import { ROLLED_ARTIFACT } from "#src/services/inventory/constants.test";
 import { destroyInventoryItems } from "#src/services/inventory/destroyInventoryItems";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
@@ -69,35 +68,45 @@ describe(destroyInventoryItems, () => {
     },
   );
 
-  test("returns Mora into the wallet rather than the bag", () => {
+  const artifact: InventoryItem = {
+    artifact: ROLLED_ARTIFACT,
+    definition: {
+      category: ItemCategory.Artifact,
+      destroyReturnMaterial: MORA_ID,
+      destroyReturnMaterialCount: 420,
+      destroyRule: DestroyRule.ReturnMaterial,
+      id: ROLLED_ARTIFACT.itemId,
+      name: "",
+      rank: 0,
+      rarity: 1,
+      stackLimit: 1,
+    },
+    id: 0,
+    quantity: 1,
+  };
+
+  test("a locked artifact prevents the entire selection from being destroyed", () => {
     expect.hasAssertions();
 
-    const artifact: InventoryItem = {
-      artifact: {
-        experience: 0,
-        isLocked: false,
-        itemId: 101,
-        level: 0,
-        mainAffix: Attribute.Health,
-        minorAffixes: [],
-        rarity: 1,
-        setId: 10_010,
-        slot: ArtifactSlot.FlowerOfLife,
-      },
-      definition: {
-        category: ItemCategory.Artifact,
-        destroyReturnMaterial: MORA_ID,
-        destroyReturnMaterialCount: 420,
-        destroyRule: DestroyRule.ReturnMaterial,
-        id: 20_002,
-        name: "",
-        rank: 0,
-        rarity: 1,
-        stackLimit: 1,
-      },
-      id: 0,
-      quantity: 1,
-    };
+    const locked = { ...artifact, artifact: { ...ROLLED_ARTIFACT, isLocked: true }, id: 1 };
+    const inventory = { items: [artifact, locked], nextId: 2, quickSwapItemIds: [] };
+
+    expect(() =>
+      destroyInventoryItems(
+        inventory,
+        EMPTY_WALLET,
+        [artifact.id, locked.id],
+        englishNameText,
+        materialDataMap,
+        itemRooms,
+      ),
+    ).toThrowErrorMatchingInlineSnapshot(
+      `[InvalidOperationError: Invalid operation: Delete, name: getDestroyableItem, 1]`,
+    );
+  });
+
+  test("returns Mora into the wallet rather than the bag", () => {
+    expect.hasAssertions();
 
     expect(
       destroyInventoryItems(
