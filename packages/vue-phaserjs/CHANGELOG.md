@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.27.0](https://github.com/Esposter/Esposter/compare/v4.26.0...v4.27.0) (2026-12-31)
+
+### Bug Fixes
+
+* **tooling:** preserve membership guards and align formatting with Oxc ([b8aac2f](https://github.com/Esposter/Esposter/commit/b8aac2fdda5bc303099210b8c3837075ff83a0d7))
+
 # [4.26.0](https://github.com/Esposter/Esposter/compare/v4.25.0...v4.26.0) (2026-12-27)
 
 **Note:** Version bump only for package vue-phaserjs

@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [4.27.0](https://github.com/Esposter/Esposter/compare/v4.26.0...v4.27.0) (2026-12-31)
+
+### Bug Fixes
+
+* **save:** keep the world and pending writes scoped to one player ([ba7a866](https://github.com/Esposter/Esposter/commit/ba7a8665d84731a5b87506826eba6403d35ce91c))
+* **save:** make skipped writes explicit and clear save test lint failures ([105eb98](https://github.com/Esposter/Esposter/commit/105eb9846950aa05c8384318a46135eef85f9ff4))
+* **save:** retain guest progress when a combined save exceeds its limits ([6c1b23b](https://github.com/Esposter/Esposter/commit/6c1b23bbdd56972d7b34715ab5ffcb370cc8027c))
+* **save:** validate recovery copies before replacing pending progress ([4f2ce79](https://github.com/Esposter/Esposter/commit/4f2ce7959f4e2980b90564259be97312111f3f13))
+* **tooling:** preserve membership guards and align formatting with Oxc ([b8aac2f](https://github.com/Esposter/Esposter/commit/b8aac2fdda5bc303099210b8c3837075ff83a0d7))
+* **web:** the game's page is keyed by no player where none is signed in ([94e0eba](https://github.com/Esposter/Esposter/commit/94e0eba421c8dbc5801ab4bd202f9394a308bee0))
+
+### Performance Improvements
+
+* **genshin:** a region's ground cuts are one grid, built in a worker ([a92132d](https://github.com/Esposter/Esposter/commit/a92132d02aaffa6bc933af4a1d242fc234c1feb2))
+* **genshin:** a region's lofts are built in a worker and drawn a mesh at a time ([4bb1cb8](https://github.com/Esposter/Esposter/commit/4bb1cb8cfe4dd2d64f253fb97bd8fae86db6b471))
+
 # [4.26.0](https://github.com/Esposter/Esposter/compare/v4.25.0...v4.26.0) (2026-12-27)
 
 ### Bug Fixes
