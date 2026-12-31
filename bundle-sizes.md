@@ -4,11 +4,11 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 
 | Package                    | File                          |   Bytes |    KiB |
 | :------------------------- | :---------------------------- | ------: | -----: |
-| genshin-world              | **/*.js                       | 5062892 | 4944.2 |
-| genshin-world              | **/*.d.ts                     | 3035173 | 2964.0 |
+| genshin-world              | **/*.js                       | 5064714 | 4946.0 |
+| genshin-world              | **/*.d.ts                     | 3035320 | 2964.2 |
 | @esposter/db               | **/*.js                       |  898375 |  877.3 |
-| genshin-interface          | **/*.d.ts                     |  715436 |  698.7 |
-| genshin-interface          | **/*.js                       |  699641 |  683.2 |
+| genshin-interface          | **/*.d.ts                     |  715810 |  699.0 |
+| genshin-interface          | **/*.js                       |  702419 |  686.0 |
 | genshin-text               | **/*.js                       |  646541 |  631.4 |
 | genshin-engine             | **/*.js                       |  442995 |  432.6 |
 | genshin-world              | index.d.ts                    |  313630 |  306.3 |
@@ -17,7 +17,7 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-world              | style.css                     |  243480 |  237.8 |
 | vue-phaserjs               | **/*.d.ts                     |  223004 |  217.8 |
 | genshin-engine             | **/*.d.ts                     |  158657 |  154.9 |
-| genshin-interface          | style.css                     |  157188 |  153.5 |
+| genshin-interface          | style.css                     |  157629 |  153.9 |
 | vue-threejs-headless       | **/*.d.ts                     |  139017 |  135.8 |
 | @esposter/shared           | **/*.js                       |  136836 |  133.6 |
 | math-expression-compiler   | **/*.js                       |  111031 |  108.4 |
@@ -191,4 +191,4 @@ Every file a workspace package's build emits, largest first, as `pnpm bundle-siz
 | genshin-world              | regionRecordWorker.d.ts       |       9 |    0.0 |
 | genshin-world              | terrainTileWorker.d.ts        |       9 |    0.0 |
 
-**Total:** 186 files, 15452102 bytes, 15089.9 KiB, 14.74 MiB
+**Total:** 186 files, 15457664 bytes, 15095.4 KiB, 14.74 MiB
