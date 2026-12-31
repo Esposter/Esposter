@@ -24,6 +24,12 @@ The Adventurer Handbook SHALL open with F1 on its Experience tab, and its close 
 - **WHEN** F1 is pressed
 - **THEN** the Adventurer Handbook opens at its Experience tab
 
+#### Scenario: The handbook shortcut opens a named dialog
+
+- **GIVEN** the world shortcuts are visible
+- **WHEN** the player opens the handbook from its shortcut
+- **THEN** assistive technology can identify the dialog by the shortcut's localized name
+
 #### Scenario: Close button returns to the world
 
 - **GIVEN** the Adventurer Handbook is open

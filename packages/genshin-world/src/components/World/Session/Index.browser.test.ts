@@ -1,5 +1,6 @@
 import type { DevRegistry } from "#src/models/dev/DevRegistry";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
+import type { TitledScreenKind } from "#src/models/screen/TitledScreenKind";
 
 import { SESSION_TEST_TIMEOUT_MS } from "#src/components/World/Session/constants.test";
 import { createSessionDriver } from "#src/components/World/Session/createSessionDriver.fixture";
@@ -22,14 +23,17 @@ import {
 } from "#src/services/inventory/constants";
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
 import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
+import { ScreenKindGameTextKeyMap } from "#src/services/screen/ScreenKindGameTextKeyMap";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldMapStore } from "#src/store/world/map";
 import { useWorldStatuesStore } from "#src/store/world/statues";
 import { MILLISECONDS_PER_SECOND } from "@esposter/shared";
+import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
 import { storeToRefs } from "pinia";
 import { assert, describe, expect, onTestFinished, test, vi } from "vitest";
+import { page } from "vitest/browser";
 import { nextTick, watch } from "vue";
 import { z } from "zod";
 
@@ -384,23 +388,33 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
   );
 
   test(
-    "opens the wish from the menu over the world, once its schedule and trials have been read",
+    "each HUD shortcut opens its named dialog and Back restores the shortcuts",
     async () => {
       expect.hasAssertions();
 
       const { sessionDriver } = createSession();
       const mounted = await sessionDriver.mount();
       const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
-      const { screenKind } = storeToRefs(worldScreenStore);
-      screenKind.value = ScreenKind.Wish;
-      const opened = await stepFramesUntil(sessionDriver.frame, () =>
-        document.querySelector(".wish-screen") ? true : undefined,
-      );
-      // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
-      const saved = await sessionDriver.save();
-
       expect(mounted).toStrictEqual({ ok: true });
-      expect(opened).toBe(true);
+
+      const openAndClose = async (kind: TitledScreenKind) => {
+        const label = ENGLISH_GAME_TEXT[ScreenKindGameTextKeyMap[kind]];
+        await page.getByRole("button", { exact: true, name: label }).click();
+        await sessionDriver.frame();
+        expect(worldScreenStore.screenKind).toBe(kind);
+        await stepFramesUntil(sessionDriver.frame, () =>
+          document.querySelector(".menu-placeholder") ? undefined : true,
+        );
+        const dialog = page.getByRole("dialog", { exact: true, name: label });
+        await dialog.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Back] }).click();
+        await nextTick();
+        expect(worldScreenStore.screenKind).toBe(ScreenKind.World);
+      };
+      await openAndClose(ScreenKind.Inventory);
+      await openAndClose(ScreenKind.Character);
+      await openAndClose(ScreenKind.Wish);
+      await openAndClose(ScreenKind.AdventurerHandbook);
+      const saved = await sessionDriver.save();
       expect(saved).toStrictEqual({ ok: true });
     },
     SESSION_TEST_TIMEOUT_MS,
@@ -422,7 +436,8 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
         button.click();
         await nextTick();
       };
-      screenKind.value = ScreenKind.Inventory;
+      await clickButton(".paimon-button");
+      await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Inventory] }).click();
       // The saved weapon can be inspected on the first render, while the bag's action tables are still in flight.
       await nextTick();
       await clickButton("button.details");

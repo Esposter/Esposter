@@ -63,6 +63,13 @@ Each shortcut in the top right SHALL open the screen that its own key opens when
 - **WHEN** the player presses a shortcut
 - **THEN** the screen opens as its key would open it (the wiki's Controls page gives B for the Inventory, C for the Character screen, F1 for the Adventurer Handbook and F3 for the Wish screen, `{cache-root}/genshin-wiki/Page_Controls.json`, wikitext lines 154, 158, 170 and 178)
 
+#### Scenario: Each HUD shortcut opens its named dialog and Back restores the shortcuts
+
+- **GIVEN** the player can see the world shortcuts
+- **WHEN** the player selects a shortcut
+- **THEN** the dialog has the shortcut's accessible name
+- **AND** Back returns the player to the world with the shortcuts available again
+
 ### Requirement: A portrait press switches to that member
 
 Pressing a portrait in the deployed team SHALL switch to that member as the member's number key does, and every other portrait SHALL be darkened for the switch cooldown after a switch.
