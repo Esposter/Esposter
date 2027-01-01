@@ -7,6 +7,7 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { WorldEventMap } from "#src/models/world/WorldEventMap";
 
 import { AchievementEventKind } from "#src/models/achievement/AchievementEventKind";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { advanceQuest } from "#src/services/quest/advanceQuest";
 import { checkIsQuestFinished } from "#src/services/quest/checkIsQuestFinished";
 import { computeQuestStepTargets } from "#src/services/quest/computeQuestStepTargets";
@@ -16,10 +17,10 @@ import { QuestTextLoaderMap } from "#src/services/quest/QuestTextLoaderMap";
 import { readQuests } from "#src/services/quest/readQuests";
 import { startQuests } from "#src/services/quest/startQuests";
 import { readQuestChaptersOrEmpty } from "#src/services/readQuestChaptersOrEmpty";
+import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
@@ -32,7 +33,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, runInSession } = worldSessionStore;
+  const { events } = worldSessionStore;
   const quests = shallowRef<Quest[]>([]);
   const questChapters = shallowRef<QuestChapter[]>([]);
   const questProgressMap = shallowRef<ReadonlyMap<string, QuestProgress>>(new Map());
@@ -114,34 +115,32 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     questProgressMap.value = savedQuestProgressMap;
     pendingQuestEvents = [];
     events.on("questEvent", doQuestEvent);
-    getSynchronizedFunction(() =>
-      runInSession(
-        () =>
-          Promise.all([
-            readQuests(worldTablesStore.gameDataBaseUrl),
-            readQuestChaptersOrEmpty(worldTablesStore.gameDataBaseUrl),
-          ]),
-        ([newQuests, newQuestChapters]) => {
-          quests.value = newQuests;
-          questChapters.value = newQuestChapters;
-          questProgressMap.value = startQuests(newQuests, questProgressMap.value, undefined, newQuestChapters);
-          const pending = pendingQuestEvents;
-          pendingQuestEvents = undefined;
-          for (const event of pending ?? []) doQuestEvent(event);
-        },
-        () => {
-          pendingQuestEvents = undefined;
-        },
-      ),
-    )();
-    getSynchronizedFunction(() =>
-      runInSession(
-        () => QuestTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
-        (newQuestTextMap) => {
-          questTextMap.value = newQuestTextMap;
-        },
-      ),
-    )();
+    const { registerScreenRead } = useWorldRecordsStore();
+    const loadQuests = registerScreenRead(
+      ScreenKind.Quests,
+      () =>
+        Promise.all([
+          readQuests(worldTablesStore.gameDataBaseUrl),
+          readQuestChaptersOrEmpty(worldTablesStore.gameDataBaseUrl),
+        ]),
+      ([newQuests, newQuestChapters]) => {
+        quests.value = newQuests;
+        questChapters.value = newQuestChapters;
+        questProgressMap.value = startQuests(newQuests, questProgressMap.value, undefined, newQuestChapters);
+        const pending = pendingQuestEvents;
+        pendingQuestEvents = undefined;
+        for (const event of pending ?? []) doQuestEvent(event);
+      },
+    );
+    const loadText = registerScreenRead(
+      ScreenKind.Quests,
+      () => QuestTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
+      (newQuestTextMap) => {
+        questTextMap.value = newQuestTextMap;
+      },
+    );
+    loadQuests();
+    loadText();
   };
   const stop = () => {
     pendingQuestEvents = undefined;

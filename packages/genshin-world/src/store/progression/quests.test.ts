@@ -1,13 +1,17 @@
 import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { QuestTextLoaderMap } from "#src/services/quest/QuestTextLoaderMap";
 import { readQuests } from "#src/services/quest/readQuests";
 import { readQuestChaptersOrEmpty } from "#src/services/readQuestChaptersOrEmpty";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { createInteractQuest, createMainQuest } from "#src/store/progression/quests.fixture";
+import { useWorldRecordsStore } from "#src/store/session/records";
+import { useWorldScreenStore } from "#src/store/session/screen";
 import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
+import { noop } from "@esposter/shared";
 import { GameLanguage } from "genshin-text";
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 vi.mock(import("#src/services/quest/readQuests"));
 vi.mock(import("#src/services/readQuestChaptersOrEmpty"));
@@ -24,27 +28,93 @@ describe(useWorldQuestsStore, () => {
     return { worldQuestsStore, worldSessionStore };
   };
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   test("an objective reached during loading counts only in the session that reached it", async () => {
     expect.hasAssertions();
 
     const worldSessionStore = startTestWorldSession();
     const worldQuestsStore = useWorldQuestsStore();
+    const records = useWorldRecordsStore();
     const progress = new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]);
     const arrival = { kind: QuestObjectiveKind.GoTo, targetId: "0" };
     vi.spyOn(QuestTextLoaderMap, GameLanguage.English).mockResolvedValue({});
     vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
     const objective = { count: 2, kind: arrival.kind, targetIds: [arrival.targetId] };
     vi.mocked(readQuests).mockResolvedValue([{ ...QUEST, steps: [{ id: "0", objectives: [objective], textId: "1" }] }]);
+    records.start();
     worldQuestsStore.start(progress);
     worldSessionStore.events.emit("questEvent", arrival);
     worldQuestsStore.stop();
+    records.stop();
     worldSessionStore.stop();
     restartTestWorldSession();
+    records.start();
     worldQuestsStore.start(progress);
+    useWorldScreenStore().screenKind = ScreenKind.Quests;
     worldSessionStore.events.emit("questEvent", arrival);
     await flushReads();
 
     expect(worldQuestsStore.questProgressMap.get(QUEST.id)).toStrictEqual({ objectiveCounts: [1], stepIndex: 0 });
+    expect(records.isWaitingForRecords).toBe(false);
+  });
+
+  test("a journal visit retries missing definitions and counts actions on both sides of the failure", async () => {
+    expect.hasAssertions();
+
+    const session = startTestWorldSession();
+    const quests = useWorldQuestsStore();
+    const screens = useWorldScreenStore();
+    useWorldRecordsStore().start();
+    vi.spyOn(console, "error").mockImplementation(noop);
+    const arrival = { kind: QuestObjectiveKind.GoTo, targetId: "0" };
+    const objective = { count: 3, kind: arrival.kind, targetIds: [arrival.targetId] };
+    const quest = { ...QUEST, steps: [{ id: "0", objectives: [objective], textId: "1" }] };
+    vi.mocked(readQuests).mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce([quest]);
+    vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
+    const text = vi.spyOn(QuestTextLoaderMap, GameLanguage.English).mockResolvedValue({});
+    quests.start(new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]));
+    session.events.emit("questEvent", arrival);
+    await flushReads();
+    session.events.emit("questEvent", arrival);
+    screens.screenKind = ScreenKind.Quests;
+    await flushReads();
+
+    expect(quests.questProgressMap.get(QUEST.id)).toStrictEqual({ objectiveCounts: [2], stepIndex: 0 });
+    expect(text).toHaveBeenCalledTimes(1);
+  });
+
+  test("a failed translation leaves objectives live and the journal retries only the text", async () => {
+    expect.hasAssertions();
+
+    const session = startTestWorldSession();
+    const quests = useWorldQuestsStore();
+    const screens = useWorldScreenStore();
+    const records = useWorldRecordsStore();
+    records.start();
+    vi.spyOn(console, "error").mockImplementation(noop);
+    vi.mocked(readQuests).mockClear().mockResolvedValueOnce([QUEST]);
+    vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
+    vi.spyOn(QuestTextLoaderMap, GameLanguage.English)
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce({ "1": "Explore the ridge" });
+    quests.start(new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]));
+    await flushReads();
+    session.events.emit("questEvent", { kind: QuestObjectiveKind.GoTo, targetId: "0" });
+
+    expect(quests.finishedMainQuestIds.has(Number(QUEST.id))).toBe(true);
+
+    screens.screenKind = ScreenKind.Quests;
+
+    expect(records.isWaitingForRecords).toBe(true);
+
+    await flushReads();
+
+    expect(quests.questTextMap["1"]).toBe("Explore the ridge");
+    expect(records.isWaitingForRecords).toBe(false);
+    expect(readQuests).toHaveBeenCalledTimes(1);
   });
 
   test("a quest event that meets the last objective finishes the quest and says so once", () => {

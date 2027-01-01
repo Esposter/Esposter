@@ -64,7 +64,7 @@ While required records or a weapon's shape are pending, the session shows a load
 
 `ScreenKindRecordKeysMap` lists the reads each visit starts. The [inventory](../inventory/design.md) can already show its entries, so its reads only enable individual actions. Other screens wait for their listed records. A failed read closes a screen only if the screen currently open needs that record to appear. The next visit retries missing records.
 
-Mail, Achievements and the unlocked Archive have menu slots as soon as they are available to the player. Each feature registers its read with `world/records` and owns the result. The mailbox starts loading when the world is ready and the Archive starts at quest completion. Achievements loads its localized screen data on entry. Opening a screen joins an unfinished read, shows the loading dialog and lets the player go back. A successful read removes its registration. A failed one remains for the next visit. Stopping the session clears the registrations.
+Quests, Mail, Achievements and the unlocked Archive have menu slots as soon as they are available to the player. Each feature registers its reads with `world/records` and owns the results. The journal starts both reads at session start so objectives can advance independently of the text. The mailbox starts loading when the world is ready and the Archive starts at quest completion. Achievements loads its localized screen data on entry. Opening a screen joins an unfinished read, shows the loading dialog and lets the player go back. A successful read removes only its own registration. A failed one remains for the next visit. Stopping the session clears the registrations.
 
 `MenuScreen` handles the remaining kinds over the canvas:
 

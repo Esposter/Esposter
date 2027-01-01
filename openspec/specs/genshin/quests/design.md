@@ -14,6 +14,8 @@ flowchart TD
   START --> PROGRESS["Quests in progress, from step 0"]
   DOING["Quest event"] --> READY{"Quest definitions loaded?"}
   READY -->|"no"| WAIT["Keep events in order for this session"]
+  WAIT -->|"read failed"| RETRY["Retry on journal entry"]
+  RETRY --> WAIT
   WAIT -->|"loaded"| ADVANCE["doQuestEvent: advanceQuest on each quest in progress"]
   READY -->|"yes"| ADVANCE
   PROGRESS --> ADVANCE
@@ -47,7 +49,7 @@ The kinds are the game's five (`packages/genshin-world/src/models/quest/QuestObj
 
 A quest's progress records its current step and the count for each objective on that step. `advanceQuest` (`packages/genshin-world/src/services/quest/advanceQuest.ts`) matches a `QuestEvent` by kind and target. A collection adds the quantity that entered the bag or wallet. A single action adds one. Each count stops at the objective's limit. Completing every objective advances the quest one step with empty counts, so a stack cannot also count toward the next step. An unmatched event or a finished quest leaves progress unchanged.
 
-While the quest definitions load, the store holds events in arrival order. It applies saved progress and starts eligible quests before replaying those events. A failed read or a stopped session discards the pending events. Each action updates the whole progress map before completion callbacks run, so a reward that triggers another action cannot finish the same quest again.
+While the quest definitions load, the store holds events in arrival order. It applies saved progress and starts eligible quests before replaying those events. A failed read keeps those events until the next journal visit loads the missing definitions. Ending the session discards any pending events. The journal waits for both definitions and localized text, with Back available throughout. A failed text read leaves objectives live. Each action updates the whole progress map before completion callbacks run, so a reward that triggers another action cannot finish the same quest again.
 
 ### Starting and finishing
 

@@ -134,9 +134,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     );
     load();
   };
-  watch(isArchiveUnlocked, (newIsArchiveUnlocked) => {
-    if (newIsArchiveUnlocked) loadArchive();
-  });
+  let stopUnlockWatch: (() => void) | undefined;
   const findOfferedViewpoint = (id: string) =>
     offeredViewpoints.value.find((viewpoint) => getViewpointInteractableId(viewpoint.id) === id);
   const start = (saved: { archiveKillsMap: ArchiveKills; archiveProgressMap: ArchiveProgress }) => {
@@ -151,8 +149,9 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     });
     archiveKillsMap.value = saved.archiveKillsMap;
     archiveProgressMap.value = saved.archiveProgressMap;
-    // The quest may already be done as the world opens, when the watch above has nothing to change to
+    // Register the read once per session, whether the quest was completed before or after this visit.
     if (isArchiveUnlocked.value) loadArchive();
+    else stopUnlockWatch = watch(isArchiveUnlocked, loadArchive, { once: true });
     // The Travel Log entries of the main quests finished are opened as each one finishes, read off the Archive's table
     // When first needed, since the Archive's own screen may not have been opened
     events.on("parentQuestFinish", () => {
@@ -191,6 +190,8 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     });
   };
   const stop = () => {
+    stopUnlockWatch?.();
+    stopUnlockWatch = undefined;
     archiveData.value = undefined;
     archiveKillsMap.value = new Map();
     archiveProgressMap.value = new Map();

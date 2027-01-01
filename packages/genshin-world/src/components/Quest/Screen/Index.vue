@@ -90,7 +90,16 @@ useScreenKeyPress((code) => {
        over the Quest Overview button and the one navigating to it. The world behind it is blurred and washed as the
        game lays it over the world. Not drawn: the region's art on a series' row and the journal's emblem, the reward
        items' art, and the UID -->
-  <MenuListScreen is-world-blurred :game-text :mark="CloseButtonMark.Cross" :title="listTitle" @close="emit('close')">
+  <MenuListScreen
+    is-world-blurred
+    role="dialog"
+    aria-modal="true"
+    :aria-label="gameText[GameTextKey.Quests]"
+    :game-text
+    :mark="CloseButtonMark.Cross"
+    :title="listTitle"
+    @close="emit('close')"
+  >
     <template #icon>
       <MenuGlyph class="banner" :glyph="QuestGlyphMap[QuestGlyph.Banner]" />
     </template>

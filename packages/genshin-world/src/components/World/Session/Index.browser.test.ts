@@ -396,7 +396,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
   );
 
   test(
-    "each HUD shortcut and the menu's achievements and mail open a named dialog with a way back",
+    "each HUD shortcut and the menu's quests, achievements and mail open a named dialog with a way back",
     async () => {
       expect.hasAssertions();
 
@@ -426,6 +426,8 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       await openAndClose(ScreenKind.Character);
       await openAndClose(ScreenKind.Wish);
       await openAndClose(ScreenKind.AdventurerHandbook);
+      await clickButton(".paimon-button");
+      await openAndClose(ScreenKind.Quests);
       await clickButton(".paimon-button");
       await openAndClose(ScreenKind.Achievements);
       await clickButton(".paimon-button");

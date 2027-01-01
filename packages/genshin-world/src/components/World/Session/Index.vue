@@ -1111,6 +1111,7 @@ useWorldSaveSync({
       </template>
       <template #[ScreenKind.Quests]>
         <QuestScreen
+          v-if="!isWaitingForRecords"
           :game-text
           :quest-chapters
           :quest-distance-map

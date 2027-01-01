@@ -96,6 +96,20 @@ A quest in progress SHALL advance when the Traveler's doing meets an objective o
 - **THEN** the store applies it once after loading the definitions and restoring progress
 - **AND** it never carries the interaction into a later session
 
+#### Scenario: A journal visit recovers a failed read
+
+- **GIVEN** a quest needs three visits and the first happens while definitions are loading
+- **WHEN** that read fails and the player visits again before reopening the journal
+- **THEN** the successful retry counts both visits once in the current session
+- **AND** it reuses any text that already loaded
+
+#### Scenario: The journal text is unavailable
+
+- **GIVEN** the quest definitions loaded but their text failed to load
+- **WHEN** the player advances an objective and opens the journal
+- **THEN** the journal retries only the text and keeps the progress
+- **AND** the player can go back while waiting
+
 #### Scenario: A completion listener triggers another event
 
 - **GIVEN** an action finishes a quest

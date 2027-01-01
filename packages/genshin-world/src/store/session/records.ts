@@ -29,7 +29,7 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
   );
   // A feature owns its localized data and any progress it updates. Keep its read until it succeeds, so a visit
   // Can join a background read or retry one that failed.
-  const screenReads = shallowReactive(new Map<ScreenKind, () => void>());
+  const screenReads = shallowReactive(new Map<ScreenKind, Set<() => void>>());
   const isWaitingForRecords = computed(
     () =>
       screenReads.has(worldScreenStore.screenKind) ||
@@ -40,18 +40,20 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
     read: () => Promise<TResult>,
     apply: (result: TResult) => void,
   ) => {
-    const registered = screenReads.get(kind);
-    if (registered) return registered;
+    // The journal can receive its definitions and its text independently. A successful read drops out of the
+    // Set immediately, leaving only the missing data to retry.
+    const reads = screenReads.get(kind) ?? new Set<() => void>();
     let pending = false;
     const load = () => {
-      if (pending || screenReads.get(kind) !== load) return;
+      if (pending || screenReads.get(kind) !== reads) return;
       pending = true;
       getSynchronizedFunction(() =>
         runInSession(
           read,
           (result) => {
             apply(result);
-            screenReads.delete(kind);
+            reads.delete(load);
+            if (reads.size === 0) screenReads.delete(kind);
           },
           () => {
             pending = false;
@@ -60,7 +62,8 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
         ),
       )();
     };
-    screenReads.set(kind, load);
+    reads.add(load);
+    screenReads.set(kind, reads);
     return load;
   };
   const readingKeys = new Set<ScreenRecordKey>();
@@ -85,7 +88,7 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
     stopWatch = watch(
       () => worldScreenStore.screenKind,
       (kind) => {
-        screenReads.get(kind)?.();
+        for (const load of screenReads.get(kind) ?? []) load();
         for (const key of ScreenKindRecordKeysMap[kind] ?? []) readRecord(key);
       },
     );
