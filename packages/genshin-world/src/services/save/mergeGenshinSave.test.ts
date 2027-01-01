@@ -831,6 +831,16 @@ describe(mergeGenshinSave, () => {
     });
   });
 
+  test("a guest cannot restore an expedition the account has already claimed", () => {
+    expect.hasAssertions();
+
+    const expeditions = [{ characterId: 1, hours: 4, leftAt: EARLIER_START, placeId: 102 }];
+    const away = { ...EMPTY_GENSHIN_SAVE, expeditions };
+
+    expect(mergeGenshinSave(EMPTY_GENSHIN_SAVE, away).expeditions).toBeUndefined();
+    expect(mergeGenshinSave(away, EMPTY_GENSHIN_SAVE).expeditions).toStrictEqual(expeditions);
+  });
+
   test("a merge keeps paid orders and daily points with the account that paid for them", () => {
     expect.hasAssertions();
 

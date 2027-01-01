@@ -8,7 +8,7 @@ import { EXPEDITION_UNLOCK_RANK } from "#src/services/expedition/constants";
 
 // The expeditions after a character is sent to a place for some of its hours, leaving at `now`. Undefined where the
 // Expeditions are not yet open, the character is the Traveler or down, is already away, the limit is reached, or the
-// Place is closed or offers no such hours
+// Place is occupied, closed or offers no such hours
 export const sendExpedition = (
   expeditions: readonly Expedition[],
   characterId: number,
@@ -20,7 +20,7 @@ export const sendExpedition = (
     context.adventureRank < EXPEDITION_UNLOCK_RANK ||
     characterId === TRAVELER_CHARACTER_ID ||
     context.isCharacterDown ||
-    expeditions.some((expedition) => expedition.characterId === characterId) ||
+    expeditions.some((expedition) => expedition.characterId === characterId || expedition.placeId === place.id) ||
     expeditions.length >= context.expeditionLimit ||
     !place.durations.some((duration) => duration.hours === hours) ||
     !checkIsExpeditionPlaceOpen(place, context)

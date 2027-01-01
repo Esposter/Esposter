@@ -1,16 +1,19 @@
 import type { Expedition } from "#src/models/expedition/Expedition";
+import type { GenshinSave } from "#src/models/save/GenshinSave";
+import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 
 import { checkIsCharacterDown } from "#src/services/party/checkIsCharacterDown";
 import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
-// The expeditions out from the Adventurers' Guild, held for the session so a reload empties them. The session stops it
-// As it unmounts. The roster the expedition picker lists is read from the party and the tables, with which of its
-// Characters are down
+// Trips keep their departure time until claimed or recalled. The roster and passives come from the current party.
 export const useWorldExpeditionStore = defineStore("world/expedition", () => {
   const worldPartyStore = useWorldPartyStore();
+  const worldSaveStore = useWorldSaveStore();
+  const { register } = worldSaveStore;
   const worldTablesStore = useWorldTablesStore();
   const { getCharacterName } = worldTablesStore;
   const expeditions = shallowRef<Expedition[]>([]);
@@ -45,9 +48,18 @@ export const useWorldExpeditionStore = defineStore("world/expedition", () => {
           .map(({ id }) => id),
       ),
   );
+  const start = (saved: Pick<GenshinSaveState, "expeditions">) => {
+    expeditions.value = saved.expeditions;
+  };
   const stop = () => {
     expeditions.value = [];
   };
+  const toSave = (): Pick<GenshinSave, "expeditions"> =>
+    expeditions.value.length > 0
+      ? { expeditions: expeditions.value.map(({ leftAt, ...trip }) => ({ ...trip, leftAt: leftAt.toString() })) }
+      : {};
 
-  return { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters, expeditions, stop };
+  register(toSave);
+
+  return { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters, expeditions, start, stop };
 });

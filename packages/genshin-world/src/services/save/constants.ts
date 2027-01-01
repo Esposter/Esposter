@@ -97,6 +97,9 @@ export const MAX_ARCHIVE_KILL_COUNT = 4096;
 export const MAX_SHOWN_TIP_COUNT = 4096;
 // One respawn per member of a camp without a boss. All regional members give a conservative upper bound.
 export const MAX_ENEMY_RESPAWN_COUNT = 8192;
+// Two initial expeditions plus three rank unlocks. The longest trip takes twenty hours.
+export const MAX_EXPEDITION_COUNT = 5;
+export const MAX_EXPEDITION_HOURS = 20;
 // The bosses a player defeats and has not seen come back, one entry each, bounded by the bosses the mapped regions hold
 // With room to spare
 export const MAX_BOSS_DEFEAT_COUNT = 512;
@@ -262,6 +265,7 @@ const SKELETON_GENSHIN_SAVE_LENGTH = JSON.stringify({
   crafting: { craftedCounts: {}, learnedRecipeIds: [] },
   encounterPoints: { earnedOn: MAX_SAVE_INSTANT, halfPoints: MAX_ENCOUNTER_HALF_POINTS },
   enemyRespawns: {},
+  expeditions: [],
   forging: { dailyPoints: { day: "9999-12-31", points: MAX_SAVE_NUMBER }, learnedRecipeIds: [], orders: [] },
   homePlacements: [],
   homePlantings: [],
@@ -376,6 +380,13 @@ export const MAX_GENSHIN_SAVE_LENGTH: number =
   MAX_SHOP_PURCHASE_COUNT *
     getListEntryLength({ count: MAX_SAVE_NUMBER, goodsId: MAX_SAVE_NUMBER, lastPurchasedAt: MAX_SAVE_INSTANT }) +
   MAX_ENEMY_RESPAWN_COUNT * getRecordEntryLength(MAX_SAVE_INSTANT) +
+  MAX_EXPEDITION_COUNT *
+    getListEntryLength({
+      characterId: MAX_SAVE_NUMBER,
+      hours: MAX_EXPEDITION_HOURS,
+      leftAt: MAX_SAVE_INSTANT,
+      placeId: MAX_SAVE_NUMBER,
+    }) +
   MAX_BOSS_DEFEAT_COUNT * getRecordEntryLength(MAX_SAVE_INSTANT) +
   MAX_TROUNCE_BLOSSOM_COUNT * getRecordEntryLength(LONGEST_TROUNCE_BLOSSOM_SAVE) +
   MAX_TELEPORT_AREA_COUNT * getRecordEntryLength(MAX_SAVE_INSTANT) +

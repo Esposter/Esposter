@@ -20,6 +20,7 @@ import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
+import { useWorldExpeditionStore } from "#src/store/progression/expedition";
 import { useWorldHomeStore } from "#src/store/progression/home";
 import { useWorldOfferingsStore } from "#src/store/progression/offerings";
 import { useWorldProfileStore } from "#src/store/progression/profile";
@@ -98,6 +99,9 @@ export const roundTripGenshinSave = async (savedState: GenshinSaveState): Promis
   const worldCraftingStore = useWorldCraftingStore();
   const { start: startCrafting } = worldCraftingStore;
   startCrafting(savedState);
+  const worldExpeditionStore = useWorldExpeditionStore();
+  const { start: startExpeditions } = worldExpeditionStore;
+  startExpeditions(savedState);
   const worldForgeStore = useWorldForgeStore();
   const { start: startForge } = worldForgeStore;
   startForge(savedState);

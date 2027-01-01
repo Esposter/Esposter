@@ -104,6 +104,9 @@ const pickedHours = computed(() => computeExpeditionHours(pickedPlace.value?.dur
 // The talents of the character sent shorten the time it takes in the place's region, so the return is read with them
 const getActionKind = (expeditionPlace: ExpeditionPlace, expedition: Expedition | undefined): ExpeditionActionKind => {
   if (!expedition) return ExpeditionActionKind.Send;
+  // A duration retired since departure can still be recalled, even after its return time.
+  if (!expeditionPlace.durations.some((duration) => duration.hours === expedition.hours))
+    return ExpeditionActionKind.Recall;
   const { timeReductionPercent } = computeExpeditionPassives(
     characterExpeditionPassives.get(expedition.characterId) ?? [],
     expeditionPlace.region,
@@ -132,7 +135,8 @@ const detail = computed<ExpeditionPlaceDetail | undefined>(() => {
   if (!picked) return undefined;
   const expedition = pickedExpedition.value;
   const actionKind = getActionKind(picked, expedition);
-  const duration = picked.durations.find(({ hours: durationHours }) => durationHours === pickedHours.value);
+  const previewHours = expedition?.hours ?? pickedHours.value;
+  const duration = picked.durations.find(({ hours: durationHours }) => durationHours === previewHours);
   return {
     actionKind,
     actionLabel: actionKindLabelMap[actionKind],

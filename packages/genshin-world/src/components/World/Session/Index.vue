@@ -723,9 +723,10 @@ useWorldDevHandles({
   getWeather: () => windrise.value?.areaWeather,
   inputTarget: window,
 });
-// The expeditions out from the Adventurers' Guild, held by their store, which the session stops as it unmounts
+// Restore departures before the save starts watching for claims and recalls.
 const worldExpeditionStore = useWorldExpeditionStore();
-const { stop: stopExpeditions } = worldExpeditionStore;
+const { start: startExpeditions, stop: stopExpeditions } = worldExpeditionStore;
+startExpeditions(savedState);
 onUnmounted(stopExpeditions);
 // The regions the world has loaded, which each region's outcrops are read for as it is entered
 const loadedRegionIds = computed(() => [...(windrise.value?.regionDataMap.keys() ?? [])]);

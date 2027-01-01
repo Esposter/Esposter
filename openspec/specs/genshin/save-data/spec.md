@@ -420,15 +420,15 @@ The merge SHALL keep a character both saves hold as the copy further on by level
 - **WHEN** the two saves are merged
 - **THEN** the merged save holds that character
 
-### Requirement: Expeditions start fresh after a reload
+### Requirement: An account keeps its own expeditions
 
-The save SHALL NOT hold expeditions.
+The save SHALL preserve active and unclaimed expeditions. A save without the list SHALL load with no trips. A guest import into an existing account SHALL keep the account's list, even when it is empty.
 
-#### Scenario: An expedition starts fresh after a reload
+#### Scenario: A guest copy cannot restore a claimed trip
 
-- **GIVEN** the player has a character on an expedition
-- **WHEN** the page is reloaded
-- **THEN** the expedition is not kept
+- **GIVEN** a guest copy still holds an expedition that the account has claimed
+- **WHEN** the saves merge
+- **THEN** the expedition stays off the account's list
 
 ### Requirement: The save holds each defeated enemy's respawn time in a camp with no boss
 

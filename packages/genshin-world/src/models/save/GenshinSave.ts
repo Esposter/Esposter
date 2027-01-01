@@ -13,6 +13,7 @@ import { craftingSaveSchema } from "#src/models/crafting/CraftingSave";
 import { clearedDomainSaveSchema } from "#src/models/domains/ClearedDomainSave";
 import { bossDefeatSaveSchema } from "#src/models/enemy/BossDefeatSave";
 import { enemyRespawnSaveSchema } from "#src/models/enemy/EnemyRespawnSave";
+import { expeditionsSaveSchema } from "#src/models/expedition/expeditionsSaveSchema";
 import { clearedCampSchema } from "#src/models/exploration/ClearedCamp";
 import { fishingCatchesSaveSchema } from "#src/models/fishing/fishingCatchesSaveSchema";
 import { forgingSaveSchema } from "#src/models/forging/ForgingSave";
@@ -96,6 +97,7 @@ export const genshinSaveSchema = z
     // Each defeated enemy's moment of coming back, by its spawn key, for the camps with no boss among them
     // On the server's clock
     enemyRespawns: enemyRespawnSaveSchema,
+    expeditions: expeditionsSaveSchema.optional(),
     // The fish caught from each stock that are not yet back, by the stock's key, each held until its seventy-two hours
     // Have run. Absent while no fish is caught from any stock
     fishingCatchAts: fishingCatchesSaveSchema.optional(),

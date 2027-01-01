@@ -22,7 +22,13 @@ A character other than the Traveler SHALL be sent to an open place for one of th
 
 ### Requirement: A send is refused for the Traveler, a character who is down, a closed place or past the limit
 
-A send SHALL be refused for the Traveler, for a character who is down or already away, for a closed place, and for a send past the expedition limit.
+A send SHALL be refused for the Traveler, for a character who is down or already away, for a closed or occupied place, and for a send past the expedition limit.
+
+#### Scenario: A destination can hold only one trip
+
+- **GIVEN** a character is away and the player has another dispatch available
+- **WHEN** the player sends a second character to the same destination
+- **THEN** the second dispatch is refused
 
 #### Scenario: The Traveler cannot be sent
 
@@ -161,15 +167,27 @@ Each reward item's count SHALL be drawn between its least and its most by the ga
 - **WHEN** its reward is rolled
 - **THEN** each item's count lies between its least and its most
 
-### Requirement: Expeditions are held for the session and a reload empties them
+### Requirement: Expeditions keep their original departure and duration across visits
 
-Expeditions SHALL be held for the session only, so that a reload of the page empties the list.
+The save SHALL keep each expedition until the player claims or recalls it. The reward preview SHALL use the dispatched duration. If that duration is no longer offered, the player SHALL be able to recall the character without a reward.
 
-#### Scenario: A reload empties the expedition list
+#### Scenario: Time away completes a trip
 
-- **GIVEN** an expedition away
-- **WHEN** the page is reloaded
-- **THEN** the expedition is no longer on the list (`packages/genshin-world/src/store/progression/expedition.ts`'s `expeditions` holds the list in a `shallowRef`, and no save service holds an expedition)
+- **GIVEN** the player leaves with a four-hour expedition in progress
+- **WHEN** the player returns four hours after departure
+- **THEN** the same character's trip is ready to claim at the original destination
+
+#### Scenario: The picker defaults to a different duration
+
+- **GIVEN** a twelve-hour expedition and a picker that defaults to four hours
+- **WHEN** the occupied destination opens
+- **THEN** the preview shows the twelve-hour rewards
+
+#### Scenario: A destination retires a duration
+
+- **GIVEN** a saved trip whose duration the destination no longer offers
+- **WHEN** the player confirms a recall after the return time
+- **THEN** the trip ends without a reward
 
 ### Requirement: Katheryne's talk opens the expedition screen
 

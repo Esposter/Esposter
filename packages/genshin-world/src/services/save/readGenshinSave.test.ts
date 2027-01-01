@@ -21,6 +21,7 @@ import { QuestId } from "#src/models/quest/QuestId";
 import { RegionId } from "#src/models/shared/RegionId";
 import { WeaponType } from "#src/models/weapon/WeaponType";
 import { COMMISSION_UNLOCK_RANK, COMMISSIONS_PER_DAY } from "#src/services/commission/constants";
+import { checkIsExpeditionReturned } from "#src/services/expedition/checkIsExpeditionReturned";
 import { getFishingStockKey } from "#src/services/fishing/getFishingStockKey";
 import { EMPTY_CURRENCIES } from "#src/services/inventory/constants";
 import { EMPTY_GENSHIN_SAVE } from "#src/services/save/constants";
@@ -407,6 +408,18 @@ describe(readGenshinSave, () => {
     await expect(
       roundTripGenshinSave(readGenshinSave(fishingSave, NAMES, WEAPON_DATA_MAP, new Map(), new Map())),
     ).resolves.toStrictEqual(withPrologueQuest(fishingSave));
+  });
+
+  test("time away counts toward the expedition from its original departure", async () => {
+    expect.hasAssertions();
+
+    const leftAt = Temporal.Instant.fromEpochMilliseconds(0);
+    const trip = { characterId: CHARACTER_ID, hours: 4, leftAt: leftAt.toString(), placeId: 102 };
+    const { expeditions } = await visit({ ...EMPTY_GENSHIN_SAVE, expeditions: [trip] });
+    const [restored] = expeditions;
+
+    expect(expeditions).toStrictEqual([{ ...trip, leftAt }]);
+    expect(restored && checkIsExpeditionReturned(restored, leftAt.add({ hours: trip.hours }))).toBe(true);
   });
 
   test("a learned forge recipe survives a reload", async () => {

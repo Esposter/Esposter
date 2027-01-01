@@ -38,6 +38,8 @@ import {
   MAX_COOKING_RECIPE_COUNT,
   MAX_CRAFTING_RECIPE_COUNT,
   MAX_ENEMY_RESPAWN_COUNT,
+  MAX_EXPEDITION_COUNT,
+  MAX_EXPEDITION_HOURS,
   MAX_FORGE_ORDER_UNITS,
   MAX_FORGE_QUEUE_COUNT,
   MAX_FORGE_RECIPE_COUNT,
@@ -198,6 +200,12 @@ describe("genshinSaveSchema", () => {
           maxInstant,
         ]),
       ),
+      expeditions: Array.from({ length: MAX_EXPEDITION_COUNT }, (_value, index) => ({
+        characterId: maxNumber - index,
+        hours: MAX_EXPEDITION_HOURS,
+        leftAt: maxInstant,
+        placeId: maxNumber - index,
+      })),
       forging: {
         dailyPoints: { day: epoch.toZonedDateTimeISO("UTC").toPlainDate().toString(), points: maxNumber },
         learnedRecipeIds: Array.from({ length: MAX_FORGE_RECIPE_COUNT }, (_value, index) => maxNumber - index),

@@ -44,6 +44,7 @@ export const readGenshinSave = (
     crafting,
     encounterPoints,
     enemyRespawns,
+    expeditions,
     fishingCatchAts,
     forging,
     homePlacements,
@@ -111,6 +112,7 @@ export const readGenshinSave = (
     craftingProgress: { learnedRecipeIds: crafting.learnedRecipeIds },
     encounterPoints: toEncounterPoints(encounterPoints),
     enemyRespawnMap: new Map(Object.entries(enemyRespawns)),
+    expeditions: (expeditions ?? []).map(({ leftAt, ...trip }) => ({ ...trip, leftAt: Temporal.Instant.from(leftAt) })),
     fishingCatchAts: new Map(
       Object.entries(fishingCatchAts ?? {}).map(([stockKey, caughtAts]) => [
         stockKey,

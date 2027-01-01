@@ -15,13 +15,12 @@ import { addInventoryItem } from "#src/services/inventory/addInventoryItem";
 import { MORA_ITEM_ID } from "#src/services/inventory/constants";
 import { getItemDefinition } from "#src/services/inventory/getItemDefinition";
 import { drawRewardItems } from "#src/services/reward/drawRewardItems";
-import { InvalidOperationError, Operation } from "@esposter/shared";
 
 // The state after a character's returned expedition is claimed at `now`.
 // Each item of its duration is drawn to a count in its range by `random`.
 // Each count is raised by the percent the talents of the character sent add to it.
 // The Mora goes into the wallet and the rest into the bag, and the expedition comes off the list.
-// Undefined where the character is not out, or where its time is not yet out.
+// Undefined if the character is not out, the trip is unfinished or the place no longer offers its duration.
 // Its talents shorten the time it takes, in the place's region.
 // Also undefined where the bag cannot take every item whole
 export const claimExpedition = (
@@ -42,8 +41,7 @@ export const claimExpedition = (
   const { rewardPercent, timeReductionPercent } = computeExpeditionPassives(passives, place.region, expedition.hours);
   if (!checkIsExpeditionReturned(expedition, now, timeReductionPercent)) return undefined;
   const duration = place.durations.find(({ hours }) => hours === expedition.hours);
-  if (!duration)
-    throw new InvalidOperationError(Operation.Read, String(place.id), `offers no ${expedition.hours} hours`);
+  if (!duration) return undefined;
   let claimedInventory = inventory;
   let moraCount = 0;
   for (const { count, id } of drawRewardItems(duration.items, random)) {

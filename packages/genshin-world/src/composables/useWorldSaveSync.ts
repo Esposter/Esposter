@@ -11,6 +11,7 @@ import { useWorldDomainsStore } from "#src/store/encounters/domains";
 import { useWorldChestsStore } from "#src/store/gathering/chests";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
 import { useWorldArchiveStore } from "#src/store/progression/archive";
+import { useWorldExpeditionStore } from "#src/store/progression/expedition";
 import { useWorldHomeStore } from "#src/store/progression/home";
 import { useWorldOfferingsStore } from "#src/store/progression/offerings";
 import { useWorldProfileStore } from "#src/store/progression/profile";
@@ -52,6 +53,8 @@ export const useWorldSaveSync = ({
   const { bossDefeatMap, enemyRespawnMap } = storeToRefs(worldDefeatsStore);
   const worldDomainsStore = useWorldDomainsStore();
   const { clearedDomainIds } = storeToRefs(worldDomainsStore);
+  const worldExpeditionStore = useWorldExpeditionStore();
+  const { expeditions } = storeToRefs(worldExpeditionStore);
   const worldForgeStore = useWorldForgeStore();
   const { forgeProgress } = storeToRefs(worldForgeStore);
   const worldHomeStore = useWorldHomeStore();
@@ -89,6 +92,7 @@ export const useWorldSaveSync = ({
       craftedCountMap,
       craftingProgress,
       enemyRespawnMap,
+      expeditions,
       forgeProgress,
       foundOculusIds,
       offeringProgressMap,

@@ -10,6 +10,7 @@ import type { LongTermEncounterPoints } from "#src/models/commission/LongTermEnc
 import type { CookingProgress } from "#src/models/cooking/CookingProgress";
 import type { ProcessingJob } from "#src/models/cooking/ProcessingJob";
 import type { CraftingProgress } from "#src/models/crafting/CraftingProgress";
+import type { Expedition } from "#src/models/expedition/Expedition";
 import type { ClearedCamp } from "#src/models/exploration/ClearedCamp";
 import type { ForgingSave } from "#src/models/forging/ForgingSave";
 import type { MinedOutcrop } from "#src/models/gathering/MinedOutcrop";
@@ -68,6 +69,7 @@ export interface GenshinSaveState {
   craftingProgress: CraftingProgress;
   encounterPoints: EncounterPoints;
   enemyRespawnMap: ReadonlyMap<string, string>;
+  expeditions: Expedition[];
   // The catches each stock holds that are not yet back, by the stock's key, so a stock refills fish by fish
   fishingCatchAts: ReadonlyMap<string, readonly Temporal.Instant[]>;
   forging?: ForgingSave | undefined;

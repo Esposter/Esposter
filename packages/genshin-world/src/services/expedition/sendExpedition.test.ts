@@ -48,15 +48,23 @@ describe(sendExpedition, () => {
 
     expect(sendExpedition([], TRAVELER_CHARACTER_ID, place, HOURS, context)).toBeUndefined();
     expect(sendExpedition([], CHARACTER_ID, place, HOURS, { ...context, isCharacterDown: true })).toBeUndefined();
-    expect(sendExpedition(away, CHARACTER_ID, place, HOURS, context)).toBeUndefined();
+    expect(sendExpedition(away, CHARACTER_ID, { ...place, id: PLACE_ID + 1 }, HOURS, context)).toBeUndefined();
+  });
+
+  test("a second character cannot occupy the same destination before collection", () => {
+    expect.hasAssertions();
+
+    const away = [{ characterId: CHARACTER_ID, hours: HOURS, leftAt: context.now, placeId: PLACE_ID }];
+
+    expect(sendExpedition(away, CHARACTER_ID + 1, place, HOURS, context)).toBeUndefined();
   });
 
   test("should refuse past the limit, below the rank, and hours the place does not offer", () => {
     expect.hasAssertions();
 
     const full: Expedition[] = [
-      { characterId: 1, hours: HOURS, leftAt: context.now, placeId: PLACE_ID },
-      { characterId: 2, hours: HOURS, leftAt: context.now, placeId: PLACE_ID },
+      { characterId: 1, hours: HOURS, leftAt: context.now, placeId: PLACE_ID + 1 },
+      { characterId: 2, hours: HOURS, leftAt: context.now, placeId: PLACE_ID + 2 },
     ];
 
     expect(sendExpedition(full, CHARACTER_ID, place, HOURS, context)).toBeUndefined();

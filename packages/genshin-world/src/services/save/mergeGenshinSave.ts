@@ -216,6 +216,7 @@ export const mergeGenshinSave = (account: GenshinSave, guest: GenshinSave): Gens
     },
     encounterPoints: mergeEncounterPoints(account.encounterPoints, guest.encounterPoints),
     enemyRespawns: account.enemyRespawns,
+    ...(account.expeditions && { expeditions: account.expeditions }),
     ...(account.fishingCatchAts && { fishingCatchAts: account.fishingCatchAts }),
     ...((account.forging || forgeLearnedRecipeIds.length > 0) && {
       forging: { ...account.forging, learnedRecipeIds: forgeLearnedRecipeIds },

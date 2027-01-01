@@ -55,6 +55,12 @@ describe(claimExpedition, () => {
       passives,
     );
 
+  test("a retired duration cannot grant a different trip's reward", () => {
+    expect.hasAssertions();
+
+    expect(claim(returnedAt, { ...place, durations: [] })).toBeUndefined();
+  });
+
   test("should refuse a claim before the expedition's time is out", () => {
     expect.hasAssertions();
 
