@@ -20,6 +20,23 @@ Each character's Friendship Level SHALL be the number of the game's levels its t
 - **WHEN** its Friendship Level is read
 - **THEN** the level is 1
 
+### Requirement: Reward claims recover after a failed level read
+
+The world SHALL retry a failed Friendship level read after a delay while the session is active. A refused claim SHALL never be replayed automatically.
+
+#### Scenario: Connectivity returns
+
+- **GIVEN** the level table failed to load and the player could not claim a reward
+- **WHEN** a later read succeeds in the same session
+- **THEN** the player can claim the reward once without restarting the world
+- **AND** the earlier attempt grants nothing
+
+#### Scenario: Leaving during an outage
+
+- **GIVEN** a failed level read is waiting to retry
+- **WHEN** the player leaves the world
+- **THEN** the pending retry is cancelled
+
 ### Requirement: A Companionship EXP claim
 
 A Companionship EXP claim SHALL grant its full amount to every deployed character except the Traveler.

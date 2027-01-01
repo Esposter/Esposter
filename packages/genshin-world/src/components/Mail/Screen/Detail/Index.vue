@@ -16,6 +16,7 @@ import { computed } from "vue";
 
 interface Props {
   birthdayMailIds: ReadonlySet<number>;
+  canClaim: boolean;
   // The selected mail with its row, which its title, sender, date, text and items are read from
   entry: MailEntry;
   gameText: GameText;
@@ -104,6 +105,7 @@ const itemTiles = computed(() =>
     <GameButton
       v-else-if="entry.row.items.length > 0"
       class="claim pill-disc"
+      :disabled="!canClaim"
       :kind="GameButtonKind.Pill"
       tip=""
       @click="emit('claim', entry.mail)"

@@ -1,13 +1,67 @@
+import { DATA_FETCH_RETRY_MS } from "#src/services/constants";
+import { readFriendshipLevels } from "#src/services/friendship/readFriendshipLevels";
+import { readFriendshipNamecards } from "#src/services/friendship/readFriendshipNamecards";
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { describe, expect, test } from "vitest";
+import { noop, waitForSynchronizedFunctions } from "@esposter/shared";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+
+vi.mock(import("#src/services/friendship/readFriendshipLevels"));
+vi.mock(import("#src/services/friendship/readFriendshipNamecards"));
 
 describe(useWorldFriendshipStore, () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    vi.spyOn(console, "error").mockImplementation(noop);
+    vi.mocked(readFriendshipNamecards).mockClear().mockResolvedValue([]);
+    vi.mocked(readFriendshipLevels).mockClear();
+    startTestWorldSession();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  test("a failed level read recovers without restarting the world or reloading namecards", async () => {
+    expect.hasAssertions();
+
+    const friendship = useWorldFriendshipStore();
+    vi.mocked(readFriendshipLevels)
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValue([{ exp: 0, level: 1 }]);
+    friendship.start();
+    await waitForSynchronizedFunctions();
+
+    expect(friendship.friendshipLevels).toBeUndefined();
+
+    await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
+
+    expect(friendship.friendshipLevels).toStrictEqual([{ exp: 0, level: 1 }]);
+    expect(readFriendshipNamecards).toHaveBeenCalledTimes(1);
+  });
+
+  test("stopping during an outage cancels the next attempt", async () => {
+    expect.hasAssertions();
+
+    const friendship = useWorldFriendshipStore();
+    vi.mocked(readFriendshipLevels).mockRejectedValue(new Error("offline"));
+    friendship.start();
+    await waitForSynchronizedFunctions();
+    await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
+
+    expect(readFriendshipLevels).toHaveBeenCalledTimes(2);
+
+    friendship.stop();
+    await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
+
+    expect(readFriendshipLevels).toHaveBeenCalledTimes(2);
+  });
+
   test("stopping the store forgets the levels and the namecards", () => {
     expect.hasAssertions();
 
-    startTestWorldSession();
     const worldFriendshipStore = startTestWorldFriendship([{ exp: 0, level: 1 }]);
     worldFriendshipStore.stop();
 

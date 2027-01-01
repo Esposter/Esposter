@@ -25,6 +25,7 @@ import { computed, ref, watch } from "vue";
 interface Props {
   // The held mails that are the Traveler's birthday mails, which the Gift Mail Box keeps once claimed
   birthdayMailIds: ReadonlySet<number>;
+  canClaim: boolean;
   gameText: GameText;
   // Whether the last claim was refused for want of room in the bag
   isBagFull: boolean;
@@ -170,6 +171,7 @@ const selectTab = (isGift: boolean) => {
       v-if="selectedEntry"
       v-model:is-confirming-delete-gift="isConfirmingDeleteGift"
       :birthday-mail-ids
+      :can-claim
       :entry="selectedEntry"
       :game-text
       :material-data-map
@@ -181,7 +183,7 @@ const selectTab = (isGift: boolean) => {
     />
     <GameButton
       class="claim-all pill-disc"
-      :disabled="!hasClaimable"
+      :disabled="!canClaim || !hasClaimable"
       :kind="GameButtonKind.Pill"
       tip=""
       @click="emit('claimAll')"

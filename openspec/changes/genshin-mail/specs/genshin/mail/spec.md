@@ -48,6 +48,13 @@ A mail's attached items SHALL reach the bag and wallet once, when the player cla
 - **WHEN** the player claims the mail
 - **THEN** its items are added to the bag and wallet, and the mail is marked claimed
 
+#### Scenario: A letter arrives before Friendship levels
+
+- **GIVEN** a held letter has an unclaimed reward and Friendship levels are unavailable
+- **WHEN** the player opens the letter
+- **THEN** the letter is readable and both Claim and Claim All are disabled
+- **AND** when the levels arrive both buttons become available without reopening the letter
+
 #### Scenario: Claim All preserves unread letters without attachments
 
 - **GIVEN** an unopened letter with no items and another delivery with a reward that fits

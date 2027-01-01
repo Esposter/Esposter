@@ -17,6 +17,7 @@ const deliveredAt = "2026-10-29T00:00:00.000Z";
 
 export const props = {
   birthdayMailIds: new Set<number>(),
+  canClaim: true,
   gameText: ENGLISH_GAME_TEXT,
   isBagFull: false,
   mailRows: await readMailRows(GAME_DATA_LOCAL_BASE_URL, MAIL_IDS),

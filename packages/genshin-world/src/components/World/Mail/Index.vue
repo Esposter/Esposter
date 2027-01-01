@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import MailScreen from "#src/components/Mail/Screen/Index.vue";
 import { useWorldMailStore } from "#src/store/economy/mail";
+import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { storeToRefs } from "pinia";
@@ -10,6 +11,8 @@ const worldSessionStore = useWorldSessionStore();
 const worldTablesStore = useWorldTablesStore();
 const { gameText, materialDataMap, nameText } = storeToRefs(worldTablesStore);
 const { worldNow } = storeToRefs(worldSessionStore);
+const worldFriendshipStore = useWorldFriendshipStore();
+const { friendshipLevels } = storeToRefs(worldFriendshipStore);
 const worldMailStore = useWorldMailStore();
 const { isBagFull, mailData, mails } = storeToRefs(worldMailStore);
 const { claim, claimAll, deleteGift, deleteRead, markMailRead, toggleMailPin } = worldMailStore;
@@ -21,6 +24,7 @@ const { claim, claimAll, deleteGift, deleteRead, markMailRead, toggleMailPin } =
   <MailScreen
     v-if="mailData"
     :birthday-mail-ids="mailData.birthdayMailIds"
+    :can-claim="friendshipLevels !== undefined"
     :game-text
     :is-bag-full
     :mail-rows="mailData.mailRows"

@@ -47,6 +47,7 @@ describe("mailScreen", () => {
   const birthdayMailName = `${textMap[BIRTHDAY_TITLE_ID]} ${textMap[SENDER_TEXT_ID]}`;
   const props = {
     birthdayMailIds: new Set([BIRTHDAY_MAIL_ID]),
+    canClaim: true,
     gameText: ENGLISH_GAME_TEXT,
     isBagFull: false,
     mailRows,
@@ -71,6 +72,23 @@ describe("mailScreen", () => {
   };
   const unclaimedMailProps = { ...props, mails: [createMail(false)] };
   const pinnedMailProps = { ...props, mails: [{ ...createMail(false), isPinned: true }] };
+
+  test("claims wait for the reward data while the letter stays readable", async () => {
+    expect.hasAssertions();
+
+    const { rerender } = await render(MailScreen, { props: { ...unclaimedMailProps, canClaim: false } });
+    const claim = page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailClaim] });
+    const claimAll = page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.MailClaimAll] });
+
+    await expect.element(page.getByRole("tabpanel", { name: textMap[BIRTHDAY_TITLE_ID] })).toBeVisible();
+    await expect.element(claim).toBeDisabled();
+    await expect.element(claimAll).toBeDisabled();
+
+    await rerender({ canClaim: true });
+
+    await expect.element(claim).toBeEnabled();
+    await expect.element(claimAll).toBeEnabled();
+  });
 
   // The held mail listed by its title, and the claim pressed on the selected mail gives that held mail back
   test("should claim the selected mail when its claim is pressed", async () => {
