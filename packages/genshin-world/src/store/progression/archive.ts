@@ -1,6 +1,7 @@
 import type { ArchiveData } from "#src/models/archive/ArchiveData";
 import type { ArchiveKills } from "#src/models/archive/ArchiveKills";
 import type { ArchiveProgress } from "#src/models/archive/ArchiveProgress";
+import type { TravelLogEntry } from "#src/models/archive/TravelLogEntry";
 import type { InventoryItem } from "#src/models/inventory/InventoryItem";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
@@ -110,6 +111,13 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
   };
   const isArchiveUnlocked = computed(() => worldQuestsStore.finishedMainQuestIds.has(ARCHIVE_UNLOCK_QUEST_ID));
   const { registerScreenRead } = useWorldRecordsStore();
+  const openFinishedQuests = (entries: readonly TravelLogEntry[]) => {
+    archiveProgressMap.value = openTravelLogEntries(
+      archiveProgressMap.value,
+      entries,
+      worldQuestsStore.finishedMainQuestIds,
+    );
+  };
   const loadArchive = () => {
     if (archiveData.value) return;
     const load = registerScreenRead(
@@ -129,6 +137,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
       ({ placeMap, sectionEntriesMap, textMap }) => {
         archiveData.value = { sectionEntriesMap, textMap };
         viewpointPlaceMap.value = placeMap;
+        openFinishedQuests(sectionEntriesMap[ArchiveSection.TravelLog]);
         openHeldArtifactSets(worldSessionStore.inventory.items);
       },
     );
@@ -152,20 +161,15 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     // Register the read once per session, whether the quest was completed before or after this visit.
     if (isArchiveUnlocked.value) loadArchive();
     else stopUnlockWatch = watch(isArchiveUnlocked, loadArchive, { once: true });
-    // The Travel Log entries of the main quests finished are opened as each one finishes, read off the Archive's table
-    // When first needed, since the Archive's own screen may not have been opened
+    // Before unlock, only the Travel Log is needed. The full read catches any finishes while it is loading.
     events.on("parentQuestFinish", () => {
+      if (archiveData.value) {
+        openFinishedQuests(archiveData.value.sectionEntriesMap[ArchiveSection.TravelLog]);
+        return;
+      }
+      if (isArchiveUnlocked.value) return;
       getSynchronizedFunction(() =>
-        runInSession(
-          () => readTravelLogEntries(worldTablesStore.gameDataBaseUrl),
-          (entries) => {
-            archiveProgressMap.value = openTravelLogEntries(
-              archiveProgressMap.value,
-              entries,
-              worldQuestsStore.finishedMainQuestIds,
-            );
-          },
-        ),
+        runInSession(() => readTravelLogEntries(worldTablesStore.gameDataBaseUrl), openFinishedQuests),
       )();
     });
     // Every change to the bag opens the entries of what the bag takes in, and the Equipment entry of each artifact set

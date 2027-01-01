@@ -99,6 +99,23 @@ A volume's material picked up SHALL open the volume's Books entry instead of ent
 - **WHEN** a volume is picked up
 - **THEN** the volume is not kept
 
+### Requirement: The Travel Log reflects completed main quests
+
+The Travel Log SHALL open the entries of completed main quests when the Archive loads and as later quests finish. Entries already open SHALL stay open.
+
+#### Scenario: An earlier completion is missing from the log
+
+- **GIVEN** the save records a completed main quest whose Travel Log entry is still closed
+- **WHEN** the unlocked Archive loads
+- **THEN** the matching entry opens without replaying the quest or its rewards
+- **AND** an unfinished quest's entry remains closed
+
+#### Scenario: A quest finishes after the Archive loads
+
+- **GIVEN** the Archive has its Travel Log entries
+- **WHEN** the player finishes another main quest
+- **THEN** its entry opens immediately alongside the entries already open
+
 ### Requirement: The Archive stays locked until its unlock quest is done
 
 The Archive SHALL stay locked, with its Paimon menu entry disabled, until the Archon Quest Unexpected Power is complete.

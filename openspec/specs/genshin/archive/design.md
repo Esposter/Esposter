@@ -20,9 +20,13 @@ flowchart TD
   SCREEN -->|"an opened volume"| READER["Book reader: title and text, its body read from the hosted game data"]
   BODIES["hosted game data: book bodies"] --> READER
   DONE["Main quest 353 finished"] --> UNLOCK{"Unlocked the first time?"}
-  UNLOCK -->|"yes"| LOAD["Slices and names fetched by their keys"]
-  LOAD --> MENU["Paimon menu's Archive entry enabled"]
-  MENU --> SCREEN
+  UNLOCK -->|"yes"| MENU["Paimon menu's Archive entry enabled"]
+  UNLOCK -->|"yes"| LOAD["Load entries and names"]
+  MENU -->|"retry missing data"| LOAD
+  LOAD --> LOG["Match Travel Log entries to completed quests"]
+  FINISH["Main quest finished"] --> LOG
+  LOG --> PROGRESS
+  MENU -->|"ready"| SCREEN
 ```
 
 ## The sections
@@ -52,6 +56,8 @@ A defeated enemy opens its Living Beings entry and counts one more kill under it
 A volume's entry is its codex row, and its body is the readable text its document names. `BooksCodexExcelConfigData` joins to the material's name, to `DocumentExcelConfigData`'s quest text id for the body, and to `LocalizationExcelConfigData`'s readable file for each language; `toBookCandidates` keeps a row only when all of them resolve (`scripts/src/services/genshinAssets/archive/toBookCandidates.ts`; the three tables are in `{data-root}/genshin-parity/text/ExcelBinOutput/`). `genshin:assets archive` writes two things: the Books slice, each volume with its `materialId` and `bodyId`, and publishes every body to the hosted game data, one index a language that maps each body's id to its text (`scripts/src/services/genshinAssets/archive/buildBookBodyPublication.ts`). Opening a volume fetches its one record in its game language, through [hosted game data](../hosted-game-data/design.md); a reader takes one language's.
 
 The wiki's Archive page (`{cache-root}/genshin-wiki/Archive.json`) says that since Update 1.1 books can only be accessed via the Archive, and do not take up inventory slots, so a collected volume goes straight into the Archive rather than the bag, and `pickUpWorldDrop` opens the volume's entry through `openArchiveBook` and drops the item (`packages/genshin-world/src/store/gathering/pickups.ts`). The volume's entry is opened by its id, and the reader opens from the Books tab: the title and the body in the reader's language, on one page, through the `GameScreen` pattern of `packages/genshin-world/src/components/Archive/BookReader/Index.vue`.
+
+The Travel Log uses the completed main quests both when the Archive loads and when a quest finishes. This restores entries missed during an earlier failed read without replaying quest events or rewards. Before unlock, a completion reads just the Travel Log. The full load picks up quests completed while it was pending. Later completions use the loaded entries directly.
 
 ## The unlock
 
