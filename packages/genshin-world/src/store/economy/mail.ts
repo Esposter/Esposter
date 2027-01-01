@@ -6,6 +6,7 @@ import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
 
 import { ScreenKind } from "#src/models/screen/ScreenKind";
+import { checkIsClaimable } from "#src/services/mail/checkIsClaimable";
 import { checkIsSameHeldMail } from "#src/services/mail/checkIsSameHeldMail";
 import { claimAllMails } from "#src/services/mail/claimAllMails";
 import { claimMail } from "#src/services/mail/claimMail";
@@ -112,7 +113,7 @@ export const useWorldMailStore = defineStore("world/mail", () => {
       friendshipLevels,
     );
     if (!nextState) {
-      isBagFull.value = mails.value.some((mail) => checkIsSameHeldMail(mail, held) && !mail.isClaimed);
+      isBagFull.value = mails.value.some((mail) => checkIsSameHeldMail(mail, held) && checkIsClaimable(mail, mailRow));
       return;
     }
     isBagFull.value = false;
@@ -131,7 +132,10 @@ export const useWorldMailStore = defineStore("world/mail", () => {
       worldPartyStore.party,
       friendshipLevels,
     );
-    isBagFull.value = nextState.mails.some((mail) => !mail.isClaimed && mailRows.has(mail.id));
+    isBagFull.value = nextState.mails.some((mail) => {
+      const row = mailRows.get(mail.id);
+      return row && checkIsClaimable(mail, row);
+    });
     applyMailboxState(nextState);
   };
   const deleteGift = (held: MailSave) => {

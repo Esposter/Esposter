@@ -6,14 +6,14 @@ import type { MailboxState } from "#src/models/mail/MailboxState";
 import type { MailSave } from "#src/models/mail/MailSave";
 import type { Party } from "#src/models/party/Party";
 
+import { checkIsClaimable } from "#src/services/mail/checkIsClaimable";
 import { checkIsSameHeldMail } from "#src/services/mail/checkIsSameHeldMail";
 import { gainDeployedCompanionshipExp } from "#src/services/reward/gainDeployedCompanionshipExp";
 import { grantRewardItems } from "#src/services/reward/grantRewardItems";
 
 // The items of one held mail into the bag and the wallet, its Companionship EXP given to the deployed team, its
 // Adventure EXP counted for the rank, and that delivery of it marked claimed and read. Undefined when that delivery
-// Is already claimed or not held, or when the bag cannot take all its items whole, so a claim gives its items once or
-// Not at all
+// Has nothing to claim, is no longer held or the bag cannot take all its items.
 export const claimMail = (
   state: MailboxState,
   held: MailSave,
@@ -25,7 +25,7 @@ export const claimMail = (
   friendshipLevels: FriendshipLevels,
 ): MailboxState | undefined => {
   const heldMail = state.mails.find((mail) => checkIsSameHeldMail(mail, held));
-  if (heldMail === undefined || heldMail.isClaimed) return undefined;
+  if (!heldMail || !checkIsClaimable(heldMail, mailRow)) return undefined;
   const items = mailRow.items.map(({ itemId, quantity }) => ({ count: quantity, id: itemId }));
   const granted = grantRewardItems(state.wallet, state.inventory, items, names, materialDataMap, itemRooms);
   if (granted.overflow.length > 0) return undefined;

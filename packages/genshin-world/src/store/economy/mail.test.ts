@@ -79,7 +79,7 @@ describe(useWorldMailStore, () => {
     titleTextId: "3",
   };
   const OVERFLOW_ROW: Mail = { ...MORA_ROW, id: 2, items: [{ itemId: MATERIAL_ID, quantity: 100_000 }] };
-  const setUpMailbox = (row: Mail) => {
+  const setUpMailbox = (row: Mail, ...otherRows: Mail[]) => {
     const worldSessionStore = startTestWorldSession({
       materialDataMap: new Map([[MATERIAL_ID, MATERIAL]]),
       nameText: { "1": "a" },
@@ -90,7 +90,7 @@ describe(useWorldMailStore, () => {
     worldMailStore.mails = [held];
     worldMailStore.mailData = {
       birthdayMailIds: new Set(),
-      mailRows: new Map([[row.id, row]]),
+      mailRows: new Map([row, ...otherRows].map((mail) => [mail.id, mail])),
       maxMailCount: 100,
       textMap: {},
     };
@@ -124,6 +124,24 @@ describe(useWorldMailStore, () => {
       isBagFull: true,
       mails: [held],
     });
+  });
+
+  test("claim all followed by delete read keeps an unopened letter with no attachments", () => {
+    expect.hasAssertions();
+
+    const letter = createHeld(2);
+    const { held, worldMailStore, worldSessionStore } = setUpMailbox(MORA_ROW, {
+      ...MORA_ROW,
+      id: letter.id,
+      items: [],
+    });
+    worldMailStore.mails = [held, letter];
+    worldMailStore.claimAll();
+    worldMailStore.deleteRead();
+
+    expect(worldMailStore.mails).toStrictEqual([letter]);
+    expect(worldMailStore.isBagFull).toBe(false);
+    expect(worldSessionStore.wallet[Currency.Mora]).toBe(MORA_COUNT);
   });
 
   test("claim all leaves a mail the index has no row for held, without saying the bag is full", () => {

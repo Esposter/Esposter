@@ -48,6 +48,13 @@ A mail's attached items SHALL reach the bag and wallet once, when the player cla
 - **WHEN** the player claims the mail
 - **THEN** its items are added to the bag and wallet, and the mail is marked claimed
 
+#### Scenario: Claim All preserves unread letters without attachments
+
+- **GIVEN** an unopened letter with no items and another delivery with a reward that fits
+- **WHEN** the player chooses Claim All and then Delete Read
+- **THEN** the reward is granted once and the unopened letter remains unread in the mailbox
+- **AND** the letter causes no bag-full warning
+
 #### Scenario: A claimed mail cannot be claimed again
 
 - **GIVEN** the player has claimed a mail
