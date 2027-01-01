@@ -83,7 +83,7 @@ describe(useWorldMailStore, () => {
   };
   const OVERFLOW_ROW: Mail = { ...MORA_ROW, id: 2, items: [{ itemId: MATERIAL_ID, quantity: 100_000 }] };
   const setUpMailbox = (row: Mail, ...otherRows: Mail[]) => {
-    const getWorldNow = vi.fn(() => Temporal.Instant.fromEpochMilliseconds(0));
+    const getWorldNow = vi.fn<() => Temporal.Instant>(() => Temporal.Instant.fromEpochMilliseconds(0));
     const worldSessionStore = startTestWorldSession({
       getWorldNow,
       materialDataMap: new Map([[MATERIAL_ID, MATERIAL]]),
@@ -130,8 +130,8 @@ describe(useWorldMailStore, () => {
     readBirthdayMailRowsMock.mockResolvedValueOnce([]);
     readMailRowsMock.mockResolvedValueOnce(
       new Map([
-        [pinned.id, MORA_ROW],
         [gift.id, giftRow],
+        [pinned.id, MORA_ROW],
       ]),
     );
     readMailMaxCountMock.mockResolvedValueOnce(100);

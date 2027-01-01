@@ -16,7 +16,7 @@ flowchart TD
   OPEN --> CLAIM{"Attachments claimed?"}
   CLAIM -->|"not yet"| GRANT["Items to the bag and wallet, once"]
   CLAIM -->|"already"| KEEP["Kept as read"]
-  SAVE --> EXPIRE["At load, on clock ticks and before claims, remove expired letters outside the Gift Mail Box"]
+  SAVE --> EXPIRE["Remove expired letters outside the Gift Mail Box"]
 ```
 
 ## Data
