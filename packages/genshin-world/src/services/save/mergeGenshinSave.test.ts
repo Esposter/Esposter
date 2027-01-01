@@ -831,6 +831,23 @@ describe(mergeGenshinSave, () => {
     });
   });
 
+  test("a merge keeps paid orders and daily points with the account that paid for them", () => {
+    expect.hasAssertions();
+
+    const forging = {
+      dailyPoints: {
+        day: Temporal.Instant.from(EARLIER_START).toZonedDateTimeISO("UTC").toPlainDate().toString(),
+        points: 400,
+      },
+      learnedRecipeIds: [],
+      orders: [{ count: 1, queueId: 1, recipeId: FORGE_RECIPE_ID, startedAt: EARLIER_START, unitSeconds: 6 }],
+    };
+    const paid = { ...EMPTY_GENSHIN_SAVE, forging };
+
+    expect(mergeGenshinSave(paid, EMPTY_GENSHIN_SAVE).forging).toStrictEqual(forging);
+    expect(mergeGenshinSave(EMPTY_GENSHIN_SAVE, paid).forging).toBeUndefined();
+  });
+
   test("keeps the account's processing queues over the guest's, whichever copy started later", () => {
     expect.hasAssertions();
 

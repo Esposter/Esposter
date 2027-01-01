@@ -412,9 +412,31 @@ describe(readGenshinSave, () => {
   test("a learned forge recipe survives a reload", async () => {
     expect.hasAssertions();
     expect(
-      (await visit({ ...EMPTY_GENSHIN_SAVE, forging: { learnedRecipeIds: [FORGE_RECIPE_ID] } })).forgeLearnedRecipeIds,
+      (await visit({ ...EMPTY_GENSHIN_SAVE, forging: { learnedRecipeIds: [FORGE_RECIPE_ID] } })).forging
+        ?.learnedRecipeIds,
     ).toStrictEqual([FORGE_RECIPE_ID]);
-    expect((await visit(EMPTY_GENSHIN_SAVE)).forgeLearnedRecipeIds).toStrictEqual([]);
+    expect((await visit(EMPTY_GENSHIN_SAVE)).forging).toBeUndefined();
+  });
+
+  test("orders without a daily charge keep their own slots and timing across visits", async () => {
+    expect.hasAssertions();
+
+    const start = Temporal.Instant.fromEpochMilliseconds(0);
+    const forging = {
+      learnedRecipeIds: [],
+      orders: [
+        { count: 1, queueId: 3, recipeId: FORGE_RECIPE_ID, startedAt: start.toString(), unitSeconds: 6 },
+        {
+          count: 1,
+          queueId: 1,
+          recipeId: FORGE_RECIPE_ID,
+          startedAt: start.add({ seconds: 2 }).toString(),
+          unitSeconds: 5,
+        },
+      ],
+    };
+
+    expect((await visit({ ...EMPTY_GENSHIN_SAVE, forging })).forging).toStrictEqual(forging);
   });
 
   // The day's four as the player was dealt them after the daily reset, the first of them already claimed

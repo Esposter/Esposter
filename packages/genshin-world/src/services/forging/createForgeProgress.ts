@@ -1,11 +1,18 @@
 import type { ForgeProgress } from "#src/models/forging/ForgeProgress";
+import type { ForgingSave } from "#src/models/forging/ForgingSave";
 
-import { GAME_DAY_START_HOUR, GAME_TIME_ZONE } from "#src/services/time/constants";
+import { computeGameDay } from "#src/services/time/computeGameDay";
 
-// A forge with nothing learned or ordered, its forge points counted from the game day `now` falls on
-export const createForgeProgress = (now: Temporal.Instant): ForgeProgress => ({
-  forgedPoints: 0,
-  forgedPointsDay: now.toZonedDateTimeISO(GAME_TIME_ZONE).subtract({ hours: GAME_DAY_START_HOUR }).toPlainDate(),
-  learnedRecipeIds: [],
-  orders: [],
-});
+// The clock resets only the daily charge. Orders keep their original timing across a reset.
+export const createForgeProgress = (now: Temporal.Instant, saved?: ForgingSave): ForgeProgress => {
+  const forgedPointsDay = computeGameDay(now);
+  const dailyPoints = saved?.dailyPoints;
+  return {
+    forgedPoints: dailyPoints && forgedPointsDay.equals(dailyPoints.day) ? dailyPoints.points : 0,
+    forgedPointsDay,
+    learnedRecipeIds: saved?.learnedRecipeIds ?? [],
+    orders:
+      saved?.orders?.map(({ startedAt, ...order }) => ({ ...order, startedAt: Temporal.Instant.from(startedAt) })) ??
+      [],
+  };
+};

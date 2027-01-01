@@ -99,7 +99,7 @@ export const genshinSaveSchema = z
     // The fish caught from each stock that are not yet back, by the stock's key, each held until its seventy-two hours
     // Have run. Absent while no fish is caught from any stock
     fishingCatchAts: fishingCatchesSaveSchema.optional(),
-    // The forge's learned recipe ids, absent until a recipe is learned from a diagram
+    // The forge's learned recipes, paid orders and charge against the daily cap
     forging: forgingSaveSchema.optional(),
     // The furnishings placed in the realm, each with the area it stands in and where, in the order they were placed
     homePlacements: homePlacementSaveSchema,

@@ -89,7 +89,7 @@ export const useWorldSaveSync = ({
       craftedCountMap,
       craftingProgress,
       enemyRespawnMap,
-      () => forgeProgress.value.learnedRecipeIds,
+      forgeProgress,
       foundOculusIds,
       offeringProgressMap,
       homeProgress,

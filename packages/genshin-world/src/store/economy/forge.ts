@@ -24,8 +24,7 @@ import { defineStore } from "pinia";
 import { computed, ref, shallowRef } from "vue";
 
 // The blacksmith's forge: the recipes the records hold as the forge opens, its place in Mondstadt once the world is
-// Ready, and the amount, recipe and tab the player has picked. The progress holds the recipes learned, which the save
-// Keeps, while its queues start empty on each load. The session starts it with the save's learned recipes
+// Ready, and the amount, recipe and tab the player has picked. Paid orders keep running while the player is away.
 export const useWorldForgeStore = defineStore("world/forge", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
@@ -62,7 +61,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     FORGE_CLOCK_INTERVAL_MS,
     { immediate: false },
   );
-  const start = (saved: Pick<GenshinSaveState, "forgeLearnedRecipeIds">) => {
+  const start = (saved: Pick<GenshinSaveState, "forging">) => {
     // The blacksmith's place is a prompt of the use kind, which opens the forge, after the fishing point and ahead of
     // The use kind's general case
     registerInteraction({
@@ -75,7 +74,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
       },
     });
     forgeNow.value = getWorldNow();
-    forgeProgress.value = { ...createForgeProgress(getWorldNow()), learnedRecipeIds: saved.forgeLearnedRecipeIds };
+    forgeProgress.value = createForgeProgress(forgeNow.value, saved.forging);
     forgeClock.resume();
     onWorldReady(() => {
       getSynchronizedFunction(() =>
@@ -96,10 +95,19 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     forgeRecipeId.value = FIRST_FORGE_RECIPE_ID;
     forgeTab.value = ForgeTab.Materials;
   };
-  // The recipes learned from a diagram, which the save holds once one is learned
+  // Collecting the last order leaves the day's points charged until reset.
   const toSave = (): Partial<Pick<GenshinSave, "forging">> => {
-    const { learnedRecipeIds } = forgeProgress.value;
-    return learnedRecipeIds.length > 0 ? { forging: { learnedRecipeIds } } : {};
+    const { forgedPoints, forgedPointsDay, learnedRecipeIds, orders } = forgeProgress.value;
+    if (learnedRecipeIds.length === 0 && orders.length === 0 && forgedPoints === 0) return {};
+    return {
+      forging: {
+        ...(forgedPoints > 0 && { dailyPoints: { day: forgedPointsDay.toString(), points: forgedPoints } }),
+        learnedRecipeIds,
+        ...(orders.length > 0 && {
+          orders: orders.map(({ startedAt, ...order }) => ({ ...order, startedAt: startedAt.toString() })),
+        }),
+      },
+    };
   };
 
   register(toSave);

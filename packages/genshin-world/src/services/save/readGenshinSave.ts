@@ -117,7 +117,7 @@ export const readGenshinSave = (
         caughtAts.map((caughtAt) => Temporal.Instant.from(caughtAt)),
       ]),
     ),
-    forgeLearnedRecipeIds: forging?.learnedRecipeIds ?? [],
+    forging,
     foundOculusIds: new Set(statues.foundOculusIds),
     homePlacements,
     homePlantings: homePlantings.map((planting) => toHomePlanting(planting)),

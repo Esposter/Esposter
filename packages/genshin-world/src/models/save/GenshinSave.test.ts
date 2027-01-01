@@ -38,6 +38,9 @@ import {
   MAX_COOKING_RECIPE_COUNT,
   MAX_CRAFTING_RECIPE_COUNT,
   MAX_ENEMY_RESPAWN_COUNT,
+  MAX_FORGE_ORDER_UNITS,
+  MAX_FORGE_QUEUE_COUNT,
+  MAX_FORGE_RECIPE_COUNT,
   MAX_FOUND_OCULUS_COUNT,
   MAX_MAP_PIN_COORDINATE,
   MAX_MAP_PIN_COUNT,
@@ -195,6 +198,17 @@ describe("genshinSaveSchema", () => {
           maxInstant,
         ]),
       ),
+      forging: {
+        dailyPoints: { day: epoch.toZonedDateTimeISO("UTC").toPlainDate().toString(), points: maxNumber },
+        learnedRecipeIds: Array.from({ length: MAX_FORGE_RECIPE_COUNT }, (_value, index) => maxNumber - index),
+        orders: Array.from({ length: MAX_FORGE_QUEUE_COUNT }, (_value, index) => ({
+          count: MAX_FORGE_ORDER_UNITS,
+          queueId: index + 1,
+          recipeId: maxNumber,
+          startedAt: maxInstant,
+          unitSeconds: maxNumber,
+        })),
+      },
       homePlacements: Array.from({ length: MAX_HOME_PLACEMENT_COUNT }, () => ({
         areaId: maxNumber,
         furnishingItemId: maxNumber,

@@ -227,6 +227,13 @@ Saves SHALL be sent one at a time, each carrying the whole game state, on the au
 
 A guest's save SHALL merge into a signed-in account's save by fixed rules when the result passes validation. Landmarks and achievements SHALL only grow. A new account SHALL take the guest's save whole.
 
+#### Scenario: An existing account keeps the orders it paid for
+
+- **GIVEN** a guest and an existing account each have forge orders and learned recipes
+- **WHEN** the guest save merges into the account
+- **THEN** the account keeps its own orders and daily charge
+- **AND** the learned recipes include both sets
+
 #### Scenario: Two valid saves exceed a limit when combined
 
 - **GIVEN** the account and guest saves each fit the storage limits
@@ -413,9 +420,9 @@ The merge SHALL keep a character both saves hold as the copy further on by level
 - **WHEN** the two saves are merged
 - **THEN** the merged save holds that character
 
-### Requirement: Systems not yet saved start fresh after a reload
+### Requirement: Expeditions start fresh after a reload
 
-The save SHALL NOT hold expeditions or forge queues, and those SHALL start fresh after a reload.
+The save SHALL NOT hold expeditions.
 
 #### Scenario: An expedition starts fresh after a reload
 

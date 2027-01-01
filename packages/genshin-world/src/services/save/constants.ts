@@ -133,6 +133,9 @@ export const MAX_COOKING_RECIPE_COUNT = 512;
 // The blacksmith's recipes are the rows of the forge table, each named by its id once in the learned list, so the cap
 // Is the table's rows with room to spare: the dump holds 56 of them, and 64 is the next power of two above them
 export const MAX_FORGE_RECIPE_COUNT = 64;
+// The forge has four slots. Its largest order is forty units of enhancement ore.
+export const MAX_FORGE_QUEUE_COUNT = 4;
+export const MAX_FORGE_ORDER_UNITS = 40;
 // The game's achievement table keeps this many achievements, counted by `genshin:assets achievements` into the
 // World's data
 export const MAX_ACHIEVEMENT_COUNT: number = achievementCount.count;
@@ -259,7 +262,7 @@ const SKELETON_GENSHIN_SAVE_LENGTH = JSON.stringify({
   crafting: { craftedCounts: {}, learnedRecipeIds: [] },
   encounterPoints: { earnedOn: MAX_SAVE_INSTANT, halfPoints: MAX_ENCOUNTER_HALF_POINTS },
   enemyRespawns: {},
-  forging: { learnedRecipeIds: [] },
+  forging: { dailyPoints: { day: "9999-12-31", points: MAX_SAVE_NUMBER }, learnedRecipeIds: [], orders: [] },
   homePlacements: [],
   homePlantings: [],
   homeProgress: {
@@ -362,6 +365,14 @@ export const MAX_GENSHIN_SAVE_LENGTH: number =
       getRecordEntryLength({ count: MAX_SAVE_NUMBER, startedAt: MAX_SAVE_INSTANT })) +
   MAX_CRAFTING_RECIPE_COUNT * (getRecordEntryLength(MAX_SAVE_NUMBER) + getListEntryLength(MAX_SAVE_NUMBER)) +
   MAX_FORGE_RECIPE_COUNT * getListEntryLength(MAX_SAVE_NUMBER) +
+  MAX_FORGE_QUEUE_COUNT *
+    getListEntryLength({
+      count: MAX_FORGE_ORDER_UNITS,
+      queueId: MAX_FORGE_QUEUE_COUNT,
+      recipeId: MAX_SAVE_NUMBER,
+      startedAt: MAX_SAVE_INSTANT,
+      unitSeconds: MAX_SAVE_NUMBER,
+    }) +
   MAX_SHOP_PURCHASE_COUNT *
     getListEntryLength({ count: MAX_SAVE_NUMBER, goodsId: MAX_SAVE_NUMBER, lastPurchasedAt: MAX_SAVE_INSTANT }) +
   MAX_ENEMY_RESPAWN_COUNT * getRecordEntryLength(MAX_SAVE_INSTANT) +

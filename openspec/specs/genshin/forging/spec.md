@@ -74,15 +74,28 @@ Forging units SHALL finish over real time whether or not the forge is open, and 
 - **WHEN** the player collects them at any blacksmith
 - **THEN** the results are collected
 
-### Requirement: Forging queues do not survive a reload
+### Requirement: Paid orders and the current day's charge survive a reload
 
-Forging queues SHALL be empty after the game reloads, since the save does not hold them.
+The forge SHALL restore each paid order in its original slot and count time away toward its remaining units. It SHALL restore the charge only for the current game day, even when no orders remain.
 
-#### Scenario: Reload empties the queues
+#### Scenario: Time away advances a paid order
 
-- **GIVEN** an order is running in a queue
-- **WHEN** the game reloads
-- **THEN** the queue is empty
+- **GIVEN** three units in the second queue take three seconds each
+- **WHEN** the player returns seven seconds after starting the order
+- **THEN** two units are ready in the second queue
+- **AND** the order still counts against the day's cap
+
+#### Scenario: The last collection leaves the charge in place
+
+- **GIVEN** the player has collected the last unit of an order that cost forge points
+- **WHEN** the player reloads on the same game day
+- **THEN** the queue is empty and the points remain spent
+
+#### Scenario: The daily reset leaves orders in place
+
+- **GIVEN** an order finishes while the player is away
+- **WHEN** the player returns on a later game day
+- **THEN** the units are ready to collect and the previous day's charge has expired
 
 ### Requirement: Learned forge recipes survive a reload
 
