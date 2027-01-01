@@ -7,6 +7,10 @@ Mail is a list of letters the save holds, each read from the game's mail table a
 ```mermaid
 flowchart TD
   TABLE["Mail table, joined to its reward"] --> SAVE["The save holds the mails a player has"]
+  BIRTHDAY["Birthday login with room for a letter"] --> YEAR{"Delivered this game year?"}
+  YEAR -->|"no"| DELIVER["Store the letter and delivery year together"]
+  DELIVER --> SAVE
+  YEAR -->|"yes"| SAVE
   SAVE --> LIST["The Mail screen lists them"]
   LIST --> OPEN["Opening a mail shows its text and attachments"]
   OPEN --> CLAIM{"Attachments claimed?"}
@@ -22,6 +26,8 @@ The game's mail is in the excel tables of the dump: `MailExcelConfigData` holds 
 `BirthdayMailExcelConfigData` holds three rows, each a `mailId` with its `rewardId` and an `effectiveDate`. It is not one birthday mail per character: the dump names no character on those rows, so the per-character birthday mail is not read from this table.
 
 ## Decisions
+
+- **Birthday delivery survives deletion.** The mailbox saves `lastBirthdayMailYear` independently of the letters it holds. A birthday letter already present in a save without that field supplies the year when the mailbox opens on that birthday. An earlier deletion with no surviving record cannot be inferred. At the save's storage limit, a new delivery waits for another login that birthday with space available. The [save merge](../../specs/genshin/save-data/design.md) keeps the year with its birthday.
 
 - **The save holds the mails a player has, as a required list, with each mail held once per delivery.** A mail delivered again on a later birthday is a second held mail beside the copy claimed on an earlier one, so the Gift Mail Box keeps each year's letter. A save without the list is refused, with no default, as the quick swap's slots were, and the backfill for existing saves is the main session's.
 - **A mail's text is its game text, not a translated string.** The title, sender and content are referenced by text id through `genshin-text`, so the main session writes them and no string is typed here.

@@ -74,6 +74,24 @@ A mail's attached items SHALL reach the bag and wallet once, when the player cla
 - **WHEN** the player claims the mail
 - **THEN** that character gains the EXP, and the bag and wallet take none of it
 
+### Requirement: One birthday delivery per game year
+
+The mailbox SHALL remember a birthday delivery for the game year even if the player deletes the letter. A delivery SHALL fit within the save's mail limit.
+
+#### Scenario: Reload after deleting the claimed gift
+
+- **GIVEN** the player claimed the birthday letter and deleted it from the Gift Mail Box
+- **WHEN** the player returns later on the same birthday
+- **THEN** no replacement letter arrives
+- **AND** the next year's birthday remains eligible
+
+#### Scenario: No room for another letter
+
+- **GIVEN** the mailbox is at the save's storage limit after removing expired letters
+- **WHEN** a birthday letter is due
+- **THEN** the mailbox keeps every held letter and leaves this year's delivery outstanding
+- **AND** the player can receive it by returning with room later that birthday
+
 ### Requirement: The mails a player holds survive a reload
 
 The mails a player holds, with their claim and read state, SHALL be saved with the save and restored on load.

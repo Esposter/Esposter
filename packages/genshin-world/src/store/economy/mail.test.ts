@@ -12,12 +12,14 @@ import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { CurrencyItemIdMap } from "#src/services/inventory/constants";
 import { sortMails } from "#src/services/mail/sortMails";
 import { flushReads } from "#src/services/shared/flushReads.test";
+import { GAME_TIME_ZONE } from "#src/services/time/constants";
 import { useWorldMailStore } from "#src/store/economy/mail";
 import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
 import { useWorldRecordsStore } from "#src/store/session/records";
+import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { noop } from "@esposter/shared";
+import { noop, takeOne } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 type BirthdayMailRows = Awaited<ReturnType<typeof readBirthdayMailRows>>;
@@ -52,7 +54,7 @@ const startLoadInFlight = () => {
   readMailTextMock.mockResolvedValueOnce({});
   const worldSessionStore = startTestWorldSession();
   const worldMailStore = useWorldMailStore();
-  worldMailStore.start([], undefined);
+  worldMailStore.start({ mails: [] });
   worldSessionStore.markWorldReady();
 
   return { birthdayMailRowsRead, consoleError, worldMailStore, worldSessionStore };
@@ -183,6 +185,40 @@ describe(useWorldMailStore, () => {
     expect(sortMails(worldMailStore.mails).map(({ id }) => id)).toStrictEqual([2, 1]);
   });
 
+  test("deleting a claimed birthday letter and reloading cannot pay the reward again", async () => {
+    expect.hasAssertions();
+
+    const today = Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO(GAME_TIME_ZONE);
+    const birthday = { day: today.day, month: today.month };
+    const row = { ...MORA_ROW, expireDays: 1 };
+    readBirthdayMailRowsMock.mockResolvedValue([
+      { effectiveDate: today.startOfDay().toPlainDateTime(), mailId: row.id },
+    ]);
+    readMailRowsMock.mockResolvedValue(new Map([[row.id, row]]));
+    readMailMaxCountMock.mockResolvedValue(100);
+    readMailTextMock.mockResolvedValue({});
+    const session = startTestWorldSession({ getWorldNow: () => today.toInstant() });
+    startTestWorldFriendship([{ exp: 0, level: 1 }]);
+    const mail = useWorldMailStore();
+    mail.start({ mails: [], travelerBirthday: birthday });
+    session.markWorldReady();
+    await flushReads();
+    mail.claimAll();
+    mail.deleteGift(takeOne(mail.mails));
+
+    expect(session.wallet[Currency.Mora]).toBe(MORA_COUNT);
+    expect(mail.mails).toStrictEqual([]);
+
+    const saved = useWorldSaveStore().toSave();
+    const nextSession = startTestWorldSession({ getWorldNow: () => today.add({ hours: 1 }).toInstant() });
+    const reloaded = useWorldMailStore();
+    reloaded.start({ ...saved, travelerBirthday: birthday });
+    nextSession.markWorldReady();
+    await flushReads();
+
+    expect(reloaded.mails).toStrictEqual([]);
+  });
+
   test("stopping the store empties the mailbox", () => {
     expect.hasAssertions();
 
@@ -209,7 +245,7 @@ describe(useWorldMailStore, () => {
     readMailRowsMock.mockResolvedValueOnce(new Map([[held.id, row]]));
     readMailMaxCountMock.mockResolvedValueOnce(100);
     readMailTextMock.mockResolvedValueOnce({});
-    mail.start([held]);
+    mail.start({ mails: [held] });
     session.markWorldReady();
     await flushReads();
     screens.screenKind = ScreenKind.Mail;

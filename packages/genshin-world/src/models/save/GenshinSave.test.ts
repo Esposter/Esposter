@@ -243,6 +243,7 @@ describe("genshinSaveSchema", () => {
         quickSwapItemIds: Array.from({ length: QUICK_SWAP_GADGET_LIMIT }, () => maxNumber),
       },
       investigationDay: { count: INVESTIGATION_DAILY_CAP, dayKey: maxInstant },
+      lastBirthdayMailYear: maxNumber,
       longTermEncounterPoints: { halfPoints: maxNumber, majorVersion: maxNumber },
       mails: Array.from({ length: MAX_STORED_MAIL_COUNT }, (_value, index) => ({
         deliveredAt: maxInstant,

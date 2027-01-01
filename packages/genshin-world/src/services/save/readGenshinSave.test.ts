@@ -299,6 +299,7 @@ describe(readGenshinSave, () => {
     const save = {
       ...EMPTY_GENSHIN_SAVE,
       mails: [{ deliveredAt: new Date(0).toISOString(), id: 35, isClaimed: false, isPinned: false, isRead: false }],
+      lastBirthdayMailYear: 2026,
       travelerBirthday: { day: 13, month: 10 },
     };
 

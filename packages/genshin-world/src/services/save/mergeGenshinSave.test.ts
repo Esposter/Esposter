@@ -531,6 +531,27 @@ describe(mergeGenshinSave, () => {
     expect(mergeGenshinSave(account, guest).characters).toStrictEqual([guestCharacter]);
   });
 
+  test("sign-in keeps the account birthday and fills an unset birthday from the guest", () => {
+    expect.hasAssertions();
+
+    const account = { ...EMPTY_GENSHIN_SAVE, travelerBirthday: { day: 1, month: 1 } };
+    const guest = { ...EMPTY_GENSHIN_SAVE, travelerBirthday: { day: 2, month: 1 } };
+
+    expect(mergeGenshinSave(account, guest).travelerBirthday).toStrictEqual(account.travelerBirthday);
+    expect(mergeGenshinSave(EMPTY_GENSHIN_SAVE, guest).travelerBirthday).toStrictEqual(guest.travelerBirthday);
+  });
+
+  test("the delivery year follows the chosen birthday across sign-in", () => {
+    expect.hasAssertions();
+
+    const account = { ...EMPTY_GENSHIN_SAVE, travelerBirthday: { day: 1, month: 1 } };
+    const guest = { ...EMPTY_GENSHIN_SAVE, lastBirthdayMailYear: 2026, travelerBirthday: { day: 2, month: 1 } };
+
+    expect(mergeGenshinSave(account, guest).lastBirthdayMailYear).toBeUndefined();
+    expect(mergeGenshinSave(guest, account).lastBirthdayMailYear).toBe(guest.lastBirthdayMailYear);
+    expect(mergeGenshinSave(EMPTY_GENSHIN_SAVE, guest).lastBirthdayMailYear).toBe(guest.lastBirthdayMailYear);
+  });
+
   test("keeps the account's Traveler name", () => {
     expect.hasAssertions();
 

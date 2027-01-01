@@ -234,6 +234,13 @@ A guest's save SHALL merge into a signed-in account's save by fixed rules when t
 - **THEN** the page warns the player and opens the account save, including any recovered progress
 - **AND** saving account progress leaves the guest copy in the browser
 
+#### Scenario: Sign-in preserves the birthday and its delivery year together
+
+- **GIVEN** the account and guest have chosen different birthdays
+- **WHEN** their saves merge
+- **THEN** the account keeps its birthday and any recorded birthday mail year
+- **AND** an account without a birthday takes both values from the guest
+
 #### Scenario: A new account takes the guest's save whole
 
 - **GIVEN** a guest signs in to an account with no save

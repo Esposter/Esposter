@@ -276,6 +276,7 @@ const SKELETON_GENSHIN_SAVE_LENGTH = JSON.stringify({
   },
   inventory: { equippedGadgetItemId: MAX_SAVE_NUMBER, items: [], nextId: MAX_SAVE_NUMBER, quickSwapItemIds: [] },
   investigationDay: { count: INVESTIGATION_DAILY_CAP, dayKey: MAX_SAVE_INSTANT },
+  lastBirthdayMailYear: MAX_SAVE_NUMBER,
   longTermEncounterPoints: { halfPoints: Number.MAX_SAFE_INTEGER, majorVersion: Number.MAX_SAFE_INTEGER },
   mails: [],
   namecardItemId: 0,

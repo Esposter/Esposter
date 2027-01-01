@@ -3,7 +3,7 @@ import type { Mail } from "#src/models/mail/Mail";
 import type { MailboxState } from "#src/models/mail/MailboxState";
 import type { MailSave } from "#src/models/mail/MailSave";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
-import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
+import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { checkIsClaimable } from "#src/services/mail/checkIsClaimable";
@@ -44,6 +44,7 @@ export const useWorldMailStore = defineStore("world/mail", () => {
   const { registerScreenRead } = useWorldRecordsStore();
   const { getWorldNow, setInventory, setWallet } = worldSessionStore;
   const mails = shallowRef<MailSave[]>([]);
+  const lastBirthdayMailYear = ref<number>();
   const mailData = shallowRef<{
     birthdayMailIds: ReadonlySet<number>;
     mailRows: ReadonlyMap<number, Mail>;
@@ -52,8 +53,13 @@ export const useWorldMailStore = defineStore("world/mail", () => {
   }>();
   const isBagFull = ref(false);
 
-  const start = (savedMails: MailSave[], savedTravelerBirthday?: TravelerBirthdaySave) => {
+  const start = ({
+    mails: savedMails,
+    lastBirthdayMailYear: savedYear,
+    travelerBirthday,
+  }: Pick<GenshinSaveState, "lastBirthdayMailYear" | "mails" | "travelerBirthday">) => {
     mails.value = savedMails;
+    lastBirthdayMailYear.value = savedYear;
     const loadMail = registerScreenRead(
       ScreenKind.Mail,
       async () => {
@@ -71,19 +77,30 @@ export const useWorldMailStore = defineStore("world/mail", () => {
       ({ birthdayMailIds, birthdayMailRows, mailRows, maxMailCount, textMap }) => {
         const now = getWorldNow();
         const held = removeExpiredMails(savedMails, mailRows, birthdayMailIds, now);
-        mails.value = deliverBirthdayMail(held, savedTravelerBirthday, birthdayMailRows, now);
+        const mailbox = deliverBirthdayMail(
+          { lastBirthdayMailYear: savedYear, mails: held },
+          travelerBirthday,
+          birthdayMailRows,
+          now,
+        );
+        lastBirthdayMailYear.value = mailbox.lastBirthdayMailYear;
+        mails.value = mailbox.mails;
         mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
       },
     );
     worldSessionStore.onWorldReady(loadMail);
   };
   const stop = () => {
+    lastBirthdayMailYear.value = undefined;
     mails.value = [];
     mailData.value = undefined;
     isBagFull.value = false;
   };
   // The mails held, as the save holds them
-  const toSave = (): Pick<GenshinSave, "mails"> => ({ mails: mails.value });
+  const toSave = (): Pick<GenshinSave, "lastBirthdayMailYear" | "mails"> => ({
+    ...(lastBirthdayMailYear.value !== undefined && { lastBirthdayMailYear: lastBirthdayMailYear.value }),
+    mails: mails.value,
+  });
   const applyMailboxState = (nextState: MailboxState) => {
     worldPartyStore.characters = nextState.characters;
     setInventory(nextState.inventory);

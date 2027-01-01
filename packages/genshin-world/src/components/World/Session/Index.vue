@@ -511,7 +511,7 @@ const { elementalSight } = useWorldElementalSight({ characterBody, inputState })
 // As the Mail screen claims them into the bag and wallet
 const worldMailStore = useWorldMailStore();
 const { start: startMail, stop: stopMail } = worldMailStore;
-startMail(savedState.mails, savedState.travelerBirthday);
+startMail(savedState);
 onUnmounted(stopMail);
 // The drops and the gathering points the character picks up, taken into the bag or the wallet
 const worldPickupsStore = useWorldPickupsStore();

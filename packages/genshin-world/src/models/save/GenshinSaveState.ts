@@ -76,6 +76,7 @@ export interface GenshinSaveState {
   homeProgress: HomeProgress;
   inventory: Inventory;
   investigationDay: InvestigationDay;
+  lastBirthdayMailYear?: number | undefined;
   // The last teleport that landed in each area, by the area's id, and the one that landed outside every area under the
   // Empty id, none before the player's first
   lastTeleportAts: ReadonlyMap<string, Temporal.Instant>;

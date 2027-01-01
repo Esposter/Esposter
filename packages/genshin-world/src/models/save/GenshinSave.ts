@@ -112,6 +112,8 @@ export const genshinSaveSchema = z
     // The game day's investigations: how many were made, up to the daily cap, and when the day's count began
     // (empty before the day's first investigation)
     investigationDay: investigationDaySaveSchema,
+    // The game year of the last birthday delivery, even after its letter was deleted
+    lastBirthdayMailYear: z.int().positive().optional(),
     // The last teleport into each area, which holds a boss down until a teleport lands outside its area after
     // Its defeat. Absent before the player's first teleport
     lastTeleportAts: lastTeleportsSaveSchema.optional(),

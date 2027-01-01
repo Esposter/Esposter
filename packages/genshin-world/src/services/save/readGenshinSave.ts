@@ -51,6 +51,7 @@ export const readGenshinSave = (
     homeProgress,
     inventory,
     investigationDay,
+    lastBirthdayMailYear,
     lastTeleportAts,
     longTermEncounterPoints,
     mails,
@@ -123,6 +124,7 @@ export const readGenshinSave = (
     homeProgress: toHomeProgress(homeProgress),
     inventory: toInventory(inventory, nameText, weaponDataMap, materialDataMap, reliquaryPieceEntryMap),
     investigationDay: toInvestigationDay(investigationDay),
+    lastBirthdayMailYear,
     lastTeleportAts: new Map(
       Object.entries(lastTeleportAts ?? {}).map(([areaId, landedAt]) => [areaId, Temporal.Instant.from(landedAt)]),
     ),
