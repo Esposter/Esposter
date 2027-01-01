@@ -8,11 +8,14 @@ import type { readMailText } from "#src/services/mail/readMailText";
 
 import { Currency } from "#src/models/inventory/Currency";
 import { MaterialType } from "#src/models/inventory/MaterialType";
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { CurrencyItemIdMap } from "#src/services/inventory/constants";
 import { sortMails } from "#src/services/mail/sortMails";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldMailStore } from "#src/store/economy/mail";
 import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
+import { useWorldRecordsStore } from "#src/store/session/records";
+import { useWorldScreenStore } from "#src/store/session/screen";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { noop } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -43,7 +46,7 @@ const createHeld = (id: number): MailSave => ({
 const startLoadInFlight = () => {
   const consoleError = vi.spyOn(console, "error").mockImplementation(noop);
   const birthdayMailRowsRead = Promise.withResolvers<BirthdayMailRows>();
-  readBirthdayMailRowsMock.mockReturnValueOnce(birthdayMailRowsRead.promise);
+  readBirthdayMailRowsMock.mockClear().mockReturnValueOnce(birthdayMailRowsRead.promise);
   readMailRowsMock.mockResolvedValueOnce(new Map());
   readMailMaxCountMock.mockResolvedValueOnce(100);
   readMailTextMock.mockResolvedValueOnce({});
@@ -172,6 +175,51 @@ describe(useWorldMailStore, () => {
       mailData: undefined,
       mails: [],
     });
+  });
+
+  test("opening mail retries a failed background read without losing the saved inbox", async () => {
+    expect.hasAssertions();
+
+    const held = createHeld(MORA_ROW.id);
+    const session = startTestWorldSession({ getWorldNow: () => Temporal.Instant.from(held.deliveredAt) });
+    const row = { ...MORA_ROW, expireDays: 1 };
+    const mail = useWorldMailStore();
+    const screens = useWorldScreenStore();
+    useWorldRecordsStore().start();
+    vi.spyOn(console, "error").mockImplementation(noop);
+    readBirthdayMailRowsMock.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce([]);
+    readMailRowsMock.mockResolvedValueOnce(new Map([[held.id, row]]));
+    readMailMaxCountMock.mockResolvedValueOnce(100);
+    readMailTextMock.mockResolvedValueOnce({});
+    mail.start([held]);
+    session.markWorldReady();
+    await flushReads();
+    screens.screenKind = ScreenKind.Mail;
+    await flushReads();
+
+    expect(mail.mailData?.mailRows.get(held.id)).toStrictEqual(row);
+    expect(mail.mails).toStrictEqual([held]);
+  });
+
+  test("a visit joins the background read and a late failure leaves the next screen open", async () => {
+    expect.hasAssertions();
+
+    const { birthdayMailRowsRead } = startLoadInFlight();
+    const records = useWorldRecordsStore();
+    records.start();
+    const screens = useWorldScreenStore();
+    screens.screenKind = ScreenKind.Mail;
+    await flushReads();
+
+    expect(records.isWaitingForRecords).toBe(true);
+    expect(readBirthdayMailRowsMock).toHaveBeenCalledTimes(1);
+
+    screens.screenKind = ScreenKind.Map;
+    birthdayMailRowsRead.reject(new Error("offline"));
+    await flushReads();
+
+    expect(screens.screenKind).toBe(ScreenKind.Map);
+    expect(records.isWaitingForRecords).toBe(false);
   });
 
   test("a load in flight when the session stops ends quietly, without reading the stopped session", async () => {

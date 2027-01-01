@@ -133,7 +133,7 @@ onMounted(() => {
     its stars and name on a band, the "New" badges, the grid's scrollbar, the picked weapon hung at the right, its
     name and lore under it and the filter bar under the grid. The arrows at the screen's edges step between the
     sections, as Q and E do -->
-  <GameScreen class="archive-screen">
+  <GameScreen class="archive-screen" role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.Archive]">
     <ArchiveScreenDecoration />
     <ArchiveScreenWeapon
       v-if="pickedWeaponId"

@@ -30,6 +30,7 @@ const mark = computed(() => getMenuFrameMark(icon));
 <template>
   <GameButton
     class="side-entry"
+    :aria-label="tip"
     :disabled="!checkIsBuilt(screenKind)"
     :kind="GameButtonKind.Disc"
     :style="mark.style"

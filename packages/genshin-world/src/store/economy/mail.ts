@@ -5,6 +5,7 @@ import type { MailSave } from "#src/models/mail/MailSave";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { TravelerBirthdaySave } from "#src/models/save/TravelerBirthdaySave";
 
+import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { checkIsSameHeldMail } from "#src/services/mail/checkIsSameHeldMail";
 import { claimAllMails } from "#src/services/mail/claimAllMails";
 import { claimMail } from "#src/services/mail/claimMail";
@@ -19,10 +20,10 @@ import { removeExpiredMails } from "#src/services/mail/removeExpiredMails";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldPartyStore } from "#src/store/progression/party";
+import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { ref, shallowRef } from "vue";
 
@@ -39,7 +40,8 @@ export const useWorldMailStore = defineStore("world/mail", () => {
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldFriendshipStore = useWorldFriendshipStore();
   const worldPartyStore = useWorldPartyStore();
-  const { getWorldNow, runInSession, setInventory, setWallet } = worldSessionStore;
+  const { registerScreenRead } = useWorldRecordsStore();
+  const { getWorldNow, setInventory, setWallet } = worldSessionStore;
   const mails = shallowRef<MailSave[]>([]);
   const mailData = shallowRef<{
     birthdayMailIds: ReadonlySet<number>;
@@ -51,31 +53,28 @@ export const useWorldMailStore = defineStore("world/mail", () => {
 
   const start = (savedMails: MailSave[], savedTravelerBirthday?: TravelerBirthdaySave) => {
     mails.value = savedMails;
-    // The load waits for the world to be ready, and a stop before then retires it with the session's callbacks
-    worldSessionStore.onWorldReady(() => {
-      const { gameDataBaseUrl, language } = worldTablesStore;
-      getSynchronizedFunction(() =>
-        runInSession(
-          async () => {
-            const birthdayMailRows = await readBirthdayMailRows(gameDataBaseUrl);
-            const birthdayMailIds = new Set(birthdayMailRows.map(({ mailId }) => mailId));
-            const mailIds = new Set([...savedMails.map(({ id }) => id), ...birthdayMailIds]);
-            const [mailRows, maxMailCount, textMap] = await Promise.all([
-              readMailRows(gameDataBaseUrl, [...mailIds]),
-              readMailMaxCount(gameDataBaseUrl),
-              readMailText(gameDataBaseUrl, language),
-            ]);
-            return { birthdayMailIds, birthdayMailRows, mailRows, maxMailCount, textMap };
-          },
-          ({ birthdayMailIds, birthdayMailRows, mailRows, maxMailCount, textMap }) => {
-            const now = getWorldNow();
-            const held = removeExpiredMails(savedMails, mailRows, birthdayMailIds, now);
-            mails.value = deliverBirthdayMail(held, savedTravelerBirthday, birthdayMailRows, now);
-            mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
-          },
-        ),
-      )();
-    });
+    const loadMail = registerScreenRead(
+      ScreenKind.Mail,
+      async () => {
+        const { gameDataBaseUrl, language } = worldTablesStore;
+        const birthdayMailRows = await readBirthdayMailRows(gameDataBaseUrl);
+        const birthdayMailIds = new Set(birthdayMailRows.map(({ mailId }) => mailId));
+        const mailIds = new Set([...savedMails.map(({ id }) => id), ...birthdayMailIds]);
+        const [mailRows, maxMailCount, textMap] = await Promise.all([
+          readMailRows(gameDataBaseUrl, [...mailIds]),
+          readMailMaxCount(gameDataBaseUrl),
+          readMailText(gameDataBaseUrl, language),
+        ]);
+        return { birthdayMailIds, birthdayMailRows, mailRows, maxMailCount, textMap };
+      },
+      ({ birthdayMailIds, birthdayMailRows, mailRows, maxMailCount, textMap }) => {
+        const now = getWorldNow();
+        const held = removeExpiredMails(savedMails, mailRows, birthdayMailIds, now);
+        mails.value = deliverBirthdayMail(held, savedTravelerBirthday, birthdayMailRows, now);
+        mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
+      },
+    );
+    worldSessionStore.onWorldReady(loadMail);
   };
   const stop = () => {
     mails.value = [];

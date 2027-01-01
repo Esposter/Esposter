@@ -12,9 +12,8 @@ import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowReactive, watch } from "vue";
 
-// The records a screen reads, read the first time its screen opens and held after, so the world's first frame reads
-// None of them. A failed read closes the current screen only if it needs the record to open. The next visit retries
-// The missing record. Each session starts with its own records.
+// A visit starts missing reads and joins any the feature already started. Only a screen waiting for a failed read
+// Closes on failure. Its next visit retries the read.
 export const useWorldRecordsStore = defineStore("world/records", () => {
   const worldScreenStore = useWorldScreenStore();
   const { closeScreen } = worldScreenStore;
@@ -28,7 +27,42 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
       ? undefined
       : ScreenKindRecordKeysMap[worldScreenStore.screenKind],
   );
-  const isWaitingForRecords = computed(() => requiredKeys.value?.some((key) => records[key] === undefined) ?? false);
+  // A feature owns its localized data and any progress it updates. Keep its read until it succeeds, so a visit
+  // Can join a background read or retry one that failed.
+  const screenReads = shallowReactive(new Map<ScreenKind, () => void>());
+  const isWaitingForRecords = computed(
+    () =>
+      screenReads.has(worldScreenStore.screenKind) ||
+      (requiredKeys.value?.some((key) => records[key] === undefined) ?? false),
+  );
+  const registerScreenRead = <TResult>(
+    kind: ScreenKind,
+    read: () => Promise<TResult>,
+    apply: (result: TResult) => void,
+  ) => {
+    const registered = screenReads.get(kind);
+    if (registered) return registered;
+    let pending = false;
+    const load = () => {
+      if (pending || screenReads.get(kind) !== load) return;
+      pending = true;
+      getSynchronizedFunction(() =>
+        runInSession(
+          read,
+          (result) => {
+            apply(result);
+            screenReads.delete(kind);
+          },
+          () => {
+            pending = false;
+            if (worldScreenStore.screenKind === kind) closeScreen();
+          },
+        ),
+      )();
+    };
+    screenReads.set(kind, load);
+    return load;
+  };
   const readingKeys = new Set<ScreenRecordKey>();
   let stopWatch: (() => void) | undefined;
   const readRecord = (key: ScreenRecordKey) => {
@@ -51,6 +85,7 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
     stopWatch = watch(
       () => worldScreenStore.screenKind,
       (kind) => {
+        screenReads.get(kind)?.();
         for (const key of ScreenKindRecordKeysMap[kind] ?? []) readRecord(key);
       },
     );
@@ -59,8 +94,9 @@ export const useWorldRecordsStore = defineStore("world/records", () => {
     stopWatch?.();
     stopWatch = undefined;
     readingKeys.clear();
+    screenReads.clear();
     for (const key of Object.values(ScreenRecordKey)) delete records[key];
   };
 
-  return { isWaitingForRecords, records, start, stop };
+  return { isWaitingForRecords, records, registerScreenRead, start, stop };
 });

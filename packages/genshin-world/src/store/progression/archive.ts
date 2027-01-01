@@ -32,6 +32,7 @@ import { toArchiveProgressSave } from "#src/services/save/toArchiveProgressSave"
 import { readSceneGroups } from "#src/services/sceneGroup/readSceneGroups";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldInteractionStore } from "#src/store/session/interaction";
+import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
@@ -108,9 +109,11 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     );
   };
   const isArchiveUnlocked = computed(() => worldQuestsStore.finishedMainQuestIds.has(ARCHIVE_UNLOCK_QUEST_ID));
-  const loadArchive = getSynchronizedFunction(async () => {
+  const { registerScreenRead } = useWorldRecordsStore();
+  const loadArchive = () => {
     if (archiveData.value) return;
-    await runInSession(
+    const load = registerScreenRead(
+      ScreenKind.Archive,
       async () => {
         const [sectionEntriesMap, textMap, sceneGroups] = await Promise.all([
           readArchiveEntries(worldTablesStore.gameDataBaseUrl),
@@ -129,7 +132,8 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
         openHeldArtifactSets(worldSessionStore.inventory.items);
       },
     );
-  });
+    load();
+  };
   watch(isArchiveUnlocked, (newIsArchiveUnlocked) => {
     if (newIsArchiveUnlocked) loadArchive();
   });
@@ -227,6 +231,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     archiveKillsMap,
     archiveProgressMap,
     bookReading,
+    isArchiveUnlocked,
     offeredViewpoints,
     readBook,
     start,

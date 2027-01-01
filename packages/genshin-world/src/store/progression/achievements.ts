@@ -10,13 +10,13 @@ import { AchievementTextLoaderMap } from "#src/services/achievement/AchievementT
 import { advanceAchievements } from "#src/services/achievement/advanceAchievements";
 import { readAchievements } from "#src/services/achievement/readAchievements";
 import { toAchievementProgressSave } from "#src/services/save/toAchievementProgressSave";
+import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldSaveStore } from "#src/store/session/save";
-import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
-import { shallowRef, watch } from "vue";
+import { shallowRef } from "vue";
 
 // The achievements, their categories and their words in the reader's language, read the first time the Achievements
 // Screen opens rather than with the world. A finished step or quest moves the achievements whatever screen is open, and
@@ -25,7 +25,7 @@ import { shallowRef, watch } from "vue";
 export const useWorldAchievementsStore = defineStore("world/achievements", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
-  const worldScreenStore = useWorldScreenStore();
+  const { registerScreenRead } = useWorldRecordsStore();
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
   const { events, getWorldNow, runInSession, setWallet } = worldSessionStore;
@@ -35,30 +35,6 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
     categories: AchievementCategory[];
     textMap: Readonly<Record<string, string>>;
   }>();
-  watch(
-    () => worldScreenStore.screenKind,
-    (newScreenKind) => {
-      if (
-        (newScreenKind !== ScreenKind.Achievements && newScreenKind !== ScreenKind.PaimonMenu) ||
-        achievementData.value
-      )
-        return;
-      getSynchronizedFunction(() =>
-        runInSession(
-          async () => {
-            const [{ achievements, categories }, textMap] = await Promise.all([
-              readAchievements(worldTablesStore.gameDataBaseUrl),
-              AchievementTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
-            ]);
-            return { achievements, categories, textMap };
-          },
-          (newAchievementData) => {
-            achievementData.value = newAchievementData;
-          },
-        ),
-      )();
-    },
-  );
   const advanceAchievementsWith = (achievementEvents: AchievementEvent[]) => {
     if (achievementEvents.length === 0) return;
     getSynchronizedFunction(() =>
@@ -84,6 +60,19 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
   };
   const start = (savedAchievementProgressMap: ReadonlyMap<number, AchievementProgress>) => {
     achievementProgressMap.value = savedAchievementProgressMap;
+    registerScreenRead(
+      ScreenKind.Achievements,
+      async () => {
+        const [{ achievements, categories }, textMap] = await Promise.all([
+          readAchievements(worldTablesStore.gameDataBaseUrl),
+          AchievementTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
+        ]);
+        return { achievements, categories, textMap };
+      },
+      (data) => {
+        achievementData.value = data;
+      },
+    );
     events.on("achievementEvents", advanceAchievementsWith);
   };
   const stop = () => {

@@ -396,7 +396,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
   );
 
   test(
-    "each HUD shortcut opens its named dialog and Back restores the shortcuts",
+    "each HUD shortcut and the menu's achievements and mail open a named dialog with a way back",
     async () => {
       expect.hasAssertions();
 
@@ -426,6 +426,10 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       await openAndClose(ScreenKind.Character);
       await openAndClose(ScreenKind.Wish);
       await openAndClose(ScreenKind.AdventurerHandbook);
+      await clickButton(".paimon-button");
+      await openAndClose(ScreenKind.Achievements);
+      await clickButton(".paimon-button");
+      await openAndClose(ScreenKind.Mail);
       const saved = await sessionDriver.save();
 
       expect(saved).toStrictEqual({ ok: true });

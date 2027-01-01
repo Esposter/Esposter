@@ -82,7 +82,12 @@ useListScreenTabStep(
     with its share of finished achievements. The selected category's banner and its achievements sit on the cream
     panel to the right, each with its reward, its progress and a stamp once it is finished. The namecard and the
     Primogem are the game's art, so they are flat placeholders -->
-  <GameScreen class="achievement-screen">
+  <GameScreen
+    class="achievement-screen"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="gameText[GameTextKey.Achievements]"
+  >
     <svg class="mark mark-laurel" viewBox="0 0 68 68" aria-hidden="true">
       <path fill-rule="evenodd" :d="AchievementMarkPathMap[AchievementMark.Laurel]" />
     </svg>

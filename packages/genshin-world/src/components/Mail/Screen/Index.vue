@@ -97,7 +97,7 @@ const selectTab = (isGift: boolean) => {
     list. The envelope and the nine marks are traced vectors, and the items' icons are the game's art, which does
     not ship, so an item tile draws its face and count without one; the pills' dark discs are the pill's own disc
     (`pill-disc`), and the pin's cream disc is a plain shape, drawn here -->
-  <GameScreen class="mail-screen">
+  <GameScreen class="mail-screen" role="dialog" aria-modal="true" :aria-label="gameText[GameTextKey.Mail]">
     <span class="band" />
     <svg class="mailbox-glyph" aria-hidden="true" viewBox="0 0 72 56" preserveAspectRatio="none">
       <path v-for="path of mailGlyph.paths" :key="path" :d="path" />

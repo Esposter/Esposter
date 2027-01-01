@@ -340,7 +340,6 @@ onUnmounted(stopStatues);
 // Start before the save watches them, as the chests do
 const worldAchievementsStore = useWorldAchievementsStore();
 const { start: startAchievements, stop: stopAchievements } = worldAchievementsStore;
-const { achievementData } = storeToRefs(worldAchievementsStore);
 startAchievements(savedState.achievementProgressMap);
 onUnmounted(stopAchievements);
 // The cooking recipes, the processing recipes and the cooks' talents, read as the world starts, with the progress the
@@ -478,8 +477,7 @@ startCommissions({
   longTermEncounterPoints: savedState.longTermEncounterPoints,
 });
 onUnmounted(stopCommissions);
-// The Archive's entries, which its screen is shown once they are read
-const { archiveData } = storeToRefs(worldArchiveStore);
+const { isArchiveUnlocked } = storeToRefs(worldArchiveStore);
 // The screen open over the world sets what the pointer and the keys do, and the cursor Left Alt shows over it
 const { screenBehaviour } = useWorldScreenBehaviour({ closeFishing, input, inputState });
 // The world's root, which a menu's controls are walked within, so the pad's focus never leaves the menu over the world
@@ -512,7 +510,6 @@ const { elementalSight } = useWorldElementalSight({ characterBody, inputState })
 // The mailbox, read as the world starts with the Traveler's birthday mail due and the expired mails gone, and claimed
 // As the Mail screen claims them into the bag and wallet
 const worldMailStore = useWorldMailStore();
-const { mailData } = storeToRefs(worldMailStore);
 const { start: startMail, stop: stopMail } = worldMailStore;
 startMail(savedState.mails, savedState.travelerBirthday);
 onUnmounted(stopMail);
@@ -1103,13 +1100,13 @@ useWorldSaveSync({
           }"
         />
       </template>
-      <template v-if="achievementData" #[ScreenKind.Achievements]>
+      <template #[ScreenKind.Achievements]>
         <WorldSessionAchievement />
       </template>
-      <template v-if="archiveData" #[ScreenKind.Archive]>
+      <template v-if="isArchiveUnlocked" #[ScreenKind.Archive]>
         <WorldSessionArchive />
       </template>
-      <template v-if="mailData" #[ScreenKind.Mail]>
+      <template #[ScreenKind.Mail]>
         <WorldMail @close="closeScreen()" />
       </template>
       <template #[ScreenKind.Quests]>

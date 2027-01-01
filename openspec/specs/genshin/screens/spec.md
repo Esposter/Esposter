@@ -59,6 +59,20 @@ Escape, the Start button and a pad's cancel SHALL close any screen back to the w
 
 A screen waiting for required data SHALL show a loading indicator and offer the same way back as the ready screen.
 
+#### Scenario: A menu entry opens while its data is pending
+
+- **GIVEN** an unlocked screen whose background read is still pending
+- **WHEN** the player opens it from the menu
+- **THEN** the loading dialog waits for the same request and offers Back
+- **AND** the loaded dialog bears the name of the menu entry
+
+#### Scenario: Leaving a loading mailbox before its request fails
+
+- **GIVEN** the player left Mail and opened another screen
+- **WHEN** the pending mail request fails
+- **THEN** the current screen stays open and the saved inbox is unchanged
+- **AND** visiting Mail again retries the request
+
 #### Scenario: Back works from the keyboard while a screen loads
 
 - **GIVEN** the crafting bench is waiting for its recipes
