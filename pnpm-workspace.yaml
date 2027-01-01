@@ -49,13 +49,13 @@ catalog:
   "@huggingface/hub": ^2.19.1
   "@huggingface/tokenizers": ^0.3.0
   "@huggingface/transformers": ^4.4.0
-  "@iconify-json/lucide": ^1.2.170
+  "@iconify-json/lucide": ^1.2.171
   "@iconify-json/mdi": ^1.2.3
   "@iconify-json/pixelarticons": ^1.2.10
   "@jsonforms/core": ^3.9.0
   "@kjanat/actionlint": ^1.17.1
-  "@lerna-lite/cli": ^5.10.0
-  "@lerna-lite/publish": ^5.10.0
+  "@lerna-lite/cli": ^5.10.1
+  "@lerna-lite/publish": ^5.10.1
   "@lezer/highlight": ^1.2.5
   "@modelcontextprotocol/sdk": ^1.32.3
   "@nuxt/fonts": ^1.2.2
@@ -73,24 +73,24 @@ catalog:
   "@pulumi/github": ^6.15.2
   "@pulumi/pulumi": ^3.284.0
   "@standard-schema/spec": ^1.1.0
-  "@tiptap/core": ^3.35.3
-  "@tiptap/extension-code-block-lowlight": ^3.35.3
-  "@tiptap/extension-file-handler": ^3.35.3
-  "@tiptap/extension-image": ^3.35.3
-  "@tiptap/extension-list": ^3.35.3
-  "@tiptap/extension-mention": ^3.35.3
-  "@tiptap/extension-table": ^3.35.3
-  "@tiptap/extensions": ^3.35.3
-  "@tiptap/html": ^3.35.3
-  "@tiptap/pm": ^3.35.3
-  "@tiptap/starter-kit": ^3.35.3
-  "@tiptap/static-renderer": ^3.35.3
-  "@tiptap/suggestion": ^3.35.3
-  "@tiptap/vue-3": ^3.35.3
+  "@tiptap/core": ^3.35.4
+  "@tiptap/extension-code-block-lowlight": ^3.35.4
+  "@tiptap/extension-file-handler": ^3.35.4
+  "@tiptap/extension-image": ^3.35.4
+  "@tiptap/extension-list": ^3.35.4
+  "@tiptap/extension-mention": ^3.35.4
+  "@tiptap/extension-table": ^3.35.4
+  "@tiptap/extensions": ^3.35.4
+  "@tiptap/html": ^3.35.4
+  "@tiptap/pm": ^3.35.4
+  "@tiptap/starter-kit": ^3.35.4
+  "@tiptap/static-renderer": ^3.35.4
+  "@tiptap/suggestion": ^3.35.4
+  "@tiptap/vue-3": ^3.35.4
   "@trpc/client": ^11.37.2
   "@trpc/server": ^11.37.2
   "@tsdown/css": ^0.23.13
-  "@tsrs/win32-x64": ^7.1.0
+  "@tsrs/win32-x64": ^7.1.1
   "@types/esquery": ^1.5.4
   "@types/mjml": ^5.4.2
   "@types/node": ^26.6.12
@@ -123,7 +123,7 @@ catalog:
   "@vueuse/core": ^15.1.0
   "@vueuse/nuxt": ^15.1.0
   "@vueuse/router": ^15.1.0
-  apexcharts: ^8.10.2
+  apexcharts: ^8.11.0
   better-auth: ^1.7.32
   citty: ^0.2.2
   codemirror: ^6.0.2
@@ -141,7 +141,7 @@ catalog:
   jscpd: ^5.5.0
   jsonc-parser: ^3.3.1
   knip: ^6.59.0
-  link-preview-js: ^6.0.2
+  link-preview-js: ^6.0.3
   linkifyjs: ^4.4.0
   lowlight: ^3.3.0
   marked: ^18.4.5
@@ -171,7 +171,7 @@ catalog:
   playwright: ^1.66.1
   publint: ^0.3.25
   re2js: ^2.13.1
-  read-excel-file: ^9.3.34
+  read-excel-file: ^9.3.35
   rolldown: ^1.6.0
   rollup-plugin-visualizer: ^7.3.0
   rou3: ^1.0.0
@@ -181,7 +181,7 @@ catalog:
   three-mesh-bvh: ^0.10.1
   tinybench: ^6.2.6
   tsdown: ^0.23.13
-  tsrs: ^7.1.0
+  tsrs: ^7.1.1
   type-fest: ^6.0.3
   unicode-emoji-json: ^0.9.0
   unocss: ^66.15.0
@@ -230,7 +230,7 @@ nodeOptions: --max-old-space-size=8192 --trace-warnings
 overrides:
   # node-gyp, pacote and skills still declare a tar below the patched 8.0.2 of the advisories Dependabot lists:
   # Drop once no lockfile package resolves below 8.0.2
-  "tar@<8.0.2": ^8.2.3
+  "tar@<8.0.2": ^8.2.4
   # `css-select` (cheerio under mjml, and svgo) still asks for a css-what below the patched 8.1.0 of
   # GHSA-9j36-46c5-8qff; 8 drops only the CJS build, which Node requires as ESM: drop once no lockfile package resolves
   # below 8.1.0
@@ -248,10 +248,10 @@ overrides:
   # Without it the lockfile resolves a minimatch through `@npmcli/arborist`, `@tufjs/models`, `editorconfig`,
   # `mjml-cli` and others, below the patched 11.0.1 of GHSA-g3hv-75wg-m249: drop once no lockfile package resolves
   # below 11.0.1
-  "minimatch@<11.0.1": ^11.0.31
+  "minimatch@<11.0.1": ^11.0.33
   # js-beautify, mjml-cli and some npm packages still declare a glob below the patched 14.0.6 of GHSA-c6wh-w8c3-cv3g,
   # and call nothing glob 15 removed: drop once no lockfile package resolves below 14.0.6
-  "glob@<15": ^15.0.20
+  "glob@<15": ^15.0.21
   # Nuxt's and its tools' optional `oxc-parser` peers resolve per subtree; without this the lockfile holds older
   # copies beside the catalog's. Remove once Nuxt pins `oxc-parser` so its peers stop resolving loose
   oxc-parser: "catalog:"
