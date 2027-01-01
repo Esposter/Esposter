@@ -6,10 +6,10 @@ A story quest's step can restrict the player while it is the active step. The Pa
 
 ```mermaid
 flowchart TD
-  OPEN["Paimon menu requested in the world"] --> ACTIVE["Active quest steps read"]
+  OPEN["Keyboard, controller or HUD menu button"] --> ACTIVE["Quest store checks the active steps"]
   ACTIVE --> RESTRICTED{"Any active step restricted?"}
   RESTRICTED -->|"no"| MENU["The Paimon menu opens"]
-  RESTRICTED -->|"yes"| SHUT["Nothing opens; the world stays as it was"]
+  RESTRICTED -->|"yes"| SHUT["Disable the button and ignore the shortcut"]
 ```
 
 The restriction is a field on the quest step, present only on a restricted step. Its absence means no restriction, so the step model reads it as optional.
@@ -32,7 +32,9 @@ The work changes these existing files:
 | `packages/genshin-world/src/models/quest/QuestStep.ts`                       | Carries the optional restriction on a step, absent when the step has none                 |
 | `packages/genshin-world/src/services/quest/checkIsSpecialStoryModeActive.ts` | Whether a quest in progress is on a restricted step                                       |
 | `packages/genshin-world/src/services/screen/getNextScreenKind.ts`            | Keeps the Paimon menu shut from the world while the lock holds                            |
-| `packages/genshin-world/src/components/World/Session/Index.vue`              | Passes the lock from the quests in progress into the screen's next kind                   |
+| `packages/genshin-world/src/store/progression/quests.ts`                     | Derives the menu lock from the active steps                                               |
+| `packages/genshin-world/src/components/World/Session/Index.vue`              | Passes the same lock to the screen store and HUD                                          |
+| `packages/genshin-world/src/components/Hud/Screen/Index.vue`                 | Disables the menu button while the lock holds                                             |
 
 ## Notes
 

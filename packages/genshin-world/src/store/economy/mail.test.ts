@@ -199,24 +199,25 @@ describe(useWorldMailStore, () => {
     readMailTextMock.mockResolvedValue({});
     const session = startTestWorldSession({ getWorldNow: () => today.toInstant() });
     startTestWorldFriendship([{ exp: 0, level: 1 }]);
-    const mail = useWorldMailStore();
-    mail.start({ mails: [], travelerBirthday: birthday });
+    const worldMailStore = useWorldMailStore();
+    worldMailStore.start({ mails: [], travelerBirthday: birthday });
     session.markWorldReady();
     await flushReads();
-    mail.claimAll();
-    mail.deleteGift(takeOne(mail.mails));
+    worldMailStore.claimAll();
+    worldMailStore.deleteGift(takeOne(worldMailStore.mails));
 
     expect(session.wallet[Currency.Mora]).toBe(MORA_COUNT);
-    expect(mail.mails).toStrictEqual([]);
+    expect(worldMailStore.mails).toStrictEqual([]);
 
-    const saved = useWorldSaveStore().toSave();
+    const worldSaveStore = useWorldSaveStore();
+    const saved = worldSaveStore.toSave();
     const nextSession = startTestWorldSession({ getWorldNow: () => today.add({ hours: 1 }).toInstant() });
-    const reloaded = useWorldMailStore();
-    reloaded.start({ ...saved, travelerBirthday: birthday });
+    const reloadedWorldMailStore = useWorldMailStore();
+    reloadedWorldMailStore.start({ ...saved, travelerBirthday: birthday });
     nextSession.markWorldReady();
     await flushReads();
 
-    expect(reloaded.mails).toStrictEqual([]);
+    expect(reloadedWorldMailStore.mails).toStrictEqual([]);
   });
 
   test("stopping the store empties the mailbox", () => {
@@ -237,43 +238,44 @@ describe(useWorldMailStore, () => {
     const held = createHeld(MORA_ROW.id);
     const session = startTestWorldSession({ getWorldNow: () => Temporal.Instant.from(held.deliveredAt) });
     const row = { ...MORA_ROW, expireDays: 1 };
-    const mail = useWorldMailStore();
-    const screens = useWorldScreenStore();
-    useWorldRecordsStore().start();
+    const worldMailStore = useWorldMailStore();
+    const worldScreenStore = useWorldScreenStore();
+    const worldRecordsStore = useWorldRecordsStore();
+    worldRecordsStore.start();
     vi.spyOn(console, "error").mockImplementation(noop);
     readBirthdayMailRowsMock.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce([]);
     readMailRowsMock.mockResolvedValueOnce(new Map([[held.id, row]]));
     readMailMaxCountMock.mockResolvedValueOnce(100);
     readMailTextMock.mockResolvedValueOnce({});
-    mail.start({ mails: [held] });
+    worldMailStore.start({ mails: [held] });
     session.markWorldReady();
     await flushReads();
-    screens.screenKind = ScreenKind.Mail;
+    worldScreenStore.screenKind = ScreenKind.Mail;
     await flushReads();
 
-    expect(mail.mailData?.mailRows.get(held.id)).toStrictEqual(row);
-    expect(mail.mails).toStrictEqual([held]);
+    expect(worldMailStore.mailData?.mailRows.get(held.id)).toStrictEqual(row);
+    expect(worldMailStore.mails).toStrictEqual([held]);
   });
 
   test("a visit joins the background read and a late failure leaves the next screen open", async () => {
     expect.hasAssertions();
 
     const { birthdayMailRowsRead } = startLoadInFlight();
-    const records = useWorldRecordsStore();
-    records.start();
-    const screens = useWorldScreenStore();
-    screens.screenKind = ScreenKind.Mail;
+    const worldRecordsStore = useWorldRecordsStore();
+    worldRecordsStore.start();
+    const worldScreenStore = useWorldScreenStore();
+    worldScreenStore.screenKind = ScreenKind.Mail;
     await flushReads();
 
-    expect(records.isWaitingForRecords).toBe(true);
+    expect(worldRecordsStore.isWaitingForRecords).toBe(true);
     expect(readBirthdayMailRowsMock).toHaveBeenCalledTimes(1);
 
-    screens.screenKind = ScreenKind.Map;
+    worldScreenStore.screenKind = ScreenKind.Map;
     birthdayMailRowsRead.reject(new Error("offline"));
     await flushReads();
 
-    expect(screens.screenKind).toBe(ScreenKind.Map);
-    expect(records.isWaitingForRecords).toBe(false);
+    expect(worldScreenStore.screenKind).toBe(ScreenKind.Map);
+    expect(worldRecordsStore.isWaitingForRecords).toBe(false);
   });
 
   test("a load in flight when the session stops ends quietly, without reading the stopped session", async () => {

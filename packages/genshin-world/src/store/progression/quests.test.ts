@@ -37,37 +37,39 @@ describe(useWorldQuestsStore, () => {
 
     const worldSessionStore = startTestWorldSession();
     const worldQuestsStore = useWorldQuestsStore();
-    const records = useWorldRecordsStore();
+    const worldRecordsStore = useWorldRecordsStore();
     const progress = new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]);
     const arrival = { kind: QuestObjectiveKind.GoTo, targetId: "0" };
     vi.spyOn(QuestTextLoaderMap, GameLanguage.English).mockResolvedValue({});
     vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
     const objective = { count: 2, kind: arrival.kind, targetIds: [arrival.targetId] };
     vi.mocked(readQuests).mockResolvedValue([{ ...QUEST, steps: [{ id: "0", objectives: [objective], textId: "1" }] }]);
-    records.start();
+    worldRecordsStore.start();
     worldQuestsStore.start(progress);
     worldSessionStore.events.emit("questEvent", arrival);
     worldQuestsStore.stop();
-    records.stop();
+    worldRecordsStore.stop();
     worldSessionStore.stop();
     restartTestWorldSession();
-    records.start();
+    worldRecordsStore.start();
     worldQuestsStore.start(progress);
-    useWorldScreenStore().screenKind = ScreenKind.Quests;
+    const worldScreenStore = useWorldScreenStore();
+    worldScreenStore.screenKind = ScreenKind.Quests;
     worldSessionStore.events.emit("questEvent", arrival);
     await flushReads();
 
     expect(worldQuestsStore.questProgressMap.get(QUEST.id)).toStrictEqual({ objectiveCounts: [1], stepIndex: 0 });
-    expect(records.isWaitingForRecords).toBe(false);
+    expect(worldRecordsStore.isWaitingForRecords).toBe(false);
   });
 
   test("a journal visit retries missing definitions and counts actions on both sides of the failure", async () => {
     expect.hasAssertions();
 
     const session = startTestWorldSession();
-    const quests = useWorldQuestsStore();
-    const screens = useWorldScreenStore();
-    useWorldRecordsStore().start();
+    const worldQuestsStore = useWorldQuestsStore();
+    const worldScreenStore = useWorldScreenStore();
+    const worldRecordsStore = useWorldRecordsStore();
+    worldRecordsStore.start();
     vi.spyOn(console, "error").mockImplementation(noop);
     const arrival = { kind: QuestObjectiveKind.GoTo, targetId: "0" };
     const objective = { count: 3, kind: arrival.kind, targetIds: [arrival.targetId] };
@@ -75,14 +77,14 @@ describe(useWorldQuestsStore, () => {
     vi.mocked(readQuests).mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce([quest]);
     vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
     const text = vi.spyOn(QuestTextLoaderMap, GameLanguage.English).mockResolvedValue({});
-    quests.start(new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]));
+    worldQuestsStore.start(new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]));
     session.events.emit("questEvent", arrival);
     await flushReads();
     session.events.emit("questEvent", arrival);
-    screens.screenKind = ScreenKind.Quests;
+    worldScreenStore.screenKind = ScreenKind.Quests;
     await flushReads();
 
-    expect(quests.questProgressMap.get(QUEST.id)).toStrictEqual({ objectiveCounts: [2], stepIndex: 0 });
+    expect(worldQuestsStore.questProgressMap.get(QUEST.id)).toStrictEqual({ objectiveCounts: [2], stepIndex: 0 });
     expect(text).toHaveBeenCalledTimes(1);
   });
 
@@ -90,30 +92,30 @@ describe(useWorldQuestsStore, () => {
     expect.hasAssertions();
 
     const session = startTestWorldSession();
-    const quests = useWorldQuestsStore();
-    const screens = useWorldScreenStore();
-    const records = useWorldRecordsStore();
-    records.start();
+    const worldQuestsStore = useWorldQuestsStore();
+    const worldScreenStore = useWorldScreenStore();
+    const worldRecordsStore = useWorldRecordsStore();
+    worldRecordsStore.start();
     vi.spyOn(console, "error").mockImplementation(noop);
     vi.mocked(readQuests).mockClear().mockResolvedValueOnce([QUEST]);
     vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
     vi.spyOn(QuestTextLoaderMap, GameLanguage.English)
       .mockRejectedValueOnce(new Error("offline"))
       .mockResolvedValueOnce({ "1": "Explore the ridge" });
-    quests.start(new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]));
+    worldQuestsStore.start(new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]));
     await flushReads();
     session.events.emit("questEvent", { kind: QuestObjectiveKind.GoTo, targetId: "0" });
 
-    expect(quests.finishedMainQuestIds.has(Number(QUEST.id))).toBe(true);
+    expect(worldQuestsStore.finishedMainQuestIds.has(Number(QUEST.id))).toBe(true);
 
-    screens.screenKind = ScreenKind.Quests;
+    worldScreenStore.screenKind = ScreenKind.Quests;
 
-    expect(records.isWaitingForRecords).toBe(true);
+    expect(worldRecordsStore.isWaitingForRecords).toBe(true);
 
     await flushReads();
 
-    expect(quests.questTextMap["1"]).toBe("Explore the ridge");
-    expect(records.isWaitingForRecords).toBe(false);
+    expect(worldQuestsStore.questTextMap["1"]).toBe("Explore the ridge");
+    expect(worldRecordsStore.isWaitingForRecords).toBe(false);
     expect(readQuests).toHaveBeenCalledTimes(1);
   });
 

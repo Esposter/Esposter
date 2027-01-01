@@ -25,7 +25,8 @@ import { shallowRef } from "vue";
 export const useWorldAchievementsStore = defineStore("world/achievements", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
-  const { registerScreenRead } = useWorldRecordsStore();
+  const worldRecordsStore = useWorldRecordsStore();
+  const { registerScreenRead } = worldRecordsStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
   const { events, getWorldNow, runInSession, setWallet } = worldSessionStore;

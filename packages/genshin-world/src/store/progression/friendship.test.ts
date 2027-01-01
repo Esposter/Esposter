@@ -27,33 +27,33 @@ describe(useWorldFriendshipStore, () => {
   test("a failed level read recovers without restarting the world or reloading namecards", async () => {
     expect.hasAssertions();
 
-    const friendship = useWorldFriendshipStore();
+    const worldFriendshipStore = useWorldFriendshipStore();
     vi.mocked(readFriendshipLevels)
       .mockRejectedValueOnce(new Error("offline"))
       .mockResolvedValue([{ exp: 0, level: 1 }]);
-    friendship.start();
+    worldFriendshipStore.start();
     await waitForSynchronizedFunctions();
 
-    expect(friendship.friendshipLevels).toBeUndefined();
+    expect(worldFriendshipStore.friendshipLevels).toBeUndefined();
 
     await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
 
-    expect(friendship.friendshipLevels).toStrictEqual([{ exp: 0, level: 1 }]);
+    expect(worldFriendshipStore.friendshipLevels).toStrictEqual([{ exp: 0, level: 1 }]);
     expect(readFriendshipNamecards).toHaveBeenCalledTimes(1);
   });
 
   test("stopping during an outage cancels the next attempt", async () => {
     expect.hasAssertions();
 
-    const friendship = useWorldFriendshipStore();
+    const worldFriendshipStore = useWorldFriendshipStore();
     vi.mocked(readFriendshipLevels).mockRejectedValue(new Error("offline"));
-    friendship.start();
+    worldFriendshipStore.start();
     await waitForSynchronizedFunctions();
     await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
 
     expect(readFriendshipLevels).toHaveBeenCalledTimes(2);
 
-    friendship.stop();
+    worldFriendshipStore.stop();
     await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
 
     expect(readFriendshipLevels).toHaveBeenCalledTimes(2);

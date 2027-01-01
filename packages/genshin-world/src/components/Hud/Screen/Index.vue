@@ -56,6 +56,7 @@ interface Props {
   interactionPrompts?: InteractionPrompts | undefined;
   // The HUD's pieces' rects as the game's tree places them, read before the world opens
   interfaceRects: HudInterfaceRects;
+  isPaimonMenuLocked: boolean;
   // Whether Z is held long enough to open the quick swap, which the menu is drawn for over the world's centre
   isQuickSwapOpen: boolean;
   // Whether the main pointer is a finger, which has no keys or mouse to move, look and act with, so the touch controls
@@ -122,7 +123,7 @@ const emit = defineEmits<{
     <GameRect #default="{ rect: hudRect }" :rect="interfaceRects[HudInterfaceRectName.MainPage]">
       <GameRect #default="{ rect: mapInfoRect }" :parent="hudRect" :rect="interfaceRects[HudInterfaceRectName.MapInfo]">
         <GameRect :parent="mapInfoRect" :rect="interfaceRects[HudInterfaceRectName.PlayerProfileButton]">
-          <HudPaimonButton :game-text @press="emit('open:menu')" />
+          <HudPaimonButton :disabled="isPaimonMenuLocked" :game-text @press="emit('open:menu')" />
         </GameRect>
         <GameRect
           #default="{ rect: miniMapRect }"

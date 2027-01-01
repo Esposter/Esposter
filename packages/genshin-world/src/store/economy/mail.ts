@@ -41,7 +41,8 @@ export const useWorldMailStore = defineStore("world/mail", () => {
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldFriendshipStore = useWorldFriendshipStore();
   const worldPartyStore = useWorldPartyStore();
-  const { registerScreenRead } = useWorldRecordsStore();
+  const worldRecordsStore = useWorldRecordsStore();
+  const { registerScreenRead } = worldRecordsStore;
   const { getWorldNow, setInventory, setWallet } = worldSessionStore;
   const mails = shallowRef<MailSave[]>([]);
   const lastBirthdayMailYear = ref<number>();
@@ -54,8 +55,8 @@ export const useWorldMailStore = defineStore("world/mail", () => {
   const isBagFull = ref(false);
 
   const start = ({
-    mails: savedMails,
     lastBirthdayMailYear: savedYear,
+    mails: savedMails,
     travelerBirthday,
   }: Pick<GenshinSaveState, "lastBirthdayMailYear" | "mails" | "travelerBirthday">) => {
     mails.value = savedMails;

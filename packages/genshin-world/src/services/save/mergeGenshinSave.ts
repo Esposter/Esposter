@@ -152,7 +152,7 @@ const mergeMapPins = (account: MapPin[], guest: MapPin[]): MapPin[] =>
 // Adventure EXP keep the larger, as a counter only grows. The Reputation keeps the further. The World Level adjustment
 // Is the copy changed later, since the one change of it the player made last is the one they still stand by. The day's
 // Commissions are the copy dealt later, the day the player is on. The account's name and birthday take precedence
-// over the guest's. The characters both copies hold are the copy further on, and a character only the
+// Over the guest's. The characters both copies hold are the copy further on, and a character only the
 // Guest holds is kept. The learned dishes union. The map's pins are the account's, then the guest's at the places where
 // The account has none, up to the most the map holds.
 export const mergeGenshinSave = (account: GenshinSave, guest: GenshinSave): GenshinSave => {
@@ -189,7 +189,7 @@ export const mergeGenshinSave = (account: GenshinSave, guest: GenshinSave): Gens
       .map((guestMail) => ({ ...guestMail, isClaimed: false })),
   );
   const isSameRefillDay = account.wallet.primogemResinRefillDay === guest.wallet.primogemResinRefillDay;
-  const { travelerBirthday, lastBirthdayMailYear } = account.travelerBirthday ? account : guest;
+  const { lastBirthdayMailYear, travelerBirthday } = account.travelerBirthday ? account : guest;
   return {
     achievements,
     adventureExp: Math.max(account.adventureExp, guest.adventureExp),

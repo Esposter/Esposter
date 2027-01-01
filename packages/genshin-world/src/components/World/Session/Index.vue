@@ -261,7 +261,6 @@ onUnmounted(stopInteraction);
 const worldScreenStore = useWorldScreenStore();
 const { screenKind } = storeToRefs(worldScreenStore);
 const { closeScreen, start: startScreen } = worldScreenStore;
-startScreen(() => isPaused, inputState);
 // The next session starts on the world, whatever screen this one ended on
 onUnmounted(closeScreen);
 // The systems the save holds, read once as the world is made, so the world starts where the player left it. A bag's
@@ -417,6 +416,7 @@ onUnmounted(stopTips);
 const worldQuestsStore = useWorldQuestsStore();
 const {
   finishedMainQuestIds,
+  isPaimonMenuLocked,
   questChapters,
   questProgressMap,
   questsInProgress,
@@ -428,6 +428,11 @@ const {
 } = storeToRefs(worldQuestsStore);
 const { start: startQuests, stop: stopQuests } = worldQuestsStore;
 startQuests(savedState.quests);
+startScreen(
+  () => isPaused,
+  inputState,
+  () => isPaimonMenuLocked.value,
+);
 onUnmounted(stopQuests);
 // The fishing points in reach, whether fishing is open at them, and the cast held while a point is fished
 const worldFishingStore = useWorldFishingStore();
@@ -1011,6 +1016,7 @@ useWorldSaveSync({
       :input
       :interaction-prompts
       :interface-rects="hudInterfaceRects"
+      :is-paimon-menu-locked
       :is-quick-swap-open
       :is-touch
       :landmarks="unlockedLandmarks"

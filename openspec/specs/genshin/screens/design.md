@@ -27,6 +27,8 @@ stateDiagram-v2
 
 The rule is read only while the world is shown (`packages/genshin-world/src/store/session/screen.ts`, whose step the frame runs only while the world is not paused), so nothing opens under the opening that covers it.
 
+The quest store computes the menu lock when the active steps change. The session passes the same value to the HUD button and the shortcut handler. The screen store can then handle input without importing the quest store, whose journal reads already depend on the current screen.
+
 ## One way in for each screen kind
 
 Every screen kind has one way the player opens it, declared where the game's list of it already is rather than restated beside it. The way is one of the `ScreenKindOpener` values (`packages/genshin-world/src/models/screen/ScreenKindOpener.ts`):

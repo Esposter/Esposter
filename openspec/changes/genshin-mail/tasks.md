@@ -11,7 +11,12 @@
 - [x] 2.2 Claim a mail's items once into the bag and wallet. Verify: tests named after the scenarios 'Claiming a mail gives its items once' and 'A claimed mail cannot be claimed again' written first and seen failing.
 - [x] 2.3 Load the mailbox when a held mail's row is gone, leaving the mail off the list and in the save file. Verify: a test named after the scenario 'A held mail whose row is gone is left off the list and kept in the save' written first and seen failing.
 
+- [x] 2.4 Keep an annual delivery record even after deletion and defer a delivery at the storage limit. Verify "Reload after deleting the claimed gift" and "No room for another letter" in the mailbox and birthday delivery tests.
+- [x] 2.5 Leave unopened letters alone when claiming rewards. Verify "Claim All preserves unread letters without attachments" in the mailbox tests.
+
 ## 3. The Mail screen
+
+- [x] 3.10 Keep letters readable while rewards load. Verify "A letter arrives before Friendship levels" in the Mail screen browser tests.
 
 - [x] 3.1 List the held mails on the Mail screen, and show a mail's text and attachments. Redrawn from the English PC client's Mailbox frame on its own pixels; its score against that frame is the `mail-screen` row of `scripts/src/services/genshinParity/shared/ParityReferenceMap.snapshot.md`, and what stays open is the roadmap's Mail item. Verify: tests named after the scenarios "The Mail screen lists the held mails" and "Opening a mail shows its text and attachments", written first and seen failing.
 - [ ] 3.2 Deliver mails by the game's rules. The Traveler's birthday mail, the expiry and the Gift Mail Box's keeping are built provisionally; the PC export's client scripts confirm them. Waits on the PC export: only the owner's PC holds the client scripts, a user-only input.

@@ -10,6 +10,7 @@ import { AchievementEventKind } from "#src/models/achievement/AchievementEventKi
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { advanceQuest } from "#src/services/quest/advanceQuest";
 import { checkIsQuestFinished } from "#src/services/quest/checkIsQuestFinished";
+import { checkIsSpecialStoryModeActive } from "#src/services/quest/checkIsSpecialStoryModeActive";
 import { computeQuestStepTargets } from "#src/services/quest/computeQuestStepTargets";
 import { getFinishedQuestEvents } from "#src/services/quest/getFinishedQuestEvents";
 import { getQuestTargetId } from "#src/services/quest/getQuestTargetId";
@@ -29,6 +30,8 @@ import { computed, ref, shallowRef } from "vue";
 // Yet finished. Each quest event the world records is handed to every quest in progress, the steps and quests it
 // Finishes reach the achievements and the Travel Log, and a talk that ends starts each quest it offers
 export const useWorldQuestsStore = defineStore("world/quests", () => {
+  const worldRecordsStore = useWorldRecordsStore();
+  const { registerScreenRead } = worldRecordsStore;
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
@@ -47,6 +50,9 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   // Leads trails to
   const questTargetIds = computed(() =>
     questsInProgress.value.map((quest) => getQuestTargetId(quest, questProgressMap.value.get(quest.id))),
+  );
+  const isPaimonMenuLocked = computed(() =>
+    checkIsSpecialStoryModeActive(questsInProgress.value, questProgressMap.value),
   );
   // The quests a talk offers that have not started yet, whose offering talks the world holds until one of them ends
   const questsOffered = computed(() =>
@@ -115,7 +121,6 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     questProgressMap.value = savedQuestProgressMap;
     pendingQuestEvents = [];
     events.on("questEvent", doQuestEvent);
-    const { registerScreenRead } = useWorldRecordsStore();
     const loadQuests = registerScreenRead(
       ScreenKind.Quests,
       () =>
@@ -157,6 +162,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     acceptQuest,
     doQuestEvent,
     finishedMainQuestIds,
+    isPaimonMenuLocked,
     questChapters,
     questProgressMap,
     quests,

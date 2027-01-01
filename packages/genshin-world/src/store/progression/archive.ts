@@ -110,7 +110,8 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
     );
   };
   const isArchiveUnlocked = computed(() => worldQuestsStore.finishedMainQuestIds.has(ARCHIVE_UNLOCK_QUEST_ID));
-  const { registerScreenRead } = useWorldRecordsStore();
+  const worldRecordsStore = useWorldRecordsStore();
+  const { registerScreenRead } = worldRecordsStore;
   const openFinishedQuests = (entries: readonly TravelLogEntry[]) => {
     archiveProgressMap.value = openTravelLogEntries(
       archiveProgressMap.value,

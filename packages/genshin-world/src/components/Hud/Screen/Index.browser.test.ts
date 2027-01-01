@@ -2,6 +2,7 @@ import { props } from "#src/components/Hud/Screen/Index.fixture";
 import HudScreen from "#src/components/Hud/Screen/Index.vue";
 import { HudInterfaceRectName } from "#src/models/hud/HudInterfaceRectName";
 import { TOUCH_STICK_CLEARANCE_X } from "#src/services/hud/constants";
+import { GameTextKey } from "genshin-text";
 import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { cdp, page } from "vitest/browser";
@@ -26,6 +27,19 @@ const renderStickGroup = async () => {
 };
 
 describe("hudScreen", () => {
+  test("the menu button follows the active quest restriction", async () => {
+    expect.hasAssertions();
+
+    const { rerender } = await render(HudScreen, { props: { ...props, isPaimonMenuLocked: true } });
+    const menu = page.getByRole("button", { exact: true, name: props.gameText[GameTextKey.Paimon] });
+
+    await expect.element(menu).toBeDisabled();
+
+    await rerender({ isPaimonMenuLocked: false });
+
+    await expect.element(menu).toBeEnabled();
+  });
+
   test("a character trial's countdown shows the seconds its clock has left", async () => {
     expect.hasAssertions();
 

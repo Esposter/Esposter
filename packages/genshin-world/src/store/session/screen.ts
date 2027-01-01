@@ -2,10 +2,8 @@ import type { InputState } from "genshin-engine";
 
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
-import { checkIsSpecialStoryModeActive } from "#src/services/quest/checkIsSpecialStoryModeActive";
 import { getNextScreenKind } from "#src/services/screen/getNextScreenKind";
 import { ScreenKindParentMap } from "#src/services/screen/ScreenKindParentMap";
-import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { defineStore } from "pinia";
 import { ref } from "vue";
@@ -19,7 +17,6 @@ const checkNeverPaused = () => false;
 export const useWorldScreenStore = defineStore("world/screen", () => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
-  const worldQuestsStore = useWorldQuestsStore();
   const screenKind = ref<ScreenKind>(ScreenKind.World);
   let checkIsPaused = checkNeverPaused;
   // Whether the world is in play: not paused and on the world's own screen, which a step changes as the frame goes on
@@ -27,15 +24,12 @@ export const useWorldScreenStore = defineStore("world/screen", () => {
   const closeScreen = () => {
     screenKind.value = ScreenKindParentMap[screenKind.value] ?? ScreenKind.World;
   };
-  const start = (nextCheckIsPaused: () => boolean, inputState: InputState) => {
+  const start = (nextCheckIsPaused: () => boolean, inputState: InputState, checkIsPaimonMenuLocked: () => boolean) => {
     checkIsPaused = nextCheckIsPaused;
     register(WorldFrameSlot.Screen, () => {
       if (!checkIsPaused())
         screenKind.value = getNextScreenKind(screenKind.value, inputState.pressedActions, {
-          isPaimonMenuLocked: checkIsSpecialStoryModeActive(
-            worldQuestsStore.questsInProgress,
-            worldQuestsStore.questProgressMap,
-          ),
+          isPaimonMenuLocked: checkIsPaimonMenuLocked(),
         });
     });
   };

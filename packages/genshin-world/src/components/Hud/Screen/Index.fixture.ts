@@ -59,6 +59,7 @@ export const props = {
   gameText: ENGLISH_GAME_TEXT,
   input: createInput(createWindowInputTarget(window)),
   interfaceRects: await readHudInterfaceRects(GAME_DATA_LOCAL_BASE_URL),
+  isPaimonMenuLocked: false,
   isQuickSwapOpen: false,
   isTouch: true,
   landmarks: [],
