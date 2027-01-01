@@ -362,8 +362,8 @@ catalogs:
       specifier: ^0.23.13
       version: 0.23.13
     '@tsrs/win32-x64':
-      specifier: ^7.1.1
-      version: 7.1.1
+      specifier: ^7.1.2
+      version: 7.1.2
     '@types/esquery':
       specifier: ^1.5.4
       version: 1.5.4
@@ -608,8 +608,8 @@ catalogs:
       specifier: ^0.23.13
       version: 0.23.13
     tsrs:
-      specifier: ^7.1.1
-      version: 7.1.1
+      specifier: ^7.1.2
+      version: 7.1.2
     type-fest:
       specifier: ^6.0.3
       version: 6.0.3
@@ -669,7 +669,7 @@ overrides:
   vite-plus>@oxlint/plugins: ^1.100.0
   vite-plus>oxfmt: ^0.85.0
   vite-plus>oxlint: ^1.100.0
-  vite-plus>tsrs: ^7.1.1
+  vite-plus>tsrs: ^7.1.2
   vite-plus>@vitest/browser: ^5.1.2
   vite-plus>@vitest/browser-preview: ^5.1.2
   vite-plus>@vitest/mocker: ^5.1.2
@@ -736,7 +736,7 @@ importers:
         version: 1.100.0(vite-plus@1.12.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.66.1)(terser@5.51.4)(yaml@2.9.1))
       tsrs:
         specifier: 'catalog:'
-        version: 7.1.1
+        version: 7.1.2
       vite-plus:
         specifier: 'catalog:'
         version: 1.12.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.66.1)(terser@5.51.4)(yaml@2.9.1)
@@ -752,7 +752,7 @@ importers:
     optionalDependencies:
       '@tsrs/win32-x64':
         specifier: 'catalog:'
-        version: 7.1.1
+        version: 7.1.2
 
   apps/infra:
     dependencies:
@@ -783,7 +783,7 @@ importers:
         version: 26.6.12
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   apps/jobs:
     dependencies:
@@ -1282,7 +1282,7 @@ importers:
         version: 1.6.0
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
       type-fest:
         specifier: 'catalog:'
         version: 6.0.3
@@ -1337,7 +1337,7 @@ importers:
         version: link:../shared-node
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
       type-fest:
         specifier: 'catalog:'
         version: 6.0.3
@@ -1377,7 +1377,7 @@ importers:
         version: 26.6.12
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1405,7 +1405,7 @@ importers:
         version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261229.1)(@opentelemetry/api@1.9.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7))(oxc-parser@0.165.1)
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
       type-fest:
         specifier: 'catalog:'
         version: 6.0.3
@@ -1435,7 +1435,7 @@ importers:
         version: 0.188.0
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/genshin-interface:
     dependencies:
@@ -1469,7 +1469,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
       vite:
         specifier: 8.4.5
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
@@ -1511,7 +1511,7 @@ importers:
         version: 26.6.12
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/genshin-world:
     dependencies:
@@ -1587,7 +1587,7 @@ importers:
         version: 1.6.0
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1612,7 +1612,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/hosted-assets:
     dependencies:
@@ -1637,7 +1637,7 @@ importers:
         version: 26.6.12
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/image-diffusion:
     dependencies:
@@ -1653,7 +1653,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/keyframe-store:
     dependencies:
@@ -1675,7 +1675,7 @@ importers:
         version: 26.6.12
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/math-expression-compiler:
     dependencies:
@@ -1694,7 +1694,7 @@ importers:
         version: link:../shared-node
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/mjml-blocks:
     dependencies:
@@ -1731,7 +1731,7 @@ importers:
         version: 5.4.1(svgo@4.1.0)(terser@5.51.4)(typescript@6.0.3)
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/nuxt-security-module:
     dependencies:
@@ -1774,7 +1774,7 @@ importers:
         version: 26.6.12
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/parse-tmx:
     dependencies:
@@ -1793,7 +1793,7 @@ importers:
         version: link:../shared-node
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/pitch-transcription:
     dependencies:
@@ -1818,7 +1818,7 @@ importers:
         version: 1.31.1
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/shared:
     dependencies:
@@ -1855,7 +1855,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
       uuid:
         specifier: 'catalog:'
         version: 14.0.3
@@ -1886,7 +1886,7 @@ importers:
         version: 26.6.12
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/survey-expression:
     dependencies:
@@ -1902,7 +1902,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/trpc-msw:
     dependencies:
@@ -1939,7 +1939,7 @@ importers:
         version: 2.2.7
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -2003,7 +2003,7 @@ importers:
         version: 2.2.7
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -2061,7 +2061,7 @@ importers:
         version: 8.0.15
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/vue-block-editor-headless:
     dependencies:
@@ -2086,7 +2086,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/vue-canvas-frame-headless:
     dependencies:
@@ -2108,7 +2108,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/vue-editor-layout-headless:
     dependencies:
@@ -2130,7 +2130,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/vue-grid-layout-headless:
     dependencies:
@@ -2152,7 +2152,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/vue-pdfjs-headless:
     dependencies:
@@ -2183,7 +2183,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/vue-phaserjs:
     dependencies:
@@ -2217,7 +2217,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/vue-survey-engine-headless:
     dependencies:
@@ -2248,7 +2248,7 @@ importers:
         version: link:../configuration
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   packages/vue-threejs-headless:
     dependencies:
@@ -2282,7 +2282,7 @@ importers:
         version: 21.0.4
       tsdown:
         specifier: 'catalog:'
-        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+        version: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
 
   scripts:
     dependencies:
@@ -5689,54 +5689,54 @@ packages:
       sass-embedded:
         optional: true
 
-  '@tsrs/darwin-arm64@7.1.1':
-    resolution: {integrity: sha512-MA5QdopyRsvOXRvTFrbfOqTFDRh25E4VNcLu1fJ2AZxUsKLdN6Mad7CDUJ/8OPPacfXkcY3+rz5lwh8Invlp3Q==}
+  '@tsrs/darwin-arm64@7.1.2':
+    resolution: {integrity: sha512-1njXPZcyRDs/7sLqUypT4WFFC3EhA46OwPE6eVM0ygdiCr3dK4meBfXplmAp9M28CHNF+6eBseSngX8cWLQZoQ==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@tsrs/darwin-x64@7.1.1':
-    resolution: {integrity: sha512-6e1KBPLyCSFm892CkN53g8x0VaWuPTfmO3qx4iTTK0GIuWk9oV61cUq+5hFQH0EulUpnI/xNpkJkUBF8Jj8Adg==}
+  '@tsrs/darwin-x64@7.1.2':
+    resolution: {integrity: sha512-x4/K/ZuiJuiPdnMvFjZTWULrbtmE8+n4O8T/G3OtwaocOKJf+ILkD1J6H/+pjUrccdD8Le9jyT4uBDNOVOsfkw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@tsrs/linux-arm64-gnu@7.1.1':
-    resolution: {integrity: sha512-kaSiV1Aa+1WjVyjNer7hswW4osHJ7BFHel78HXvBWOQykFgBrASb/nHDWI9JSNDGR+aAUHku7CzYmEbjt9L0xw==}
+  '@tsrs/linux-arm64-gnu@7.1.2':
+    resolution: {integrity: sha512-iXZ6NwjHJP/tJsIqwuzJihdUrFpHbvL0k4ai0sEeJkRLMMAK0g19vqUlEiGDyd+ppqEGDyn4xH10Dc9Gq0fs7w==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@tsrs/linux-arm64-musl@7.1.1':
-    resolution: {integrity: sha512-DMGTJpDMgKBPYpRTTe51BqgLgSemuQ4q3PP6JK3ew3dZFmw6HMcU06gGISroK0OK7sTTG9xvGTv+Y6yzUKGoHw==}
+  '@tsrs/linux-arm64-musl@7.1.2':
+    resolution: {integrity: sha512-mRgSntq7JuxZOp/EAIDKmf4HyUd8mkpYf7mzLWB8kMt8uPku4HXuTlUMikzEpessLdngyPk4/T1tTUkmciZjng==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@tsrs/linux-x64-gnu@7.1.1':
-    resolution: {integrity: sha512-VVP1KP20WGSSlNQWaliSjBIR0NS+QsZyYWLiZ45HKeCL5TzF15WSJrBjtU2/rQqBxbU7r2rjS+Jy+u1lzPctDA==}
+  '@tsrs/linux-x64-gnu@7.1.2':
+    resolution: {integrity: sha512-J+k6dGGIWMjH1IjfhYzKYkU4o5A5daRT19K4+MZxm8dTDDOPOyIbU4klnDhQFAnVS9xEyTFKrdILhSQL2yfrmg==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@tsrs/linux-x64-musl@7.1.1':
-    resolution: {integrity: sha512-0mp4YCECJx87O5S0902iN9J7lgBZaGSpOoQ6v0PAwupIxAoieukKM4lEmOAPo9bMLtNEdSdKEpZC3IRCSZSNjw==}
+  '@tsrs/linux-x64-musl@7.1.2':
+    resolution: {integrity: sha512-asoypyd3H5+IpS75ijOEzk8x34E59emN9mac+RE520vxCsYfIXB61TaLKEpfKOXM+WM4ZgIzif8qIzbo0yIv/A==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@tsrs/win32-arm64@7.1.1':
-    resolution: {integrity: sha512-lb1FHiDzsYl/VSSVU1pc1W3VzaMdCpC7hTg/fPVjP+zCqXl996Y3lLpz5BppDzQbBwRLLDdP5Qn8F0ThW++zgA==}
+  '@tsrs/win32-arm64@7.1.2':
+    resolution: {integrity: sha512-ad7BgBeb6AwFoMopdypytJRqgZWZhQ5NwIPwXrBMR37utdC8kMyguVOKa7s7I5lRrfMBK/+Tv0pW/RK+UrnvzQ==}
     engines: {node: '>=16.20.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@tsrs/win32-x64@7.1.1':
-    resolution: {integrity: sha512-E7Yn1uneD6meZr/1yXgzLNOuwIuMYmdElnxTm64+HpJj8ZpVxkjZKYoigtSFn0zTv7qveOx3j33VOgGrWPO0Tw==}
+  '@tsrs/win32-x64@7.1.2':
+    resolution: {integrity: sha512-A9Bttjj/wrXTaZoYsL4J9sCyHFRIjHXnVwtovB/xS9WzJ+RpeHYiJwy9ZiCADmc0UC03WsTeYS3bZqmqBvlJfw==}
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
@@ -10380,8 +10380,8 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  tsrs@7.1.1:
-    resolution: {integrity: sha512-bx1A5+8vwBFfs3ve6ZJ3pT5/A+yAipmPm0RddvA4Z7UMy20g+n6a7cW0cwYlEmR7OXBiI7qcysYBN5Bsc9XzbA==}
+  tsrs@7.1.2:
+    resolution: {integrity: sha512-RnZ/vZfYyLKB73T+XjI2NjOQB/rpAsuBPO3sJNrqPJ1rFtPSoyND/nBSqPhx4nBJx4SYNE4qO3KUeU6Xc3x+1g==}
     engines: {node: '>=16.20.0'}
     hasBin: true
 
@@ -14941,7 +14941,7 @@ snapshots:
       lightningcss: 1.33.0
       postcss-load-config: 6.0.1(jiti@2.7.0)(postcss@8.5.35)(yaml@2.9.1)
       rolldown: 1.6.0
-      tsdown: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3)
+      tsdown: 0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3)
     optionalDependencies:
       postcss: 8.5.35
     transitivePeerDependencies:
@@ -14949,28 +14949,28 @@ snapshots:
       - tsx
       - yaml
 
-  '@tsrs/darwin-arm64@7.1.1':
+  '@tsrs/darwin-arm64@7.1.2':
     optional: true
 
-  '@tsrs/darwin-x64@7.1.1':
+  '@tsrs/darwin-x64@7.1.2':
     optional: true
 
-  '@tsrs/linux-arm64-gnu@7.1.1':
+  '@tsrs/linux-arm64-gnu@7.1.2':
     optional: true
 
-  '@tsrs/linux-arm64-musl@7.1.1':
+  '@tsrs/linux-arm64-musl@7.1.2':
     optional: true
 
-  '@tsrs/linux-x64-gnu@7.1.1':
+  '@tsrs/linux-x64-gnu@7.1.2':
     optional: true
 
-  '@tsrs/linux-x64-musl@7.1.1':
+  '@tsrs/linux-x64-musl@7.1.2':
     optional: true
 
-  '@tsrs/win32-arm64@7.1.1':
+  '@tsrs/win32-arm64@7.1.2':
     optional: true
 
-  '@tsrs/win32-x64@7.1.1':
+  '@tsrs/win32-x64@7.1.2':
     optional: true
 
   '@tufjs/canonical-json@2.0.0': {}
@@ -19961,14 +19961,14 @@ snapshots:
 
   rettime@0.11.13: {}
 
-  rolldown-plugin-dts@0.31.3(rolldown@1.6.0)(tsrs@7.1.1)(typescript@6.0.3):
+  rolldown-plugin-dts@0.31.3(rolldown@1.6.0)(tsrs@7.1.2)(typescript@6.0.3):
     dependencies:
       get-tsconfig: 5.0.0-beta.7
       obug: 3.0.0
       rolldown: 1.6.0
       yuku: 0.30.2
     optionalDependencies:
-      tsrs: 7.1.1
+      tsrs: 7.1.2
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@yuku-toolchain/wasm'
@@ -20476,7 +20476,7 @@ snapshots:
 
   treeverse@3.0.0: {}
 
-  tsdown@0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.1)(typescript@6.0.3):
+  tsdown@0.23.13(@arethetypeswrong/core@0.18.5)(@tsdown/css@0.23.13)(publint@0.3.25)(tsrs@7.1.2)(typescript@6.0.3):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -20486,7 +20486,7 @@ snapshots:
       obug: 3.0.0
       picomatch: 4.0.7
       rolldown: 1.6.0
-      rolldown-plugin-dts: 0.31.3(rolldown@1.6.0)(tsrs@7.1.1)(typescript@6.0.3)
+      rolldown-plugin-dts: 0.31.3(rolldown@1.6.0)(tsrs@7.1.2)(typescript@6.0.3)
       tinyexec: 1.6.0
       tinyglobby: 0.2.17
       tinyps: 0.5.2
@@ -20506,16 +20506,16 @@ snapshots:
 
   tslib@2.9.1: {}
 
-  tsrs@7.1.1:
+  tsrs@7.1.2:
     optionalDependencies:
-      '@tsrs/darwin-arm64': 7.1.1
-      '@tsrs/darwin-x64': 7.1.1
-      '@tsrs/linux-arm64-gnu': 7.1.1
-      '@tsrs/linux-arm64-musl': 7.1.1
-      '@tsrs/linux-x64-gnu': 7.1.1
-      '@tsrs/linux-x64-musl': 7.1.1
-      '@tsrs/win32-arm64': 7.1.1
-      '@tsrs/win32-x64': 7.1.1
+      '@tsrs/darwin-arm64': 7.1.2
+      '@tsrs/darwin-x64': 7.1.2
+      '@tsrs/linux-arm64-gnu': 7.1.2
+      '@tsrs/linux-arm64-musl': 7.1.2
+      '@tsrs/linux-x64-gnu': 7.1.2
+      '@tsrs/linux-x64-musl': 7.1.2
+      '@tsrs/win32-arm64': 7.1.2
+      '@tsrs/win32-x64': 7.1.2
 
   tuf-js@4.1.0(supports-color@10.2.2):
     dependencies:
@@ -20819,7 +20819,7 @@ snapshots:
       '@vitest/utils': 5.1.2
       oxfmt: 0.85.0(vite-plus@1.12.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.66.1)(terser@5.51.4)(yaml@2.9.1))
       oxlint: 1.100.0(vite-plus@1.12.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(playwright@1.66.1)(terser@5.51.4)(yaml@2.9.1))
-      tsrs: 7.1.1
+      tsrs: 7.1.2
       vite: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
       vitest: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/browser-preview@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(msw@3.0.13(@types/node@26.6.12)(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
     optionalDependencies:
