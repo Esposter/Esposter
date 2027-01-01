@@ -19,7 +19,7 @@ import { healPartyMember } from "#src/services/party/healPartyMember";
 // Where it is down to the HP it restores, a heal is applied to its target, the eater alone or every member the party
 // Holds, each healed by the share of Max HP and the flat amount over its own Max HP for every dish eaten, never past
 // Full. A bonus is given to the same targets for the seconds it lasts, once however many are eaten, and an anti-cold is
-// Held by the team for its own. A missing dish, an ineligible recipient or an unknown Max HP leaves everything untouched.
+// Held by the team for its own. Missing food, invalid targets or unknown Max HP leave everything untouched.
 export const eatDish = (
   inventory: Inventory,
   itemId: number,

@@ -13,6 +13,8 @@ import { assert, describe, expect, test, vi } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
 
+const button = (name: string) => page.getByRole("button", { exact: true, name });
+
 describe("inventoryScreen", () => {
   test("two copies show their own level, rolls and lock, and quick selection skips the locked copy", async () => {
     expect.hasAssertions();
@@ -39,14 +41,16 @@ describe("inventoryScreen", () => {
       },
     });
     const copies = page.getByRole("button", { name: definition.name });
-    const button = (name: string) => page.getByRole("button", { exact: true, name });
+
     await expect.element(copies.nth(0).getByText("+1", { exact: true })).toBeVisible();
     await expect.element(page.getByText("+175", { exact: true })).toBeVisible();
     await expect
       .element(page.getByText(ENGLISH_GAME_TEXT[GameTextKey.BagDetails], { exact: true }))
       .not.toBeInTheDocument();
     await expect.element(button(ENGLISH_GAME_TEXT[GameTextKey.ArtifactActionUnlock])).toBeVisible();
+
     await copies.nth(1).click();
+
     await expect.element(copies.nth(1).getByText("+0", { exact: true })).toBeVisible();
     await expect.element(page.getByText("+120", { exact: true })).toBeVisible();
     await expect.element(page.getByText("+10", { exact: true })).toBeVisible();
@@ -81,8 +85,10 @@ describe("inventoryScreen", () => {
       },
     });
     const use = page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.InventoryUse] });
+
     await expect.element(use).toBeDisabled();
     await expect.element(page.getByRole("option", { name: /Scout/u })).toBeDisabled();
+
     await page.getByRole("combobox").selectOptions(page.getByRole("option", { name: /Archer/u }));
     await use.click();
 
@@ -112,7 +118,9 @@ describe("inventoryScreen", () => {
         itemIdDishUseMap: new Map([[DISH_ID, { heal: { flat: 100, healthShare: 0 }, target: DishTarget.Party }]]),
       },
     });
+
     await expect.element(page.getByRole("combobox")).not.toBeInTheDocument();
+
     await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.InventoryUse] }).click();
 
     expect(onUse).toHaveBeenCalledExactlyOnceWith(item.id, 1, undefined);

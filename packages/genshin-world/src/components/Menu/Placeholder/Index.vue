@@ -28,8 +28,8 @@ onMounted(() => {
     aria-modal="true"
     :aria-label="title ?? gameText[GameTextKey.Loading]"
   >
-    <p v-if="title !== undefined" class="title" role="heading" aria-level="2">{{ title }}</p>
-    <LoadingSpinner v-else :label="gameText[GameTextKey.Loading]" />
+    <LoadingSpinner v-if="title === undefined" :label="gameText[GameTextKey.Loading]" />
+    <p v-else class="title" role="heading" aria-level="2">{{ title }}</p>
     <GameButton ref="backButton" class="back" :kind="GameButtonKind.Pill" tip="" @click="emit('close')">
       {{ gameText[GameTextKey.Back] }}
     </GameButton>

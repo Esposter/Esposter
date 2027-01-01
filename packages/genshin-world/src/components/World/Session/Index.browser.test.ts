@@ -37,6 +37,14 @@ import { page } from "vitest/browser";
 import { nextTick, watch } from "vue";
 import { z } from "zod";
 
+// Each click replaces the dialog, so find the button on the current screen and wait for its render.
+const clickButton = async (selector: string) => {
+  const button = document.querySelector<HTMLButtonElement>(selector);
+  assert.exists(button);
+  button.click();
+  await nextTick();
+};
+
 // The three readings a session holds across a save: a quest's step, the defeats the Archive counts and Mora in the
 // Wallet
 const readHolds = (devRegistry: DevRegistry) => ({
@@ -395,19 +403,23 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const { sessionDriver } = createSession();
       const mounted = await sessionDriver.mount();
       const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
+
       expect(mounted).toStrictEqual({ ok: true });
 
       const openAndClose = async (kind: TitledScreenKind) => {
         const label = ENGLISH_GAME_TEXT[ScreenKindGameTextKeyMap[kind]];
         await page.getByRole("button", { exact: true, name: label }).click();
         await sessionDriver.frame();
+
         expect(worldScreenStore.screenKind).toBe(kind);
+
         await stepFramesUntil(sessionDriver.frame, () =>
           document.querySelector(".menu-placeholder") ? undefined : true,
         );
         const dialog = page.getByRole("dialog", { exact: true, name: label });
         await dialog.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Back] }).click();
         await nextTick();
+
         expect(worldScreenStore.screenKind).toBe(ScreenKind.World);
       };
       await openAndClose(ScreenKind.Inventory);
@@ -415,6 +427,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       await openAndClose(ScreenKind.Wish);
       await openAndClose(ScreenKind.AdventurerHandbook);
       const saved = await sessionDriver.save();
+
       expect(saved).toStrictEqual({ ok: true });
     },
     SESSION_TEST_TIMEOUT_MS,
@@ -429,32 +442,31 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const mounted = await sessionDriver.mount(WEAPON_SAVE);
       const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
       const { screenKind } = storeToRefs(worldScreenStore);
-      // Each click replaces the dialog, so find the button on the current screen and wait for its render.
-      const clickButton = async (selector: string) => {
-        const button = document.querySelector<HTMLButtonElement>(selector);
-        assert.exists(button);
-        button.click();
-        await nextTick();
-      };
       await clickButton(".paimon-button");
       await page.getByRole("button", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.Inventory] }).click();
       // The saved weapon can be inspected on the first render, while the bag's action tables are still in flight.
       await nextTick();
       await clickButton("button.details");
       await clickButton(".menu-placeholder button.back");
+
       expect(screenKind.value).toBe(ScreenKind.Inventory);
 
       await clickButton("button.details");
       const opened = await stepFramesUntil(sessionDriver.frame, () =>
         document.querySelector(".weapon-screen canvas") ? true : undefined,
       );
+
       expect(opened).toBe(true);
       expect(screenKind.value).toBe(ScreenKind.Weapon);
+
       await clickButton(".weapon-screen button.close");
+
       expect(screenKind.value).toBe(ScreenKind.Inventory);
 
       await clickButton(".inventory-screen button.back");
+
       expect(screenKind.value).toBe(ScreenKind.World);
+
       const saved = await sessionDriver.save();
 
       expect(mounted).toStrictEqual({ ok: true });

@@ -10,11 +10,17 @@ describe("menuScreen", () => {
     expect.hasAssertions();
 
     const { checkIsBuilt: _, ...screenProps } = props;
-    const { rerender } = await render(MenuScreen, { props: { ...screenProps, screenKind: ScreenKind.Chat } });
+    const initialProps: { screenKind: ScreenKind } & typeof screenProps = {
+      ...screenProps,
+      screenKind: ScreenKind.Chat,
+    };
+    const { rerender } = await render(MenuScreen, { props: initialProps });
     const dialog = page.getByRole("dialog");
+
     await expect.element(dialog).toBeVisible();
 
     await rerender({ screenKind: ScreenKind.Shop });
+
     await expect.element(dialog).not.toBeInTheDocument();
   });
 });

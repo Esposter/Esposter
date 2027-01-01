@@ -238,7 +238,7 @@ describe(useWorldRecordsStore, () => {
     expect(readPaimonsBargainsRotation).toHaveBeenCalledExactlyOnceWith(gameDataBaseUrl);
   });
 
-  test("Back leaves a loading bench and the bag can use its recipes when they arrive", async () => {
+  test("back leaves a loading bench and the bag can use its recipes when they arrive", async () => {
     expect.hasAssertions();
 
     startTestWorldSession({ gameDataBaseUrl });
@@ -250,17 +250,22 @@ describe(useWorldRecordsStore, () => {
     worldScreenStore.screenKind = ScreenKind.Crafting;
     await nextTick();
     await flushReads();
+
     expect(worldRecordsStore.isWaitingForRecords).toBe(true);
 
     worldScreenStore.closeScreen();
+
     expect(worldRecordsStore.isWaitingForRecords).toBe(false);
+
     await nextTick();
     worldScreenStore.screenKind = ScreenKind.Inventory;
     await nextTick();
+
     expect(worldRecordsStore.isWaitingForRecords).toBe(false);
 
     pendingRead.resolve(recipes);
     await flushReads();
+
     expect(records.value.craftingRecipes).toBe(recipes);
     expect(worldScreenStore.screenKind).toBe(ScreenKind.Inventory);
     expect(readCraftingRecipes).toHaveBeenCalledTimes(1);

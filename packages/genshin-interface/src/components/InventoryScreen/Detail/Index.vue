@@ -26,8 +26,8 @@ interface Props {
 }
 
 const { cell } = defineProps<Props>();
-const artifact = computed(() => cell.getArtifactDetails?.());
 const emit = defineEmits<{ lock: [id: string] }>();
+const artifact = computed(() => cell.getArtifactDetails?.());
 </script>
 
 <template>

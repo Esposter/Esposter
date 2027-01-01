@@ -238,14 +238,17 @@ describe(createFollowCamera, () => {
     });
     followCamera.look({ ...STILL_INPUT, zoomSteps: ZOOM_OUT_STEPS }, 0);
     followCamera.follow(cliff, origin, FRAME_SECONDS);
+
     expect(camera.position.z).toBeCloseTo(CLIFF_Z);
 
     followCamera.reset(0);
     followCamera.follow(clearing, origin, FRAME_SECONDS);
+
     expect(camera.position.distanceTo(clearing)).toBeCloseTo(DEFAULT_DISTANCE);
 
     followCamera.reset(0);
     followCamera.follow(cliff, origin, FRAME_SECONDS);
+
     expect(camera.position.z).toBeCloseTo(CLIFF_Z);
   });
 
@@ -386,6 +389,7 @@ describe(createFollowCamera, () => {
 
     settings.slopePitch = false;
     followCamera.follow(pivot, origin, FRAME_SECONDS);
+
     expect(new Euler().setFromQuaternion(camera.quaternion, "YXZ").x).toBeCloseTo(SLOPE_LOOK_PITCH);
   });
 

@@ -210,8 +210,8 @@ const displayCells = computed((): InventoryCell[] => {
         dish?.target === DishTarget.Selected
           ? {
               label: gameText[GameTextKey.ExpeditionSelectCharacter],
-              options: members.value.map(({ id, label, member }) => ({
-                id,
+              options: members.value.map(({ id: memberId, label, member }) => ({
+                id: memberId,
                 isDisabled: !checkIsDishRecipient(dish, member),
                 label,
               })),
