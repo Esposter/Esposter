@@ -85,9 +85,6 @@ const knipConfiguration: KnipConfig = {
     "packages/genshin-world": {
       entry: ["parity/*.visual.ts", "src/index.ts", "src/**/*.reference.ts", "src/workers/*.ts"],
     },
-    // The components suite loads MJML's preset through createRequire, since the preset ships no types, and knip cannot
-    // Follow it
-    "packages/mjml-blocks": { ignoreDependencies: ["mjml-preset-core"] },
     "packages/nuxt-security-module": {
       // Nitro loads these by the paths `module.ts` resolves, so nothing imports them
       entry: ["src/runtime/nitro/plugins/*.ts", "src/runtime/server/middleware/*.ts"],
