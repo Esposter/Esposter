@@ -37,6 +37,8 @@ Every screen kind has one way the player opens it, declared where the game's lis
 - **A shortcut**, when an input action (`InputActionScreenKindMap`) or a wheel entry (`ShortcutWheelDirectionCountScreenKindsMap`) opens it and the menu does not.
 - **An interaction**, when the world opens it from an NPC, a world object, a statue, a domain's entrance or the party falling outside a domain; or **the world itself**. The interaction dispatch opens these in its own branches and no table lists them, so `ScreenKindOpenerMap` (`packages/genshin-world/src/services/screen/ScreenKindOpenerMap.ts`) is the one list of them. It is typed to name only those two ways, so a menu entry or a shortcut cannot be claimed there.
 
+The world session browser suite checks Crafting, Forge, Cooking and Processing at their recorded positions. It selects each prompt by its accessible name, waits for the corresponding dialog and saves the session.
+
 A kind that both a menu entry and a shortcut open is the menu's.
 
 `findScreenKindOpenerIssues` (`packages/genshin-world/src/services/screen/findScreenKindOpenerIssues.ts`) is the check that no kind goes unopened and that no kind the map declares is also opened by a menu entry or a shortcut. It names each kind that no table and no map opens (unopened), and each kind the map declares that a menu entry or a shortcut also opens (double claimed). A kind that both a menu entry and a shortcut open passes, since the menu's is the one way in. A new kind in `ScreenKind` is covered by one declaration at its source, a menu entry, an input action, a wheel entry or a line in the map, and until it has one the check names it. The test runs the check over the real tables, and it names no kind.

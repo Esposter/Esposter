@@ -24,6 +24,8 @@ import {
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
 import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { ScreenKindGameTextKeyMap } from "#src/services/screen/ScreenKindGameTextKeyMap";
+import { useWorldCookingStore } from "#src/store/economy/cooking";
+import { useWorldForgeStore } from "#src/store/economy/forge";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
@@ -481,48 +483,49 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
     SESSION_TEST_TIMEOUT_MS,
   );
 
-  test(
-    "opens the bench's crafting over the world, once its recipes and strongboxes have been read",
-    async () => {
+  test.each([
+    { kind: ScreenKind.Crafting, title: GameTextKey.CraftingTitle },
+    { kind: ScreenKind.Forge, title: GameTextKey.ForgeTitle },
+    { kind: ScreenKind.Cooking, title: GameTextKey.CookingTitle },
+    { kind: ScreenKind.Processing, title: GameTextKey.ProcessingStart },
+  ])(
+    "opens $kind through its world prompt",
+    async ({ kind, title }) => {
       expect.hasAssertions();
 
-      const { sessionDriver } = createSession();
+      const { devRegistry, sessionDriver } = createSession();
       const mounted = await sessionDriver.mount();
-      const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
-      const { screenKind } = storeToRefs(worldScreenStore);
-      screenKind.value = ScreenKind.Crafting;
-      const opened = await stepFramesUntil(sessionDriver.frame, () =>
-        document.querySelector(".crafting-screen") ? true : undefined,
-      );
-      // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
-      const saved = await sessionDriver.save();
 
       expect(mounted).toStrictEqual({ ok: true });
-      expect(opened).toBe(true);
-      expect(saved).toStrictEqual({ ok: true });
-    },
-    SESSION_TEST_TIMEOUT_MS,
-  );
 
-  test(
-    "opens the blacksmith's forge over the world, once its recipes and daily cap have been read",
-    async () => {
-      expect.hasAssertions();
-
-      const { sessionDriver } = createSession();
-      const mounted = await sessionDriver.mount();
+      const worldTablesStore = useWorldTablesStore(sessionDriver.pinia);
+      const worldForgeStore = useWorldForgeStore(sessionDriver.pinia);
+      const worldCookingStore = useWorldCookingStore(sessionDriver.pinia);
       const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
-      const { screenKind } = storeToRefs(worldScreenStore);
-      screenKind.value = ScreenKind.Forge;
-      const opened = await stepFramesUntil(sessionDriver.frame, () =>
-        document.querySelector(".forge-screen") ? true : undefined,
-      );
-      // Settled before the screen unmounts, as a read the world started at its mount would otherwise land after it
-      const saved = await sessionDriver.save();
+      const place = await stepFramesUntil(sessionDriver.frame, () => {
+        if (kind === ScreenKind.Crafting) return worldTablesStore.craftingBenchPlace;
+        if (kind === ScreenKind.Forge) return worldForgeStore.blacksmithPlace;
+        return worldCookingStore.cookingStovePlace;
+      });
+      assert.exists(place);
 
-      expect(mounted).toStrictEqual({ ok: true });
-      expect(opened).toBe(true);
-      expect(saved).toStrictEqual({ ok: true });
+      const { x, z: depth } = place.position;
+      const teleported = devRegistry.run(`teleport ${x} 0 ${depth}`);
+      const name = ENGLISH_GAME_TEXT[title];
+      const prompt = page.getByRole("button", { exact: true, name });
+      await stepFramesUntil(sessionDriver.frame, () =>
+        !checkIsLoadingScreenHeld() && prompt.query() ? true : undefined,
+      );
+
+      expect(teleported.ok).toBe(true);
+
+      await prompt.click();
+      const dialog = page.getByRole("dialog", { exact: true, name });
+      await stepFramesUntil(sessionDriver.frame, () => dialog.query() ?? undefined);
+
+      expect(worldScreenStore.screenKind).toBe(kind);
+      await expect.element(dialog).toBeVisible();
+      await expect(sessionDriver.save()).resolves.toStrictEqual({ ok: true });
     },
     SESSION_TEST_TIMEOUT_MS,
   );
