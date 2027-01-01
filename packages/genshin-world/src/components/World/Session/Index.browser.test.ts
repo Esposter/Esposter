@@ -9,6 +9,7 @@ import { InventoryItemKind } from "#src/models/inventory/InventoryItemKind";
 import { QuestId } from "#src/models/quest/QuestId";
 import { genshinSaveSchema } from "#src/models/save/GenshinSave";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
+import { ScreenRecordKey } from "#src/models/screen/ScreenRecordKey";
 import { SCRIPTED_FRAME_MS } from "#src/services/dev/constants";
 import { createDevRegistry } from "#src/services/dev/createDevRegistry";
 import { stepFramesUntil } from "#src/services/dev/stepFramesUntil";
@@ -24,6 +25,7 @@ import {
 import { EMPTY_GENSHIN_SAVE, MAX_TRAVELER_NAME_LENGTH } from "#src/services/save/constants";
 import { webGpuAdapter } from "#src/services/scene/webGpuAdapter.fixture";
 import { ScreenKindGameTextKeyMap } from "#src/services/screen/ScreenKindGameTextKeyMap";
+import { ScreenRecordLoaderMap } from "#src/services/screen/ScreenRecordLoaderMap";
 import { useWorldCookingStore } from "#src/store/economy/cooking";
 import { useWorldForgeStore } from "#src/store/economy/forge";
 import { useWorldScreenStore } from "#src/store/session/screen";
@@ -393,6 +395,66 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       expect(mounted).toStrictEqual({ ok: true });
       expect(opened).toBe(true);
       expect(saved).toStrictEqual({ ok: true });
+    },
+    SESSION_TEST_TIMEOUT_MS,
+  );
+
+  test(
+    "a failed expedition read closes the board and reopening retries only the missing table",
+    async () => {
+      expect.hasAssertions();
+
+      const { sessionDriver } = createSession();
+      await sessionDriver.mount();
+      const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
+      const { screenKind } = storeToRefs(worldScreenStore);
+      const places = vi.spyOn(ScreenRecordLoaderMap, ScreenRecordKey.ExpeditionPlaces);
+      const passives = vi
+        .spyOn(ScreenRecordLoaderMap, ScreenRecordKey.ExpeditionPassives)
+        .mockRejectedValueOnce(new Error(" "));
+      const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+      onTestFinished(() => {
+        logged.mockRestore();
+        passives.mockRestore();
+        places.mockRestore();
+      });
+      screenKind.value = ScreenKind.Expedition;
+      await stepFramesUntil(sessionDriver.frame, () => (screenKind.value === ScreenKind.World ? true : undefined));
+
+      expect(screenKind.value).toBe(ScreenKind.World);
+      expect(logged).toHaveBeenCalledTimes(1);
+
+      screenKind.value = ScreenKind.Expedition;
+      const dialog = page.getByRole("dialog", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.ExpeditionTitle] });
+      await stepFramesUntil(sessionDriver.frame, () => dialog.query() ?? undefined);
+
+      await expect.element(dialog).toBeVisible();
+      expect(passives).toHaveBeenCalledTimes(2);
+      expect(places).toHaveBeenCalledTimes(1);
+    },
+    SESSION_TEST_TIMEOUT_MS,
+  );
+
+  test(
+    "the Back button leaves the expedition board while its records load and reopening shows the board",
+    async () => {
+      expect.hasAssertions();
+
+      const { sessionDriver } = createSession();
+      await sessionDriver.mount();
+      const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
+      const { screenKind } = storeToRefs(worldScreenStore);
+      screenKind.value = ScreenKind.Expedition;
+      await nextTick();
+      await clickButton(".menu-placeholder button.back");
+
+      expect(screenKind.value).toBe(ScreenKind.World);
+
+      screenKind.value = ScreenKind.Expedition;
+      const dialog = page.getByRole("dialog", { exact: true, name: ENGLISH_GAME_TEXT[GameTextKey.ExpeditionTitle] });
+      await stepFramesUntil(sessionDriver.frame, () => dialog.query() ?? undefined);
+
+      await expect.element(dialog).toBeVisible();
     },
     SESSION_TEST_TIMEOUT_MS,
   );

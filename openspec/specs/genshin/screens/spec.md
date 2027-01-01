@@ -80,6 +80,19 @@ A screen waiting for required data SHALL show a loading indicator and offer the 
 - **THEN** the world resumes immediately
 - **AND** the recipes arriving later do not reopen the bench
 
+#### Scenario: Leaving the expedition board while its tables load
+
+- **GIVEN** the expedition board is waiting for its data
+- **WHEN** the player presses Back
+- **THEN** the world is active again and the reads may finish in the background
+
+#### Scenario: Reopening the expedition board after a failed read
+
+- **GIVEN** the board is waiting for expedition talents and the other tables have loaded
+- **WHEN** the talent read fails
+- **THEN** the board closes
+- **AND** the next visit retries only the missing talents
+
 #### Scenario: Leaving a loading weapon page returns to inventory
 
 - **GIVEN** a player opened a weapon from inventory and its display is still loading

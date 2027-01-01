@@ -8,6 +8,9 @@ import { readProcessingRecipes } from "#src/services/cooking/readProcessingRecip
 import { readCraftingRecipes } from "#src/services/crafting/readCraftingRecipes";
 import { readCraftingStrongboxes } from "#src/services/crafting/readCraftingStrongboxes";
 import { readDomainChallengeLevels } from "#src/services/domains/readDomainChallengeLevels";
+import { readExpeditionLimitAdds } from "#src/services/expedition/readExpeditionLimitAdds";
+import { readExpeditionPassives } from "#src/services/expedition/readExpeditionPassives";
+import { readMondstadtExpeditionPlaces } from "#src/services/expedition/readMondstadtExpeditionPlaces";
 import { readForgeDailyPointCap } from "#src/services/forging/readForgeDailyPointCap";
 import { readForgeRecipes } from "#src/services/forging/readForgeRecipes";
 import { readForgeTalents } from "#src/services/forging/readForgeTalents";
@@ -27,6 +30,9 @@ export const ScreenRecordLoaderMap: { [K in ScreenRecordKey]: (gameDataBaseUrl: 
     [ScreenRecordKey.CraftingStrongboxes]: readCraftingStrongboxes,
     [ScreenRecordKey.Dishes]: readDishes,
     [ScreenRecordKey.DomainChallengeLevels]: readDomainChallengeLevels,
+    [ScreenRecordKey.ExpeditionLimitAdds]: readExpeditionLimitAdds,
+    [ScreenRecordKey.ExpeditionPassives]: readExpeditionPassives,
+    [ScreenRecordKey.ExpeditionPlaces]: readMondstadtExpeditionPlaces,
     [ScreenRecordKey.ForgeDailyPointCap]: readForgeDailyPointCap,
     [ScreenRecordKey.ForgeRecipes]: readForgeRecipes,
     [ScreenRecordKey.ForgeTalents]: readForgeTalents,

@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import ExpeditionLoader from "#src/components/Expedition/Loader/Index.vue";
+import ExpeditionScreen from "#src/components/Expedition/Screen/Index.vue";
 import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { ScreenKind } from "#src/models/screen/ScreenKind";
+import { MONDSTADT_EXPEDITION_PIN_LAYOUT } from "#src/services/expedition/constants";
+import { computeUnlockedStatuePointIds } from "#src/services/statue/computeUnlockedStatuePointIds";
 import { useWorldCombatStore } from "#src/store/encounters/combat";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldExpeditionStore } from "#src/store/progression/expedition";
-import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldMapStore } from "#src/store/world/map";
 import { storeToRefs } from "pinia";
+import { computed } from "vue";
 
 const worldExpeditionStore = useWorldExpeditionStore();
 const { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters, expeditions } =
@@ -23,6 +25,7 @@ const {
   itemRooms,
   materialDataMap,
   nameText,
+  records,
   screenKind,
   setInventory,
   setWallet,
@@ -31,28 +34,54 @@ const {
 } = useWorldScreenContext();
 const worldMapStore = useWorldMapStore();
 const { unlockedLandmarkIds } = storeToRefs(worldMapStore);
-const worldTablesStore = useWorldTablesStore();
-const { gameDataBaseUrl } = storeToRefs(worldTablesStore);
+const unlockedStatuePointIds = computed(() => computeUnlockedStatuePointIds(unlockedLandmarkIds.value));
+const pinPositions = computed(
+  () =>
+    new Map(
+      MONDSTADT_EXPEDITION_PIN_LAYOUT.flatMap((position, index) => {
+        const place = records.value.expeditionPlaces?.[index];
+        return place ? [[place.id, position] as const] : [];
+      }),
+    ),
+);
+// Only the tables are cached. A character may have ascended since the previous visit.
+const characterExpeditionPassives = computed(() => {
+  const passives = records.value.expeditionPassives ?? [];
+  return new Map(
+    Array.from(
+      characterPassiveGroupIdMap.value,
+      ([characterId, groupIds]) =>
+        [characterId, passives.filter(({ proudSkillGroupId }) => groupIds.has(proudSkillGroupId))] as const,
+    ),
+  );
+});
 </script>
 
 <template>
-  <ExpeditionLoader
-    v-if="screenKind === ScreenKind.Expedition"
+  <ExpeditionScreen
+    v-if="
+      screenKind === ScreenKind.Expedition &&
+      records.expeditionPlaces &&
+      records.expeditionLimitAdds &&
+      records.expeditionPassives
+    "
     v-model:expeditions="expeditions"
     :adventure-rank="rank"
     :characters="expeditionCharacters"
-    :character-passive-group-id-map
+    :character-expedition-passives
     :completed-quest-ids="completedMainQuestIds"
     :down-character-ids
-    :game-data-base-url
+    :expedition-limit-adds="records.expeditionLimitAdds"
     :game-text
     :inventory
     :item-rooms
     :material-data-map
     :name-text
     :now="worldNow"
+    :pin-positions
+    :places="records.expeditionPlaces"
     :random="kitContext.random"
-    :unlocked-landmark-ids
+    :unlocked-statue-point-ids
     :wallet
     @close="closeScreen()"
     @update:inventory="(nextInventory) => setInventory(nextInventory)"

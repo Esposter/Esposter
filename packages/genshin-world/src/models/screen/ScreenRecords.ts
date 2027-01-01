@@ -5,6 +5,9 @@ import type { ProcessingRecipe } from "#src/models/cooking/ProcessingRecipe";
 import type { CraftingRecipe } from "#src/models/crafting/CraftingRecipe";
 import type { CraftingStrongboxData } from "#src/models/crafting/CraftingStrongboxData";
 import type { DomainChallengeLevelMap } from "#src/models/domains/DomainChallengeLevelMap";
+import type { ExpeditionLimitAdd } from "#src/models/expedition/ExpeditionLimitAdd";
+import type { ExpeditionPassive } from "#src/models/expedition/ExpeditionPassive";
+import type { ExpeditionPlace } from "#src/models/expedition/ExpeditionPlace";
 import type { ForgeRecipe } from "#src/models/forging/ForgeRecipe";
 import type { ForgeTalent } from "#src/models/forging/ForgeTalent";
 import type { HomeBlueprint } from "#src/models/home/HomeBlueprint";
@@ -30,6 +33,9 @@ export interface ScreenRecords {
   dishes: Record<string, DishUse>;
   // The domains' challenge levels by entry id and then by recommended rank, which a domain's level is entered from
   domainChallengeLevels: DomainChallengeLevelMap;
+  expeditionLimitAdds: ExpeditionLimitAdd[];
+  expeditionPassives: ExpeditionPassive[];
+  expeditionPlaces: ExpeditionPlace[];
   // The most forge points a game day holds, which the forge refuses an order past
   forgeDailyPointCap: number;
   // The blacksmith's recipes, which the forge offers and the bag learns from
