@@ -663,7 +663,7 @@ overrides:
   parse5@<8.1.1: ^8.1.1
   '@cloudflare/realtimekit>uuid': ^14.0.3
   minimatch@<11.0.1: ^11.0.31
-  glob@<15: ^15.0.20
+  glob@<15: ^15.0.21
   oxc-parser: ^0.165.1
   vite: 8.4.5
   vite-plus>@oxlint/plugins: ^1.100.0
@@ -3469,8 +3469,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.14':
-    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
+  '@isaacs/nonrecursive-glob-match@1.1.15':
+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
 
   '@isaacs/string-locale-compare@1.1.0':
     resolution: {integrity: sha512-SQ7Kzhh9+D+ZW9MA0zkYv3VXhIDNx+LzM6EJ+/65I3QY+enU6Itte7E5XX7EWrqLW2FN4n06GWzBnPoC3th2aQ==}
@@ -7913,8 +7913,8 @@ packages:
   git-url-parse@17.0.1:
     resolution: {integrity: sha512-URB/y9ncLSu65Bl+TjGEmtMKXs2QZtPa6czGF6NteyKyKnDzNFftlzdd1wO2JIkoMPTwRe5bHr0sU4A//igTRg==}
 
-  glob@15.0.20:
-    resolution: {integrity: sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==}
+  glob@15.0.21:
+    resolution: {integrity: sha512-UMX6Kc86y1UWPutrMn4XqfqDsCQMwvZN58FhO9SKYQ4F4Ygj/u6E66XkbGSc2Fgkk8ePiGGqcxHSUhA8GBJceQ==}
     engines: {node: 20 || >=22}
 
   global-agent@4.1.11:
@@ -8641,8 +8641,8 @@ packages:
   minimalistic-assert@1.0.1:
     resolution: {integrity: sha512-UtJcAD4yEaGtjPezWuO9wC4nwUnVH/8/Im3yEHQP4b67cXlD/Qr9hdITCU1xDbSEXg2XKNaP8jsReV7vQd00/A==}
 
-  minimatch@11.0.31:
-    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
+  minimatch@11.0.33:
+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
     engines: {node: 20 || >=22}
 
   minimist@1.2.8:
@@ -12237,7 +12237,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@isaacs/nonrecursive-glob-match@1.1.14': {}
+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
 
   '@isaacs/string-locale-compare@1.1.0': {}
 
@@ -12699,7 +12699,7 @@ snapshots:
       hosted-git-info: 9.0.3
       json-stringify-nice: 1.1.4
       lru-cache: 11.6.8
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       nopt: 9.0.0
       npm-install-checks: 8.0.0
       npm-package-arg: 13.0.2
@@ -12742,8 +12742,8 @@ snapshots:
     dependencies:
       '@npmcli/name-from-folder': 4.0.0
       '@npmcli/package-json': 7.0.5
-      glob: 15.0.20
-      minimatch: 11.0.31
+      glob: 15.0.21
+      minimatch: 11.0.33
 
   '@npmcli/metavuln-calculator@9.0.3(supports-color@10.2.2)':
     dependencies:
@@ -12762,7 +12762,7 @@ snapshots:
   '@npmcli/package-json@7.0.5':
     dependencies:
       '@npmcli/git': 7.0.2
-      glob: 15.0.20
+      glob: 15.0.21
       hosted-git-info: 9.0.3
       json-parse-even-better-errors: 5.0.0
       proc-log: 6.1.0
@@ -14978,7 +14978,7 @@ snapshots:
   '@tufjs/models@4.1.0':
     dependencies:
       '@tufjs/canonical-json': 2.0.0
-      minimatch: 11.0.31
+      minimatch: 11.0.33
 
   '@tweenjs/tween.js@23.1.3': {}
 
@@ -16274,7 +16274,7 @@ snapshots:
     dependencies:
       '@npmcli/fs': 5.0.0
       fs-minipass: 3.0.3
-      glob: 15.0.20
+      glob: 15.0.21
       lru-cache: 11.6.8
       minipass: 7.1.3
       minipass-collect: 2.0.1
@@ -16810,7 +16810,7 @@ snapshots:
     dependencies:
       '@one-ini/wasm': 0.2.1
       commander: 14.0.3
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       semver: 7.8.6
 
   ee-first@1.1.1: {}
@@ -17233,9 +17233,9 @@ snapshots:
     dependencies:
       git-up: 9.0.0
 
-  glob@15.0.20:
+  glob@15.0.21:
     dependencies:
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       path-scurry: 4.1.8
 
   global-agent@4.1.11:
@@ -17436,7 +17436,7 @@ snapshots:
 
   ignore-walk@8.0.0:
     dependencies:
-      minimatch: 11.0.31
+      minimatch: 11.0.33
 
   ignore@7.0.18: {}
 
@@ -17571,7 +17571,7 @@ snapshots:
     dependencies:
       config-chain: 1.1.13
       editorconfig: 3.0.2
-      glob: 15.0.20
+      glob: 15.0.21
       js-cookie: 3.0.8
       nopt: 10.0.1
 
@@ -17927,9 +17927,9 @@ snapshots:
 
   minimalistic-assert@1.0.1: {}
 
-  minimatch@11.0.31:
+  minimatch@11.0.33:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.14
+      '@isaacs/nonrecursive-glob-match': 1.1.15
       brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
@@ -18046,9 +18046,9 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.20
       chokidar: 4.0.3
-      glob: 15.0.20
+      glob: 15.0.21
       lodash: 4.18.1
-      minimatch: 11.0.31
+      minimatch: 11.0.33
       mjml-core: 5.4.1(svgo@4.1.0)(terser@5.51.4)(typescript@6.0.3)
       mjml-parser-xml: 5.4.1
       mjml-preset-core: 5.4.1(svgo@4.1.0)(terser@5.51.4)(typescript@6.0.3)
@@ -19925,7 +19925,7 @@ snapshots:
 
   readdir-glob@4.0.1:
     dependencies:
-      minimatch: 11.0.31
+      minimatch: 11.0.33
 
   readdirp@4.1.2: {}
 
