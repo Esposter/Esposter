@@ -21,6 +21,7 @@ import { useWorldScreenStore } from "#src/store/session/screen";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { noop, takeOne } from "@esposter/shared";
 import { afterEach, describe, expect, test, vi } from "vitest";
+import { nextTick, shallowRef } from "vue";
 
 type BirthdayMailRows = Awaited<ReturnType<typeof readBirthdayMailRows>>;
 
@@ -73,7 +74,7 @@ describe(useWorldMailStore, () => {
   };
   const MORA_ROW: Mail = {
     contentTextId: "1",
-    expireDays: 0,
+    expireDays: 1,
     id: 1,
     isStar: false,
     items: [{ itemId: CurrencyItemIdMap[Currency.Mora], quantity: MORA_COUNT }],
@@ -82,7 +83,9 @@ describe(useWorldMailStore, () => {
   };
   const OVERFLOW_ROW: Mail = { ...MORA_ROW, id: 2, items: [{ itemId: MATERIAL_ID, quantity: 100_000 }] };
   const setUpMailbox = (row: Mail, ...otherRows: Mail[]) => {
+    const getWorldNow = vi.fn(() => Temporal.Instant.fromEpochMilliseconds(0));
     const worldSessionStore = startTestWorldSession({
+      getWorldNow,
       materialDataMap: new Map([[MATERIAL_ID, MATERIAL]]),
       nameText: { "1": "a" },
     });
@@ -96,11 +99,67 @@ describe(useWorldMailStore, () => {
       maxMailCount: 100,
       textMap: {},
     };
-    return { held, worldMailStore, worldSessionStore };
+    return { getWorldNow, held, worldMailStore, worldSessionStore };
   };
 
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  test.each(["claim", "claim all"])("%s refuses an expired letter between clock ticks", (action) => {
+    expect.hasAssertions();
+
+    const { getWorldNow, held, worldMailStore, worldSessionStore } = setUpMailbox(MORA_ROW);
+    getWorldNow.mockReturnValue(Temporal.Instant.from(held.deliveredAt).add({ hours: 24 }));
+    if (action === "claim") worldMailStore.claim(held);
+    else worldMailStore.claimAll();
+
+    expect(worldSessionStore.wallet[Currency.Mora]).toBe(0);
+    expect(worldMailStore.mails).toStrictEqual([]);
+    expect(worldMailStore.isBagFull).toBe(false);
+  });
+
+  test("the world clock removes expired pinned letters and keeps claimed gifts", async () => {
+    expect.hasAssertions();
+
+    const worldNow = shallowRef(Temporal.Instant.fromEpochMilliseconds(0));
+    const session = startTestWorldSession({ getWorldNow: () => worldNow.value, worldNow });
+    const pinned = { ...createHeld(MORA_ROW.id), isPinned: true };
+    const gift = { ...createHeld(2), isClaimed: true, isRead: true };
+    const giftRow = { ...MORA_ROW, id: gift.id, isStar: true };
+    readBirthdayMailRowsMock.mockResolvedValueOnce([]);
+    readMailRowsMock.mockResolvedValueOnce(
+      new Map([
+        [pinned.id, MORA_ROW],
+        [gift.id, giftRow],
+      ]),
+    );
+    readMailMaxCountMock.mockResolvedValueOnce(100);
+    readMailTextMock.mockResolvedValueOnce({});
+    const worldMailStore = useWorldMailStore();
+    worldMailStore.start({ mails: [pinned, gift] });
+    session.markWorldReady();
+    await flushReads();
+
+    expect(worldMailStore.mails).toStrictEqual([pinned, gift]);
+
+    worldNow.value = worldNow.value.add({ hours: 24 });
+    await nextTick();
+
+    expect(worldMailStore.mails).toStrictEqual([gift]);
+  });
+
+  test("claim all keeps a later delivery of the same letter eligible", () => {
+    expect.hasAssertions();
+
+    const { getWorldNow, held, worldMailStore, worldSessionStore } = setUpMailbox(MORA_ROW);
+    const later = { ...held, deliveredAt: new Date(1).toISOString() };
+    worldMailStore.mails = [held, later];
+    getWorldNow.mockReturnValue(Temporal.Instant.from(held.deliveredAt).add({ hours: 24 }));
+    worldMailStore.claimAll();
+
+    expect(worldSessionStore.wallet[Currency.Mora]).toBe(MORA_COUNT);
+    expect(worldMailStore.mails).toStrictEqual([{ ...later, isClaimed: true, isRead: true }]);
   });
 
   test("a claim pays the mail's items into the session's wallet and marks the mail claimed", () => {
@@ -190,11 +249,10 @@ describe(useWorldMailStore, () => {
 
     const today = Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO(GAME_TIME_ZONE);
     const birthday = { day: today.day, month: today.month };
-    const row = { ...MORA_ROW, expireDays: 1 };
     readBirthdayMailRowsMock.mockResolvedValue([
-      { effectiveDate: today.startOfDay().toPlainDateTime(), mailId: row.id },
+      { effectiveDate: today.startOfDay().toPlainDateTime(), mailId: MORA_ROW.id },
     ]);
-    readMailRowsMock.mockResolvedValue(new Map([[row.id, row]]));
+    readMailRowsMock.mockResolvedValue(new Map([[MORA_ROW.id, MORA_ROW]]));
     readMailMaxCountMock.mockResolvedValue(100);
     readMailTextMock.mockResolvedValue({});
     const session = startTestWorldSession({ getWorldNow: () => today.toInstant() });
@@ -237,14 +295,13 @@ describe(useWorldMailStore, () => {
 
     const held = createHeld(MORA_ROW.id);
     const session = startTestWorldSession({ getWorldNow: () => Temporal.Instant.from(held.deliveredAt) });
-    const row = { ...MORA_ROW, expireDays: 1 };
     const worldMailStore = useWorldMailStore();
     const worldScreenStore = useWorldScreenStore();
     const worldRecordsStore = useWorldRecordsStore();
     worldRecordsStore.start();
     vi.spyOn(console, "error").mockImplementation(noop);
     readBirthdayMailRowsMock.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce([]);
-    readMailRowsMock.mockResolvedValueOnce(new Map([[held.id, row]]));
+    readMailRowsMock.mockResolvedValueOnce(new Map([[held.id, MORA_ROW]]));
     readMailMaxCountMock.mockResolvedValueOnce(100);
     readMailTextMock.mockResolvedValueOnce({});
     worldMailStore.start({ mails: [held] });
@@ -253,7 +310,7 @@ describe(useWorldMailStore, () => {
     worldScreenStore.screenKind = ScreenKind.Mail;
     await flushReads();
 
-    expect(worldMailStore.mailData?.mailRows.get(held.id)).toStrictEqual(row);
+    expect(worldMailStore.mailData?.mailRows.get(held.id)).toStrictEqual(MORA_ROW);
     expect(worldMailStore.mails).toStrictEqual([held]);
   });
 

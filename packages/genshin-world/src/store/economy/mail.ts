@@ -26,7 +26,7 @@ import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { defineStore } from "pinia";
-import { ref, shallowRef } from "vue";
+import { ref, shallowRef, watch } from "vue";
 
 // The mailbox's rows and texts, read once the world is ready, with the Traveler's birthday mail delivered and the
 // Expired mails removed as the clock stands then. A claim takes a mail's items into the bag and wallet once, and its
@@ -53,6 +53,13 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     textMap: TextChunk;
   }>();
   const isBagFull = ref(false);
+  let stopExpiry: (() => void) | undefined;
+  const expireMails = (now: Temporal.Instant) => {
+    if (!mailData.value || mails.value.length === 0) return;
+    const { birthdayMailIds, mailRows } = mailData.value;
+    const held = removeExpiredMails(mails.value, mailRows, birthdayMailIds, now);
+    if (held.length !== mails.value.length) mails.value = held;
+  };
 
   const start = ({
     lastBirthdayMailYear: savedYear,
@@ -87,11 +94,14 @@ export const useWorldMailStore = defineStore("world/mail", () => {
         lastBirthdayMailYear.value = mailbox.lastBirthdayMailYear;
         mails.value = mailbox.mails;
         mailData.value = { birthdayMailIds, mailRows, maxMailCount, textMap };
+        if (mails.value.length > 0) stopExpiry = watch(() => worldSessionStore.worldNow, expireMails);
       },
     );
     worldSessionStore.onWorldReady(loadMail);
   };
   const stop = () => {
+    stopExpiry?.();
+    stopExpiry = undefined;
     lastBirthdayMailYear.value = undefined;
     mails.value = [];
     mailData.value = undefined;
@@ -116,10 +126,12 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     mails: mails.value,
     wallet: worldSessionStore.wallet,
   });
+  // The display clock ticks once a minute. A claim between ticks needs the current server time.
   const claim = (held: MailSave) => {
     const mailRow = mailData.value?.mailRows.get(held.id);
     const friendshipLevels = worldFriendshipStore.friendshipLevels;
     if (!mailRow || !friendshipLevels) return;
+    expireMails(getWorldNow());
     const nextState = claimMail(
       getMailboxState(),
       held,
@@ -141,6 +153,7 @@ export const useWorldMailStore = defineStore("world/mail", () => {
     const mailRows = mailData.value?.mailRows;
     const friendshipLevels = worldFriendshipStore.friendshipLevels;
     if (!mailRows || !friendshipLevels) return;
+    expireMails(getWorldNow());
     const nextState = claimAllMails(
       getMailboxState(),
       mailRows,

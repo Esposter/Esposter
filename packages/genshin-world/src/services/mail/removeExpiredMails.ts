@@ -14,7 +14,7 @@ export const removeExpiredMails = (
 ): MailSave[] =>
   mails.filter((mail) => {
     const row = mailRows.get(mail.id);
-    if (row === undefined) return true;
+    if (row === undefined || checkIsGiftBoxed(mail, row, birthdayMailIds)) return true;
     const expiresAt = getMailExpiresAt(mail.deliveredAt, row.expireDays);
-    return checkIsGiftBoxed(mail, row, birthdayMailIds) || Temporal.Instant.compare(expiresAt, now) > 0;
+    return Temporal.Instant.compare(expiresAt, now) > 0;
   });

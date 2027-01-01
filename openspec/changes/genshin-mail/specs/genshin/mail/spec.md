@@ -150,7 +150,7 @@ The Mail screen SHALL offer Delete Read, which removes every read mail whose att
 
 ### Requirement: A pinned mail is listed first and kept from Delete Read, but still expires
 
-The Mail screen SHALL let the player pin a held mail to the top of the list, and a pinned mail SHALL NOT be removed by Delete Read. A pinned mail SHALL still expire, since the wiki's Mail page says pinned mail "cannot be deleted quickly" and "can still expire" (https://genshin-impact.fandom.com/wiki/Mail).
+The Mail screen SHALL let the player pin a held mail to the top of the list, and a pinned mail SHALL NOT be removed by Delete Read. The mailbox SHALL remove expired deliveries on the world clock and before paying any claim. A pinned mail SHALL still expire, since the wiki's Mail page says pinned mail "cannot be deleted quickly" and "can still expire" (https://genshin-impact.fandom.com/wiki/Mail).
 
 #### Scenario: Pinned mail is listed first and the rest newest first
 
@@ -163,6 +163,19 @@ The Mail screen SHALL let the player pin a held mail to the top of the list, and
 - **GIVEN** the player has pinned a mail
 - **WHEN** the player deletes its pin
 - **THEN** the mail is listed by its delivery again
+
+#### Scenario: A letter expires between clock ticks
+
+- **GIVEN** two deliveries of the same letter with different deadlines
+- **WHEN** the player presses Claim on the first or Claim All at the first deadline
+- **THEN** the expired delivery disappears without granting its reward
+- **AND** the later delivery remains eligible and Claim All grants it once
+
+#### Scenario: The world clock reaches a pinned letter's deadline
+
+- **GIVEN** the mailbox holds a pinned letter and a claimed gift
+- **WHEN** both reach their deadline while the session is running
+- **THEN** the pinned letter disappears and the Gift Mail Box keeps the gift
 
 #### Scenario: A pinned mail is deleted past its expiry
 

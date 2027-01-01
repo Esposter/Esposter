@@ -14,6 +14,8 @@
 - [x] 2.4 Keep an annual delivery record even after deletion and defer a delivery at the storage limit. Verify "Reload after deleting the claimed gift" and "No room for another letter" in the mailbox and birthday delivery tests.
 - [x] 2.5 Leave unopened letters alone when claiming rewards. Verify "Claim All preserves unread letters without attachments" in the mailbox tests.
 
+- [x] 2.6 Check expiry on the world clock and again before paying rewards. Verify "A letter expires between clock ticks" and "The world clock reaches a pinned letter's deadline" in the mailbox tests.
+
 ## 3. The Mail screen
 
 - [x] 3.10 Keep letters readable while rewards load. Verify "A letter arrives before Friendship levels" in the Mail screen browser tests.

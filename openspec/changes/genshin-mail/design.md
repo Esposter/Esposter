@@ -16,7 +16,7 @@ flowchart TD
   OPEN --> CLAIM{"Attachments claimed?"}
   CLAIM -->|"not yet"| GRANT["Items to the bag and wallet, once"]
   CLAIM -->|"already"| KEEP["Kept as read"]
-  SAVE --> EXPIRE["A mail past its expiry is removed"]
+  SAVE --> EXPIRE["At load, on clock ticks and before claims, remove expired letters outside the Gift Mail Box"]
 ```
 
 ## Data
@@ -26,6 +26,8 @@ The game's mail is in the excel tables of the dump: `MailExcelConfigData` holds 
 `BirthdayMailExcelConfigData` holds three rows, each a `mailId` with its `rewardId` and an `effectiveDate`. It is not one birthday mail per character: the dump names no character on those rows, so the per-character birthday mail is not read from this table.
 
 ## Decisions
+
+- **Claims use the current server time.** The world clock clears expired letters on its minute tick. Claim and Claim All also check the time of the action so a letter that expires between ticks cannot pay. Each delivery has its own deadline. Pinned letters expire, claimed gifts stay, and letters without a known expiry stay in the save.
 
 - **Birthday delivery survives deletion.** The mailbox saves `lastBirthdayMailYear` independently of the letters it holds. A birthday letter already present in a save without that field supplies the year when the mailbox opens on that birthday. An earlier deletion with no surviving record cannot be inferred. At the save's storage limit, a new delivery waits for another login that birthday with space available. The [save merge](../../specs/genshin/save-data/design.md) keeps the year with its birthday.
 
