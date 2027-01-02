@@ -7,7 +7,6 @@ import type { Ref } from "vue";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
 import { createCharacter } from "#src/services/character/createCharacter";
 import { getPlayedTalentLevels } from "#src/services/character/getPlayedTalentLevels";
-import { DATA_FETCH_RETRY_MS } from "#src/services/constants";
 import { readCharacterKits } from "#src/services/kit/readCharacterKits";
 import { createParty } from "#src/services/party/createParty";
 import { createWorldParty } from "#src/services/party/createWorldParty";
@@ -16,8 +15,6 @@ import { getDeployedCharacterIds } from "#src/services/party/getDeployedCharacte
 import { replaceWorldParty } from "#src/services/party/replaceWorldParty";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
-import { useTimeoutFn } from "@vueuse/core";
 import { defineStore } from "pinia";
 import { computed, shallowRef, watch } from "vue";
 
@@ -28,7 +25,7 @@ import { computed, shallowRef, watch } from "vue";
 // Before the combat and every feature that reads the team, and stops it as it unmounts
 export const useWorldPartyStore = defineStore("world/party", () => {
   const worldSessionStore = useWorldSessionStore();
-  const { runInSession } = worldSessionStore;
+  const { createRetryingRead } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
   const characters = shallowRef<Character[]>([]);
   const party = createWorldParty(createParty([TRAVELER_CHARACTER_ID]));
@@ -48,19 +45,12 @@ export const useWorldPartyStore = defineStore("world/party", () => {
         ),
       ),
   );
-  // A failed read is read again a wait later, as a team that does not change starts no other
-  const { start: retryCharacterKits, stop: stopRetry } = useTimeoutFn(
-    () => {
-      readUnloadedCharacterKits();
-    },
-    DATA_FETCH_RETRY_MS,
-    { immediate: false },
-  );
-  const readUnloadedCharacterKits = () => {
+  // Recheck the current team on every attempt. A character can leave while a retry is pending.
+  const readUnloadedCharacterKits = async () => {
     const unloadedCharacters = characters.value.filter(
       ({ id }) => deployedCharacterIds.value.includes(id) && !characterIdKitMap.value.has(id),
     );
-    if (unloadedCharacters.length === 0) return;
+    if (unloadedCharacters.length === 0) return undefined;
     const characterTalentLevelMap = new Map(
       unloadedCharacters.map(
         (character) =>
@@ -70,20 +60,13 @@ export const useWorldPartyStore = defineStore("world/party", () => {
           ] as const,
       ),
     );
-    getSynchronizedFunction(() =>
-      runInSession(
-        () => readCharacterKits(worldTablesStore.gameDataBaseUrl, characterTalentLevelMap),
-        (newCharacterIdKitMap) => {
-          // A kit already built is kept over one a read overlapping it built again, since a kit in play holds its state
-          characterIdKitMap.value = new Map([...newCharacterIdKitMap, ...characterIdKitMap.value]);
-        },
-        () => {
-          retryCharacterKits();
-        },
-      ),
-    )();
+    return readCharacterKits(worldTablesStore.gameDataBaseUrl, characterTalentLevelMap);
   };
-  watch(deployedCharacterIds, readUnloadedCharacterKits);
+  const kits = createRetryingRead(readUnloadedCharacterKits, (loaded) => {
+    // A kit already in play keeps its state when reads overlap.
+    if (loaded) characterIdKitMap.value = new Map([...loaded, ...characterIdKitMap.value]);
+  });
+  watch(deployedCharacterIds, kits.load);
   const start = (starting: {
     characterIdConstellationsMap: Readonly<Ref<ReadonlyMap<number, Constellation[]>>>;
     savedCharacters: Character[];
@@ -99,7 +82,7 @@ export const useWorldPartyStore = defineStore("world/party", () => {
     replaceWorldParty(party, starting.savedParty);
   };
   const stop = () => {
-    stopRetry();
+    kits.stop();
     characterIdConstellationsMap = shallowRef(new Map());
     characterIdKitMap.value = new Map();
     characters.value = [];

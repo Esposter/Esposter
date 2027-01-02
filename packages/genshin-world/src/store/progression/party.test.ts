@@ -1,30 +1,30 @@
-import type { Character } from "#src/models/character/Character";
 import type { Kit } from "#src/models/kit/Kit";
 
+import { createTestCharacter } from "#src/composables/createTestCharacter.test";
 import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { DATA_FETCH_RETRY_MS } from "#src/services/constants";
 import { readCharacterKits } from "#src/services/kit/readCharacterKits";
 import { createParty } from "#src/services/party/createParty";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { describe, expect, test, vi } from "vitest";
-import { shallowRef } from "vue";
+import { noop, waitForSynchronizedFunctions } from "@esposter/shared";
+import { describe, expect, onTestFinished, test, vi } from "vitest";
+import { nextTick, shallowRef } from "vue";
 
 vi.mock(import("#src/services/kit/readCharacterKits"));
-
-const charactersOf = (...ids: number[]) => ids.map((id) => ({ id }) as Character);
 
 describe(useWorldPartyStore, () => {
   const FIRST_CHARACTER_ID = 1001;
   const SECOND_CHARACTER_ID = 1002;
   const KIT = {} as Kit;
-  const startRoster = (characterIds: number[]) => {
-    startTestWorldSession({ startingCharacterIdKitMap: new Map(characterIds.map((id) => [id, KIT])) });
+  const startRoster = (characterIds: number[], heldIds = characterIds) => {
+    startTestWorldSession({ startingCharacterIdKitMap: new Map(heldIds.map((id) => [id, KIT])) });
     const worldPartyStore = useWorldPartyStore();
     const heldParty = worldPartyStore.party;
     worldPartyStore.start({
       characterIdConstellationsMap: shallowRef(new Map()),
-      savedCharacters: charactersOf(...characterIds),
+      savedCharacters: characterIds.map((id) => createTestCharacter(id)),
       savedParty: createParty(characterIds),
     });
     return { heldParty, worldPartyStore };
@@ -55,6 +55,32 @@ describe(useWorldPartyStore, () => {
 
     expect(readCharacterKits).not.toHaveBeenCalled();
     expect([...worldPartyStore.characterIdKitMap.keys()]).toStrictEqual([FIRST_CHARACTER_ID]);
+  });
+
+  test("a failed kit load retries for the missing member while the team stays deployed", async () => {
+    expect.hasAssertions();
+
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const logged = vi.spyOn(console, "error").mockImplementation(noop);
+    onTestFinished(() => {
+      vi.useRealTimers();
+      logged.mockRestore();
+      vi.mocked(readCharacterKits).mockReset();
+    });
+    const secondKit = {} as Kit;
+    vi.mocked(readCharacterKits)
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValueOnce(new Map([[SECOND_CHARACTER_ID, secondKit]]));
+    const { worldPartyStore } = startRoster([FIRST_CHARACTER_ID, SECOND_CHARACTER_ID], [FIRST_CHARACTER_ID]);
+    await nextTick();
+    await waitForSynchronizedFunctions();
+
+    expect(worldPartyStore.characterIdKitMap.has(SECOND_CHARACTER_ID)).toBe(false);
+
+    await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
+
+    expect(worldPartyStore.characterIdKitMap.get(FIRST_CHARACTER_ID)).toBe(KIT);
+    expect(worldPartyStore.characterIdKitMap.get(SECOND_CHARACTER_ID)).toBe(secondKit);
   });
 
   test("stopping the store gives the roster back to the Traveler's empty party", () => {

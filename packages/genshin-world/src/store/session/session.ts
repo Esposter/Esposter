@@ -6,13 +6,15 @@ import type { WorldEvents } from "#src/models/world/WorldEvents";
 import type { WorldSessionContext } from "#src/models/world/WorldSessionContext";
 
 import { computeBagObtainEvents } from "#src/services/achievement/computeBagObtainEvents";
+import { DATA_FETCH_RETRY_MS } from "#src/services/constants";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { toInventorySave } from "#src/services/save/toInventorySave";
 import { toWalletSave } from "#src/services/save/toWalletSave";
 import { runLoggedRead } from "#src/services/shared/runLoggedRead";
 import { createWorldEvents } from "#src/services/world/createWorldEvents";
 import { useWorldSaveStore } from "#src/store/session/save";
-import { noop, NotInitializedError } from "@esposter/shared";
+import { getSynchronizedFunction, noop, NotInitializedError } from "@esposter/shared";
+import { useTimeoutFn } from "@vueuse/core";
 import { defineStore } from "pinia";
 import { computed, markRaw, ref, shallowRef } from "vue";
 
@@ -49,6 +51,24 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   ): Promise<void> => {
     const { signal } = sessionController;
     return runLoggedRead(read, onResult, { checkLive: () => !signal.aborted, onError });
+  };
+  // Background data may have no next screen visit to retry it. A delayed attempt belongs to the session
+  // That scheduled it, even when the same store is reused by the next session.
+  const createRetryingRead = <TResult>(read: () => Promise<TResult>, apply: (result: TResult) => void) => {
+    const { start: retry, stop } = useTimeoutFn(
+      (signal: AbortSignal) => {
+        if (!signal.aborted) load();
+      },
+      DATA_FETCH_RETRY_MS,
+      { immediate: false },
+    );
+    const load = getSynchronizedFunction(() => {
+      stop();
+      return runInSession(read, apply, () => {
+        retry(sessionController.signal);
+      });
+    });
+    return { load, stop };
   };
   const onWorldReady = (callback: () => void) => {
     if (isWorldReady.value) callback();
@@ -100,6 +120,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   register(toSave);
   return {
     applyDestruction,
+    createRetryingRead,
     events,
     getWorldNow,
     inventory,

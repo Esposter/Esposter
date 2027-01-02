@@ -3,7 +3,8 @@ import { readFriendshipLevels } from "#src/services/friendship/readFriendshipLev
 import { readFriendshipNamecards } from "#src/services/friendship/readFriendshipNamecards";
 import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { startTestWorldFriendship } from "#src/store/progression/friendship.fixture";
-import { startTestWorldSession } from "#src/store/session/session.fixture";
+import { useWorldSessionStore } from "#src/store/session/session";
+import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
 import { noop, waitForSynchronizedFunctions } from "@esposter/shared";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -58,6 +59,22 @@ describe(useWorldFriendshipStore, () => {
 
     expect(worldFriendshipStore.friendshipNamecards).toStrictEqual([card]);
     expect(readFriendshipLevels).toHaveBeenCalledTimes(1);
+  });
+
+  test("a pending retry cannot start a read in the next session", async () => {
+    expect.hasAssertions();
+
+    const worldSessionStore = useWorldSessionStore();
+    const worldFriendshipStore = useWorldFriendshipStore();
+    vi.mocked(readFriendshipLevels).mockResolvedValue([{ exp: 0, level: 1 }]);
+    vi.mocked(readFriendshipNamecards).mockRejectedValueOnce(new Error("offline"));
+    worldFriendshipStore.start();
+    await waitForSynchronizedFunctions();
+    worldSessionStore.stop();
+    restartTestWorldSession();
+    await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
+
+    expect(readFriendshipNamecards).toHaveBeenCalledTimes(1);
   });
 
   test("stopping during an outage cancels the next attempt", async () => {

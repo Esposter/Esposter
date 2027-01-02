@@ -9,6 +9,8 @@ flowchart TD
   Screen["World screen<br/>loads the tables, mounts the session"] --> Session["Session root"]
   Session -->|"start on setup, stop on unmount"| SessionStore["Session store<br/>context, events, bag, wallet"]
   FeatureStores["Feature stores<br/>mail, quests, adventure rank, ..."] -->|"read"| SessionStore
+  SessionStore -->|"failed background read"| Wait["Wait for the retry delay"]
+  Wait -->|"same session still active"| SessionStore
   Session -->|"mounts the pages, reads the stores for the save"| FeatureStores
   Frame["Per-frame state"] -.->|"stays out of the stores"| SessionStore
 ```
@@ -19,6 +21,14 @@ flowchart TD
 - **A feature store** reads the session store and owns its own state and actions. The mailbox (`store/economy/mail.ts`) owns the mails, the delivered rows and the bag-full flag, with the claim, claim-all, delete, read and pin actions. The root reads the mails from the store when it writes the save.
 - **The save** is collected when a sync runs: each owner registers its `toSave` with the save store (`store/session/save.ts`), and the sync (`composables/useWorldSaveSync.ts`) merges them, so the saved state is read once to start each store and then from the store.
 - **Per-frame state stays out.** The frame (`store/session/frame.ts`) runs the steps the features register at their slots (`models/world/WorldFrameSlot.ts`), and each step takes the refs it reads at setup and does no store patch, subscription or watcher in the frame path. The frame's values, the HUD frame, the camera and the input, are plain values the scene reads and not store state.
+
+## Retrying a read
+
+Use `createRetryingRead` for background data that must recover even if the player does nothing. It runs each attempt through `runInSession`. A failure schedules another attempt after `DATA_FETCH_RETRY_MS`. A fresh load cancels the pending timer. The feature stops its timer on teardown, and the session signal prevents a delayed attempt from starting in a later session.
+
+The [Friendship](../companionship/design.md) tables recover independently so a missing namecard cannot delay a reward. The party checks the current team on every attempt and keeps kits already in play. Both features leave timing, logging and session checks to the same code.
+
+For [screen data](../screens/design.md), a return visit triggers the next attempt. A claim or other player action always needs a new request from the player.
 
 ## Key files
 
