@@ -102,8 +102,8 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     };
     return { apply, enqueue, read };
   };
-  // Data needed for the rest of the visit can wait until the first frame. Register in setup so the
-  // Retry timer shares the caller's scope, including when the world is already ready.
+  // Data needed for the rest of the visit can wait until the first frame. Register in a store's start, which the
+  // Session's setup runs: stop clears the queue for the next session, and the retry timer shares the setup's scope.
   const readWhenReady = <TResult>(read: () => Promise<TResult>, apply: (result: TResult) => void) => {
     onWorldReady(createRetryingRead(read, apply).load);
   };

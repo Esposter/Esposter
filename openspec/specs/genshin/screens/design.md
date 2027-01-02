@@ -11,6 +11,8 @@ stateDiagram-v2
   PaimonMenu --> Screen: an enabled entry
   PaimonMenu --> World: Back, Escape or Start
   Screen --> World: its own shortcut, Escape, Start, a pad's cancel, or its way back
+  Screen --> ChildScreen: an entry it opens, as Inventory opens a weapon
+  ChildScreen --> Screen: Escape, Start, a pad's cancel, or its way back
   World --> Talk: F on a resident
   Talk --> World: its end, the only key that closes it
   PaimonMenu --> QuitPrompt: Quit Game
@@ -21,7 +23,7 @@ stateDiagram-v2
 `getNextScreenKind` is the rule, a pure function of what is open and the frame's pressed actions:
 
 - **From the world, a shortcut opens its screen.** `InputActionScreenKindMap` names the screen each opening action opens (`packages/genshin-world/src/services/screen/InputActionScreenKindMap.ts`); `Escape` and a pad's `Start` open the Paimon menu, as the game's controls bind them ([controls](../controls/design.md)). Each key is the one `packages/genshin-engine/src/input/InputActionBindingMap.ts` binds in its `InputAction.OpenAdventurerHandbook` through `InputAction.OpenWish` entries, and the Menus rows of "Page_Controls.json" give every screen the same key (B, C, Escape, M, F1 to F5, J, L, O and Enter).
-- **Over a screen, the way back is to the world.** `Escape`, `Start` and a pad's cancel close any screen, and a screen's own shortcut closes it again, as `M` closes the map it opened (`packages/genshin-world/src/services/screen/getNextScreenKind.ts`).
+- **Over a screen, the way back is to its parent.** `Escape`, `Start` and a pad's cancel close any screen, and a screen's own shortcut closes it again, as `M` closes the map it opened (`packages/genshin-world/src/services/screen/getNextScreenKind.ts`). A screen `ScreenKindParentMap` lists closes to the parent it names, as weapon details close to Inventory, and every other screen closes to the world (`packages/genshin-world/src/services/screen/ScreenKindParentMap.ts`).
 - **One screen at a time.** Over a screen, every other screen's shortcut waits; the Paimon menu's entries are the one way from a screen to another, and they replace the menu with the screen chosen (`packages/genshin-world/src/services/screen/getNextScreenKind.ts`).
 - **A talk stays open.** Over a talk, every key waits, Escape and a pad's Start among them; only the talk's own end sets the world back (`packages/genshin-world/src/services/screen/getNextScreenKind.ts`). A talk is begun from the world by F on a resident, as the [dialogue](../dialogue/design.md) page describes.
 

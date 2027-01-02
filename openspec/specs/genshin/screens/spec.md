@@ -1,6 +1,6 @@
 ## Purpose
 
-How the world moves between the screens the game opens over it — one at a time, each opened by its shortcut or the Paimon menu and closed back to the world by Escape, a pad's Start or cancel, or its own shortcut, while a talk over the world closes only at its own end. Each screen holds the world's fixed-step loops and clock or not, hides the HUD or not, and lets the pointer go or keeps it, by one map. A screen nobody has built opens as a placeholder under its title.
+How the world moves between the screens the game opens over it — one at a time, each opened by its shortcut or the Paimon menu and closed back to its parent screen, or to the world where it has none, by Escape, a pad's Start or cancel, or its own shortcut, while a talk over the world closes only at its own end. Each screen holds the world's fixed-step loops and clock or not, hides the HUD or not, and lets the pointer go or keeps it, by one map. A screen nobody has built opens as a placeholder under its title.
 
 ## Requirements
 
@@ -33,15 +33,21 @@ The world SHALL show at most one screen at a time, and each screen SHALL open fr
 - **WHEN** the player opens it
 - **THEN** the shop has the only dialog and Back button over the world
 
-### Requirement: Escape, Start and cancel return a screen to the world
+### Requirement: Escape, Start and cancel close a screen to its parent
 
-Escape, the Start button and a pad's cancel SHALL close any screen back to the world, and a screen's own shortcut SHALL close it again.
+Escape, the Start button and a pad's cancel SHALL close a screen opened from another screen back to that parent, and every other screen back to the world. A screen's own shortcut SHALL close it again.
 
 #### Scenario: Escape closes a screen
 
-- **GIVEN** a screen is open over the world
+- **GIVEN** a screen with no parent screen is open over the world
 - **WHEN** the player presses Escape
 - **THEN** the world is shown again
+
+#### Scenario: Escape from weapon details returns to inventory
+
+- **GIVEN** weapon details are open from inventory
+- **WHEN** the player presses Escape
+- **THEN** inventory is shown again
 
 #### Scenario: A screen's own shortcut closes it
 

@@ -1,6 +1,6 @@
 # Forging
 
-The [forging](../../specs/genshin/forging/design.md) page holds the recipes, queues, orders, daily cap and forging talents. What is left is what a player sees: the screen's measured look and its opening from the blacksmith's point in the world.
+The [forging](../../specs/genshin/forging/design.md) page holds the recipes, queues, orders, daily cap and forging talents. The screen opens from the blacksmith's point in the world. What is left is its measured look.
 
 ## Decisions
 
