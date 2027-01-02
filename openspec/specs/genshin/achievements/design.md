@@ -36,7 +36,7 @@ The same run publishes every title and description of a kept achievement, and ev
 
 ### Counting a doing
 
-The first event or screen visit asks for the definitions. Both share one request and keep its successful result for the session. A failed request leaves the events in order for the [session retry](../session-store/design.md), another event or a screen visit. The first successful read drains the queue once. Leaving the session discards pending events. The [screen](../screens/design.md) requests localized text independently, so missing text never delays progress or payment.
+The store reads the definitions once the world is ready, so the profile lists a finished category's namecard before the player opens the screen. An event or a screen visit that comes sooner asks for them then. All share one request and keep its successful result for the session. A failed request leaves the events in order for the [session retry](../session-store/design.md), another event or a screen visit. The first successful read drains the queue once. Leaving the session discards pending events. The [screen](../screens/design.md) requests localized text independently, so missing text never delays progress or payment.
 
 The store pays after the action that emitted the event has finished updating the wallet. Events that change no achievement keep the same progress map and leave the wallet alone, so they trigger no [immediate save](../save-data/design.md).
 

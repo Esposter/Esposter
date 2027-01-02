@@ -23,7 +23,7 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
   const { registerScreenRead } = worldRecordsStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { createEventRead, events, getWorldNow, setWallet } = worldSessionStore;
+  const { createEventRead, events, getWorldNow, readWhenReady, setWallet } = worldSessionStore;
   const achievementProgressMap = shallowRef<ReadonlyMap<number, AchievementProgress>>(new Map());
   const definitions = shallowRef<Awaited<ReturnType<typeof readAchievements>>>();
   const textMap = shallowRef<Readonly<Record<string, string>>>({});
@@ -55,6 +55,8 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
     events.on("achievementEvents", (batch) => {
       enqueue(...batch);
     });
+    // The profile lists a finished category's namecard from the definitions before any event or visit asks for them
+    readWhenReady(read, apply);
     registerScreenRead(ScreenKind.Achievements, read, apply);
     registerScreenRead(
       ScreenKind.Achievements,

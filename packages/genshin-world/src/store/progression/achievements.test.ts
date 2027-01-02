@@ -51,7 +51,7 @@ describe(useWorldAchievementsStore, () => {
     onTestFinished(() => {
       logged.mockRestore();
     });
-    vi.mocked(readAchievements).mockRejectedValueOnce(new Error("offline"));
+    vi.mocked(readAchievements).mockRejectedValueOnce(new Error(" "));
     const worldSessionStore = startTestWorldSession({ getWorldNow: () => EPOCH });
     const worldAchievementsStore = useWorldAchievementsStore();
     worldAchievementsStore.start(new Map());
@@ -74,11 +74,23 @@ describe(useWorldAchievementsStore, () => {
     expect(worldSessionStore.wallet[Currency.Primogem]).toBe(PRIMOGEMS);
   });
 
+  test("a loaded save's finished categories are known once the world is ready, with no event or screen visit", async () => {
+    expect.hasAssertions();
+
+    const worldSessionStore = startTestWorldSession();
+    const worldAchievementsStore = useWorldAchievementsStore();
+    worldAchievementsStore.start(new Map([[ACHIEVEMENT_ID, { count: 1, finishedAt: EPOCH }]]));
+    worldSessionStore.markWorldReady();
+    await flushReads();
+
+    expect(worldAchievementsStore.achievementData?.achievements).toStrictEqual([achievement]);
+  });
+
   test("a screen visit and a quest share the definitions even when the text fails", async () => {
     expect.hasAssertions();
 
     const logged = vi.spyOn(console, "error").mockImplementation(noop);
-    const text = vi.spyOn(AchievementTextLoaderMap, GameLanguage.English).mockRejectedValueOnce(new Error("offline"));
+    const text = vi.spyOn(AchievementTextLoaderMap, GameLanguage.English).mockRejectedValueOnce(new Error(" "));
     onTestFinished(() => {
       logged.mockRestore();
       text.mockRestore();
