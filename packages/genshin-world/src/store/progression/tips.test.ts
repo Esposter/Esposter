@@ -6,12 +6,13 @@ import type { TipTables } from "#src/models/world/WorldTables";
 
 import { QuestKind } from "#src/models/quest/QuestKind";
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
+import { DATA_FETCH_RETRY_MS } from "#src/services/constants";
 import { useWorldTipsStore } from "#src/store/progression/tips";
 import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
-import { waitForSynchronizedFunctions } from "@esposter/shared";
+import { noop, waitForSynchronizedFunctions } from "@esposter/shared";
 import { ItemCategory } from "genshin-interface";
 import { storeToRefs } from "pinia";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, onTestFinished, test, vi } from "vitest";
 
 const quest = (id: string): Quest => ({
   descriptionTextId: "",
@@ -219,7 +220,7 @@ describe(useWorldTipsStore, () => {
     expect(showingTip.value).toStrictEqual(tip(1, entryTrigger));
   });
 
-  test("a tip-table read that fails is read again by the next event, so one transient failure does not silence the tips", async () => {
+  test("an unrelated event recovers the quest tip missed during a failed read", async () => {
     expect.hasAssertions();
 
     const loadTipTables = vi
@@ -236,12 +237,41 @@ describe(useWorldTipsStore, () => {
 
     expect(showingTip.value).toBeUndefined();
 
-    events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    events.emit("worldLevelUp", 1);
     await waitForSynchronizedFunctions();
 
     expect(showingTip.value?.id).toBe(1);
     expect(loadTipTables).toHaveBeenCalledTimes(2);
     expect(shownTipIds.value.has(1)).toBe(true);
+  });
+
+  test("one delayed retry restores a burst of triggers in order without another player action", async () => {
+    expect.hasAssertions();
+
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    const logged = vi.spyOn(console, "error").mockImplementation(noop);
+    onTestFinished(() => {
+      vi.useRealTimers();
+      logged.mockRestore();
+    });
+    const obtain = tip(2, { paramList: [String(ITEM_ID)], triggerType: TipTriggerType.ObtainMaterialNum });
+    const loadTipTables = vi
+      .fn<() => Promise<TipTables>>()
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockResolvedValue({ tips: [tip(1), obtain], tipText: {} });
+    const { events } = startTestWorldSession({ loadTipTables });
+    const worldTipsStore = useWorldTipsStore();
+    worldTipsStore.start({ queuedTipIds: [], shownTipIds: new Set() });
+    events.emit("bagChange", inventoryOf([ITEM_ID]));
+    events.emit("finishQuest", quest(QUEST_ID), PROGRESS, PROGRESS);
+    events.emit("bagChange", inventoryOf([]));
+    await waitForSynchronizedFunctions();
+    await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
+
+    expect(logged).toHaveBeenCalledTimes(1);
+    expect(loadTipTables).toHaveBeenCalledTimes(2);
+    expect(worldTipsStore.showingTip).toStrictEqual(obtain);
+    expect(worldTipsStore.queuedTipIds).toStrictEqual([1]);
   });
 
   test("an event whose tip tables arrive after its session has stopped queues no tip", async () => {

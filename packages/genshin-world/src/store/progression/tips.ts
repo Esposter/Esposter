@@ -1,15 +1,12 @@
 import type { GenshinSave } from "#src/models/save/GenshinSave";
 import type { GenshinSaveState } from "#src/models/save/GenshinSaveState";
 import type { Tip } from "#src/models/tip/Tip";
-import type { TipTables } from "#src/models/world/WorldTables";
 
 import { TipTriggerType } from "#src/models/tip/TipTriggerType";
-import { countInventoryItem } from "#src/services/inventory/countInventoryItem";
 import { getTipsTriggered } from "#src/services/tip/getTipsTriggered";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
@@ -22,19 +19,13 @@ export const useWorldTipsStore = defineStore("world/tips", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
-  const { events, runInSession } = worldSessionStore;
+  const { createEventRead, events } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
   const shownTipIds = shallowRef<ReadonlySet<number>>(new Set());
   const queuedTipIds = shallowRef<readonly number[]>([]);
   const showingTip = shallowRef<Tip>();
   const tipText = shallowRef<Readonly<Record<string, string>>>({});
-  let tipTablesRequest: Promise<TipTables> | undefined;
   let tips: readonly Tip[] = [];
-  // Read at each load, since a session may start with another language or base URL than the one before it
-  const getTipTables = () => {
-    tipTablesRequest ??= worldTablesStore.loadTipTables();
-    return tipTablesRequest;
-  };
   const showTip = (tip: Tip) => {
     shownTipIds.value = new Set(shownTipIds.value).add(tip.id);
     showingTip.value = tip;
@@ -55,34 +46,24 @@ export const useWorldTipsStore = defineStore("world/tips", () => {
   // The triggered tips join the queue behind the ones waiting, each once, and the first of them is shown if none is on
   // Screen
   const queueTips = (triggeredTips: Tip[]) => {
-    queuedTipIds.value = [
-      ...queuedTipIds.value,
-      ...triggeredTips.map(({ id }) => id).filter((id) => !queuedTipIds.value.includes(id)),
-    ];
+    const newIds = triggeredTips.map(({ id }) => id).filter((id) => !queuedTipIds.value.includes(id));
+    if (newIds.length > 0) queuedTipIds.value = [...queuedTipIds.value, ...newIds];
     if (!showingTip.value) showNextTip();
   };
-  // Each event's tips are queued once the tables have arrived, in the order the events fired. A read that fails is
-  // Logged, the event triggers nothing, and the next event reads the tables again. Tips queued by an event whose tables
-  // Arrive after its session has stopped are dropped, as the tips store outlives the session and the next reads it
-  const queueEventTips = getSynchronizedFunction((getTriggeredTips: (tipList: readonly Tip[]) => Tip[]) =>
-    runInSession(
-      getTipTables,
-      ({ tips: nextTips, tipText: nextTipText }) => {
-        tips = nextTips;
-        tipText.value = nextTipText;
-        queueTips(getTriggeredTips(nextTips));
-      },
-      () => {
-        tipTablesRequest = undefined;
-      },
-    ),
-  );
   // The events are registered as the session starts, since the session clears its emitter as it stops
   // A finished quest triggers the quest-or tips naming it, and the quest-all tips naming only it: a quest-all tip
   // Naming several quests never fires, since the world reads one finished quest at a time
   const start = (savedState: Pick<GenshinSaveState, "queuedTipIds" | "shownTipIds">) => {
     shownTipIds.value = savedState.shownTipIds;
     queuedTipIds.value = savedState.queuedTipIds;
+    const { enqueue: queueEventTips } = createEventRead(
+      () => worldTablesStore.loadTipTables(),
+      (tables, triggers: readonly ((tipList: readonly Tip[]) => Tip[])[]) => {
+        tips = tables.tips;
+        tipText.value = tables.tipText;
+        for (const trigger of triggers) queueTips(trigger(tips));
+      },
+    );
     events.on("finishQuest", ({ id: questId }) => {
       queueEventTips((tipList) => [
         ...getTipsTriggered(tipList, shownTipIds.value, TipTriggerType.FinishQuestOr, (paramList) =>
@@ -107,11 +88,12 @@ export const useWorldTipsStore = defineStore("world/tips", () => {
     // A change to the bag triggers the obtain tips whose item the bag holds one of. A parameter names items by their
     // Ids, joined by ';'
     events.on("bagChange", (inventory) => {
+      // A delayed trigger needs only the ids held at the time, not a copy of every old bag.
+      const heldIds = new Set<number>();
+      for (const item of inventory.items) if (item.quantity > 0) heldIds.add(item.definition.id);
       queueEventTips((tipList) =>
         getTipsTriggered(tipList, shownTipIds.value, TipTriggerType.ObtainMaterialNum, (paramList) =>
-          paramList.some((param) =>
-            param.split(";").some((itemId) => countInventoryItem(inventory.items, Number(itemId)) > 0),
-          ),
+          paramList.some((param) => param.split(";").some((itemId) => heldIds.has(Number(itemId)))),
         ),
       );
     });
@@ -136,7 +118,6 @@ export const useWorldTipsStore = defineStore("world/tips", () => {
     queuedTipIds.value = [];
     showingTip.value = undefined;
     tipText.value = {};
-    tipTablesRequest = undefined;
     tips = [];
   };
   const toSave = (): Pick<GenshinSave, "tips"> => ({

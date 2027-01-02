@@ -31,6 +31,8 @@ For data that can wait until the first frame, `readWhenReady` registers the same
 
 The [Friendship](../companionship/design.md) tables recover independently so a missing namecard cannot delay a reward. The party checks the current team on every attempt and keeps kits already in play. Both features leave timing, logging and session checks to the same code.
 
+For [achievements](../achievements/design.md) and [tips](../load-budget/design.md), `createEventRead` keeps events in order while their tables load. Each feature creates its reader in `start` for the current session. The first event starts the read. Later events join it or bring a scheduled retry forward. A screen can share the same request. On success the reader detaches the whole batch before applying it, so a new event raised during processing goes into the next batch. Events still waiting at teardown expire with the session.
+
 For [screen data](../screens/design.md), a return visit triggers the next attempt. A claim or other player action always needs a new request from the player.
 
 ## Key files

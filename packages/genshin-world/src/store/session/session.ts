@@ -12,7 +12,13 @@ import { toInventorySave } from "#src/services/save/toInventorySave";
 import { toWalletSave } from "#src/services/save/toWalletSave";
 import { runLoggedRead } from "#src/services/shared/runLoggedRead";
 import { useWorldSaveStore } from "#src/store/session/save";
-import { getSynchronizedFunction, noop, NotInitializedError, TypedEventEmitter } from "@esposter/shared";
+import {
+  createEvictingPromiseCache,
+  getSynchronizedFunction,
+  noop,
+  NotInitializedError,
+  TypedEventEmitter,
+} from "@esposter/shared";
 import { useTimeoutFn } from "@vueuse/core";
 import { defineStore } from "pinia";
 import { computed, markRaw, ref, shallowRef } from "vue";
@@ -54,7 +60,11 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   // Background data may have no next screen visit to retry it. A delayed attempt belongs to the session
   // That scheduled it, even when the same store is reused by the next session.
   const createRetryingRead = <TResult>(read: () => Promise<TResult>, apply: (result: TResult) => void) => {
-    const { start: retry, stop } = useTimeoutFn(
+    const {
+      isPending: isRetryScheduled,
+      start: retry,
+      stop,
+    } = useTimeoutFn(
       (signal: AbortSignal) => {
         if (!signal.aborted) load();
       },
@@ -67,7 +77,30 @@ export const useWorldSessionStore = defineStore("world/session", () => {
         retry(sessionController.signal);
       });
     });
-    return { load, stop };
+    return { isRetryScheduled, load, stop };
+  };
+  // Create in start for one session's immutable tables. A screen can join the same read. The first
+  // Success takes the pending events before handing them to a consumer that may itself emit events.
+  const createEventRead = <TResult, TEvent>(
+    loadTables: () => Promise<TResult>,
+    consume: (tables: TResult, batch: readonly TEvent[]) => void,
+  ) => {
+    const read = createEvictingPromiseCache(() => "session", loadTables);
+    let pending: TEvent[] = [];
+    const apply = (tables: TResult) => {
+      stop();
+      const batch = pending;
+      pending = [];
+      consume(tables, batch);
+    };
+    const { isRetryScheduled, load, stop } = createRetryingRead(read, apply);
+    const enqueue = (...batch: TEvent[]) => {
+      if (batch.length === 0) return;
+      const isFirst = pending.length === 0;
+      pending.push(...batch);
+      if (isFirst || isRetryScheduled.value) load();
+    };
+    return { apply, enqueue, read };
   };
   const onWorldReady = (callback: () => void) => {
     if (isWorldReady.value) callback();
@@ -124,6 +157,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   register(toSave, inventory, wallet);
   return {
     applyDestruction,
+    createEventRead,
     createRetryingRead,
     events,
     getWorldNow,
