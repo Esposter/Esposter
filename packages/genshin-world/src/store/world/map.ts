@@ -45,7 +45,7 @@ export const useWorldMapStore = defineStore("world/map", () => {
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldLoadingScreenStore = useWorldLoadingScreenStore();
   const { drawScreen } = worldLoadingScreenStore;
-  const { events, onWorldReady, runInSession, setWallet } = worldSessionStore;
+  const { createRetryingRead, events, onWorldReady, runInSession, setWallet } = worldSessionStore;
   // Every landmark a jump lands at across the whole catalogue rather than the regions in reach, since the map shows the
   // Whole continent: each region's landmarks file is read once, and a region that fails is logged and left off. The
   // List is complete once every region has settled, read or failed, so isJumpLandmarksLoaded is the point a landmark
@@ -134,22 +134,18 @@ export const useWorldMapStore = defineStore("world/map", () => {
       )();
     };
     for (const { id } of worldTablesStore.catalogue.regions) readRegion(id);
-    getSynchronizedFunction(() =>
-      runInSession(
-        () => readMapSubareaLabels(worldTablesStore.gameDataBaseUrl),
-        (labels) => {
-          subareaLabels.value = labels;
-        },
-      ),
-    )();
-    getSynchronizedFunction(() =>
-      runInSession(
-        () => readOpenWorldTransPointUnlocks(worldTablesStore.gameDataBaseUrl),
-        (unlocks) => {
-          transPointUnlocks.value = unlocks;
-        },
-      ),
-    )();
+    createRetryingRead(
+      () => readMapSubareaLabels(worldTablesStore.gameDataBaseUrl),
+      (labels) => {
+        subareaLabels.value = labels;
+      },
+    ).load();
+    createRetryingRead(
+      () => readOpenWorldTransPointUnlocks(worldTablesStore.gameDataBaseUrl),
+      (unlocks) => {
+        transPointUnlocks.value = unlocks;
+      },
+    ).load();
     onWorldReady(() => {
       getSynchronizedFunction(() => readTransPointRewards(noop))();
     });

@@ -17,7 +17,6 @@ import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -34,11 +33,7 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
   const { register: registerInteraction } = worldInteractionStore;
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
-  const { runInSession } = worldSessionStore;
-  // A read that fails is logged and left unset
-  const read = <T>(readTable: () => Promise<T>, setTable: (table: T) => void) => {
-    getSynchronizedFunction(() => runInSession(readTable, setTable))();
-  };
+  const { readWhenReady } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
   const cookingProgress = shallowRef<CookingProgress>(createCookingProgress());
   const processingJobs = shallowRef<Record<number, ProcessingJob>>({});
@@ -70,21 +65,18 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
         worldScreenStore.screenKind = ScreenKind.Processing;
       },
     });
-    worldSessionStore.onWorldReady(() => {
-      const { gameDataBaseUrl } = worldTablesStore;
-      read(
-        () => readCookingRecipes(gameDataBaseUrl),
-        (recipes) => {
-          cookingRecipes.value = recipes;
-        },
-      );
-      read(
-        () => readMondstadtCookingStovePlace(gameDataBaseUrl),
-        (place) => {
-          cookingStovePlace.value = place;
-        },
-      );
-    });
+    readWhenReady(
+      () => readCookingRecipes(worldTablesStore.gameDataBaseUrl),
+      (recipes) => {
+        cookingRecipes.value = recipes;
+      },
+    );
+    readWhenReady(
+      () => readMondstadtCookingStovePlace(worldTablesStore.gameDataBaseUrl),
+      (place) => {
+        cookingStovePlace.value = place;
+      },
+    );
   };
   const stop = () => {
     cookingProgress.value = createCookingProgress();

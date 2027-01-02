@@ -18,7 +18,6 @@ import { useWorldFrameStore } from "#src/store/session/frame";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { InputAction } from "genshin-engine";
 import { storeToRefs } from "pinia";
 import { computed, shallowRef } from "vue";
@@ -54,16 +53,14 @@ export const useWorldGadgets = ({
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
   const { inventory } = storeToRefs(worldSessionStore);
-  const { getWorldNow, runInSession } = worldSessionStore;
+  const { createRetryingRead, getWorldNow } = worldSessionStore;
   const gadgetRows = shallowRef<GadgetRow[]>([]);
-  getSynchronizedFunction(() =>
-    runInSession(
-      () => readGadgetRows(worldTablesStore.gameDataBaseUrl),
-      (rows) => {
-        gadgetRows.value = rows;
-      },
-    ),
-  )();
+  createRetryingRead(
+    () => readGadgetRows(worldTablesStore.gameDataBaseUrl),
+    (rows) => {
+      gadgetRows.value = rows;
+    },
+  ).load();
   const cooldownGroupReadyAtMap = shallowRef<CooldownGroupReadyAtMap>(new Map());
   const equippedGadget = computed(() => gadgetRows.value.find(({ id }) => id === inventory.value.equippedGadgetItemId));
   // Z uses the equipped gadget at `now`, which starts its group's cooldown when it is used. The gadget used is

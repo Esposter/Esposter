@@ -47,7 +47,6 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { InputAction } from "genshin-engine";
 import { InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
@@ -68,7 +67,7 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
   const worldQuestsStore = useWorldQuestsStore();
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { getWorldNow, onWorldReady, runInSession, setInventory } = worldSessionStore;
+  const { createRetryingRead, getWorldNow, readWhenReady, setInventory } = worldSessionStore;
   // The regions in reach and the random draw, which the session sets as it starts
   let getRegionIds: () => RegionId[] = getNoRegionIds;
   let random: () => number = getNoRandom;
@@ -230,41 +229,35 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
     random = nextRandom;
     fishingCatchAts.value = savedFishingCatchAts;
     // The fishing props are drawn as stand-ins in the regions the world loads, so the first frame reads them
-    getSynchronizedFunction(() =>
-      runInSession(
-        () => readFishingProps(worldTablesStore.gameDataBaseUrl),
-        (props) => {
-          fishingProps.value = props;
-        },
-      ),
-    )();
-    onWorldReady(() => {
-      getSynchronizedFunction(() =>
-        runInSession(
-          () =>
-            Promise.all([
-              readFishingPoints(worldTablesStore.gameDataBaseUrl),
-              readFishingPools(worldTablesStore.gameDataBaseUrl),
-              readFish(worldTablesStore.gameDataBaseUrl),
-              readFishBaits(worldTablesStore.gameDataBaseUrl),
-              readFishRods(worldTablesStore.gameDataBaseUrl),
-              readFishProficiencies(worldTablesStore.gameDataBaseUrl),
-              readFishRewards(worldTablesStore.gameDataBaseUrl),
-              readFishingUnlock(worldTablesStore.gameDataBaseUrl),
-            ]),
-          ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, unlock]) => {
-            fishingPoints.value = points;
-            fishingUnlock.value = unlock;
-            pools.value = regionPools;
-            fishMap.value = new Map(fishes.map((fish) => [fish.id, fish]));
-            baits.value = fishBaits;
-            rods.value = fishRods;
-            proficiencyMap.value = new Map(proficiencies.map((proficiency) => [proficiency.id, proficiency]));
-            rewardMap.value = new Map(rewards.map((reward) => [reward.rewardId, reward]));
-          },
-        ),
-      )();
-    });
+    createRetryingRead(
+      () => readFishingProps(worldTablesStore.gameDataBaseUrl),
+      (props) => {
+        fishingProps.value = props;
+      },
+    ).load();
+    readWhenReady(
+      () =>
+        Promise.all([
+          readFishingPoints(worldTablesStore.gameDataBaseUrl),
+          readFishingPools(worldTablesStore.gameDataBaseUrl),
+          readFish(worldTablesStore.gameDataBaseUrl),
+          readFishBaits(worldTablesStore.gameDataBaseUrl),
+          readFishRods(worldTablesStore.gameDataBaseUrl),
+          readFishProficiencies(worldTablesStore.gameDataBaseUrl),
+          readFishRewards(worldTablesStore.gameDataBaseUrl),
+          readFishingUnlock(worldTablesStore.gameDataBaseUrl),
+        ]),
+      ([points, regionPools, fishes, fishBaits, fishRods, proficiencies, rewards, unlock]) => {
+        fishingPoints.value = points;
+        fishingUnlock.value = unlock;
+        pools.value = regionPools;
+        fishMap.value = new Map(fishes.map((fish) => [fish.id, fish]));
+        baits.value = fishBaits;
+        rods.value = fishRods;
+        proficiencyMap.value = new Map(proficiencies.map((proficiency) => [proficiency.id, proficiency]));
+        rewardMap.value = new Map(rewards.map((reward) => [reward.rewardId, reward]));
+      },
+    );
     // The cast steps while the fishing screen is open and the world is not paused
     register(WorldFrameSlot.Fishing, ({ delta }) => {
       if (!checkIsPaused() && worldScreenStore.screenKind === ScreenKind.Fishing)

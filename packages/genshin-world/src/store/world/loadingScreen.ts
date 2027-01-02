@@ -8,7 +8,6 @@ import { readLoadingScreens } from "#src/services/loading/readLoadingScreens";
 import { findAreaAt } from "#src/services/map/findAreaAt";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { shallowRef } from "vue";
 
@@ -17,27 +16,23 @@ import { shallowRef } from "vue";
 // Alone
 export const useWorldLoadingScreenStore = defineStore("world/loadingScreen", () => {
   const worldSessionStore = useWorldSessionStore();
-  const { onWorldReady, runInSession } = worldSessionStore;
+  const { readWhenReady } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
   const loadingScreen = shallowRef<LoadingScreen>();
   let loadingScreens: LoadingScreens | undefined;
   let tipText: Readonly<Record<string, string>> = {};
   const start = () => {
-    onWorldReady(() => {
-      getSynchronizedFunction(() =>
-        runInSession(
-          () =>
-            Promise.all([
-              readLoadingScreens(worldTablesStore.gameDataBaseUrl),
-              LoadingTipTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
-            ]),
-          ([nextLoadingScreens, nextTipText]) => {
-            loadingScreens = nextLoadingScreens;
-            tipText = nextTipText;
-          },
-        ),
-      )();
-    });
+    readWhenReady(
+      () =>
+        Promise.all([
+          readLoadingScreens(worldTablesStore.gameDataBaseUrl),
+          LoadingTipTextLoaderMap[worldTablesStore.language](worldTablesStore.gameDataBaseUrl),
+        ]),
+      ([nextLoadingScreens, nextTipText]) => {
+        loadingScreens = nextLoadingScreens;
+        tipText = nextTipText;
+      },
+    );
   };
   const stop = () => {
     loadingScreen.value = undefined;

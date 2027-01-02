@@ -5,7 +5,6 @@ import { getCharacterIdDepotMap } from "#src/services/character/getCharacterIdDe
 import { readConstellationTables } from "#src/services/character/readConstellationTables";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -14,7 +13,7 @@ import { computed, shallowRef } from "vue";
 // The game's own data, so a start reads it again and nothing is cleared as the session stops
 export const useWorldConstellationsStore = defineStore("world/constellations", () => {
   const worldSessionStore = useWorldSessionStore();
-  const { runInSession } = worldSessionStore;
+  const { createRetryingRead } = worldSessionStore;
   const worldTablesStore = useWorldTablesStore();
   const constellationKits = shallowRef<CharacterConstellationKit[]>([]);
   const characterIdConstellationsMap = computed(() => getCharacterIdConstellationsMap(constellationKits.value));
@@ -29,14 +28,12 @@ export const useWorldConstellationsStore = defineStore("world/constellations", (
       ),
   );
   const start = () => {
-    getSynchronizedFunction(() =>
-      runInSession(
-        () => readConstellationTables(worldTablesStore.gameDataBaseUrl),
-        (kits) => {
-          constellationKits.value = kits;
-        },
-      ),
-    )();
+    createRetryingRead(
+      () => readConstellationTables(worldTablesStore.gameDataBaseUrl),
+      (kits) => {
+        constellationKits.value = kits;
+      },
+    ).load();
   };
 
   return { characterIdConstellationsMap, characterIdStellaFortunaNameTextIdMap, start };

@@ -5,6 +5,7 @@ import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants
 import { useWorldSessionStore } from "#src/store/session/session";
 import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldTablesStore } from "#src/store/session/tables";
+import { waitForSynchronizedFunctions } from "@esposter/shared";
 import { createPinia, setActivePinia } from "pinia";
 import { describe, expect, test, vi } from "vitest";
 
@@ -87,6 +88,27 @@ describe(useWorldSessionStore, () => {
     worldSessionStore.events.emit("bagChange", EMPTY_INVENTORY);
 
     expect(onBagChange).not.toHaveBeenCalled();
+  });
+
+  test("defers background reads until the first frame and starts later registrations immediately", async () => {
+    expect.hasAssertions();
+
+    const worldSessionStore = startTestWorldSession();
+    const read = vi.fn<() => Promise<number>>().mockResolvedValue(1);
+    const apply = vi.fn<(result: number) => void>();
+    worldSessionStore.readWhenReady(read, apply);
+
+    expect(read).not.toHaveBeenCalled();
+
+    worldSessionStore.markWorldReady();
+    await waitForSynchronizedFunctions();
+
+    expect(apply).toHaveBeenCalledExactlyOnceWith(1);
+
+    worldSessionStore.readWhenReady(read, apply);
+    await waitForSynchronizedFunctions();
+
+    expect(apply).toHaveBeenCalledTimes(2);
   });
 
   test("drops a read's result that settles after its session has stopped", async () => {

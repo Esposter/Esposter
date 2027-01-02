@@ -74,6 +74,11 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     if (isWorldReady.value) callback();
     else readyCallbacks = [...readyCallbacks, callback];
   };
+  // Data needed for the rest of the visit can wait until the first frame. Register in setup so the
+  // Retry timer shares the caller's scope, including when the world is already ready.
+  const readWhenReady = <TResult>(read: () => Promise<TResult>, apply: (result: TResult) => void) => {
+    onWorldReady(createRetryingRead(read, apply).load);
+  };
   const markWorldReady = () => {
     isWorldReady.value = true;
     const callbacks = readyCallbacks;
@@ -127,6 +132,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     markWorldReady,
     onWorldReady,
     qualityTier,
+    readWhenReady,
     runInSession,
     setInventory,
     setWallet,

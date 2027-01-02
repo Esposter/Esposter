@@ -24,7 +24,9 @@ flowchart TD
 
 ## Retrying a read
 
-Use `createRetryingRead` for background data that must recover even if the player does nothing. It runs each attempt through `runInSession`. A failure schedules another attempt after `DATA_FETCH_RETRY_MS`. A fresh load cancels the pending timer. The feature stops its timer on teardown, and the session signal prevents a delayed attempt from starting in a later session.
+Use `createRetryingRead` for background data that must recover even if the player does nothing. It runs each attempt through `runInSession`. A failure schedules another attempt after `DATA_FETCH_RETRY_MS`. A fresh load cancels the pending timer. The setup scope disposes the timer on unmount, and the session signal prevents a delayed attempt from starting in a later session.
+
+For data that can wait until the first frame, `readWhenReady` registers the same loader during setup. It starts immediately if the frame has already drawn. Register independent reads separately so a missing recipe table leaves the stove lookup alone. Tables that must be applied together, such as fishing points and their pools, share one read.
 
 The [Friendship](../companionship/design.md) tables recover independently so a missing namecard cannot delay a reward. The party checks the current team on every attempt and keeps kits already in play. Both features leave timing, logging and session checks to the same code.
 

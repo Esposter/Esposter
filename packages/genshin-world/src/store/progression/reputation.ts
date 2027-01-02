@@ -27,7 +27,7 @@ import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction, InvalidOperationError, Operation, takeRandom } from "@esposter/shared";
+import { InvalidOperationError, Operation, takeRandom } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef, watch } from "vue";
 
@@ -41,7 +41,7 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
   const { register } = worldSaveStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getWorldNow, runInSession, setWallet } = worldSessionStore;
+  const { createRetryingRead, events, getWorldNow, setWallet } = worldSessionStore;
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldQuestsStore = useWorldQuestsStore();
   const { acceptQuest } = worldQuestsStore;
@@ -194,19 +194,17 @@ export const useWorldReputationStore = defineStore("world/reputation", () => {
       if (reputationCity.value) payQuestFinish(reputationCity.value);
       else unpaidQuestFinishes.push(payQuestFinish);
     });
-    getSynchronizedFunction(() =>
-      runInSession(
-        () =>
-          Promise.all([
-            readMondstadtReputation(worldTablesStore.gameDataBaseUrl),
-            readReputationFunctionTextIds(worldTablesStore.gameDataBaseUrl),
-          ]),
-        ([city, functionTextIds]) => {
-          reputationCity.value = city;
-          reputationFunctionTextIds.value = functionTextIds;
-        },
-      ),
-    )();
+    createRetryingRead(
+      () =>
+        Promise.all([
+          readMondstadtReputation(worldTablesStore.gameDataBaseUrl),
+          readReputationFunctionTextIds(worldTablesStore.gameDataBaseUrl),
+        ]),
+      ([city, functionTextIds]) => {
+        reputationCity.value = city;
+        reputationFunctionTextIds.value = functionTextIds;
+      },
+    ).load();
   };
   const stop = () => {
     stopCityWatch?.();

@@ -31,7 +31,6 @@ import { useWorldInteractionStore } from "#src/store/session/interaction";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldReachStore } from "#src/store/world/reach";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { InteractionKind } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
 import { defineStore } from "pinia";
@@ -48,7 +47,7 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
   const { checkIsInReach } = worldReachStore;
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getWorldNow, runInSession, setInventory, setWallet } = worldSessionStore;
+  const { events, getWorldNow, readWhenReady, setInventory, setWallet } = worldSessionStore;
   // The drops lying in the world, which each defeated enemy's are placed among, and how many drops the page has placed,
   // Which numbers the next ones
   const worldDrops = shallowRef<WorldDrop[]>([]);
@@ -261,21 +260,17 @@ export const useWorldPickupsStore = defineStore("world/pickups", () => {
         pickUpGatheringPlace(id);
       },
     });
-    worldSessionStore.onWorldReady(() => {
-      getSynchronizedFunction(() =>
-        runInSession(
-          () =>
-            Promise.all([
-              readMondstadtGatheringPlaces(worldTablesStore.gameDataBaseUrl),
-              readGatheringItems(worldTablesStore.gameDataBaseUrl),
-            ]),
-          ([places, items]) => {
-            gatheringItems.value = items;
-            gatheringPlaces.value = places;
-          },
-        ),
-      )();
-    });
+    readWhenReady(
+      () =>
+        Promise.all([
+          readMondstadtGatheringPlaces(worldTablesStore.gameDataBaseUrl),
+          readGatheringItems(worldTablesStore.gameDataBaseUrl),
+        ]),
+      ([places, items]) => {
+        gatheringItems.value = items;
+        gatheringPlaces.value = places;
+      },
+    );
   };
   const stop = () => {
     bagFullHint.value = "";

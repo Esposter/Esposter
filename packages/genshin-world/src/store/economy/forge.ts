@@ -17,7 +17,6 @@ import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { useIntervalFn } from "@vueuse/core";
 import { ForgeTab, InteractionKind } from "genshin-interface";
 import { defineStore } from "pinia";
@@ -34,7 +33,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
   const worldScreenStore = useWorldScreenStore();
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { getWorldNow, onWorldReady, runInSession } = worldSessionStore;
+  const { getWorldNow, readWhenReady } = worldSessionStore;
   const blacksmithPlace = shallowRef<SceneGroupPlace | undefined>();
   const forgeAmount = ref(1);
   const forgeNow = shallowRef(Temporal.Now.instant());
@@ -76,16 +75,12 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     forgeNow.value = getWorldNow();
     forgeProgress.value = createForgeProgress(forgeNow.value, saved.forging);
     forgeClock.resume();
-    onWorldReady(() => {
-      getSynchronizedFunction(() =>
-        runInSession(
-          () => readMondstadtBlacksmithPlace(worldTablesStore.gameDataBaseUrl),
-          (place) => {
-            blacksmithPlace.value = place;
-          },
-        ),
-      )();
-    });
+    readWhenReady(
+      () => readMondstadtBlacksmithPlace(worldTablesStore.gameDataBaseUrl),
+      (place) => {
+        blacksmithPlace.value = place;
+      },
+    );
   };
   const stop = () => {
     forgeClock.pause();

@@ -26,7 +26,6 @@ import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { useWorldTablesStore } from "#src/store/session/tables";
-import { getSynchronizedFunction } from "@esposter/shared";
 import { defineStore } from "pinia";
 import { computed, shallowRef } from "vue";
 
@@ -53,7 +52,7 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
   const worldQuestsStore = useWorldQuestsStore();
   const worldSessionStore = useWorldSessionStore();
   const worldTablesStore = useWorldTablesStore();
-  const { events, getWorldNow, onWorldReady, runInSession } = worldSessionStore;
+  const { events, getWorldNow, readWhenReady } = worldSessionStore;
   const commissionSlices = shallowRef<CommissionSlice[]>([]);
   const commissionDay = shallowRef<CommissionDay>(createEmptyCommissionDay());
   const encounterPoints = shallowRef<EncounterPoints>(createEmptyEncounterPoints());
@@ -117,29 +116,6 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
         )
       : [],
   );
-  // The slices are read, and the day dealt from them, once the world is ready, as the first frame shows no commission
-  // A day dealt by a read that settles after its session has stopped is dealt into nothing, so the next session keeps
-  // Its own day
-  const deal = (savedCommissionDay: CommissionDay) => {
-    getSynchronizedFunction(() =>
-      runInSession(
-        () => readCommissionSlices(worldTablesStore.gameDataBaseUrl),
-        (slices) => {
-          commissionSlices.value = slices;
-          const now = getWorldNow();
-          const heldPlaces = new Set(worldQuestsStore.questTargetIds);
-          commissionDay.value = computeCommissionDay(
-            savedCommissionDay,
-            now,
-            joinCommissionPool(slices, worldQuestsStore.finishedMainQuestIds),
-            heldPlaces,
-            worldAdventureRankStore.rank,
-            Math.random,
-          );
-        },
-      ),
-    )();
-  };
   // Starts the store from the save: its day and points as they were saved, and the slices read once the world is ready.
   // The events it counts are registered here, since the session clears its emitter as it stops
   const start = (saved: {
@@ -150,9 +126,22 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
     commissionDay.value = saved.commissionDay;
     encounterPoints.value = saved.encounterPoints;
     longTermEncounterPoints.value = saved.longTermEncounterPoints;
-    onWorldReady(() => {
-      deal(saved.commissionDay);
-    });
+    readWhenReady(
+      () => readCommissionSlices(worldTablesStore.gameDataBaseUrl),
+      (slices) => {
+        commissionSlices.value = slices;
+        const now = getWorldNow();
+        const heldPlaces = new Set(worldQuestsStore.questTargetIds);
+        commissionDay.value = computeCommissionDay(
+          saved.commissionDay,
+          now,
+          joinCommissionPool(slices, worldQuestsStore.finishedMainQuestIds),
+          heldPlaces,
+          worldAdventureRankStore.rank,
+          Math.random,
+        );
+      },
+    );
     // A quest's completion advances its commission task and earns the Encounter Points its kind gives
     events.on("finishQuest", (quest) => {
       if (commissionSlice.value)
