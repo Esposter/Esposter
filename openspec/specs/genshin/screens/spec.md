@@ -35,7 +35,7 @@ The world SHALL show at most one screen at a time, and each screen SHALL open fr
 
 ### Requirement: Escape, Start and cancel close a screen to its parent
 
-Escape, the Start button and a pad's cancel SHALL close a screen opened from another screen back to that parent, and every other screen back to the world. A screen's own shortcut SHALL close it again.
+Escape, the Start button and a pad's cancel SHALL close weapon details back to the inventory they were opened from, and every other screen they close back to the world, including one chosen from the Paimon menu. A screen's own shortcut SHALL close it again.
 
 #### Scenario: Escape closes a screen
 
