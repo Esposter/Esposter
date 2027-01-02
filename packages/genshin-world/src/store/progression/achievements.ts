@@ -85,6 +85,6 @@ export const useWorldAchievementsStore = defineStore("world/achievements", () =>
     achievements: toAchievementProgressSave(achievementProgressMap.value),
   });
 
-  register(toSave);
+  register(toSave, achievementProgressMap);
   return { achievementData, achievementProgressMap, start, stop };
 });

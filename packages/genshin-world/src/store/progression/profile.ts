@@ -45,7 +45,7 @@ export const useWorldProfileStore = defineStore("world/profile", () => {
     namecardItemId: namecardItemId.value,
     ...(travelerBirthday.value && { travelerBirthday: travelerBirthday.value }),
   });
-  register(toSave);
+  register(toSave, travelerBirthday);
   // The namecards the profile holds, read from the Friendship and the achievements each time, each named in the
   // Reader's language
   const profileNamecards = computed(() =>

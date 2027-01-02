@@ -231,7 +231,7 @@ export const useWorldArchiveStore = defineStore("world/archive", () => {
       progress: toArchiveProgressSave(archiveProgressMap.value),
     },
   });
-  register(toSave);
+  register(toSave, archiveKillsMap, archiveProgressMap);
   return {
     archiveData,
     archiveKillsMap,

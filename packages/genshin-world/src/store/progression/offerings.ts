@@ -19,6 +19,6 @@ export const useWorldOfferingsStore = defineStore("world/offerings", () => {
     offeringProgressMap.value = new Map();
   };
   const toSave = (): Pick<GenshinSave, "offerings"> => ({ offerings: Object.fromEntries(offeringProgressMap.value) });
-  register(toSave);
+  register(toSave, offeringProgressMap);
   return { offeringProgressMap, start, stop };
 });

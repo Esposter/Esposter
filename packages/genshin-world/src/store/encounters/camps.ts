@@ -27,6 +27,6 @@ export const useWorldCampsStore = defineStore("world/camps", () => {
     clearedCamps.value = [];
   };
   const toSave = (): Pick<GenshinSave, "clearedCamps"> => ({ clearedCamps: [...clearedCamps.value] });
-  register(toSave);
+  register(toSave, clearedCamps);
   return { clearedCamps, start, stop };
 });

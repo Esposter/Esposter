@@ -127,7 +127,11 @@ The page compares the latest save with the last acknowledged value in one place.
 
 Saves go one at a time through `apps/web/app/services/shared/createSingleFlight.ts`. A request during an upload runs once after the reply, using the newest snapshot and the ETag returned by the last acknowledgement. A reply alone updates recovery without starting another upload. A save the schema refuses is logged and shown to the player.
 
-The page saves on three occasions. On the autosave interval (`AUTOSAVE_INTERVAL_MS` `apps/web/app/composables/genshin/useGenshinSave.ts`, the same clock the Clicker saves on), when a change is pending. At once after a grant, which is one tick's changes to the bag, the wallet, the wish counters or an achievement's progress: a pickup, a wish with its spend and pity, and an achievement's progress with the Primogems it paid each save once. And when the page is left, which writes the journal before it sends.
+The page sends pending changes on the autosave interval (`AUTOSAVE_INTERVAL_MS` in `apps/web/app/composables/genshin/useGenshinSave.ts`), immediately after a grant and when the page is left. On leaving, the page writes the journal before it sends.
+
+Each store registers its save slice and the refs that should trigger an immediate save together. For example, the profile saves both the namecard and the birthday, but only setting the birthday triggers a grant. A store that registers after sync starts contributes to the save immediately. Registration itself triggers no grant.
+
+The save store watches those refs in each owner's scope. A change advances a shared revision synchronously. The sync updates the host's snapshot on every change and observes the revision once per tick, so a wish with its spend and pity reaches the host as one grant with both changes. The revision stays local and never enters the save.
 
 Signed out, the page plays the browser's copy under the `genshin-save` key `apps/web/app/services/shared/LocalStorageKey.ts`, in the same schema. It is read as plain JSON, so its instants reach the schema as the ISO strings they are stored as. Sign-in reads the guest copy when the start answers, uploads it for a new account and merges it for an existing one.
 

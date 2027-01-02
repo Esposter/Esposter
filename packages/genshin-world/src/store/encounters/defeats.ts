@@ -36,6 +36,6 @@ export const useWorldDefeatsStore = defineStore("world/defeats", () => {
     ...(bossDefeatMap.value.size > 0 && { bossDefeats: Object.fromEntries(bossDefeatMap.value) }),
     enemyRespawns: Object.fromEntries(enemyRespawnMap.value),
   });
-  register(toSave);
+  register(toSave, bossDefeatMap, enemyRespawnMap);
   return { bossDefeatMap, enemyRespawnMap, forgetBossDefeat, setBossDefeatAt, setEnemyRespawnAt, start, stop };
 });

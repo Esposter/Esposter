@@ -470,7 +470,7 @@ export const useWorldDomainsStore = defineStore("world/domains", () => {
   };
   // Saves the domains the player has cleared, as the save collects them
   const toSave = (): Pick<GenshinSave, "clearedDomains"> => ({ clearedDomains: [...clearedDomainIds.value] });
-  registerSave(toSave);
+  registerSave(toSave, clearedDomainIds);
   // The session's start: the save's cleared domains, and the session's own state reset in place, since this store
   // Outlives a session. Its frame step, its interactions, its party-down claim and its events register here too, the
   // Frame, the interaction and the party-down store clearing theirs as each stops and the session clearing its events

@@ -34,6 +34,6 @@ export const useWorldWishStore = defineStore("world/wish", () => {
     wishPity: wishPityMap.value,
   });
 
-  register(toSave);
+  register(toSave, wishPityMap);
   return { characterCopyCountMap, start, stop, wishHistory, wishPityMap };
 });

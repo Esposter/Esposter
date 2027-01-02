@@ -9,6 +9,7 @@ import { readGenshinSave } from "#src/services/save/readGenshinSave";
 import { useWorldWishStore } from "#src/store/economy/wish";
 import { startTestWorldCombat } from "#src/store/encounters/combat.fixture";
 import { useWorldAchievementsStore } from "#src/store/progression/achievements";
+import { useWorldProfileStore } from "#src/store/progression/profile";
 import { useWorldSessionStore } from "#src/store/session/session";
 import { BannerKind } from "genshin-interface/save";
 import { storeToRefs } from "pinia";
@@ -136,22 +137,28 @@ describe(useWorldSaveSync, () => {
     scope.stop();
   });
 
-  test("emits no grant before anything changes", async () => {
+  test("a profile opened after sync saves the namecard and grants only for the birthday", async () => {
     expect.hasAssertions();
 
     startTestWorldCombat();
+    const NAMECARD_ITEM_ID = 1;
     const emitGrant = vi.fn<() => void>();
+    const emitSave = vi.fn<(save: GenshinSave) => void>();
     const scope = effectScope();
     scope.run(() => {
-      useWorldSaveSync({
-        emitGrant,
-        emitSave: vi.fn<(save: GenshinSave) => void>(),
-        getSaveState: () => EMPTY_SAVED_STATE,
-      });
+      useWorldSaveSync({ emitGrant, emitSave, getSaveState: () => EMPTY_SAVED_STATE });
     });
+    const worldProfileStore = useWorldProfileStore();
+    worldProfileStore.setNamecardItemId(NAMECARD_ITEM_ID);
     await nextTick();
 
     expect(emitGrant).not.toHaveBeenCalled();
+    expect(emitSave.mock.lastCall?.[0].namecardItemId).toBe(NAMECARD_ITEM_ID);
+
+    worldProfileStore.chooseTravelerBirthday({ day: 1, month: 1 });
+    await nextTick();
+
+    expect(emitGrant).toHaveBeenCalledExactlyOnceWith();
 
     scope.stop();
   });

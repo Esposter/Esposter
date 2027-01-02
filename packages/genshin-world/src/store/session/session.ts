@@ -122,7 +122,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     inventory: toInventorySave(inventory.value),
     wallet: toWalletSave(wallet.value),
   });
-  register(toSave);
+  register(toSave, inventory, wallet);
   return {
     applyDestruction,
     createRetryingRead,

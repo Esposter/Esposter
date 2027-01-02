@@ -22,6 +22,6 @@ export const useWorldHomeStore = defineStore("world/home", () => {
     homeProgress.value = toHomeProgress(EMPTY_GENSHIN_SAVE.homeProgress);
   };
   const toSave = (): Pick<GenshinSave, "homeProgress"> => ({ homeProgress: toHomeProgressSave(homeProgress.value) });
-  register(toSave);
+  register(toSave, homeProgress);
   return { homeProgress, start, stop };
 });

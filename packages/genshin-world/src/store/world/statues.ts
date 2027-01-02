@@ -269,7 +269,7 @@ export const useWorldStatuesStore = defineStore("world/statues", () => {
   const toSave = (): Pick<GenshinSave, "statues"> => ({
     statues: { foundOculusIds: [...foundOculusIds.value], regions: Object.fromEntries(regionStatueProgressMap.value) },
   });
-  register(toSave);
+  register(toSave, foundOculusIds, regionStatueProgressMap);
   return {
     claimWorship,
     collectOculus,

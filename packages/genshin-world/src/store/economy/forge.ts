@@ -105,7 +105,7 @@ export const useWorldForgeStore = defineStore("world/forge", () => {
     };
   };
 
-  register(toSave);
+  register(toSave, forgeProgress);
   return {
     blacksmithPlace,
     forgeAmount,

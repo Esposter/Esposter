@@ -59,7 +59,7 @@ export const useWorldExpeditionStore = defineStore("world/expedition", () => {
       ? { expeditions: expeditions.value.map(({ leftAt, ...trip }) => ({ ...trip, leftAt: leftAt.toString() })) }
       : {};
 
-  register(toSave);
+  register(toSave, expeditions);
 
   return { characterPassiveGroupIdMap, downCharacterIds, expeditionCharacters, expeditions, start, stop };
 });

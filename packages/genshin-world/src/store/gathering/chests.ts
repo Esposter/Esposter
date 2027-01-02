@@ -170,7 +170,7 @@ export const useWorldChestsStore = defineStore("world/chests", () => {
   };
   // The chests opened, as the save holds them
   const toSave = (): Pick<GenshinSave, "openedChests"> => ({ openedChests: [...openedChestIds.value] });
-  register(toSave);
+  register(toSave, openedChestIds);
   return {
     campLockSources,
     chestInteractables,

@@ -47,6 +47,6 @@ export const useWorldCraftingStore = defineStore("world/crafting", () => {
     },
   });
 
-  register(toSave);
+  register(toSave, craftedCountMap, craftingProgress);
   return { craftedCountMap, craftingProgress, start, stop };
 });

@@ -95,7 +95,7 @@ export const useWorldCookingStore = defineStore("world/cooking", () => {
     },
   });
 
-  register(toSave);
+  register(toSave, cookingProgress, processingJobs);
   return {
     cookingProgress,
     cookingRecipe,
