@@ -4,29 +4,11 @@ import type { GameLanguage } from "genshin-text";
 import { GameDataset } from "#src/models/data/GameDataset";
 import { profileTextSchema } from "#src/models/profile/ProfileText";
 import { readGameDataEntry } from "#src/services/data/readGameDataEntry";
-import { readFriendshipLevels } from "#src/services/friendship/readFriendshipLevels";
-import { readFriendshipNamecards } from "#src/services/friendship/readFriendshipNamecards";
-import { computeLevelReached } from "#src/services/shared/computeLevelReached";
 
-// A character's profile in the language, the Friendship Level its total Companionship EXP has reached, and the name
-// Text id of its namecard, 0 until that level holds it, all read on demand: the profile's record of its own, and the
-// Friendship slice
-export const readCharacterProfile = async (
+// Only the text depends on the selected character and language. Progress comes from the current session.
+export const readCharacterProfile = (
   gameDataBaseUrl: string,
   avatarId: number,
   language: GameLanguage,
-  friendshipExp: number,
-): Promise<{ friendshipLevel: number; namecardNameTextId: number; profileText: ProfileText }> => {
-  const [friendshipLevels, namecards, profileText] = await Promise.all([
-    readFriendshipLevels(gameDataBaseUrl),
-    readFriendshipNamecards(gameDataBaseUrl),
-    readGameDataEntry(gameDataBaseUrl, `${GameDataset.Profile}/${language}`, String(avatarId), profileTextSchema),
-  ]);
-  const friendshipLevel = computeLevelReached(friendshipExp, friendshipLevels);
-  const namecard = namecards.find(({ characterId }) => characterId === avatarId);
-  return {
-    friendshipLevel,
-    namecardNameTextId: namecard && friendshipLevel >= namecard.level ? namecard.nameTextId : 0,
-    profileText,
-  };
-};
+): Promise<ProfileText> =>
+  readGameDataEntry(gameDataBaseUrl, `${GameDataset.Profile}/${language}`, String(avatarId), profileTextSchema);

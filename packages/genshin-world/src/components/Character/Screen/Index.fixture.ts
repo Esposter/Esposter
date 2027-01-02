@@ -13,6 +13,8 @@ import { CombatTalent } from "#src/models/character/CombatTalent";
 import { readCharacterTalentKits } from "#src/services/character/readCharacterTalentKits";
 import { readStatTables } from "#src/services/character/readStatTables";
 import { readTalentUpgradeMap } from "#src/services/character/readTalentUpgradeMap";
+import { readFriendshipLevels } from "#src/services/friendship/readFriendshipLevels";
+import { readFriendshipNamecards } from "#src/services/friendship/readFriendshipNamecards";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { readMaterialDataMap } from "#src/services/inventory/readMaterialDataMap";
 import { readReliquarySets } from "#src/services/reliquary/readReliquarySets";
@@ -23,6 +25,8 @@ import { CharacterMenuTab } from "genshin-interface";
 import { ENGLISH_GAME_TEXT } from "genshin-text";
 
 const statTables = await readStatTables(GAME_DATA_LOCAL_BASE_URL);
+const friendshipLevels = await readFriendshipLevels(GAME_DATA_LOCAL_BASE_URL);
+const friendshipNamecards = await readFriendshipNamecards(GAME_DATA_LOCAL_BASE_URL);
 const reliquarySets = await readReliquarySets(GAME_DATA_LOCAL_BASE_URL);
 const characterTalentKits = await readCharacterTalentKits(GAME_DATA_LOCAL_BASE_URL);
 const talentUpgradeMap = await readTalentUpgradeMap(GAME_DATA_LOCAL_BASE_URL);
@@ -152,7 +156,7 @@ const roster: Character[] = ROSTER_IDS.map((id) => ({
   artifacts: id === XILONEN_ID ? XILONEN_ARTIFACTS : [],
   ascension: id === XILONEN_ID ? XILONEN_ASCENSION : 0,
   constellationCount: id === XILONEN_ID ? CONSTELLATION_COUNT : 0,
-  friendshipExp: 0,
+  friendshipExp: id === XILONEN_ID ? Math.max(...friendshipLevels.map(({ exp }) => exp)) : 0,
   id,
   level: id === XILONEN_ID ? XILONEN_MAX_LEVEL : 1,
   stellaFortunaCount: 0,
@@ -169,8 +173,8 @@ export const props = {
   characterIdConstellationsMap: new Map<number, Constellation[]>(),
   characters: roster,
   characterTalentKits,
-  // Xilonen's Friendship Level 10 as the reference's Attributes panel shows it
-  friendshipLevelMap: new Map([[XILONEN_ID, 10]]),
+  friendshipLevels,
+  friendshipNamecards,
   gameDataBaseUrl: GAME_DATA_LOCAL_BASE_URL,
   gameText: ENGLISH_GAME_TEXT,
   initialTab: CharacterMenuTab.Attributes,

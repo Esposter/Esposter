@@ -42,6 +42,24 @@ describe(useWorldFriendshipStore, () => {
     expect(readFriendshipNamecards).toHaveBeenCalledTimes(1);
   });
 
+  test("a failed namecard read retries without holding up the level table", async () => {
+    expect.hasAssertions();
+
+    const worldFriendshipStore = useWorldFriendshipStore();
+    const card = { characterId: 1, itemId: 2, level: 10, nameTextId: 3 };
+    vi.mocked(readFriendshipLevels).mockResolvedValue([{ exp: 0, level: 1 }]);
+    vi.mocked(readFriendshipNamecards).mockRejectedValueOnce(new Error("offline")).mockResolvedValue([card]);
+    worldFriendshipStore.start();
+    await waitForSynchronizedFunctions();
+
+    expect(worldFriendshipStore.friendshipLevels).toStrictEqual([{ exp: 0, level: 1 }]);
+
+    await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);
+
+    expect(worldFriendshipStore.friendshipNamecards).toStrictEqual([card]);
+    expect(readFriendshipLevels).toHaveBeenCalledTimes(1);
+  });
+
   test("stopping during an outage cancels the next attempt", async () => {
     expect.hasAssertions();
 

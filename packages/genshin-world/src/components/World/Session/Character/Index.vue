@@ -5,6 +5,7 @@ import CharacterTerms from "#src/components/Character/Terms/Index.vue";
 import { useWorldScreenContext } from "#src/composables/world/session/useWorldScreenContext";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldConstellationsStore } from "#src/store/progression/constellations";
+import { useWorldFriendshipStore } from "#src/store/progression/friendship";
 import { useWorldPartyStore } from "#src/store/progression/party";
 import { useWorldTablesStore } from "#src/store/session/tables";
 import { useWorldRestorativePowerStore } from "#src/store/world/restorativePower";
@@ -13,8 +14,6 @@ import { CharacterMenuTab } from "genshin-interface";
 import { storeToRefs } from "pinia";
 
 interface Props {
-  // The companionship EXP each character holds, which the save keeps and the character screen reads
-  companionshipExpMap: ReadonlyMap<number, number>;
   // Whether the device's main pointer is a finger, which the screen draws the touch layout for
   isTouch: boolean;
 }
@@ -25,6 +24,8 @@ const worldAdventureRankStore = useWorldAdventureRankStore();
 const { rank } = storeToRefs(worldAdventureRankStore);
 const worldConstellationsStore = useWorldConstellationsStore();
 const { characterIdConstellationsMap } = storeToRefs(worldConstellationsStore);
+const worldFriendshipStore = useWorldFriendshipStore();
+const { friendshipLevels, friendshipNamecards } = storeToRefs(worldFriendshipStore);
 const worldPartyStore = useWorldPartyStore();
 const { activeCharacterId, characters } = storeToRefs(worldPartyStore);
 const worldRestorativePowerStore = useWorldRestorativePowerStore();
@@ -47,7 +48,8 @@ const { characterIdPackReaderMap, characterTalentKits, gameDataBaseUrl, language
     :adventure-rank="rank"
     :character-talent-kits
     :character-id-constellations-map
-    :companionship-exp-map
+    :friendship-levels
+    :friendship-namecards
     :game-data-base-url
     :game-text
     :initial-tab="CharacterMenuTab.Attributes"

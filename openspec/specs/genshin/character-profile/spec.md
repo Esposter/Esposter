@@ -86,6 +86,12 @@ The Friendship Level SHALL be the level that the character's total Companionship
 
 The panel SHALL name the character's namecard once Friendship holds it, except for a character whose card pays none, the Traveler among them.
 
+#### Scenario: Reaching the namecard threshold while reading
+
+- **GIVEN** the player has selected a profile entry and is one EXP short of the namecard
+- **WHEN** the character reaches the required Friendship Level
+- **THEN** the namecard appears and the same entry remains selected
+
 #### Scenario: Namecard named after Friendship holds it
 
 - **GIVEN** the character's Friendship holds its namecard

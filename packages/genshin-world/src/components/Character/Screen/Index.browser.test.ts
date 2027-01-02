@@ -5,12 +5,63 @@ import { props, twoSetsProps } from "#src/components/Character/Screen/Index.fixt
 import CharacterScreenContainer from "#src/components/Character/Screen/Index.vue";
 import CharacterScreenHost from "#src/components/Character/Screen/IndexHost.test.vue";
 import { CHARACTER_TERMS_PATH } from "#src/services/character/constants";
+import { CharacterMenuTab } from "genshin-interface";
 import { ENGLISH_GAME_TEXT, GameTextKey } from "genshin-text";
-import { describe, expect, test } from "vitest";
+import { assert, describe, expect, test } from "vitest";
 import { render } from "vitest-browser-vue";
 import { page } from "vitest/browser";
 
 describe("characterScreen", () => {
+  test("earning the namecard keeps the selected profile entry open", async () => {
+    expect.hasAssertions();
+
+    const card = props.friendshipNamecards.find(({ characterId }) => characterId === props.activeCharacterId);
+
+    assert.exists(card);
+
+    const threshold = props.friendshipLevels.find(({ level }) => level === card.level);
+
+    assert.exists(threshold);
+
+    const characters = props.characters.map((character) => ({ ...character, friendshipExp: threshold.exp - 1 }));
+    const { container, rerender } = await render(CharacterScreenContainer, {
+      props: {
+        ...props,
+        characters,
+        initialTab: CharacterMenuTab.Profile,
+        nameText: { ...props.nameText, [card.nameTextId]: "Test card" },
+      },
+    });
+
+    await expect.element(page.getByRole("article")).toBeVisible();
+
+    const entry = container.querySelectorAll<HTMLButtonElement>(".profile .entry")[1];
+
+    assert.exists(entry);
+
+    entry.click();
+
+    expect(container.querySelector(".profile .namecard")).toBeNull();
+
+    await rerender({ characters: props.characters });
+
+    await expect.element(page.getByText("Test card", { exact: true })).toBeVisible();
+    expect(container.querySelector(".profile .entry[aria-pressed=true]")).toBe(entry);
+  });
+
+  test("the Friendship row follows a character's current EXP while Attributes stays open", async () => {
+    expect.hasAssertions();
+
+    const characters = props.characters.map((character) => ({ ...character, friendshipExp: 0 }));
+    const { container, rerender } = await render(CharacterScreenContainer, { props: { ...props, characters } });
+
+    expect(container.querySelector(".friendship .value")?.textContent).toBe("1");
+
+    await rerender({ characters: props.characters });
+
+    expect(container.querySelector(".friendship .value")?.textContent).toBe(String(props.friendshipLevels.length));
+  });
+
   // Its frame is wider than 16:9, so the window it is drawn in must hold the rightmost of its pieces
   test("the character screen's pieces stay inside the window's width", async () => {
     expect.hasAssertions();

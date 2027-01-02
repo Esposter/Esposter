@@ -22,7 +22,13 @@ Each character's Friendship Level SHALL be the number of the game's levels its t
 
 ### Requirement: Reward claims recover after a failed level read
 
-The world SHALL retry a failed Friendship level read after a delay while the session is active. A refused claim SHALL never be replayed automatically.
+The world SHALL retry failed Friendship level and namecard reads independently after a delay while the session is active. A refused claim SHALL never be replayed automatically.
+
+#### Scenario: A missing namecard table recovers independently
+
+- **GIVEN** the world has received the levels but the namecard request failed
+- **WHEN** the retry succeeds
+- **THEN** the namecards become available without requesting the levels again
 
 #### Scenario: Connectivity returns
 

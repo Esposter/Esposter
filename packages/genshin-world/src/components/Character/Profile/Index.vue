@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { CharacterMenuProfileEntry } from "genshin-interface";
+import type { FriendshipNamecard } from "#src/models/friendship/FriendshipNamecard";
+import type { ProfileText } from "#src/models/profile/ProfileText";
 import type { GameLanguage, GameText } from "genshin-text";
 
 import { getProfileEntries } from "#src/services/profile/getProfileEntries";
@@ -8,13 +9,13 @@ import { toCharacterProfileEntries } from "#src/services/profile/toCharacterProf
 import { getResultAsync } from "@esposter/shared";
 import { CharacterMenuProfile } from "genshin-interface";
 import { GameTextKey } from "genshin-text";
-import { ref } from "vue";
+import { computed, shallowRef } from "vue";
 
 interface Props {
   // The character whose Profile tab this is
   avatarId: number;
-  // The character's total Companionship EXP, from which its Friendship Level is read
-  friendshipExp: number;
+  friendshipLevel?: number | undefined;
+  friendshipNamecards: readonly FriendshipNamecard[];
   // Where the host serves the game's published data, which the profile's record is read from
   gameDataBaseUrl: string;
   // The game's words in the reader's language, the unlock line among them
@@ -25,17 +26,27 @@ interface Props {
   nameText: Readonly<Record<string, string>>;
 }
 
-const { avatarId, friendshipExp, gameDataBaseUrl, gameText, language, nameText } = defineProps<Props>();
-const entries = ref<CharacterMenuProfileEntry[]>([]);
-const namecardName = ref("");
-getResultAsync(() => readCharacterProfile(gameDataBaseUrl, avatarId, language, friendshipExp)).match(
-  ({ friendshipLevel, namecardNameTextId, profileText }) => {
-    entries.value = toCharacterProfileEntries(
-      getProfileEntries(profileText),
-      friendshipLevel,
-      gameText[GameTextKey.StoryUnlocksAt],
-    );
-    namecardName.value = nameText[String(namecardNameTextId)] || "";
+const { avatarId, friendshipLevel, friendshipNamecards, gameDataBaseUrl, gameText, language, nameText } =
+  defineProps<Props>();
+const profile = shallowRef<ProfileText>();
+const entries = computed(() =>
+  profile.value
+    ? toCharacterProfileEntries(
+        getProfileEntries(profile.value),
+        friendshipLevel ?? 0,
+        gameText[GameTextKey.StoryUnlocksAt],
+      )
+    : [],
+);
+const namecardName = computed(() => {
+  const card = friendshipNamecards.find(({ characterId }) => characterId === avatarId);
+  return card && friendshipLevel !== undefined && friendshipLevel >= card.level
+    ? (nameText[card.nameTextId] ?? "")
+    : "";
+});
+getResultAsync(() => readCharacterProfile(gameDataBaseUrl, avatarId, language)).match(
+  (text) => {
+    profile.value = text;
   },
   (error) => {
     console.error(error);
@@ -44,7 +55,6 @@ getResultAsync(() => readCharacterProfile(gameDataBaseUrl, avatarId, language, f
 </script>
 
 <template>
-  <!-- The Profile tab, its stories loaded for the character, the reader's language and the Companionship EXP, each
-    of which The screen keys it by so a change reads them again, the panel empty until they arrive -->
+  <!-- A level change updates unlocks without resetting the selected entry. -->
   <CharacterMenuProfile :entries :namecard-name />
 </template>

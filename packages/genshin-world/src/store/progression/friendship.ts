@@ -21,37 +21,33 @@ export const useWorldFriendshipStore = defineStore("world/friendship", () => {
   // While they are unread, since the EXP has no top to stop at without them
   const friendshipLevels = shallowRef<FriendshipLevels>();
   const friendshipNamecards = shallowRef<FriendshipNamecard[]>([]);
-  const { start: retryLevels, stop: stopRetry } = useTimeoutFn(
-    () => {
-      loadLevels();
-    },
-    DATA_FETCH_RETRY_MS,
-    { immediate: false },
-  );
-  const loadLevels = getSynchronizedFunction(() =>
-    runInSession(
-      () => readFriendshipLevels(worldTablesStore.gameDataBaseUrl),
-      (levels) => {
-        friendshipLevels.value = levels;
-      },
+  // Only the failed table retries. A missing namecard must never delay a claim.
+  const useFriendshipRead = <T>(read: (baseUrl: string) => Promise<T>, apply: (record: T) => void) => {
+    const { start: retry, stop } = useTimeoutFn(
       () => {
-        retryLevels();
+        load();
       },
-    ),
-  );
+      DATA_FETCH_RETRY_MS,
+      { immediate: false },
+    );
+    const load = getSynchronizedFunction(() =>
+      runInSession(() => read(worldTablesStore.gameDataBaseUrl), apply, retry),
+    );
+    return { load, stop };
+  };
+  const levels = useFriendshipRead(readFriendshipLevels, (record) => {
+    friendshipLevels.value = record;
+  });
+  const namecards = useFriendshipRead(readFriendshipNamecards, (record) => {
+    friendshipNamecards.value = record;
+  });
   const start = () => {
-    loadLevels();
-    getSynchronizedFunction(() =>
-      runInSession(
-        () => readFriendshipNamecards(worldTablesStore.gameDataBaseUrl),
-        (namecards) => {
-          friendshipNamecards.value = namecards;
-        },
-      ),
-    )();
+    levels.load();
+    namecards.load();
   };
   const stop = () => {
-    stopRetry();
+    levels.stop();
+    namecards.stop();
     friendshipLevels.value = undefined;
     friendshipNamecards.value = [];
   };

@@ -1134,7 +1134,7 @@ useWorldSaveSync({
         <WorldSessionHandbook />
       </template>
       <template #[ScreenKind.Character]>
-        <WorldSessionCharacter :companionship-exp-map="savedState.companionshipExpMap" :is-touch />
+        <WorldSessionCharacter :is-touch />
       </template>
       <template #[ScreenKind.Inventory]>
         <InventoryScreen

@@ -5,6 +5,8 @@ import type { CharacterTalentKit } from "#src/models/character/CharacterTalentKi
 import type { Constellation } from "#src/models/character/Constellation";
 import type { StatTables } from "#src/models/character/StatTables";
 import type { TalentUpgradeMap } from "#src/models/character/TalentUpgradeMap";
+import type { FriendshipLevels } from "#src/models/friendship/FriendshipLevels";
+import type { FriendshipNamecard } from "#src/models/friendship/FriendshipNamecard";
 import type { Inventory } from "#src/models/inventory/Inventory";
 import type { ItemCategoryRoomMap } from "#src/models/inventory/ItemCategoryRoomMap";
 import type { MaterialData } from "#src/models/inventory/MaterialData";
@@ -24,6 +26,8 @@ import CharacterScreenTalents from "#src/components/Character/Screen/Talents/Ind
 import CharacterScreenWeapons from "#src/components/Character/Screen/Weapons/Index.vue";
 import { useCharacterArtifactPicker } from "#src/composables/useCharacterArtifactPicker";
 import { useCharacterMenuLabels } from "#src/composables/useCharacterMenuLabels";
+import { TRAVELER_CHARACTER_ID } from "#src/services/character/constants";
+import { computeLevelReached } from "#src/services/shared/computeLevelReached";
 import { CharacterMenu, CharacterMenuTab, CloseButton, CloseButtonMark, GameScreen } from "genshin-interface";
 import { GAME_CREAM, GAME_REPLY_HOVER_INK } from "genshin-interface/constants";
 import { GameLanguage, GameTextKey } from "genshin-text";
@@ -38,10 +42,9 @@ interface Props {
   characterIdConstellationsMap: ReadonlyMap<number, Constellation[]>;
   // The kit each character's combat talents are read from, the proud skill group each of them names
   characterTalentKits: CharacterTalentKit[];
-  // The Companionship EXP each character has earned, by its id, from which its Friendship Level is read
-  companionshipExpMap?: ReadonlyMap<number, number> | undefined;
-  // The Friendship Level each character has reached, by its id, which its Attributes tab's Friendship row shows
-  friendshipLevelMap?: ReadonlyMap<number, number> | undefined;
+  // The session reads the thresholds independently of the character screen.
+  friendshipLevels?: FriendshipLevels | undefined;
+  friendshipNamecards: readonly FriendshipNamecard[];
   // Where the host serves the game's published data, which the Profile tab reads its character's record from
   gameDataBaseUrl: string;
   gameText: GameText;
@@ -85,8 +88,7 @@ const inventory = defineModel<Inventory>("inventory", { required: true });
 const wallet = defineModel<Wallet>("wallet", { required: true });
 const {
   activeCharacterId,
-  companionshipExpMap = new Map<number, number>(),
-  friendshipLevelMap = new Map<number, number>(),
+  friendshipLevels,
   gameText,
   initialTab,
   language = GameLanguage.English,
@@ -98,6 +100,11 @@ const emit = defineEmits<{ close: [] }>();
 const characterId = ref(activeCharacterId);
 const tab = ref(initialTab);
 const character = computed(() => characters.value.find(({ id }) => id === characterId.value));
+const friendshipLevel = computed(() =>
+  character.value && friendshipLevels
+    ? computeLevelReached(character.value.friendshipExp, friendshipLevels)
+    : undefined,
+);
 // The artifact picker the Artifacts panel opens and the notice it shows, which the Equip and Enhance overlays read
 const { artifactNotice, enhanceFodderIds, enhanceMaterialCounts, enhanceSlot, equipSlot } =
   useCharacterArtifactPicker();
@@ -136,7 +143,7 @@ const { characterElement, characterName, elementMarkPath, elementName, menuEntri
         :character
         :character-name
         :element-mark-path
-        :friendship-level="friendshipLevelMap.get(character.id)"
+        :friendship-level="character.id === TRAVELER_CHARACTER_ID ? undefined : friendshipLevel"
         :game-text
         :material-data-map
         :max-stamina
@@ -189,9 +196,10 @@ const { characterElement, characterName, elementMarkPath, elementName, menuEntri
       />
       <CharacterProfile
         v-else-if="character && tab === CharacterMenuTab.Profile"
-        :key="`${character.id}-${language}-${companionshipExpMap.get(character.id) ?? 0}`"
+        :key="`${character.id}-${language}`"
         :avatar-id="character.id"
-        :friendship-exp="companionshipExpMap.get(character.id) ?? 0"
+        :friendship-level
+        :friendship-namecards
         :game-data-base-url
         :game-text
         :language

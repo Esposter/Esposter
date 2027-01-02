@@ -39,6 +39,12 @@ The screen SHALL list the player's characters across its top, each named, and SH
 - **AND** its name is shown at the top left
 - **AND** the open tab's panel shows that character
 
+#### Scenario: Friendship increases during a visit
+
+- **GIVEN** the selected companion's Attributes panel is open
+- **WHEN** the character earns enough Companionship EXP for a new level
+- **THEN** the row shows the new level without reloading the save
+
 #### Scenario: Roster names are the game's own
 
 - **GIVEN** a character appears in the roster
