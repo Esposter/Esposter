@@ -2,7 +2,7 @@ import type { Inventory } from "#src/models/inventory/Inventory";
 import type { InventoryDestruction } from "#src/models/inventory/InventoryDestruction";
 import type { Wallet } from "#src/models/inventory/Wallet";
 import type { GenshinSave } from "#src/models/save/GenshinSave";
-import type { WorldEvents } from "#src/models/world/WorldEvents";
+import type { WorldEventMap } from "#src/models/world/WorldEventMap";
 import type { WorldSessionContext } from "#src/models/world/WorldSessionContext";
 
 import { computeBagObtainEvents } from "#src/services/achievement/computeBagObtainEvents";
@@ -11,9 +11,8 @@ import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants
 import { toInventorySave } from "#src/services/save/toInventorySave";
 import { toWalletSave } from "#src/services/save/toWalletSave";
 import { runLoggedRead } from "#src/services/shared/runLoggedRead";
-import { createWorldEvents } from "#src/services/world/createWorldEvents";
 import { useWorldSaveStore } from "#src/store/session/save";
-import { getSynchronizedFunction, noop, NotInitializedError } from "@esposter/shared";
+import { getSynchronizedFunction, noop, NotInitializedError, TypedEventEmitter } from "@esposter/shared";
 import { useTimeoutFn } from "@vueuse/core";
 import { defineStore } from "pinia";
 import { computed, markRaw, ref, shallowRef } from "vue";
@@ -24,7 +23,7 @@ import { computed, markRaw, ref, shallowRef } from "vue";
 export const useWorldSessionStore = defineStore("world/session", () => {
   const worldSaveStore = useWorldSaveStore();
   const { register } = worldSaveStore;
-  const events: WorldEvents = markRaw(createWorldEvents());
+  const events = markRaw(new TypedEventEmitter<WorldEventMap>());
   const context = shallowRef<WorldSessionContext>();
   const inventory = ref<Inventory>(structuredClone(EMPTY_INVENTORY));
   const wallet = ref<Wallet>({ ...EMPTY_WALLET });
@@ -86,7 +85,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     for (const callback of callbacks) callback();
   };
   const start = (nextContext: WorldSessionContext, savedBag: { inventory: Inventory; wallet: Wallet }) => {
-    events.clear();
+    events.removeAllListeners();
     context.value = nextContext;
     inventory.value = savedBag.inventory;
     wallet.value = savedBag.wallet;
@@ -94,7 +93,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   const stop = () => {
     sessionController.abort();
     sessionController = new AbortController();
-    events.clear();
+    events.removeAllListeners();
     context.value = undefined;
     inventory.value = structuredClone(EMPTY_INVENTORY);
     wallet.value = { ...EMPTY_WALLET };

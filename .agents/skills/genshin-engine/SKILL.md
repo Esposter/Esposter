@@ -17,7 +17,7 @@ The design, from each module's job to the order a frame runs in, is `openspec/sp
 
 ## Rules
 
-- **A world system lives in its own composable; the screen only composes them** — `references/world-systems.md`.
+- **A world system lives in its own store or composable and reacts through the session's typed emitter** — `references/world-systems.md`.
 - **The engine has no Vue, no store and no DOM beyond a canvas, and no place** — `references/package-boundary.md`.
 - **A generator is pure and seeded, and returns typed arrays** — `references/generators.md`.
 - **Nothing allocates per vertex or per frame, and no frame rewrites what did not change** — `references/generators.md`.

@@ -96,7 +96,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     }
     const nextProgressMap = new Map(questProgressMap.value);
     const achievementEvents: AchievementEvent[] = [];
-    const completions: WorldEventMap["finishQuest"][] = [];
+    const completions: Parameters<WorldEventMap["finishQuest"]>[] = [];
     for (const quest of questsInProgress.value) {
       const progress = nextProgressMap.get(quest.id);
       if (!progress) continue;

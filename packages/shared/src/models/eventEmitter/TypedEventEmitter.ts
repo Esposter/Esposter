@@ -8,14 +8,15 @@ export class TypedEventEmitter<TEventMap extends EventListenerMap<TEventMap>> {
   readonly #entriesMap = new Map<keyof TEventMap, EventListenerEntry<TEventMap>[]>();
 
   emit<TEvent extends keyof TEventMap>(event: TEvent, ...args: Parameters<TEventMap[TEvent]>): boolean {
-    const entries = this.#entriesMap.get(event) ?? [];
-    if (entries.length === 0) return false;
-    // The entries are copied out before any listener runs, so a listener removed during the emit still runs
-    // For this emit, and one added during it waits for the next
-    this.#setEntries(
-      event,
-      entries.filter((entry) => !entry.isOnce),
-    );
+    const entries = this.#entriesMap.get(event);
+    if (!entries) return false;
+    // Registration replaces the array, so this snapshot is stable. Only a one-shot listener needs
+    // A new array before dispatch, including when a listener emits the same event again.
+    if (entries.some((entry) => entry.isOnce))
+      this.#setEntries(
+        event,
+        entries.filter((entry) => !entry.isOnce),
+      );
     for (const { listener } of entries) listener(...args);
     return true;
   }

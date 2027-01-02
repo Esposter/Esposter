@@ -4,6 +4,8 @@
 
 It replaces `eventemitter3` for the app's bus. Its verdicts are in the [upstream table](#upstream) below, each with the test or type test that proves it.
 
+The [world session](../../genshin/session-store/design.md) owns a separate instance for `WorldEventMap`. It clears the listeners on each session boundary.
+
 ## Surface
 
 - `on(event, listener)` and `once(event, listener)` register a listener; a non-function listener throws `InvalidOperationError`.
@@ -20,10 +22,12 @@ Each event's listeners are kept as an array of entries, and an add or a remove r
 ```mermaid
 flowchart TD
   emit["emit(event, ...args)"]
-  found["Copy the entries"]
+  found["Read the current array"]
   drop["Remove the once listeners"]
   run["Run each listener"]
-  emit --> found --> drop --> run
+  emit --> found --> once{"One-shot listeners?"}
+  once -->|yes| drop --> run
+  once -->|no| run
 ```
 
 A listener removed during the emit still runs for that emit, and one added during it runs from the next emit on. A once listener leaves the registry before any listener runs, so a listener that emits the same event does not call it twice. This is the order Node's `EventEmitter` documents, and the one the app's scene listeners were written against.

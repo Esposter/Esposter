@@ -26,16 +26,20 @@ describe(TypedEventEmitter, () => {
     expect(emitter.emit("ping", 0)).toBe(false);
   });
 
-  test("once runs its listener for one emit only", () => {
+  test("once is removed before an earlier listener emits the same event again", () => {
     expect.hasAssertions();
 
     const emitter = new TypedEventEmitter<Events>();
     const listener = vi.fn<(value: number) => void>();
+    const persistent = vi.fn<(value: number) => void>((value) => {
+      if (value === 0) emitter.emit("ping", 1);
+    });
+    emitter.on("ping", persistent);
     emitter.once("ping", listener);
     emitter.emit("ping", 0);
-    emitter.emit("ping", 1);
 
     expect(listener).toHaveBeenCalledExactlyOnceWith(0);
+    expect(persistent.mock.calls).toStrictEqual([[0], [1]]);
   });
 
   test("off removes every registration of the listener", () => {
