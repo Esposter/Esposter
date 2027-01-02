@@ -16,7 +16,7 @@ import { computed, watch } from "vue";
 
 // Where the quests' targets stand from the character: each go-to place the character steps into is a go-to event, and
 // The quests' distances and the navigated objective's mark are read off the regions in reach
-export const useWorldQuestTargets = ({ inputState, mapCamera, windrise }: WorldQuestTargetsOptions) => {
+export const useWorldQuestTargets = ({ mapCamera, windrise }: WorldQuestTargetsOptions) => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
   const worldGroundStore = useWorldGroundStore();
@@ -67,8 +67,8 @@ export const useWorldQuestTargets = ({ inputState, mapCamera, windrise }: WorldQ
       height: getGroundHeight(position.x, position.z) - getGroundHeight(x, z),
     };
   });
-  register(WorldFrameSlot.QuestTracker, () => {
-    if (checkIsWorldInPlay() && trackerQuest.value && inputState.pressedActions.has(InputAction.QuestNavigation))
+  register(WorldFrameSlot.QuestTracker, (_frame, { pressedActions }) => {
+    if (checkIsWorldInPlay() && trackerQuest.value && pressedActions.has(InputAction.QuestNavigation))
       trackedQuestId.value = trackerQuest.value.id;
   });
   return { questDistanceMap, questMark };

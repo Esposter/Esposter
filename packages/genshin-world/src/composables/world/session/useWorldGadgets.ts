@@ -3,7 +3,7 @@ import type { CooldownGroupReadyAtMap } from "#src/models/gadget/CooldownGroupRe
 import type { GadgetRow } from "#src/models/gadget/GadgetRow";
 import type { PuzzlePlace } from "#src/models/puzzle/PuzzlePlace";
 import type { RegionId } from "#src/models/shared/RegionId";
-import type { GroundPoint, InputState } from "genshin-engine";
+import type { GroundPoint } from "genshin-engine";
 import type { Object3D } from "three";
 import type { Ref } from "vue";
 
@@ -31,7 +31,6 @@ export const useWorldGadgets = ({
   getRegionChestPlaces,
   getRegionIdAt,
   getRegionPuzzlePlaces,
-  inputState,
   openedChestIds,
   placeUsedGadget,
   settledSeelieIds,
@@ -40,7 +39,6 @@ export const useWorldGadgets = ({
   getRegionChestPlaces: (regionId: "" | RegionId) => readonly ChestPlace[];
   getRegionIdAt: (position: GroundPoint) => "" | RegionId;
   getRegionPuzzlePlaces: (regionId: "" | RegionId) => readonly PuzzlePlace[];
-  inputState: InputState;
   openedChestIds: Readonly<Ref<ReadonlySet<string>>>;
   // Places the gadget the player used at the feet it was used at, in the home realm or the open world
   placeUsedGadget: (usedGadget: GadgetRow | undefined, feet: GroundPoint) => void;
@@ -115,12 +113,10 @@ export const useWorldGadgets = ({
     isQuickSwapOpen.value = checkIsQuickSwapOpen(quickUseHeldSeconds);
     return usedGadget;
   };
-  register(WorldFrameSlot.QuickUse, ({ delta }) => {
+  register(WorldFrameSlot.QuickUse, ({ delta }, { heldActions, pressedActions }) => {
     const usedGadget = stepQuickUse({
       isActive: checkIsWorldInPlay(),
-      isHeld:
-        inputState.heldActions.has(InputAction.QuickUseGadget) ||
-        inputState.pressedActions.has(InputAction.QuickUseGadget),
+      isHeld: heldActions.has(InputAction.QuickUseGadget) || pressedActions.has(InputAction.QuickUseGadget),
       now: getWorldNow(),
       position: characterBody.position,
       seconds: delta,

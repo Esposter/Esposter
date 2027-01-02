@@ -1,6 +1,7 @@
 import type { WatchHandle } from "vue";
 import type { SceneContext } from "vue-threejs-headless";
 
+import { useWorldFrameStore } from "#src/store/session/frame";
 import { defineStore } from "pinia";
 import { Vector3 } from "three";
 import { shallowRef, watch } from "vue";
@@ -11,6 +12,7 @@ import { shallowRef, watch } from "vue";
 // The context is cleared as the session stops, and the origin and the pause are read as each session starts, so a
 // Second session takes the values its own host gives it
 export const useWorldCameraStore = defineStore("world/camera", () => {
+  const worldFrameStore = useWorldFrameStore();
   const context = shallowRef<Pick<SceneContext, "advance" | "camera">>();
   // The floating origin the camera's position is offset by, which is zero until the session starts
   let origin = new Vector3();
@@ -25,10 +27,10 @@ export const useWorldCameraStore = defineStore("world/camera", () => {
   };
   // A manual canvas draws only when advanced, so the frame the uncovered world is owed is drawn as the pause lifts,
   // While the canvas is still manual: its render mode prop follows, and the canvas then draws on every tick
-  const start = (nextOrigin: Vector3, checkIsPaused: () => boolean): void => {
+  const start = (nextOrigin: Vector3): void => {
     origin = nextOrigin;
     stopPauseWatch = watch(
-      checkIsPaused,
+      () => worldFrameStore.isPaused,
       (newIsPaused) => {
         if (!newIsPaused) context.value?.advance();
       },
@@ -39,6 +41,7 @@ export const useWorldCameraStore = defineStore("world/camera", () => {
     stopPauseWatch?.();
     stopPauseWatch = undefined;
     context.value = undefined;
+    origin = new Vector3();
   };
   return { getCamera, readCameraPosition, setContext, start, stop };
 });

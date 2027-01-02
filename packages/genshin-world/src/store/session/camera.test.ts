@@ -1,4 +1,6 @@
 import { useWorldCameraStore } from "#src/store/session/camera";
+import { useWorldFrameStore } from "#src/store/session/frame";
+import { createIdleInputState } from "genshin-engine";
 import { createPinia, setActivePinia } from "pinia";
 import { PerspectiveCamera, Vector3 } from "three";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -22,7 +24,7 @@ describe(useWorldCameraStore, () => {
     const { readCameraPosition, setContext, start } = worldCameraStore;
     const camera = new PerspectiveCamera();
     camera.position.set(1, 2, 3);
-    start(new Vector3(10, 0, 20), () => false);
+    start(new Vector3(10, 0, 20));
     setContext({ advance: vi.fn<() => void>(), camera: shallowRef<PerspectiveCamera | undefined>(camera) });
 
     expect(readCameraPosition()).toStrictEqual(new Vector3(11, 2, 23));
@@ -33,13 +35,15 @@ describe(useWorldCameraStore, () => {
 
     const worldCameraStore = useWorldCameraStore();
     const { getCamera, readCameraPosition, setContext, start, stop } = worldCameraStore;
-    start(new Vector3(10, 0, 20), () => false);
+    start(new Vector3(10, 0, 20));
     setContext(createSceneContext());
     stop();
-    start(new Vector3(-5, 0, 7), () => false);
+    const stoppedPosition = readCameraPosition();
+    start(new Vector3(-5, 0, 7));
     const cameraAtStart = getCamera();
     setContext(createSceneContext());
 
+    expect(stoppedPosition).toStrictEqual(new Vector3());
     expect(cameraAtStart).toBeUndefined();
     expect(readCameraPosition()).toStrictEqual(new Vector3(-5, 0, 7));
   });
@@ -51,7 +55,9 @@ describe(useWorldCameraStore, () => {
     const advance = vi.fn<() => void>();
     const worldCameraStore = useWorldCameraStore();
     const { setContext, start } = worldCameraStore;
-    start(new Vector3(), () => isPaused.value);
+    const worldFrameStore = useWorldFrameStore();
+    worldFrameStore.start(createIdleInputState, () => isPaused.value);
+    start(new Vector3());
     setContext(createSceneContext(advance));
 
     expect(advance).not.toHaveBeenCalled();

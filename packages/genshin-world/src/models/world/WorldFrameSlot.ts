@@ -2,7 +2,6 @@
 // That reads what another one advanced takes a later slot. Each owner registers its step at the slot its state is
 // Advanced at, and nothing else orders the frame
 export const WorldFrameSlot = {
-  ReadInput: 0,
   Reach: 1,
   HudSeconds: 2,
   Screen: 3,

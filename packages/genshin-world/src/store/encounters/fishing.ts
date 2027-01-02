@@ -9,7 +9,6 @@ import type { FishProficient } from "#src/models/fishing/FishProficient";
 import type { FishReward } from "#src/models/fishing/FishReward";
 import type { FishRod } from "#src/models/fishing/FishRod";
 import type { RegionId } from "#src/models/shared/RegionId";
-import type { InputState } from "genshin-engine";
 
 import { FishingPhase } from "#src/models/fishing/FishingPhase";
 import { InteractionDispatchOrder } from "#src/models/interaction/InteractionDispatchOrder";
@@ -213,15 +212,11 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
   // The fishing points' tables are read as the world starts, and the rest once the world is ready: a first frame draws
   // None of the points, pools or fish as objects
   const start = ({
-    checkIsPaused,
     getRegionIds: nextGetRegionIds,
-    inputState,
     random: nextRandom,
     savedFishingCatchAts,
   }: {
-    checkIsPaused: () => boolean;
     getRegionIds: () => RegionId[];
-    inputState: InputState;
     random: () => number;
     savedFishingCatchAts: ReadonlyMap<string, readonly Temporal.Instant[]>;
   }) => {
@@ -259,13 +254,13 @@ export const useWorldFishingStore = defineStore("world/fishing", () => {
       },
     );
     // The cast steps while the fishing screen is open and the world is not paused
-    register(WorldFrameSlot.Fishing, ({ delta }) => {
-      if (!checkIsPaused() && worldScreenStore.screenKind === ScreenKind.Fishing)
-        stepFishing({
-          isReeling: inputState.heldActions.has(InputAction.NormalAttack),
-          isStruck: inputState.pressedActions.has(InputAction.NormalAttack),
-          seconds: delta,
-        });
+    register(WorldFrameSlot.Fishing, ({ delta }, inputState) => {
+      if (worldFrameStore.isPaused || worldScreenStore.screenKind !== ScreenKind.Fishing) return;
+      stepFishing({
+        isReeling: inputState.heldActions.has(InputAction.NormalAttack),
+        isStruck: inputState.pressedActions.has(InputAction.NormalAttack),
+        seconds: delta,
+      });
     });
     // A fishing point's prompt, which is a use, opens the fishing screen at the point
     registerInteraction({

@@ -29,8 +29,12 @@ const pressMenuButton = async () => {
     vi.useRealTimers();
   });
   const inputState = { ...createIdleInputState(), pressedActions: new Set([InputAction.Confirm]) };
+  worldFrameStore.start(
+    () => inputState,
+    () => false,
+  );
   scope.run(() => {
-    useMenuNavigation({ inputState, root: shallowRef(root) });
+    useMenuNavigation(shallowRef(root));
   });
   await nextTick();
   button.focus();

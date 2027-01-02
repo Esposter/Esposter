@@ -29,6 +29,8 @@ flowchart TD
   READ --> MOVE["The move and the look, read off the keys and sticks apart"]
 ```
 
+The session reads the initial input object once for the character canvas. The [frame store](../session-store/design.md) then calls the engine reader once before the registered steps run, passing the result to each step. The engine updates the same object in place, so the character sees the frame's movement and camera input in its canvas loop.
+
 - **Held and pressed.** An action is held while every code of one of its chords is held, and pressed on the read after its chord's last code went down with the rest held. A key pressed and let go between two reads still presses its action once; a key held down presses it once, however long the browser repeats it (`packages/genshin-engine/src/input/createInput.ts`).
 - **The longest chord wins.** When one press completes several chords, only the longest of them presses its action (`packages/genshin-engine/src/input/createInput.ts`). Holding the left bumper and pressing the right face button is the gadget alone, never the normal attack the face button is by itself, as the game's pad turns its face buttons into the shortcut wheel's while the bumper is held.
 - **A move and a look are axes, not actions.** `W`, `A`, `S` and `D`, the sticks and the locked pointer are read into the same state as numbers (`packages/genshin-engine/src/input/createInput.ts`, `packages/genshin-engine/src/input/constants.ts`).

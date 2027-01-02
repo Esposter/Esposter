@@ -1,5 +1,4 @@
 import type { ShortcutWheelStep } from "#src/models/shortcutWheel/ShortcutWheelStep";
-import type { InputState } from "genshin-engine";
 
 import { ScreenKind } from "#src/models/screen/ScreenKind";
 import { ShortcutWheelDirectionCount } from "#src/models/shortcutWheel/ShortcutWheelDirectionCount";
@@ -43,14 +42,10 @@ export const useWorldShortcutWheelStore = defineStore("world/shortcutWheel", () 
     isShortcutWheelOpen.value = false;
     shortcutWheelPickedIndex.value = undefined;
   };
-  const start = (inputState: InputState): void => {
-    register(WorldFrameSlot.ShortcutWheel, () => {
+  const start = (): void => {
+    register(WorldFrameSlot.ShortcutWheel, (_frame, { heldActions, moveForward, moveRight }) => {
       if (checkIsWorldInPlay())
-        stepShortcutWheel(
-          inputState.heldActions.has(InputAction.OpenShortcutWheel),
-          inputState.moveRight,
-          -inputState.moveForward,
-        );
+        stepShortcutWheel(heldActions.has(InputAction.OpenShortcutWheel), moveRight, -moveForward);
       else if (worldScreenStore.screenKind !== ScreenKind.World) closeShortcutWheel();
     });
   };

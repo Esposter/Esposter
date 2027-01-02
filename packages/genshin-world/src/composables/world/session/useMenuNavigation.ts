@@ -30,13 +30,7 @@ const getMenuDirection = ({ menuDown, menuRight }: InputState): MenuDirection | 
 // Move the focus to the nearest control that way, a held direction repeating at a steady pace. Its bumpers step the
 // Tabs a list screen has, and its east face button presses the focused control, as the game binds Confirm. A menu
 // Takes the focus as it opens, on its first control, unless one of its controls has it already
-export const useMenuNavigation = ({
-  inputState,
-  root,
-}: {
-  inputState: InputState;
-  root: Readonly<Ref<HTMLElement | null>>;
-}) => {
+export const useMenuNavigation = (root: Readonly<Ref<HTMLElement | null>>) => {
   const worldFrameStore = useWorldFrameStore();
   const { register } = worldFrameStore;
   const worldScreenStore = useWorldScreenStore();
@@ -119,7 +113,7 @@ export const useMenuNavigation = ({
   useEventListener("keydown", () => {
     isPointerInput = false;
   });
-  const stepMenuNavigation = (deltaSeconds: number) => {
+  register(WorldFrameSlot.MenuNavigation, ({ delta: deltaSeconds }, inputState) => {
     // The reads only the pad makes, its directions, its bumpers, its Confirm and the Start that opens the Paimon
     // Menu, make the last input the pad's
     const isPadInput =
@@ -150,8 +144,5 @@ export const useMenuNavigation = ({
       nextRepeatSeconds = MENU_REPEAT_DELAY_SECONDS;
       moveFocus(direction);
     }
-  };
-  register(WorldFrameSlot.MenuNavigation, ({ delta }) => {
-    stepMenuNavigation(delta);
   });
 };

@@ -53,7 +53,6 @@ export const useWorldInteractables = ({
   homePotPoint,
   homeRealmVisit,
   input,
-  inputState,
   isDomainTreeRaised,
   isFishingOpen,
   offeringInteractables,
@@ -196,7 +195,7 @@ export const useWorldInteractables = ({
   const { collectOculus, findTouchedOculus } = worldStatuesStore;
   // The player's reach in the world, read once a frame: the Oculus the body touches is collected, the statue in reach
   // Restores the party, and the interactable the prompts select is acted on last, as it may open a screen
-  register(WorldFrameSlot.Interaction, ({ delta }) => {
+  register(WorldFrameSlot.Interaction, ({ delta }, inputState) => {
     if (!checkIsWorldInPlay()) return;
     const interactable = readInteraction(inputState, delta);
     const touchedOculus = findTouchedOculus();

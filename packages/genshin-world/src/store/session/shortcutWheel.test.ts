@@ -20,7 +20,11 @@ describe(useWorldShortcutWheelStore, () => {
     const { isShortcutWheelOpen } = storeToRefs(worldShortcutWheelStore);
     const { start } = worldShortcutWheelStore;
     const inputState = createIdleInputState();
-    start(inputState);
+    worldFrameStore.start(
+      () => inputState,
+      () => false,
+    );
+    start();
     inputState.heldActions = HELD_ACTIONS;
     stepFrame(FRAME);
     const isOpenWhileHeld = isShortcutWheelOpen.value;
@@ -40,13 +44,18 @@ describe(useWorldShortcutWheelStore, () => {
     const { isShortcutWheelOpen, shortcutWheelPickedIndex } = storeToRefs(worldShortcutWheelStore);
     const { start, stop } = worldShortcutWheelStore;
     const firstInputState = createIdleInputState();
-    start(firstInputState);
+    worldFrameStore.start(
+      () => firstInputState,
+      () => false,
+    );
+    start();
     firstInputState.heldActions = HELD_ACTIONS;
     stepFrame(FRAME);
     const wasOpenAtEnd = isShortcutWheelOpen.value;
     stop();
     stopFrame();
-    start(createIdleInputState());
+    worldFrameStore.start(createIdleInputState, () => false);
+    start();
     const isOpenAtStart = isShortcutWheelOpen.value;
     const pickedIndexAtStart = shortcutWheelPickedIndex.value;
 

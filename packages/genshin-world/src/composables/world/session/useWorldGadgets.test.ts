@@ -9,7 +9,6 @@ import { readGadgetRows } from "#src/services/gadget/readGadgetRows";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { createIdleInputState } from "genshin-engine";
 import { Object3D } from "three";
 import { describe, expect, test, vi } from "vitest";
 import { shallowRef } from "vue";
@@ -40,7 +39,6 @@ describe(useWorldGadgets, () => {
       getRegionChestPlaces: () => [],
       getRegionIdAt: () => "",
       getRegionPuzzlePlaces: () => [],
-      inputState: createIdleInputState(),
       openedChestIds: shallowRef(new Set()),
       placeUsedGadget: () => {},
       settledSeelieIds: shallowRef(new Set()),
@@ -65,7 +63,6 @@ describe(useWorldGadgets, () => {
       getRegionChestPlaces: () => [],
       getRegionIdAt: () => RegionId.Mondstadt,
       getRegionPuzzlePlaces: (regionId) => (regionId === RegionId.Mondstadt ? [seelie] : []),
-      inputState: createIdleInputState(),
       openedChestIds: shallowRef(new Set()),
       placeUsedGadget: () => {},
       settledSeelieIds: shallowRef(new Set()),

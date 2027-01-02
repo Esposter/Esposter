@@ -1,5 +1,4 @@
 import type { ScreenBehaviour } from "#src/models/screen/ScreenBehaviour";
-import type { InputState } from "genshin-engine";
 import type { Ref } from "vue";
 
 import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
@@ -13,15 +12,11 @@ import { computed, ref } from "vue";
 // That hide it all keep off
 export const useWorldHudVisibility = ({
   checkIsCameraHeld,
-  checkIsPaused,
   checkIsWitnessed,
-  inputState,
   screenBehaviour,
 }: {
   checkIsCameraHeld: () => boolean;
-  checkIsPaused: () => boolean;
   checkIsWitnessed: () => boolean;
-  inputState: InputState;
   screenBehaviour: Readonly<Ref<ScreenBehaviour>>;
 }) => {
   const worldFrameStore = useWorldFrameStore();
@@ -33,13 +28,12 @@ export const useWorldHudVisibility = ({
     () =>
       !checkIsCameraHeld() &&
       !checkIsWitnessed() &&
-      !checkIsPaused() &&
+      !worldFrameStore.isPaused &&
       !isHudHidden.value &&
       !screenBehaviour.value.isHudHidden,
   );
-  register(WorldFrameSlot.HudHidden, () => {
-    if (checkIsWorldInPlay() && inputState.pressedActions.has(InputAction.HideInterface))
-      isHudHidden.value = !isHudHidden.value;
+  register(WorldFrameSlot.HudHidden, (_frame, { pressedActions }) => {
+    if (checkIsWorldInPlay() && pressedActions.has(InputAction.HideInterface)) isHudHidden.value = !isHudHidden.value;
   });
   return { isHudHidden, isHudShown };
 };

@@ -27,6 +27,8 @@ stateDiagram-v2
 
 The rule is read only while the world is shown (`packages/genshin-world/src/store/session/screen.ts`, whose step the frame runs only while the world is not paused), so nothing opens under the opening that covers it.
 
+Back follows the current screen's parent. For example, closing weapon details returns to Inventory. Session teardown calls the screen store's `stop` instead and resets directly to the world from any depth. A new mount on the same Pinia starts in the world even if the last session ended on a child screen.
+
 The quest store computes the menu lock when the active steps change. The session passes the same value to the HUD button and the shortcut handler. The screen store can then handle input without importing the quest store, whose journal reads already depend on the current screen.
 
 ## One way in for each screen kind

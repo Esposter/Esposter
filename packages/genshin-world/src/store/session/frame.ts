@@ -1,11 +1,11 @@
 import type { RegisteredFrameStep } from "#src/models/world/RegisteredFrameStep";
 import type { WorldFrameContext } from "#src/models/world/WorldFrameContext";
-import type { Input, InputState } from "genshin-engine";
+import type { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
+import type { Input } from "genshin-engine";
 
-import { WorldFrameSlot } from "#src/models/world/WorldFrameSlot";
 import { insertByOrder } from "#src/services/shared/insertByOrder";
-import { NotInitializedError } from "@esposter/shared";
 import { defineStore } from "pinia";
+import { computed, shallowRef } from "vue";
 
 // The world's frame, run before each draw. Each feature that moves on its own registers its step at the slot its state
 // Is advanced at, and the frame runs the steps in slot order, in registration order within a slot. A session registers
@@ -13,29 +13,23 @@ import { defineStore } from "pinia";
 export const useWorldFrameStore = defineStore("world/frame", () => {
   // Replaced rather than pushed to, so a step registered while the frame runs waits for the next one
   let steps: RegisteredFrameStep[] = [];
-  const register = (slot: WorldFrameSlot, run: (frame: WorldFrameContext) => void) => {
+  const register = (slot: WorldFrameSlot, run: RegisteredFrameStep["run"]) => {
     steps = insertByOrder(steps, { run, slot }, (step) => step.slot);
   };
+  const host = shallowRef<{ checkIsPaused: () => boolean; readInput: Input["readInput"] }>();
+  const isPaused = computed(() => host.value?.checkIsPaused() ?? false);
+  // Read once before any slot runs. Every step sees the same input, including presses consumed by the read.
   const stepFrame = (frame: WorldFrameContext) => {
-    for (const { run } of steps) run(frame);
+    if (!host.value) return;
+    const inputState = host.value.readInput(frame.delta);
+    for (const { run } of steps) run(frame, inputState);
   };
-  // The one input state the session reads, held from its start for the steps that act on the player's input. It is
-  // Read through the getter, which throws before the session starts, since no step runs before then
-  let inputState: InputState | undefined;
-  const getInputState = (): InputState => {
-    if (!inputState) throw new NotInitializedError("WorldFrameStore");
-    return inputState;
-  };
-  // The frame's first step reads the keys, the pointer and the gamepad once, ahead of every step that reads them
-  const start = (input: Input, nextInputState: InputState) => {
-    inputState = nextInputState;
-    register(WorldFrameSlot.ReadInput, ({ delta }) => {
-      input.readInput(delta);
-    });
+  const start = (readInput: Input["readInput"], checkIsPaused: () => boolean) => {
+    host.value = { checkIsPaused, readInput };
   };
   const stop = () => {
     steps = [];
-    inputState = undefined;
+    host.value = undefined;
   };
-  return { getInputState, register, start, stepFrame, stop };
+  return { isPaused, register, start, stepFrame, stop };
 });

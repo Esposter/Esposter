@@ -18,6 +18,7 @@ import { useWorldFrameStore } from "#src/store/session/frame";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldReachStore } from "#src/store/world/reach";
 import { takeOne } from "@esposter/shared";
+import { createIdleInputState } from "genshin-engine";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { nextTick } from "vue";
 
@@ -103,6 +104,7 @@ describe(useEnemySpawns, () => {
     startTestWorldSession();
     const worldFrameStore = useWorldFrameStore();
     const { stepFrame } = worldFrameStore;
+    worldFrameStore.start(createIdleInputState, () => false);
     const worldReachStore = useWorldReachStore();
     const { start } = worldReachStore;
     const { x, z } = ENEMY_CAMP_MEMBER.position;

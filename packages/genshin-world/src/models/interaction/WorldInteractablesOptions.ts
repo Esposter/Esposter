@@ -4,7 +4,7 @@ import type { Interactable } from "#src/models/interaction/Interactable";
 import type { SceneGroupPlace } from "#src/models/sceneGroup/SceneGroupPlace";
 import type { MapPlace } from "#src/models/world/MapPlace";
 import type { DomainEntranceLandmark } from "#src/services/world/DomainEntranceLandmark";
-import type { Input, InputState } from "genshin-engine";
+import type { Input } from "genshin-engine";
 import type { Object3D } from "three";
 import type { Ref } from "vue";
 
@@ -20,7 +20,6 @@ export interface WorldInteractablesOptions {
   homePotPoint: Readonly<Ref<{ x: number; z: number } | undefined>>;
   homeRealmVisit: Readonly<Ref<HomeRealmVisit | undefined>>;
   input: Input;
-  inputState: InputState;
   isDomainTreeRaised: Readonly<Ref<boolean>>;
   isFishingOpen: Readonly<Ref<boolean>>;
   offeringInteractables: Readonly<Ref<Interactable[]>>;

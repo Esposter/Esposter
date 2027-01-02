@@ -65,7 +65,7 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
   const worldPartyStore = useWorldPartyStore();
   const { party } = worldPartyStore;
   const worldFrameStore = useWorldFrameStore();
-  const { getInputState, register } = worldFrameStore;
+  const { register } = worldFrameStore;
   const worldPartyDownStore = useWorldPartyDownStore();
   const { dispatchPartyDown } = worldPartyDownStore;
   const worldScreenStore = useWorldScreenStore();
@@ -320,8 +320,7 @@ export const useWorldCombatStore = defineStore("world/combat", () => {
       startBossMoves(attacks);
     });
     // A switch with a burst switches as a plain one does, so its member is on the field when the kit reads the burst
-    register(WorldFrameSlot.PartySwitch, ({ elapsed }) => {
-      const { pressedActions } = getInputState();
+    register(WorldFrameSlot.PartySwitch, ({ elapsed }, { pressedActions }) => {
       const partyMemberIndex = PARTY_MEMBER_INPUT_ACTIONS.findIndex(
         (action, index) =>
           pressedActions.has(action) || pressedActions.has(takeOne(PARTY_MEMBER_BURST_INPUT_ACTIONS, index)),

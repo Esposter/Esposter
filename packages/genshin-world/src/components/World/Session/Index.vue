@@ -247,12 +247,13 @@ const isWitnessed = witness !== null;
 // The keys, pointer and gamepad, read once a frame ahead of everything the frame moves, which reads the same state
 const { own } = useSceneOwned();
 const input = own(createInput(createWindowInputTarget(window)));
+// The character reads this live object in the canvas loop, after the frame has updated it in place.
 const inputState = input.readInput(0);
 // The frame runs the steps the features it moves register, from the canvas's loop. It reads the keys first, and it is
 // Cleared as the session unmounts, so no step outlives the features it moves
 const worldFrameStore = useWorldFrameStore();
 const { start: startFrame, stepFrame, stop: stopFrame } = worldFrameStore;
-startFrame(input, inputState);
+startFrame(input.readInput, () => isPaused);
 onUnmounted(stopFrame);
 const worldInteractionStore = useWorldInteractionStore();
 const { stop: stopInteraction } = worldInteractionStore;
@@ -260,9 +261,8 @@ onUnmounted(stopInteraction);
 // What is open over the world, one screen at a time, and what it does to the world under it
 const worldScreenStore = useWorldScreenStore();
 const { screenKind } = storeToRefs(worldScreenStore);
-const { closeScreen, start: startScreen } = worldScreenStore;
-// The next session starts on the world, whatever screen this one ended on
-onUnmounted(closeScreen);
+const { closeScreen, start: startScreen, stop: stopScreen } = worldScreenStore;
+onUnmounted(stopScreen);
 // The systems the save holds, read once as the world is made, so the world starts where the player left it. A bag's
 // Names are the game's own in the reader's language, and its weapons and materials are read from the game's tables, so
 // All of them arrive first
@@ -428,11 +428,7 @@ const {
 } = storeToRefs(worldQuestsStore);
 const { start: startQuests, stop: stopQuests } = worldQuestsStore;
 startQuests(savedState.quests);
-startScreen(
-  () => isPaused,
-  inputState,
-  () => isPaimonMenuLocked.value,
-);
+startScreen(() => isPaimonMenuLocked.value);
 onUnmounted(stopQuests);
 // The fishing points in reach, whether fishing is open at them, and the cast held while a point is fished
 const worldFishingStore = useWorldFishingStore();
@@ -440,9 +436,7 @@ const { castView, fishingCatchAts, fishingPointPlaces, fishingProps, fishingScen
   storeToRefs(worldFishingStore);
 const { closeFishing, start: startFishing, stop: stopFishing } = worldFishingStore;
 startFishing({
-  checkIsPaused: () => isPaused,
   getRegionIds: () => [...(windrise.value?.regionDataMap.keys() ?? [])],
-  inputState,
   random: () => kitContext.random(),
   savedFishingCatchAts: savedState.fishingCatchAts,
 });
@@ -484,10 +478,10 @@ startCommissions({
 onUnmounted(stopCommissions);
 const { isArchiveUnlocked } = storeToRefs(worldArchiveStore);
 // The screen open over the world sets what the pointer and the keys do, and the cursor Left Alt shows over it
-const { screenBehaviour } = useWorldScreenBehaviour({ closeFishing, input, inputState });
+const { screenBehaviour } = useWorldScreenBehaviour({ closeFishing, input });
 // The world's root, which a menu's controls are walked within, so the pad's focus never leaves the menu over the world
 const worldScreen = useTemplateRef("worldScreen");
-useMenuNavigation({ inputState, root: worldScreen });
+useMenuNavigation(worldScreen);
 // The world's origin, owned here so the cameras read the ground through it before the floating origin shifts it
 const origin = new Vector3();
 // The Serenitea Pot on the open world and the realm the player goes into from it
@@ -511,7 +505,7 @@ onUnmounted(stopGround);
 const landmarkCollider = createLandmarkCollider();
 // Elemental Sight, which its binding turns on and off where the world is open, spreading from the place it was turned
 // On
-const { elementalSight } = useWorldElementalSight({ characterBody, inputState });
+const { elementalSight } = useWorldElementalSight(characterBody);
 // The mailbox, read as the world starts with the Traveler's birthday mail due and the expired mails gone, and claimed
 // As the Mail screen claims them into the bag and wallet
 const worldMailStore = useWorldMailStore();
@@ -544,7 +538,6 @@ const { equippedGadget, gadgetRows, getEquippedGadgetCooldown, isQuickSwapOpen }
   getRegionChestPlaces: (regionId) => (regionId && windrise.value?.regionChestMap.get(regionId)) || [],
   getRegionIdAt: (position) => findRegionIdAt(catalogue, position.x, position.z),
   getRegionPuzzlePlaces: (regionId) => (regionId && windrise.value?.regionPuzzlePlaceMap.get(regionId)) || [],
-  inputState,
   openedChestIds,
   placeUsedGadget,
   settledSeelieIds,
@@ -792,7 +785,6 @@ const { interactables, interactionPrompts, pressInteractable } = useWorldInterac
   homePotPoint,
   homeRealmVisit,
   input,
-  inputState,
   isDomainTreeRaised,
   isFishingOpen,
   offeringInteractables,
@@ -808,20 +800,16 @@ const character = shallowRef<InstanceType<typeof WorldCharacter> | null>(null);
 const sceneRefs = { character, windrise };
 // Entering combat returns the camera to its default distance, keeping the look it has
 events.on("enterCombat", () => character.value?.returnToDefaultDistance());
-// Whether the world is paused, read as the HUD's visibility and the frame step
-const checkIsPaused = () => isPaused;
 // Whether the HUD is hidden, and drawn over the world
 const { isHudShown } = useWorldHudVisibility({
   checkIsCameraHeld: () => cameraPose !== undefined,
-  checkIsPaused,
   checkIsWitnessed: () => isWitnessed,
-  inputState,
   screenBehaviour,
 });
 const worldShortcutWheelStore = useWorldShortcutWheelStore();
 const { isShortcutWheelOpen } = storeToRefs(worldShortcutWheelStore);
 const { start: startShortcutWheel, stop: stopShortcutWheel } = worldShortcutWheelStore;
-startShortcutWheel(inputState);
+startShortcutWheel();
 onUnmounted(stopShortcutWheel);
 // Whether the device's main pointer is a finger, which the HUD draws the touch layout for
 const isTouch = useMediaQuery("(pointer: coarse)");
@@ -835,7 +823,7 @@ const {
   start: startCamera,
   stop: stopCamera,
 } = worldCameraStore;
-startCamera(origin, checkIsPaused);
+startCamera(origin);
 onUnmounted(stopCamera);
 const { hudFrame, mapCamera } = useWorldHudFrame({
   characterBody,
@@ -856,7 +844,7 @@ const getAntiColdRatio = () => getTeamAntiColdRatio(kitContext.kitEffectState.ef
 // The max health the Blessing screen heals a member up to, zero while the member has no combatant built
 const getStatueMaxHealth = (characterId: number) => getMemberMaxHealth(characterId) ?? 0;
 // Where the quests' targets stand from the character, which the quest screen and the tracker read
-const { questDistanceMap, questMark } = useWorldQuestTargets({ inputState, mapCamera, windrise });
+const { questDistanceMap, questMark } = useWorldQuestTargets({ mapCamera, windrise });
 const { leaveTeleport, liftTeleport, placeTeleport, teleportProgress } = useWorldTeleportPlacement({
   character,
   windrise,

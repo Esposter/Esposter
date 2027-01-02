@@ -2,6 +2,7 @@ import { STANDING_REACH, STANDING_RECHECK_DISTANCE } from "#src/services/world/c
 import { useWorldFrameStore } from "#src/store/session/frame";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
 import { useWorldReachStore } from "#src/store/world/reach";
+import { createIdleInputState } from "genshin-engine";
 import { describe, expect, test } from "vitest";
 
 describe(useWorldReachStore, () => {
@@ -13,6 +14,7 @@ describe(useWorldReachStore, () => {
     startTestWorldSession();
     const worldFrameStore = useWorldFrameStore();
     const { stepFrame } = worldFrameStore;
+    worldFrameStore.start(createIdleInputState, () => false);
     const worldReachStore = useWorldReachStore();
     const { checkIsInReach, start } = worldReachStore;
     const bodyPosition = { x: 0, z: 0 };

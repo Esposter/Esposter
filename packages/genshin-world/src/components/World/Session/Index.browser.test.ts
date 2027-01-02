@@ -164,15 +164,24 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
       const { devRegistry, sessionDriver } = createSession();
       // A save holding one Mora, so a second mount that kept the first session's bag would read it where its own save
       // Has none
-      const moraSave: GenshinSave = { ...EMPTY_GENSHIN_SAVE, wallet: MORA_WALLET };
+      const moraSave: GenshinSave = { ...WEAPON_SAVE, wallet: MORA_WALLET };
       const mounted = await sessionDriver.mount(moraSave);
       const firstMora = readHolds(devRegistry).mora;
+      // Back from a weapon returns to the bag. Leaving the session must clear both screens.
+      const worldScreenStore = useWorldScreenStore(sessionDriver.pinia);
+      worldScreenStore.screenKind = ScreenKind.Inventory;
+      await nextTick();
+      await clickButton("button.details");
+
+      expect(worldScreenStore.screenKind).toBe(ScreenKind.Weapon);
+
       const firstSaved = await sessionDriver.save();
       // Read from the pinia the screen mounted on, as the app's next mount would find the store
       const worldSessionStore = useWorldSessionStore(sessionDriver.pinia);
       const worldTablesStore = useWorldTablesStore(sessionDriver.pinia);
       const firstStopped = { inventory: worldSessionStore.inventory, wallet: worldSessionStore.wallet };
       const secondMounted = await sessionDriver.mount();
+      const secondScreen = worldScreenStore.screenKind;
       const secondMora = readHolds(devRegistry).mora;
       const secondSaved = await sessionDriver.save();
       const secondStopped = { inventory: worldSessionStore.inventory, wallet: worldSessionStore.wallet };
@@ -185,6 +194,7 @@ describe.skipIf(!webGpuAdapter)("worldSession", () => {
         `[NotInitializedError: WorldTablesStore is not initialized]`,
       );
       expect(secondMounted).toStrictEqual({ ok: true });
+      expect(secondScreen).toBe(ScreenKind.World);
       expect(secondMora).toStrictEqual({ ok: true, value: 0 });
       expect(secondSaved).toStrictEqual({ ok: true });
       expect(secondStopped).toStrictEqual({ inventory: EMPTY_INVENTORY, wallet: EMPTY_WALLET });

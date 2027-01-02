@@ -6,7 +6,6 @@ import { QuestObjectiveKind } from "#src/models/quest/QuestObjectiveKind";
 import { RegionId } from "#src/models/shared/RegionId";
 import { createRegionData } from "#src/services/quest/createRegionData.test";
 import { startTestWorldSession } from "#src/store/session/session.fixture";
-import { createIdleInputState } from "genshin-engine";
 import { describe, expect, onTestFinished, test } from "vitest";
 import { effectScope, nextTick, shallowReactive, shallowRef } from "vue";
 
@@ -29,11 +28,7 @@ describe(useWorldQuestTargets, () => {
       scope.stop();
     });
     scope.run(() =>
-      useWorldQuestTargets({
-        inputState: createIdleInputState(),
-        mapCamera,
-        windrise: shallowRef({ regionDataMap, residentSpots: new Map() }),
-      }),
+      useWorldQuestTargets({ mapCamera, windrise: shallowRef({ regionDataMap, residentSpots: new Map() }) }),
     );
     return { mapCamera, regionDataMap, visits };
   };
