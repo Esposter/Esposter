@@ -25,6 +25,8 @@ flowchart TD
 
 ## Retrying a read
 
+`createReadyQueue` runs callbacks when an existing prerequisite is ready. The session uses it for the first frame, [quests](../quests/design.md) for quest definitions and [commissions](../commissions/design.md) for a saved day's task tables. Callbacks already waiting run in registration order. From the moment the queue opens, new calls run synchronously, including events raised from a callback. The queue starts no reads of its own.
+
 Use `createRetryingRead` for background data that must recover even if the player does nothing. It runs each attempt through `runInSession`. A failure schedules another attempt after `DATA_FETCH_RETRY_MS`. A fresh load cancels the pending timer. The setup scope disposes the timer on unmount, and the session signal prevents a delayed attempt from starting in a later session.
 
 For data that can wait until the first frame, `readWhenReady` registers the same loader during setup. It starts immediately if the frame has already drawn. Register independent reads separately so a missing recipe table leaves the stove lookup alone. Tables that must be applied together, such as fishing points and their pools, share one read.
@@ -41,6 +43,7 @@ For [screen data](../screens/design.md), a return visit triggers the next attemp
 | :----------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
 | `packages/genshin-world/src/store/session/session.ts`                                | The session store: the context, the events emitter, the bag and the wallet                      |
 | `packages/genshin-world/src/services/shared/runLoggedRead.ts`                        | The one place a store read logs its failure, and the guard a read that no longer applies passes |
+| `packages/genshin-world/src/services/shared/createReadyQueue.ts`                     | Defers callbacks until a prerequisite is met and runs later calls immediately                   |
 | `packages/genshin-world/src/services/shared/runLoggedRead.test.ts`                   | The result handed on while live, the failure logged once, and both silent once not live         |
 | `packages/genshin-world/src/store/session/tables.ts`                                 | The game's tables, filled by the root before any other store starts                             |
 | `packages/genshin-world/src/store/session/settings.ts`                               | The device's settings, read as each session starts over the host's language and tier            |

@@ -9,7 +9,7 @@ import { createInteractQuest, createMainQuest } from "#src/store/progression/que
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldScreenStore } from "#src/store/session/screen";
 import { restartTestWorldSession, startTestWorldSession } from "#src/store/session/session.fixture";
-import { noop } from "@esposter/shared";
+import { noop, waitForSynchronizedFunctions } from "@esposter/shared";
 import { GameLanguage } from "genshin-text";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -20,11 +20,14 @@ describe(useWorldQuestsStore, () => {
   // A main quest of one step that asks for a place to be reached
   const QUEST = createMainQuest(7);
 
-  const setUpQuests = () => {
+  const setUpQuests = async () => {
     const worldSessionStore = startTestWorldSession();
     const worldQuestsStore = useWorldQuestsStore();
-    worldQuestsStore.quests = [QUEST];
-    worldQuestsStore.questProgressMap = new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]);
+    vi.mocked(readQuests).mockResolvedValueOnce([QUEST]);
+    vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
+    vi.spyOn(QuestTextLoaderMap, GameLanguage.English).mockResolvedValue({});
+    worldQuestsStore.start(new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]));
+    await waitForSynchronizedFunctions();
     return { worldQuestsStore, worldSessionStore };
   };
 
@@ -119,15 +122,15 @@ describe(useWorldQuestsStore, () => {
     expect(readQuests).toHaveBeenCalledTimes(1);
   });
 
-  test("a quest event that meets the last objective finishes the quest and says so once", () => {
+  test("a quest event that meets the last objective finishes the quest and says so once", async () => {
     expect.hasAssertions();
 
-    const { worldQuestsStore, worldSessionStore } = setUpQuests();
+    const { worldQuestsStore, worldSessionStore } = await setUpQuests();
     const onFinishQuest = vi.fn<() => void>().mockImplementationOnce(() => {
-      worldQuestsStore.doQuestEvent({ kind: QuestObjectiveKind.GoTo, targetId: "0" });
+      worldSessionStore.events.emit("questEvent", { kind: QuestObjectiveKind.GoTo, targetId: "0" });
     });
     worldSessionStore.events.on("finishQuest", onFinishQuest);
-    worldQuestsStore.doQuestEvent({ kind: QuestObjectiveKind.GoTo, targetId: "0" });
+    worldSessionStore.events.emit("questEvent", { kind: QuestObjectiveKind.GoTo, targetId: "0" });
 
     expect({
       finishedMainQuestIds: [...worldQuestsStore.finishedMainQuestIds],
@@ -136,15 +139,15 @@ describe(useWorldQuestsStore, () => {
     }).toStrictEqual({ finishedMainQuestIds: [7], finishQuestCalls: 1, questsInProgress: [] });
   });
 
-  test("finishing the navigated quest leaves the next quest visible without navigating to it", () => {
+  test("finishing the navigated quest leaves the next quest visible without navigating to it", async () => {
     expect.hasAssertions();
 
-    const { worldQuestsStore } = setUpQuests();
+    const { worldQuestsStore, worldSessionStore } = await setUpQuests();
     const other = createInteractQuest(8);
     worldQuestsStore.quests = [QUEST, other];
     worldQuestsStore.acceptQuest(other.id);
     worldQuestsStore.trackedQuestId = QUEST.id;
-    worldQuestsStore.doQuestEvent({ kind: QuestObjectiveKind.GoTo, targetId: "0" });
+    worldSessionStore.events.emit("questEvent", { kind: QuestObjectiveKind.GoTo, targetId: "0" });
 
     expect({
       target: worldQuestsStore.questTargetId,
@@ -153,11 +156,11 @@ describe(useWorldQuestsStore, () => {
     }).toStrictEqual({ target: "", tracked: "", visible: other.id });
   });
 
-  test("a quest event for another target leaves the quest in progress", () => {
+  test("a quest event for another target leaves the quest in progress", async () => {
     expect.hasAssertions();
 
-    const { worldQuestsStore } = setUpQuests();
-    worldQuestsStore.doQuestEvent({ kind: QuestObjectiveKind.GoTo, targetId: "1" });
+    const { worldQuestsStore, worldSessionStore } = await setUpQuests();
+    worldSessionStore.events.emit("questEvent", { kind: QuestObjectiveKind.GoTo, targetId: "1" });
 
     expect({
       finishedMainQuestIds: [...worldQuestsStore.finishedMainQuestIds],
@@ -165,10 +168,10 @@ describe(useWorldQuestsStore, () => {
     }).toStrictEqual({ finishedMainQuestIds: [], questsInProgress: [QUEST] });
   });
 
-  test("stopping the store forgets the quests", () => {
+  test("stopping the store forgets the quests", async () => {
     expect.hasAssertions();
 
-    const { worldQuestsStore } = setUpQuests();
+    const { worldQuestsStore } = await setUpQuests();
     worldQuestsStore.stop();
 
     expect({ progress: worldQuestsStore.questProgressMap.size, quests: worldQuestsStore.quests }).toStrictEqual({

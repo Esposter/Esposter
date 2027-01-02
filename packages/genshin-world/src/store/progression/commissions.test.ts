@@ -17,6 +17,7 @@ import {
   LONG_TERM_MAJOR_VERSION,
   QUEST_ENCOUNTER_POINTS,
 } from "#src/services/commission/constants";
+import { createCommission } from "#src/services/commission/createCommission.test";
 import { readCommissionSlices } from "#src/services/commission/readCommissionSlices";
 import { flushReads } from "#src/services/shared/flushReads.test";
 import { GAME_DAY_START_HOUR } from "#src/services/time/constants";
@@ -100,8 +101,7 @@ describe(useWorldCommissionsStore, () => {
   };
 
   // The session an hour past the daily reset, at the given rank, with the day's commission slice read
-  const startDaySession = (rank: number) => {
-    const { getWorldNow, worldNow } = createWorldClock(afterReset);
+  const startDaySession = (rank: number, { getWorldNow, worldNow } = createWorldClock(afterReset)) => {
     const worldSessionStore = startTestWorldSession({ getWorldNow, worldNow });
     startTestAdventureRank(rank);
     vi.mocked(readCommissionSlices).mockResolvedValue([createSlice()]);
@@ -181,6 +181,55 @@ describe(useWorldCommissionsStore, () => {
         .map(({ commissionId }) => commissionId)
         .toSorted((firstCommissionId, secondCommissionId) => firstCommissionId - secondCommissionId),
     ).toStrictEqual(COMMISSION_IDS.filter((commissionId) => commissionId !== HELD_COMMISSION_ID));
+  });
+
+  test("a quest finished before the tables arrive reduces storage before its points are awarded", async () => {
+    expect.hasAssertions();
+
+    const session = startDaySession(ADVENTURE_ENCOUNTERS_UNLOCK_RANK);
+    const quest = createMainQuest(7);
+    const task = createCommission(20_500, {
+      finishKind: CommissionFinishKind.None,
+      finishProgress: 1,
+      kind: CommissionKind.Quest,
+      questId: quest.id,
+    });
+    vi.mocked(readCommissionSlices).mockResolvedValueOnce([{ ...createSlice(), tasks: [task] }]);
+    const { commissionDay, wholeEncounterPoints, wholeLongTermEncounterPoints } = startCommissions({
+      ...baseCommissions,
+      savedCommissionDay: { ...UNDEALT_DAY, dealtCommissions: [{ commissionId: task.id, count: 0, dealtRank: RANK }] },
+      savedEncounterPoints: { earnedOn: todayReset, halfPoints: 0 },
+    });
+    session.markWorldReady();
+    const progress = { objectiveCounts: [], stepIndex: 0 };
+    session.events.emit("finishQuest", { ...quest, kind: QuestKind.Archon }, progress, progress);
+    await flushReads();
+
+    expect(commissionDay.value.dealtCommissions[0]?.count).toBe(1);
+    expect(wholeEncounterPoints.value).toBe(ENCOUNTER_POINT_STORAGE - 1);
+    expect(wholeLongTermEncounterPoints.value).toBe(1);
+  });
+
+  test("a delayed deal takes only the events since the last reset", async () => {
+    expect.hasAssertions();
+
+    const clock = createWorldClock(afterReset);
+    const session = startDaySession(ADVENTURE_ENCOUNTERS_UNLOCK_RANK, clock);
+    const { encounterPoints } = startCommissions({
+      ...baseCommissions,
+      savedCommissionDay: {
+        ...UNDEALT_DAY,
+        dealtCommissions: COMMISSION_IDS.map((commissionId) => ({ commissionId, count: 0, dealtRank: RANK })),
+      },
+      savedEncounterPoints: { earnedOn: todayReset, halfPoints: 0 },
+    });
+    session.markWorldReady();
+    session.events.emit("oculusFound");
+    clock.moveTo(nextReset);
+    session.events.emit("gatheringPickedUp", CRIMSON_AGATE_ID);
+    await flushReads();
+
+    expect(encounterPoints.value).toStrictEqual({ earnedOn: nextReset, halfPoints: 1 });
   });
 
   test("a finished Archon quest earns four Encounter Points", () => {

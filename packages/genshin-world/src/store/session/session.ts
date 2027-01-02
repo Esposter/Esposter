@@ -10,6 +10,7 @@ import { DATA_FETCH_RETRY_MS } from "#src/services/constants";
 import { EMPTY_INVENTORY, EMPTY_WALLET } from "#src/services/inventory/constants";
 import { toInventorySave } from "#src/services/save/toInventorySave";
 import { toWalletSave } from "#src/services/save/toWalletSave";
+import { createReadyQueue } from "#src/services/shared/createReadyQueue";
 import { runLoggedRead } from "#src/services/shared/runLoggedRead";
 import { useWorldSaveStore } from "#src/store/session/save";
 import {
@@ -41,8 +42,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
   const qualityTier = computed(() => getContext().qualityTier);
   const getWorldNow = () => getContext().getWorldNow();
   // Set once the world's first frame is drawn, from which the reads a first frame does not need are made
-  const isWorldReady = ref(false);
-  let readyCallbacks: (() => void)[] = [];
+  const { markReady: markWorldReady, onReady: onWorldReady, reset: resetWorldReady } = createReadyQueue();
   // The signal of the session running now. Stop aborts it and a new session takes a fresh one, so a read holds the
   // Signal of the session that asked, and a read that settles after that session has stopped applies nothing
   let sessionController = new AbortController();
@@ -102,20 +102,10 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     };
     return { apply, enqueue, read };
   };
-  const onWorldReady = (callback: () => void) => {
-    if (isWorldReady.value) callback();
-    else readyCallbacks = [...readyCallbacks, callback];
-  };
   // Data needed for the rest of the visit can wait until the first frame. Register in setup so the
   // Retry timer shares the caller's scope, including when the world is already ready.
   const readWhenReady = <TResult>(read: () => Promise<TResult>, apply: (result: TResult) => void) => {
     onWorldReady(createRetryingRead(read, apply).load);
-  };
-  const markWorldReady = () => {
-    isWorldReady.value = true;
-    const callbacks = readyCallbacks;
-    readyCallbacks = [];
-    for (const callback of callbacks) callback();
   };
   const start = (nextContext: WorldSessionContext, savedBag: { inventory: Inventory; wallet: Wallet }) => {
     events.removeAllListeners();
@@ -130,8 +120,7 @@ export const useWorldSessionStore = defineStore("world/session", () => {
     context.value = undefined;
     inventory.value = structuredClone(EMPTY_INVENTORY);
     wallet.value = { ...EMPTY_WALLET };
-    isWorldReady.value = false;
-    readyCallbacks = [];
+    resetWorldReady();
   };
   // Every change to the bag goes through here, so the Archive opens the entries of what the bag takes in, and the
   // Achievements count what it takes in as their obtain doings

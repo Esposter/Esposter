@@ -22,6 +22,8 @@ import { readCommissionSlices } from "#src/services/commission/readCommissionSli
 import { readEncounterPoints } from "#src/services/commission/readEncounterPoints";
 import { readLongTermEncounterPoints } from "#src/services/commission/readLongTermEncounterPoints";
 import { toHandbookDayCommissions } from "#src/services/handbook/toHandbookDayCommissions";
+import { createReadyQueue } from "#src/services/shared/createReadyQueue";
+import { checkIsDailyResetDayCurrent } from "#src/services/time/checkIsDailyResetDayCurrent";
 import { useWorldAdventureRankStore } from "#src/store/progression/adventureRank";
 import { useWorldQuestsStore } from "#src/store/progression/quests";
 import { useWorldSessionStore } from "#src/store/session/session";
@@ -45,8 +47,7 @@ const createEmptyLongTermEncounterPoints = (): LongTermEncounterPoints => ({
 });
 // The day's commissions the session holds: every region's daily tasks read as the world opens, and the day dealt again
 // From them once the save is loaded when it was dealt before the latest daily reset. A quest in progress that finishes
-// Finishes its quest task, and a load that fails is logged and left with no day dealt, so no commission is offered
-// Rather than a wrong one. The session starts it with the save's points and day, and a second session starts over
+// Finishes its quest task. Events for the saved day's tasks wait for the tables to recover after a failed read.
 export const useWorldCommissionsStore = defineStore("world/commissions", () => {
   const worldAdventureRankStore = useWorldAdventureRankStore();
   const worldQuestsStore = useWorldQuestsStore();
@@ -70,8 +71,8 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
   // Earns half points, held up to the storage the day's finished commissions leave, which is read here so a commission
   // Finished by the same event counts, and the points past the storage are kept as Long-Term Encounter Points in the
   // Major version the game is in now
-  const earnEncounterHalfPoints = (halfPoints: number) => {
-    const points = readEncounterPoints(encounterPoints.value, getWorldNow());
+  const earnEncounterHalfPoints = (halfPoints: number, at: Temporal.Instant) => {
+    const points = readEncounterPoints(encounterPoints.value, at);
     const storage = computeEncounterPointStorage(commissionDay.value, commissionSlice.value);
     encounterPoints.value = earnEncounterPoints(points, halfPoints, storage);
     const overflow = computeEncounterPointOverflow(points, halfPoints, storage);
@@ -126,6 +127,9 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
     commissionDay.value = saved.commissionDay;
     encounterPoints.value = saved.encounterPoints;
     longTermEncounterPoints.value = saved.longTermEncounterPoints;
+    // Only a day already dealt can hold a task that changes the storage before the tables arrive.
+    const { markReady, onReady } = createReadyQueue();
+    if (saved.commissionDay.dealtCommissions.length === 0) markReady();
     readWhenReady(
       () => readCommissionSlices(worldTablesStore.gameDataBaseUrl),
       (slices) => {
@@ -140,24 +144,31 @@ export const useWorldCommissionsStore = defineStore("world/commissions", () => {
           worldAdventureRankStore.rank,
           Math.random,
         );
+        markReady();
       },
     );
-    // A quest's completion advances its commission task and earns the Encounter Points its kind gives
+    const recordProgress = (halfPoints: number, questId?: string) => {
+      const at = getWorldNow();
+      onReady(() => {
+        // A retry can cross the daily reset. Yesterday's quest cannot finish today's task.
+        if (!checkIsDailyResetDayCurrent(at, commissionDay.value.dealtAt)) return;
+        if (questId !== undefined && commissionSlice.value)
+          commissionDay.value = advanceCommissionForQuest(commissionDay.value, commissionSlice.value, questId);
+        if (halfPoints > 0) earnEncounterHalfPoints(halfPoints, at);
+      });
+    };
     events.on("finishQuest", (quest) => {
-      if (commissionSlice.value)
-        commissionDay.value = advanceCommissionForQuest(commissionDay.value, commissionSlice.value, quest.id);
-      const halfPoints = getQuestEncounterHalfPoints(quest.kind);
-      if (halfPoints > 0) earnEncounterHalfPoints(halfPoints);
+      recordProgress(getQuestEncounterHalfPoints(quest.kind), quest.id);
     });
     // A gathering point picked up earns the half point the wiki gives its item, and none where the wiki gives none
     // A chest's item or a dropped one raises only the quest event, so it earns none here
     events.on("gatheringPickedUp", (itemId) => {
       const halfPoints = getCollectedEncounterHalfPoints(itemId);
-      if (halfPoints > 0) earnEncounterHalfPoints(halfPoints);
+      if (halfPoints > 0) recordProgress(halfPoints);
     });
     // An Oculus found for the first time earns its half point
     events.on("oculusFound", () => {
-      earnEncounterHalfPoints(OCULUS_ENCOUNTER_HALF_POINTS);
+      recordProgress(OCULUS_ENCOUNTER_HALF_POINTS);
     });
   };
   // The store holds no day, slice or point once its session has stopped, so the next session starts from none of them

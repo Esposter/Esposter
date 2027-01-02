@@ -18,6 +18,7 @@ import { QuestTextLoaderMap } from "#src/services/quest/QuestTextLoaderMap";
 import { readQuests } from "#src/services/quest/readQuests";
 import { startQuests } from "#src/services/quest/startQuests";
 import { readQuestChaptersOrEmpty } from "#src/services/readQuestChaptersOrEmpty";
+import { createReadyQueue } from "#src/services/shared/createReadyQueue";
 import { useWorldRecordsStore } from "#src/store/session/records";
 import { useWorldSaveStore } from "#src/store/session/save";
 import { useWorldSessionStore } from "#src/store/session/session";
@@ -87,13 +88,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   const acceptQuest = (questId: string) => {
     questProgressMap.value = startQuests(quests.value, questProgressMap.value, undefined, questChapters.value, questId);
   };
-  // An arrival or pickup can precede the quest definitions, even for a quest already in the save.
-  let pendingQuestEvents: QuestEvent[] | undefined;
   const doQuestEvent = (questEvent: QuestEvent) => {
-    if (pendingQuestEvents) {
-      pendingQuestEvents.push(questEvent);
-      return;
-    }
     const nextProgressMap = new Map(questProgressMap.value);
     const achievementEvents: AchievementEvent[] = [];
     const completions: Parameters<WorldEventMap["finishQuest"]>[] = [];
@@ -119,8 +114,13 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   };
   const start = (savedQuestProgressMap: ReadonlyMap<string, QuestProgress>) => {
     questProgressMap.value = savedQuestProgressMap;
-    pendingQuestEvents = [];
-    events.on("questEvent", doQuestEvent);
+    // An arrival or pickup can precede the definitions, even for a quest already in the save.
+    const { markReady, onReady } = createReadyQueue();
+    events.on("questEvent", (event) => {
+      onReady(() => {
+        doQuestEvent(event);
+      });
+    });
     const loadQuests = registerScreenRead(
       ScreenKind.Quests,
       () =>
@@ -132,9 +132,7 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
         quests.value = newQuests;
         questChapters.value = newQuestChapters;
         questProgressMap.value = startQuests(newQuests, questProgressMap.value, undefined, newQuestChapters);
-        const pending = pendingQuestEvents;
-        pendingQuestEvents = undefined;
-        for (const event of pending ?? []) doQuestEvent(event);
+        markReady();
       },
     );
     const loadText = registerScreenRead(
@@ -148,7 +146,6 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
     loadText();
   };
   const stop = () => {
-    pendingQuestEvents = undefined;
     quests.value = [];
     questChapters.value = [];
     questProgressMap.value = new Map();
@@ -160,7 +157,6 @@ export const useWorldQuestsStore = defineStore("world/quests", () => {
   register(toSave);
   return {
     acceptQuest,
-    doQuestEvent,
     finishedMainQuestIds,
     isPaimonMenuLocked,
     questChapters,
