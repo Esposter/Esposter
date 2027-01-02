@@ -238,7 +238,7 @@ overrides:
   # htmlparser2, css-select and cheerio (under link-preview-js, mjml, juice, svgo and posthtml) still ask for a domutils
   # below the patched 4.1.0 of GHSA-42h4-gpjh-8xhf, which a link preview reaches with any page a person links; 4 drops
   # only the CJS build, which Node requires as ESM: drop once no lockfile package resolves below 4.1.0
-  "domutils@<4.1.0": ^4.1.2
+  "domutils@<4.1.0": ^4.2.0
   # cheerio and its parse5 adapters still ask for a parse5 below the patched 8.1.1 of GHSA-wp8c-jm64-5g84, reached the
   # same way: drop once no lockfile package resolves below 8.1.1
   "parse5@<8.1.1": ^8.1.1
