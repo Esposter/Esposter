@@ -73,7 +73,8 @@ describe(advanceAchievements, () => {
       EPOCH,
     );
 
-    expect(repeatedAdvance).toStrictEqual(firstAdvance);
+    expect(repeatedAdvance.primogems).toBe(0);
+    expect(repeatedAdvance.progressMap).toBe(firstAdvance.progressMap);
   });
 
   test("an unwatched trigger leaves its achievements at zero", () => {

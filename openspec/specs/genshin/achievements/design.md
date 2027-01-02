@@ -10,14 +10,18 @@ flowchart TD
   WRITE --> SLICES["achievements/achievements and achievements/categories: the game data"]
   WRITE --> WORDS["achievementText per language: one record each"]
   DOING["A quest or a parent quest finished"] --> EVENT["AchievementEvent: its kind and id"]
-  EVENT --> ADVANCE{"advanceAchievements: a watched trigger names it?"}
-  SLICES --> ADVANCE
+  EVENT --> PENDING["Events awaiting definitions in this session"]
+  PENDING --> ADVANCE{"advanceAchievements: a watched trigger names it?"}
+  SLICES --> TABLES["Shared achievement definitions"]
+  TABLES --> ADVANCE
   ADVANCE -->|"yes, its tier before done"| COUNT["Counted once more, up to its count"]
   COUNT --> DONE{"Count reached?"}
   DONE -->|"yes"| PAY["Primogems paid, and the finish moment kept"]
   PAY --> CAT{"Every achievement of its category finished?"}
   CAT -->|"yes"| NAMECARD["computeAchievementNamecardItemIds: the namecard item, held on the profile"]
   SCREEN["Paimon menu: Achievements"] --> VIEW["The screen: categories with finished counts, the selected category's rows"]
+  TABLES --> VIEW
+  WORDS --> VIEW
 ```
 
 ### The table
@@ -31,6 +35,10 @@ An achievement keeps its id, its category, its order there, its trigger type and
 The same run publishes every title and description of a kept achievement, and every category's name, in the fifteen languages, one record a language under `achievementText`, keyed by the same text ids, as the [names](../game-text/design.md) and the [quests](../quests/design.md) are (`scripts/src/services/genshinAssets/achievements/buildAchievementText.ts`; the fifteen languages are the `TextMap_Medium*.json` parts of `{data-root}/genshin-parity/text/TextMap/`). A language missing a text takes English's and says so (`scripts/src/services/genshinText/buildTextChunks.ts`). The screen fetches only the language it shows (`packages/genshin-world/src/services/achievement/AchievementTextLoaderMap.ts`).
 
 ### Counting a doing
+
+The first event or screen visit asks for the definitions. Both share one request and keep its successful result for the session. A failed request leaves the events in order for the [session retry](../session-store/design.md), another event or a screen visit. The first successful read drains the queue once. Leaving the session discards pending events. The [screen](../screens/design.md) requests localized text independently, so missing text never delays progress or payment.
+
+The store pays after the action that emitted the event has finished updating the wallet. Events that change no achievement keep the same progress map and leave the wallet alone, so they trigger no [immediate save](../save-data/design.md).
 
 `AchievementTriggerEventKindMap` names the trigger types the world watches, and the map is the list (`packages/genshin-world/src/services/achievement/AchievementTriggerEventKindMap.ts`). An AND trigger names one id and an OR trigger names a list, which the reader splits into one parameter each (`scripts/src/services/genshinAssets/achievements/toTriggerParameters.ts`). `advanceAchievements` takes an `AchievementEvent`, a kind and the id it finished, and each achievement that watches the kind and names the id is counted once more, up to its count. An achievement already finished never moves, and one whose tier before it is not finished does not count yet, so the tiers of a chain are done in order (`packages/genshin-world/src/services/achievement/advanceAchievements.ts`).
 
@@ -55,25 +63,26 @@ The Achievements screen is judged against its reference (`achievement-screen`: a
 
 ## Key files
 
-| File                                                                                    | Role                                                                                                           |
-| :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------- |
-| `packages/genshin-world/src/models/achievement/Achievement.ts`                          | One achievement as the table holds it, with its schema                                                         |
-| `packages/genshin-world/src/models/achievement/AchievementCategory.ts`                  | One category, with the namecard its completion pays                                                            |
-| `packages/genshin-world/src/models/achievement/AchievementEvent.ts`                     | The doing an achievement's trigger may be waiting on                                                           |
-| `packages/genshin-world/src/models/achievement/AchievementProgress.ts`                  | How far an achievement has come and when it was finished                                                       |
-| `packages/genshin-world/src/services/achievement/advanceAchievements.ts`                | Counts a doing against the watched achievements, paying the finished                                           |
-| `packages/genshin-world/src/services/achievement/AchievementTriggerEventKindMap.ts`     | The trigger types watched and the kind of doing each counts                                                    |
-| `packages/genshin-world/src/services/achievement/checkIsAchievementCategoryComplete.ts` | Whether every achievement of a category is finished                                                            |
-| `packages/genshin-world/src/services/achievement/computeAchievementNamecardItemIds.ts`  | The namecard item of each finished category that pays one                                                      |
-| `packages/genshin-world/src/services/profile/computeProfileNamecardItemIds.ts`          | The profile's held namecards: each character's at Friendship Level 10 and each finished category's             |
-| `packages/genshin-world/src/services/achievement/readAchievements.ts`                   | The slices fetched by their keys, checked against their schemas                                                |
-| `packages/genshin-world/src/services/achievement/AchievementTextLoaderMap.ts`           | The words in each language, fetched by their key                                                               |
-| `packages/genshin-world/src/components/Achievement/Screen/Index.vue`                    | The Achievements screen the Paimon menu opens                                                                  |
-| `packages/genshin-world/src/components/World/Session/Achievement/Index.vue`             | Shows the Achievements screen over the world, from the store's data, which the store reads as the screen opens |
-| `packages/genshin-world/src/data/achievements/achievementCount.json`                    | The count of the achievements kept, which the save's achievement slice is bounded by                           |
-| `scripts/src/services/genshinAssets/achievements/buildAchievements.ts`                  | The builder: the table's rows, mapped and checked, into the two records, and the count                         |
-| `scripts/src/services/genshinAssets/achievements/buildAchievementText.ts`               | The builder of every title and description in each language                                                    |
-| `scripts/src/services/genshinAssets/achievements/toAchievement.ts`                      | One row mapped to an achievement, its trigger's ids split                                                      |
+| File                                                                                    | Role                                                                                               |
+| :-------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- |
+| `packages/genshin-world/src/models/achievement/Achievement.ts`                          | One achievement as the table holds it, with its schema                                             |
+| `packages/genshin-world/src/models/achievement/AchievementCategory.ts`                  | One category, with the namecard its completion pays                                                |
+| `packages/genshin-world/src/models/achievement/AchievementEvent.ts`                     | The doing an achievement's trigger may be waiting on                                               |
+| `packages/genshin-world/src/models/achievement/AchievementProgress.ts`                  | How far an achievement has come and when it was finished                                           |
+| `packages/genshin-world/src/services/achievement/advanceAchievements.ts`                | Counts a doing against the watched achievements, paying the finished                               |
+| `packages/genshin-world/src/services/achievement/AchievementTriggerEventKindMap.ts`     | The trigger types watched and the kind of doing each counts                                        |
+| `packages/genshin-world/src/services/achievement/checkIsAchievementCategoryComplete.ts` | Whether every achievement of a category is finished                                                |
+| `packages/genshin-world/src/services/achievement/computeAchievementNamecardItemIds.ts`  | The namecard item of each finished category that pays one                                          |
+| `packages/genshin-world/src/services/profile/computeProfileNamecardItemIds.ts`          | The profile's held namecards: each character's at Friendship Level 10 and each finished category's |
+| `packages/genshin-world/src/services/achievement/readAchievements.ts`                   | The slices fetched by their keys, checked against their schemas                                    |
+| `packages/genshin-world/src/services/achievement/AchievementTextLoaderMap.ts`           | The words in each language, fetched by their key                                                   |
+| `packages/genshin-world/src/components/Achievement/Screen/Index.vue`                    | The Achievements screen the Paimon menu opens                                                      |
+| `packages/genshin-world/src/store/progression/achievements.ts`                          | Shares definitions between the screen and pending events and pays completed achievements           |
+| `packages/genshin-world/src/components/World/Session/Achievement/Index.vue`             | Displays progress with the localized text requested on entry                                       |
+| `packages/genshin-world/src/data/achievements/achievementCount.json`                    | The count of the achievements kept, which the save's achievement slice is bounded by               |
+| `scripts/src/services/genshinAssets/achievements/buildAchievements.ts`                  | The builder: the table's rows, mapped and checked, into the two records, and the count             |
+| `scripts/src/services/genshinAssets/achievements/buildAchievementText.ts`               | The builder of every title and description in each language                                        |
+| `scripts/src/services/genshinAssets/achievements/toAchievement.ts`                      | One row mapped to an achievement, its trigger's ids split                                          |
 
 ## Sources
 

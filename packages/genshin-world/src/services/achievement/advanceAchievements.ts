@@ -8,14 +8,14 @@ import { checkIsAchievementFinished } from "#src/services/achievement/checkIsAch
 // What a doing does to the achievements: each one whose watched trigger takes this kind of event and names its target
 // In the slot that trigger watches counts it, by one or by the event's quantity, up to its count, once the tier before
 // It is done. An achievement already finished never moves. The Primogems of those finished now are returned to be paid,
-// And the progress is held as a new map
+// And only a change replaces the map watched by the save store
 export const advanceAchievements = (
   achievements: readonly Achievement[],
   progressMap: ReadonlyMap<number, AchievementProgress>,
   event: AchievementEvent,
   now: Temporal.Instant,
-): { primogems: number; progressMap: Map<number, AchievementProgress> } => {
-  const nextProgressMap = new Map(progressMap);
+): { primogems: number; progressMap: ReadonlyMap<number, AchievementProgress> } => {
+  let nextProgressMap: Map<number, AchievementProgress> | undefined;
   let primogems = 0;
   for (const achievement of achievements) {
     const watch = AchievementTriggerEventKindMap[achievement.trigger.type];
@@ -28,11 +28,11 @@ export const advanceAchievements = (
     // A scope slot that names no id is any scope, as a target slot that names none is any target
     const namedScopeIds = watch.scopeSlot === undefined ? [] : (achievement.trigger.parameters[watch.scopeSlot] ?? []);
     if (namedScopeIds.length > 0 && !namedScopeIds.includes(event.scopeId ?? "")) continue;
+    const current = nextProgressMap ?? progressMap;
     const isTierDone =
-      achievement.preStageAchievementId === 0 ||
-      checkIsAchievementFinished(achievement.preStageAchievementId, nextProgressMap);
-    if (!isTierDone || checkIsAchievementFinished(achievement.id, nextProgressMap)) continue;
-    const progress = nextProgressMap.get(achievement.id);
+      achievement.preStageAchievementId === 0 || checkIsAchievementFinished(achievement.preStageAchievementId, current);
+    if (!isTierDone || checkIsAchievementFinished(achievement.id, current)) continue;
+    const progress = current.get(achievement.id);
     const countedTargetIds = progress?.countedTargetIds ?? [];
     const levelSlot = watch.levelSlot;
     const isLevel = levelSlot !== undefined;
@@ -47,6 +47,8 @@ export const advanceAchievements = (
     const count = isLevel
       ? Math.min(event.quantity, target)
       : Math.min((progress?.count ?? 0) + (watch.countsQuantity ? event.quantity : 1), target);
+    if (count < target && count === progress?.count) continue;
+    nextProgressMap ??= new Map(progressMap);
     if (count < target)
       nextProgressMap.set(
         achievement.id,
@@ -57,5 +59,5 @@ export const advanceAchievements = (
       primogems += achievement.primogems;
     }
   }
-  return { primogems, progressMap: nextProgressMap };
+  return { primogems, progressMap: nextProgressMap ?? progressMap };
 };
