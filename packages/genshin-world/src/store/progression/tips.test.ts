@@ -257,7 +257,7 @@ describe(useWorldTipsStore, () => {
     const obtain = tip(2, { paramList: [String(ITEM_ID)], triggerType: TipTriggerType.ObtainMaterialNum });
     const loadTipTables = vi
       .fn<() => Promise<TipTables>>()
-      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new Error(" "))
       .mockResolvedValue({ tips: [tip(1), obtain], tipText: {} });
     const { events } = startTestWorldSession({ loadTipTables });
     const worldTipsStore = useWorldTipsStore();

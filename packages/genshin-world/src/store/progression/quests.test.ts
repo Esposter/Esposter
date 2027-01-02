@@ -19,6 +19,7 @@ vi.mock(import("#src/services/readQuestChaptersOrEmpty"));
 describe(useWorldQuestsStore, () => {
   // A main quest of one step that asks for a place to be reached
   const QUEST = createMainQuest(7);
+  const QUEST_TEXT = " ";
 
   const setUpQuests = async () => {
     const worldSessionStore = startTestWorldSession();
@@ -77,7 +78,7 @@ describe(useWorldQuestsStore, () => {
     const arrival = { kind: QuestObjectiveKind.GoTo, targetId: "0" };
     const objective = { count: 3, kind: arrival.kind, targetIds: [arrival.targetId] };
     const quest = { ...QUEST, steps: [{ id: "0", objectives: [objective], textId: "1" }] };
-    vi.mocked(readQuests).mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce([quest]);
+    vi.mocked(readQuests).mockRejectedValueOnce(new Error(" ")).mockResolvedValueOnce([quest]);
     vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
     const text = vi.spyOn(QuestTextLoaderMap, GameLanguage.English).mockResolvedValue({});
     worldQuestsStore.start(new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]));
@@ -103,8 +104,8 @@ describe(useWorldQuestsStore, () => {
     vi.mocked(readQuests).mockClear().mockResolvedValueOnce([QUEST]);
     vi.mocked(readQuestChaptersOrEmpty).mockResolvedValue([]);
     vi.spyOn(QuestTextLoaderMap, GameLanguage.English)
-      .mockRejectedValueOnce(new Error("offline"))
-      .mockResolvedValueOnce({ "1": "Explore the ridge" });
+      .mockRejectedValueOnce(new Error(" "))
+      .mockResolvedValueOnce({ "1": QUEST_TEXT });
     worldQuestsStore.start(new Map([[QUEST.id, { objectiveCounts: [], stepIndex: 0 }]]));
     await flushReads();
     session.events.emit("questEvent", { kind: QuestObjectiveKind.GoTo, targetId: "0" });
@@ -117,7 +118,7 @@ describe(useWorldQuestsStore, () => {
 
     await flushReads();
 
-    expect(worldQuestsStore.questTextMap["1"]).toBe("Explore the ridge");
+    expect(worldQuestsStore.questTextMap["1"]).toBe(QUEST_TEXT);
     expect(worldRecordsStore.isWaitingForRecords).toBe(false);
     expect(readQuests).toHaveBeenCalledTimes(1);
   });

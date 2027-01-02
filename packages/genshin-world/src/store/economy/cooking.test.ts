@@ -52,7 +52,7 @@ describe(useWorldCookingStore, () => {
       vi.useRealTimers();
       logged.mockRestore();
     });
-    vi.mocked(readCookingRecipes).mockRejectedValueOnce(new Error("offline"));
+    vi.mocked(readCookingRecipes).mockRejectedValueOnce(new Error(" "));
     const worldCookingStore = startCooking();
     await waitForSynchronizedFunctions();
     await vi.advanceTimersByTimeAsync(DATA_FETCH_RETRY_MS);

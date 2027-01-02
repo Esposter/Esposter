@@ -300,7 +300,7 @@ describe(useWorldMailStore, () => {
     const worldRecordsStore = useWorldRecordsStore();
     worldRecordsStore.start();
     vi.spyOn(console, "error").mockImplementation(noop);
-    readBirthdayMailRowsMock.mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce([]);
+    readBirthdayMailRowsMock.mockRejectedValueOnce(new Error(" ")).mockResolvedValueOnce([]);
     readMailRowsMock.mockResolvedValueOnce(new Map([[held.id, MORA_ROW]]));
     readMailMaxCountMock.mockResolvedValueOnce(100);
     readMailTextMock.mockResolvedValueOnce({});
@@ -328,7 +328,7 @@ describe(useWorldMailStore, () => {
     expect(readBirthdayMailRowsMock).toHaveBeenCalledTimes(1);
 
     worldScreenStore.screenKind = ScreenKind.Map;
-    birthdayMailRowsRead.reject(new Error("offline"));
+    birthdayMailRowsRead.reject(new Error(" "));
     await flushReads();
 
     expect(worldScreenStore.screenKind).toBe(ScreenKind.Map);

@@ -545,7 +545,8 @@ describe(mergeGenshinSave, () => {
     expect.hasAssertions();
 
     const account = { ...EMPTY_GENSHIN_SAVE, travelerBirthday: { day: 1, month: 1 } };
-    const guest = { ...EMPTY_GENSHIN_SAVE, lastBirthdayMailYear: 2026, travelerBirthday: { day: 2, month: 1 } };
+    const lastBirthdayMailYear = Temporal.Instant.fromEpochMilliseconds(0).toZonedDateTimeISO("UTC").year;
+    const guest = { ...EMPTY_GENSHIN_SAVE, lastBirthdayMailYear, travelerBirthday: { day: 2, month: 1 } };
 
     expect(mergeGenshinSave(account, guest).lastBirthdayMailYear).toBeUndefined();
     expect(mergeGenshinSave(guest, account).lastBirthdayMailYear).toBe(guest.lastBirthdayMailYear);
